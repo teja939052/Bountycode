@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.communicate.10.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.pattern_recognition",
+  "title": "Solve a changed constraint without pattern labels",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.communicate.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A changed constraint can invalidate a familiar mechanism.",
+      "parameters": {
+        "concept": "Solve a changed constraint without pattern labels",
+        "description": "A changed constraint can invalidate a familiar mechanism.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Task A: find pair sum in sorted read-only values. Task B: values are unsorted, original indices must be returned, and no mutation is allowed."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Solve a changed constraint without pattern labels.",
+      "parameters": {
+        "prompt": "Which change invalidates direct ordered endpoint elimination?",
+        "options": [
+          "Read-only input alone",
+          "Target remains numeric",
+          "Input becomes unsorted",
+          "Output is still a pair"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Solve a changed constraint without pattern labels.",
+      "parameters": {
+        "prompt": "Task A: find pair sum in sorted read-only values. Task B: values are unsorted, original indices must be returned, and no mutation is allowed.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Solve a changed constraint without pattern labels.",
+      "parameters": {
+        "prompt": "Why store earlier index with a seen value?",
+        "options": [
+          "To ensure a distinct earlier position and return original indices",
+          "To sort the original list",
+          "To remove all duplicates",
+          "To guarantee worst-case constant time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Solve a changed constraint without pattern labels.",
+      "parameters": {
+        "left": "A changed constraint can invalidate a familiar mechanism.",
+        "right": "Take a positive-number window problem, allow negative numbers, and explain which prior argument must be reconsidered.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Solve a changed constraint without pattern labels in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Take a positive-number window problem, allow negative numbers, and explain which prior argument must be reconsidered."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Solve a changed constraint without pattern labels without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why store earlier index with a seen value?",
+        "options": [
+          "To ensure a distinct earlier position and return original indices",
+          "To sort the original list",
+          "To remove all duplicates",
+          "To guarantee worst-case constant time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.communicate.10",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.pattern_recognition"
+  },
+  "prerequisites": []
+}

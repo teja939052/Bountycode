@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.collections.09.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.off_by_one_detection",
+  "title": "Substring endpoint conventions",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.collections.09.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In this dialect SUB(s,l,r) returns the characters at zero-based indices l through r−1.",
+      "parameters": {
+        "concept": "Substring endpoint conventions",
+        "description": "In this dialect SUB(s,l,r) returns the characters at zero-based indices l through r−1.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "s←\"abcdef\"; PRINT SUB(s,1,4)"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Substring endpoint conventions.",
+      "parameters": {
+        "prompt": "SUB(\"abcdef\",2,5) gives?",
+        "options": [
+          "bcde",
+          "cde",
+          "def",
+          "cd"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.09.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Substring endpoint conventions.",
+      "parameters": {
+        "prompt": "s←\"abcdef\"; PRINT SUB(s,1,4)",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.09.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Substring endpoint conventions.",
+      "parameters": {
+        "prompt": "Length of SUB(s,3,3) for a valid endpoint?",
+        "options": [
+          "1",
+          "3",
+          "Undefined",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.09.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Substring endpoint conventions.",
+      "parameters": {
+        "left": "In this dialect SUB(s,l,r) returns the characters at zero-based indices l through r−1.",
+        "right": "Convert one-based inclusive substring positions to zero-based half-open bounds.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Substring endpoint conventions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert one-based inclusive substring positions to zero-based half-open bounds."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.09.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.09.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Substring endpoint conventions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Length of SUB(s,3,3) for a valid endpoint?",
+        "options": [
+          "1",
+          "3",
+          "Undefined",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.09.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.collections.09",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.off_by_one_detection"
+  },
+  "prerequisites": []
+}

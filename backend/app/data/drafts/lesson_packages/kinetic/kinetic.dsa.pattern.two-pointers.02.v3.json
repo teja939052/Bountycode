@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.02.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Sorted pair sum",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid.",
+      "parameters": {
+        "concept": "Sorted pair sum",
+        "description": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:found=1;break\n    if s<9:l+=1\n    else:r-=1\nprint(found)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Sorted pair sum.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"No pair\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.02.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Sorted pair sum.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.02.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Sorted pair sum.",
+      "parameters": {
+        "prompt": "When a[left]+a[right] is less than target, what can be discarded?",
+        "options": [
+          "The current right endpoint",
+          "Every larger value",
+          "Both endpoints regardless of sum",
+          "The current left endpoint"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.02.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Sorted pair sum.",
+      "parameters": {
+        "left": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid.",
+        "right": "Return the original sorted-array indices rather than a boolean; handle duplicates and arrays shorter than two.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Sorted pair sum in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return the original sorted-array indices rather than a boolean; handle duplicates and arrays shorter than two."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.02.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.02.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Sorted pair sum without reopening the explanation.",
+      "parameters": {
+        "prompt": "When a[left]+a[right] is less than target, what can be discarded?",
+        "options": [
+          "The current right endpoint",
+          "Every larger value",
+          "Both endpoints regardless of sum",
+          "The current left endpoint"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.02.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.02",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.16.v5",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Search a descending ordered array",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Descending order reverses the usual comparison direction. If the middle value exceeds the target, search to its right; if smaller, search to its left.",
+      "parameters": {
+        "concept": "Search a descending ordered array",
+        "description": "Descending order reverses the usual comparison direction. If the middle value exceeds the target, search to its right; if smaller, search to its left.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Descending order reverses the usual comparison direction. If the middle value exceeds the target, search to its right; if smaller, search to its left.",
+          "code": "a=[9,7,4,2]\nt=4\nl,r=0,len(a)-1\nres=-1\nwhile l<=r:\n    m=l+(r-l)//2\n    if a[m]==t: res=m;break\n    if a[m]>t: l=m+1\n    else: r=m-1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Search a descending ordered array.",
+      "parameters": {
+        "prompt": "Predict the exact output for Descending array [9,7,4,2], find 8.",
+        "options": [
+          "-1",
+          "2",
+          "0",
+          "-2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.16.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Search a descending ordered array.",
+      "parameters": {
+        "prompt": "Descending order reverses the usual comparison direction. If the middle value exceeds the target, search to its right; if smaller, search to its left.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.16.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Search a descending ordered array.",
+      "parameters": {
+        "prompt": "If the middle value exceeds the target, which half can contain the target?",
+        "options": [
+          "The half to its left",
+          "Both halves must be searched",
+          "Neither half can contain the target",
+          "The half to its right"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.16.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Search a descending ordered array.",
+      "parameters": {
+        "left": "Descending order reverses the usual comparison direction. If the middle value exceeds the target, search to its right; if smaller, search to its left.",
+        "right": "Implement the first occurrence of a target in a descending array containing duplicates.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Search a descending ordered array in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement the first occurrence of a target in a descending array containing duplicates."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.16.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.16.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Search a descending ordered array without reopening the explanation.",
+      "parameters": {
+        "prompt": "If the middle value exceeds the target, which half can contain the target?",
+        "options": [
+          "The half to its left",
+          "Both halves must be searched",
+          "Neither half can contain the target",
+          "The half to its right"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.16.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.16",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

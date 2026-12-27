@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.003.v2",
+  "content_version": 1,
+  "skill_id": "os.process_scheduling",
+  "title": "Context switching",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A context switch saves one schedulable entity's state and restores another's. It consumes resources and can disturb caches. A kernel-mode transition alone is not necessarily a context switch.",
+      "parameters": {
+        "concept": "Context switching",
+        "description": "A context switch saves one schedulable entity's state and restores another's. It consumes resources and can disturb caches. A kernel-mode transition alone is not necessarily a context switch.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Scheduler stops A and resumes B. What must it preserve?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Context switching.",
+      "parameters": {
+        "prompt": "Scheduler stops A and resumes B. What must it preserve?",
+        "options": [
+          "Only source code",
+          "Only file name",
+          "Entire disk",
+          "A's execution context"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Context switching.",
+      "parameters": {
+        "prompt": "Scheduler stops A and resumes B. What must it preserve?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Context switching.",
+      "parameters": {
+        "prompt": "Why may very frequent switches lower throughput?",
+        "options": [
+          "Switch overhead and cache disruption",
+          "CPU stops forever",
+          "Memory becomes infinite",
+          "All races disappear"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Context switching.",
+      "parameters": {
+        "left": "A context switch saves one schedulable entity's state and restores another's. It consumes resources and can disturb caches. A kernel-mode transition alone is not necessarily a context switch.",
+        "right": "Explain time-quantum trade-offs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Context switching in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain time-quantum trade-offs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    },
+    {
+      "id": "kinetic.os.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Context switching without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why may very frequent switches lower throughput?",
+        "options": [
+          "Switch overhead and cache disruption",
+          "CPU stops forever",
+          "Memory becomes infinite",
+          "All races disappear"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.003",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.process_scheduling"
+  },
+  "prerequisites": []
+}

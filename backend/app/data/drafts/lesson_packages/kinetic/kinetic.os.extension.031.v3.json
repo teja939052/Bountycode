@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.031.v3",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "Busy processor fraction",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.031.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Utilization is the busy fraction of observed processor time under the measurement convention.",
+      "parameters": {
+        "concept": "Busy processor fraction",
+        "description": "Utilization is the busy fraction of observed processor time under the measurement convention.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "80ms busy over 100ms gives 80 percent."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Busy processor fraction.",
+      "parameters": {
+        "prompt": "Which metric divides busy time by total observation time?",
+        "options": [
+          "CPU utilization",
+          "throughput",
+          "EDF",
+          "rate-monotonic"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.031.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Busy processor fraction.",
+      "parameters": {
+        "prompt": "80ms busy over 100ms gives 80 percent.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.031.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Busy processor fraction.",
+      "parameters": {
+        "prompt": "Which metric measures fraction of time processor is not idle?",
+        "options": [
+          "throughput",
+          "EDF",
+          "rate-monotonic",
+          "CPU utilization"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.031.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Busy processor fraction.",
+      "parameters": {
+        "left": "Utilization is the busy fraction of observed processor time under the measurement convention.",
+        "right": "Trace a small scenario demonstrating busy processor fraction; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Busy processor fraction in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating busy processor fraction; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.031.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.031.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Busy processor fraction without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which metric measures fraction of time processor is not idle?",
+        "options": [
+          "throughput",
+          "EDF",
+          "rate-monotonic",
+          "CPU utilization"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.031.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.031",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.heap.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.heap",
+  "title": "Heapify",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n).",
+      "parameters": {
+        "concept": "Heapify",
+        "description": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n).",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[5,4,3,2,1]\nn=len(a)\ndef down(i):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<n and a[l]<a[b]:b=l\n        if r<n and a[r]<a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i)\nprint(a[0])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Heapify.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Duplicate minima\".",
+        "options": [
+          "No output",
+          "An error occurs",
+          "1",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Heapify.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Heapify.",
+      "parameters": {
+        "prompt": "Why can bottom-up heapify run in O(n)?",
+        "options": [
+          "Every node takes exactly log n swaps",
+          "It fully sorts the input",
+          "No comparisons occur",
+          "Most nodes are near leaves and have short sift paths"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Heapify.",
+      "parameters": {
+        "left": "Bottom-up heapify processes internal nodes from floor(n/2)-1 down to zero. Leaves are already valid heaps. Each sift-down sees valid child subtrees; the sum of node heights is O(n), not O(n log n).",
+        "right": "Compare measured swaps for bottom-up heapify and sequential heap insertion.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Heapify in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare measured swaps for bottom-up heapify and sequential heap insertion."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Heapify without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can bottom-up heapify run in O(n)?",
+        "options": [
+          "Every node takes exactly log n swaps",
+          "It fully sorts the input",
+          "No comparisons occur",
+          "Most nodes are near leaves and have short sift paths"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.heap.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.heap"
+  },
+  "prerequisites": []
+}

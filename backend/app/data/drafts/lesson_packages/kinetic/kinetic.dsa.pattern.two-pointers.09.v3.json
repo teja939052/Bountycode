@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Three sum reduction",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple.",
+      "parameters": {
+        "concept": "Three sum reduction",
+        "description": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple.",
+        "worked_example": {
+          "title": "Trace the pointer invariant",
+          "problem": "Compare the cases and reason before revealing.",
+          "code": "a=[-4,-1,0,1,2]\nfound=0\nfor i in range(len(a)-2):\n    l,r=i+1,len(a)-1\n    while l<r:\n        s=a[i]+a[l]+a[r]\n        if s==0:found=1;break\n        if s<0:l+=1\n        else:r-=1\n    if found:break\nprint(found)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Three sum reduction.",
+      "parameters": {
+        "prompt": "Predict the output of \"No zero-sum triple\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Three sum reduction.",
+      "parameters": {
+        "prompt": "Compare the cases and reason before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Three sum reduction.",
+      "parameters": {
+        "prompt": "Why begin the inner search at i+1?",
+        "options": [
+          "It sorts the remaining values",
+          "It guarantees a solution",
+          "It prevents reusing the fixed index and searches only later positions",
+          "It skips every duplicate value"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Three sum reduction.",
+      "parameters": {
+        "left": "Fix one sorted value and reduce the remaining search for a triple to a two-pointer pair search. Repeatedly moving endpoints eliminates impossible partners. This lesson asks whether any distinct-index triple sums to zero, not for every unique triple.",
+        "right": "Extend the existence algorithm to enumerate unique value triples; compare against exhaustive triples.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Three sum reduction in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Extend the existence algorithm to enumerate unique value triples; compare against exhaustive triples."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Three sum reduction without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why begin the inner search at i+1?",
+        "options": [
+          "It sorts the remaining values",
+          "It guarantees a solution",
+          "It prevents reusing the fixed index and searches only later positions",
+          "It skips every duplicate value"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

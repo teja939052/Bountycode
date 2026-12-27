@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.16.v5",
+  "content_version": 1,
+  "skill_id": "dsa.bfs",
+  "title": "Reconstruct a BFS parent path",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: BFS stores a parent when a vertex is first discovered. Follow target parents backward to the source, then reverse the sequence. Under ascending-neighbor iteration this also defines a deterministic tie policy.",
+      "parameters": {
+        "concept": "Reconstruct a BFS parent path",
+        "description": "BFS stores a parent when a vertex is first discovered. Follow target parents backward to the source, then reverse the sequence. Under ascending-neighbor iteration this also defines a deterministic tie policy.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "BFS stores a parent when a vertex is first discovered. Follow target parents backward to the source, then reverse the sequence. Under ascending-neighbor iteration this also defines a deterministic tie policy.",
+          "code": "g=[0,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,1,0,1,0,0,0,1,0]\nfrom collections import deque\nn,s,t=5,0,4\nparent=[-1]*n\nparent[s]=s\nq=deque([s])\nwhile q:\n    u=q.popleft()\n    for v in range(n):\n        if g[u*n+v] and parent[v]==-1: parent[v]=u;q.append(v)\nif parent[t]==-1: print(\"unreachable\")\nelse:\n    path=[];u=t\n    while u!=s: path.append(u);u=parent[u]\n    path.append(s)\n    print(*path[::-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reconstruct a BFS parent path.",
+      "parameters": {
+        "prompt": "Predict the exact output for Undirected edges [[0,1],[2,3]], path 0 to 3 in 4 vertices.",
+        "options": [
+          "unreachable",
+          "0 1 3 4",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.16.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Reconstruct a BFS parent path.",
+      "parameters": {
+        "prompt": "BFS stores a parent when a vertex is first discovered. Follow target parents backward to the source, then reverse the sequence. Under ascending-neighbor iteration this also defines a deterministic tie policy.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.16.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reconstruct a BFS parent path.",
+      "parameters": {
+        "prompt": "When should BFS assign a parent to a vertex?",
+        "options": [
+          "Whenever another neighbor is encountered later",
+          "Only after the queue is empty",
+          "Before checking whether an edge exists",
+          "At first discovery, before enqueueing it"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.16.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reconstruct a BFS parent path.",
+      "parameters": {
+        "left": "BFS stores a parent when a vertex is first discovered. Follow target parents backward to the source, then reverse the sequence. Under ascending-neighbor iteration this also defines a deterministic tie policy.",
+        "right": "Verify returned paths by checking every adjacent edge and comparing path length against BFS distance.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Reconstruct a BFS parent path in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Verify returned paths by checking every adjacent edge and comparing path length against BFS distance."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.16.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.16.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reconstruct a BFS parent path without reopening the explanation.",
+      "parameters": {
+        "prompt": "When should BFS assign a parent to a vertex?",
+        "options": [
+          "Whenever another neighbor is encountered later",
+          "Only after the queue is empty",
+          "Before checking whether an edge exists",
+          "At first discovery, before enqueueing it"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.16.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.16",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bfs"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.types.05.v2",
+  "content_version": 1,
+  "skill_id": "c.type_casting_c",
+  "title": "Character codes and digit conversion",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.types.05.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: The C basic execution character set guarantees that decimal digit characters are consecutive.",
+      "parameters": {
+        "concept": "Character codes and digit conversion",
+        "description": "The C basic execution character set guarantees that decimal digit characters are consecutive.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nint main(void) {\n    char ch='7'; int d=ch-'0'; printf(\"%d\\n\",d+2);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Character codes and digit conversion.",
+      "parameters": {
+        "prompt": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "7",
+          "72",
+          "9",
+          "57"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.types.05.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Character codes and digit conversion.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.types.05.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Character codes and digit conversion.",
+      "parameters": {
+        "prompt": "What should be checked before using ch-'0' as a digit value?",
+        "options": [
+          "sizeof(ch)>1",
+          "ch >= '0' && ch <= '9'",
+          "ch is any nonzero character",
+          "ch is an uppercase letter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.types.05.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Character codes and digit conversion.",
+      "parameters": {
+        "left": "The C basic execution character set guarantees that decimal digit characters are consecutive.",
+        "right": "Parse a two-character decimal number after checking both characters.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Character codes and digit conversion in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Parse a two-character decimal number after checking both characters."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.types.05.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    },
+    {
+      "id": "kinetic.c.types.05.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Character codes and digit conversion without reopening the explanation.",
+      "parameters": {
+        "prompt": "What should be checked before using ch-'0' as a digit value?",
+        "options": [
+          "sizeof(ch)>1",
+          "ch >= '0' && ch <= '9'",
+          "ch is any nonzero character",
+          "ch is an uppercase letter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.types.05.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.types.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.types.05",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.type_casting_c"
+  },
+  "prerequisites": []
+}

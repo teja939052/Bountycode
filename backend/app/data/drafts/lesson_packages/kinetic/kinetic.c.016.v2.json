@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.016.v2",
+  "content_version": 1,
+  "skill_id": "coding.loop_control",
+  "title": "Break and continue",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.016.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: break exits the nearest loop or switch; continue skips the remaining current loop body and proceeds to the loop's next iteration mechanism.",
+      "parameters": {
+        "concept": "Break and continue",
+        "description": "break exits the nearest loop or switch; continue skips the remaining current loop body and proceeds to the loop's next iteration mechanism.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nint main(void) {\n    int s=0; for(int i=1;i<=5;i++){if(i==2)continue;if(i==4)break;s+=i;} printf(\"%d\\n\",s);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Break and continue.",
+      "parameters": {
+        "prompt": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "9",
+          "4",
+          "3",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.016.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Break and continue.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.016.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Break and continue.",
+      "parameters": {
+        "prompt": "What does continue in a C for loop do next?",
+        "options": [
+          "Exits the whole loop",
+          "Evaluates its iteration expression then condition",
+          "Restarts main",
+          "Skips the condition forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.016.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Break and continue.",
+      "parameters": {
+        "left": "break exits the nearest loop or switch; continue skips the remaining current loop body and proceeds to the loop's next iteration mechanism.",
+        "right": "Trace an inner-loop break and show the outer loop continuing.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Break and continue in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace an inner-loop break and show the outer loop continuing."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.016.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    },
+    {
+      "id": "kinetic.c.016.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Break and continue without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does continue in a C for loop do next?",
+        "options": [
+          "Exits the whole loop",
+          "Evaluates its iteration expression then condition",
+          "Restarts main",
+          "Skips the condition forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.016.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.016",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.loop_control"
+  },
+  "prerequisites": []
+}

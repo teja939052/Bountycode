@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.01.v2",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Stable multi-key sorting",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Stable sorts preserve input order among equal keys.",
+      "parameters": {
+        "concept": "Stable multi-key sorting",
+        "description": "Stable sorts preserve input order among equal keys.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "r=[('B',2),('A',2),('C',1)]\nprint([n for n,s in sorted(r,key=lambda x:x[1])])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Stable multi-key sorting.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "['C', 'A', 'B']",
+          "['C', 'B', 'A']",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Stable multi-key sorting.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Stable multi-key sorting.",
+      "parameters": {
+        "prompt": "How should you order students by descending score then ascending name?",
+        "options": [
+          "key=lambda x: (x[1], x[0])",
+          "key=lambda x: (-x[1], x[0])",
+          "reverse=True on both fields",
+          "sort by name only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Stable multi-key sorting.",
+      "parameters": {
+        "left": "Stable sorts preserve input order among equal keys.",
+        "right": "Sort orders by date descending and ID ascending.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Stable multi-key sorting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Sort orders by date descending and ID ascending."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Stable multi-key sorting without reopening the explanation.",
+      "parameters": {
+        "prompt": "How should you order students by descending score then ascending name?",
+        "options": [
+          "key=lambda x: (x[1], x[0])",
+          "key=lambda x: (-x[1], x[0])",
+          "reverse=True on both fields",
+          "sort by name only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.01",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

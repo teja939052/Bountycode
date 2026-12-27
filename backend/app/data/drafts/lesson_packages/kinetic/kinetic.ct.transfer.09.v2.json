@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.transfer.09.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.pattern_recognition",
+  "title": "From repeated routes to memoization",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.transfer.09.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In a fixed directed acyclic route network, counting routes from a vertex to a destination can reuse counts of routes from its successors.",
+      "parameters": {
+        "concept": "From repeated routes to memoization",
+        "description": "In a fixed directed acyclic route network, counting routes from a vertex to a destination can reuse counts of routes from its successors.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "A connects to B and C; B and C both connect to D; D connects to E. Count paths from A to E."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for From repeated routes to memoization.",
+      "parameters": {
+        "prompt": "How many paths from A to E?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.transfer.09.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using From repeated routes to memoization.",
+      "parameters": {
+        "prompt": "A connects to B and C; B and C both connect to D; D connects to E. Count paths from A to E.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.transfer.09.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in From repeated routes to memoization.",
+      "parameters": {
+        "prompt": "When is caching by current vertex alone unsafe?",
+        "options": [
+          "When permissible next moves depend on visited vertices",
+          "When the vertex has a name",
+          "When the count is zero",
+          "When graph and destination are fixed in this DAG"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.transfer.09.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for From repeated routes to memoization.",
+      "parameters": {
+        "left": "In a fixed directed acyclic route network, counting routes from a vertex to a destination can reuse counts of routes from its successors.",
+        "right": "Derive a recurrence for route counts in a small fixed DAG.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply From repeated routes to memoization in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive a recurrence for route counts in a small fixed DAG."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.transfer.09.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    },
+    {
+      "id": "kinetic.ct.transfer.09.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for From repeated routes to memoization without reopening the explanation.",
+      "parameters": {
+        "prompt": "When is caching by current vertex alone unsafe?",
+        "options": [
+          "When permissible next moves depend on visited vertices",
+          "When the vertex has a name",
+          "When the count is zero",
+          "When graph and destination are fixed in this DAG"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.transfer.09.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.transfer.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.transfer.09",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.pattern_recognition"
+  },
+  "prerequisites": []
+}

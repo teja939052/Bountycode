@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.070.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.visual_reasoning",
+  "title": "Opposite faces on a numbered die",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.070.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Under the explicitly stated standard convention, opposite faces sum to seven; do not assume it for arbitrary cubes.",
+      "parameters": {
+        "concept": "Opposite faces on a numbered die",
+        "description": "Under the explicitly stated standard convention, opposite faces sum to seven; do not assume it for arbitrary cubes.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Opposite faces sum to seven. Opposite 6?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Opposite faces on a numbered die.",
+      "parameters": {
+        "prompt": "Same convention: opposite 5?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.070.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Opposite faces on a numbered die.",
+      "parameters": {
+        "prompt": "Opposite faces sum to seven. Opposite 6?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.070.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Opposite faces on a numbered die.",
+      "parameters": {
+        "prompt": "Same convention: opposite 4?",
+        "options": [
+          "3",
+          "4",
+          "1",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.070.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Opposite faces on a numbered die.",
+      "parameters": {
+        "left": "Under the explicitly stated standard convention, opposite faces sum to seven; do not assume it for arbitrary cubes.",
+        "right": "Construct a new example of opposite faces on a numbered die, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Opposite faces on a numbered die in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of opposite faces on a numbered die, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.070.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.070.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Opposite faces on a numbered die without reopening the explanation.",
+      "parameters": {
+        "prompt": "Same convention: opposite 4?",
+        "options": [
+          "3",
+          "4",
+          "1",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.070.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.070"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.070",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.visual_reasoning"
+  },
+  "prerequisites": []
+}

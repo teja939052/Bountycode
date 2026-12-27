@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.052.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Cost price recovered from loss",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.052.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: At p% loss, selling price is cost×(100-p)/100. Reverse the factor.",
+      "parameters": {
+        "concept": "Cost price recovered from loss",
+        "description": "At p% loss, selling price is cost×(100-p)/100. Reverse the factor.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "An item sells for ₹360 at 10% loss. Find its cost price."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cost price recovered from loss.",
+      "parameters": {
+        "prompt": "An item sells for ₹450 at 25% loss. Find its cost price.",
+        "options": [
+          "599",
+          "1200",
+          "600",
+          "601"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.052.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Cost price recovered from loss.",
+      "parameters": {
+        "prompt": "An item sells for ₹360 at 10% loss. Find its cost price.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.052.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cost price recovered from loss.",
+      "parameters": {
+        "prompt": "An item sells for ₹480 at 20% loss. Find its cost price.",
+        "options": [
+          "1200",
+          "600",
+          "601",
+          "599"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.052.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cost price recovered from loss.",
+      "parameters": {
+        "left": "At p% loss, selling price is cost×(100-p)/100. Reverse the factor.",
+        "right": "Explain why adding p% to selling price is not generally the inverse.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Cost price recovered from loss in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why adding p% to selling price is not generally the inverse."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.052.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.052.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cost price recovered from loss without reopening the explanation.",
+      "parameters": {
+        "prompt": "An item sells for ₹480 at 20% loss. Find its cost price.",
+        "options": [
+          "1200",
+          "600",
+          "601",
+          "599"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.052.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.052"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.052",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.profit_loss"
+  },
+  "prerequisites": []
+}

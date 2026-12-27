@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.stack.05.v3",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Next greater",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index.",
+      "parameters": {
+        "concept": "Next greater",
+        "description": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,1,4,3]\nn=len(a)\nst=[];out=[-1]*n\nfor i in range(n-1,-1,-1):\n    while st and a[st[-1]]<=a[i]:st.pop()\n    if st:out[i]=a[st[-1]]\n    st.append(i)\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Next greater.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Equal values\".",
+        "options": [
+          "4 4 -1 -1",
+          "3 3 -1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.05.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Next greater.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.05.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Next greater.",
+      "parameters": {
+        "prompt": "Why pop a candidate with value <= current?",
+        "options": [
+          "Every smaller value is globally useless",
+          "The array must be sorted",
+          "It cannot be strictly greater than current or a future left value for which current is a better candidate",
+          "It always forms a duplicate"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.05.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Next greater.",
+      "parameters": {
+        "left": "To find next strictly greater value for every index, scan from right to left. Pop candidate indices whose values are <= current; the remaining top, if any, is the nearest greater value to the right. Push the current index.",
+        "right": "Return next greater indices and compare with a nested-loop oracle; use explicit absence rather than -1 values.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Next greater in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return next greater indices and compare with a nested-loop oracle; use explicit absence rather than -1 values."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.05.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.05.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Next greater without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why pop a candidate with value <= current?",
+        "options": [
+          "Every smaller value is globally useless",
+          "The array must be sorted",
+          "It cannot be strictly greater than current or a future left value for which current is a better candidate",
+          "It always forms a duplicate"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.05.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.stack.05",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.stack"
+  },
+  "prerequisites": []
+}

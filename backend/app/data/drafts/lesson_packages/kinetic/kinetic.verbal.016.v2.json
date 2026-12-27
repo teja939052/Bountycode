@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.016.v2",
+  "content_version": 1,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Tone",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.016.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Tone reflects the author's attitude, signaled by word choice, qualifiers and emphasis. Distinguish a cautious claim from enthusiasm or criticism; avoid confusing topic with tone.",
+      "parameters": {
+        "concept": "Tone",
+        "description": "Tone reflects the author's attitude, signaled by word choice, qualifiers and emphasis. Distinguish a cautious claim from enthusiasm or criticism; avoid confusing topic with tone.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Passage: The initial results are promising, but further trials are needed before firm conclusions. Tone?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Tone.",
+      "parameters": {
+        "prompt": "Passage: The initial results are promising, but further trials are needed before firm conclusions. Tone?",
+        "options": [
+          "Cautiously optimistic",
+          "Hostile",
+          "Certain and triumphant",
+          "Completely dismissive"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.016.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Tone.",
+      "parameters": {
+        "prompt": "Passage: The initial results are promising, but further trials are needed before firm conclusions. Tone?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.016.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Tone.",
+      "parameters": {
+        "prompt": "Passage: The report repeatedly ignores the documented errors and offers no explanation. Tone?",
+        "options": [
+          "Celebratory",
+          "Critical",
+          "Playful",
+          "Indifferent"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.016.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Tone.",
+      "parameters": {
+        "left": "Tone reflects the author's attitude, signaled by word choice, qualifiers and emphasis. Distinguish a cautious claim from enthusiasm or criticism; avoid confusing topic with tone.",
+        "right": "Rewrite the same factual claim in neutral, critical and cautiously optimistic tones.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Tone in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Rewrite the same factual claim in neutral, critical and cautiously optimistic tones."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.016.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    },
+    {
+      "id": "kinetic.verbal.016.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Tone without reopening the explanation.",
+      "parameters": {
+        "prompt": "Passage: The report repeatedly ignores the documented errors and offers no explanation. Tone?",
+        "options": [
+          "Celebratory",
+          "Critical",
+          "Playful",
+          "Indifferent"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.016.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.016",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.reading_comprehension"
+  },
+  "prerequisites": []
+}

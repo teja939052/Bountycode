@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.11.v2",
+  "content_version": 1,
+  "skill_id": "dsa.boundary_search",
+  "title": "Trace array binary-search insertion points",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.11.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Arrays.binarySearch returns -(insertion point)-1 for an absent key.",
+      "parameters": {
+        "concept": "Trace array binary-search insertion points",
+        "description": "Arrays.binarySearch returns -(insertion point)-1 for an absent key.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Arrays.binarySearch(new int[]{1,4,8},3));\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Trace array binary-search insertion points.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "-2",
+          "Compilation fails",
+          "3",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.11.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Trace array binary-search insertion points.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.11.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Trace array binary-search insertion points.",
+      "parameters": {
+        "prompt": "If binarySearch returns -4, what is the insertion point?",
+        "options": [
+          "4",
+          "-4",
+          "5",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.11.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Trace array binary-search insertion points.",
+      "parameters": {
+        "left": "Arrays.binarySearch returns -(insertion point)-1 for an absent key.",
+        "right": "Find where 0, 5 and 10 would be inserted in [1,4,8].",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Trace array binary-search insertion points in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find where 0, 5 and 10 would be inserted in [1,4,8]."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.11.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.11.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Trace array binary-search insertion points without reopening the explanation.",
+      "parameters": {
+        "prompt": "If binarySearch returns -4, what is the insertion point?",
+        "options": [
+          "4",
+          "-4",
+          "5",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.11.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.11",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.boundary_search"
+  },
+  "prerequisites": []
+}

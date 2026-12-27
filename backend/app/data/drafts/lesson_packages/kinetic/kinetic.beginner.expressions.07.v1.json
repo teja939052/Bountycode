@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.expressions.07.v1",
+  "content_version": 1,
+  "skill_id": "coding.booleans",
+  "title": "AND and OR",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.beginner.expressions.07.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: AND combines requirements that must all hold; OR accepts at least one alternative.",
+      "parameters": {
+        "concept": "AND and OR",
+        "description": "AND combines requirements that must all hold; OR accepts at least one alternative.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A student gets a discount if they are a member OR have a valid coupon. A nonmember with a coupon qualifies."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for AND and OR.",
+      "parameters": {
+        "prompt": "What is true AND false?",
+        "options": [
+          "Undefined",
+          "True",
+          "False",
+          "Both"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.07.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using AND and OR.",
+      "parameters": {
+        "prompt": "A student gets a discount if they are a member OR have a valid coupon. A nonmember with a coupon qualifies.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.07.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in AND and OR.",
+      "parameters": {
+        "prompt": "A user is neither a member nor has a coupon. Is member OR coupon true?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if age is 18",
+          "Always unknown"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.07.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for AND and OR.",
+      "parameters": {
+        "left": "AND combines requirements that must all hold; OR accepts at least one alternative.",
+        "right": "Compare eligibility rules that require both a pass and attendance versus either one.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply AND and OR in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare eligibility rules that require both a pass and attendance versus either one."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.07.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.07.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for AND and OR without reopening the explanation.",
+      "parameters": {
+        "prompt": "A user is neither a member nor has a coupon. Is member OR coupon true?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if age is 18",
+          "Always unknown"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.07.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.expressions.07",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.booleans"
+  },
+  "prerequisites": []
+}

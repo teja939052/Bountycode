@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.038.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Net horizontal displacement",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.038.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Treat east as positive and west as negative; add signed movements.",
+      "parameters": {
+        "concept": "Net horizontal displacement",
+        "description": "Treat east as positive and west as negative; add signed movements.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "7 east then 5 west. Net horizontal displacement?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Net horizontal displacement.",
+      "parameters": {
+        "prompt": "9 west then 6 east. Net horizontal displacement?",
+        "options": [
+          "3 east",
+          "2 west",
+          "3 west",
+          "2 east"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.038.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Net horizontal displacement.",
+      "parameters": {
+        "prompt": "7 east then 5 west. Net horizontal displacement?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.038.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Net horizontal displacement.",
+      "parameters": {
+        "prompt": "8 east then 5 west. Net horizontal displacement?",
+        "options": [
+          "2 west",
+          "3 west",
+          "2 east",
+          "3 east"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.038.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Net horizontal displacement.",
+      "parameters": {
+        "left": "Treat east as positive and west as negative; add signed movements.",
+        "right": "Construct a new example of net horizontal displacement, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Net horizontal displacement in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of net horizontal displacement, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.038.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.038.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Net horizontal displacement without reopening the explanation.",
+      "parameters": {
+        "prompt": "8 east then 5 west. Net horizontal displacement?",
+        "options": [
+          "2 west",
+          "3 west",
+          "2 east",
+          "3 east"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.038.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.038"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.038",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.direction_sense"
+  },
+  "prerequisites": []
+}

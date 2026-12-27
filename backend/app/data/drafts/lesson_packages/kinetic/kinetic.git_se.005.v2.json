@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.005.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.merge_rebase",
+  "title": "Merge",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A merge integrates histories. If the target is a descendant of the current commit, a fast-forward may move the branch pointer without creating a merge commit. Diverged histories can require a merge commit with multiple parents.",
+      "parameters": {
+        "concept": "Merge",
+        "description": "A merge integrates histories. If the target is a descendant of the current commit, a fast-forward may move the branch pointer without creating a merge commit. Diverged histories can require a merge commit with multiple parents.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Main and feature have diverged. A normal successful non-fast-forward merge records what?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Merge.",
+      "parameters": {
+        "prompt": "Main and feature have diverged. A normal successful non-fast-forward merge records what?",
+        "options": [
+          "Deletes all feature commits",
+          "A merge commit with both histories as parents",
+          "Always rewrites every main commit",
+          "Only changes a filename"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Merge.",
+      "parameters": {
+        "prompt": "Main and feature have diverged. A normal successful non-fast-forward merge records what?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Merge.",
+      "parameters": {
+        "prompt": "Main is an ancestor of feature and fast-forward is allowed. What can happen?",
+        "options": [
+          "Feature history must be deleted",
+          "Every commit is replaced",
+          "Main moves to feature's tip without a merge commit",
+          "All files become untracked"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Merge.",
+      "parameters": {
+        "left": "A merge integrates histories. If the target is a descendant of the current commit, a fast-forward may move the branch pointer without creating a merge commit. Diverged histories can require a merge commit with multiple parents.",
+        "right": "Draw fast-forward and divergent merge graphs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Merge in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw fast-forward and divergent merge graphs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    },
+    {
+      "id": "kinetic.git_se.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Merge without reopening the explanation.",
+      "parameters": {
+        "prompt": "Main is an ancestor of feature and fast-forward is allowed. What can happen?",
+        "options": [
+          "Feature history must be deleted",
+          "Every commit is replaced",
+          "Main moves to feature's tip without a merge commit",
+          "All files become untracked"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.005",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.merge_rebase"
+  },
+  "prerequisites": []
+}

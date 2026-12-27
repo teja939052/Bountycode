@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.hr.004.v1",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.conflict_resolution",
+  "title": "Collaborative conflict resolution — Unresolved issue",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.hr.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Describe the disagreement neutrally, clarify goals and evidence, and explain how a decision was reached without blaming teammates.",
+      "parameters": {
+        "concept": "Collaborative conflict resolution — Unresolved issue",
+        "description": "Describe the disagreement neutrally, clarify goals and evidence, and explain how a decision was reached without blaming teammates.",
+        "worked_example": {
+          "title": "Unresolved issue",
+          "problem": "Team cannot agree after discussion. Next constructive step?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Collaborative conflict resolution — Unresolved issue.",
+      "parameters": {
+        "prompt": "Team cannot agree after discussion. Next constructive step?",
+        "options": [
+          "Hide the issue.",
+          "Escalate with options and evidence to the decision owner.",
+          "Attack the teammate.",
+          "Let the loudest person decide."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.hr.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Collaborative conflict resolution — Unresolved issue.",
+      "parameters": {
+        "prompt": "Team cannot agree after discussion. Next constructive step?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.hr.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Collaborative conflict resolution — Unresolved issue.",
+      "parameters": {
+        "prompt": "A teammate prefers a different design. Best first response?",
+        "options": [
+          "Compare requirements and trade-offs together.",
+          "Insist on my design.",
+          "Ignore their input.",
+          "Ask them to withdraw their design immediately."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.hr.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Collaborative conflict resolution — Unresolved issue.",
+      "parameters": {
+        "left": "Describe the disagreement neutrally, clarify goals and evidence, and explain how a decision was reached without blaming teammates.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Collaborative conflict resolution — Unresolved issue in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.hr.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.hr.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Collaborative conflict resolution — Unresolved issue without reopening the explanation.",
+      "parameters": {
+        "prompt": "A teammate prefers a different design. Best first response?",
+        "options": [
+          "Compare requirements and trade-offs together.",
+          "Insist on my design.",
+          "Ignore their input.",
+          "Ask them to withdraw their design immediately."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.hr.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.hr.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.hr.004",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.conflict_resolution"
+  },
+  "prerequisites": []
+}

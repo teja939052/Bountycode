@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.io.04.v2",
+  "content_version": 1,
+  "skill_id": "coding.input_output",
+  "title": "Format integer types portably",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.io.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Use matching printf formats: %zu for size_t, %ld for long, %lld for long long.",
+      "parameters": {
+        "concept": "Format integer types portably",
+        "description": "Use matching printf formats: %zu for size_t, %ld for long, %lld for long long.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    size_t count=5; long long total=12345678901LL; printf(\"%zu %lld\\n\",count,total);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Format integer types portably.",
+      "parameters": {
+        "prompt": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5 12345",
+          "12345678901 5",
+          "0 5",
+          "5 12345678901"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.io.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Format integer types portably.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.io.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Format integer types portably.",
+      "parameters": {
+        "prompt": "Why not use %d for size_t?",
+        "options": [
+          "size_t is always signed int",
+          "It prints a pointer address",
+          "It always prints a decimal fraction",
+          "A mismatched variadic argument type can have undefined behavior"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.io.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Format integer types portably.",
+      "parameters": {
+        "left": "Use matching printf formats: %zu for size_t, %ld for long, %lld for long long.",
+        "right": "Print the size of an array and a long long sum with correct formats.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Format integer types portably in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Print the size of an array and a long long sum with correct formats."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.io.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    },
+    {
+      "id": "kinetic.c.io.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Format integer types portably without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why not use %d for size_t?",
+        "options": [
+          "size_t is always signed int",
+          "It prints a pointer address",
+          "It always prints a decimal fraction",
+          "A mismatched variadic argument type can have undefined behavior"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.io.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.io.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.io.04",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.input_output"
+  },
+  "prerequisites": []
+}

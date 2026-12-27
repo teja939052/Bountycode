@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.collections.02.v1",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Length and bounds",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.collections.02.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Length counts elements, not the largest index.",
+      "parameters": {
+        "concept": "Length and bounds",
+        "description": "Length counts elements, not the largest index.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "a=[4,7,2]. Length 3, valid indices 0,1,2."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Length and bounds.",
+      "parameters": {
+        "prompt": "Which index is invalid?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.02.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Length and bounds.",
+      "parameters": {
+        "prompt": "a=[4,7,2]. Length 3, valid indices 0,1,2.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.02.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Length and bounds.",
+      "parameters": {
+        "prompt": "How many valid nonnegative indices exist in an empty array?",
+        "options": [
+          "1",
+          "2",
+          "Depends on values",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.02.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Length and bounds.",
+      "parameters": {
+        "left": "Length counts elements, not the largest index.",
+        "right": "Test an index guard against −1,0,n−1,n.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Length and bounds in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test an index guard against −1,0,n−1,n."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.02.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.02.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Length and bounds without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many valid nonnegative indices exist in an empty array?",
+        "options": [
+          "1",
+          "2",
+          "Depends on values",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.02.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.collections.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

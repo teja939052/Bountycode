@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.018.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.mixtures_alligation",
+  "title": "Alligation",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.018.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For two concentrations L<H and target M between them, balance component excess and deficit: amount_low:amount_high=(H−M):(M−L). This is a weighted-average identity.",
+      "parameters": {
+        "concept": "Alligation",
+        "description": "For two concentrations L<H and target M between them, balance component excess and deficit: amount_low:amount_high=(H−M):(M−L). This is a weighted-average identity.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Mix 20% and 50% solutions to obtain 30%. Low:high?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Alligation.",
+      "parameters": {
+        "prompt": "Mix 20% and 50% solutions to obtain 30%. Low:high?",
+        "options": [
+          "1:2",
+          "3:2",
+          "2:1",
+          "1:1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.018.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Alligation.",
+      "parameters": {
+        "prompt": "Mix 20% and 50% solutions to obtain 30%. Low:high?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.018.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Alligation.",
+      "parameters": {
+        "prompt": "Mix ₹40/kg and ₹70/kg goods to get ₹60/kg. Cheaper:dearer?",
+        "options": [
+          "2:1",
+          "3:2",
+          "1:1",
+          "1:2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.018.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Alligation.",
+      "parameters": {
+        "left": "For two concentrations L<H and target M between them, balance component excess and deficit: amount_low:amount_high=(H−M):(M−L). This is a weighted-average identity.",
+        "right": "Use a total mass of 15 kg to calculate both component quantities.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Alligation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a total mass of 15 kg to calculate both component quantities."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.018.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.quant.018.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Alligation without reopening the explanation.",
+      "parameters": {
+        "prompt": "Mix ₹40/kg and ₹70/kg goods to get ₹60/kg. Cheaper:dearer?",
+        "options": [
+          "2:1",
+          "3:2",
+          "1:1",
+          "1:2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.018.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.018",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.mixtures_alligation"
+  },
+  "prerequisites": []
+}

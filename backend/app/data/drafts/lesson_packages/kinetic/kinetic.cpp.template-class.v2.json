@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.template-class.v2",
+  "content_version": 1,
+  "skill_id": "cpp.templates",
+  "title": "Construct a type-parameterized value holder",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.template-class.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A class template describes a family of types.",
+      "parameters": {
+        "concept": "Construct a type-parameterized value holder",
+        "description": "A class template describes a family of types.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\n#include <string>\ntemplate<class T>struct Box{T value;const T& get()const{return value;}};\nint main() {\n    Box<int> b{7};std::cout<<b.get();\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Construct a type-parameterized value holder.",
+      "parameters": {
+        "prompt": "What does Case A print (ignore the final newline)?",
+        "options": [
+          "cat",
+          "0",
+          "1",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.template-class.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Construct a type-parameterized value holder.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.template-class.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Construct a type-parameterized value holder.",
+      "parameters": {
+        "prompt": "Are Box<int> and Box<std::string> the same type?",
+        "options": [
+          "Only with one member",
+          "Only optimized",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.template-class.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Construct a type-parameterized value holder.",
+      "parameters": {
+        "left": "A class template describes a family of types.",
+        "right": "Instantiate Box<double> and inspect its accessor return type.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Construct a type-parameterized value holder in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Instantiate Box<double> and inspect its accessor return type."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.template-class.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    },
+    {
+      "id": "kinetic.cpp.template-class.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Construct a type-parameterized value holder without reopening the explanation.",
+      "parameters": {
+        "prompt": "Are Box<int> and Box<std::string> the same type?",
+        "options": [
+          "Only with one member",
+          "Only optimized",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.template-class.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.template-class"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cpp.template-class",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.templates"
+  },
+  "prerequisites": []
+}

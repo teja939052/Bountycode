@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.extension.034.v3",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.databases",
+  "title": "Owner-dependent entity",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.extension.034.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A weak entity requires owner key plus partial key for identity.",
+      "parameters": {
+        "concept": "Owner-dependent entity",
+        "description": "A weak entity requires owner key plus partial key for identity.",
+        "worked_example": {
+          "title": "Trace database behavior",
+          "problem": "Order line number unique only within its order."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Owner-dependent entity.",
+      "parameters": {
+        "prompt": "Classify line identified by order and line number.",
+        "options": [
+          "composite attribute",
+          "weak entity",
+          "multivalued attribute",
+          "derived attribute"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.034.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Owner-dependent entity.",
+      "parameters": {
+        "prompt": "Order line number unique only within its order.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.034.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Owner-dependent entity.",
+      "parameters": {
+        "prompt": "Which entity lacks independent identity without owner?",
+        "options": [
+          "weak entity",
+          "multivalued attribute",
+          "derived attribute",
+          "composite attribute"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.034.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Owner-dependent entity.",
+      "parameters": {
+        "left": "A weak entity requires owner key plus partial key for identity.",
+        "right": "Construct a minimal relation or transaction schedule demonstrating owner-dependent entity, then explain what changes when a key assumption is removed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Owner-dependent entity in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a minimal relation or transaction schedule demonstrating owner-dependent entity, then explain what changes when a key assumption is removed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.034.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.034.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Owner-dependent entity without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which entity lacks independent identity without owner?",
+        "options": [
+          "weak entity",
+          "multivalued attribute",
+          "derived attribute",
+          "composite attribute"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.034.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.034"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dbms.034",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.databases"
+  },
+  "prerequisites": []
+}

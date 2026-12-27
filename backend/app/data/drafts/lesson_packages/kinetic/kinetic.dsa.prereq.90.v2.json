@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.90.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Explain a complete solution through contract invariant termination and cost",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.90.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state.",
+      "parameters": {
+        "concept": "Explain a complete solution through contract invariant termination and cost",
+        "description": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Trace the positive-count invariant on mixed and all-nonpositive data.",
+          "code": "c=0\nfor v in [-2,0,3,4]:c+=v>0\nprint(c)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Explain a complete solution through contract invariant termination and cost.",
+      "parameters": {
+        "prompt": "Predict the output of \"No positives\".",
+        "options": [
+          "2",
+          "No output",
+          "0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.90.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Explain a complete solution through contract invariant termination and cost.",
+      "parameters": {
+        "prompt": "Trace the positive-count invariant on mixed and all-nonpositive data.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.90.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Explain a complete solution through contract invariant termination and cost.",
+      "parameters": {
+        "prompt": "What is the invariant before processing index i?",
+        "options": [
+          "Count is the sum of all values",
+          "Count equals the number of remaining values",
+          "Count is the maximum seen value",
+          "Count equals the number of positive elements in a[0:i]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.90.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Explain a complete solution through contract invariant termination and cost.",
+      "parameters": {
+        "left": "A complete solution explanation states its contract, maintained invariant, termination argument and resource cost. To count positive values, maintain count of positive values in the processed prefix; advance one index each iteration; when all items are processed the invariant gives the answer. This uses O(n) visits and O(1) auxiliary scalar state.",
+        "right": "Explain the same four proof obligations for counting even numbers, then test empty and singleton inputs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Explain a complete solution through contract invariant termination and cost in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain the same four proof obligations for counting even numbers, then test empty and singleton inputs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.90.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.90.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Explain a complete solution through contract invariant termination and cost without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the invariant before processing index i?",
+        "options": [
+          "Count is the sum of all values",
+          "Count equals the number of remaining values",
+          "Count is the maximum seen value",
+          "Count equals the number of positive elements in a[0:i]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.90.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.90"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.90",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

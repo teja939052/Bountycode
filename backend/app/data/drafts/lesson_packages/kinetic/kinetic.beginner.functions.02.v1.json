@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.functions.02.v1",
+  "content_version": 1,
+  "skill_id": "coding.functions",
+  "title": "Definition and call",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.functions.02.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Defining a function describes its body; calling it executes that body.",
+      "parameters": {
+        "concept": "Definition and call",
+        "description": "Defining a function describes its body; calling it executes that body.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Python: def square(x): return x*x. Later y=square(4)."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Definition and call.",
+      "parameters": {
+        "prompt": "What value is assigned to y?",
+        "options": [
+          "8",
+          "16",
+          "None",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.02.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Definition and call.",
+      "parameters": {
+        "prompt": "Python: def square(x): return x*x. Later y=square(4).",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.02.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Definition and call.",
+      "parameters": {
+        "prompt": "Does defining square necessarily execute its body?",
+        "options": [
+          "Only if x is zero",
+          "Always twice",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.02.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Definition and call.",
+      "parameters": {
+        "left": "Defining a function describes its body; calling it executes that body.",
+        "right": "Define a function computing rectangle area, then call it for two inputs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Definition and call in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Define a function computing rectangle area, then call it for two inputs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.02.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.02.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Definition and call without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does defining square necessarily execute its body?",
+        "options": [
+          "Only if x is zero",
+          "Always twice",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.02.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.functions.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.functions"
+  },
+  "prerequisites": []
+}

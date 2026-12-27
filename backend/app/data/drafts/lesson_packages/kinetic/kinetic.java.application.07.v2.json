@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.07.v2",
+  "content_version": 1,
+  "skill_id": "coding.input_output",
+  "title": "Read tokens and line boundaries with Scanner",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.07.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: nextInt reads a token but leaves its following line separator.",
+      "parameters": {
+        "concept": "Read tokens and line boundaries with Scanner",
+        "description": "nextInt reads a token but leaves its following line separator.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(Scanner s=new Scanner(\"7\\nhello\\n\")){s.nextInt();System.out.println(\"[\"+s.nextLine()+\"]\");}\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Read tokens and line boundaries with Scanner.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "[]",
+          "Compilation fails",
+          "hello",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.07.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Read tokens and line boundaries with Scanner.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.07.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Read tokens and line boundaries with Scanner.",
+      "parameters": {
+        "prompt": "Why can nextLine immediately after nextInt return an empty string?",
+        "options": [
+          "Scanner closes automatically",
+          "nextInt reads the next full line",
+          "nextLine skips all newlines",
+          "The rest of the current line is empty"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.07.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Read tokens and line boundaries with Scanner.",
+      "parameters": {
+        "left": "nextInt reads a token but leaves its following line separator.",
+        "right": "Read an age followed by a full name containing spaces.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Read tokens and line boundaries with Scanner in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Read an age followed by a full name containing spaces."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.07.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    },
+    {
+      "id": "kinetic.java.application.07.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Read tokens and line boundaries with Scanner without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can nextLine immediately after nextInt return an empty string?",
+        "options": [
+          "Scanner closes automatically",
+          "nextInt reads the next full line",
+          "nextLine skips all newlines",
+          "The rest of the current line is empty"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.07.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.07",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.input_output"
+  },
+  "prerequisites": []
+}

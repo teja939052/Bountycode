@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.branching.01.v1",
+  "content_version": 1,
+  "skill_id": "coding.conditions",
+  "title": "Single if",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.beginner.branching.01.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A single if executes an action only when its condition is true.",
+      "parameters": {
+        "concept": "Single if",
+        "description": "A single if executes an action only when its condition is true.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "balance=80; if balance>=100: balance=balance-100. Then report balance."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Single if.",
+      "parameters": {
+        "prompt": "For balance=150, what remains after this rule?",
+        "options": [
+          "150",
+          "50",
+          "100",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.01.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Single if.",
+      "parameters": {
+        "prompt": "balance=80; if balance>=100: balance=balance-100. Then report balance.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.01.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Single if.",
+      "parameters": {
+        "prompt": "For balance=99, what remains?",
+        "options": [
+          "99",
+          "-1",
+          "100",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.01.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Single if.",
+      "parameters": {
+        "left": "A single if executes an action only when its condition is true.",
+        "right": "Write a condition that applies a discount only to qualifying totals.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Single if in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a condition that applies a discount only to qualifying totals."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.01.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.01.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Single if without reopening the explanation.",
+      "parameters": {
+        "prompt": "For balance=99, what remains?",
+        "options": [
+          "99",
+          "-1",
+          "100",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.01.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.branching.01",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.conditions"
+  },
+  "prerequisites": []
+}

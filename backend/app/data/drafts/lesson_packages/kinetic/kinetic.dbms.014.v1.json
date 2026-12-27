@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.014.v1",
+  "content_version": 1,
+  "skill_id": "sql.acid_transactions",
+  "title": "Dirty reads",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.014.v1.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A dirty read occurs when a transaction observes another transaction's uncommitted changes.",
+      "parameters": {
+        "concept": "Dirty reads",
+        "description": "A dirty read occurs when a transaction observes another transaction's uncommitted changes.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "T1 changes balance 100→70 without commit. T2 reads 70. T1 rolls back."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Dirty reads.",
+      "parameters": {
+        "prompt": "Which value never became committed?",
+        "options": [
+          "Both",
+          "Neither",
+          "100",
+          "70"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.014.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Dirty reads.",
+      "parameters": {
+        "prompt": "T1 changes balance 100→70 without commit. T2 reads 70. T1 rolls back.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.014.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Dirty reads.",
+      "parameters": {
+        "prompt": "Which scenario is specifically a dirty read?",
+        "options": [
+          "Read a row twice after commit",
+          "Read own writes",
+          "Read after writer commits",
+          "Read another transaction's uncommitted write"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.014.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Dirty reads.",
+      "parameters": {
+        "left": "A dirty read occurs when a transaction observes another transaction's uncommitted changes.",
+        "right": "Contrast dirty reads with nonrepeatable reads; PostgreSQL Read Uncommitted behaves as Read Committed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Dirty reads in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Contrast dirty reads with nonrepeatable reads; PostgreSQL Read Uncommitted behaves as Read Committed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.014.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    },
+    {
+      "id": "kinetic.dbms.014.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Dirty reads without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which scenario is specifically a dirty read?",
+        "options": [
+          "Read a row twice after commit",
+          "Read own writes",
+          "Read after writer commits",
+          "Read another transaction's uncommitted write"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.014.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.014"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dbms.014",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.acid_transactions"
+  },
+  "prerequisites": []
+}

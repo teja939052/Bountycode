@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.13.v2",
+  "content_version": 1,
+  "skill_id": "dsa.frequency_counting",
+  "title": "Build a frequency table with HashMap",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.13.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A frequency map associates each value with its count.",
+      "parameters": {
+        "concept": "Build a frequency table with HashMap",
+        "description": "A frequency map associates each value with its count.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic Map<Integer,Integer> freq(int[] a){Map<Integer,Integer> m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);return m;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(freq(new int[]{2,2,3}).get(2));\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Build a frequency table with HashMap.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "0",
+          "2",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.13.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Build a frequency table with HashMap.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.13.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Build a frequency table with HashMap.",
+      "parameters": {
+        "prompt": "How do you get zero for an absent key without inserting it?",
+        "options": [
+          "put(key,0)",
+          "getOrDefault(key,0)",
+          "remove(key)",
+          "get(key) then unbox without checking"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.13.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Build a frequency table with HashMap.",
+      "parameters": {
+        "left": "A frequency map associates each value with its count.",
+        "right": "Find the number of occurrences of a query ID across a log.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Build a frequency table with HashMap in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find the number of occurrences of a query ID across a log."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.13.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.13.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Build a frequency table with HashMap without reopening the explanation.",
+      "parameters": {
+        "prompt": "How do you get zero for an absent key without inserting it?",
+        "options": [
+          "put(key,0)",
+          "getOrDefault(key,0)",
+          "remove(key)",
+          "get(key) then unbox without checking"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.13.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.13",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.frequency_counting"
+  },
+  "prerequisites": []
+}

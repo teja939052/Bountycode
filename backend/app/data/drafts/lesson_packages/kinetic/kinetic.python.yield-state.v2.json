@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.yield-state.v2",
+  "content_version": 1,
+  "skill_id": "python.generators",
+  "title": "Resume local state after yield",
+  "estimated_minutes": 11,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.python.yield-state.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A generator function pauses at yield and resumes on the next request.",
+      "parameters": {
+        "concept": "Resume local state after yield",
+        "description": "A generator function pauses at yield and resumes on the next request.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "def count(n):\n    for i in range(n):\n        yield i*2\ng = count(3)\nprint(list(g))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Resume local state after yield.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "[0, 2, 4]",
+          "[]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.yield-state.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Resume local state after yield.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.yield-state.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Resume local state after yield.",
+      "parameters": {
+        "prompt": "Does calling count(3) return a list?",
+        "options": [
+          "None",
+          "Yes",
+          "No, a generator",
+          "An int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.yield-state.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Resume local state after yield.",
+      "parameters": {
+        "left": "A generator function pauses at yield and resumes on the next request.",
+        "right": "Generate a bounded Fibonacci sequence and trace successive next calls.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Resume local state after yield in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Generate a bounded Fibonacci sequence and trace successive next calls."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.yield-state.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    },
+    {
+      "id": "kinetic.python.yield-state.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Resume local state after yield without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does calling count(3) return a list?",
+        "options": [
+          "None",
+          "Yes",
+          "No, a generator",
+          "An int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.yield-state.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.yield-state"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.yield-state",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.generators"
+  },
+  "prerequisites": []
+}

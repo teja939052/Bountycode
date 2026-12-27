@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.002.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.series",
+  "title": "Letter series",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.002.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Map A..Z to 1..26, examine changes and wrap only if a cyclic alphabet is stated. Translate the result back into a letter.",
+      "parameters": {
+        "concept": "Letter series",
+        "description": "Map A..Z to 1..26, examine changes and wrap only if a cyclic alphabet is stated. Translate the result back into a letter.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "B, E, I, N, ?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Letter series.",
+      "parameters": {
+        "prompt": "B, E, I, N, ?",
+        "options": [
+          "S",
+          "U",
+          "T",
+          "R"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.002.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Letter series.",
+      "parameters": {
+        "prompt": "B, E, I, N, ?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.002.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Letter series.",
+      "parameters": {
+        "prompt": "Z, W, T, Q, ?",
+        "options": [
+          "M",
+          "O",
+          "P",
+          "N"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.002.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Letter series.",
+      "parameters": {
+        "left": "Map A..Z to 1..26, examine changes and wrap only if a cyclic alphabet is stated. Translate the result back into a letter.",
+        "right": "Design a two-letter alternating series without an ambiguous wrap rule.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Letter series in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design a two-letter alternating series without an ambiguous wrap rule."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.002.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.002.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Letter series without reopening the explanation.",
+      "parameters": {
+        "prompt": "Z, W, T, Q, ?",
+        "options": [
+          "M",
+          "O",
+          "P",
+          "N"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.002.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.002",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.series"
+  },
+  "prerequisites": []
+}

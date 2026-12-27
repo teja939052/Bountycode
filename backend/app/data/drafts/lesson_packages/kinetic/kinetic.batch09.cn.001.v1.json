@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.cn.001.v1",
+  "content_version": 1,
+  "skill_id": "networking.dns",
+  "title": "DNS name resolution — Cache",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.cn.001.v1.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: DNS resolves names to records. A cached answer may remain usable until its TTL expires; a name can have multiple records.",
+      "parameters": {
+        "concept": "DNS name resolution — Cache",
+        "description": "DNS resolves names to records. A cached answer may remain usable until its TTL expires; a name can have multiple records.",
+        "worked_example": {
+          "title": "Cache",
+          "problem": "A cached A record has 20 seconds of TTL remaining. Can it normally be reused now?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for DNS name resolution — Cache.",
+      "parameters": {
+        "prompt": "A cached A record has 20 seconds of TTL remaining. Can it normally be reused now?",
+        "options": [
+          "No",
+          "Only if port 443 is closed",
+          "Yes",
+          "Only after expiry"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.001.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using DNS name resolution — Cache.",
+      "parameters": {
+        "prompt": "A cached A record has 20 seconds of TTL remaining. Can it normally be reused now?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.001.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in DNS name resolution — Cache.",
+      "parameters": {
+        "prompt": "Which record commonly maps a name to IPv4?",
+        "options": [
+          "MX",
+          "TXT",
+          "AAAA",
+          "A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.001.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for DNS name resolution — Cache.",
+      "parameters": {
+        "left": "DNS resolves names to records. A cached answer may remain usable until its TTL expires; a name can have multiple records.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply DNS name resolution — Cache in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.001.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.001.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for DNS name resolution — Cache without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which record commonly maps a name to IPv4?",
+        "options": [
+          "MX",
+          "TXT",
+          "AAAA",
+          "A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.001.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.cn.001",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.dns"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.input-output.09.v1",
+  "content_version": 1,
+  "skill_id": "coding.error_handling",
+  "title": "Input validation",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.input-output.09.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Input validation checks whether data satisfies a contract before using it.",
+      "parameters": {
+        "concept": "Input validation",
+        "description": "Input validation checks whether data satisfies a contract before using it.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A score must be an integer from 0 to 100. Input 105 parses correctly but violates the allowed range."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Input validation.",
+      "parameters": {
+        "prompt": "Which score is invalid under this contract?",
+        "options": [
+          "0",
+          "100",
+          "55",
+          "105"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.09.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Input validation.",
+      "parameters": {
+        "prompt": "A score must be an integer from 0 to 100. Input 105 parses correctly but violates the allowed range.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.09.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Input validation.",
+      "parameters": {
+        "prompt": "Which Python condition identifies a valid numeric score?",
+        "options": [
+          "0<=score<=100",
+          "score<0 and score>100",
+          "score!=100",
+          "score>=0 or score<=100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.09.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Input validation.",
+      "parameters": {
+        "left": "Input validation checks whether data satisfies a contract before using it.",
+        "right": "Validate the denominator before calculating a ratio.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Input validation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Validate the denominator before calculating a ratio."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.09.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.09.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Input validation without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which Python condition identifies a valid numeric score?",
+        "options": [
+          "0<=score<=100",
+          "score<0 and score>100",
+          "score!=100",
+          "score>=0 or score<=100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.09.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.input-output.09",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.error_handling"
+  },
+  "prerequisites": []
+}

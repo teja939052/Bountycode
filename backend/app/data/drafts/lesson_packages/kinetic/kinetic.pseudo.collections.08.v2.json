@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.collections.08.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.nested_iteration",
+  "title": "Row-column matrix trace",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.collections.08.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A rectangular matrix has separate row and column coordinates.",
+      "parameters": {
+        "concept": "Row-column matrix trace",
+        "description": "A rectangular matrix has separate row and column coordinates.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "M←[[2,4,6],[1,3,5]]; FOR r←0 TO 1: FOR c←0 TO 2: PRINT M[r][c]"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Row-column matrix trace.",
+      "parameters": {
+        "prompt": "With columns outer and rows inner, output?",
+        "options": [
+          "6,5,4,3,2,1",
+          "2,4,6,1,3,5",
+          "2,1,4,3,6,5",
+          "1,2,3,4,5,6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.08.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Row-column matrix trace.",
+      "parameters": {
+        "prompt": "M←[[2,4,6],[1,3,5]]; FOR r←0 TO 1: FOR c←0 TO 2: PRINT M[r][c]",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.08.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Row-column matrix trace.",
+      "parameters": {
+        "prompt": "What value is at M[1][2]?",
+        "options": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.08.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Row-column matrix trace.",
+      "parameters": {
+        "left": "A rectangular matrix has separate row and column coordinates.",
+        "right": "Draw the trace coordinates for a nonsquare 3×2 matrix traversed column-first.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Row-column matrix trace in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw the trace coordinates for a nonsquare 3×2 matrix traversed column-first."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.08.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.08.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Row-column matrix trace without reopening the explanation.",
+      "parameters": {
+        "prompt": "What value is at M[1][2]?",
+        "options": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.08.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.collections.08",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.nested_iteration"
+  },
+  "prerequisites": []
+}

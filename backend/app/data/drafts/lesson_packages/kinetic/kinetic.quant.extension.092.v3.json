@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.092.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry_mensuration",
+  "title": "Pythagorean diagonal of a rectangle",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.092.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A rectangle's diagonal is the hypotenuse of a right triangle with its sides as legs.",
+      "parameters": {
+        "concept": "Pythagorean diagonal of a rectangle",
+        "description": "A rectangle's diagonal is the hypotenuse of a right triangle with its sides as legs.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Find the diagonal in cm of a rectangle 6×8 cm."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pythagorean diagonal of a rectangle.",
+      "parameters": {
+        "prompt": "Find the diagonal in cm of a rectangle 9×12 cm.",
+        "options": [
+          "14",
+          "30",
+          "15",
+          "16"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.092.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Pythagorean diagonal of a rectangle.",
+      "parameters": {
+        "prompt": "Find the diagonal in cm of a rectangle 6×8 cm.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.092.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pythagorean diagonal of a rectangle.",
+      "parameters": {
+        "prompt": "Find the diagonal in cm of a rectangle 12×16 cm.",
+        "options": [
+          "40",
+          "20",
+          "21",
+          "19"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.092.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pythagorean diagonal of a rectangle.",
+      "parameters": {
+        "left": "A rectangle's diagonal is the hypotenuse of a right triangle with its sides as legs.",
+        "right": "Find a missing side when the diagonal is known.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Pythagorean diagonal of a rectangle in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find a missing side when the diagonal is known."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.092.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.092.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pythagorean diagonal of a rectangle without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find the diagonal in cm of a rectangle 12×16 cm.",
+        "options": [
+          "40",
+          "20",
+          "21",
+          "19"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.092.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.092"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.092",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.geometry_mensuration"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.shared-predicate-design.01.v3",
+  "content_version": 1,
+  "skill_id": "coding.booleans",
+  "title": "Exclusive condition with booleans",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
+      "parameters": {
+        "concept": "Exclusive condition with booleans",
+        "description": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
+        "worked_example": {
+          "title": "Trace the programming behavior",
+          "problem": "Predict the output and explain the rule for this concrete example.",
+          "code": "print(int(True != True))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Exclusive condition with booleans.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(True != False))",
+        "options": [
+          "0",
+          "No output",
+          "Runtime error",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-predicate-design.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Exclusive condition with booleans.",
+      "parameters": {
+        "prompt": "Predict the output and explain the rule for this concrete example.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-predicate-design.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Exclusive condition with booleans.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(False != False))",
+        "options": [
+          "No output",
+          "Runtime error",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-predicate-design.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Exclusive condition with booleans.",
+      "parameters": {
+        "left": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
+        "right": "Modify one input in the worked example for exclusive condition with booleans, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Exclusive condition with booleans in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify one input in the worked example for exclusive condition with booleans, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-predicate-design.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-predicate-design.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Exclusive condition with booleans without reopening the explanation.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(False != False))",
+        "options": [
+          "No output",
+          "Runtime error",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-predicate-design.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-predicate-design.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.shared-predicate-design.01",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.booleans"
+  },
+  "prerequisites": []
+}

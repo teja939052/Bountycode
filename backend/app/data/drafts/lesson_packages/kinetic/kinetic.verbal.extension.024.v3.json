@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.024.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Simple present versus present continuous",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.024.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Simple present describes routines; present continuous describes an ongoing event.",
+      "parameters": {
+        "concept": "Simple present versus present continuous",
+        "description": "Simple present describes routines; present continuous describes an ongoing event.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "She ___ to college every day."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Simple present versus present continuous.",
+      "parameters": {
+        "prompt": "Look: she ___ toward us now.",
+        "options": [
+          "walks",
+          "is walking",
+          "walked",
+          "will walk"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.024.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Simple present versus present continuous.",
+      "parameters": {
+        "prompt": "She ___ to college every day.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.024.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Simple present versus present continuous.",
+      "parameters": {
+        "prompt": "On weekdays she ___ to work.",
+        "options": [
+          "is walking",
+          "walked",
+          "will walk",
+          "walks"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.024.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Simple present versus present continuous.",
+      "parameters": {
+        "left": "Simple present describes routines; present continuous describes an ongoing event.",
+        "right": "Create a new sentence or short passage demonstrating simple present versus present continuous. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Simple present versus present continuous in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating simple present versus present continuous. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.024.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.024.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Simple present versus present continuous without reopening the explanation.",
+      "parameters": {
+        "prompt": "On weekdays she ___ to work.",
+        "options": [
+          "is walking",
+          "walked",
+          "will walk",
+          "walks"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.024.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.024"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.024",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

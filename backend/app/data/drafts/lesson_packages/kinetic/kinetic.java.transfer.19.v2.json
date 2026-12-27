@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.19.v2",
+  "content_version": 1,
+  "skill_id": "java.collections_framework",
+  "title": "Use an access-order LinkedHashMap cache",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.19.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Access-order LinkedHashMap moves accessed entries toward the most-recent end.",
+      "parameters": {
+        "concept": "Use an access-order LinkedHashMap cache",
+        "description": "Access-order LinkedHashMap moves accessed entries toward the most-recent end.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Cache extends LinkedHashMap<Integer,String>{Cache(){super(4,.75f,true);}protected boolean removeEldestEntry(Map.Entry<Integer,String> e){return size()>2;}}\npublic static void main(String[] args) throws Exception {\nCache c=new Cache();c.put(1,\"a\");c.put(2,\"b\");c.get(1);c.put(3,\"c\");System.out.println(c.keySet());\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Use an access-order LinkedHashMap cache.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "[1, 3]",
+          "Compilation fails",
+          "[2, 3]",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.19.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Use an access-order LinkedHashMap cache.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.19.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Use an access-order LinkedHashMap cache.",
+      "parameters": {
+        "prompt": "Which entry is evicted in an access-order LRU cache?",
+        "options": [
+          "Highest numeric key",
+          "Most recently accessed",
+          "Random key",
+          "Least recently accessed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.19.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Use an access-order LinkedHashMap cache.",
+      "parameters": {
+        "left": "Access-order LinkedHashMap moves accessed entries toward the most-recent end.",
+        "right": "Trace a capacity-two cache with reads and writes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Use an access-order LinkedHashMap cache in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a capacity-two cache with reads and writes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.19.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.19.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Use an access-order LinkedHashMap cache without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which entry is evicted in an access-order LRU cache?",
+        "options": [
+          "Highest numeric key",
+          "Most recently accessed",
+          "Random key",
+          "Least recently accessed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.19.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.19"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.19",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.collections_framework"
+  },
+  "prerequisites": []
+}

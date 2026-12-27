@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.010.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Simple interest",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.010.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Simple interest accumulates only on the original principal. If rate is annual and time in years, interest=P×r×t/100; total amount includes principal.",
+      "parameters": {
+        "concept": "Simple interest",
+        "description": "Simple interest accumulates only on the original principal. If rate is annual and time in years, interest=P×r×t/100; total amount includes principal.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "₹5000 at 8% simple annual interest for 3 years: interest?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Simple interest.",
+      "parameters": {
+        "prompt": "₹5000 at 8% simple annual interest for 3 years: interest?",
+        "options": [
+          "400",
+          "6200",
+          "1200",
+          "800"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.010.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Simple interest.",
+      "parameters": {
+        "prompt": "₹5000 at 8% simple annual interest for 3 years: interest?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.010.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Simple interest.",
+      "parameters": {
+        "prompt": "₹6000 at 10% for six months: total amount?",
+        "options": [
+          "300",
+          "6600",
+          "9000",
+          "6300"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.010.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Simple interest.",
+      "parameters": {
+        "left": "Simple interest accumulates only on the original principal. If rate is annual and time in years, interest=P×r×t/100; total amount includes principal.",
+        "right": "Derive annual interest rate from known principal, interest and time.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Simple interest in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive annual interest rate from known principal, interest and time."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.010.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    },
+    {
+      "id": "kinetic.quant.010.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Simple interest without reopening the explanation.",
+      "parameters": {
+        "prompt": "₹6000 at 10% for six months: total amount?",
+        "options": [
+          "300",
+          "6600",
+          "9000",
+          "6300"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.010.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.010",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.simple_interest"
+  },
+  "prerequisites": []
+}

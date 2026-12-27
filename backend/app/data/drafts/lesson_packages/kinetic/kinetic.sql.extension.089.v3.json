@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.089.v3",
+  "content_version": 1,
+  "skill_id": "sql.queries",
+  "title": "Window running total",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.089.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A window aggregate retains input rows; specify partition, order and frame.",
+      "parameters": {
+        "concept": "Window running total",
+        "description": "A window aggregate retains input rows; specify partition, order and frame.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "SUM(amount) OVER(PARTITION BY customer ORDER BY id ROWS UNBOUNDED PRECEDING) gives running totals."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Window running total.",
+      "parameters": {
+        "prompt": "Show cumulative amount per customer per order. Which SQL construct or behavior fits?",
+        "options": [
+          "DENSE_RANK",
+          "ROW_NUMBER",
+          "SUM OVER",
+          "RANK"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.089.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Window running total.",
+      "parameters": {
+        "prompt": "SUM(amount) OVER(PARTITION BY customer ORDER BY id ROWS UNBOUNDED PRECEDING) gives running totals.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.089.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Window running total.",
+      "parameters": {
+        "prompt": "Keep every row with cumulative value in time order. Which SQL construct or behavior fits?",
+        "options": [
+          "ROW_NUMBER",
+          "SUM OVER",
+          "RANK",
+          "DENSE_RANK"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.089.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Window running total.",
+      "parameters": {
+        "left": "A window aggregate retains input rows; specify partition, order and frame.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating window running total, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Window running total in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating window running total, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.089.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.089.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Window running total without reopening the explanation.",
+      "parameters": {
+        "prompt": "Keep every row with cumulative value in time order. Which SQL construct or behavior fits?",
+        "options": [
+          "ROW_NUMBER",
+          "SUM OVER",
+          "RANK",
+          "DENSE_RANK"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.089.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.089"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.089",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.queries"
+  },
+  "prerequisites": []
+}

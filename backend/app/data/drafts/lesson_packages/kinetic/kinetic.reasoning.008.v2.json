@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.008.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.ordering_ranking",
+  "title": "Ranking",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.008.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a unique linear ranking, total count = rank from top + rank from bottom − 1. Subtract one because the same person is counted from both ends.",
+      "parameters": {
+        "concept": "Ranking",
+        "description": "For a unique linear ranking, total count = rank from top + rank from bottom − 1. Subtract one because the same person is counted from both ends.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A is 8th from top and 13th from bottom. Total?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Ranking.",
+      "parameters": {
+        "prompt": "A is 8th from top and 13th from bottom. Total?",
+        "options": [
+          "20",
+          "21",
+          "19",
+          "22"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.008.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Ranking.",
+      "parameters": {
+        "prompt": "A is 8th from top and 13th from bottom. Total?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.008.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Ranking.",
+      "parameters": {
+        "prompt": "In a line of 35, B is 12th from the front. Rank from rear?",
+        "options": [
+          "23",
+          "24",
+          "22",
+          "25"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.008.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Ranking.",
+      "parameters": {
+        "left": "For a unique linear ranking, total count = rank from top + rank from bottom − 1. Subtract one because the same person is counted from both ends.",
+        "right": "Solve a rank exchange problem by writing positions explicitly.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Ranking in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Solve a rank exchange problem by writing positions explicitly."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.008.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.008.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Ranking without reopening the explanation.",
+      "parameters": {
+        "prompt": "In a line of 35, B is 12th from the front. Rank from rear?",
+        "options": [
+          "23",
+          "24",
+          "22",
+          "25"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.008.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.008"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.008",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.ordering_ranking"
+  },
+  "prerequisites": []
+}

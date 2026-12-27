@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.20.v5",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Find the missing value in a sorted consecutive sequence",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A sorted sequence contains distinct values from start through start+n with one missing. Before the missing position a[i]=start+i; afterwards a[i]>start+i. Search for the first mismatch, using n as the missing-at-end sentinel.",
+      "parameters": {
+        "concept": "Find the missing value in a sorted consecutive sequence",
+        "description": "A sorted sequence contains distinct values from start through start+n with one missing. Before the missing position a[i]=start+i; afterwards a[i]>start+i. Search for the first mismatch, using n as the missing-at-end sentinel.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A sorted sequence contains distinct values from start through start+n with one missing. Before the missing position a[i]=start+i; afterwards a[i]>start+i. Search for the first mismatch, using n as the missing-at-end sentinel.",
+          "code": "a=[10,11,13,14]\nstart=10\nlo,hi=0,len(a)\nwhile lo<hi:\n    m=lo+(hi-lo)//2\n    if a[m]==start+m: lo=m+1\n    else: hi=m\nprint(start+lo)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Find the missing value in a sorted consecutive sequence.",
+      "parameters": {
+        "prompt": "Predict the exact output for Consecutive values starting at 5, observed [6,7,8].",
+        "options": [
+          "5",
+          "12",
+          "6",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.20.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Find the missing value in a sorted consecutive sequence.",
+      "parameters": {
+        "prompt": "A sorted sequence contains distinct values from start through start+n with one missing. Before the missing position a[i]=start+i; afterwards a[i]>start+i. Search for the first mismatch, using n as the missing-at-end sentinel.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.20.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Find the missing value in a sorted consecutive sequence.",
+      "parameters": {
+        "prompt": "Why does the mismatch predicate remain true after the missing position?",
+        "options": [
+          "The input values become decreasing",
+          "The missing value occurs twice",
+          "A mismatch forces the array to become unsorted",
+          "All subsequent distinct values are shifted one place higher than expected"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.20.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Find the missing value in a sorted consecutive sequence.",
+      "parameters": {
+        "left": "A sorted sequence contains distinct values from start through start+n with one missing. Before the missing position a[i]=start+i; afterwards a[i]>start+i. Search for the first mismatch, using n as the missing-at-end sentinel.",
+        "right": "Test when the missing value is the last expected value and when the input contains just one element.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Find the missing value in a sorted consecutive sequence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test when the missing value is the last expected value and when the input contains just one element."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.20.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.20.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Find the missing value in a sorted consecutive sequence without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why does the mismatch predicate remain true after the missing position?",
+        "options": [
+          "The input values become decreasing",
+          "The missing value occurs twice",
+          "A mismatch forces the array to become unsorted",
+          "All subsequent distinct values are shifted one place higher than expected"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.20.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.20"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.20",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.measure.07.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.complexity_awareness",
+  "title": "Recognize exponential branching",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.measure.07.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Exponential branching occurs when many independent choices combine.",
+      "parameters": {
+        "concept": "Recognize exponential branching",
+        "description": "Exponential branching occurs when many independent choices combine.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Three positions each have two choices. The subset tree has eight leaves."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recognize exponential branching.",
+      "parameters": {
+        "prompt": "Subsets of four distinct positions?",
+        "options": [
+          "24",
+          "4",
+          "8",
+          "16"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.07.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Recognize exponential branching.",
+      "parameters": {
+        "prompt": "Three positions each have two choices. The subset tree has eight leaves.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.07.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recognize exponential branching.",
+      "parameters": {
+        "prompt": "If all subsets must be output explicitly, can the number of outputs be polynomial in n?",
+        "options": [
+          "Always",
+          "No",
+          "Only when n is odd",
+          "Only for sorted input"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.07.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recognize exponential branching.",
+      "parameters": {
+        "left": "Exponential branching occurs when many independent choices combine.",
+        "right": "Draw a decision tree for choosing or skipping four positions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Recognize exponential branching in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw a decision tree for choosing or skipping four positions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.07.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.07.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recognize exponential branching without reopening the explanation.",
+      "parameters": {
+        "prompt": "If all subsets must be output explicitly, can the number of outputs be polynomial in n?",
+        "options": [
+          "Always",
+          "No",
+          "Only when n is odd",
+          "Only for sorted input"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.07.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.measure.07",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.complexity_awareness"
+  },
+  "prerequisites": []
+}

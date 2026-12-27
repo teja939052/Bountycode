@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.10.v2",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Reason about amortized capacity growth",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A dynamic array keeps a logical size and a buffer capacity.",
+      "parameters": {
+        "concept": "Reason about amortized capacity growth",
+        "description": "A dynamic array keeps a logical size and a buffer capacity.",
+        "worked_example": {
+          "title": "Explore the operation, then implement it",
+          "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+          "code": "a=[]\nfor i in range(4): a.append(i)\nprint(len(a),a[-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reason about amortized capacity growth.",
+      "parameters": {
+        "prompt": "What is the output of the \"Append five values\" example?",
+        "options": [
+          "4 3",
+          "No output",
+          "5 4",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Reason about amortized capacity growth.",
+      "parameters": {
+        "prompt": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reason about amortized capacity growth.",
+      "parameters": {
+        "prompt": "Why can append be amortized O(1)?",
+        "options": [
+          "No resize ever copies",
+          "Every append is worst-case constant",
+          "All dynamic arrays are linked lists",
+          "Geometrically spaced growth distributes copying cost"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reason about amortized capacity growth.",
+      "parameters": {
+        "left": "A dynamic array keeps a logical size and a buffer capacity.",
+        "right": "Append nine values and trace the explicit C doubling policy separately from the library-backed versions. Explain why their observed capacity values need not match.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Reason about amortized capacity growth in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Append nine values and trace the explicit C doubling policy separately from the library-backed versions. Explain why their observed capacity values need not match."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reason about amortized capacity growth without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can append be amortized O(1)?",
+        "options": [
+          "No resize ever copies",
+          "Every append is worst-case constant",
+          "All dynamic arrays are linked lists",
+          "Geometrically spaced growth distributes copying cost"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

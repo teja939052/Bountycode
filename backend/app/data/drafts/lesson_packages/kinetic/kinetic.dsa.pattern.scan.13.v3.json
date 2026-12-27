@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.13.v3",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Spiral boundary traversal",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips.",
+      "parameters": {
+        "concept": "Spiral boundary traversal",
+        "description": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,3,4,5,6]\nn=len(a)\nt,b,l,r=0,n//3-1,0,3-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*3+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*3+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*3+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*3+l])\n        l+=1\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Spiral boundary traversal.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Single column\".",
+        "options": [
+          "1 2 3 6 5 4",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.13.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Spiral boundary traversal.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.13.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Spiral boundary traversal.",
+      "parameters": {
+        "prompt": "Why recheck bounds after each side?",
+        "options": [
+          "Values are always unique",
+          "Spiral requires sorted cells",
+          "A remaining strip may already have been consumed",
+          "Every matrix has four rows"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.13.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Spiral boundary traversal.",
+      "parameters": {
+        "left": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips.",
+        "right": "Trace 3×3 and 1×5 matrices; compare multiset and output length.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Spiral boundary traversal in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace 3×3 and 1×5 matrices; compare multiset and output length."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.13.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.13.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Spiral boundary traversal without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why recheck bounds after each side?",
+        "options": [
+          "Values are always unique",
+          "Spiral requires sorted cells",
+          "A remaining strip may already have been consumed",
+          "Every matrix has four rows"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.13.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.100.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.analytical_reasoning",
+  "title": "Strengthen or weaken a causal claim",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.100.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Relevant comparison evidence tests alternatives to a causal hypothesis.",
+      "parameters": {
+        "concept": "Strengthen or weaken a causal claim",
+        "description": "Relevant comparison evidence tests alternatives to a causal hypothesis.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Randomized practice group improves more than control. Claim practice helps?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Strengthen or weaken a causal claim.",
+      "parameters": {
+        "prompt": "Both groups improve equally despite only one practising. Claim practice adds improvement?",
+        "options": [
+          "Irrelevant",
+          "Proves every case",
+          "Strengthens",
+          "Weakens"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.100.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Strengthen or weaken a causal claim.",
+      "parameters": {
+        "prompt": "Randomized practice group improves more than control. Claim practice helps?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.100.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Strengthen or weaken a causal claim.",
+      "parameters": {
+        "prompt": "Classroom walls are blue. Claim practice raises scores?",
+        "options": [
+          "Proves every case",
+          "Strengthens",
+          "Weakens",
+          "Irrelevant"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.100.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Strengthen or weaken a causal claim.",
+      "parameters": {
+        "left": "Relevant comparison evidence tests alternatives to a causal hypothesis.",
+        "right": "Construct a new instance of strengthen or weaken a causal claim, solve it under explicit assumptions, and justify why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Strengthen or weaken a causal claim in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new instance of strengthen or weaken a causal claim, solve it under explicit assumptions, and justify why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.100.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.100.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Strengthen or weaken a causal claim without reopening the explanation.",
+      "parameters": {
+        "prompt": "Classroom walls are blue. Claim practice raises scores?",
+        "options": [
+          "Proves every case",
+          "Strengthens",
+          "Weakens",
+          "Irrelevant"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.100.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.100"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.100",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.analytical_reasoning"
+  },
+  "prerequisites": []
+}

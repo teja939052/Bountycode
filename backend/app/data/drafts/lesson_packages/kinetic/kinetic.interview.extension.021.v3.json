@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.extension.021.v3",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.star_method",
+  "title": "Personal responsibility",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.extension.021.v3.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Identify your specific assigned responsibility, separate from the team's overall work.",
+      "parameters": {
+        "concept": "Personal responsibility",
+        "description": "Identify your specific assigned responsibility, separate from the team's overall work.",
+        "worked_example": {
+          "title": "Analyze an interview response",
+          "problem": "I owned data import and its Friday deadline."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Personal responsibility.",
+      "parameters": {
+        "prompt": "Which STAR element identifies your individual responsibility?",
+        "options": [
+          "Action",
+          "Result",
+          "Task",
+          "Situation"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.021.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Personal responsibility.",
+      "parameters": {
+        "prompt": "I owned data import and its Friday deadline.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.021.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Personal responsibility.",
+      "parameters": {
+        "prompt": "Where should the candidate specify what they were accountable for?",
+        "options": [
+          "Result",
+          "Task",
+          "Situation",
+          "Action"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.021.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Personal responsibility.",
+      "parameters": {
+        "left": "Identify your specific assigned responsibility, separate from the team's overall work.",
+        "right": "Give a 60–90 second spoken or written response demonstrating personal responsibility. Use a real example or label it hypothetical; distinguish your action, evidence and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Personal responsibility in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Give a 60–90 second spoken or written response demonstrating personal responsibility. Use a real example or label it hypothetical; distinguish your action, evidence and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.021.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.021.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Personal responsibility without reopening the explanation.",
+      "parameters": {
+        "prompt": "Where should the candidate specify what they were accountable for?",
+        "options": [
+          "Result",
+          "Task",
+          "Situation",
+          "Action"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.021.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.interview.021",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.star_method"
+  },
+  "prerequisites": []
+}

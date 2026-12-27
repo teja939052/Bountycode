@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.004.v2",
+  "content_version": 1,
+  "skill_id": "c.type_casting_c",
+  "title": "Types and ranges",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.004.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: C integer widths vary by implementation; limits.h gives actual ranges.",
+      "parameters": {
+        "concept": "Types and ranges",
+        "description": "C integer widths vary by implementation; limits.h gives actual ranges.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nint main(void) {\n    unsigned char x=200; printf(\"%u\\n\",(unsigned)x);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Types and ranges.",
+      "parameters": {
+        "prompt": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "0",
+          "255",
+          "200",
+          "-56"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.004.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Types and ranges.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.004.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Types and ranges.",
+      "parameters": {
+        "prompt": "How should a portable program discover the maximum value of int?",
+        "options": [
+          "Use CHAR_MAX for every type",
+          "Assume 2147483647",
+          "Use INT_MAX from limits.h",
+          "Use sizeof(int) as the maximum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.004.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Types and ranges.",
+      "parameters": {
+        "left": "C integer widths vary by implementation; limits.h gives actual ranges.",
+        "right": "Print INT_MIN, INT_MAX, UCHAR_MAX and CHAR_BIT on your compiler; explain why they are not universal fixed constants.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Types and ranges in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Print INT_MIN, INT_MAX, UCHAR_MAX and CHAR_BIT on your compiler; explain why they are not universal fixed constants."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.004.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    },
+    {
+      "id": "kinetic.c.004.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Types and ranges without reopening the explanation.",
+      "parameters": {
+        "prompt": "How should a portable program discover the maximum value of int?",
+        "options": [
+          "Use CHAR_MAX for every type",
+          "Assume 2147483647",
+          "Use INT_MAX from limits.h",
+          "Use sizeof(int) as the maximum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.004.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.004",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.type_casting_c"
+  },
+  "prerequisites": []
+}

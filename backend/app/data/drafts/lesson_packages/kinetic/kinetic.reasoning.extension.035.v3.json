@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.035.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.coding_decoding",
+  "title": "Reverse then substitute",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.035.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Reverse the sequence, then apply the stated substitution.",
+      "parameters": {
+        "concept": "Reverse then substitute",
+        "description": "Reverse the sequence, then apply the stated substitution.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Reverse CAT then shift +1."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reverse then substitute.",
+      "parameters": {
+        "prompt": "Reverse DOG then shift +1.",
+        "options": [
+          "OFQ",
+          "UBC",
+          "UBD",
+          "HPE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.035.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Reverse then substitute.",
+      "parameters": {
+        "prompt": "Reverse CAT then shift +1.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.035.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reverse then substitute.",
+      "parameters": {
+        "prompt": "Reverse PEN then shift +1.",
+        "options": [
+          "UBC",
+          "UBD",
+          "HPE",
+          "OFQ"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.035.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reverse then substitute.",
+      "parameters": {
+        "left": "Reverse the sequence, then apply the stated substitution.",
+        "right": "Construct a new example of reverse then substitute, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Reverse then substitute in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of reverse then substitute, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.035.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.035.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reverse then substitute without reopening the explanation.",
+      "parameters": {
+        "prompt": "Reverse PEN then shift +1.",
+        "options": [
+          "UBC",
+          "UBD",
+          "HPE",
+          "OFQ"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.035.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.035"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.035",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.coding_decoding"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.016.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.deductive_elimination",
+  "title": "Statement conclusions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.016.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A conclusion follows necessarily if every situation satisfying the premises also satisfies it. Use a counterexample to reject a stronger claim that goes beyond the information.",
+      "parameters": {
+        "concept": "Statement conclusions",
+        "description": "A conclusion follows necessarily if every situation satisfying the premises also satisfies it. Use a counterexample to reject a stronger claim that goes beyond the information.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Every registered participant receives an ID. Mira is registered. What follows?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Statement conclusions.",
+      "parameters": {
+        "prompt": "Every registered participant receives an ID. Mira is registered. What follows?",
+        "options": [
+          "Mira receives an ID",
+          "Mira won the event",
+          "Only Mira has an ID",
+          "Every ID holder is registered"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.016.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Statement conclusions.",
+      "parameters": {
+        "prompt": "Every registered participant receives an ID. Mira is registered. What follows?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.016.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Statement conclusions.",
+      "parameters": {
+        "prompt": "All approved submissions are reviewed. One submission was reviewed. What follows about approval?",
+        "options": [
+          "It was approved",
+          "Approval cannot be determined",
+          "It was rejected",
+          "All submissions are approved"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.016.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Statement conclusions.",
+      "parameters": {
+        "left": "A conclusion follows necessarily if every situation satisfying the premises also satisfies it. Use a counterexample to reject a stronger claim that goes beyond the information.",
+        "right": "Construct a counterexample to an invalid converse.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Statement conclusions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a counterexample to an invalid converse."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.016.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.016.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Statement conclusions without reopening the explanation.",
+      "parameters": {
+        "prompt": "All approved submissions are reviewed. One submission was reviewed. What follows about approval?",
+        "options": [
+          "It was approved",
+          "Approval cannot be determined",
+          "It was rejected",
+          "All submissions are approved"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.016.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.016",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.deductive_elimination"
+  },
+  "prerequisites": []
+}

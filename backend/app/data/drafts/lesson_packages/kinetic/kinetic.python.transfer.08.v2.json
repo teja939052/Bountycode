@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.08.v2",
+  "content_version": 1,
+  "skill_id": "coding.collections",
+  "title": "Lazy chained iterables",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.08.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: itertools.chain yields items from each iterable in order without materializing the combined collection.",
+      "parameters": {
+        "concept": "Lazy chained iterables",
+        "description": "itertools.chain yields items from each iterable in order without materializing the combined collection.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "from itertools import chain\nc=chain([1,2],[3])\nprint(next(c),list(c))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Lazy chained iterables.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "1 [2, 3]",
+          "None",
+          "An exception is raised",
+          "[0, 1, 9] []"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.08.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Lazy chained iterables.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.08.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Lazy chained iterables.",
+      "parameters": {
+        "prompt": "What happens if a source iterator is infinite and placed first?",
+        "options": [
+          "Later sources are never reached",
+          "All sources alternate",
+          "The chain immediately raises",
+          "It automatically truncates"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.08.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Lazy chained iterables.",
+      "parameters": {
+        "left": "itertools.chain yields items from each iterable in order without materializing the combined collection.",
+        "right": "Process two log streams without building a concatenated list.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Lazy chained iterables in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Process two log streams without building a concatenated list."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.08.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.08.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Lazy chained iterables without reopening the explanation.",
+      "parameters": {
+        "prompt": "What happens if a source iterator is infinite and placed first?",
+        "options": [
+          "Later sources are never reached",
+          "All sources alternate",
+          "The chain immediately raises",
+          "It automatically truncates"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.08.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.08",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.collections"
+  },
+  "prerequisites": []
+}

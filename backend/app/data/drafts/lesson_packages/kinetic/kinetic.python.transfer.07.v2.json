@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.07.v2",
+  "content_version": 1,
+  "skill_id": "coding.collections",
+  "title": "Group consecutive values with itertools.groupby",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.07.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: groupby starts a new group when the key changes; it does not merge nonadjacent equal keys.",
+      "parameters": {
+        "concept": "Group consecutive values with itertools.groupby",
+        "description": "groupby starts a new group when the key changes; it does not merge nonadjacent equal keys.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby('aaba')])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Group consecutive values with itertools.groupby.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "[('a', 2), ('b', 1), ('a', 1)]",
+          "None",
+          "[('a', 3), ('b', 1)]",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.07.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Group consecutive values with itertools.groupby.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.07.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Group consecutive values with itertools.groupby.",
+      "parameters": {
+        "prompt": "Which tool directly counts global frequencies without sorting?",
+        "options": [
+          "itertools.groupby",
+          "zip",
+          "enumerate",
+          "collections.Counter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.07.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Group consecutive values with itertools.groupby.",
+      "parameters": {
+        "left": "groupby starts a new group when the key changes; it does not merge nonadjacent equal keys.",
+        "right": "Run-length encode 'aaabbcca' without sorting.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Group consecutive values with itertools.groupby in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Run-length encode 'aaabbcca' without sorting."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.07.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.07.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Group consecutive values with itertools.groupby without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which tool directly counts global frequencies without sorting?",
+        "options": [
+          "itertools.groupby",
+          "zip",
+          "enumerate",
+          "collections.Counter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.07.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.07",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.collections"
+  },
+  "prerequisites": []
+}

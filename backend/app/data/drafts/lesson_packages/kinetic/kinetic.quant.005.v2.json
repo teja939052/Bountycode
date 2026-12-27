@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.005.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Decimals",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Decimal places represent powers of ten. Align decimal points for addition and compare by padding trailing zeros, not by treating the fractional digits as whole numbers.",
+      "parameters": {
+        "concept": "Decimals",
+        "description": "Decimal places represent powers of ten. Align decimal points for addition and compare by padding trailing zeros, not by treating the fractional digits as whole numbers.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which is greater, 0.7 or 0.68?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Decimals.",
+      "parameters": {
+        "prompt": "Which is greater, 0.7 or 0.68?",
+        "options": [
+          "0.68",
+          "0.7",
+          "Equal",
+          "Cannot compare"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Decimals.",
+      "parameters": {
+        "prompt": "Which is greater, 0.7 or 0.68?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Decimals.",
+      "parameters": {
+        "prompt": "Compute 2.05+0.8.",
+        "options": [
+          "2.13",
+          "2.8",
+          "2.85",
+          "10.05"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Decimals.",
+      "parameters": {
+        "left": "Decimal places represent powers of ten. Align decimal points for addition and compare by padding trailing zeros, not by treating the fractional digits as whole numbers.",
+        "right": "Convert 0.125 to a fraction in lowest terms.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Decimals in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert 0.125 to a fraction in lowest terms."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    },
+    {
+      "id": "kinetic.quant.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Decimals without reopening the explanation.",
+      "parameters": {
+        "prompt": "Compute 2.05+0.8.",
+        "options": [
+          "2.13",
+          "2.8",
+          "2.85",
+          "10.05"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.005",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.fractions_decimals"
+  },
+  "prerequisites": []
+}

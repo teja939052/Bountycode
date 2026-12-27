@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.hashing.14.v5",
+  "content_version": 1,
+  "skill_id": "dsa.hashing",
+  "title": "Longest consecutive-value run with a membership set",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A consecutive run begins at a value whose predecessor is absent. Only expand from starts, so each distinct value is traversed at most once.",
+      "parameters": {
+        "concept": "Longest consecutive-value run with a membership set",
+        "description": "A consecutive run begins at a value whose predecessor is absent. Only expand from starts, so each distinct value is traversed at most once.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A consecutive run begins at a value whose predecessor is absent. Only expand from starts, so each distinct value is traversed at most once.",
+          "code": "a=[4,2,1,3,9]\ns=set(a)\nbest=0\nfor x in s:\n    if x-1 not in s:\n        y=x\n        while y in s: y+=1\n        best=max(best,y-x)\nprint(best)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Longest consecutive-value run with a membership set.",
+      "parameters": {
+        "prompt": "Predict the exact output for Bounded values [8,1,2,2,4].",
+        "options": [
+          "No output",
+          "An error occurs",
+          "2",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.14.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Longest consecutive-value run with a membership set.",
+      "parameters": {
+        "prompt": "A consecutive run begins at a value whose predecessor is absent. Only expand from starts, so each distinct value is traversed at most once.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.14.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Longest consecutive-value run with a membership set.",
+      "parameters": {
+        "prompt": "Which value is eligible to start a maximal run?",
+        "options": [
+          "Every occurrence including duplicates",
+          "A value with a present predecessor",
+          "Only the largest value in the input",
+          "A present value with no present predecessor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.14.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Longest consecutive-value run with a membership set.",
+      "parameters": {
+        "left": "A consecutive run begins at a value whose predecessor is absent. Only expand from starts, so each distinct value is traversed at most once.",
+        "right": "Adapt the bounded implementation to handle negative and arbitrary integer keys with a set.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Longest consecutive-value run with a membership set in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Adapt the bounded implementation to handle negative and arbitrary integer keys with a set."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.14.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.14.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Longest consecutive-value run with a membership set without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which value is eligible to start a maximal run?",
+        "options": [
+          "Every occurrence including duplicates",
+          "A value with a present predecessor",
+          "Only the largest value in the input",
+          "A present value with no present predecessor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.14.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.14"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.hashing.14",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.hashing"
+  },
+  "prerequisites": []
+}

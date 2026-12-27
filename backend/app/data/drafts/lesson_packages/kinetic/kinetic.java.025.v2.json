@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.025.v2",
+  "content_version": 1,
+  "skill_id": "java.exception_handling_java",
+  "title": "Checked exceptions",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.025.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Checked exceptions must be caught or declared when they can escape.",
+      "parameters": {
+        "concept": "Checked exceptions",
+        "description": "Checked exceptions must be caught or declared when they can escape.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic void read(boolean ok)throws IOException{if(!ok)throw new IOException();}\npublic static void main(String[] args) throws Exception {\ntry{read(true);System.out.println(\"ok\");}catch(IOException e){System.out.println(\"io\");}\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Checked exceptions.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "io",
+          "ok",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.025.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Checked exceptions.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.025.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Checked exceptions.",
+      "parameters": {
+        "prompt": "Which declaration allows a checked IOException to propagate?",
+        "options": [
+          "throw IOException in signature",
+          "throws IOException",
+          "catch IOException in signature",
+          "static IOException"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.025.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Checked exceptions.",
+      "parameters": {
+        "left": "Checked exceptions must be caught or declared when they can escape.",
+        "right": "Write a caller that catches a checked file-reading failure.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Checked exceptions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a caller that catches a checked file-reading failure."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.025.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    },
+    {
+      "id": "kinetic.java.025.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Checked exceptions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which declaration allows a checked IOException to propagate?",
+        "options": [
+          "throw IOException in signature",
+          "throws IOException",
+          "catch IOException in signature",
+          "static IOException"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.025.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.java.025"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.java.025",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.exception_handling_java"
+  },
+  "prerequisites": []
+}

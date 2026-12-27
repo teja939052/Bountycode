@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.021.v1",
+  "content_version": 1,
+  "skill_id": "python.mutable_immutable",
+  "title": "Mutable defaults",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.021.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Default expressions are evaluated when a def statement executes, not on every call.",
+      "parameters": {
+        "concept": "Mutable defaults",
+        "description": "Default expressions are evaluated when a def statement executes, not on every call.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "def add(x, items=[]):\n    items.append(x)\n    return items\nprint(add(1))\nprint(add(2))"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Mutable defaults.",
+      "parameters": {
+        "prompt": "What does the second call print?",
+        "options": [
+          "[1, 2]",
+          "[]",
+          "Error",
+          "[2]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.021.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Build a solution using Mutable defaults.",
+      "parameters": {
+        "prompt": "def add(x, items=[]):\n    items.append(x)\n    return items\nprint(add(1))\nprint(add(2))",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.021.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Mutable defaults.",
+      "parameters": {
+        "prompt": "Which repair creates a new list when items is omitted?",
+        "options": [
+          "items=None; if items is None: items=[]",
+          "global items",
+          "items=[] in signature",
+          "items=() then append"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.021.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Mutable defaults.",
+      "parameters": {
+        "left": "Default expressions are evaluated when a def statement executes, not on every call.",
+        "right": "Explain why an explicitly supplied list should not be replaced simply because it is empty.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Apply Mutable defaults in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why an explicitly supplied list should not be replaced simply because it is empty."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.021.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    },
+    {
+      "id": "kinetic.python.021.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Mutable defaults without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which repair creates a new list when items is omitted?",
+        "options": [
+          "items=None; if items is None: items=[]",
+          "global items",
+          "items=[] in signature",
+          "items=() then append"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.021.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.021",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.mutable_immutable"
+  },
+  "prerequisites": []
+}

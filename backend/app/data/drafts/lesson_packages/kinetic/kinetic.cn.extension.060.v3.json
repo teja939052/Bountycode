@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.060.v3",
+  "content_version": 1,
+  "skill_id": "networking.http_https",
+  "title": "Authorization refusal status",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.060.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: HTTP 403 indicates server understands request but refuses to fulfill it.",
+      "parameters": {
+        "concept": "Authorization refusal status",
+        "description": "HTTP 403 indicates server understands request but refuses to fulfill it.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "Authenticated user lacks permission to access protected report."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Authorization refusal status.",
+      "parameters": {
+        "prompt": "Which status denotes refusal despite understood request?",
+        "options": [
+          "201 Created",
+          "401 Unauthorized",
+          "404 Not Found",
+          "403 Forbidden"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.060.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Authorization refusal status.",
+      "parameters": {
+        "prompt": "Authenticated user lacks permission to access protected report.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.060.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Authorization refusal status.",
+      "parameters": {
+        "prompt": "Which status fits authenticated user denied access by policy?",
+        "options": [
+          "401 Unauthorized",
+          "404 Not Found",
+          "403 Forbidden",
+          "201 Created"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.060.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Authorization refusal status.",
+      "parameters": {
+        "left": "HTTP 403 indicates server understands request but refuses to fulfill it.",
+        "right": "Draw or trace a packet-level example of authorization refusal status, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Authorization refusal status in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of authorization refusal status, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.060.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.060.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Authorization refusal status without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which status fits authenticated user denied access by policy?",
+        "options": [
+          "401 Unauthorized",
+          "404 Not Found",
+          "403 Forbidden",
+          "201 Created"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.060.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.060"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.060",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.http_https"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.116.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.quantitative",
+  "title": "Weighted mean using frequencies",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.116.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Multiply each value by its frequency, sum the products, divide by total frequency.",
+      "parameters": {
+        "concept": "Weighted mean using frequencies",
+        "description": "Multiply each value by its frequency, sum the products, divide by total frequency.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Values 10 and 20 occur 3 and 2 times. Mean?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Weighted mean using frequencies.",
+      "parameters": {
+        "prompt": "Values 12 and 18 occur 2 and 4 times. Mean?",
+        "options": [
+          "15",
+          "32",
+          "16",
+          "17"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.116.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Weighted mean using frequencies.",
+      "parameters": {
+        "prompt": "Values 10 and 20 occur 3 and 2 times. Mean?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.116.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Weighted mean using frequencies.",
+      "parameters": {
+        "prompt": "Values 20 and 35 occur 4 and 6 times. Mean?",
+        "options": [
+          "58",
+          "29",
+          "30",
+          "28"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.116.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Weighted mean using frequencies.",
+      "parameters": {
+        "left": "Multiply each value by its frequency, sum the products, divide by total frequency.",
+        "right": "Add a third value and calculate the updated mean.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Weighted mean using frequencies in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add a third value and calculate the updated mean."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.116.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.116.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Weighted mean using frequencies without reopening the explanation.",
+      "parameters": {
+        "prompt": "Values 20 and 35 occur 4 and 6 times. Mean?",
+        "options": [
+          "58",
+          "29",
+          "30",
+          "28"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.116.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.116"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.116",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.quantitative"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.079.v3",
+  "content_version": 1,
+  "skill_id": "verbal.para_jumbles",
+  "title": "General statement before illustrative example",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.079.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: An example introduced by for example normally follows the general point it illustrates.",
+      "parameters": {
+        "concept": "General statement before illustrative example",
+        "description": "An example introduced by for example normally follows the general point it illustrates.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "A: Caches avoid repeated work. B: For example, a browser stores images. Order?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for General statement before illustrative example.",
+      "parameters": {
+        "prompt": "A: For example, a queue serves first arrivals first. B: FIFO preserves arrival order. Order?",
+        "options": [
+          "Either equally clear",
+          "Neither works",
+          "A then B",
+          "B then A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.079.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using General statement before illustrative example.",
+      "parameters": {
+        "prompt": "A: Caches avoid repeated work. B: For example, a browser stores images. Order?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.079.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in General statement before illustrative example.",
+      "parameters": {
+        "prompt": "A: Some resources require closing. B: For instance, consider an open file handle. Order?",
+        "options": [
+          "Neither works",
+          "A then B",
+          "B then A",
+          "Either equally clear"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.079.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for General statement before illustrative example.",
+      "parameters": {
+        "left": "An example introduced by for example normally follows the general point it illustrates.",
+        "right": "Write a new example of general statement before illustrative example, explain the answer and correct a plausible mistake.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply General statement before illustrative example in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a new example of general statement before illustrative example, explain the answer and correct a plausible mistake."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.079.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.079.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for General statement before illustrative example without reopening the explanation.",
+      "parameters": {
+        "prompt": "A: Some resources require closing. B: For instance, consider an open file handle. Order?",
+        "options": [
+          "Neither works",
+          "A then B",
+          "B then A",
+          "Either equally clear"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.079.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.079"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.079",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.para_jumbles"
+  },
+  "prerequisites": []
+}

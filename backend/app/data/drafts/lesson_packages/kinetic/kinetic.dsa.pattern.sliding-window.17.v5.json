@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.variable_sliding_window",
+  "title": "Count substrings containing all three required symbols",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a sequence over symbols 0,1,2, retain the last index of each symbol. At right endpoint r, the number of starts including all three is min(last)+1 if all have appeared.",
+      "parameters": {
+        "concept": "Count substrings containing all three required symbols",
+        "description": "For a sequence over symbols 0,1,2, retain the last index of each symbol. At right endpoint r, the number of starts including all three is min(last)+1 if all have appeared.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For a sequence over symbols 0,1,2, retain the last index of each symbol. At right endpoint r, the number of starts including all three is min(last)+1 if all have appeared.",
+          "code": "a=[0,1,2,0]\nlast=[-1]*3\nres=0\nfor i,x in enumerate(a):\n    last[x]=i\n    res+=min(last)+1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count substrings containing all three required symbols.",
+      "parameters": {
+        "prompt": "Predict the exact output for Count contiguous substrings containing 0,1,2 in [0,0,1,2].",
+        "options": [
+          "3",
+          "1",
+          "No output",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count substrings containing all three required symbols.",
+      "parameters": {
+        "prompt": "For a sequence over symbols 0,1,2, retain the last index of each symbol. At right endpoint r, the number of starts including all three is min(last)+1 if all have appeared.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count substrings containing all three required symbols.",
+      "parameters": {
+        "prompt": "Why is the smallest last-seen index the limiting start boundary?",
+        "options": [
+          "Every valid substring must start at the most recent symbol",
+          "The smallest index is always zero",
+          "Every symbol occurs exactly once",
+          "A later start would omit the least-recently seen required symbol"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count substrings containing all three required symbols.",
+      "parameters": {
+        "left": "For a sequence over symbols 0,1,2, retain the last index of each symbol. At right endpoint r, the number of starts including all three is min(last)+1 if all have appeared.",
+        "right": "Generalize to a required set of four symbols and compare last-position and frequency-window approaches.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count substrings containing all three required symbols in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Generalize to a required set of four symbols and compare last-position and frequency-window approaches."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count substrings containing all three required symbols without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is the smallest last-seen index the limiting start boundary?",
+        "options": [
+          "Every valid substring must start at the most recent symbol",
+          "The smallest index is always zero",
+          "Every symbol occurs exactly once",
+          "A later start would omit the least-recently seen required symbol"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.variable_sliding_window"
+  },
+  "prerequisites": []
+}

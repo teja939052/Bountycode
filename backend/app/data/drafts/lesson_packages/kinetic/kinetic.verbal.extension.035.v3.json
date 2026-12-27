@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.035.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Reflexive pronouns for coreference",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.035.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A reflexive object refers back to the same subject, rather than replacing ordinary object pronouns.",
+      "parameters": {
+        "concept": "Reflexive pronouns for coreference",
+        "description": "A reflexive object refers back to the same subject, rather than replacing ordinary object pronouns.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "She blamed ___ for her own mistake."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reflexive pronouns for coreference.",
+      "parameters": {
+        "prompt": "The manager thanked ___ for the work. (another woman)",
+        "options": [
+          "hers",
+          "herself",
+          "her",
+          "she"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.035.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Reflexive pronouns for coreference.",
+      "parameters": {
+        "prompt": "She blamed ___ for her own mistake.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.035.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reflexive pronouns for coreference.",
+      "parameters": {
+        "prompt": "She taught ___ to type. (without a teacher)",
+        "options": [
+          "herself",
+          "her",
+          "she",
+          "hers"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.035.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reflexive pronouns for coreference.",
+      "parameters": {
+        "left": "A reflexive object refers back to the same subject, rather than replacing ordinary object pronouns.",
+        "right": "Create a new sentence or short passage demonstrating reflexive pronouns for coreference. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Reflexive pronouns for coreference in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating reflexive pronouns for coreference. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.035.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.035.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reflexive pronouns for coreference without reopening the explanation.",
+      "parameters": {
+        "prompt": "She taught ___ to type. (without a teacher)",
+        "options": [
+          "herself",
+          "her",
+          "she",
+          "hers"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.035.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.035"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.035",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

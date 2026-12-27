@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.011.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.puzzles",
+  "title": "Floor puzzles",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Number floors from bottom upward. Fix extreme floors, translate above/below to inequalities and distinguish 'immediately above' from merely 'above'.",
+      "parameters": {
+        "concept": "Floor puzzles",
+        "description": "Number floors from bottom upward. Fix extreme floors, translate above/below to inequalities and distinguish 'immediately above' from merely 'above'.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A, B, C occupy floors 1–3. A above B; C on 1. Who is on 2?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Floor puzzles.",
+      "parameters": {
+        "prompt": "A, B, C occupy floors 1–3. A above B; C on 1. Who is on 2?",
+        "options": [
+          "A",
+          "C",
+          "Cannot determine",
+          "B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Floor puzzles.",
+      "parameters": {
+        "prompt": "A, B, C occupy floors 1–3. A above B; C on 1. Who is on 2?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Floor puzzles.",
+      "parameters": {
+        "prompt": "P,Q,R occupy floors 1–3. Q immediately above P; R on 3. P lives on?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Floor puzzles.",
+      "parameters": {
+        "left": "Number floors from bottom upward. Fix extreme floors, translate above/below to inequalities and distinguish 'immediately above' from merely 'above'.",
+        "right": "Design a four-floor puzzle with one and only one solution.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Floor puzzles in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design a four-floor puzzle with one and only one solution."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Floor puzzles without reopening the explanation.",
+      "parameters": {
+        "prompt": "P,Q,R occupy floors 1–3. Q immediately above P; R on 3. P lives on?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.011",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.puzzles"
+  },
+  "prerequisites": []
+}

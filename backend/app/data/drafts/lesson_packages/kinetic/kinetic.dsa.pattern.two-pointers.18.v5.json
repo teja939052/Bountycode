@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.18.v5",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Partition three categories with a Dutch flag invariant",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Maintain three regions: zeros before low, ones between low and mid, twos after high. Swapping a two with high brings an unknown value to mid, so inspect it again.",
+      "parameters": {
+        "concept": "Partition three categories with a Dutch flag invariant",
+        "description": "Maintain three regions: zeros before low, ones between low and mid, twos after high. Swapping a two with high brings an unknown value to mid, so inspect it again.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Maintain three regions: zeros before low, ones between low and mid, twos after high. Swapping a two with high brings an unknown value to mid, so inspect it again.",
+          "code": "a=[2,0,1,2,0]\nlo,mid,hi=0,0,len(a)-1\nwhile mid<=hi:\n    if a[mid]==0:\n        a[lo],a[mid]=a[mid],a[lo];lo+=1;mid+=1\n    elif a[mid]==1: mid+=1\n    else:\n        a[mid],a[hi]=a[hi],a[mid];hi-=1\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partition three categories with a Dutch flag invariant.",
+      "parameters": {
+        "prompt": "Predict the exact output for Partition [1,2,0,1] into 0, 1, 2.",
+        "options": [
+          "No output",
+          "An error occurs",
+          "0 1 1 2",
+          "0 0 1 2 2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.18.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Partition three categories with a Dutch flag invariant.",
+      "parameters": {
+        "prompt": "Maintain three regions: zeros before low, ones between low and mid, twos after high. Swapping a two with high brings an unknown value to mid, so inspect it again.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.18.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partition three categories with a Dutch flag invariant.",
+      "parameters": {
+        "prompt": "Why leave mid unchanged after moving a two to high?",
+        "options": [
+          "The mid position is necessarily another two",
+          "The low region must become empty",
+          "The next iteration must terminate",
+          "The incoming value from high is not classified yet"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.18.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partition three categories with a Dutch flag invariant.",
+      "parameters": {
+        "left": "Maintain three regions: zeros before low, ones between low and mid, twos after high. Swapping a two with high brings an unknown value to mid, so inspect it again.",
+        "right": "Test an all-two input and explain how the unknown region strictly shrinks.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Partition three categories with a Dutch flag invariant in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test an all-two input and explain how the unknown region strictly shrinks."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.18.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.18.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partition three categories with a Dutch flag invariant without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why leave mid unchanged after moving a two to high?",
+        "options": [
+          "The mid position is necessarily another two",
+          "The low region must become empty",
+          "The next iteration must terminate",
+          "The incoming value from high is not classified yet"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.18.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.18"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.18",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

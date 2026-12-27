@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.048.v1",
+  "content_version": 1,
+  "skill_id": "dsa.trees",
+  "title": "Tree traversal output contracts — Postorder",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.048.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Preorder visits root-left-right; inorder visits left-root-right; postorder visits left-right-root. Empty children contribute no values.",
+      "parameters": {
+        "concept": "Tree traversal output contracts — Postorder",
+        "description": "Preorder visits root-left-right; inorder visits left-root-right; postorder visits left-right-root. Empty children contribute no values.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Traverse a small binary tree using child indices, and print single-digit values as concatenated decimal digits. This is a teaching encoding, not a general traversal output format.",
+          "code": "a=[5,2,8]\nl=[1,-1,-1]\nr=[2,-1,-1]\nmode=2\ndef visit(u,result):\n    if u<0: return result\n    if mode==0: result=result*10+a[u]\n    result=visit(l[u],result)\n    if mode==1: result=result*10+a[u]\n    result=visit(r[u],result)\n    if mode==2: result=result*10+a[u]\n    return result\nres=visit(0,0)\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Tree traversal output contracts — Postorder.",
+      "parameters": {
+        "prompt": "Root 5, left child 2, right child 8: postorder?",
+        "options": [
+          "2,8,5",
+          "5,2,8",
+          "8,5,2",
+          "2,5,8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.048.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Tree traversal output contracts — Postorder.",
+      "parameters": {
+        "prompt": "Traverse a small binary tree using child indices, and print single-digit values as concatenated decimal digits. This is a teaching encoding, not a general traversal output format.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.048.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Tree traversal output contracts — Postorder.",
+      "parameters": {
+        "prompt": "Root 5, left 2, right 8: preorder?",
+        "options": [
+          "8,5,2",
+          "2,5,8",
+          "2,8,5",
+          "5,2,8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.048.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Tree traversal output contracts — Postorder.",
+      "parameters": {
+        "left": "Preorder visits root-left-right; inorder visits left-root-right; postorder visits left-right-root. Empty children contribute no values.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Tree traversal output contracts — Postorder in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.048.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.048.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Tree traversal output contracts — Postorder without reopening the explanation.",
+      "parameters": {
+        "prompt": "Root 5, left 2, right 8: preorder?",
+        "options": [
+          "8,5,2",
+          "2,5,8",
+          "2,8,5",
+          "5,2,8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.048.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.048"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.048",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.trees"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.011.v2",
+  "content_version": 1,
+  "skill_id": "technical_interview.debugging_interview",
+  "title": "Debugging interview",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Debug by reproducing a failure, narrowing the smallest failing input, forming a hypothesis, inspecting relevant state and verifying a fix against regression cases. Do not patch symptoms without explaining the cause.",
+      "parameters": {
+        "concept": "Debugging interview",
+        "description": "Debug by reproducing a failure, narrowing the smallest failing input, forming a hypothesis, inspecting relevant state and verifying a fix against regression cases. Do not patch symptoms without explaining the cause.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Binary search loops forever when two candidates remain. What should you inspect first?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Debugging interview.",
+      "parameters": {
+        "prompt": "Binary search loops forever when two candidates remain. What should you inspect first?",
+        "options": [
+          "Change every variable name",
+          "Increase the timeout indefinitely",
+          "Replace all comparisons randomly",
+          "Whether each boundary update strictly shrinks the interval"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Debugging interview.",
+      "parameters": {
+        "prompt": "Binary search loops forever when two candidates remain. What should you inspect first?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Debugging interview.",
+      "parameters": {
+        "prompt": "A fix passes the one failing case. What next?",
+        "options": [
+          "Run nearby boundary tests and previous regression cases",
+          "Assume production is fixed",
+          "Delete the failing test",
+          "Skip all other inputs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Debugging interview.",
+      "parameters": {
+        "left": "Debug by reproducing a failure, narrowing the smallest failing input, forming a hypothesis, inspecting relevant state and verifying a fix against regression cases. Do not patch symptoms without explaining the cause.",
+        "right": "Take a real bug and document reproduction, hypothesis, fix and regression evidence.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Debugging interview in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Take a real bug and document reproduction, hypothesis, fix and regression evidence."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    },
+    {
+      "id": "kinetic.interview.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Debugging interview without reopening the explanation.",
+      "parameters": {
+        "prompt": "A fix passes the one failing case. What next?",
+        "options": [
+          "Run nearby boundary tests and previous regression cases",
+          "Assume production is fixed",
+          "Delete the failing test",
+          "Skip all other inputs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.011",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.debugging_interview"
+  },
+  "prerequisites": []
+}

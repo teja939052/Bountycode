@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.014.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.quantitative",
+  "title": "Partnership",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.014.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: When profit is shared in proportion to capital multiplied by time, compute each partner's capital-months before forming the ratio. Equal money invested for different durations does not imply equal shares.",
+      "parameters": {
+        "concept": "Partnership",
+        "description": "When profit is shared in proportion to capital multiplied by time, compute each partner's capital-months before forming the ratio. Equal money invested for different durations does not imply equal shares.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A invests ₹6000 for 6 months; B ₹4000 for 9 months. A's share of ₹10000 profit?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partnership.",
+      "parameters": {
+        "prompt": "A invests ₹6000 for 6 months; B ₹4000 for 9 months. A's share of ₹10000 profit?",
+        "options": [
+          "6000",
+          "4000",
+          "5000",
+          "3600"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.014.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Partnership.",
+      "parameters": {
+        "prompt": "A invests ₹6000 for 6 months; B ₹4000 for 9 months. A's share of ₹10000 profit?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.014.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partnership.",
+      "parameters": {
+        "prompt": "A invests ₹3000 for 12 months; B ₹6000 for 3 months. A's share of ₹9000?",
+        "options": [
+          "3000",
+          "4500",
+          "5400",
+          "6000"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.014.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partnership.",
+      "parameters": {
+        "left": "When profit is shared in proportion to capital multiplied by time, compute each partner's capital-months before forming the ratio. Equal money invested for different durations does not imply equal shares.",
+        "right": "Find a partner's required investment for an agreed profit share.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Partnership in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find a partner's required investment for an agreed profit share."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.014.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    },
+    {
+      "id": "kinetic.quant.014.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partnership without reopening the explanation.",
+      "parameters": {
+        "prompt": "A invests ₹3000 for 12 months; B ₹6000 for 3 months. A's share of ₹9000?",
+        "options": [
+          "3000",
+          "4500",
+          "5400",
+          "6000"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.014.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.014"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.014",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.quantitative"
+  },
+  "prerequisites": []
+}

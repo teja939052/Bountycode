@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.17.v2",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.concurrency",
+  "title": "Async gather result ordering",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.17.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order.",
+      "parameters": {
+        "concept": "Async gather result ordering",
+        "description": "asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "import asyncio\nasync def main():\n    ready=asyncio.Event()\n    async def first():\n        await ready.wait(); return 'A'\n    async def second():\n        ready.set(); return 'B'\n    print(await asyncio.gather(first(),second()))\nasyncio.run(main())\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Async gather result ordering.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "['B', 'A']",
+          "['A', 'B']",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.17.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Async gather result ordering.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.17.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Async gather result ordering.",
+      "parameters": {
+        "prompt": "Which API yields awaitables as they finish rather than gather's argument ordering?",
+        "options": [
+          "asyncio.run",
+          "asyncio.as_completed",
+          "asyncio.sleep",
+          "asyncio.Event"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.17.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Async gather result ordering.",
+      "parameters": {
+        "left": "asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order.",
+        "right": "Collect independent task results and map them to their request IDs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Async gather result ordering in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Collect independent task results and map them to their request IDs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.17.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.17.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Async gather result ordering without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which API yields awaitables as they finish rather than gather's argument ordering?",
+        "options": [
+          "asyncio.run",
+          "asyncio.as_completed",
+          "asyncio.sleep",
+          "asyncio.Event"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.17.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.17",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.concurrency"
+  },
+  "prerequisites": []
+}

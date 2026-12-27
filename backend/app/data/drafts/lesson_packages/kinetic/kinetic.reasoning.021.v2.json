@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.021.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.clocks_calendars",
+  "title": "Calendars",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.021.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Weekdays repeat every seven days. Advance by the elapsed number of days modulo seven. Count elapsed days rather than counting the starting day again. Gregorian leap years are divisible by 4 except centuries not divisible by 400.",
+      "parameters": {
+        "concept": "Calendars",
+        "description": "Weekdays repeat every seven days. Advance by the elapsed number of days modulo seven. Count elapsed days rather than counting the starting day again. Gregorian leap years are divisible by 4 except centuries not divisible by 400.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Today is Tuesday. What weekday is 17 days later?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Calendars.",
+      "parameters": {
+        "prompt": "Today is Tuesday. What weekday is 17 days later?",
+        "options": [
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Monday"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.021.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Calendars.",
+      "parameters": {
+        "prompt": "Today is Tuesday. What weekday is 17 days later?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.021.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Calendars.",
+      "parameters": {
+        "prompt": "Which Gregorian year is a leap year?",
+        "options": [
+          "1900",
+          "2100",
+          "2000",
+          "2023"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.021.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Calendars.",
+      "parameters": {
+        "left": "Weekdays repeat every seven days. Advance by the elapsed number of days modulo seven. Count elapsed days rather than counting the starting day again. Gregorian leap years are divisible by 4 except centuries not divisible by 400.",
+        "right": "Calculate weekday shifts across February in a common and leap year.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Calendars in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Calculate weekday shifts across February in a common and leap year."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.021.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.021.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Calendars without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which Gregorian year is a leap year?",
+        "options": [
+          "1900",
+          "2100",
+          "2000",
+          "2023"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.021.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.021",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.clocks_calendars"
+  },
+  "prerequisites": []
+}

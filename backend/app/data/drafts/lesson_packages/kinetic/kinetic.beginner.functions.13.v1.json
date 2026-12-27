@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.functions.13.v1",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Function unit tests",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.functions.13.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A unit test checks a small behavior against an expected result derived from the contract.",
+      "parameters": {
+        "concept": "Function unit tests",
+        "description": "A unit test checks a small behavior against an expected result derived from the contract.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "absValue(x) should return the nonnegative magnitude. Test inputs −3,0,4 with outputs 3,0,4."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Function unit tests.",
+      "parameters": {
+        "prompt": "Which test exposes an implementation that always returns x?",
+        "options": [
+          "x=8",
+          "x=4",
+          "x=0",
+          "x=-3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.13.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Function unit tests.",
+      "parameters": {
+        "prompt": "absValue(x) should return the nonnegative magnitude. Test inputs −3,0,4 with outputs 3,0,4.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.13.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Function unit tests.",
+      "parameters": {
+        "prompt": "What makes a test useful?",
+        "options": [
+          "It has no assertion",
+          "Its expected result is independent of the implementation",
+          "It always passes",
+          "It repeats the same positive input"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.13.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Function unit tests.",
+      "parameters": {
+        "left": "A unit test checks a small behavior against an expected result derived from the contract.",
+        "right": "Write tests for a function returning the first index of a target.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Function unit tests in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write tests for a function returning the first index of a target."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.13.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.13.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Function unit tests without reopening the explanation.",
+      "parameters": {
+        "prompt": "What makes a test useful?",
+        "options": [
+          "It has no assertion",
+          "Its expected result is independent of the implementation",
+          "It always passes",
+          "It repeats the same positive input"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.13.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.functions.13",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.028.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Article choice by sound",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.028.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Use a before a consonant sound and an before a vowel sound, regardless of spelling.",
+      "parameters": {
+        "concept": "Article choice by sound",
+        "description": "Use a before a consonant sound and an before a vowel sound, regardless of spelling.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "She waited for ___ hour. (unspecified duration)"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Article choice by sound.",
+      "parameters": {
+        "prompt": "He joined ___ university. (unspecified)",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "no article"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.028.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Article choice by sound.",
+      "parameters": {
+        "prompt": "She waited for ___ hour. (unspecified duration)",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.028.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Article choice by sound.",
+      "parameters": {
+        "prompt": "She bought ___ umbrella. (first mention)",
+        "options": [
+          "an",
+          "the",
+          "no article",
+          "a"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.028.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Article choice by sound.",
+      "parameters": {
+        "left": "Use a before a consonant sound and an before a vowel sound, regardless of spelling.",
+        "right": "Create a new sentence or short passage demonstrating article choice by sound. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Article choice by sound in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating article choice by sound. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.028.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.028.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Article choice by sound without reopening the explanation.",
+      "parameters": {
+        "prompt": "She bought ___ umbrella. (first mention)",
+        "options": [
+          "an",
+          "the",
+          "no article",
+          "a"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.028.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.028"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.028",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

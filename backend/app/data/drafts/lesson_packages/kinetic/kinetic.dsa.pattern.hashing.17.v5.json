@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.hashing.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.hashing",
+  "title": "Count pairs with a fixed absolute difference",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a fixed positive difference d, count previously seen x-d and x+d before inserting x. Each index pair is counted once, when the later index arrives.",
+      "parameters": {
+        "concept": "Count pairs with a fixed absolute difference",
+        "description": "For a fixed positive difference d, count previously seen x-d and x+d before inserting x. Each index pair is counted once, when the later index arrives.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For a fixed positive difference d, count previously seen x-d and x+d before inserting x. Each index pair is counted once, when the later index arrives.",
+          "code": "a=[1,3,3,5]\nd=2\nf={}\nres=0\nfor x in a:\n    res+=f.get(x-d,0)+f.get(x+d,0)\n    f[x]=f.get(x,0)+1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count pairs with a fixed absolute difference.",
+      "parameters": {
+        "prompt": "Predict the exact output for Values [0,2,4,2], absolute difference 2.",
+        "options": [
+          "No output",
+          "An error occurs",
+          "5",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count pairs with a fixed absolute difference.",
+      "parameters": {
+        "prompt": "For a fixed positive difference d, count previously seen x-d and x+d before inserting x. Each index pair is counted once, when the later index arrives.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count pairs with a fixed absolute difference.",
+      "parameters": {
+        "prompt": "Why count against earlier frequencies before inserting x?",
+        "options": [
+          "To discard duplicate values permanently",
+          "To require the input to be sorted",
+          "To make all pairs share one index",
+          "Each pair is assigned to its later position exactly once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count pairs with a fixed absolute difference.",
+      "parameters": {
+        "left": "For a fixed positive difference d, count previously seen x-d and x+d before inserting x. Each index pair is counted once, when the later index arrives.",
+        "right": "Modify the code for d=0 without double counting equal-value pairs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count pairs with a fixed absolute difference in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify the code for d=0 without double counting equal-value pairs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count pairs with a fixed absolute difference without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why count against earlier frequencies before inserting x?",
+        "options": [
+          "To discard duplicate values permanently",
+          "To require the input to be sorted",
+          "To make all pairs share one index",
+          "Each pair is assigned to its later position exactly once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.hashing.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.hashing"
+  },
+  "prerequisites": []
+}

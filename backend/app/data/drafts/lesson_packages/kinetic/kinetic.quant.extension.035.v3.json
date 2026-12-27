@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.035.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.number_systems",
+  "title": "Remainder of a sum",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.035.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Reduce each addend modulo m, add the remainders and reduce again.",
+      "parameters": {
+        "concept": "Remainder of a sum",
+        "description": "Reduce each addend modulo m, add the remainders and reduce again.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Find the nonnegative remainder of 83+49 modulo 7."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Remainder of a sum.",
+      "parameters": {
+        "prompt": "Find the nonnegative remainder of 125+88 modulo 9.",
+        "options": [
+          "7",
+          "5",
+          "12",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.035.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Remainder of a sum.",
+      "parameters": {
+        "prompt": "Find the nonnegative remainder of 83+49 modulo 7.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.035.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Remainder of a sum.",
+      "parameters": {
+        "prompt": "Find the nonnegative remainder of 67+54 modulo 8.",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.035.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Remainder of a sum.",
+      "parameters": {
+        "left": "Reduce each addend modulo m, add the remainders and reduce again.",
+        "right": "Explain why adding a multiple of m to an addend leaves the answer unchanged.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Remainder of a sum in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why adding a multiple of m to an addend leaves the answer unchanged."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.035.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.035.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Remainder of a sum without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find the nonnegative remainder of 67+54 modulo 8.",
+        "options": [
+          "0",
+          "0.5",
+          "1",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.035.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.035"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.035",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.number_systems"
+  },
+  "prerequisites": []
+}

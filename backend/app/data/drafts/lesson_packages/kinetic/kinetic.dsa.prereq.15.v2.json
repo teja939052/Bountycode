@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.15.v2",
+  "content_version": 1,
+  "skill_id": "dsa.bit_manipulation",
+  "title": "Choose signed or unsigned range for a fixed width",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.15.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1.",
+      "parameters": {
+        "concept": "Choose signed or unsigned range for a fixed width",
+        "description": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict the result before revealing.",
+          "code": "def signed(x,w):\n    x&=(1<<w)-1\n    return x-(1<<w) if x&(1<<(w-1)) else x\nprint(signed(255,8))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Choose signed or unsigned range for a fixed width.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "-1",
+          "None",
+          "-128",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.15.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Choose signed or unsigned range for a fixed width.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.15.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Choose signed or unsigned range for a fixed width.",
+      "parameters": {
+        "prompt": "What is the maximum signed eight-bit integer?",
+        "options": [
+          "128",
+          "255",
+          "256",
+          "127"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.15.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Choose signed or unsigned range for a fixed width.",
+      "parameters": {
+        "left": "A w-bit unsigned value ranges from 0 to 2^w-1; two's-complement signed range is -2^(w-1) through 2^(w-1)-1.",
+        "right": "Interpret 0x80 and 0xFF as signed and unsigned bytes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Choose signed or unsigned range for a fixed width in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Interpret 0x80 and 0xFF as signed and unsigned bytes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.15.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.15.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Choose signed or unsigned range for a fixed width without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the maximum signed eight-bit integer?",
+        "options": [
+          "128",
+          "255",
+          "256",
+          "127"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.15.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bit_manipulation"
+  },
+  "prerequisites": []
+}

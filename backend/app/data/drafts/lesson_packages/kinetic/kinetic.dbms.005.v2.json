@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.005.v2",
+  "content_version": 1,
+  "skill_id": "sql.normalization",
+  "title": "Normalization 1NF",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: 1NF represents one value per attribute per tuple under the chosen domain, instead of repeating groups. Model variable-length associations as separate rows.",
+      "parameters": {
+        "concept": "Normalization 1NF",
+        "description": "1NF represents one value per attribute per tuple under the chosen domain, instead of repeating groups. Model variable-length associations as separate rows.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Student(id,phone1,phone2,phone3) has repeating phone slots. Which model avoids them?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Normalization 1NF.",
+      "parameters": {
+        "prompt": "Student(id,phone1,phone2,phone3) has repeating phone slots. Which model avoids them?",
+        "options": [
+          "Add phone4",
+          "StudentPhone(student_id,phone)",
+          "Store all phones as comma-separated text for relational queries",
+          "Duplicate each character"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Normalization 1NF.",
+      "parameters": {
+        "prompt": "Student(id,phone1,phone2,phone3) has repeating phone slots. Which model avoids them?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Normalization 1NF.",
+      "parameters": {
+        "prompt": "Students take many courses. Which relation represents one enrollment per tuple?",
+        "options": [
+          "Student(all_courses_csv)",
+          "Course(student1,student2)",
+          "Enrollment(student_id,course_id)",
+          "Student(course1,course2)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Normalization 1NF.",
+      "parameters": {
+        "left": "1NF represents one value per attribute per tuple under the chosen domain, instead of repeating groups. Model variable-length associations as separate rows.",
+        "right": "Normalize a product table containing repeating tags.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Normalization 1NF in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Normalize a product table containing repeating tags."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    },
+    {
+      "id": "kinetic.dbms.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Normalization 1NF without reopening the explanation.",
+      "parameters": {
+        "prompt": "Students take many courses. Which relation represents one enrollment per tuple?",
+        "options": [
+          "Student(all_courses_csv)",
+          "Course(student1,student2)",
+          "Enrollment(student_id,course_id)",
+          "Student(course1,course2)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dbms.005",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.normalization"
+  },
+  "prerequisites": []
+}

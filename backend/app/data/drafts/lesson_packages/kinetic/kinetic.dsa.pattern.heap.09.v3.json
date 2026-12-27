@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.heap.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.heap",
+  "title": "Merge K sorted lists",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap.",
+      "parameters": {
+        "concept": "Merge K sorted lists",
+        "description": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,4,2,5,3,6]\nn=len(a)\nimport heapq\nq=[(a[r*2],r,0) for r in range(3)];heapq.heapify(q);out=[]\nwhile q:\n    v,r,i=heapq.heappop(q);out.append(v);i+=1\n    if i<2:heapq.heappush(q,(a[r*2+i],r,i))\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Merge K sorted lists.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 3 4 5 6",
+          "0 1 1 2 2 4",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Merge K sorted lists.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Merge K sorted lists.",
+      "parameters": {
+        "prompt": "What must be inserted after removing a run's head?",
+        "options": [
+          "Every item in that run",
+          "The preceding item",
+          "The next item of that same run, if present",
+          "A duplicate of the removed item"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Merge K sorted lists.",
+      "parameters": {
+        "left": "Merge k sorted chains by selecting the smallest current head, emitting it and advancing only its chain. A min-heap of heads reduces selection to O(log k). The fixture uses three equal-length runs and scans their heads explicitly in C; the other languages use a heap.",
+        "right": "Generalize to unequal-length node chains and empty runs; preserve duplicate occurrences.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Merge K sorted lists in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Generalize to unequal-length node chains and empty runs; preserve duplicate occurrences."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Merge K sorted lists without reopening the explanation.",
+      "parameters": {
+        "prompt": "What must be inserted after removing a run's head?",
+        "options": [
+          "Every item in that run",
+          "The preceding item",
+          "The next item of that same run, if present",
+          "A duplicate of the removed item"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.heap.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.heap"
+  },
+  "prerequisites": []
+}

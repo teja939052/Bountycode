@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.104.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Recurring decimal with a two-digit block",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.104.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For x=0.ababab..., 100x−x=ab, giving numerator ab over 99 before reduction.",
+      "parameters": {
+        "concept": "Recurring decimal with a two-digit block",
+        "description": "For x=0.ababab..., 100x−x=ab, giving numerator ab over 99 before reduction.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Find numerator over 99 for repeating decimal 0.121212…"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recurring decimal with a two-digit block.",
+      "parameters": {
+        "prompt": "Find numerator over 99 for repeating decimal 0.272727…",
+        "options": [
+          "26",
+          "54",
+          "27",
+          "28"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.104.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Recurring decimal with a two-digit block.",
+      "parameters": {
+        "prompt": "Find numerator over 99 for repeating decimal 0.121212…",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.104.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recurring decimal with a two-digit block.",
+      "parameters": {
+        "prompt": "Find numerator over 99 for repeating decimal 0.454545…",
+        "options": [
+          "90",
+          "45",
+          "46",
+          "44"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.104.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recurring decimal with a two-digit block.",
+      "parameters": {
+        "left": "For x=0.ababab..., 100x−x=ab, giving numerator ab over 99 before reduction.",
+        "right": "Reduce 0.2727… to lowest terms.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Recurring decimal with a two-digit block in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Reduce 0.2727… to lowest terms."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.104.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.104.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recurring decimal with a two-digit block without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find numerator over 99 for repeating decimal 0.454545…",
+        "options": [
+          "90",
+          "45",
+          "46",
+          "44"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.104.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.104"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.104",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.fractions_decimals"
+  },
+  "prerequisites": []
+}

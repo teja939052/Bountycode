@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.005.v2",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Pronouns",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Pronouns refer to antecedents and should make reference clear. Subject forms perform the action; object forms follow verbs or prepositions. Avoid ambiguous references when several people could be the antecedent.",
+      "parameters": {
+        "concept": "Pronouns",
+        "description": "Pronouns refer to antecedents and should make reference clear. Subject forms perform the action; object forms follow verbs or prepositions. Avoid ambiguous references when several people could be the antecedent.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Complete: The manager spoke to Riya and ___."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pronouns.",
+      "parameters": {
+        "prompt": "Complete: The manager spoke to Riya and ___.",
+        "options": [
+          "I",
+          "me",
+          "my",
+          "mine"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Pronouns.",
+      "parameters": {
+        "prompt": "Complete: The manager spoke to Riya and ___.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pronouns.",
+      "parameters": {
+        "prompt": "Complete: ___ and Ravi prepared the slides.",
+        "options": [
+          "Her",
+          "Hers",
+          "She",
+          "Herself"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pronouns.",
+      "parameters": {
+        "left": "Pronouns refer to antecedents and should make reference clear. Subject forms perform the action; object forms follow verbs or prepositions. Avoid ambiguous references when several people could be the antecedent.",
+        "right": "Rewrite an ambiguous 'she told her' sentence using explicit names.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Pronouns in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Rewrite an ambiguous 'she told her' sentence using explicit names."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    },
+    {
+      "id": "kinetic.verbal.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pronouns without reopening the explanation.",
+      "parameters": {
+        "prompt": "Complete: ___ and Ravi prepared the slides.",
+        "options": [
+          "Her",
+          "Hers",
+          "She",
+          "Herself"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.005",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

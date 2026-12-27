@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.testing.01.v2",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Use assert for regression checks",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.testing.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: assert is useful for internal invariants and regression tests.",
+      "parameters": {
+        "concept": "Use assert for regression checks",
+        "description": "assert is useful for internal invariants and regression tests.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\n#include <assert.h>\nint main(void) {\n    int n=4;assert(n>0);n+=3;assert(n==7);printf(\"%d\\n\",n);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Use assert for regression checks.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "7",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.testing.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Use assert for regression checks.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.testing.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Use assert for regression checks.",
+      "parameters": {
+        "prompt": "Why should assert(++n>0) not perform a required increment?",
+        "options": [
+          "Increment is forbidden in all expressions",
+          "assert always returns n",
+          "It changes n to a pointer",
+          "NDEBUG can remove evaluation of the assertion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.testing.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Use assert for regression checks.",
+      "parameters": {
+        "left": "assert is useful for internal invariants and regression tests.",
+        "right": "Move side effects outside assertions and test both debug and release configurations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Use assert for regression checks in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Move side effects outside assertions and test both debug and release configurations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.testing.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    },
+    {
+      "id": "kinetic.c.testing.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Use assert for regression checks without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why should assert(++n>0) not perform a required increment?",
+        "options": [
+          "Increment is forbidden in all expressions",
+          "assert always returns n",
+          "It changes n to a pointer",
+          "NDEBUG can remove evaluation of the assertion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.testing.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.testing.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.testing.01",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

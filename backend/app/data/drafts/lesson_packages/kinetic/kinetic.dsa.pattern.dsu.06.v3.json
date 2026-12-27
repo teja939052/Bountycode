@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dsu.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.union_find",
+  "title": "Cycle detection",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "parameters": {
+        "concept": "Cycle detection",
+        "description": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\ncycle=0\nfor i in range(0,n,2):\n    if not unite(a[i],a[i+1]):cycle=1\nprint(cycle)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cycle detection.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Chain\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Cycle detection.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cycle detection.",
+      "parameters": {
+        "prompt": "What does a failed union for a new undirected edge mean?",
+        "options": [
+          "Its weight is negative",
+          "The graph is directed",
+          "Every vertex is isolated",
+          "Its endpoints already have a connecting path"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cycle detection.",
+      "parameters": {
+        "left": "In an undirected graph, adding an edge whose endpoints are already connected creates a cycle (for a simple graph; parallel edges/self-loops need an explicit convention). DSU detects this online. The fixtures use four declared vertices; parent and size arrays are bounded.",
+        "right": "Test self-loops and parallel edges under an explicit multigraph contract.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Cycle detection in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test self-loops and parallel edges under an explicit multigraph contract."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cycle detection without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does a failed union for a new undirected edge mean?",
+        "options": [
+          "Its weight is negative",
+          "The graph is directed",
+          "Every vertex is isolated",
+          "Its endpoints already have a connecting path"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dsu.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.union_find"
+  },
+  "prerequisites": []
+}

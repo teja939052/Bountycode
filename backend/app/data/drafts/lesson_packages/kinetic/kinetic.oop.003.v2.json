@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.003.v2",
+  "content_version": 1,
+  "skill_id": "coding.oop",
+  "title": "Abstraction through interfaces",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Abstraction exposes what an operation promises while hiding implementation details. A queue interface specifies enqueue/dequeue semantics independently of array or linked-node storage. C can use function tables, C++ abstract classes, Python protocols/duck typing, Java interfaces.",
+      "parameters": {
+        "concept": "Abstraction through interfaces",
+        "description": "Abstraction exposes what an operation promises while hiding implementation details. A queue interface specifies enqueue/dequeue semantics independently of array or linked-node storage. C can use function tables, C++ abstract classes, Python protocols/duck typing, Java interfaces.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "What should a caller of a queue need to know?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Abstraction through interfaces.",
+      "parameters": {
+        "prompt": "What should a caller of a queue need to know?",
+        "options": [
+          "Every private array index",
+          "Exact node allocation address",
+          "All compiler flags",
+          "FIFO operation contracts and error behavior"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Abstraction through interfaces.",
+      "parameters": {
+        "prompt": "What should a caller of a queue need to know?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Abstraction through interfaces.",
+      "parameters": {
+        "prompt": "Replacing an array queue with a linked queue without changing callers demonstrates what?",
+        "options": [
+          "Implementation independence",
+          "Mandatory inheritance",
+          "Loss of all state",
+          "A different FIFO contract necessarily"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Abstraction through interfaces.",
+      "parameters": {
+        "left": "Abstraction exposes what an operation promises while hiding implementation details. A queue interface specifies enqueue/dequeue semantics independently of array or linked-node storage. C can use function tables, C++ abstract classes, Python protocols/duck typing, Java interfaces.",
+        "right": "Write a queue interface contract, then outline two implementations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Abstraction through interfaces in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a queue interface contract, then outline two implementations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    },
+    {
+      "id": "kinetic.oop.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Abstraction through interfaces without reopening the explanation.",
+      "parameters": {
+        "prompt": "Replacing an array queue with a linked queue without changing callers demonstrates what?",
+        "options": [
+          "Implementation independence",
+          "Mandatory inheritance",
+          "Loss of all state",
+          "A different FIFO contract necessarily"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.003",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.oop"
+  },
+  "prerequisites": []
+}

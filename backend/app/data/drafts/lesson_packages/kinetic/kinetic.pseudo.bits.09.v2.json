@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.bits.09.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.tracing",
+  "title": "Fixed-width complement",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.bits.09.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Fixed-width complement flips every bit within the stated width.",
+      "parameters": {
+        "concept": "Fixed-width complement",
+        "description": "Fixed-width complement flips every bit within the stated width.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "Four-bit complement of 5=0101 is 1010=10."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Fixed-width complement.",
+      "parameters": {
+        "prompt": "Four-bit complement of 0?",
+        "options": [
+          "0",
+          "1",
+          "15",
+          "16"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.bits.09.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Fixed-width complement.",
+      "parameters": {
+        "prompt": "Four-bit complement of 5=0101 is 1010=10.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.bits.09.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Fixed-width complement.",
+      "parameters": {
+        "prompt": "Eight-bit complement of decimal 5?",
+        "options": [
+          "250",
+          "255",
+          "-6",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.bits.09.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Fixed-width complement.",
+      "parameters": {
+        "left": "Fixed-width complement flips every bit within the stated width.",
+        "right": "Compare the four-bit and eight-bit complement of the same numeric operand.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Fixed-width complement in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare the four-bit and eight-bit complement of the same numeric operand."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.bits.09.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.bits.09.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Fixed-width complement without reopening the explanation.",
+      "parameters": {
+        "prompt": "Eight-bit complement of decimal 5?",
+        "options": [
+          "250",
+          "255",
+          "-6",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.bits.09.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.bits.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.bits.09",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.tracing"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.toolchain.02.v2",
+  "content_version": 1,
+  "skill_id": "c.preprocessor",
+  "title": "Internal versus external linkage",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.toolchain.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A file-scope static function has internal linkage: its name refers to an entity local to the translation unit.",
+      "parameters": {
+        "concept": "Internal versus external linkage",
+        "description": "A file-scope static function has internal linkage: its name refers to an entity local to the translation unit.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nstatic int helper(int x){return x+1;}\nint public_result(int x){return helper(x)*2;}\nint main(void) {\n    printf(\"%d\\n\", public_result(4));\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Internal versus external linkage.",
+      "parameters": {
+        "prompt": "What does the worked program print (assuming successful I/O and allocation where relevant)?",
+        "options": [
+          "5",
+          "10",
+          "8",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.toolchain.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Internal versus external linkage.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.toolchain.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Internal versus external linkage.",
+      "parameters": {
+        "prompt": "What does static on a file-scope function change?",
+        "options": [
+          "It executes only once",
+          "It has internal linkage",
+          "It cannot return a value",
+          "It must allocate on the heap"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.toolchain.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Internal versus external linkage.",
+      "parameters": {
+        "left": "A file-scope static function has internal linkage: its name refers to an entity local to the translation unit.",
+        "right": "Expose a public function through a header while retaining a private helper in its .c file.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Internal versus external linkage in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Expose a public function through a header while retaining a private helper in its .c file."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.toolchain.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    },
+    {
+      "id": "kinetic.c.toolchain.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Internal versus external linkage without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does static on a file-scope function change?",
+        "options": [
+          "It executes only once",
+          "It has internal linkage",
+          "It cannot return a value",
+          "It must allocate on the heap"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.toolchain.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.toolchain.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.toolchain.02",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.preprocessor"
+  },
+  "prerequisites": []
+}

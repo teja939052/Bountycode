@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.reasoning.015.v1",
+  "content_version": 1,
+  "skill_id": "reasoning.analytical_reasoning",
+  "title": "Necessary versus sufficient evidence — Alternative cause",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A necessary condition must hold; a sufficient condition guarantees a conclusion under the stated rule. Do not reverse implications.",
+      "parameters": {
+        "concept": "Necessary versus sufficient evidence — Alternative cause",
+        "description": "A necessary condition must hold; a sufficient condition guarantees a conclusion under the stated rule. Do not reverse implications.",
+        "worked_example": {
+          "title": "Alternative cause",
+          "problem": "If server fails, alarm rings. Alarm rings: server failed?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Necessary versus sufficient evidence — Alternative cause.",
+      "parameters": {
+        "prompt": "If server fails, alarm rings. Alarm rings: server failed?",
+        "options": [
+          "Never",
+          "Only if the alarm is loud",
+          "Not necessarily",
+          "Always"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.015.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Necessary versus sufficient evidence — Alternative cause.",
+      "parameters": {
+        "prompt": "If server fails, alarm rings. Alarm rings: server failed?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.015.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Necessary versus sufficient evidence — Alternative cause.",
+      "parameters": {
+        "prompt": "If approved then signed. Signed: necessarily approved?",
+        "options": [
+          "Only on Friday",
+          "No",
+          "Only if signing happened after approval",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.015.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Necessary versus sufficient evidence — Alternative cause.",
+      "parameters": {
+        "left": "A necessary condition must hold; a sufficient condition guarantees a conclusion under the stated rule. Do not reverse implications.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Necessary versus sufficient evidence — Alternative cause in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.015.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.015.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Necessary versus sufficient evidence — Alternative cause without reopening the explanation.",
+      "parameters": {
+        "prompt": "If approved then signed. Signed: necessarily approved?",
+        "options": [
+          "Only on Friday",
+          "No",
+          "Only if signing happened after approval",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.015.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.015"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.reasoning.015",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.analytical_reasoning"
+  },
+  "prerequisites": []
+}

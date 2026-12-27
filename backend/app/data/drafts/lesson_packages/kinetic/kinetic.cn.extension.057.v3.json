@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.057.v3",
+  "content_version": 1,
+  "skill_id": "networking.http_https",
+  "title": "Partial resource modification",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.057.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: PATCH applies a described set of changes to a resource; idempotence depends on patch semantics.",
+      "parameters": {
+        "concept": "Partial resource modification",
+        "description": "PATCH applies a described set of changes to a resource; idempotence depends on patch semantics.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "Client sends changes only to a profile's display name."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partial resource modification.",
+      "parameters": {
+        "prompt": "Which method is designed for partial modification?",
+        "options": [
+          "PUT",
+          "POST",
+          "PATCH",
+          "GET"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.057.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Partial resource modification.",
+      "parameters": {
+        "prompt": "Client sends changes only to a profile's display name.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.057.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partial resource modification.",
+      "parameters": {
+        "prompt": "Which HTTP method applies a patch document?",
+        "options": [
+          "POST",
+          "PATCH",
+          "GET",
+          "PUT"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.057.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partial resource modification.",
+      "parameters": {
+        "left": "PATCH applies a described set of changes to a resource; idempotence depends on patch semantics.",
+        "right": "Draw or trace a packet-level example of partial resource modification, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Partial resource modification in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of partial resource modification, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.057.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.057.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partial resource modification without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which HTTP method applies a patch document?",
+        "options": [
+          "POST",
+          "PATCH",
+          "GET",
+          "PUT"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.057.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.057"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.057",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.http_https"
+  },
+  "prerequisites": []
+}

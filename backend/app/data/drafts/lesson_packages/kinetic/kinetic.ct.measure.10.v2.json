@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.measure.10.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.complexity_awareness",
+  "title": "Balance time versus extra storage",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.measure.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Extra storage can reduce repeated work but consumes memory.",
+      "parameters": {
+        "concept": "Balance time versus extra storage",
+        "description": "Extra storage can reduce repeated work but consumes memory.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Detect duplicates in an unsorted array. A set scan stores seen keys; a permitted sort may bring duplicates together."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Balance time versus extra storage.",
+      "parameters": {
+        "prompt": "What extra state does the set approach retain?",
+        "options": [
+          "Only the first value",
+          "No data",
+          "Only array length",
+          "Previously seen keys"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Balance time versus extra storage.",
+      "parameters": {
+        "prompt": "Detect duplicates in an unsorted array. A set scan stores seen keys; a permitted sort may bring duplicates together.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Balance time versus extra storage.",
+      "parameters": {
+        "prompt": "Which question matters when choosing a sorting alternative?",
+        "options": [
+          "Does the program have comments?",
+          "May the input order change?",
+          "What is the editor color?",
+          "Is the variable named x?"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Balance time versus extra storage.",
+      "parameters": {
+        "left": "Extra storage can reduce repeated work but consumes memory.",
+        "right": "Compare three duplicate-detection approaches under time, memory and read-only constraints.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Balance time versus extra storage in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare three duplicate-detection approaches under time, memory and read-only constraints."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Balance time versus extra storage without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which question matters when choosing a sorting alternative?",
+        "options": [
+          "Does the program have comments?",
+          "May the input order change?",
+          "What is the editor color?",
+          "Is the variable named x?"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.measure.10",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.complexity_awareness"
+  },
+  "prerequisites": []
+}

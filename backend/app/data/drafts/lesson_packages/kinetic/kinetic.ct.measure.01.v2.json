@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.measure.01.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.complexity_awareness",
+  "title": "Tradeoffs",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.measure.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A tradeoff compares approaches under the actual requirements.",
+      "parameters": {
+        "concept": "Tradeoffs",
+        "description": "A tradeoff compares approaches under the actual requirements.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Search many targets in a static unsorted collection. Repeated scans cost O(qn); sorting once and binary searching costs O(n log n + q log n) under comparison sorting."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Tradeoffs.",
+      "parameters": {
+        "prompt": "Which workload favors reuse of preprocessing?",
+        "options": [
+          "Many queries on unchanged data",
+          "Data changes after every comparison",
+          "No queries",
+          "One small query"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Tradeoffs.",
+      "parameters": {
+        "prompt": "Search many targets in a static unsorted collection. Repeated scans cost O(qn); sorting once and binary searching costs O(n log n + q log n) under comparison sorting.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Tradeoffs.",
+      "parameters": {
+        "prompt": "What requirement can make sorting original data invalid?",
+        "options": [
+          "Input has ten values",
+          "Output is Boolean",
+          "Need original order unchanged",
+          "Target is an integer"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Tradeoffs.",
+      "parameters": {
+        "left": "A tradeoff compares approaches under the actual requirements.",
+        "right": "Compare a set-based membership solution with repeated scanning for a memory-limited workload.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Tradeoffs in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare a set-based membership solution with repeated scanning for a memory-limited workload."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Tradeoffs without reopening the explanation.",
+      "parameters": {
+        "prompt": "What requirement can make sorting original data invalid?",
+        "options": [
+          "Input has ten values",
+          "Output is Boolean",
+          "Need original order unchanged",
+          "Target is an integer"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.034"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.ct.034",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.complexity_awareness"
+  },
+  "prerequisites": []
+}

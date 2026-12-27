@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.025.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Past simple with finished time",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.025.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Use past simple for an event anchored to a finished past time.",
+      "parameters": {
+        "concept": "Past simple with finished time",
+        "description": "Use past simple for an event anchored to a finished past time.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Yesterday he ___ the form."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Past simple with finished time.",
+      "parameters": {
+        "prompt": "Last Monday she ___ the application.",
+        "options": [
+          "has submitted",
+          "submits",
+          "will submit",
+          "submitted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.025.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Past simple with finished time.",
+      "parameters": {
+        "prompt": "Yesterday he ___ the form.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.025.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Past simple with finished time.",
+      "parameters": {
+        "prompt": "In 2020 he ___ his first article.",
+        "options": [
+          "submits",
+          "will submit",
+          "submitted",
+          "has submitted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.025.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Past simple with finished time.",
+      "parameters": {
+        "left": "Use past simple for an event anchored to a finished past time.",
+        "right": "Create a new sentence or short passage demonstrating past simple with finished time. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Past simple with finished time in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating past simple with finished time. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.025.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.025.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Past simple with finished time without reopening the explanation.",
+      "parameters": {
+        "prompt": "In 2020 he ___ his first article.",
+        "options": [
+          "submits",
+          "will submit",
+          "submitted",
+          "has submitted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.025.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.025"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.025",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

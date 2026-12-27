@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.verbal.003.v1",
+  "content_version": 1,
+  "skill_id": "verbal.para_jumbles",
+  "title": "Coherent sentence order — Cause before effect",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.verbal.003.v1.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Track referents, transitions and causal sequence. A sentence using 'this' usually follows the idea it refers to.",
+      "parameters": {
+        "concept": "Coherent sentence order — Cause before effect",
+        "description": "Track referents, transitions and causal sequence. A sentence using 'this' usually follows the idea it refers to.",
+        "worked_example": {
+          "title": "Cause before effect",
+          "problem": "A: The server failed. B: Consequently, requests timed out. Order?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Coherent sentence order — Cause before effect.",
+      "parameters": {
+        "prompt": "A: The server failed. B: Consequently, requests timed out. Order?",
+        "options": [
+          "Either",
+          "A,B",
+          "Neither sentence is needed",
+          "B,A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.verbal.003.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Coherent sentence order — Cause before effect.",
+      "parameters": {
+        "prompt": "A: The server failed. B: Consequently, requests timed out. Order?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.verbal.003.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Coherent sentence order — Cause before effect.",
+      "parameters": {
+        "prompt": "A: A new policy was announced. B: This policy applies tomorrow. Order?",
+        "options": [
+          "Neither sentence follows the other",
+          "Either",
+          "A,B",
+          "B,A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.verbal.003.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Coherent sentence order — Cause before effect.",
+      "parameters": {
+        "left": "Track referents, transitions and causal sequence. A sentence using 'this' usually follows the idea it refers to.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Coherent sentence order — Cause before effect in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.verbal.003.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.verbal.003.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Coherent sentence order — Cause before effect without reopening the explanation.",
+      "parameters": {
+        "prompt": "A: A new policy was announced. B: This policy applies tomorrow. Order?",
+        "options": [
+          "Neither sentence follows the other",
+          "Either",
+          "A,B",
+          "B,A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.verbal.003.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.verbal.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.verbal.003",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.para_jumbles"
+  },
+  "prerequisites": []
+}

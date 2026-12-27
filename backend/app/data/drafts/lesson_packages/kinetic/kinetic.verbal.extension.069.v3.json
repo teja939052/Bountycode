@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.069.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Reported speech with specified backshift",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.069.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: When backshift is explicitly required, present forms typically shift to past after a past reporting verb.",
+      "parameters": {
+        "concept": "Reported speech with specified backshift",
+        "description": "When backshift is explicitly required, present forms typically shift to past after a past reporting verb.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Yesterday she said 'I am tired.' Backshift: She said she ___ tired."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reported speech with specified backshift.",
+      "parameters": {
+        "prompt": "Last week he said 'I am ready.' Backshift: He said he ___ ready.",
+        "options": [
+          "was",
+          "is",
+          "will be",
+          "has been"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.069.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Reported speech with specified backshift.",
+      "parameters": {
+        "prompt": "Yesterday she said 'I am tired.' Backshift: She said she ___ tired.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.069.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reported speech with specified backshift.",
+      "parameters": {
+        "prompt": "Earlier she said 'I am busy.' Backshift: She said she ___ busy.",
+        "options": [
+          "is",
+          "will be",
+          "has been",
+          "was"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.069.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reported speech with specified backshift.",
+      "parameters": {
+        "left": "When backshift is explicitly required, present forms typically shift to past after a past reporting verb.",
+        "right": "Write a new example of reported speech with specified backshift, explain the answer and correct a plausible mistake.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Reported speech with specified backshift in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a new example of reported speech with specified backshift, explain the answer and correct a plausible mistake."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.069.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.069.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reported speech with specified backshift without reopening the explanation.",
+      "parameters": {
+        "prompt": "Earlier she said 'I am busy.' Backshift: She said she ___ busy.",
+        "options": [
+          "is",
+          "will be",
+          "has been",
+          "was"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.069.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.069"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.069",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

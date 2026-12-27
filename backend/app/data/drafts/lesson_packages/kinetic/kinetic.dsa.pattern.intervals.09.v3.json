@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.intervals.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.greedy",
+  "title": "Difference map",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A difference map stores net changes only at coordinates where intervals begin or end. Group all events at the same coordinate by adding their deltas. Prefixing in sorted coordinate order recovers the active count.",
+      "parameters": {
+        "concept": "Difference map",
+        "description": "A difference map stores net changes only at coordinates where intervals begin or end. Group all events at the same coordinate by adding their deltas. Prefixing in sorted coordinate order recovers the active count.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,2,2,4]\nn=len(a)\nfrom collections import Counter\nd=Counter()\nfor i in range(0,n,2):d[a[i]]+=1;d[a[i+1]]-=1\nprint(*(d[x] for x in [0,2,4]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Difference map.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Overlap\".",
+        "options": [
+          "1 0 -1",
+          "1 1 -2",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Difference map.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Difference map.",
+      "parameters": {
+        "prompt": "Why use a map rather than a huge coordinate array?",
+        "options": [
+          "It eliminates the need to order coordinates",
+          "It always stores every coordinate",
+          "Only event coordinates need storage",
+          "It removes multiplicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Difference map.",
+      "parameters": {
+        "left": "A difference map stores net changes only at coordinates where intervals begin or end. Group all events at the same coordinate by adding their deltas. Prefixing in sorted coordinate order recovers the active count.",
+        "right": "Use arbitrary sparse coordinates and compare direct array and ordered map memory.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Difference map in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use arbitrary sparse coordinates and compare direct array and ordered map memory."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Difference map without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why use a map rather than a huge coordinate array?",
+        "options": [
+          "It eliminates the need to order coordinates",
+          "It always stores every coordinate",
+          "Only event coordinates need storage",
+          "It removes multiplicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.intervals.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.greedy"
+  },
+  "prerequisites": []
+}

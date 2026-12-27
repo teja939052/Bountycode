@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.collections.17.v1",
+  "content_version": 1,
+  "skill_id": "dsa.strings",
+  "title": "Character traversal",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.collections.17.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Character traversal inspects text elements in sequence.",
+      "parameters": {
+        "concept": "Character traversal",
+        "description": "Character traversal inspects text elements in sequence.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "s=\"banana\"; count letters equal to 'a'."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Character traversal.",
+      "parameters": {
+        "prompt": "Number of a characters?",
+        "options": [
+          "6",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.17.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Character traversal.",
+      "parameters": {
+        "prompt": "s=\"banana\"; count letters equal to 'a'.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.17.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Character traversal.",
+      "parameters": {
+        "prompt": "Which condition counts only lowercase ASCII a?",
+        "options": [
+          "c != 'a'",
+          "c == 'a'",
+          "c == 'b'",
+          "c > 'a'"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.17.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Character traversal.",
+      "parameters": {
+        "left": "Character traversal inspects text elements in sequence.",
+        "right": "Count vowels in a lowercase ASCII string and test empty input.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Character traversal in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Count vowels in a lowercase ASCII string and test empty input."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.17.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.17.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Character traversal without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which condition counts only lowercase ASCII a?",
+        "options": [
+          "c != 'a'",
+          "c == 'a'",
+          "c == 'b'",
+          "c > 'a'"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.17.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.collections.17",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.strings"
+  },
+  "prerequisites": []
+}

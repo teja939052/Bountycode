@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.037.v3",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "Sum ignores NULL",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.037.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: SUM adds non-null numeric values and returns NULL if none exist.",
+      "parameters": {
+        "concept": "Sum ignores NULL",
+        "description": "SUM adds non-null numeric values and returns NULL if none exist.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "SUM across 3,NULL,5 gives 8."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Sum ignores NULL.",
+      "parameters": {
+        "prompt": "Add recorded invoice amounts. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(column)",
+          "COUNT(DISTINCT column)",
+          "SUM",
+          "COUNT(*)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.037.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Sum ignores NULL.",
+      "parameters": {
+        "prompt": "SUM across 3,NULL,5 gives 8.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.037.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Sum ignores NULL.",
+      "parameters": {
+        "prompt": "Total known order prices without counting rows. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(DISTINCT column)",
+          "SUM",
+          "COUNT(*)",
+          "COUNT(column)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.037.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Sum ignores NULL.",
+      "parameters": {
+        "left": "SUM adds non-null numeric values and returns NULL if none exist.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating sum ignores null, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Sum ignores NULL in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating sum ignores null, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.037.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.037.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Sum ignores NULL without reopening the explanation.",
+      "parameters": {
+        "prompt": "Total known order prices without counting rows. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(DISTINCT column)",
+          "SUM",
+          "COUNT(*)",
+          "COUNT(column)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.037.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.037"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.037",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.group_by_aggregation"
+  },
+  "prerequisites": []
+}

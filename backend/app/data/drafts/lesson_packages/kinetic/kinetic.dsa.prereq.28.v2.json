@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.28.v2",
+  "content_version": 1,
+  "skill_id": "dsa.linked_list",
+  "title": "Recognize random access versus sequential access",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.28.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An array supports direct position access.",
+      "parameters": {
+        "concept": "Recognize random access versus sequential access",
+        "description": "An array supports direct position access.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict the result before revealing.",
+          "code": "def hops(i):return i\nprint(hops(0))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recognize random access versus sequential access.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "0",
+          "None",
+          "An exception is raised",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.28.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Recognize random access versus sequential access.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.28.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recognize random access versus sequential access.",
+      "parameters": {
+        "prompt": "Which structure supports ordinary constant-time indexed access?",
+        "options": [
+          "Contiguous array",
+          "Singly linked list from head",
+          "Unordered set by rank",
+          "Queue by arbitrary index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.28.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recognize random access versus sequential access.",
+      "parameters": {
+        "left": "An array supports direct position access.",
+        "right": "Compare reading position 5000 from an array and from a singly linked list.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Recognize random access versus sequential access in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare reading position 5000 from an array and from a singly linked list."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.28.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.28.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recognize random access versus sequential access without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which structure supports ordinary constant-time indexed access?",
+        "options": [
+          "Contiguous array",
+          "Singly linked list from head",
+          "Unordered set by rank",
+          "Queue by arbitrary index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.28.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.28"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.28",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.linked_list"
+  },
+  "prerequisites": []
+}

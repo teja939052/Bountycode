@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.123.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.pipes_cisterns",
+  "title": "Two inlets with different rates",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.123.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Independent inlets add their filling fractions per hour.",
+      "parameters": {
+        "concept": "Two inlets with different rates",
+        "description": "Independent inlets add their filling fractions per hour.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "One pipe fills in 6 h, another 3 h. Hours together?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Two inlets with different rates.",
+      "parameters": {
+        "prompt": "One pipe fills in 12 h, another 6 h. Hours together?",
+        "options": [
+          "5",
+          "3",
+          "8",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.123.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Two inlets with different rates.",
+      "parameters": {
+        "prompt": "One pipe fills in 6 h, another 3 h. Hours together?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.123.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Two inlets with different rates.",
+      "parameters": {
+        "prompt": "One pipe fills in 15 h, another 10 h. Hours together?",
+        "options": [
+          "5",
+          "12",
+          "6",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.123.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Two inlets with different rates.",
+      "parameters": {
+        "left": "Independent inlets add their filling fractions per hour.",
+        "right": "Check that combined time is less than either alone.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Two inlets with different rates in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Check that combined time is less than either alone."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.123.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.123.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Two inlets with different rates without reopening the explanation.",
+      "parameters": {
+        "prompt": "One pipe fills in 15 h, another 10 h. Hours together?",
+        "options": [
+          "5",
+          "12",
+          "6",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.123.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.123"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.123",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.pipes_cisterns"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.002.v2",
+  "content_version": 1,
+  "skill_id": "os.process_management",
+  "title": "Threads",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.002.v2.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Threads in a process generally share address space and resources, but each has independent execution state and stack. Shared writable data can require synchronization.",
+      "parameters": {
+        "concept": "Threads",
+        "description": "Threads in a process generally share address space and resources, but each has independent execution state and stack. Shared writable data can require synchronization.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Two threads in one process access a global variable. Is it generally shared?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Threads.",
+      "parameters": {
+        "prompt": "Two threads in one process access a global variable. Is it generally shared?",
+        "options": [
+          "No, always separate address spaces",
+          "Only when both are blocked",
+          "Yes",
+          "Only if stored on both stacks"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.002.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Threads.",
+      "parameters": {
+        "prompt": "Two threads in one process access a global variable. Is it generally shared?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.002.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Threads.",
+      "parameters": {
+        "prompt": "Which is generally private to a thread?",
+        "options": [
+          "Process heap",
+          "Executable file",
+          "Every file descriptor",
+          "Call stack"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.002.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Threads.",
+      "parameters": {
+        "left": "Threads in a process generally share address space and resources, but each has independent execution state and stack. Shared writable data can require synchronization.",
+        "right": "Compare isolation and communication of processes and threads.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Threads in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare isolation and communication of processes and threads."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.002.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    },
+    {
+      "id": "kinetic.os.002.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Threads without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which is generally private to a thread?",
+        "options": [
+          "Process heap",
+          "Executable file",
+          "Every file descriptor",
+          "Call stack"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.002.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.002",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.process_management"
+  },
+  "prerequisites": []
+}

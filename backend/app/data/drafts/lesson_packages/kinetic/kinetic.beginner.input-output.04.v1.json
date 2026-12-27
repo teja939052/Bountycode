@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.input-output.04.v1",
+  "content_version": 1,
+  "skill_id": "coding.input_output",
+  "title": "Read a line",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.input-output.04.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A line-reading operation keeps spaces inside a line, unlike token extraction.",
+      "parameters": {
+        "concept": "Read a line",
+        "description": "A line-reading operation keeps spaces inside a line, unlike token extraction.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Python: name=input(); print(name). Input line: Ada Lovelace."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Read a line.",
+      "parameters": {
+        "prompt": "Which is retained by Python input() in this example?",
+        "options": [
+          "The newline at the end",
+          "Only Ada",
+          "Only Lovelace",
+          "The full name"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.04.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Read a line.",
+      "parameters": {
+        "prompt": "Python: name=input(); print(name). Input line: Ada Lovelace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.04.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Read a line.",
+      "parameters": {
+        "prompt": "Why can getline immediately after cin >> n read an empty line?",
+        "options": [
+          "getline cannot read spaces",
+          "A pending newline may remain",
+          "n becomes zero",
+          "C++ strings cannot be empty"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.04.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Read a line.",
+      "parameters": {
+        "left": "A line-reading operation keeps spaces inside a line, unlike token extraction.",
+        "right": "Design input handling for a person's full name followed by a score.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Read a line in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design input handling for a person's full name followed by a score."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.04.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.04.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Read a line without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can getline immediately after cin >> n read an empty line?",
+        "options": [
+          "getline cannot read spaces",
+          "A pending newline may remain",
+          "n becomes zero",
+          "C++ strings cannot be empty"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.04.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.input-output.04",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.input_output"
+  },
+  "prerequisites": []
+}

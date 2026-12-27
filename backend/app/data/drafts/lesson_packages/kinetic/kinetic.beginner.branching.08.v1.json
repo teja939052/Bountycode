@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.branching.08.v1",
+  "content_version": 1,
+  "skill_id": "coding.comparisons",
+  "title": "Inclusive versus exclusive ranges",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.branching.08.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Ranges can include or exclude each endpoint independently.",
+      "parameters": {
+        "concept": "Inclusive versus exclusive ranges",
+        "description": "Ranges can include or exclude each endpoint independently.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Valid index for length 5: 0<=i<5. Valid positions are 0,1,2,3,4."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Inclusive versus exclusive ranges.",
+      "parameters": {
+        "prompt": "Which index is invalid for this range?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.08.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Inclusive versus exclusive ranges.",
+      "parameters": {
+        "prompt": "Valid index for length 5: 0<=i<5. Valid positions are 0,1,2,3,4.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.08.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Inclusive versus exclusive ranges.",
+      "parameters": {
+        "prompt": "How many integers are in [3,8)?",
+        "options": [
+          "8",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.08.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Inclusive versus exclusive ranges.",
+      "parameters": {
+        "left": "Ranges can include or exclude each endpoint independently.",
+        "right": "Translate a half-open date or array slice into two comparisons.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Inclusive versus exclusive ranges in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Translate a half-open date or array slice into two comparisons."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.08.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.08.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Inclusive versus exclusive ranges without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many integers are in [3,8)?",
+        "options": [
+          "8",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.08.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.branching.08",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.comparisons"
+  },
+  "prerequisites": []
+}

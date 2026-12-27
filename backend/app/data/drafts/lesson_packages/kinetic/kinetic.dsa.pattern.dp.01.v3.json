@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.01.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "State definition",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path.",
+      "parameters": {
+        "concept": "State definition",
+        "description": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4]\nn=len(a)\ndp=[1,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for State definition.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Zero steps\".",
+        "options": [
+          "5",
+          "1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using State definition.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in State definition.",
+      "parameters": {
+        "prompt": "What must a state contain?",
+        "options": [
+          "Every previous choice even if irrelevant",
+          "Only the final answer always",
+          "Enough information to determine its subproblem and transitions",
+          "A random index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for State definition.",
+      "parameters": {
+        "left": "A DP state is a sufficient description of a subproblem. For climbing stairs using steps of one or two, dp[i] counts ordered ways to reach exactly step i. Future transitions depend on i, not the full previous path.",
+        "right": "Define a state for steps of one, three or five.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply State definition in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Define a state for steps of one, three or five."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for State definition without reopening the explanation.",
+      "parameters": {
+        "prompt": "What must a state contain?",
+        "options": [
+          "Every previous choice even if irrelevant",
+          "Only the final answer always",
+          "Enough information to determine its subproblem and transitions",
+          "A random index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.01",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

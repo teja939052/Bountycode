@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.sql.004.v1",
+  "content_version": 1,
+  "skill_id": "sql.exists_clause",
+  "title": "Existence without row multiplication — Multiple matches",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.sql.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: EXISTS returns true if a correlated subquery yields at least one row. Multiple matching rows do not duplicate the outer row.",
+      "parameters": {
+        "concept": "Existence without row multiplication — Multiple matches",
+        "description": "EXISTS returns true if a correlated subquery yields at least one row. Multiple matching rows do not duplicate the outer row.",
+        "worked_example": {
+          "title": "Multiple matches",
+          "problem": "One customer has three orders; WHERE EXISTS matching order returns customer how many times from one outer row?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Existence without row multiplication — Multiple matches.",
+      "parameters": {
+        "prompt": "One customer has three orders; WHERE EXISTS matching order returns customer how many times from one outer row?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.sql.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Existence without row multiplication — Multiple matches.",
+      "parameters": {
+        "prompt": "One customer has three orders; WHERE EXISTS matching order returns customer how many times from one outer row?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.sql.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Existence without row multiplication — Multiple matches.",
+      "parameters": {
+        "prompt": "Customer has no orders; WHERE NOT EXISTS matching order includes them?",
+        "options": [
+          "Only if order count is NULL",
+          "Yes",
+          "No",
+          "Only if the customer's name is unique"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.sql.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Existence without row multiplication — Multiple matches.",
+      "parameters": {
+        "left": "EXISTS returns true if a correlated subquery yields at least one row. Multiple matching rows do not duplicate the outer row.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Existence without row multiplication — Multiple matches in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.sql.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.sql.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Existence without row multiplication — Multiple matches without reopening the explanation.",
+      "parameters": {
+        "prompt": "Customer has no orders; WHERE NOT EXISTS matching order includes them?",
+        "options": [
+          "Only if order count is NULL",
+          "Yes",
+          "No",
+          "Only if the customer's name is unique"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.sql.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.sql.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.sql.004",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.exists_clause"
+  },
+  "prerequisites": []
+}

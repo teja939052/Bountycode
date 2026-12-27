@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.18.v5",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Count prefix sums below a threshold without assuming order",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A signed array can make running sums rise and fall. To count nonempty prefixes below a threshold without sorting or preprocessing, scan all prefix sums; a binary search would require monotonicity.",
+      "parameters": {
+        "concept": "Count prefix sums below a threshold without assuming order",
+        "description": "A signed array can make running sums rise and fall. To count nonempty prefixes below a threshold without sorting or preprocessing, scan all prefix sums; a binary search would require monotonicity.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A signed array can make running sums rise and fall. To count nonempty prefixes below a threshold without sorting or preprocessing, scan all prefix sums; a binary search would require monotonicity.",
+          "code": "a=[4,-6,3]\ns=res=0\nfor x in a:\n    s+=x\n    if s<2: res+=1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count prefix sums below a threshold without assuming order.",
+      "parameters": {
+        "prompt": "Predict the exact output for Count nonempty prefixes with sum below 1 in [2,-1,2,-4].",
+        "options": [
+          "0",
+          "No output",
+          "1",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.18.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count prefix sums below a threshold without assuming order.",
+      "parameters": {
+        "prompt": "A signed array can make running sums rise and fall. To count nonempty prefixes below a threshold without sorting or preprocessing, scan all prefix sums; a binary search would require monotonicity.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.18.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count prefix sums below a threshold without assuming order.",
+      "parameters": {
+        "prompt": "Why is an early exit after a large prefix unsafe?",
+        "options": [
+          "Every later prefix must be larger",
+          "A prefix never includes negative values",
+          "A threshold comparison sorts prefix sums",
+          "Later negative values may make the prefix qualify again"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.18.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count prefix sums below a threshold without assuming order.",
+      "parameters": {
+        "left": "A signed array can make running sums rise and fall. To count nonempty prefixes below a threshold without sorting or preprocessing, scan all prefix sums; a binary search would require monotonicity.",
+        "right": "For many threshold queries on the same array, sort a copy of its prefix sums and use lower-bound counts.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count prefix sums below a threshold without assuming order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "For many threshold queries on the same array, sort a copy of its prefix sums and use lower-bound counts."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.18.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.18.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count prefix sums below a threshold without assuming order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is an early exit after a large prefix unsafe?",
+        "options": [
+          "Every later prefix must be larger",
+          "A prefix never includes negative values",
+          "A threshold comparison sorts prefix sums",
+          "Later negative values may make the prefix qualify again"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.18.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.18"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.18",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

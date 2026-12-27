@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.009.v2",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "Waiting time",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Waiting time is time in the ready queue. For a CPU-only job with no I/O, waiting=completion−arrival−burst. For blocking jobs, also subtract blocked time.",
+      "parameters": {
+        "concept": "Waiting time",
+        "description": "Waiting time is time in the ready queue. For a CPU-only job with no I/O, waiting=completion−arrival−burst. For blocking jobs, also subtract blocked time.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Arrive 2, complete 11, CPU burst 5. Wait?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Waiting time.",
+      "parameters": {
+        "prompt": "Arrive 2, complete 11, CPU burst 5. Wait?",
+        "options": [
+          "9",
+          "4",
+          "5",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Waiting time.",
+      "parameters": {
+        "prompt": "Arrive 2, complete 11, CPU burst 5. Wait?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Waiting time.",
+      "parameters": {
+        "prompt": "Arrive 0, complete 8, burst 3. Wait?",
+        "options": [
+          "3",
+          "8",
+          "5",
+          "11"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Waiting time.",
+      "parameters": {
+        "left": "Waiting time is time in the ready queue. For a CPU-only job with no I/O, waiting=completion−arrival−burst. For blocking jobs, also subtract blocked time.",
+        "right": "Compute waiting times from a preemptive schedule.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Waiting time in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compute waiting times from a preemptive schedule."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    },
+    {
+      "id": "kinetic.os.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Waiting time without reopening the explanation.",
+      "parameters": {
+        "prompt": "Arrive 0, complete 8, burst 3. Wait?",
+        "options": [
+          "3",
+          "8",
+          "5",
+          "11"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.009",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.042.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.blood_relations",
+  "title": "Two-generation kinship",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.042.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Trace parent-child links and count generations.",
+      "parameters": {
+        "concept": "Two-generation kinship",
+        "description": "Trace parent-child links and count generations.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "A is B's parent; B is C's parent. A is C's?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Two-generation kinship.",
+      "parameters": {
+        "prompt": "D is E's child; E is F's child. D is F's?",
+        "options": [
+          "Grandchild",
+          "Sibling",
+          "Parent",
+          "Grandparent"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.042.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Two-generation kinship.",
+      "parameters": {
+        "prompt": "A is B's parent; B is C's parent. A is C's?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.042.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Two-generation kinship.",
+      "parameters": {
+        "prompt": "G is H's parent; H is J's parent. H is J's?",
+        "options": [
+          "Sibling",
+          "Parent",
+          "Grandparent",
+          "Grandchild"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.042.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Two-generation kinship.",
+      "parameters": {
+        "left": "Trace parent-child links and count generations.",
+        "right": "Construct a new example of two-generation kinship, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Two-generation kinship in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of two-generation kinship, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.042.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.042.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Two-generation kinship without reopening the explanation.",
+      "parameters": {
+        "prompt": "G is H's parent; H is J's parent. H is J's?",
+        "options": [
+          "Sibling",
+          "Parent",
+          "Grandparent",
+          "Grandchild"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.042.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.042"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.042",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.blood_relations"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.088.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.probability",
+  "title": "Without-replacement sample counting",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.088.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For unordered draws without replacement, favorable combinations divided by total combinations gives probability.",
+      "parameters": {
+        "concept": "Without-replacement sample counting",
+        "description": "For unordered draws without replacement, favorable combinations divided by total combinations gives probability.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "A bag has 5 red and 3 blue distinct balls. How many unordered two-ball samples contain two red balls?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Without-replacement sample counting.",
+      "parameters": {
+        "prompt": "A bag has 7 red and 2 blue distinct balls. How many unordered two-ball samples contain two red balls?",
+        "options": [
+          "20",
+          "42",
+          "21",
+          "22"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.088.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Without-replacement sample counting.",
+      "parameters": {
+        "prompt": "A bag has 5 red and 3 blue distinct balls. How many unordered two-ball samples contain two red balls?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.088.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Without-replacement sample counting.",
+      "parameters": {
+        "prompt": "A bag has 9 red and 4 blue distinct balls. How many unordered two-ball samples contain two red balls?",
+        "options": [
+          "72",
+          "36",
+          "37",
+          "35"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.088.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Without-replacement sample counting.",
+      "parameters": {
+        "left": "For unordered draws without replacement, favorable combinations divided by total combinations gives probability.",
+        "right": "Divide by all possible pairs to find probability.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Without-replacement sample counting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Divide by all possible pairs to find probability."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.088.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.088.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Without-replacement sample counting without reopening the explanation.",
+      "parameters": {
+        "prompt": "A bag has 9 red and 4 blue distinct balls. How many unordered two-ball samples contain two red balls?",
+        "options": [
+          "72",
+          "36",
+          "37",
+          "35"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.088.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.088"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.088",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.probability"
+  },
+  "prerequisites": []
+}

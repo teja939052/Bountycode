@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.os.008.v1",
+  "content_version": 1,
+  "skill_id": "os.file_systems",
+  "title": "File metadata and content — Metadata",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.os.008.v1.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: File systems maintain file data and metadata. A directory maps names to file entries; on Unix-like inode-based systems hard links can refer to the same inode.",
+      "parameters": {
+        "concept": "File metadata and content — Metadata",
+        "description": "File systems maintain file data and metadata. A directory maps names to file entries; on Unix-like inode-based systems hard links can refer to the same inode.",
+        "worked_example": {
+          "title": "Metadata",
+          "problem": "Which is normally metadata rather than file content?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for File metadata and content — Metadata.",
+      "parameters": {
+        "prompt": "Which is normally metadata rather than file content?",
+        "options": [
+          "Modification time",
+          "The bytes in a text paragraph",
+          "The audio samples in a file",
+          "A stored image pixel"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.008.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using File metadata and content — Metadata.",
+      "parameters": {
+        "prompt": "Which is normally metadata rather than file content?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.008.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in File metadata and content — Metadata.",
+      "parameters": {
+        "prompt": "Two hard links to same inode; one name removed, other remains: data normally accessible?",
+        "options": [
+          "No",
+          "Only after copying",
+          "Only after creating a symbolic link",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.008.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for File metadata and content — Metadata.",
+      "parameters": {
+        "left": "File systems maintain file data and metadata. A directory maps names to file entries; on Unix-like inode-based systems hard links can refer to the same inode.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply File metadata and content — Metadata in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.008.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.008.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for File metadata and content — Metadata without reopening the explanation.",
+      "parameters": {
+        "prompt": "Two hard links to same inode; one name removed, other remains: data normally accessible?",
+        "options": [
+          "No",
+          "Only after copying",
+          "Only after creating a symbolic link",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.008.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.008"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.os.008",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.file_systems"
+  },
+  "prerequisites": []
+}

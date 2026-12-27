@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.031.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "By versus until a deadline",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.031.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: By sets a latest completion time; until marks continuation up to a time.",
+      "parameters": {
+        "concept": "By versus until a deadline",
+        "description": "By sets a latest completion time; until marks continuation up to a time.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Submit no later than Friday: submit it ___ Friday."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for By versus until a deadline.",
+      "parameters": {
+        "prompt": "Office remains open ___ 6 p.m., then closes.",
+        "options": [
+          "from",
+          "by",
+          "until",
+          "since"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.031.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using By versus until a deadline.",
+      "parameters": {
+        "prompt": "Submit no later than Friday: submit it ___ Friday.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.031.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in By versus until a deadline.",
+      "parameters": {
+        "prompt": "Finish no later than noon: finish it ___ noon.",
+        "options": [
+          "by",
+          "until",
+          "since",
+          "from"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.031.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for By versus until a deadline.",
+      "parameters": {
+        "left": "By sets a latest completion time; until marks continuation up to a time.",
+        "right": "Create a new sentence or short passage demonstrating by versus until a deadline. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply By versus until a deadline in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating by versus until a deadline. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.031.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.031.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for By versus until a deadline without reopening the explanation.",
+      "parameters": {
+        "prompt": "Finish no later than noon: finish it ___ noon.",
+        "options": [
+          "by",
+          "until",
+          "since",
+          "from"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.031.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.031",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

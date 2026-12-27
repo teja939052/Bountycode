@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.computer-model.03.v1",
+  "content_version": 1,
+  "skill_id": "coding.input_output",
+  "title": "Input, processing and output",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A program can be viewed as an input–process–output transformation.",
+      "parameters": {
+        "concept": "Input, processing and output",
+        "description": "A program can be viewed as an input–process–output transformation.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "A bill calculator receives price 80 and quantity 3, multiplies them, and displays 240."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Input, processing and output.",
+      "parameters": {
+        "prompt": "Which is the processing operation?",
+        "options": [
+          "Entering 80",
+          "Multiplying 80 by 3",
+          "Displaying 240",
+          "Opening the app"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.03.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Input, processing and output.",
+      "parameters": {
+        "prompt": "A bill calculator receives price 80 and quantity 3, multiplies them, and displays 240.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.03.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Input, processing and output.",
+      "parameters": {
+        "prompt": "If price is 50 and quantity is 4, what output follows the same rule?",
+        "options": [
+          "54",
+          "46",
+          "200",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.03.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Input, processing and output.",
+      "parameters": {
+        "left": "A program can be viewed as an input–process–output transformation.",
+        "right": "Specify inputs, processing and output for an attendance-percentage program.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Input, processing and output in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Specify inputs, processing and output for an attendance-percentage program."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.03.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.03.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Input, processing and output without reopening the explanation.",
+      "parameters": {
+        "prompt": "If price is 50 and quantity is 4, what output follows the same rule?",
+        "options": [
+          "54",
+          "46",
+          "200",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.03.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.computer-model.03",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.input_output"
+  },
+  "prerequisites": []
+}

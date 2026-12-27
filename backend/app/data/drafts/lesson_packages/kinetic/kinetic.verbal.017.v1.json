@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.017.v1",
+  "content_version": 1,
+  "skill_id": "verbal.para_jumbles",
+  "title": "Paragraph ordering",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.017.v1.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Paragraph order is guided by topic introduction, references, transitions and cause-effect relations.",
+      "parameters": {
+        "concept": "Paragraph ordering",
+        "description": "Paragraph order is guided by topic introduction, references, transitions and cause-effect relations.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A: A team built a prototype. B: It failed under heavy traffic. C: Therefore, the team added caching."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Paragraph ordering.",
+      "parameters": {
+        "prompt": "Which sentence should open this example?",
+        "options": [
+          "A",
+          "C",
+          "Any",
+          "B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.017.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Paragraph ordering.",
+      "parameters": {
+        "prompt": "A: A team built a prototype. B: It failed under heavy traffic. C: Therefore, the team added caching.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.017.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Paragraph ordering.",
+      "parameters": {
+        "prompt": "Which transition most directly signals a consequence?",
+        "options": [
+          "Therefore",
+          "For example",
+          "Meanwhile",
+          "Although"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.017.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Paragraph ordering.",
+      "parameters": {
+        "left": "Paragraph order is guided by topic introduction, references, transitions and cause-effect relations.",
+        "right": "Arrange a four-sentence technical paragraph and explain each link.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Paragraph ordering in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Arrange a four-sentence technical paragraph and explain each link."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.017.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    },
+    {
+      "id": "kinetic.verbal.017.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Paragraph ordering without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which transition most directly signals a consequence?",
+        "options": [
+          "Therefore",
+          "For example",
+          "Meanwhile",
+          "Although"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.017.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.017"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.017",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.para_jumbles"
+  },
+  "prerequisites": []
+}

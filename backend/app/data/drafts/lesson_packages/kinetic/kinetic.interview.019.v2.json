@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.019.v2",
+  "content_version": 1,
+  "skill_id": "interview.communication",
+  "title": "Communication practice",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.019.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Clear spoken answers use a main point, supporting evidence and a short conclusion. Pause to organize an answer, avoid excessive filler, and invite clarification when necessary. Improve through recording and specific feedback.",
+      "parameters": {
+        "concept": "Communication practice",
+        "description": "Clear spoken answers use a main point, supporting evidence and a short conclusion. Pause to organize an answer, avoid excessive filler, and invite clarification when necessary. Improve through recording and specific feedback.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which response structure is easiest to follow for 'What did you learn?'"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Communication practice.",
+      "parameters": {
+        "prompt": "Which response structure is easiest to follow for 'What did you learn?'",
+        "options": [
+          "Ten unrelated facts",
+          "Only one buzzword",
+          "A long apology",
+          "Main learning, concrete example, how you will apply it"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.019.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Communication practice.",
+      "parameters": {
+        "prompt": "Which response structure is easiest to follow for 'What did you learn?'",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.019.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Communication practice.",
+      "parameters": {
+        "prompt": "Your recorded answer contains repeated filler words. What is a useful practice?",
+        "options": [
+          "Repeat the same answer slowly with deliberate short pauses",
+          "Speak as fast as possible",
+          "Memorize someone else's biography",
+          "Avoid every interview"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.019.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Communication practice.",
+      "parameters": {
+        "left": "Clear spoken answers use a main point, supporting evidence and a short conclusion. Pause to organize an answer, avoid excessive filler, and invite clarification when necessary. Improve through recording and specific feedback.",
+        "right": "Record three short answers and review clarity, pace and evidence using a checklist.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Communication practice in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Record three short answers and review clarity, pace and evidence using a checklist."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.019.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    },
+    {
+      "id": "kinetic.interview.019.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Communication practice without reopening the explanation.",
+      "parameters": {
+        "prompt": "Your recorded answer contains repeated filler words. What is a useful practice?",
+        "options": [
+          "Repeat the same answer slowly with deliberate short pauses",
+          "Speak as fast as possible",
+          "Memorize someone else's biography",
+          "Avoid every interview"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.019.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.019"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.019",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "interview.communication"
+  },
+  "prerequisites": []
+}

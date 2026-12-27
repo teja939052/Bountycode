@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.125.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.relative_speed",
+  "title": "Convert speed between km/h and m/s",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.125.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Multiply km/h by 5/18 to get m/s; reverse using 18/5.",
+      "parameters": {
+        "concept": "Convert speed between km/h and m/s",
+        "description": "Multiply km/h by 5/18 to get m/s; reverse using 18/5.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Convert 72 km/h to m/s."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Convert speed between km/h and m/s.",
+      "parameters": {
+        "prompt": "Convert 54 km/h to m/s.",
+        "options": [
+          "30",
+          "15",
+          "16",
+          "14"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.125.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Convert speed between km/h and m/s.",
+      "parameters": {
+        "prompt": "Convert 72 km/h to m/s.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.125.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Convert speed between km/h and m/s.",
+      "parameters": {
+        "prompt": "Convert 90 km/h to m/s.",
+        "options": [
+          "25",
+          "26",
+          "24",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.125.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Convert speed between km/h and m/s.",
+      "parameters": {
+        "left": "Multiply km/h by 5/18 to get m/s; reverse using 18/5.",
+        "right": "Convert 12 m/s back to km/h.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Convert speed between km/h and m/s in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert 12 m/s back to km/h."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.125.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.125.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Convert speed between km/h and m/s without reopening the explanation.",
+      "parameters": {
+        "prompt": "Convert 90 km/h to m/s.",
+        "options": [
+          "25",
+          "26",
+          "24",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.125.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.125"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.125",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.relative_speed"
+  },
+  "prerequisites": []
+}

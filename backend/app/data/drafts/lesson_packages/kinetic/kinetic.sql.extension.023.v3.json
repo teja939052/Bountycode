@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.023.v3",
+  "content_version": 1,
+  "skill_id": "sql.where_filtering",
+  "title": "Alternative predicates",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.023.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: OR is TRUE when at least one operand is TRUE.",
+      "parameters": {
+        "concept": "Alternative predicates",
+        "description": "OR is TRUE when at least one operand is TRUE.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "dept='IT' OR dept='HR' keeps either department."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Alternative predicates.",
+      "parameters": {
+        "prompt": "Keep customers in either of two regions. Which SQL construct or behavior fits?",
+        "options": [
+          "OR",
+          "AND",
+          "NOT",
+          "parentheses"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.023.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Alternative predicates.",
+      "parameters": {
+        "prompt": "dept='IT' OR dept='HR' keeps either department.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.023.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Alternative predicates.",
+      "parameters": {
+        "prompt": "Accept express delivery or pickup. Which SQL construct or behavior fits?",
+        "options": [
+          "AND",
+          "NOT",
+          "parentheses",
+          "OR"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.023.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Alternative predicates.",
+      "parameters": {
+        "left": "OR is TRUE when at least one operand is TRUE.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating alternative predicates, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Alternative predicates in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating alternative predicates, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.023.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.023.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Alternative predicates without reopening the explanation.",
+      "parameters": {
+        "prompt": "Accept express delivery or pickup. Which SQL construct or behavior fits?",
+        "options": [
+          "AND",
+          "NOT",
+          "parentheses",
+          "OR"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.023.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.023"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.023",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.where_filtering"
+  },
+  "prerequisites": []
+}

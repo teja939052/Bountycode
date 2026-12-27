@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.24.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Decode a digit string using one- and two-digit transitions",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Map digit codes 1–26 to letters. A valid nonzero last digit extends dp[i-1]; a valid two-digit number 10–26 extends dp[i-2]. The empty prefix has one decoding.",
+      "parameters": {
+        "concept": "Decode a digit string using one- and two-digit transitions",
+        "description": "Map digit codes 1–26 to letters. A valid nonzero last digit extends dp[i-1]; a valid two-digit number 10–26 extends dp[i-2]. The empty prefix has one decoding.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Map digit codes 1–26 to letters. A valid nonzero last digit extends dp[i-1]; a valid two-digit number 10–26 extends dp[i-2]. The empty prefix has one decoding.",
+          "code": "a=[1,2,6]\ndp=[1]+[0]*len(a)\nfor i in range(1,len(a)+1):\n    if a[i-1]!=0: dp[i]+=dp[i-1]\n    if i>=2 and 10<=10*a[i-2]+a[i-1]<=26: dp[i]+=dp[i-2]\nprint(dp[-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Decode a digit string using one- and two-digit transitions.",
+      "parameters": {
+        "prompt": "Predict the exact output for Decode digit sequence 206.",
+        "options": [
+          "1",
+          "3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.24.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Decode a digit string using one- and two-digit transitions.",
+      "parameters": {
+        "prompt": "Map digit codes 1–26 to letters. A valid nonzero last digit extends dp[i-1]; a valid two-digit number 10–26 extends dp[i-2]. The empty prefix has one decoding.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.24.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Decode a digit string using one- and two-digit transitions.",
+      "parameters": {
+        "prompt": "When can a final zero contribute to a decoding?",
+        "options": [
+          "Always as a standalone letter",
+          "Only after another zero",
+          "Never, including in 10",
+          "Only through a valid two-digit code such as 10 or 20"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.24.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Decode a digit string using one- and two-digit transitions.",
+      "parameters": {
+        "left": "Map digit codes 1–26 to letters. A valid nonzero last digit extends dp[i-1]; a valid two-digit number 10–26 extends dp[i-2]. The empty prefix has one decoding.",
+        "right": "Test 0, 10, 30 and 101; use exhaustive short-string enumeration as an oracle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Decode a digit string using one- and two-digit transitions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test 0, 10, 30 and 101; use exhaustive short-string enumeration as an oracle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.24.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.24.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Decode a digit string using one- and two-digit transitions without reopening the explanation.",
+      "parameters": {
+        "prompt": "When can a final zero contribute to a decoding?",
+        "options": [
+          "Always as a standalone letter",
+          "Only after another zero",
+          "Never, including in 10",
+          "Only through a valid two-digit code such as 10 or 20"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.24.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.24"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.24",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

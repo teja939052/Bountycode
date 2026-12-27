@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.24.v5",
+  "content_version": 1,
+  "skill_id": "dsa.bit_manipulation",
+  "title": "Test whether a nonzero integer is a power of two",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A positive power of two has exactly one set bit. Clearing the lowest set bit using x&(x-1) leaves zero precisely for positive powers of two.",
+      "parameters": {
+        "concept": "Test whether a nonzero integer is a power of two",
+        "description": "A positive power of two has exactly one set bit. Clearing the lowest set bit using x&(x-1) leaves zero precisely for positive powers of two.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A positive power of two has exactly one set bit. Clearing the lowest set bit using x&(x-1) leaves zero precisely for positive powers of two.",
+          "code": "x=16\nprint(int(x>0 and (x&(x-1))==0))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Test whether a nonzero integer is a power of two.",
+      "parameters": {
+        "prompt": "Predict the exact output for Is 0 a positive power of two? Print 1 or 0.",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.24.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Test whether a nonzero integer is a power of two.",
+      "parameters": {
+        "prompt": "A positive power of two has exactly one set bit. Clearing the lowest set bit using x&(x-1) leaves zero precisely for positive powers of two.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.24.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Test whether a nonzero integer is a power of two.",
+      "parameters": {
+        "prompt": "Why check positivity in addition to clearing the low bit?",
+        "options": [
+          "Every positive number is a power of two",
+          "Negative inputs always have no bits",
+          "The expression cannot handle any even input",
+          "Zero satisfies the bit expression but is not a power of two"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.24.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Test whether a nonzero integer is a power of two.",
+      "parameters": {
+        "left": "A positive power of two has exactly one set bit. Clearing the lowest set bit using x&(x-1) leaves zero precisely for positive powers of two.",
+        "right": "Implement the same predicate using repeated division by two and compare operation counts.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Test whether a nonzero integer is a power of two in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement the same predicate using repeated division by two and compare operation counts."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.24.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.24.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Test whether a nonzero integer is a power of two without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why check positivity in addition to clearing the low bit?",
+        "options": [
+          "Every positive number is a power of two",
+          "Negative inputs always have no bits",
+          "The expression cannot handle any even input",
+          "Zero satisfies the bit expression but is not a power of two"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.24.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.24"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.24",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bit_manipulation"
+  },
+  "prerequisites": []
+}

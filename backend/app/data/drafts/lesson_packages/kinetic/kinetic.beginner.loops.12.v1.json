@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.loops.12.v1",
+  "content_version": 1,
+  "skill_id": "coding.loop_control",
+  "title": "Break",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.loops.12.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Break exits the nearest enclosing loop.",
+      "parameters": {
+        "concept": "Break",
+        "description": "Break exits the nearest enclosing loop.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "For x in [4,7,9,7], if x==7: break; otherwise print(x)."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Break.",
+      "parameters": {
+        "prompt": "What prints?",
+        "options": [
+          "All four",
+          "4,7",
+          "4",
+          "4,9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.12.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Break.",
+      "parameters": {
+        "prompt": "For x in [4,7,9,7], if x==7: break; otherwise print(x).",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.12.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Break.",
+      "parameters": {
+        "prompt": "What does break in an inner loop normally exit?",
+        "options": [
+          "Both loops",
+          "Inner loop only",
+          "Program",
+          "Outer loop restarts"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.12.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Break.",
+      "parameters": {
+        "left": "Break exits the nearest enclosing loop.",
+        "right": "Find a target's first occurrence and stop scanning.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Break in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find a target's first occurrence and stop scanning."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.12.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.12.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Break without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does break in an inner loop normally exit?",
+        "options": [
+          "Both loops",
+          "Inner loop only",
+          "Program",
+          "Outer loop restarts"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.12.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.12"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.loops.12",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.loop_control"
+  },
+  "prerequisites": []
+}

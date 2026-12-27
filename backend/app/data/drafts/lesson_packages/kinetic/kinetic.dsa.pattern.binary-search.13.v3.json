@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.13.v3",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Overflow-safe midpoint",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range.",
+      "parameters": {
+        "concept": "Overflow-safe midpoint",
+        "description": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1500000000,2000000000]\nn=len(a)\nl,r=a\nprint(l+(r-l)//2)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Overflow-safe midpoint.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Adjacent endpoints\".",
+        "options": [
+          "1750000000",
+          "2147483646",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.13.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Overflow-safe midpoint.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.13.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Overflow-safe midpoint.",
+      "parameters": {
+        "prompt": "Which midpoint expression is safe for 0<=l<=r<=INT_MAX?",
+        "options": [
+          "(l+r)/2 always",
+          "l*r/2",
+          "l+(r-l)/2 with integer division",
+          "l-r/2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.13.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Overflow-safe midpoint.",
+      "parameters": {
+        "left": "For nonnegative indices within the signed-int range, l+(r-l)/2 avoids overflow that may occur in (l+r)/2. This does not guarantee safety for arbitrary signed endpoints whose difference is out of range.",
+        "right": "Test midpoint at zero, INT_MAX and adjacent values; discuss arbitrary signed bounds.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Overflow-safe midpoint in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test midpoint at zero, INT_MAX and adjacent values; discuss arbitrary signed bounds."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.13.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.13.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Overflow-safe midpoint without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which midpoint expression is safe for 0<=l<=r<=INT_MAX?",
+        "options": [
+          "(l+r)/2 always",
+          "l*r/2",
+          "l+(r-l)/2 with integer division",
+          "l-r/2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.13.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

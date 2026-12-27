@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudocode.004.v1",
+  "content_version": 1,
+  "skill_id": "pseudocode.tracing",
+  "title": "Modulo",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudocode.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For nonnegative a and positive b, a MOD b gives the remainder after integer division.",
+      "parameters": {
+        "concept": "Modulo",
+        "description": "For nonnegative a and positive b, a MOD b gives the remainder after integer division.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "17 MOD 5 = 2 because 17=3×5+2."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Modulo.",
+      "parameters": {
+        "prompt": "What is 23 MOD 4?",
+        "options": [
+          "4",
+          "0",
+          "3",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Modulo.",
+      "parameters": {
+        "prompt": "17 MOD 5 = 2 because 17=3×5+2.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Modulo.",
+      "parameters": {
+        "prompt": "Which test identifies even nonnegative n?",
+        "options": [
+          "n MOD 1 = 1",
+          "n MOD 2 = 1",
+          "n MOD 2 = 0",
+          "n / 2 = 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Modulo.",
+      "parameters": {
+        "left": "For nonnegative a and positive b, a MOD b gives the remainder after integer division.",
+        "right": "Trace repeated index updates i=(i+1) MOD 5.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Modulo in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace repeated index updates i=(i+1) MOD 5."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Modulo without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which test identifies even nonnegative n?",
+        "options": [
+          "n MOD 1 = 1",
+          "n MOD 2 = 1",
+          "n MOD 2 = 0",
+          "n / 2 = 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.004",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.tracing"
+  },
+  "prerequisites": []
+}

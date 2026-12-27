@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.01.v2",
+  "content_version": 1,
+  "skill_id": "dsa.searching",
+  "title": "Count comparisons instead of judging runtime by eye",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To compare algorithms independently of hardware, count a relevant primitive operation.",
+      "parameters": {
+        "concept": "Count comparisons instead of judging runtime by eye",
+        "description": "To compare algorithms independently of hardware, count a relevant primitive operation.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict the result before revealing.",
+          "code": "def count(a,x):\n    c=0\n    for v in a:\n        c+=1\n        if v==x: break\n    return c\nprint(count([8,2,9,4],8))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count comparisons instead of judging runtime by eye.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "4",
+          "1",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count comparisons instead of judging runtime by eye.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count comparisons instead of judging runtime by eye.",
+      "parameters": {
+        "prompt": "What is the maximum comparison count on n values?",
+        "options": [
+          "1",
+          "n",
+          "n*n",
+          "log2(n) always"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count comparisons instead of judging runtime by eye.",
+      "parameters": {
+        "left": "To compare algorithms independently of hardware, count a relevant primitive operation.",
+        "right": "Count comparisons on absent and last-position targets.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count comparisons instead of judging runtime by eye in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Count comparisons on absent and last-position targets."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count comparisons instead of judging runtime by eye without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the maximum comparison count on n values?",
+        "options": [
+          "1",
+          "n",
+          "n*n",
+          "log2(n) always"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.01",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.searching"
+  },
+  "prerequisites": []
+}

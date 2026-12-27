@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.12.v3",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Integer overflow",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Prefix totals can exceed the size of individual inputs. For n 32-bit elements, bound the absolute sum before choosing the accumulator; widening must occur before addition. Python ints are arbitrary precision but have bit-dependent costs.",
+      "parameters": {
+        "concept": "Integer overflow",
+        "description": "Prefix totals can exceed the size of individual inputs. For n 32-bit elements, bound the absolute sum before choosing the accumulator; widening must occur before addition. Python ints are arbitrary precision but have bit-dependent costs.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2000000000,2000000000]\nn=len(a)\np=[0]\nfor x in a:p.append(p[-1]+x)\nprint(p[-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Integer overflow.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Mixed large values\".",
+        "options": [
+          "3",
+          "4000000000",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.12.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Integer overflow.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.12.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Integer overflow.",
+      "parameters": {
+        "prompt": "Which representation is required for a sum of two 2,000,000,000 values?",
+        "options": [
+          "A signed 16-bit int",
+          "A representation wider than signed 32-bit int",
+          "A Boolean",
+          "A 32-bit signed int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.12.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Integer overflow.",
+      "parameters": {
+        "left": "Prefix totals can exceed the size of individual inputs. For n 32-bit elements, bound the absolute sum before choosing the accumulator; widening must occur before addition. Python ints are arbitrary precision but have bit-dependent costs.",
+        "right": "Derive a safe sum type for n=100000 and |a[i]|<=1000000000.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Integer overflow in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive a safe sum type for n=100000 and |a[i]|<=1000000000."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.12.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.12.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Integer overflow without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which representation is required for a sum of two 2,000,000,000 values?",
+        "options": [
+          "A signed 16-bit int",
+          "A representation wider than signed 32-bit int",
+          "A Boolean",
+          "A 32-bit signed int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.12.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.12"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.12",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.006.v2",
+  "content_version": 1,
+  "skill_id": "verbal.sentence_correction",
+  "title": "Modifiers",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.006.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Modifiers should sit near the word they describe. An introductory participial phrase normally describes the subject of the following clause. A dangling modifier assigns the action to an impossible subject.",
+      "parameters": {
+        "concept": "Modifiers",
+        "description": "Modifiers should sit near the word they describe. An introductory participial phrase normally describes the subject of the following clause. A dangling modifier assigns the action to an impossible subject.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Choose the sentence with a clear modifier."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Modifiers.",
+      "parameters": {
+        "prompt": "Choose the sentence with a clear modifier.",
+        "options": [
+          "After reviewing the data, the report was written.",
+          "Reviewing the data, the numbers were clear.",
+          "After reviewing the data, Anu wrote the report.",
+          "After reviewing, the spreadsheet was saved."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.006.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Modifiers.",
+      "parameters": {
+        "prompt": "Choose the sentence with a clear modifier.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.006.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Modifiers.",
+      "parameters": {
+        "prompt": "Choose the sentence without a dangling modifier.",
+        "options": [
+          "Walking to class, the notice was visible.",
+          "Walking to class, the rain started.",
+          "Walking to class, the classroom opened.",
+          "Walking to class, Ravi saw the notice."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.006.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Modifiers.",
+      "parameters": {
+        "left": "Modifiers should sit near the word they describe. An introductory participial phrase normally describes the subject of the following clause. A dangling modifier assigns the action to an impossible subject.",
+        "right": "Repair two dangling modifiers in workplace messages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Modifiers in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Repair two dangling modifiers in workplace messages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.006.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    },
+    {
+      "id": "kinetic.verbal.006.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Modifiers without reopening the explanation.",
+      "parameters": {
+        "prompt": "Choose the sentence without a dangling modifier.",
+        "options": [
+          "Walking to class, the notice was visible.",
+          "Walking to class, the rain started.",
+          "Walking to class, the classroom opened.",
+          "Walking to class, Ravi saw the notice."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.006.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.006"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.006",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.sentence_correction"
+  },
+  "prerequisites": []
+}

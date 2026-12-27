@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.oop.010.v1",
+  "content_version": 1,
+  "skill_id": "coding.classes",
+  "title": "Construction and lifetime — Resource cleanup",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.oop.010.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Construction establishes a valid initial state. Resource cleanup depends on the language and ownership model; garbage collection is not a guarantee of timely external resource release.",
+      "parameters": {
+        "concept": "Construction and lifetime — Resource cleanup",
+        "description": "Construction establishes a valid initial state. Resource cleanup depends on the language and ownership model; garbage collection is not a guarantee of timely external resource release.",
+        "worked_example": {
+          "title": "Resource cleanup",
+          "problem": "In Java, which pattern reliably closes an AutoCloseable resource at scope exit?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Construction and lifetime — Resource cleanup.",
+      "parameters": {
+        "prompt": "In Java, which pattern reliably closes an AutoCloseable resource at scope exit?",
+        "options": [
+          "A finalizer with no explicit close",
+          "Set reference to null only",
+          "try-with-resources",
+          "Wait for garbage collection"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.oop.010.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Construction and lifetime — Resource cleanup.",
+      "parameters": {
+        "prompt": "In Java, which pattern reliably closes an AutoCloseable resource at scope exit?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.oop.010.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Construction and lifetime — Resource cleanup.",
+      "parameters": {
+        "prompt": "Rectangle requires positive sides; new Rectangle(0,5) should?",
+        "options": [
+          "Accept because only one side is zero",
+          "Reject invalid input",
+          "Silently create invalid rectangle",
+          "Return negative area"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.oop.010.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Construction and lifetime — Resource cleanup.",
+      "parameters": {
+        "left": "Construction establishes a valid initial state. Resource cleanup depends on the language and ownership model; garbage collection is not a guarantee of timely external resource release.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Construction and lifetime — Resource cleanup in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.oop.010.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.oop.010.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Construction and lifetime — Resource cleanup without reopening the explanation.",
+      "parameters": {
+        "prompt": "Rectangle requires positive sides; new Rectangle(0,5) should?",
+        "options": [
+          "Accept because only one side is zero",
+          "Reject invalid input",
+          "Silently create invalid rectangle",
+          "Return negative area"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.oop.010.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.oop.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.oop.010",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.classes"
+  },
+  "prerequisites": []
+}

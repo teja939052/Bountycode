@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.005.v1",
+  "content_version": 1,
+  "skill_id": "c.type_casting_c",
+  "title": "Integer promotions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.005.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Small integer types are promoted before arithmetic.",
+      "parameters": {
+        "concept": "Integer promotions",
+        "description": "Small integer types are promoted before arithmetic.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "unsigned char a=250, b=10; printf(\"%d\", a+b);"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Integer promotions.",
+      "parameters": {
+        "prompt": "With unsigned char x=255, what is x+1 as an int?",
+        "options": [
+          "256",
+          "255",
+          "Undefined",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.005.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Integer promotions.",
+      "parameters": {
+        "prompt": "unsigned char a=250, b=10; printf(\"%d\", a+b);",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.005.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Integer promotions.",
+      "parameters": {
+        "prompt": "What happens when 260 is assigned to an 8-bit unsigned char?",
+        "options": [
+          "4",
+          "Undefined",
+          "260",
+          "255"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.005.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Integer promotions.",
+      "parameters": {
+        "left": "Small integer types are promoted before arithmetic.",
+        "right": "Compare expression type and destination type in an interview.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Integer promotions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare expression type and destination type in an interview."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.005.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    },
+    {
+      "id": "kinetic.c.005.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Integer promotions without reopening the explanation.",
+      "parameters": {
+        "prompt": "What happens when 260 is assigned to an 8-bit unsigned char?",
+        "options": [
+          "4",
+          "Undefined",
+          "260",
+          "255"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.005.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.005",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.type_casting_c"
+  },
+  "prerequisites": []
+}

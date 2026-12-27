@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.02.v2",
+  "content_version": 1,
+  "skill_id": "java.jvm_architecture",
+  "title": "Run code with an explicit classpath",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: The classpath tells the JVM where to locate application classes and resources.",
+      "parameters": {
+        "concept": "Run code with an explicit classpath",
+        "description": "The classpath tells the JVM where to locate application classes and resources.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Main.class.getName());\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Run code with an explicit classpath.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "Main",
+          "java.util.ArrayList",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Run code with an explicit classpath.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Run code with an explicit classpath.",
+      "parameters": {
+        "prompt": "How do you run pkg.App with compiled classes rooted at out?",
+        "options": [
+          "java -cp out/pkg App",
+          "java out/pkg/App.class",
+          "java -cp out pkg.App",
+          "javac -cp pkg.App"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Run code with an explicit classpath.",
+      "parameters": {
+        "left": "The classpath tells the JVM where to locate application classes and resources.",
+        "right": "Compile a packaged class into out and run it by its fully qualified name.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Run code with an explicit classpath in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compile a packaged class into out and run it by its fully qualified name."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Run code with an explicit classpath without reopening the explanation.",
+      "parameters": {
+        "prompt": "How do you run pkg.App with compiled classes rooted at out?",
+        "options": [
+          "java -cp out/pkg App",
+          "java out/pkg/App.class",
+          "java -cp out pkg.App",
+          "javac -cp pkg.App"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.02",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.jvm_architecture"
+  },
+  "prerequisites": []
+}

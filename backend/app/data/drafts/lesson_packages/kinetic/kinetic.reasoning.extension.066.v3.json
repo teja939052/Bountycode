@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.066.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.clocks_calendars",
+  "title": "Gregorian leap-year century exception",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.066.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Divisibility by four gives leap year except centuries not divisible by 400.",
+      "parameters": {
+        "concept": "Gregorian leap-year century exception",
+        "description": "Divisibility by four gives leap year except centuries not divisible by 400.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "1900 under Gregorian rules?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Gregorian leap-year century exception.",
+      "parameters": {
+        "prompt": "2000 under Gregorian rules?",
+        "options": [
+          "Common year",
+          "Both",
+          "Neither",
+          "Leap year"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.066.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Gregorian leap-year century exception.",
+      "parameters": {
+        "prompt": "1900 under Gregorian rules?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.066.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Gregorian leap-year century exception.",
+      "parameters": {
+        "prompt": "2100 under Gregorian rules?",
+        "options": [
+          "Both",
+          "Neither",
+          "Leap year",
+          "Common year"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.066.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Gregorian leap-year century exception.",
+      "parameters": {
+        "left": "Divisibility by four gives leap year except centuries not divisible by 400.",
+        "right": "Construct a new example of gregorian leap-year century exception, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Gregorian leap-year century exception in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of gregorian leap-year century exception, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.066.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.066.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Gregorian leap-year century exception without reopening the explanation.",
+      "parameters": {
+        "prompt": "2100 under Gregorian rules?",
+        "options": [
+          "Both",
+          "Neither",
+          "Leap year",
+          "Common year"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.066.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.066"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.066",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.clocks_calendars"
+  },
+  "prerequisites": []
+}

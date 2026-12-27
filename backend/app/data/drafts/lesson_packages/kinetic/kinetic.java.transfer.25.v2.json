@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.25.v2",
+  "content_version": 1,
+  "skill_id": "coding.files",
+  "title": "Append records with explicit file options",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.25.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Files.writeString normally truncates an existing file.",
+      "parameters": {
+        "concept": "Append records with explicit file options",
+        "description": "Files.writeString normally truncates an existing file.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"A\");Files.writeString(p,\"B\",StandardOpenOption.APPEND);System.out.println(Files.readString(p));}finally{Files.deleteIfExists(p);}\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Append records with explicit file options.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "B",
+          "AB",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.25.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Append records with explicit file options.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.25.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Append records with explicit file options.",
+      "parameters": {
+        "prompt": "Which options append and create when absent?",
+        "options": [
+          "TRUNCATE_EXISTING only",
+          "CREATE, APPEND",
+          "READ",
+          "CREATE_NEW only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.25.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Append records with explicit file options.",
+      "parameters": {
+        "left": "Files.writeString normally truncates an existing file.",
+        "right": "Append two complete log records to a temporary path.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Append records with explicit file options in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Append two complete log records to a temporary path."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.25.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.25.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Append records with explicit file options without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which options append and create when absent?",
+        "options": [
+          "TRUNCATE_EXISTING only",
+          "CREATE, APPEND",
+          "READ",
+          "CREATE_NEW only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.25.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.25"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.25",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.files"
+  },
+  "prerequisites": []
+}

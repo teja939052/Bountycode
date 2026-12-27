@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.shared-string-contracts.04.v3",
+  "content_version": 1,
+  "skill_id": "coding.strings",
+  "title": "Exact prefix test",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
+      "parameters": {
+        "concept": "Exact prefix test",
+        "description": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
+        "worked_example": {
+          "title": "Trace the programming behavior",
+          "problem": "Predict the output and explain the rule for this concrete example.",
+          "code": "print(int('python'.startswith('py')))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Exact prefix test.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int('cpython'.startswith('py')))",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "Runtime error"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-string-contracts.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Exact prefix test.",
+      "parameters": {
+        "prompt": "Predict the output and explain the rule for this concrete example.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-string-contracts.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Exact prefix test.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int('py'.startswith('python')))",
+        "options": [
+          "1",
+          "No output",
+          "Runtime error",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-string-contracts.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Exact prefix test.",
+      "parameters": {
+        "left": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
+        "right": "Modify one input in the worked example for exact prefix test, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Exact prefix test in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify one input in the worked example for exact prefix test, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-string-contracts.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-string-contracts.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Exact prefix test without reopening the explanation.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int('py'.startswith('python')))",
+        "options": [
+          "1",
+          "No output",
+          "Runtime error",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-string-contracts.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-string-contracts.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.shared-string-contracts.04",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.strings"
+  },
+  "prerequisites": []
+}

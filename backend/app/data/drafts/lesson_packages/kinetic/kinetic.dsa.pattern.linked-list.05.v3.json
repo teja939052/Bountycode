@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.linked-list.05.v3",
+  "content_version": 1,
+  "skill_id": "dsa.linked_list",
+  "title": "Iterative reversal",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head.",
+      "parameters": {
+        "concept": "Iterative reversal",
+        "description": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\nprev=None;p=head\nwhile p is not None:\n    nxt=p.next;p.next=prev;prev=p;p=nxt\nhead=prev\ncur=head;out=[]\nwhile cur is not None:out.append(cur.v);cur=cur.next\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Iterative reversal.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Singleton\".",
+        "options": [
+          "3 2 1",
+          "9",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.05.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Iterative reversal.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.05.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Iterative reversal.",
+      "parameters": {
+        "prompt": "Why save next before overwriting current.next?",
+        "options": [
+          "To duplicate the node's value",
+          "To sort the list",
+          "To retain access to the untouched suffix",
+          "To avoid changing any links"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.05.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Iterative reversal.",
+      "parameters": {
+        "left": "Iterative reversal maintains a reversed processed prefix and an untouched suffix. Save next, point current.next to prev, then advance prev and current. The final prev becomes head.",
+        "right": "Reverse twice and verify the original node order, not just values.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Iterative reversal in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Reverse twice and verify the original node order, not just values."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.05.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.05.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Iterative reversal without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why save next before overwriting current.next?",
+        "options": [
+          "To duplicate the node's value",
+          "To sort the list",
+          "To retain access to the untouched suffix",
+          "To avoid changing any links"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.05.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.linked-list.05",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.linked_list"
+  },
+  "prerequisites": []
+}

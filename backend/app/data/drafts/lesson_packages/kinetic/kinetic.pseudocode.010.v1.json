@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudocode.010.v1",
+  "content_version": 1,
+  "skill_id": "pseudocode.off_by_one_detection",
+  "title": "Loop bounds",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudocode.010.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A loop boundary defines which indices execute.",
+      "parameters": {
+        "concept": "Loop bounds",
+        "description": "A loop boundary defines which indices execute.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "sum←0; FOR i FROM 0 TO 3: sum←sum+i"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Loop bounds.",
+      "parameters": {
+        "prompt": "How many iterations occur?",
+        "options": [
+          "0",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.010.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Loop bounds.",
+      "parameters": {
+        "prompt": "sum←0; FOR i FROM 0 TO 3: sum←sum+i",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.010.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Loop bounds.",
+      "parameters": {
+        "prompt": "For an array of length 6, which inclusive bounds visit each index exactly once?",
+        "options": [
+          "1 to 6",
+          "0 to 6",
+          "0 to 5",
+          "1 to 5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.010.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Loop bounds.",
+      "parameters": {
+        "left": "A loop boundary defines which indices execute.",
+        "right": "Trace an empty array by ensuring the loop executes zero times.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Loop bounds in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace an empty array by ensuring the loop executes zero times."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.010.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    },
+    {
+      "id": "kinetic.pseudocode.010.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Loop bounds without reopening the explanation.",
+      "parameters": {
+        "prompt": "For an array of length 6, which inclusive bounds visit each index exactly once?",
+        "options": [
+          "1 to 6",
+          "0 to 6",
+          "0 to 5",
+          "1 to 5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudocode.010.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.010",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.off_by_one_detection"
+  },
+  "prerequisites": []
+}

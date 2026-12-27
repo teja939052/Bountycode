@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.13.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dfs",
+  "title": "Detect a graph bridge using discovery and low-link times",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In a simple undirected graph DFS, low[v] is the earliest discovery time reachable from v's subtree using tree edges and a back edge. A DFS tree edge u-v is a bridge exactly when low[v]>tin[u].",
+      "parameters": {
+        "concept": "Detect a graph bridge using discovery and low-link times",
+        "description": "In a simple undirected graph DFS, low[v] is the earliest discovery time reachable from v's subtree using tree edges and a back edge. A DFS tree edge u-v is a bridge exactly when low[v]>tin[u].",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "In a simple undirected graph DFS, low[v] is the earliest discovery time reachable from v's subtree using tree edges and a back edge. A DFS tree edge u-v is a bridge exactly when low[v]>tin[u].",
+          "code": "g=[0,1,1,0,1,0,1,0,1,1,0,1,0,0,1,0]\nn=4\ntin=[0]*n\nlow=[0]*n\nclock=0\nbridges=0\ncut=set()\ndef dfs(u,parent):\n    global clock,bridges\n    clock+=1;tin[u]=low[u]=clock\n    children=0\n    for v in range(n):\n        if not g[u*n+v] or v==parent: continue\n        if tin[v]: low[u]=min(low[u],tin[v])\n        else:\n            children+=1;dfs(v,u);low[u]=min(low[u],low[v])\n            if low[v]>tin[u]: bridges+=1\n            if parent!=-1 and low[v]>=tin[u]: cut.add(u)\n    if parent==-1 and children>1: cut.add(u)\nfor u in range(n):\n    if not tin[u]: dfs(u,-1)\nprint(bridges if 0==0 else len(cut))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Detect a graph bridge using discovery and low-link times.",
+      "parameters": {
+        "prompt": "Predict the exact output for 3 vertices, simple undirected edges [[0,1],[1,2]]; count bridges.",
+        "options": [
+          "1",
+          "3",
+          "No output",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.13.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Detect a graph bridge using discovery and low-link times.",
+      "parameters": {
+        "prompt": "In a simple undirected graph DFS, low[v] is the earliest discovery time reachable from v's subtree using tree edges and a back edge. A DFS tree edge u-v is a bridge exactly when low[v]>tin[u].",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.13.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Detect a graph bridge using discovery and low-link times.",
+      "parameters": {
+        "prompt": "What does low[v]>tin[u] imply for a DFS tree edge u-v?",
+        "options": [
+          "The edge is necessarily part of a cycle",
+          "The vertex v is the DFS root",
+          "The graph must be complete",
+          "The subtree has no back edge reaching u or an ancestor, so the edge is a bridge"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.13.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Detect a graph bridge using discovery and low-link times.",
+      "parameters": {
+        "left": "In a simple undirected graph DFS, low[v] is the earliest discovery time reachable from v's subtree using tree edges and a back edge. A DFS tree edge u-v is a bridge exactly when low[v]>tin[u].",
+        "right": "Verify each reported bridge by removing it and comparing connected-component counts.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Detect a graph bridge using discovery and low-link times in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Verify each reported bridge by removing it and comparing connected-component counts."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.13.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.13.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Detect a graph bridge using discovery and low-link times without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does low[v]>tin[u] imply for a DFS tree edge u-v?",
+        "options": [
+          "The edge is necessarily part of a cycle",
+          "The vertex v is the DFS root",
+          "The graph must be complete",
+          "The subtree has no back edge reaching u or an ancestor, so the edge is a bridge"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.13.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dfs"
+  },
+  "prerequisites": []
+}

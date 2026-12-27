@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.72.v2",
+  "content_version": 1,
+  "skill_id": "dsa.math_geometry",
+  "title": "Normalize negative modular residues across languages",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.72.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+      "parameters": {
+        "concept": "Normalize negative modular residues across languages",
+        "description": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Compare the changed input and predict the output.",
+          "code": "print(-7%5)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Normalize negative modular residues across languages.",
+      "parameters": {
+        "prompt": "Predict the exact output for input 7.",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.72.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Normalize negative modular residues across languages.",
+      "parameters": {
+        "prompt": "Compare the changed input and predict the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.72.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Normalize negative modular residues across languages.",
+      "parameters": {
+        "prompt": "What is the canonical residue of -7 modulo 5?",
+        "options": [
+          "-2",
+          "3",
+          "2",
+          "-7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.72.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Normalize negative modular residues across languages.",
+      "parameters": {
+        "left": "For a positive modulus m, canonical residues lie in [0,m). C, C++ and Java remainder can be negative; Python % with positive m already returns a nonnegative residue. Adjust a negative remainder by adding m once.",
+        "right": "Normalize circular-buffer positions after moving backwards.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Normalize negative modular residues across languages in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Normalize circular-buffer positions after moving backwards."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.72.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.72.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Normalize negative modular residues across languages without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the canonical residue of -7 modulo 5?",
+        "options": [
+          "-2",
+          "3",
+          "2",
+          "-7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.72.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.72"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.72",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.math_geometry"
+  },
+  "prerequisites": []
+}

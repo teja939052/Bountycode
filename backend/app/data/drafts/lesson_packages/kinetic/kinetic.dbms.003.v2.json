@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.003.v2",
+  "content_version": 1,
+  "skill_id": "sql.constraints",
+  "title": "Foreign keys",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A foreign key requires a referencing nonnull value to match a referenced candidate key, subject to constraint timing and NULL rules. It does not make the referencing column unique.",
+      "parameters": {
+        "concept": "Foreign keys",
+        "description": "A foreign key requires a referencing nonnull value to match a referenced candidate key, subject to constraint timing and NULL rules. It does not make the referencing column unique.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Orders.customer_id references Customers.id. Can two orders reference customer 7?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Foreign keys.",
+      "parameters": {
+        "prompt": "Orders.customer_id references Customers.id. Can two orders reference customer 7?",
+        "options": [
+          "No, foreign keys are unique",
+          "Only if their order IDs match",
+          "Only if customers has no key",
+          "Yes, absent a separate uniqueness restriction"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Foreign keys.",
+      "parameters": {
+        "prompt": "Orders.customer_id references Customers.id. Can two orders reference customer 7?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Foreign keys.",
+      "parameters": {
+        "prompt": "A nonnull reference has no matching parent at constraint checking. What happens?",
+        "options": [
+          "The constraint rejects it",
+          "Creates a parent automatically",
+          "Ignores it always",
+          "Changes every parent key"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Foreign keys.",
+      "parameters": {
+        "left": "A foreign key requires a referencing nonnull value to match a referenced candidate key, subject to constraint timing and NULL rules. It does not make the referencing column unique.",
+        "right": "Design student/course/enrollment keys; explain CASCADE versus RESTRICT.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Foreign keys in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design student/course/enrollment keys; explain CASCADE versus RESTRICT."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    },
+    {
+      "id": "kinetic.dbms.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Foreign keys without reopening the explanation.",
+      "parameters": {
+        "prompt": "A nonnull reference has no matching parent at constraint checking. What happens?",
+        "options": [
+          "The constraint rejects it",
+          "Creates a parent automatically",
+          "Ignores it always",
+          "Changes every parent key"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dbms.003",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.constraints"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.calls.04.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.scope_parameter_behavior",
+  "title": "Value parameter versus reference parameter",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.calls.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: This dialect explicitly marks reference parameters REF and passes other integer parameters by value.",
+      "parameters": {
+        "concept": "Value parameter versus reference parameter",
+        "description": "This dialect explicitly marks reference parameters REF and passes other integer parameters by value.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "PROCEDURE p(v, REF r): v←v+1; r←r+1; x←5;y←9; CALL p(x,y); PRINT x,y"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Value parameter versus reference parameter.",
+      "parameters": {
+        "prompt": "Starting x=2,y=4 with p, output?",
+        "options": [
+          "2,5",
+          "3,4",
+          "2,4",
+          "3,5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Value parameter versus reference parameter.",
+      "parameters": {
+        "prompt": "PROCEDURE p(v, REF r): v←v+1; r←r+1; x←5;y←9; CALL p(x,y); PRINT x,y",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Value parameter versus reference parameter.",
+      "parameters": {
+        "prompt": "If both parameters are explicitly REF and x=2,y=4?",
+        "options": [
+          "3,4",
+          "3,5",
+          "2,4",
+          "2,5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Value parameter versus reference parameter.",
+      "parameters": {
+        "left": "This dialect explicitly marks reference parameters REF and passes other integer parameters by value.",
+        "right": "Explain how the result differs if a function returns the new value rather than modifying a reference.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Value parameter versus reference parameter in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain how the result differs if a function returns the new value rather than modifying a reference."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Value parameter versus reference parameter without reopening the explanation.",
+      "parameters": {
+        "prompt": "If both parameters are explicitly REF and x=2,y=4?",
+        "options": [
+          "3,4",
+          "3,5",
+          "2,4",
+          "2,5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.calls.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.calls.04",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior"
+  },
+  "prerequisites": []
+}

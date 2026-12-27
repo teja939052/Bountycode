@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.002.v1",
+  "content_version": 1,
+  "skill_id": "sql.constraints",
+  "title": "Keys",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.002.v1.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A candidate key is a minimal set of attributes that uniquely identifies a row under the relation's rules.",
+      "parameters": {
+        "concept": "Keys",
+        "description": "A candidate key is a minimal set of attributes that uniquely identifies a row under the relation's rules.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Student(id,email,name): id and email each unique and non-null."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Keys.",
+      "parameters": {
+        "prompt": "If id alone uniquely identifies a row, is {id,name} a minimal candidate key?",
+        "options": [
+          "Always primary",
+          "Yes",
+          "No",
+          "Only when names differ"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.002.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Keys.",
+      "parameters": {
+        "prompt": "Student(id,email,name): id and email each unique and non-null.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.002.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Keys.",
+      "parameters": {
+        "prompt": "Which statement about a primary key is true?",
+        "options": [
+          "It may contain NULL",
+          "Every table has multiple primary keys",
+          "It is a selected candidate key",
+          "It must be a text field"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.002.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Keys.",
+      "parameters": {
+        "left": "A candidate key is a minimal set of attributes that uniquely identifies a row under the relation's rules.",
+        "right": "Design candidate and foreign keys for students, courses and enrollments.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Keys in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design candidate and foreign keys for students, courses and enrollments."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.002.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    },
+    {
+      "id": "kinetic.dbms.002.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Keys without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which statement about a primary key is true?",
+        "options": [
+          "It may contain NULL",
+          "Every table has multiple primary keys",
+          "It is a selected candidate key",
+          "It must be a text field"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.002.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dbms.002",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.constraints"
+  },
+  "prerequisites": []
+}

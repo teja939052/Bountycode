@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.43.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Specify the required result before choosing an algorithm",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.43.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Returning a boolean, an index, a value or a count are distinct contracts.",
+      "parameters": {
+        "concept": "Specify the required result before choosing an algorithm",
+        "description": "Returning a boolean, an index, a value or a count are distinct contracts.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict before revealing.",
+          "code": "a=[4,7,9]\nprint(7 in a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Specify the required result before choosing an algorithm.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "1",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.43.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Specify the required result before choosing an algorithm.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.43.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Specify the required result before choosing an algorithm.",
+      "parameters": {
+        "prompt": "Is a matching value sufficient when the requested result is its index?",
+        "options": [
+          "Yes always",
+          "Only if sorted",
+          "No",
+          "Only if positive"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.43.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Specify the required result before choosing an algorithm.",
+      "parameters": {
+        "left": "Returning a boolean, an index, a value or a count are distinct contracts.",
+        "right": "Write separate contracts for contains, first index and count.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Specify the required result before choosing an algorithm in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write separate contracts for contains, first index and count."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.43.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.43.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Specify the required result before choosing an algorithm without reopening the explanation.",
+      "parameters": {
+        "prompt": "Is a matching value sufficient when the requested result is its index?",
+        "options": [
+          "Yes always",
+          "Only if sorted",
+          "No",
+          "Only if positive"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.43.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.43"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.43",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Range parity queries with prefix parity",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Prefix parity is cumulative XOR of the parity bits. XOR of two boundary parities cancels their common prefix, leaving parity of the half-open range sum.",
+      "parameters": {
+        "concept": "Range parity queries with prefix parity",
+        "description": "Prefix parity is cumulative XOR of the parity bits. XOR of two boundary parities cancels their common prefix, leaving parity of the half-open range sum.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Prefix parity is cumulative XOR of the parity bits. XOR of two boundary parities cancels their common prefix, leaving parity of the half-open range sum.",
+          "code": "a=[3,2,4,5]\np=[0]\nfor x in a: p.append(p[-1]^(x&1))\nprint(p[4]^p[1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Range parity queries with prefix parity.",
+      "parameters": {
+        "prompt": "Predict the exact output for Parity of sum in [0,2) in [1,3,2].",
+        "options": [
+          "1",
+          "-1",
+          "No output",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Range parity queries with prefix parity.",
+      "parameters": {
+        "prompt": "Prefix parity is cumulative XOR of the parity bits. XOR of two boundary parities cancels their common prefix, leaving parity of the half-open range sum.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Range parity queries with prefix parity.",
+      "parameters": {
+        "prompt": "Why does XOR of prefix parities cancel the common prefix?",
+        "options": [
+          "XOR always returns its left operand",
+          "Every prefix sum is even",
+          "XOR depends on the order of subtraction",
+          "A bit XOR itself is zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Range parity queries with prefix parity.",
+      "parameters": {
+        "left": "Prefix parity is cumulative XOR of the parity bits. XOR of two boundary parities cancels their common prefix, leaving parity of the half-open range sum.",
+        "right": "Support multiple parity queries and test empty ranges and single odd elements.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Range parity queries with prefix parity in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Support multiple parity queries and test empty ranges and single odd elements."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Range parity queries with prefix parity without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why does XOR of prefix parities cancel the common prefix?",
+        "options": [
+          "XOR always returns its left operand",
+          "Every prefix sum is even",
+          "XOR depends on the order of subtraction",
+          "A bit XOR itself is zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

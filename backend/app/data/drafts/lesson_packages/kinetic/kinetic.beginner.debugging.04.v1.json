@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.debugging.04.v1",
+  "content_version": 1,
+  "skill_id": "coding.debugging",
+  "title": "Read compiler diagnostics",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.debugging.04.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A compiler diagnostic often includes a file, line, column and message.",
+      "parameters": {
+        "concept": "Read compiler diagnostics",
+        "description": "A compiler diagnostic often includes a file, line, column and message.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "C: int x = 3\nprintf(\"%d\", x); inside a function. Diagnostic points near printf."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Read compiler diagnostics.",
+      "parameters": {
+        "prompt": "Where should you also inspect when the message points to printf?",
+        "options": [
+          "Unrelated source files first",
+          "Only the last line",
+          "The preceding declaration",
+          "The monitor settings"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.04.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Read compiler diagnostics.",
+      "parameters": {
+        "prompt": "C: int x = 3\nprintf(\"%d\", x); inside a function. Diagnostic points near printf.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.04.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Read compiler diagnostics.",
+      "parameters": {
+        "prompt": "What should you do after fixing the first syntax error?",
+        "options": [
+          "Assume every error is gone",
+          "Disable diagnostics",
+          "Rebuild and inspect remaining diagnostics",
+          "Delete the whole program"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.04.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Read compiler diagnostics.",
+      "parameters": {
+        "left": "A compiler diagnostic often includes a file, line, column and message.",
+        "right": "Explain a real compiler diagnostic in terms of location, cause and minimal repair.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Read compiler diagnostics in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain a real compiler diagnostic in terms of location, cause and minimal repair."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.04.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.04.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Read compiler diagnostics without reopening the explanation.",
+      "parameters": {
+        "prompt": "What should you do after fixing the first syntax error?",
+        "options": [
+          "Assume every error is gone",
+          "Disable diagnostics",
+          "Rebuild and inspect remaining diagnostics",
+          "Delete the whole program"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.04.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.debugging.04",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.debugging"
+  },
+  "prerequisites": []
+}

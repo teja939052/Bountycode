@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.quant.021.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.prime_factorization",
+  "title": "Prime powers and divisors — Divisor count",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.quant.021.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+      "parameters": {
+        "concept": "Prime powers and divisors — Divisor count",
+        "description": "Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+        "worked_example": {
+          "title": "Divisor count",
+          "problem": "12=2²×3: positive divisors count?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Prime powers and divisors — Divisor count.",
+      "parameters": {
+        "prompt": "12=2²×3: positive divisors count?",
+        "options": [
+          "8",
+          "5",
+          "4",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.021.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Prime powers and divisors — Divisor count.",
+      "parameters": {
+        "prompt": "12=2²×3: positive divisors count?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.021.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Prime powers and divisors — Divisor count.",
+      "parameters": {
+        "prompt": "72=2³×3²: smallest positive multiplier to make a square?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.021.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Prime powers and divisors — Divisor count.",
+      "parameters": {
+        "left": "Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Prime powers and divisors — Divisor count in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.021.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.021.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Prime powers and divisors — Divisor count without reopening the explanation.",
+      "parameters": {
+        "prompt": "72=2³×3²: smallest positive multiplier to make a square?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.021.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.quant.021",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.prime_factorization"
+  },
+  "prerequisites": []
+}

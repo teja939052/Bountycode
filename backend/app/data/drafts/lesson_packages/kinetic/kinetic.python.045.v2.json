@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.045.v2",
+  "content_version": 1,
+  "skill_id": "coding.data_structures",
+  "title": "Heapq",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.045.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: heapq maintains a min-heap in a list.",
+      "parameters": {
+        "concept": "Heapq",
+        "description": "heapq maintains a min-heap in a list.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "import heapq\nh = [5, 2, 8]\nheapq.heapify(h)\nheapq.heappush(h, 1)\nprint(heapq.heappop(h))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Heapq.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "None"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.045.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Heapq.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.045.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Heapq.",
+      "parameters": {
+        "prompt": "Does heapify fully sort the list?",
+        "options": [
+          "No",
+          "Only distinct numbers",
+          "Only length three",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.045.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Heapq.",
+      "parameters": {
+        "left": "heapq maintains a min-heap in a list.",
+        "right": "Keep the largest k values using a bounded min-heap.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Heapq in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Keep the largest k values using a bounded min-heap."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.045.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    },
+    {
+      "id": "kinetic.python.045.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Heapq without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does heapify fully sort the list?",
+        "options": [
+          "No",
+          "Only distinct numbers",
+          "Only length three",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.045.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.045"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.045",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.data_structures"
+  },
+  "prerequisites": []
+}

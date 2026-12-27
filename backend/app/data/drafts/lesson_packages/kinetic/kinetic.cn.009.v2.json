@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.009.v2",
+  "content_version": 1,
+  "skill_id": "networking.ip_addressing",
+  "title": "IPv6",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: IPv6 addresses contain 128 bits, written as hexadecimal groups. Leading zeros in a group may be omitted; a single :: may compress a consecutive sequence of zero groups.",
+      "parameters": {
+        "concept": "IPv6",
+        "description": "IPv6 addresses contain 128 bits, written as hexadecimal groups. Leading zeros in a group may be omitted; a single :: may compress a consecutive sequence of zero groups.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "How many bits in IPv6?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for IPv6.",
+      "parameters": {
+        "prompt": "How many bits in IPv6?",
+        "options": [
+          "32",
+          "128",
+          "64",
+          "256"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using IPv6.",
+      "parameters": {
+        "prompt": "How many bits in IPv6?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in IPv6.",
+      "parameters": {
+        "prompt": "How many :: compressions may appear in one IPv6 address?",
+        "options": [
+          "Any number",
+          "Exactly two",
+          "At most one",
+          "None ever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for IPv6.",
+      "parameters": {
+        "left": "IPv6 addresses contain 128 bits, written as hexadecimal groups. Leading zeros in a group may be omitted; a single :: may compress a consecutive sequence of zero groups.",
+        "right": "Expand 2001:db8::1 into eight groups.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply IPv6 in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Expand 2001:db8::1 into eight groups."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.cn.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for IPv6 without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many :: compressions may appear in one IPv6 address?",
+        "options": [
+          "Any number",
+          "Exactly two",
+          "At most one",
+          "None ever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.009",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.ip_addressing"
+  },
+  "prerequisites": []
+}

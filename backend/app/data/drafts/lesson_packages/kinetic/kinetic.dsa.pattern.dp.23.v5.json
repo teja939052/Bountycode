@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.23.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Partition equal subset sum using descending updates",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An equal partition requires even total S and a subset summing to S/2. Update a one-dimensional reachable table in descending order so each item is used at most once.",
+      "parameters": {
+        "concept": "Partition equal subset sum using descending updates",
+        "description": "An equal partition requires even total S and a subset summing to S/2. Update a one-dimensional reachable table in descending order so each item is used at most once.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "An equal partition requires even total S and a subset summing to S/2. Update a one-dimensional reachable table in descending order so each item is used at most once.",
+          "code": "a=[1,5,11,5]\ns=sum(a)\nt=s//2\ndp=[False]*(t+1)\ndp[0]=True\nif s%2==0:\n    for x in a:\n        for j in range(t,x-1,-1): dp[j]=dp[j] or dp[j-x]\nprint(int(s%2==0 and dp[t]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partition equal subset sum using descending updates.",
+      "parameters": {
+        "prompt": "Predict the exact output for Partition [1,2,3,5] into equal sums (1 or 0).",
+        "options": [
+          "An error occurs",
+          "0",
+          "1",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.23.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Partition equal subset sum using descending updates.",
+      "parameters": {
+        "prompt": "An equal partition requires even total S and a subset summing to S/2. Update a one-dimensional reachable table in descending order so each item is used at most once.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.23.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partition equal subset sum using descending updates.",
+      "parameters": {
+        "prompt": "Why process subset capacities in descending order?",
+        "options": [
+          "It sorts the input in decreasing order",
+          "It permits unlimited copies of each item",
+          "It makes all odd totals feasible",
+          "Each transition reads the previous item's reachable states"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.23.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partition equal subset sum using descending updates.",
+      "parameters": {
+        "left": "An equal partition requires even total S and a subset summing to S/2. Update a one-dimensional reachable table in descending order so each item is used at most once.",
+        "right": "Return a witness subset using a two-dimensional table and validate that its sum is half the total.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Partition equal subset sum using descending updates in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return a witness subset using a two-dimensional table and validate that its sum is half the total."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.23.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.23.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partition equal subset sum using descending updates without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why process subset capacities in descending order?",
+        "options": [
+          "It sorts the input in decreasing order",
+          "It permits unlimited copies of each item",
+          "It makes all odd totals feasible",
+          "Each transition reads the previous item's reachable states"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.23.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.23"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.23",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.024.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.visual_reasoning",
+  "title": "Pattern completion",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.024.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Pattern completion needs a stated or strongly supported transformation. For symbolic grids, identify how each row or column changes, then apply that same rule to the missing position.",
+      "parameters": {
+        "concept": "Pattern completion",
+        "description": "Pattern completion needs a stated or strongly supported transformation. For symbolic grids, identify how each row or column changes, then apply that same rule to the missing position.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Rows follow addition: (2,3,5), (4,6,10), (7,8,?). Missing?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pattern completion.",
+      "parameters": {
+        "prompt": "Rows follow addition: (2,3,5), (4,6,10), (7,8,?). Missing?",
+        "options": [
+          "15",
+          "14",
+          "16",
+          "56"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.024.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Pattern completion.",
+      "parameters": {
+        "prompt": "Rows follow addition: (2,3,5), (4,6,10), (7,8,?). Missing?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.024.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pattern completion.",
+      "parameters": {
+        "prompt": "Rows follow multiplication: (2,3,6), (4,2,8), (5,3,?). Missing?",
+        "options": [
+          "8",
+          "15",
+          "10",
+          "18"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.024.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pattern completion.",
+      "parameters": {
+        "left": "Pattern completion needs a stated or strongly supported transformation. For symbolic grids, identify how each row or column changes, then apply that same rule to the missing position.",
+        "right": "Create a symbolic matrix with one missing entry and an unambiguous rule.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Pattern completion in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a symbolic matrix with one missing entry and an unambiguous rule."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.024.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.024.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pattern completion without reopening the explanation.",
+      "parameters": {
+        "prompt": "Rows follow multiplication: (2,3,6), (4,2,8), (5,3,?). Missing?",
+        "options": [
+          "8",
+          "15",
+          "10",
+          "18"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.024.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.024"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.024",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.visual_reasoning"
+  },
+  "prerequisites": []
+}

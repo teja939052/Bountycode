@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.004.v1",
+  "content_version": 1,
+  "skill_id": "dsa.sliding_window",
+  "title": "Window sum maintenance — First shift",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating.",
+      "parameters": {
+        "concept": "Window sum maintenance — First shift",
+        "description": "For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Return the maximum sum among contiguous windows of positive width k.",
+          "code": "a=[4,1,6,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Window sum maintenance — First shift.",
+      "parameters": {
+        "prompt": "[4,1,6,2], width 2, current sum 5: next sum?",
+        "options": [
+          "11",
+          "3",
+          "7",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Window sum maintenance — First shift.",
+      "parameters": {
+        "prompt": "Return the maximum sum among contiguous windows of positive width k.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Window sum maintenance — First shift.",
+      "parameters": {
+        "prompt": "[5,-3,2], width 2, current window [5,-3]: next window sum?",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "−1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Window sum maintenance — First shift.",
+      "parameters": {
+        "left": "For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Window sum maintenance — First shift in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Window sum maintenance — First shift without reopening the explanation.",
+      "parameters": {
+        "prompt": "[5,-3,2], width 2, current window [5,-3]: next window sum?",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "−1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.004",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sliding_window"
+  },
+  "prerequisites": []
+}

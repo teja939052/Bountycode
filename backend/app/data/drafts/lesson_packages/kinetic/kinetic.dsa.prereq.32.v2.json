@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.32.v2",
+  "content_version": 1,
+  "skill_id": "dsa.heap",
+  "title": "Distinguish queue order from priority order",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.32.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A FIFO queue serves arrival order.",
+      "parameters": {
+        "concept": "Distinguish queue order from priority order",
+        "description": "A FIFO queue serves arrival order.",
+        "worked_example": {
+          "title": "Explore the operation, then implement it",
+          "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+          "code": "from collections import deque\nq=deque([3,1,2])\nprint(q[0])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Distinguish queue order from priority order.",
+      "parameters": {
+        "prompt": "What is the output of the \"Serve minimum priority\" example?",
+        "options": [
+          "1",
+          "3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.32.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Distinguish queue order from priority order.",
+      "parameters": {
+        "prompt": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.32.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Distinguish queue order from priority order.",
+      "parameters": {
+        "prompt": "Which abstract data type serves the smallest numeric priority first?",
+        "options": [
+          "FIFO queue",
+          "Min-priority queue",
+          "LIFO stack",
+          "Unordered set"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.32.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Distinguish queue order from priority order.",
+      "parameters": {
+        "left": "A FIFO queue serves arrival order.",
+        "right": "Use priorities [4,1,3,1] and define a stable tie rule using an arrival index. Trace the removal order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Distinguish queue order from priority order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use priorities [4,1,3,1] and define a stable tie rule using an arrival index. Trace the removal order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.32.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.32.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Distinguish queue order from priority order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which abstract data type serves the smallest numeric priority first?",
+        "options": [
+          "FIFO queue",
+          "Min-priority queue",
+          "LIFO stack",
+          "Unordered set"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.32.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.32"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.32",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.heap"
+  },
+  "prerequisites": []
+}

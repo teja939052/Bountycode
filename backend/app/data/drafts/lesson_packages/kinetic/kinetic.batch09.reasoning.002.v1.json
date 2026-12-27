@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.reasoning.002.v1",
+  "content_version": 1,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Direction displacement — Diagonal distance",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Use north/east as coordinate axes; net displacement depends on final coordinates, not total path length.",
+      "parameters": {
+        "concept": "Direction displacement — Diagonal distance",
+        "description": "Use north/east as coordinate axes; net displacement depends on final coordinates, not total path length.",
+        "worked_example": {
+          "title": "Diagonal distance",
+          "problem": "3 east and 4 north: straight distance?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Direction displacement — Diagonal distance.",
+      "parameters": {
+        "prompt": "3 east and 4 north: straight distance?",
+        "options": [
+          "5",
+          "7",
+          "12",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.002.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Direction displacement — Diagonal distance.",
+      "parameters": {
+        "prompt": "3 east and 4 north: straight distance?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.002.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Direction displacement — Diagonal distance.",
+      "parameters": {
+        "prompt": "Facing north, turn right twice: face?",
+        "options": [
+          "North",
+          "South",
+          "East",
+          "West"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.002.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Direction displacement — Diagonal distance.",
+      "parameters": {
+        "left": "Use north/east as coordinate axes; net displacement depends on final coordinates, not total path length.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Direction displacement — Diagonal distance in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.002.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.002.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Direction displacement — Diagonal distance without reopening the explanation.",
+      "parameters": {
+        "prompt": "Facing north, turn right twice: face?",
+        "options": [
+          "North",
+          "South",
+          "East",
+          "West"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.002.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.reasoning.002",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.direction_sense"
+  },
+  "prerequisites": []
+}

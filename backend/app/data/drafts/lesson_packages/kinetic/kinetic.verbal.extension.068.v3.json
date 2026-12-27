@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.068.v3",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Identify active and passive voice",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.068.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Active makes the doer the subject; passive makes the receiver the subject with be plus participle.",
+      "parameters": {
+        "concept": "Identify active and passive voice",
+        "description": "Active makes the doer the subject; passive makes the receiver the subject with be plus participle.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Engineer repaired the server. (The engineer repaired it.) Voice?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Identify active and passive voice.",
+      "parameters": {
+        "prompt": "The server was repaired by the engineer. Voice?",
+        "options": [
+          "Fragment",
+          "Active",
+          "Passive",
+          "Question"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.068.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Identify active and passive voice.",
+      "parameters": {
+        "prompt": "Engineer repaired the server. (The engineer repaired it.) Voice?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.068.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Identify active and passive voice.",
+      "parameters": {
+        "prompt": "The report was submitted yesterday. Voice?",
+        "options": [
+          "Active",
+          "Passive",
+          "Question",
+          "Fragment"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.068.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Identify active and passive voice.",
+      "parameters": {
+        "left": "Active makes the doer the subject; passive makes the receiver the subject with be plus participle.",
+        "right": "Write a new example of identify active and passive voice, explain the answer and correct a plausible mistake.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Identify active and passive voice in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a new example of identify active and passive voice, explain the answer and correct a plausible mistake."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.068.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.068.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Identify active and passive voice without reopening the explanation.",
+      "parameters": {
+        "prompt": "The report was submitted yesterday. Voice?",
+        "options": [
+          "Active",
+          "Passive",
+          "Question",
+          "Fragment"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.068.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.068"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.068",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

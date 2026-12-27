@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.014.v1",
+  "content_version": 1,
+  "skill_id": "software_engineering.testing_unit",
+  "title": "Unit tests",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.014.v1.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A unit test checks a small behavior against an expected result.",
+      "parameters": {
+        "concept": "Unit tests",
+        "description": "A unit test checks a small behavior against an expected result.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "add(2,3) should return 5. Test asserts add(2,3)==5."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Unit tests.",
+      "parameters": {
+        "prompt": "Which part determines whether the observed result meets expectation?",
+        "options": [
+          "File name",
+          "Assertion",
+          "Import only",
+          "Comment"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.014.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Unit tests.",
+      "parameters": {
+        "prompt": "add(2,3) should return 5. Test asserts add(2,3)==5.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.014.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Unit tests.",
+      "parameters": {
+        "prompt": "Which is an important boundary case for a sum function?",
+        "options": [
+          "Never test zero",
+          "Check empty input if allowed",
+          "Only time the function",
+          "Only use the same example repeatedly"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.014.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Unit tests.",
+      "parameters": {
+        "left": "A unit test checks a small behavior against an expected result.",
+        "right": "Create unit cases and an integration test for a service that stores totals.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Unit tests in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create unit cases and an integration test for a service that stores totals."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.014.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    },
+    {
+      "id": "kinetic.git_se.014.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Unit tests without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which is an important boundary case for a sum function?",
+        "options": [
+          "Never test zero",
+          "Check empty input if allowed",
+          "Only time the function",
+          "Only use the same example repeatedly"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.014.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.014"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.014",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.testing_unit"
+  },
+  "prerequisites": []
+}

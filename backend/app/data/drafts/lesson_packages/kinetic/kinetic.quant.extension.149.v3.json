@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.149.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.data_interpretation",
+  "title": "Read a pie-chart central angle",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.149.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A category's angle is its fraction of total multiplied by 360°.",
+      "parameters": {
+        "concept": "Read a pie-chart central angle",
+        "description": "A category's angle is its fraction of total multiplied by 360°.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Total 120 units; category 30 units. Central angle in degrees?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Read a pie-chart central angle.",
+      "parameters": {
+        "prompt": "Total 150 units; category 50 units. Central angle in degrees?",
+        "options": [
+          "240",
+          "120",
+          "121",
+          "119"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.149.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Read a pie-chart central angle.",
+      "parameters": {
+        "prompt": "Total 120 units; category 30 units. Central angle in degrees?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.149.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Read a pie-chart central angle.",
+      "parameters": {
+        "prompt": "Total 200 units; category 75 units. Central angle in degrees?",
+        "options": [
+          "135",
+          "136",
+          "134",
+          "270"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.149.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Read a pie-chart central angle.",
+      "parameters": {
+        "left": "A category's angle is its fraction of total multiplied by 360°.",
+        "right": "Recover the category count from its central angle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Read a pie-chart central angle in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Recover the category count from its central angle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.149.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.149.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Read a pie-chart central angle without reopening the explanation.",
+      "parameters": {
+        "prompt": "Total 200 units; category 75 units. Central angle in degrees?",
+        "options": [
+          "135",
+          "136",
+          "134",
+          "270"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.149.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.149"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.149",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.data_interpretation"
+  },
+  "prerequisites": []
+}

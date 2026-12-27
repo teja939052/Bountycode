@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.030.v2",
+  "content_version": 1,
+  "skill_id": "coding.files",
+  "title": "Files",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.030.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Text file operations decode or encode characters using a chosen encoding.",
+      "parameters": {
+        "concept": "Files",
+        "description": "Text file operations decode or encode characters using a chosen encoding.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "from pathlib import Path\np = Path('sample.txt')\np.write_text('hello', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Files.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "world",
+          "0",
+          "None",
+          "hello"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.030.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Files.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.030.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Files.",
+      "parameters": {
+        "prompt": "Does write_text append by default?",
+        "options": [
+          "Only on Windows",
+          "Only for UTF-8",
+          "Yes",
+          "No, it replaces"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.030.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Files.",
+      "parameters": {
+        "left": "Text file operations decode or encode characters using a chosen encoding.",
+        "right": "Read a file line by line and count nonempty lines.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Files in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Read a file line by line and count nonempty lines."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.030.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    },
+    {
+      "id": "kinetic.python.030.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Files without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does write_text append by default?",
+        "options": [
+          "Only on Windows",
+          "Only for UTF-8",
+          "Yes",
+          "No, it replaces"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.030.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.030"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.030",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.files"
+  },
+  "prerequisites": []
+}

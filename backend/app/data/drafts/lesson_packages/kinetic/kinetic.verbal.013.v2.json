@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.013.v2",
+  "content_version": 1,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Reading comprehension",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.013.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Separate what a passage explicitly states from assumptions. Answer a detail question by locating the relevant sentence, then paraphrasing accurately.",
+      "parameters": {
+        "concept": "Reading comprehension",
+        "description": "Separate what a passage explicitly states from assumptions. Answer a detail question by locating the relevant sentence, then paraphrasing accurately.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Passage: The lab opens at 8 a.m. on weekdays. On Saturday it opens at 10 a.m. When does it open on Saturday?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reading comprehension.",
+      "parameters": {
+        "prompt": "Passage: The lab opens at 8 a.m. on weekdays. On Saturday it opens at 10 a.m. When does it open on Saturday?",
+        "options": [
+          "8 a.m.",
+          "10 a.m.",
+          "9 a.m.",
+          "It is closed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.013.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Reading comprehension.",
+      "parameters": {
+        "prompt": "Passage: The lab opens at 8 a.m. on weekdays. On Saturday it opens at 10 a.m. When does it open on Saturday?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.013.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reading comprehension.",
+      "parameters": {
+        "prompt": "Passage: A survey of 80 students found 50 preferred morning classes. How many preferred morning classes?",
+        "options": [
+          "30",
+          "80",
+          "50",
+          "40"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.013.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reading comprehension.",
+      "parameters": {
+        "left": "Separate what a passage explicitly states from assumptions. Answer a detail question by locating the relevant sentence, then paraphrasing accurately.",
+        "right": "Read a short paragraph and distinguish explicit facts from unstated claims.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Reading comprehension in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Read a short paragraph and distinguish explicit facts from unstated claims."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.013.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    },
+    {
+      "id": "kinetic.verbal.013.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reading comprehension without reopening the explanation.",
+      "parameters": {
+        "prompt": "Passage: A survey of 80 students found 50 preferred morning classes. How many preferred morning classes?",
+        "options": [
+          "30",
+          "80",
+          "50",
+          "40"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.013.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.013"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.013",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.reading_comprehension"
+  },
+  "prerequisites": []
+}

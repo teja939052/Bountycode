@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sliding_window",
+  "title": "Exactly k via difference",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract.",
+      "parameters": {
+        "concept": "Exactly k via difference",
+        "description": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,1,2,3]\nn=len(a)\nfrom collections import Counter\ndef atmost(k):\n    if k<0:return 0\n    f=Counter();l=c=0\n    for r,x in enumerate(a):\n        f[x]+=1\n        while len(f)>k:\n            y=a[l];l+=1;f[y]-=1\n            if f[y]==0:del f[y]\n        c+=r-l+1\n    return c\nprint(atmost(2)-atmost(2-1))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Exactly k via difference.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Exactly one\".",
+        "options": [
+          "7",
+          "No output",
+          "4",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Exactly k via difference.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Exactly k via difference.",
+      "parameters": {
+        "prompt": "Which identity counts exactly k distinct values?",
+        "options": [
+          "atMost(k)+atMost(k-1)",
+          "atMost(k)/k",
+          "atMost(k-1)-atMost(k)",
+          "atMost(k) - atMost(k-1)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Exactly k via difference.",
+      "parameters": {
+        "left": "Every subarray with exactly k distinct values is counted by atMost(k) but not by atMost(k-1). Subtract the two counts. For k<=0, the nonempty-subarray answer is zero under this contract.",
+        "right": "Test against a brute-force distinct count on all short sequences.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Exactly k via difference in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test against a brute-force distinct count on all short sequences."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Exactly k via difference without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which identity counts exactly k distinct values?",
+        "options": [
+          "atMost(k)+atMost(k-1)",
+          "atMost(k)/k",
+          "atMost(k-1)-atMost(k)",
+          "atMost(k) - atMost(k-1)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sliding_window"
+  },
+  "prerequisites": []
+}

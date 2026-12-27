@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.test.10.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.debugging_approach",
+  "title": "Test an algorithm under adversarial ordering",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.test.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Adversarial ordering means selecting a valid arrangement likely to stress a particular algorithm or assumption.",
+      "parameters": {
+        "concept": "Test an algorithm under adversarial ordering",
+        "description": "Adversarial ordering means selecting a valid arrangement likely to stress a particular algorithm or assumption.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Insertion sort in ascending order shifts elements while earlier values are greater. A reverse-sorted list makes each inserted value move past all previous values."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Test an algorithm under adversarial ordering.",
+      "parameters": {
+        "prompt": "Which arrangement causes the stated insertion sort to shift most?",
+        "options": [
+          "Strictly descending",
+          "One element",
+          "All equal with strict comparison",
+          "Already ascending"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Test an algorithm under adversarial ordering.",
+      "parameters": {
+        "prompt": "Insertion sort in ascending order shifts elements while earlier values are greater. A reverse-sorted list makes each inserted value move past all previous values.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Test an algorithm under adversarial ordering.",
+      "parameters": {
+        "prompt": "Why test duplicate-heavy data?",
+        "options": [
+          "It proves all sorting correct",
+          "It removes comparisons",
+          "It always has the same worst case",
+          "It can reveal equality and tie-policy errors"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Test an algorithm under adversarial ordering.",
+      "parameters": {
+        "left": "Adversarial ordering means selecting a valid arrangement likely to stress a particular algorithm or assumption.",
+        "right": "Construct valid inputs that stress a first-element-pivot partition algorithm, explaining the pivot assumption.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Test an algorithm under adversarial ordering in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct valid inputs that stress a first-element-pivot partition algorithm, explaining the pivot assumption."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Test an algorithm under adversarial ordering without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why test duplicate-heavy data?",
+        "options": [
+          "It proves all sorting correct",
+          "It removes comparisons",
+          "It always has the same worst case",
+          "It can reveal equality and tie-policy errors"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.test.10",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.debugging_approach"
+  },
+  "prerequisites": []
+}

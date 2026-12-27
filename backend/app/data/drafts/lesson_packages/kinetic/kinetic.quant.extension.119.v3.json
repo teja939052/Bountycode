@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.119.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.mixtures_alligation",
+  "title": "Evaporation with conserved solute",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.119.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If pure solvent evaporates, solute stays fixed while total volume decreases.",
+      "parameters": {
+        "concept": "Evaporation with conserved solute",
+        "description": "If pure solvent evaporates, solute stays fixed while total volume decreases.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "40 L at 20% loses 20 L pure water. New concentration percent?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Evaporation with conserved solute.",
+      "parameters": {
+        "prompt": "50 L at 30% loses 20 L pure water. New concentration percent?",
+        "options": [
+          "51",
+          "49",
+          "100",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.119.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Evaporation with conserved solute.",
+      "parameters": {
+        "prompt": "40 L at 20% loses 20 L pure water. New concentration percent?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.119.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Evaporation with conserved solute.",
+      "parameters": {
+        "prompt": "60 L at 25% loses 30 L pure water. New concentration percent?",
+        "options": [
+          "49",
+          "100",
+          "50",
+          "51"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.119.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Evaporation with conserved solute.",
+      "parameters": {
+        "left": "If pure solvent evaporates, solute stays fixed while total volume decreases.",
+        "right": "Explain the upper bound of 100% concentration.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Evaporation with conserved solute in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain the upper bound of 100% concentration."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.119.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.119.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Evaporation with conserved solute without reopening the explanation.",
+      "parameters": {
+        "prompt": "60 L at 25% loses 30 L pure water. New concentration percent?",
+        "options": [
+          "49",
+          "100",
+          "50",
+          "51"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.119.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.119"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.119",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.mixtures_alligation"
+  },
+  "prerequisites": []
+}

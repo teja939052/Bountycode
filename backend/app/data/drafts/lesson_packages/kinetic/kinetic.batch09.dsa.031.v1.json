@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.031.v1",
+  "content_version": 1,
+  "skill_id": "dsa.topological_sort",
+  "title": "Dependency indegree transitions — Initial queue",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.031.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Kahn's algorithm begins with zero-indegree vertices. Removing a vertex decrements its outgoing neighbors' indegrees. A DAG admits a full ordering.",
+      "parameters": {
+        "concept": "Dependency indegree transitions — Initial queue",
+        "description": "Kahn's algorithm begins with zero-indegree vertices. Removing a vertex decrements its outgoing neighbors' indegrees. A DAG admits a full ordering.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Run Kahn's algorithm and return the number of vertices removed. A count below V indicates a directed cycle.",
+          "code": "g=[0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0]\nfrom collections import deque\nn=4\nd=[sum(g[u*n+v] for u in range(n)) for v in range(n)]\nq=deque(v for v in range(n) if d[v]==0)\nres=0\nwhile q:\n    u=q.popleft()\n    res+=1\n    for v in range(n):\n        if g[u*n+v]:\n            d[v]-=1\n            if d[v]==0: q.append(v)\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Dependency indegree transitions — Initial queue.",
+      "parameters": {
+        "prompt": "A→C,B→C,C→D: zero-indegree vertices?",
+        "options": [
+          "B and D",
+          "C and D",
+          "C only",
+          "A and B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.031.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Dependency indegree transitions — Initial queue.",
+      "parameters": {
+        "prompt": "Run Kahn's algorithm and return the number of vertices removed. A count below V indicates a directed cycle.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.031.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Dependency indegree transitions — Initial queue.",
+      "parameters": {
+        "prompt": "A→C,B→C; remove A only: indegree of C?",
+        "options": [
+          "1",
+          "0",
+          "3",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.031.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Dependency indegree transitions — Initial queue.",
+      "parameters": {
+        "left": "Kahn's algorithm begins with zero-indegree vertices. Removing a vertex decrements its outgoing neighbors' indegrees. A DAG admits a full ordering.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Dependency indegree transitions — Initial queue in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.031.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.031.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Dependency indegree transitions — Initial queue without reopening the explanation.",
+      "parameters": {
+        "prompt": "A→C,B→C; remove A only: indegree of C?",
+        "options": [
+          "1",
+          "0",
+          "3",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.031.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.031",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.topological_sort"
+  },
+  "prerequisites": []
+}

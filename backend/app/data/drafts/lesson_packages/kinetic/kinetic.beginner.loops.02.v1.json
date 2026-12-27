@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.loops.02.v1",
+  "content_version": 1,
+  "skill_id": "coding.loops",
+  "title": "Initialize update terminate",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.beginner.loops.02.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A loop has an initial state, continuation test, body and update.",
+      "parameters": {
+        "concept": "Initialize update terminate",
+        "description": "A loop has an initial state, continuation test, body and update.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "i=1; while i<=3: print(i); i=i+1 (both print and update are inside the body)."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Initialize update terminate.",
+      "parameters": {
+        "prompt": "What prints?",
+        "options": [
+          "1,2,3",
+          "0,1,2",
+          "1,2,3,4",
+          "1,2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.02.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Initialize update terminate.",
+      "parameters": {
+        "prompt": "i=1; while i<=3: print(i); i=i+1 (both print and update are inside the body).",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.02.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Initialize update terminate.",
+      "parameters": {
+        "prompt": "What if the update is removed?",
+        "options": [
+          "May never terminate",
+          "Always compile error",
+          "Condition automatically changes",
+          "Runs once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.02.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Initialize update terminate.",
+      "parameters": {
+        "left": "A loop has an initial state, continuation test, body and update.",
+        "right": "Add a terminating update to a loop that counts down from five.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Initialize update terminate in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add a terminating update to a loop that counts down from five."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.02.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.loops.02.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Initialize update terminate without reopening the explanation.",
+      "parameters": {
+        "prompt": "What if the update is removed?",
+        "options": [
+          "May never terminate",
+          "Always compile error",
+          "Condition automatically changes",
+          "Runs once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.loops.02.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.loops.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.loops.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.loops"
+  },
+  "prerequisites": []
+}

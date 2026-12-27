@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.stack.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Stock span",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains.",
+      "parameters": {
+        "concept": "Stock span",
+        "description": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[100,80,60,70,60,75,85]\nn=len(a)\nst=[];out=[]\nfor i,x in enumerate(a):\n    while st and a[st[-1]]<=x:st.pop()\n    out.append(i-st[-1] if st else i+1);st.append(i)\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Stock span.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Equal prices\".",
+        "options": [
+          "1 1 1 2 1 4 6",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Stock span.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Stock span.",
+      "parameters": {
+        "prompt": "What is the blocking previous price for span?",
+        "options": [
+          "An equal price",
+          "A smaller price",
+          "A strictly greater price",
+          "The overall minimum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Stock span.",
+      "parameters": {
+        "left": "Stock span is the number of consecutive days ending today whose price is <= today's price. A stack of prior strictly greater prices supplies the blocking index; span is i-blocker, or i+1 if none remains.",
+        "right": "Compare with a backward scan for each day and trace increasing prices.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Stock span in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare with a backward scan for each day and trace increasing prices."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Stock span without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the blocking previous price for span?",
+        "options": [
+          "An equal price",
+          "A smaller price",
+          "A strictly greater price",
+          "The overall minimum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.stack.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.stack"
+  },
+  "prerequisites": []
+}

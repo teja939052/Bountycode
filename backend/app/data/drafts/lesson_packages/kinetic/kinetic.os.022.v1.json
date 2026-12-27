@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.022.v1",
+  "content_version": 1,
+  "skill_id": "os.virtual_memory_paging",
+  "title": "Page replacement FIFO",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.os.022.v1.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A page fault occurs when a referenced page is not resident.",
+      "parameters": {
+        "concept": "Page replacement FIFO",
+        "description": "A page fault occurs when a referenced page is not resident.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Three empty frames; references 1,2,3,1,4."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Page replacement FIFO.",
+      "parameters": {
+        "prompt": "Which page is evicted when 4 arrives?",
+        "options": [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.022.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Page replacement FIFO.",
+      "parameters": {
+        "prompt": "Three empty frames; references 1,2,3,1,4.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.022.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Page replacement FIFO.",
+      "parameters": {
+        "prompt": "How many faults occur?",
+        "options": [
+          "5",
+          "4",
+          "1",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.022.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Page replacement FIFO.",
+      "parameters": {
+        "left": "A page fault occurs when a referenced page is not resident.",
+        "right": "Compare LRU on the same reference string; explain why replacement policies differ.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Page replacement FIFO in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare LRU on the same reference string; explain why replacement policies differ."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.022.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    },
+    {
+      "id": "kinetic.os.022.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Page replacement FIFO without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many faults occur?",
+        "options": [
+          "5",
+          "4",
+          "1",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.022.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.022"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.022",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.virtual_memory_paging"
+  },
+  "prerequisites": []
+}

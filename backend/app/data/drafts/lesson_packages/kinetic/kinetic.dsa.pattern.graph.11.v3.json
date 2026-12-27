@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.11.v3",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Bipartite coloring",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "parameters": {
+        "concept": "Bipartite coloring",
+        "description": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,1,2,2,3,3,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nfrom collections import deque\nc=[0]*4;ok=1\nfor s in range(4):\n    if c[s]:continue\n    c[s]=1;q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in g[u]:\n            if not c[v]:c[v]=3-c[u];q.append(v)\n            elif c[v]==c[u]:ok=0\nprint(ok)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Bipartite coloring.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Triangle\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.11.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Bipartite coloring.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.11.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Bipartite coloring.",
+      "parameters": {
+        "prompt": "What constitutes a coloring conflict?",
+        "options": [
+          "An edge connects two vertices of the same assigned color",
+          "An isolated vertex is colored",
+          "The two colors are different",
+          "A vertex is discovered once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.11.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Bipartite coloring.",
+      "parameters": {
+        "left": "A graph is bipartite iff its vertices can receive two colors so each edge joins opposite colors. BFS assigns opposite color to unseen neighbors; a conflict proves non-bipartiteness. Check every component. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "right": "Return the two vertex partitions or report a conflict.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Bipartite coloring in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return the two vertex partitions or report a conflict."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.11.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.11.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Bipartite coloring without reopening the explanation.",
+      "parameters": {
+        "prompt": "What constitutes a coloring conflict?",
+        "options": [
+          "An edge connects two vertices of the same assigned color",
+          "An isolated vertex is colored",
+          "The two colors are different",
+          "A vertex is discovered once"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.11.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.11",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

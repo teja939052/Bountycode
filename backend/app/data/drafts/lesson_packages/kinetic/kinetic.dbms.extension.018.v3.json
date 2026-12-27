@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.extension.018.v3",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.databases",
+  "title": "Logical data independence",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.extension.018.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Compatible conceptual changes can preserve external interfaces via mappings.",
+      "parameters": {
+        "concept": "Logical data independence",
+        "description": "Compatible conceptual changes can preserve external interfaces via mappings.",
+        "worked_example": {
+          "title": "Trace database behavior",
+          "problem": "Split relation but maintain its old user-facing view."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Logical data independence.",
+      "parameters": {
+        "prompt": "Which property protects user views from compatible conceptual changes?",
+        "options": [
+          "conceptual schema",
+          "logical data independence",
+          "physical data independence",
+          "system catalog"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.018.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Logical data independence.",
+      "parameters": {
+        "prompt": "Split relation but maintain its old user-facing view.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.018.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Logical data independence.",
+      "parameters": {
+        "prompt": "Which independence permits schema decomposition without changing client views?",
+        "options": [
+          "logical data independence",
+          "physical data independence",
+          "system catalog",
+          "conceptual schema"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.018.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Logical data independence.",
+      "parameters": {
+        "left": "Compatible conceptual changes can preserve external interfaces via mappings.",
+        "right": "Construct a minimal relation or transaction schedule demonstrating logical data independence, then explain what changes when a key assumption is removed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Logical data independence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a minimal relation or transaction schedule demonstrating logical data independence, then explain what changes when a key assumption is removed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.018.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.018.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Logical data independence without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which independence permits schema decomposition without changing client views?",
+        "options": [
+          "logical data independence",
+          "physical data independence",
+          "system catalog",
+          "conceptual schema"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.018.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dbms.018",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.databases"
+  },
+  "prerequisites": []
+}

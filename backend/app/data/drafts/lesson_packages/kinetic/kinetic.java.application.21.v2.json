@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.21.v2",
+  "content_version": 1,
+  "skill_id": "java.inheritance_java",
+  "title": "Initialize parent state using super arguments",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.21.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In Java 17, a subclass constructor can begin with super(args) to invoke a matching superclass constructor.",
+      "parameters": {
+        "concept": "Initialize parent state using super arguments",
+        "description": "In Java 17, a subclass constructor can begin with super(args) to invoke a matching superclass constructor.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class A{final int n;A(int n){this.n=n;}} static class B extends A{B(int n){super(n+1);}}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(new B(3).n);\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Initialize parent state using super arguments.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "9",
+          "4",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.21.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Initialize parent state using super arguments.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.21.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Initialize parent state using super arguments.",
+      "parameters": {
+        "prompt": "What is required if the superclass has no accessible no-argument constructor?",
+        "options": [
+          "Ignore superclass initialization",
+          "Invoke an accessible superclass constructor explicitly or via delegation",
+          "Use a field named super",
+          "Declare the subclass static only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.21.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Initialize parent state using super arguments.",
+      "parameters": {
+        "left": "In Java 17, a subclass constructor can begin with super(args) to invoke a matching superclass constructor.",
+        "right": "Initialize a named employee through a parameterized Person constructor.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Initialize parent state using super arguments in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Initialize a named employee through a parameterized Person constructor."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.21.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    },
+    {
+      "id": "kinetic.java.application.21.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Initialize parent state using super arguments without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is required if the superclass has no accessible no-argument constructor?",
+        "options": [
+          "Ignore superclass initialization",
+          "Invoke an accessible superclass constructor explicitly or via delegation",
+          "Use a field named super",
+          "Declare the subclass static only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.21.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.21"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.21",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.inheritance_java"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.145.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry_mensuration",
+  "title": "Similar figures and area scaling",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.145.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: When corresponding lengths scale by k, areas scale by k².",
+      "parameters": {
+        "concept": "Similar figures and area scaling",
+        "description": "When corresponding lengths scale by k, areas scale by k².",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "A figure has area 12 cm²; all lengths multiplied by 2. New area?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Similar figures and area scaling.",
+      "parameters": {
+        "prompt": "A figure has area 20 cm²; all lengths multiplied by 3. New area?",
+        "options": [
+          "360",
+          "180",
+          "181",
+          "179"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.145.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Similar figures and area scaling.",
+      "parameters": {
+        "prompt": "A figure has area 12 cm²; all lengths multiplied by 2. New area?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.145.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Similar figures and area scaling.",
+      "parameters": {
+        "prompt": "A figure has area 48 cm²; all lengths multiplied by 2. New area?",
+        "options": [
+          "192",
+          "193",
+          "191",
+          "384"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.145.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Similar figures and area scaling.",
+      "parameters": {
+        "left": "When corresponding lengths scale by k, areas scale by k².",
+        "right": "Derive the corresponding volume scaling law.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Similar figures and area scaling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive the corresponding volume scaling law."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.145.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.145.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Similar figures and area scaling without reopening the explanation.",
+      "parameters": {
+        "prompt": "A figure has area 48 cm²; all lengths multiplied by 2. New area?",
+        "options": [
+          "192",
+          "193",
+          "191",
+          "384"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.145.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.145"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.145",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.geometry_mensuration"
+  },
+  "prerequisites": []
+}

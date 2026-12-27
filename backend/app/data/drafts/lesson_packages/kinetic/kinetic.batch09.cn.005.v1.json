@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.cn.005.v1",
+  "content_version": 1,
+  "skill_id": "networking.ssl_tls",
+  "title": "TLS protection boundaries — Certificate validation",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.cn.005.v1.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: TLS can provide encryption, integrity and server authentication when correctly configured and certificates are validated; it does not guarantee application correctness.",
+      "parameters": {
+        "concept": "TLS protection boundaries — Certificate validation",
+        "description": "TLS can provide encryption, integrity and server authentication when correctly configured and certificates are validated; it does not guarantee application correctness.",
+        "worked_example": {
+          "title": "Certificate validation",
+          "problem": "Why validate the server certificate?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for TLS protection boundaries — Certificate validation.",
+      "parameters": {
+        "prompt": "Why validate the server certificate?",
+        "options": [
+          "Compress every image",
+          "Make all code bug-free",
+          "Authenticate the server identity",
+          "Determine the user's password"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.005.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using TLS protection boundaries — Certificate validation.",
+      "parameters": {
+        "prompt": "Why validate the server certificate?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.005.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in TLS protection boundaries — Certificate validation.",
+      "parameters": {
+        "prompt": "Does valid HTTPS prevent all SQL injection bugs?",
+        "options": [
+          "Yes",
+          "Only on private networks",
+          "Only on mobile",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.005.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for TLS protection boundaries — Certificate validation.",
+      "parameters": {
+        "left": "TLS can provide encryption, integrity and server authentication when correctly configured and certificates are validated; it does not guarantee application correctness.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply TLS protection boundaries — Certificate validation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.005.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.005.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for TLS protection boundaries — Certificate validation without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does valid HTTPS prevent all SQL injection bugs?",
+        "options": [
+          "Yes",
+          "Only on private networks",
+          "Only on mobile",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.005.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.cn.005",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.ssl_tls"
+  },
+  "prerequisites": []
+}

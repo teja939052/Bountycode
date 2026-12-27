@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.state.07.v1",
+  "content_version": 1,
+  "skill_id": "coding.types",
+  "title": "Integer versus floating point",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.state.07.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Integer types represent whole numbers within their supported range.",
+      "parameters": {
+        "concept": "Integer versus floating point",
+        "description": "Integer types represent whole numbers within their supported range.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "A count of 7 students needs a whole number. A measured height of 1.75 metres needs fractional information."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Integer versus floating point.",
+      "parameters": {
+        "prompt": "Which value naturally requires fractional information?",
+        "options": [
+          "Number of chairs",
+          "Array length",
+          "Height 1.75 metres",
+          "Number of attempts"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.07.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Integer versus floating point.",
+      "parameters": {
+        "prompt": "A count of 7 students needs a whole number. A measured height of 1.75 metres needs fractional information.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.07.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Integer versus floating point.",
+      "parameters": {
+        "prompt": "Which statement is generally true about binary floating point?",
+        "options": [
+          "Every decimal fraction is exact",
+          "Some decimal fractions are approximated",
+          "It stores only integers",
+          "It cannot represent zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.07.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Integer versus floating point.",
+      "parameters": {
+        "left": "Integer types represent whole numbers within their supported range.",
+        "right": "Choose representations for item counts, measured temperatures and money in minor units.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Integer versus floating point in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Choose representations for item counts, measured temperatures and money in minor units."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.07.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.07.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Integer versus floating point without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which statement is generally true about binary floating point?",
+        "options": [
+          "Every decimal fraction is exact",
+          "Some decimal fractions are approximated",
+          "It stores only integers",
+          "It cannot represent zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.07.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.state.07",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.types"
+  },
+  "prerequisites": []
+}

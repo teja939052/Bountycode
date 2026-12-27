@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.20.v5",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Find the first prefix reaching a threshold under nonnegative increments",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For nonnegative values, exclusive prefix sums are nondecreasing. Build them once, then lower-bound the threshold to find the shortest prefix with sum at least t.",
+      "parameters": {
+        "concept": "Find the first prefix reaching a threshold under nonnegative increments",
+        "description": "For nonnegative values, exclusive prefix sums are nondecreasing. Build them once, then lower-bound the threshold to find the shortest prefix with sum at least t.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For nonnegative values, exclusive prefix sums are nondecreasing. Build them once, then lower-bound the threshold to find the shortest prefix with sum at least t.",
+          "code": "a=[2,0,3,4]\nfrom bisect import bisect_left\np=[0]\nfor x in a: p.append(p[-1]+x)\nprint(bisect_left(p,5))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Find the first prefix reaching a threshold under nonnegative increments.",
+      "parameters": {
+        "prompt": "Predict the exact output for Shortest prefix length reaching 4 in [1,2,0] (n+1 if absent).",
+        "options": [
+          "4",
+          "3",
+          "5",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.20.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Find the first prefix reaching a threshold under nonnegative increments.",
+      "parameters": {
+        "prompt": "For nonnegative values, exclusive prefix sums are nondecreasing. Build them once, then lower-bound the threshold to find the shortest prefix with sum at least t.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.20.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Find the first prefix reaching a threshold under nonnegative increments.",
+      "parameters": {
+        "prompt": "Which property makes lower-bound search correct here?",
+        "options": [
+          "All input values are distinct",
+          "The threshold is always smaller than the first item",
+          "Every prefix sum is a power of two",
+          "All increments are nonnegative, so prefix sums never decrease"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.20.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Find the first prefix reaching a threshold under nonnegative increments.",
+      "parameters": {
+        "left": "For nonnegative values, exclusive prefix sums are nondecreasing. Build them once, then lower-bound the threshold to find the shortest prefix with sum at least t.",
+        "right": "Construct a negative-increment counterexample and explain why a linear scan is needed for one arbitrary query.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Find the first prefix reaching a threshold under nonnegative increments in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a negative-increment counterexample and explain why a linear scan is needed for one arbitrary query."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.20.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.20.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Find the first prefix reaching a threshold under nonnegative increments without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which property makes lower-bound search correct here?",
+        "options": [
+          "All input values are distinct",
+          "The threshold is always smaller than the first item",
+          "Every prefix sum is a power of two",
+          "All increments are nonnegative, so prefix sums never decrease"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.20.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.20"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.20",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

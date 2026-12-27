@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.12.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Counterexamples on unsorted data",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm.",
+      "parameters": {
+        "concept": "Counterexamples on unsorted data",
+        "description": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm.",
+        "worked_example": {
+          "title": "Trace the pointer invariant",
+          "problem": "Compare the cases and reason before revealing.",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfast=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:fast=1;break\n    if s<9:l+=1\n    else:r-=1\nslow=int(any(a[i]+a[j]==9 for i in range(len(a)) for j in range(i+1,len(a))))\nprint(fast,slow)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Counterexamples on unsorted data.",
+      "parameters": {
+        "prompt": "Predict the output of \"Unsorted counterexample\".",
+        "options": [
+          "0 1",
+          "1 1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.12.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Counterexamples on unsorted data.",
+      "parameters": {
+        "prompt": "Compare the cases and reason before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.12.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Counterexamples on unsorted data.",
+      "parameters": {
+        "prompt": "Which fact invalidates the sorted two-pointer elimination on arbitrary unsorted data?",
+        "options": [
+          "The pointers use integer indices",
+          "An endpoint need not be the smallest or largest remaining value",
+          "The sum can be calculated in constant time",
+          "There may be only one solution"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.12.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Counterexamples on unsorted data.",
+      "parameters": {
+        "left": "Two-pointer pair-sum elimination requires ascending order. An unsorted sequence can hide a valid pair that gets discarded incorrectly. A small exhaustive reference enumerating i<j tests the actual contract independently of the optimized algorithm.",
+        "right": "Find another unsorted input where the optimized scan disagrees with exhaustive search; sort a copy or use a hash-based solution.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Counterexamples on unsorted data in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find another unsorted input where the optimized scan disagrees with exhaustive search; sort a copy or use a hash-based solution."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.12.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.12.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Counterexamples on unsorted data without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which fact invalidates the sorted two-pointer elimination on arbitrary unsorted data?",
+        "options": [
+          "The pointers use integer indices",
+          "An endpoint need not be the smallest or largest remaining value",
+          "The sum can be calculated in constant time",
+          "There may be only one solution"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.12.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.12"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.12",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

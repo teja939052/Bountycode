@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.extension.055.v3",
+  "content_version": 1,
+  "skill_id": "sql.normalization",
+  "title": "Spurious joined tuple",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.extension.055.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Lossy joining projections can create combinations absent in original relation.",
+      "parameters": {
+        "concept": "Spurious joined tuple",
+        "description": "Lossy joining projections can create combinations absent in original relation.",
+        "worked_example": {
+          "title": "Trace database behavior",
+          "problem": "(a,b1,c1),(a,b2,c2) split AB and AC; cross combinations appear."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Spurious joined tuple.",
+      "parameters": {
+        "prompt": "What is an invented tuple after projection join?",
+        "options": [
+          "spurious tuple",
+          "lossless criterion",
+          "dependency preservation",
+          "BCNF tradeoff"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.055.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Spurious joined tuple.",
+      "parameters": {
+        "prompt": "(a,b1,c1),(a,b2,c2) split AB and AC; cross combinations appear.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.055.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Spurious joined tuple.",
+      "parameters": {
+        "prompt": "What occurs when projected rows combine incorrectly?",
+        "options": [
+          "lossless criterion",
+          "dependency preservation",
+          "BCNF tradeoff",
+          "spurious tuple"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.055.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Spurious joined tuple.",
+      "parameters": {
+        "left": "Lossy joining projections can create combinations absent in original relation.",
+        "right": "Construct a minimal relation or transaction schedule demonstrating spurious joined tuple, then explain what changes when a key assumption is removed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Spurious joined tuple in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a minimal relation or transaction schedule demonstrating spurious joined tuple, then explain what changes when a key assumption is removed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.055.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.055.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Spurious joined tuple without reopening the explanation.",
+      "parameters": {
+        "prompt": "What occurs when projected rows combine incorrectly?",
+        "options": [
+          "lossless criterion",
+          "dependency preservation",
+          "BCNF tradeoff",
+          "spurious tuple"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.055.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.055"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dbms.055",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.normalization"
+  },
+  "prerequisites": []
+}

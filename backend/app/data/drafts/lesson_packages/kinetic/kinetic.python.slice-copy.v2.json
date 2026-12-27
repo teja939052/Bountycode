@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.slice-copy.v2",
+  "content_version": 1,
+  "skill_id": "python.mutable_immutable",
+  "title": "Distinguish slice copy from slice assignment",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.slice-copy.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Reading a list slice creates a shallow list; assigning to a slice mutates the original list.",
+      "parameters": {
+        "concept": "Distinguish slice copy from slice assignment",
+        "description": "Reading a list slice creates a shallow list; assigning to a slice mutates the original list.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "a = [1,2,3,4]\nb = a[1:3]; b[0] = 9\nprint(a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Distinguish slice copy from slice assignment.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "None",
+          "[1, 2, 3, 4]",
+          "[1, 9, 4]",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.slice-copy.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Distinguish slice copy from slice assignment.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.slice-copy.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Distinguish slice copy from slice assignment.",
+      "parameters": {
+        "prompt": "Which expression changes a itself?",
+        "options": [
+          "b=a[:]",
+          "a[1:3]=[9]",
+          "len(a)",
+          "b=a[1:3]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.slice-copy.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Distinguish slice copy from slice assignment.",
+      "parameters": {
+        "left": "Reading a list slice creates a shallow list; assigning to a slice mutates the original list.",
+        "right": "Replace a middle range and compare alias observations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Distinguish slice copy from slice assignment in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Replace a middle range and compare alias observations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.slice-copy.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    },
+    {
+      "id": "kinetic.python.slice-copy.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Distinguish slice copy from slice assignment without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which expression changes a itself?",
+        "options": [
+          "b=a[:]",
+          "a[1:3]=[9]",
+          "len(a)",
+          "b=a[1:3]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.slice-copy.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.slice-copy"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.slice-copy",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.mutable_immutable"
+  },
+  "prerequisites": []
+}

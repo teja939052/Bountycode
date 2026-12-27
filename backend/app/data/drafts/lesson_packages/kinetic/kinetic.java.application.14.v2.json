@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.14.v2",
+  "content_version": 1,
+  "skill_id": "java.final_keyword",
+  "title": "Separate final references from immutable objects",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.14.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A final local reference cannot be reassigned after initialization, but its referent may be mutable.",
+      "parameters": {
+        "concept": "Separate final references from immutable objects",
+        "description": "A final local reference cannot be reassigned after initialization, but its referent may be mutable.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nfinal List<Integer>a=new ArrayList<>();a.add(7);System.out.println(a);\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Separate final references from immutable objects.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "[7]",
+          "blocked",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.14.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Separate final references from immutable objects.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.14.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Separate final references from immutable objects.",
+      "parameters": {
+        "prompt": "Does final on a reference automatically freeze the referent?",
+        "options": [
+          "Yes recursively",
+          "Only for collections",
+          "No",
+          "Only for classes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.14.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Separate final references from immutable objects.",
+      "parameters": {
+        "left": "A final local reference cannot be reassigned after initialization, but its referent may be mutable.",
+        "right": "Explain which changes are permitted to a final mutable account object.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Separate final references from immutable objects in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain which changes are permitted to a final mutable account object."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.14.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    },
+    {
+      "id": "kinetic.java.application.14.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Separate final references from immutable objects without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does final on a reference automatically freeze the referent?",
+        "options": [
+          "Yes recursively",
+          "Only for collections",
+          "No",
+          "Only for classes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.14.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.14"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.14",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.final_keyword"
+  },
+  "prerequisites": []
+}

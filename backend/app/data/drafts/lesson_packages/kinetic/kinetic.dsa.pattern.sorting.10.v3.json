@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.10.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Heap sort",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down.",
+      "parameters": {
+        "concept": "Heap sort",
+        "description": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[5,1,4,2]\nn=len(a)\ndef down(i,end):\n    while True:\n        b=i;l=2*i+1;r=l+1\n        if l<end and a[l]>a[b]:b=l\n        if r<end and a[r]>a[b]:b=r\n        if b==i:return\n        a[i],a[b]=a[b],a[i];i=b\nfor i in range(n//2-1,-1,-1):down(i,n)\nfor end in range(n-1,0,-1):\n    a[0],a[end]=a[end],a[0];down(0,end)\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Heap sort.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "1 2 4 5",
+          "No output",
+          "-2 1 3 3",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.10.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Heap sort.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.10.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Heap sort.",
+      "parameters": {
+        "prompt": "Why shrink the heap after moving the root to the end?",
+        "options": [
+          "The array loses an element permanently",
+          "The root becomes the minimum",
+          "Heap sort needs two arrays",
+          "That position is now final and must not participate in heap restoration"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.10.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Heap sort.",
+      "parameters": {
+        "left": "Heap sort first builds a max-heap. The root is the largest remaining value, so swap it with the last active item, shrink the heap and restore the heap invariant by sifting down.",
+        "right": "Validate the heap invariant after each extraction and compare against library sorting.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Heap sort in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Validate the heap invariant after each extraction and compare against library sorting."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.10.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.10.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Heap sort without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why shrink the heap after moving the root to the end?",
+        "options": [
+          "The array loses an element permanently",
+          "The root becomes the minimum",
+          "Heap sort needs two arrays",
+          "That position is now final and must not participate in heap restoration"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.10.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

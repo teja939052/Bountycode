@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.005.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.coding_decoding",
+  "title": "Coding decoding",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Identify the mapping from symbols to encoded symbols and apply it consistently. A fixed substitution is different from a position-dependent shift; one example may not determine a unique mapping unless a rule is stated.",
+      "parameters": {
+        "concept": "Coding decoding",
+        "description": "Identify the mapping from symbols to encoded symbols and apply it consistently. A fixed substitution is different from a position-dependent shift; one example may not determine a unique mapping unless a rule is stated.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Using a shift of +2 letters, CAT becomes ECV. Encode DOG."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Coding decoding.",
+      "parameters": {
+        "prompt": "Using a shift of +2 letters, CAT becomes ECV. Encode DOG.",
+        "options": [
+          "EQH",
+          "FQI",
+          "FPI",
+          "DOG"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Coding decoding.",
+      "parameters": {
+        "prompt": "Using a shift of +2 letters, CAT becomes ECV. Encode DOG.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Coding decoding.",
+      "parameters": {
+        "prompt": "Using the same +2 rule, decode JCV.",
+        "options": [
+          "LAX",
+          "HCV",
+          "HAT",
+          "IAT"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Coding decoding.",
+      "parameters": {
+        "left": "Identify the mapping from symbols to encoded symbols and apply it consistently. A fixed substitution is different from a position-dependent shift; one example may not determine a unique mapping unless a rule is stated.",
+        "right": "Encode and decode a word under a stated alternating shift rule.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Coding decoding in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Encode and decode a word under a stated alternating shift rule."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Coding decoding without reopening the explanation.",
+      "parameters": {
+        "prompt": "Using the same +2 rule, decode JCV.",
+        "options": [
+          "LAX",
+          "HCV",
+          "HAT",
+          "IAT"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.005",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.coding_decoding"
+  },
+  "prerequisites": []
+}

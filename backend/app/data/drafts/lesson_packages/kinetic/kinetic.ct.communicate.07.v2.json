@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.communicate.07.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.complexity_awareness",
+  "title": "Separate correctness from benchmark results",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.communicate.07.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A benchmark measures performance for a specific implementation and environment.",
+      "parameters": {
+        "concept": "Separate correctness from benchmark results",
+        "description": "A benchmark measures performance for a specific implementation and environment.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Implementation A returns the correct result in 10 ms; B returns a wrong result in 1 ms on the same test."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Separate correctness from benchmark results.",
+      "parameters": {
+        "prompt": "Which solution is demonstrated correct for this test?",
+        "options": [
+          "A",
+          "B",
+          "Both because they ran",
+          "Neither because milliseconds are used"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.07.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Separate correctness from benchmark results.",
+      "parameters": {
+        "prompt": "Implementation A returns the correct result in 10 ms; B returns a wrong result in 1 ms on the same test.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.07.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Separate correctness from benchmark results.",
+      "parameters": {
+        "prompt": "Does one timing establish asymptotic complexity?",
+        "options": [
+          "No",
+          "Only when both run on same machine",
+          "Only for arrays",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.07.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Separate correctness from benchmark results.",
+      "parameters": {
+        "left": "A benchmark measures performance for a specific implementation and environment.",
+        "right": "Plan correctness tests and a separate benchmark for two search implementations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Separate correctness from benchmark results in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Plan correctness tests and a separate benchmark for two search implementations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.07.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.communicate.07.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Separate correctness from benchmark results without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does one timing establish asymptotic complexity?",
+        "options": [
+          "No",
+          "Only when both run on same machine",
+          "Only for arrays",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.communicate.07.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.communicate.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.communicate.07",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.complexity_awareness"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.debugging.14.v1",
+  "content_version": 1,
+  "skill_id": "technical_interview.problem_solving_approach",
+  "title": "Explain a solution aloud",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.debugging.14.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Explaining a solution means communicating its contract, approach, invariant or reason for correctness, complexity, and relevant edge cases.",
+      "parameters": {
+        "concept": "Explain a solution aloud",
+        "description": "Explaining a solution means communicating its contract, approach, invariant or reason for correctness, complexity, and relevant edge cases.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "First-match search: visit from index zero, reject mismatches, return the first match or −1 after exhaustion."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Explain a solution aloud.",
+      "parameters": {
+        "prompt": "Which statement explains why the returned match is first?",
+        "options": [
+          "Every earlier position was checked and rejected",
+          "The array is always sorted",
+          "It uses a for loop",
+          "The program compiles"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.14.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Explain a solution aloud.",
+      "parameters": {
+        "prompt": "First-match search: visit from index zero, reject mismatches, return the first match or −1 after exhaustion.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.14.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Explain a solution aloud.",
+      "parameters": {
+        "prompt": "Which worst-case input may require every comparison?",
+        "options": [
+          "Only a sorted array",
+          "A one-element match always",
+          "A match at index zero",
+          "An absent target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.14.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Explain a solution aloud.",
+      "parameters": {
+        "left": "Explaining a solution means communicating its contract, approach, invariant or reason for correctness, complexity, and relevant edge cases.",
+        "right": "Explain a full solution aloud, including one counterexample to a tempting incorrect approach.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Explain a solution aloud in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain a full solution aloud, including one counterexample to a tempting incorrect approach."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.14.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.14.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Explain a solution aloud without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which worst-case input may require every comparison?",
+        "options": [
+          "Only a sorted array",
+          "A one-element match always",
+          "A match at index zero",
+          "An absent target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.14.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.14"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.debugging.14",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.problem_solving_approach"
+  },
+  "prerequisites": []
+}

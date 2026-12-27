@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.065.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.mixtures_alligation",
+  "title": "Weighted concentration after mixing",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.065.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Amount of pure substance adds across mixtures; concentration is total pure amount divided by total volume.",
+      "parameters": {
+        "concept": "Weighted concentration after mixing",
+        "description": "Amount of pure substance adds across mixtures; concentration is total pure amount divided by total volume.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Mix 10 L at 20% with 10 L at 40%. Final concentration percent?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Weighted concentration after mixing.",
+      "parameters": {
+        "prompt": "Mix 20 L at 10% with 30 L at 30%. Final concentration percent?",
+        "options": [
+          "44",
+          "22",
+          "23",
+          "21"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.065.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Weighted concentration after mixing.",
+      "parameters": {
+        "prompt": "Mix 10 L at 20% with 10 L at 40%. Final concentration percent?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.065.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Weighted concentration after mixing.",
+      "parameters": {
+        "prompt": "Mix 15 L at 40% with 5 L at 20%. Final concentration percent?",
+        "options": [
+          "35",
+          "36",
+          "34",
+          "70"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.065.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Weighted concentration after mixing.",
+      "parameters": {
+        "left": "Amount of pure substance adds across mixtures; concentration is total pure amount divided by total volume.",
+        "right": "Explain why a simple average works only for equal volumes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Weighted concentration after mixing in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why a simple average works only for equal volumes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.065.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.065.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Weighted concentration after mixing without reopening the explanation.",
+      "parameters": {
+        "prompt": "Mix 15 L at 40% with 5 L at 20%. Final concentration percent?",
+        "options": [
+          "35",
+          "36",
+          "34",
+          "70"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.065.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.065"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.065",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.mixtures_alligation"
+  },
+  "prerequisites": []
+}

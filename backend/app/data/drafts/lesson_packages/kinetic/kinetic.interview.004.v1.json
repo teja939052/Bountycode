@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.004.v1",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.star_method",
+  "title": "STAR responses",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: STAR structures a behavioral example into Situation, Task, Action and Result.",
+      "parameters": {
+        "concept": "STAR responses",
+        "description": "STAR structures a behavioral example into Situation, Task, Action and Result.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A build failed before a demo. Your task was to restore it. You inspected logs, fixed a bad environment setting and retested. The demo ran."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for STAR responses.",
+      "parameters": {
+        "prompt": "Which part describes inspecting logs and fixing configuration?",
+        "options": [
+          "Situation",
+          "Action",
+          "Task",
+          "Result"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using STAR responses.",
+      "parameters": {
+        "prompt": "A build failed before a demo. Your task was to restore it. You inspected logs, fixed a bad environment setting and retested. The demo ran.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in STAR responses.",
+      "parameters": {
+        "prompt": "If no measured speed improvement exists, how should you describe the result?",
+        "options": [
+          "Claim all team credit",
+          "State the observable outcome accurately",
+          "Omit the result entirely",
+          "Invent a percentage"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for STAR responses.",
+      "parameters": {
+        "left": "STAR structures a behavioral example into Situation, Task, Action and Result.",
+        "right": "Prepare a truthful STAR example of resolving a technical disagreement.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply STAR responses in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prepare a truthful STAR example of resolving a technical disagreement."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    },
+    {
+      "id": "kinetic.interview.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for STAR responses without reopening the explanation.",
+      "parameters": {
+        "prompt": "If no measured speed improvement exists, how should you describe the result?",
+        "options": [
+          "Claim all team credit",
+          "State the observable outcome accurately",
+          "Omit the result entirely",
+          "Invent a percentage"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.004",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.star_method"
+  },
+  "prerequisites": []
+}

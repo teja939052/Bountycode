@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.23.v5",
+  "content_version": 1,
+  "skill_id": "dsa.bit_manipulation",
+  "title": "Find a unique value among triplicate values using bit counts",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If every value except one occurs exactly three times, each bit count modulo 3 is the corresponding bit of the unique value. These fixtures use nonnegative values less than 256.",
+      "parameters": {
+        "concept": "Find a unique value among triplicate values using bit counts",
+        "description": "If every value except one occurs exactly three times, each bit count modulo 3 is the corresponding bit of the unique value. These fixtures use nonnegative values less than 256.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "If every value except one occurs exactly three times, each bit count modulo 3 is the corresponding bit of the unique value. These fixtures use nonnegative values less than 256.",
+          "code": "a=[2,2,5,2]\nres=0\nfor b in range(8):\n    if sum((x>>b)&1 for x in a)%3: res|=1<<b\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Find a unique value among triplicate values using bit counts.",
+      "parameters": {
+        "prompt": "Predict the exact output for Unique value among triplicates [7,4,4,4,7,7,9].",
+        "options": [
+          "8",
+          "9",
+          "5",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.23.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Find a unique value among triplicate values using bit counts.",
+      "parameters": {
+        "prompt": "If every value except one occurs exactly three times, each bit count modulo 3 is the corresponding bit of the unique value. These fixtures use nonnegative values less than 256.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.23.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Find a unique value among triplicate values using bit counts.",
+      "parameters": {
+        "prompt": "Why reduce each bit count modulo 3?",
+        "options": [
+          "All input integers are multiples of 3",
+          "The unique value must have exactly three set bits",
+          "Modulo 3 sorts the input",
+          "Triplicate contributions disappear independently at each bit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.23.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Find a unique value among triplicate values using bit counts.",
+      "parameters": {
+        "left": "If every value except one occurs exactly three times, each bit count modulo 3 is the corresponding bit of the unique value. These fixtures use nonnegative values less than 256.",
+        "right": "Extend to signed 32-bit values using an explicit bit-width and signed decoding.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Find a unique value among triplicate values using bit counts in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Extend to signed 32-bit values using an explicit bit-width and signed decoding."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.23.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.23.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Find a unique value among triplicate values using bit counts without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why reduce each bit count modulo 3?",
+        "options": [
+          "All input integers are multiples of 3",
+          "The unique value must have exactly three set bits",
+          "Modulo 3 sorts the input",
+          "Triplicate contributions disappear independently at each bit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.23.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.23"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.23",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bit_manipulation"
+  },
+  "prerequisites": []
+}

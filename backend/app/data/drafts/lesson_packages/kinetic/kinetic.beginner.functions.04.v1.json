@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.functions.04.v1",
+  "content_version": 1,
+  "skill_id": "coding.return_values",
+  "title": "Return versus print",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.functions.04.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Printing communicates with the user or output stream.",
+      "parameters": {
+        "concept": "Return versus print",
+        "description": "Printing communicates with the user or output stream.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "def double(x): return x*2\\ny=double(4)+1"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Return versus print.",
+      "parameters": {
+        "prompt": "What is y?",
+        "options": [
+          "8",
+          "4",
+          "None",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.04.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Return versus print.",
+      "parameters": {
+        "prompt": "def double(x): return x*2\\ny=double(4)+1",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.04.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Return versus print.",
+      "parameters": {
+        "prompt": "If double prints x*2 instead of returning it, what does double(4) return in Python?",
+        "options": [
+          "8",
+          "None",
+          "4",
+          "A string"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.04.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Return versus print.",
+      "parameters": {
+        "left": "Printing communicates with the user or output stream.",
+        "right": "Separate a calculation function from the function that formats and prints its result.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Return versus print in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Separate a calculation function from the function that formats and prints its result."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.04.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.04.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Return versus print without reopening the explanation.",
+      "parameters": {
+        "prompt": "If double prints x*2 instead of returning it, what does double(4) return in Python?",
+        "options": [
+          "8",
+          "None",
+          "4",
+          "A string"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.04.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.functions.04",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.return_values"
+  },
+  "prerequisites": []
+}

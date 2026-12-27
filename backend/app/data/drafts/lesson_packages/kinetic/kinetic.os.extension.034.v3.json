@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.034.v3",
+  "content_version": 1,
+  "skill_id": "os.deadlocks",
+  "title": "Exclusive resource condition",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.034.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Some resources permit only one holder at a time.",
+      "parameters": {
+        "concept": "Exclusive resource condition",
+        "description": "Some resources permit only one holder at a time.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "A lock permits one owner."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Exclusive resource condition.",
+      "parameters": {
+        "prompt": "Which Coffman condition describes exclusive ownership?",
+        "options": [
+          "circular wait",
+          "mutual exclusion",
+          "hold and wait",
+          "no preemption"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.034.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Exclusive resource condition.",
+      "parameters": {
+        "prompt": "A lock permits one owner.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.034.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Exclusive resource condition.",
+      "parameters": {
+        "prompt": "Which condition rules out simultaneous resource sharing?",
+        "options": [
+          "mutual exclusion",
+          "hold and wait",
+          "no preemption",
+          "circular wait"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.034.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Exclusive resource condition.",
+      "parameters": {
+        "left": "Some resources permit only one holder at a time.",
+        "right": "Trace a small scenario demonstrating exclusive resource condition; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Exclusive resource condition in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating exclusive resource condition; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.034.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.034.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Exclusive resource condition without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which condition rules out simultaneous resource sharing?",
+        "options": [
+          "mutual exclusion",
+          "hold and wait",
+          "no preemption",
+          "circular wait"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.034.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.034"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.034",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.deadlocks"
+  },
+  "prerequisites": []
+}

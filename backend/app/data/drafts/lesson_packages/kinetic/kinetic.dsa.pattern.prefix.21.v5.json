@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.21.v5",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Compute left-right balance index from total and running prefix",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For an equilibrium index i, the left sum equals total-left-a[i]. Maintain a running left sum and compare before adding the current value. Return the first matching index.",
+      "parameters": {
+        "concept": "Compute left-right balance index from total and running prefix",
+        "description": "For an equilibrium index i, the left sum equals total-left-a[i]. Maintain a running left sum and compare before adding the current value. Return the first matching index.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For an equilibrium index i, the left sum equals total-left-a[i]. Maintain a running left sum and compare before adding the current value. Return the first matching index.",
+          "code": "a=[1,7,3,6,5,6]\ntotal=sum(a)\nleft=0\nres=-1\nfor i,x in enumerate(a):\n    if left==total-left-x: res=i;break\n    left+=x\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compute left-right balance index from total and running prefix.",
+      "parameters": {
+        "prompt": "Predict the exact output for First equilibrium index in [1,2,3], or -1.",
+        "options": [
+          "3",
+          "0",
+          "-2",
+          "-1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.21.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Compute left-right balance index from total and running prefix.",
+      "parameters": {
+        "prompt": "For an equilibrium index i, the left sum equals total-left-a[i]. Maintain a running left sum and compare before adding the current value. Return the first matching index.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.21.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compute left-right balance index from total and running prefix.",
+      "parameters": {
+        "prompt": "Which expression is the right-side sum before updating left?",
+        "options": [
+          "total-left",
+          "left+a[i]",
+          "total-a[i]",
+          "total-left-a[i]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.21.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compute left-right balance index from total and running prefix.",
+      "parameters": {
+        "left": "For an equilibrium index i, the left sum equals total-left-a[i]. Maintain a running left sum and compare before adding the current value. Return the first matching index.",
+        "right": "Return every equilibrium index and test an all-zero array.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Compute left-right balance index from total and running prefix in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return every equilibrium index and test an all-zero array."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.21.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.21.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compute left-right balance index from total and running prefix without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which expression is the right-side sum before updating left?",
+        "options": [
+          "total-left",
+          "left+a[i]",
+          "total-a[i]",
+          "total-left-a[i]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.21.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.21"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.21",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

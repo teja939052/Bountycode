@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.08.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "One-dimensional DP",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed.",
+      "parameters": {
+        "concept": "One-dimensional DP",
+        "description": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,7,9,3,1]\nn=len(a)\np2=p=0\nfor x in a:p2,p=p,max(p,p2+x)\nprint(p)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for One-dimensional DP.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Middle conflict\".",
+        "options": [
+          "12",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.08.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using One-dimensional DP.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.08.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in One-dimensional DP.",
+      "parameters": {
+        "prompt": "Which earlier prefix can be combined with taking current item?",
+        "options": [
+          "The entire prefix including its neighbor",
+          "The prefix ending before its immediate neighbor",
+          "Only the first item",
+          "No earlier prefix"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.08.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for One-dimensional DP.",
+      "parameters": {
+        "left": "For maximum nonadjacent sum with nonnegative values, dp[i] is the best total from the first i elements. Either skip current value (dp[i-1]) or include it (dp[i-2]+current). Empty selection is allowed.",
+        "right": "Recover selected indices and test empty and all-zero arrays.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply One-dimensional DP in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Recover selected indices and test empty and all-zero arrays."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.08.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.08.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for One-dimensional DP without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which earlier prefix can be combined with taking current item?",
+        "options": [
+          "The entire prefix including its neighbor",
+          "The prefix ending before its immediate neighbor",
+          "Only the first item",
+          "No earlier prefix"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.08.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.08",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

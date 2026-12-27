@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.hashing.15.v5",
+  "content_version": 1,
+  "skill_id": "dsa.frequency_counting",
+  "title": "Frequency difference for two multisets",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A multiset records multiplicity. Adding counts for one collection and subtracting counts for the other reveals unmatched copies; sum absolute differences to measure total unmatched elements.",
+      "parameters": {
+        "concept": "Frequency difference for two multisets",
+        "description": "A multiset records multiplicity. Adding counts for one collection and subtracting counts for the other reveals unmatched copies; sum absolute differences to measure total unmatched elements.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A multiset records multiplicity. Adding counts for one collection and subtracting counts for the other reveals unmatched copies; sum absolute differences to measure total unmatched elements.",
+          "code": "a=[1,1,2]\nb=[1,3]\nfrom collections import Counter\nf=Counter(a)\nf.subtract(b)\nprint(sum(abs(v) for v in f.values()))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Frequency difference for two multisets.",
+      "parameters": {
+        "prompt": "Predict the exact output for Multisets [2,2,3] and [2,3,3].",
+        "options": [
+          "An error occurs",
+          "2",
+          "3",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.15.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Frequency difference for two multisets.",
+      "parameters": {
+        "prompt": "A multiset records multiplicity. Adding counts for one collection and subtracting counts for the other reveals unmatched copies; sum absolute differences to measure total unmatched elements.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.15.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Frequency difference for two multisets.",
+      "parameters": {
+        "prompt": "Why retain negative count differences?",
+        "options": [
+          "They mean the key is invalid",
+          "They can always be replaced by zero",
+          "They prove the first input is sorted",
+          "They identify excess copies in the second multiset"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.15.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Frequency difference for two multisets.",
+      "parameters": {
+        "left": "A multiset records multiplicity. Adding counts for one collection and subtracting counts for the other reveals unmatched copies; sum absolute differences to measure total unmatched elements.",
+        "right": "Return the actual unmatched values, repeated according to their multiplicities.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Frequency difference for two multisets in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return the actual unmatched values, repeated according to their multiplicities."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.15.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.15.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Frequency difference for two multisets without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why retain negative count differences?",
+        "options": [
+          "They mean the key is invalid",
+          "They can always be replaced by zero",
+          "They prove the first input is sorted",
+          "They identify excess copies in the second multiset"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.15.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.hashing.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.frequency_counting"
+  },
+  "prerequisites": []
+}

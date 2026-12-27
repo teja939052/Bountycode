@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.state.13.v1",
+  "content_version": 1,
+  "skill_id": "coding.types",
+  "title": "Overflow and range",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.state.13.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A fixed-width integer has a finite range.",
+      "parameters": {
+        "concept": "Overflow and range",
+        "description": "A fixed-width integer has a finite range.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "An unsigned 8-bit integer can store 0 through 255. Converting integer 256 to an 8-bit unsigned type in C produces 0."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Overflow and range.",
+      "parameters": {
+        "prompt": "Largest unsigned 8-bit value?",
+        "options": [
+          "256",
+          "127",
+          "255",
+          "128"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.13.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Overflow and range.",
+      "parameters": {
+        "prompt": "An unsigned 8-bit integer can store 0 through 255. Converting integer 256 to an 8-bit unsigned type in C produces 0.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.13.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Overflow and range.",
+      "parameters": {
+        "prompt": "Which language's ordinary integer type supports arbitrary precision subject to memory?",
+        "options": [
+          "C int",
+          "Python int",
+          "C++ int",
+          "Java int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.13.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Overflow and range.",
+      "parameters": {
+        "left": "A fixed-width integer has a finite range.",
+        "right": "Choose a representation for summing a million large positive integers.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Overflow and range in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Choose a representation for summing a million large positive integers."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.13.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.13.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Overflow and range without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which language's ordinary integer type supports arbitrary precision subject to memory?",
+        "options": [
+          "C int",
+          "Python int",
+          "C++ int",
+          "Java int"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.13.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.state.13",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.types"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.144.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry_mensuration",
+  "title": "Surface area of a cuboid",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.144.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A cuboid has three pairs of rectangular faces; total area 2(lw+lh+wh).",
+      "parameters": {
+        "concept": "Surface area of a cuboid",
+        "description": "A cuboid has three pairs of rectangular faces; total area 2(lw+lh+wh).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Cuboid 3×4×5 cm. Total surface area cm²?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Surface area of a cuboid.",
+      "parameters": {
+        "prompt": "Cuboid 2×6×8 cm. Total surface area cm²?",
+        "options": [
+          "151",
+          "304",
+          "152",
+          "153"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.144.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Surface area of a cuboid.",
+      "parameters": {
+        "prompt": "Cuboid 3×4×5 cm. Total surface area cm²?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.144.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Surface area of a cuboid.",
+      "parameters": {
+        "prompt": "Cuboid 5×7×10 cm. Total surface area cm²?",
+        "options": [
+          "620",
+          "310",
+          "311",
+          "309"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.144.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Surface area of a cuboid.",
+      "parameters": {
+        "left": "A cuboid has three pairs of rectangular faces; total area 2(lw+lh+wh).",
+        "right": "Find surface area excluding the top face.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Surface area of a cuboid in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find surface area excluding the top face."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.144.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.144.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Surface area of a cuboid without reopening the explanation.",
+      "parameters": {
+        "prompt": "Cuboid 5×7×10 cm. Total surface area cm²?",
+        "options": [
+          "620",
+          "310",
+          "311",
+          "309"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.144.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.144"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.144",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.geometry_mensuration"
+  },
+  "prerequisites": []
+}

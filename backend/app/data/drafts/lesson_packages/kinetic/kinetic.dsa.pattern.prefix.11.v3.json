@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.11.v3",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Prefix versus window",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Prefix sums and rolling windows both reuse addition. Prefix sums support arbitrary static range queries after a build; a rolling sum supports sequential equal-length windows with constant auxiliary state. The same fixed window sum can be computed by either.",
+      "parameters": {
+        "concept": "Prefix versus window",
+        "description": "Prefix sums and rolling windows both reuse addition. Prefix sums support arbitrary static range queries after a build; a rolling sum supports sequential equal-length windows with constant auxiliary state. The same fixed window sum can be computed by either.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,4,1,3]\nn=len(a)\np=[0]\nfor x in a:p.append(p[-1]+x)\ns=a[0]+a[1]\nfor i in range(2,0+2):s+=a[i]-a[i-2]\nprint(p[0+2]-p[0],s)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Prefix versus window.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Shifted window\".",
+        "options": [
+          "6 6",
+          "No output",
+          "An error occurs",
+          "4 4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.11.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Prefix versus window.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.11.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Prefix versus window.",
+      "parameters": {
+        "prompt": "Which method is more suitable for many arbitrary static range sums?",
+        "options": [
+          "Build a prefix array",
+          "Only a fixed rolling window",
+          "Sort each range",
+          "Use a stack"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.11.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Prefix versus window.",
+      "parameters": {
+        "left": "Prefix sums and rolling windows both reuse addition. Prefix sums support arbitrary static range queries after a build; a rolling sum supports sequential equal-length windows with constant auxiliary state. The same fixed window sum can be computed by either.",
+        "right": "Compare space use for a single rolling maximum-sum scan versus many arbitrary range queries.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Prefix versus window in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare space use for a single rolling maximum-sum scan versus many arbitrary range queries."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.11.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.11.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Prefix versus window without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which method is more suitable for many arbitrary static range sums?",
+        "options": [
+          "Build a prefix array",
+          "Only a fixed rolling window",
+          "Sort each range",
+          "Use a stack"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.11.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.11",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

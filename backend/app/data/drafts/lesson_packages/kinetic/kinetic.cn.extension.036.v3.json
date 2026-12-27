@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.036.v3",
+  "content_version": 1,
+  "skill_id": "networking.routing",
+  "title": "Limit routing loops",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.036.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: IPv4 TTL is decremented by routers; a packet is discarded when forwarding would exhaust it.",
+      "parameters": {
+        "concept": "Limit routing loops",
+        "description": "IPv4 TTL is decremented by routers; a packet is discarded when forwarding would exhaust it.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "A looping packet eventually expires."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Limit routing loops.",
+      "parameters": {
+        "prompt": "Which IPv4 field limits forwarding hops?",
+        "options": [
+          "longest prefix match",
+          "default route",
+          "next hop",
+          "TTL"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.036.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Limit routing loops.",
+      "parameters": {
+        "prompt": "A looping packet eventually expires.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.036.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Limit routing loops.",
+      "parameters": {
+        "prompt": "Which field prevents a packet from looping indefinitely?",
+        "options": [
+          "default route",
+          "next hop",
+          "TTL",
+          "longest prefix match"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.036.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Limit routing loops.",
+      "parameters": {
+        "left": "IPv4 TTL is decremented by routers; a packet is discarded when forwarding would exhaust it.",
+        "right": "Draw or trace a packet-level example of limit routing loops, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Limit routing loops in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of limit routing loops, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.036.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.036.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Limit routing loops without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which field prevents a packet from looping indefinitely?",
+        "options": [
+          "default route",
+          "next hop",
+          "TTL",
+          "longest prefix match"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.036.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.036"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.036",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.routing"
+  },
+  "prerequisites": []
+}

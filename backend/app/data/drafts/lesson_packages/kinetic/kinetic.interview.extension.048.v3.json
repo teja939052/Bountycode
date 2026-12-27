@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.extension.048.v3",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.customer_focus",
+  "title": "Identify real user goal",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.extension.048.v3.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Understand user's objective and obstacle before choosing a feature.",
+      "parameters": {
+        "concept": "Identify real user goal",
+        "description": "Understand user's objective and obstacle before choosing a feature.",
+        "worked_example": {
+          "title": "Analyze an interview response",
+          "problem": "PDF request actually relates to submitting records."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Identify real user goal.",
+      "parameters": {
+        "prompt": "User requests button but goal is unclear. First action?",
+        "options": [
+          "Provide accessible feedback",
+          "Explain limitations and alternatives",
+          "Compare outcome to baseline",
+          "Investigate goal before solution"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.048.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Identify real user goal.",
+      "parameters": {
+        "prompt": "PDF request actually relates to submitting records.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.048.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Identify real user goal.",
+      "parameters": {
+        "prompt": "Users abandon a form repeatedly. How identify underlying problem?",
+        "options": [
+          "Explain limitations and alternatives",
+          "Compare outcome to baseline",
+          "Investigate goal before solution",
+          "Provide accessible feedback"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.048.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Identify real user goal.",
+      "parameters": {
+        "left": "Understand user's objective and obstacle before choosing a feature.",
+        "right": "Give a 60–90 second spoken or written response demonstrating identify real user goal. Use a real example or label it hypothetical; distinguish your action, evidence and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Identify real user goal in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Give a 60–90 second spoken or written response demonstrating identify real user goal. Use a real example or label it hypothetical; distinguish your action, evidence and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.048.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.048.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Identify real user goal without reopening the explanation.",
+      "parameters": {
+        "prompt": "Users abandon a form repeatedly. How identify underlying problem?",
+        "options": [
+          "Explain limitations and alternatives",
+          "Compare outcome to baseline",
+          "Investigate goal before solution",
+          "Provide accessible feedback"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.048.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.048"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.interview.048",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.customer_focus"
+  },
+  "prerequisites": []
+}

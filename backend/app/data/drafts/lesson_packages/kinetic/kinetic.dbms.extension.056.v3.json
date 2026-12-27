@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.extension.056.v3",
+  "content_version": 1,
+  "skill_id": "sql.normalization",
+  "title": "Local dependency enforcement",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.extension.056.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Projected dependencies should suffice to enforce original dependencies without rejoining relations.",
+      "parameters": {
+        "concept": "Local dependency enforcement",
+        "description": "Projected dependencies should suffice to enforce original dependencies without rejoining relations.",
+        "worked_example": {
+          "title": "Trace database behavior",
+          "problem": "A→B and B→C checked in AB and BC."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Local dependency enforcement.",
+      "parameters": {
+        "prompt": "Which property permits local enforcement of original FDs?",
+        "options": [
+          "lossless criterion",
+          "spurious tuple",
+          "BCNF tradeoff",
+          "dependency preservation"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.056.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Local dependency enforcement.",
+      "parameters": {
+        "prompt": "A→B and B→C checked in AB and BC.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.056.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Local dependency enforcement.",
+      "parameters": {
+        "prompt": "Which property avoids joins solely to check dependencies?",
+        "options": [
+          "spurious tuple",
+          "BCNF tradeoff",
+          "dependency preservation",
+          "lossless criterion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.056.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Local dependency enforcement.",
+      "parameters": {
+        "left": "Projected dependencies should suffice to enforce original dependencies without rejoining relations.",
+        "right": "Construct a minimal relation or transaction schedule demonstrating local dependency enforcement, then explain what changes when a key assumption is removed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Local dependency enforcement in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a minimal relation or transaction schedule demonstrating local dependency enforcement, then explain what changes when a key assumption is removed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.056.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.056.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Local dependency enforcement without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which property avoids joins solely to check dependencies?",
+        "options": [
+          "spurious tuple",
+          "BCNF tradeoff",
+          "dependency preservation",
+          "lossless criterion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.056.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.056"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dbms.056",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.normalization"
+  },
+  "prerequisites": []
+}

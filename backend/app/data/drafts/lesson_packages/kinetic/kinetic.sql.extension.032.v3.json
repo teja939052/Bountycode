@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.032.v3",
+  "content_version": 1,
+  "skill_id": "sql.limit_pagination",
+  "title": "Keyset pagination",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.032.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Resume after a unique ordering key rather than counting prior rows.",
+      "parameters": {
+        "concept": "Keyset pagination",
+        "description": "Resume after a unique ordering key rather than counting prior rows.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "WHERE id>120 ORDER BY id FETCH FIRST 10 ROWS ONLY resumes after 120."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Keyset pagination.",
+      "parameters": {
+        "prompt": "Continue ascending ID feed after 120. Which SQL construct or behavior fits?",
+        "options": [
+          "FETCH FIRST",
+          "OFFSET",
+          "FETCH FIRST WITH TIES",
+          "keyset predicate"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.032.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Keyset pagination.",
+      "parameters": {
+        "prompt": "WHERE id>120 ORDER BY id FETCH FIRST 10 ROWS ONLY resumes after 120.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.032.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Keyset pagination.",
+      "parameters": {
+        "prompt": "Resume after a unique previous-page cursor. Which SQL construct or behavior fits?",
+        "options": [
+          "OFFSET",
+          "FETCH FIRST WITH TIES",
+          "keyset predicate",
+          "FETCH FIRST"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.032.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Keyset pagination.",
+      "parameters": {
+        "left": "Resume after a unique ordering key rather than counting prior rows.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating keyset pagination, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Keyset pagination in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating keyset pagination, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.032.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.032.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Keyset pagination without reopening the explanation.",
+      "parameters": {
+        "prompt": "Resume after a unique previous-page cursor. Which SQL construct or behavior fits?",
+        "options": [
+          "OFFSET",
+          "FETCH FIRST WITH TIES",
+          "keyset predicate",
+          "FETCH FIRST"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.032.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.032"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.032",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.limit_pagination"
+  },
+  "prerequisites": []
+}

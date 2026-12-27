@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.extension.057.v3",
+  "content_version": 1,
+  "skill_id": "technical_interview.problem_solving_approach",
+  "title": "Create correctness baseline",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.extension.057.v3.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A straightforward reference implementation enables testing an optimized solution.",
+      "parameters": {
+        "concept": "Create correctness baseline",
+        "description": "A straightforward reference implementation enables testing an optimized solution.",
+        "worked_example": {
+          "title": "Analyze an interview response",
+          "problem": "Enumerate all pairs before implementing hash-based search."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Create correctness baseline.",
+      "parameters": {
+        "prompt": "Complex optimization is uncertain. How begin?",
+        "options": [
+          "Prove monotonicity",
+          "State and preserve invariant",
+          "Build simple correct oracle",
+          "Clarify contract before coding"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.057.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Create correctness baseline.",
+      "parameters": {
+        "prompt": "Enumerate all pairs before implementing hash-based search.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.057.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Create correctness baseline.",
+      "parameters": {
+        "prompt": "How get reference results for small cases before optimizing?",
+        "options": [
+          "State and preserve invariant",
+          "Build simple correct oracle",
+          "Clarify contract before coding",
+          "Prove monotonicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.057.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Create correctness baseline.",
+      "parameters": {
+        "left": "A straightforward reference implementation enables testing an optimized solution.",
+        "right": "Give a 60–90 second spoken or written response demonstrating create correctness baseline. Use a real example or label it hypothetical; distinguish your action, evidence and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Create correctness baseline in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Give a 60–90 second spoken or written response demonstrating create correctness baseline. Use a real example or label it hypothetical; distinguish your action, evidence and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.057.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.057.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Create correctness baseline without reopening the explanation.",
+      "parameters": {
+        "prompt": "How get reference results for small cases before optimizing?",
+        "options": [
+          "State and preserve invariant",
+          "Build simple correct oracle",
+          "Clarify contract before coding",
+          "Prove monotonicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.057.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.057"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.interview.057",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.problem_solving_approach"
+  },
+  "prerequisites": []
+}

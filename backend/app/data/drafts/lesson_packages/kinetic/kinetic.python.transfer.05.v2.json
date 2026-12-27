@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.05.v2",
+  "content_version": 1,
+  "skill_id": "coding.lists",
+  "title": "Bisect insertion and shifting",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.05.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: bisect_left finds the insertion position before equal values in a sorted list in O(log n).",
+      "parameters": {
+        "concept": "Bisect insertion and shifting",
+        "description": "bisect_left finds the insertion position before equal values in a sorted list in O(log n).",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "from bisect import bisect_left,insort_left\nv=[1,3,3,8]\nprint(bisect_left(v,3))\ninsort_left(v,3)\nprint(v)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Bisect insertion and shifting.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "3",
+          "1\n[1, 3, 3, 3, 8]",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.05.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Bisect insertion and shifting.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.05.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Bisect insertion and shifting.",
+      "parameters": {
+        "prompt": "Why is insort into a list not guaranteed logarithmic?",
+        "options": [
+          "It searches every value",
+          "Elements may shift",
+          "It sorts from scratch",
+          "It uses recursion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.05.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Bisect insertion and shifting.",
+      "parameters": {
+        "left": "bisect_left finds the insertion position before equal values in a sorted list in O(log n).",
+        "right": "Insert 5 into [1,2,5,5,9] before and after existing copies.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Bisect insertion and shifting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Insert 5 into [1,2,5,5,9] before and after existing copies."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.05.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.05.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Bisect insertion and shifting without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is insort into a list not guaranteed logarithmic?",
+        "options": [
+          "It searches every value",
+          "Elements may shift",
+          "It sorts from scratch",
+          "It uses recursion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.05.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.05",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.lists"
+  },
+  "prerequisites": []
+}

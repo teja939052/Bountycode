@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.recognize.06.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Recognize monotone feasibility",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.ct.recognize.06.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A monotone feasibility predicate changes truth at most once across an ordered candidate domain.",
+      "parameters": {
+        "concept": "Recognize monotone feasibility",
+        "description": "A monotone feasibility predicate changes truth at most once across an ordered candidate domain.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "A container capacity C is feasible if it can hold a fixed total of 12 units. Capacities 10,11 fail; 12,13 pass."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recognize monotone feasibility.",
+      "parameters": {
+        "prompt": "Which is the minimum feasible capacity?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.recognize.06.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Recognize monotone feasibility.",
+      "parameters": {
+        "prompt": "A container capacity C is feasible if it can hold a fixed total of 12 units. Capacities 10,11 fail; 12,13 pass.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.recognize.06.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recognize monotone feasibility.",
+      "parameters": {
+        "prompt": "Which truth sequence is not monotone?",
+        "options": [
+          "T,T,F,F",
+          "F,T,F,T",
+          "T,T,T,T",
+          "F,F,T,T"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.recognize.06.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recognize monotone feasibility.",
+      "parameters": {
+        "left": "A monotone feasibility predicate changes truth at most once across an ordered candidate domain.",
+        "right": "Define a monotone predicate for a minimum time limit in a simplified fixed-work scheduling problem.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Recognize monotone feasibility in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Define a monotone predicate for a minimum time limit in a simplified fixed-work scheduling problem."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.recognize.06.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    },
+    {
+      "id": "kinetic.ct.recognize.06.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recognize monotone feasibility without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which truth sequence is not monotone?",
+        "options": [
+          "T,T,F,F",
+          "F,T,F,T",
+          "T,T,T,T",
+          "F,F,T,T"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.recognize.06.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.recognize.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.recognize.06",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

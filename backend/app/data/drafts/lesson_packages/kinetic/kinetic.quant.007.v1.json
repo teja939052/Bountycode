@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.007.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.successive_percentage",
+  "title": "Successive percentages",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.007.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Successive percentage changes multiply the current amount rather than adding percentages.",
+      "parameters": {
+        "concept": "Successive percentages",
+        "description": "Successive percentage changes multiply the current amount rather than adding percentages.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Price 100 increases 20%, then falls 20%."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Successive percentages.",
+      "parameters": {
+        "prompt": "Final price?",
+        "options": [
+          "80",
+          "100",
+          "96",
+          "104"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.007.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Successive percentages.",
+      "parameters": {
+        "prompt": "Price 100 increases 20%, then falls 20%.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.007.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Successive percentages.",
+      "parameters": {
+        "prompt": "A 50% rise followed by a 20% fall gives which net change?",
+        "options": [
+          "30% increase",
+          "20% decrease",
+          "20% increase",
+          "No change"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.007.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Successive percentages.",
+      "parameters": {
+        "left": "Successive percentage changes multiply the current amount rather than adding percentages.",
+        "right": "Use multipliers to compare successive discounts with a single discount.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Successive percentages in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use multipliers to compare successive discounts with a single discount."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.007.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    },
+    {
+      "id": "kinetic.quant.007.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Successive percentages without reopening the explanation.",
+      "parameters": {
+        "prompt": "A 50% rise followed by a 20% fall gives which net change?",
+        "options": [
+          "30% increase",
+          "20% decrease",
+          "20% increase",
+          "No change"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.007.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.007"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.007",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.successive_percentage"
+  },
+  "prerequisites": []
+}

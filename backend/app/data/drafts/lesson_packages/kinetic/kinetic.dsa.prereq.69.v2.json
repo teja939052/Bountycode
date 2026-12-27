@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.69.v2",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Use quotient and remainder to decompose indices",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.69.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+      "parameters": {
+        "concept": "Use quotient and remainder to decompose indices",
+        "description": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Compare the changed input and predict the output.",
+          "code": "print(*divmod(7,5))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Use quotient and remainder to decompose indices.",
+      "parameters": {
+        "prompt": "Predict the exact output for input 12.",
+        "options": [
+          "1 2",
+          "2 2",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.69.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Use quotient and remainder to decompose indices.",
+      "parameters": {
+        "prompt": "Compare the changed input and predict the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.69.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Use quotient and remainder to decompose indices.",
+      "parameters": {
+        "prompt": "For width 5, what is the column of flat index 14?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "14"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.69.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Use quotient and remainder to decompose indices.",
+      "parameters": {
+        "left": "For nonnegative flat index k and positive row width w, quotient k/w gives the row and remainder k mod w gives the column. This representation works with rectangular row-major storage.",
+        "right": "Convert each valid flat index of a 3-by-5 matrix into row and column.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Use quotient and remainder to decompose indices in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert each valid flat index of a 3-by-5 matrix into row and column."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.69.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.69.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Use quotient and remainder to decompose indices without reopening the explanation.",
+      "parameters": {
+        "prompt": "For width 5, what is the column of flat index 14?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "14"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.69.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.69"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.69",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

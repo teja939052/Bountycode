@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.012.v1",
+  "content_version": 1,
+  "skill_id": "networking.dns",
+  "title": "DNS",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.012.v1.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: DNS maps names to records such as A and AAAA addresses.",
+      "parameters": {
+        "concept": "DNS",
+        "description": "DNS maps names to records such as A and AAAA addresses.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Browser needs example.test; resolver has an unexpired A record."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for DNS.",
+      "parameters": {
+        "prompt": "Which record provides an IPv4 address?",
+        "options": [
+          "A",
+          "TXT",
+          "AAAA",
+          "MX"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.012.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using DNS.",
+      "parameters": {
+        "prompt": "Browser needs example.test; resolver has an unexpired A record.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.012.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in DNS.",
+      "parameters": {
+        "prompt": "What does DNS TTL primarily govern?",
+        "options": [
+          "Cache lifetime",
+          "HTTP status code",
+          "TCP packet sequence",
+          "Browser font"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.012.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for DNS.",
+      "parameters": {
+        "left": "DNS maps names to records such as A and AAAA addresses.",
+        "right": "Trace a cache miss through recursive resolution, then the subsequent HTTP connection.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply DNS in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a cache miss through recursive resolution, then the subsequent HTTP connection."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.012.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    },
+    {
+      "id": "kinetic.cn.012.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for DNS without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does DNS TTL primarily govern?",
+        "options": [
+          "Cache lifetime",
+          "HTTP status code",
+          "TCP packet sequence",
+          "Browser font"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.012.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.012"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.012",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.dns"
+  },
+  "prerequisites": []
+}

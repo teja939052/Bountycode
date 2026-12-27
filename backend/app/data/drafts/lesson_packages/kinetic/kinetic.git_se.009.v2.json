@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.009.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.code_review",
+  "title": "Pull requests",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A pull request proposes integrating changes and provides a place for review, discussion and automated checks. It is not itself a Git commit or proof of correctness. Small coherent changes make review easier.",
+      "parameters": {
+        "concept": "Pull requests",
+        "description": "A pull request proposes integrating changes and provides a place for review, discussion and automated checks. It is not itself a Git commit or proof of correctness. Small coherent changes make review easier.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A pull request has failing tests. What is an appropriate next step?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pull requests.",
+      "parameters": {
+        "prompt": "A pull request has failing tests. What is an appropriate next step?",
+        "options": [
+          "Merge blindly",
+          "Investigate failures and update the branch or document an authorized exception",
+          "Delete the failing test always",
+          "Assume the PR title guarantees quality"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Pull requests.",
+      "parameters": {
+        "prompt": "A pull request has failing tests. What is an appropriate next step?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pull requests.",
+      "parameters": {
+        "prompt": "What makes a PR easier to review?",
+        "options": [
+          "Thousands of unrelated edits",
+          "No description",
+          "A focused change with tests and clear rationale",
+          "Only generated binary files"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pull requests.",
+      "parameters": {
+        "left": "A pull request proposes integrating changes and provides a place for review, discussion and automated checks. It is not itself a Git commit or proof of correctness. Small coherent changes make review easier.",
+        "right": "Prepare a PR description with scope, tests, limitations and rollback notes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Pull requests in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prepare a PR description with scope, tests, limitations and rollback notes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    },
+    {
+      "id": "kinetic.git_se.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pull requests without reopening the explanation.",
+      "parameters": {
+        "prompt": "What makes a PR easier to review?",
+        "options": [
+          "Thousands of unrelated edits",
+          "No description",
+          "A focused change with tests and clear rationale",
+          "Only generated binary files"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.009",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.code_review"
+  },
+  "prerequisites": []
+}

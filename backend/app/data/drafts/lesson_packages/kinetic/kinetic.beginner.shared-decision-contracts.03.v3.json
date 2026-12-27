@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.shared-decision-contracts.03.v3",
+  "content_version": 1,
+  "skill_id": "coding.branching",
+  "title": "Priority of overlapping conditions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
+      "parameters": {
+        "concept": "Priority of overlapping conditions",
+        "description": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
+        "worked_example": {
+          "title": "Trace the programming behavior",
+          "problem": "Predict the output and explain the rule for this concrete example.",
+          "code": "x=95; print(3 if x>=90 else (2 if x>=60 else 1))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Priority of overlapping conditions.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=70; print(3 if x>=90 else (2 if x>=60 else 1))",
+        "options": [
+          "No output",
+          "2",
+          "3",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-decision-contracts.03.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Priority of overlapping conditions.",
+      "parameters": {
+        "prompt": "Predict the output and explain the rule for this concrete example.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-decision-contracts.03.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Priority of overlapping conditions.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=59; print(3 if x>=90 else (2 if x>=60 else 1))",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-decision-contracts.03.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Priority of overlapping conditions.",
+      "parameters": {
+        "left": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
+        "right": "Modify one input in the worked example for priority of overlapping conditions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Priority of overlapping conditions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify one input in the worked example for priority of overlapping conditions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-decision-contracts.03.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-decision-contracts.03.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Priority of overlapping conditions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=59; print(3 if x>=90 else (2 if x>=60 else 1))",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-decision-contracts.03.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-decision-contracts.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.shared-decision-contracts.03",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.branching"
+  },
+  "prerequisites": []
+}

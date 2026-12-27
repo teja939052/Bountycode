@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.base-construction.v2",
+  "content_version": 1,
+  "skill_id": "cpp.object_lifetime",
+  "title": "Trace base and member construction order",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.base-construction.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Base subobjects initialize before members, which initialize before the derived constructor body.",
+      "parameters": {
+        "concept": "Trace base and member construction order",
+        "description": "Base subobjects initialize before members, which initialize before the derived constructor body.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\nstruct Base{Base(){std::cout<<'B';}};struct Member{Member(){std::cout<<'M';}};struct Derived:Base{Member m;explicit Derived(int n){std::cout<<n;}};\nint main() {\n    Derived d(2);\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Trace base and member construction order.",
+      "parameters": {
+        "prompt": "What does Case A print (ignore the final newline)?",
+        "options": [
+          "BM7",
+          "0",
+          "1",
+          "BM2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.base-construction.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Trace base and member construction order.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.base-construction.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Trace base and member construction order.",
+      "parameters": {
+        "prompt": "Which event precedes Member construction here?",
+        "options": [
+          "Derived destruction",
+          "None",
+          "Derived body",
+          "Base construction"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.base-construction.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Trace base and member construction order.",
+      "parameters": {
+        "left": "Base subobjects initialize before members, which initialize before the derived constructor body.",
+        "right": "Add destructors and trace reverse order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Trace base and member construction order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add destructors and trace reverse order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.base-construction.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    },
+    {
+      "id": "kinetic.cpp.base-construction.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Trace base and member construction order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which event precedes Member construction here?",
+        "options": [
+          "Derived destruction",
+          "None",
+          "Derived body",
+          "Base construction"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.base-construction.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.base-construction"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cpp.base-construction",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.object_lifetime"
+  },
+  "prerequisites": []
+}

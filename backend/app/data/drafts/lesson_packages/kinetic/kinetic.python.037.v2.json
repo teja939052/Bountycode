@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.037.v2",
+  "content_version": 1,
+  "skill_id": "python.multiple_inheritance",
+  "title": "MRO",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.037.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Python uses a consistent method resolution order (C3 linearization) for multiple inheritance.",
+      "parameters": {
+        "concept": "MRO",
+        "description": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "class A:\n    def f(self): return 'A'\nclass B:\n    def f(self): return 'B'\nclass C(A, B): pass\nprint(C().f())\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for MRO.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "A",
+          "B",
+          "0",
+          "None"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.037.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using MRO.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.037.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in MRO.",
+      "parameters": {
+        "prompt": "Which attribute exposes the class's resolution order?",
+        "options": [
+          "__dict__ only",
+          "__name__",
+          "__len__",
+          "__mro__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.037.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for MRO.",
+      "parameters": {
+        "left": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance.",
+        "right": "Inspect a diamond hierarchy and trace cooperative super calls.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply MRO in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Inspect a diamond hierarchy and trace cooperative super calls."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.037.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    },
+    {
+      "id": "kinetic.python.037.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for MRO without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which attribute exposes the class's resolution order?",
+        "options": [
+          "__dict__ only",
+          "__name__",
+          "__len__",
+          "__mro__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.037.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.037"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.037",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.multiple_inheritance"
+  },
+  "prerequisites": []
+}

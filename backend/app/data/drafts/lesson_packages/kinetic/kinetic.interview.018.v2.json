@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.018.v2",
+  "content_version": 1,
+  "skill_id": "behavioral.communication",
+  "title": "Group discussion",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.018.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A group discussion assesses how you contribute to a shared conversation. Make a clear point supported by reasoning, acknowledge others, invite quieter contributions and summarize disagreements fairly.",
+      "parameters": {
+        "concept": "Group discussion",
+        "description": "A group discussion assesses how you contribute to a shared conversation. Make a clear point supported by reasoning, acknowledge others, invite quieter contributions and summarize disagreements fairly.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Someone proposes a different view. What is a constructive response?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Group discussion.",
+      "parameters": {
+        "prompt": "Someone proposes a different view. What is a constructive response?",
+        "options": [
+          "Interrupt repeatedly",
+          "Dismiss them personally",
+          "Acknowledge their point and compare the evidence for both views",
+          "Stay silent for the whole discussion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.018.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Group discussion.",
+      "parameters": {
+        "prompt": "Someone proposes a different view. What is a constructive response?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.018.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Group discussion.",
+      "parameters": {
+        "prompt": "A discussion repeats the same claims. What contribution helps?",
+        "options": [
+          "Repeat your first claim louder",
+          "Change the topic randomly",
+          "Declare everyone wrong",
+          "Summarize agreement and identify the unresolved question"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.018.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Group discussion.",
+      "parameters": {
+        "left": "A group discussion assesses how you contribute to a shared conversation. Make a clear point supported by reasoning, acknowledge others, invite quieter contributions and summarize disagreements fairly.",
+        "right": "Run a timed group discussion and evaluate clarity, listening and evidence.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Group discussion in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Run a timed group discussion and evaluate clarity, listening and evidence."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.018.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    },
+    {
+      "id": "kinetic.interview.018.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Group discussion without reopening the explanation.",
+      "parameters": {
+        "prompt": "A discussion repeats the same claims. What contribution helps?",
+        "options": [
+          "Repeat your first claim louder",
+          "Change the topic randomly",
+          "Declare everyone wrong",
+          "Summarize agreement and identify the unresolved question"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.018.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.018",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral.communication"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.002.v2",
+  "content_version": 1,
+  "skill_id": "resume.content_quality",
+  "title": "Resume evidence",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.002.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A resume bullet should name the action, context and verifiable result. Quantify only when the number was actually measured. During interviews, be prepared to explain the implementation and trade-offs behind every claim.",
+      "parameters": {
+        "concept": "Resume evidence",
+        "description": "A resume bullet should name the action, context and verifiable result. Quantify only when the number was actually measured. During interviews, be prepared to explain the implementation and trade-offs behind every claim.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which bullet is most defensible for a project you actually tested?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Resume evidence.",
+      "parameters": {
+        "prompt": "Which bullet is most defensible for a project you actually tested?",
+        "options": [
+          "Single-handedly revolutionized the industry",
+          "Improved speed by 99% without measurement",
+          "Implemented login validation and added 12 tests covering invalid inputs",
+          "Expert in all programming languages"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.002.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Resume evidence.",
+      "parameters": {
+        "prompt": "Which bullet is most defensible for a project you actually tested?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.002.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Resume evidence.",
+      "parameters": {
+        "prompt": "You cannot verify a performance improvement number. What should you write?",
+        "options": [
+          "Guess a number",
+          "Copy a competitor's figure",
+          "Remove all technical details",
+          "Describe the implemented optimization and how you tested it without inventing a percentage"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.002.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Resume evidence.",
+      "parameters": {
+        "left": "A resume bullet should name the action, context and verifiable result. Quantify only when the number was actually measured. During interviews, be prepared to explain the implementation and trade-offs behind every claim.",
+        "right": "Rewrite three resume bullets with evidence you can reproduce.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Resume evidence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Rewrite three resume bullets with evidence you can reproduce."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.002.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    },
+    {
+      "id": "kinetic.interview.002.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Resume evidence without reopening the explanation.",
+      "parameters": {
+        "prompt": "You cannot verify a performance improvement number. What should you write?",
+        "options": [
+          "Guess a number",
+          "Copy a competitor's figure",
+          "Remove all technical details",
+          "Describe the implemented optimization and how you tested it without inventing a percentage"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.002.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.002",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "resume.content_quality"
+  },
+  "prerequisites": []
+}

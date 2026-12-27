@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.032.v3",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "Earliest deadline priority",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.032.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Earliest deadline first chooses eligible task with earliest absolute deadline.",
+      "parameters": {
+        "concept": "Earliest deadline priority",
+        "description": "Earliest deadline first chooses eligible task with earliest absolute deadline.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "Task due at 12 precedes one due at 15."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Earliest deadline priority.",
+      "parameters": {
+        "prompt": "Which scheduling policy prioritizes nearest absolute deadline?",
+        "options": [
+          "throughput",
+          "CPU utilization",
+          "rate-monotonic",
+          "EDF"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.032.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Earliest deadline priority.",
+      "parameters": {
+        "prompt": "Task due at 12 precedes one due at 15.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.032.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Earliest deadline priority.",
+      "parameters": {
+        "prompt": "Which dynamic policy ranks by absolute due time?",
+        "options": [
+          "CPU utilization",
+          "rate-monotonic",
+          "EDF",
+          "throughput"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.032.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Earliest deadline priority.",
+      "parameters": {
+        "left": "Earliest deadline first chooses eligible task with earliest absolute deadline.",
+        "right": "Trace a small scenario demonstrating earliest deadline priority; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Earliest deadline priority in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating earliest deadline priority; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.032.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.032.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Earliest deadline priority without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which dynamic policy ranks by absolute due time?",
+        "options": [
+          "CPU utilization",
+          "rate-monotonic",
+          "EDF",
+          "throughput"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.032.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.032"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.032",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms"
+  },
+  "prerequisites": []
+}

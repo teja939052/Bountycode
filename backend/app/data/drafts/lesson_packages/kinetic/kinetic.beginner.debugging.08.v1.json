@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.debugging.08.v1",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Boundary test cases",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.debugging.08.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Boundary tests exercise values immediately below, at and above a meaningful threshold, within the allowed domain.",
+      "parameters": {
+        "concept": "Boundary test cases",
+        "description": "Boundary tests exercise values immediately below, at and above a meaningful threshold, within the allowed domain.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A discount applies when total>=500. Test 499,500,501."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Boundary test cases.",
+      "parameters": {
+        "prompt": "Which distinguishes >=500 from >500?",
+        "options": [
+          "1000",
+          "499",
+          "500",
+          "501"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.08.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Boundary test cases.",
+      "parameters": {
+        "prompt": "A discount applies when total>=500. Test 499,500,501.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.08.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Boundary test cases.",
+      "parameters": {
+        "prompt": "For nonnegative indices of length n>0, which pair tests the upper edge?",
+        "options": [
+          "0 and 1",
+          "n−1 and n",
+          "n and n+2",
+          "−2 and −1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.08.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Boundary test cases.",
+      "parameters": {
+        "left": "Boundary tests exercise values immediately below, at and above a meaningful threshold, within the allowed domain.",
+        "right": "Create boundary tests for an age range with both endpoints inclusive.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Boundary test cases in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create boundary tests for an age range with both endpoints inclusive."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.08.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.08.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Boundary test cases without reopening the explanation.",
+      "parameters": {
+        "prompt": "For nonnegative indices of length n>0, which pair tests the upper edge?",
+        "options": [
+          "0 and 1",
+          "n−1 and n",
+          "n and n+2",
+          "−2 and −1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.08.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.debugging.08",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

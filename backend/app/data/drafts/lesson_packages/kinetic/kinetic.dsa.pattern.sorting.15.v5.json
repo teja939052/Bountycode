@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.15.v5",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Sort records by two explicit comparator keys",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Lexicographic comparator keys define deterministic ordering: here sort records by score descending and ID ascending among equal scores. Compare the secondary key only when the first ties.",
+      "parameters": {
+        "concept": "Sort records by two explicit comparator keys",
+        "description": "Lexicographic comparator keys define deterministic ordering: here sort records by score descending and ID ascending among equal scores. Compare the secondary key only when the first ties.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Lexicographic comparator keys define deterministic ordering: here sort records by score descending and ID ascending among equal scores. Compare the secondary key only when the first ties.",
+          "code": "score=[8,9,8]\nids=[3,1,2]\nprint(*(i for s,i in sorted(zip(score,ids),key=lambda p:(-p[0],p[1]))))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Sort records by two explicit comparator keys.",
+      "parameters": {
+        "prompt": "Predict the exact output for Scores [5,5,7], IDs [9,2,4], score descending then ID ascending.",
+        "options": [
+          "An error occurs",
+          "4 2 9",
+          "1 2 3",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.15.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Sort records by two explicit comparator keys.",
+      "parameters": {
+        "prompt": "Lexicographic comparator keys define deterministic ordering: here sort records by score descending and ID ascending among equal scores. Compare the secondary key only when the first ties.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.15.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Sort records by two explicit comparator keys.",
+      "parameters": {
+        "prompt": "When should the secondary comparison decide order?",
+        "options": [
+          "Before comparing scores",
+          "Only when IDs are equal",
+          "Whenever the primary scores differ",
+          "Only when the primary scores are equal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.15.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Sort records by two explicit comparator keys.",
+      "parameters": {
+        "left": "Lexicographic comparator keys define deterministic ordering: here sort records by score descending and ID ascending among equal scores. Compare the secondary key only when the first ties.",
+        "right": "Add a third key and test comparator transitivity on triples of records.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Sort records by two explicit comparator keys in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add a third key and test comparator transitivity on triples of records."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.15.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.15.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Sort records by two explicit comparator keys without reopening the explanation.",
+      "parameters": {
+        "prompt": "When should the secondary comparison decide order?",
+        "options": [
+          "Before comparing scores",
+          "Only when IDs are equal",
+          "Whenever the primary scores differ",
+          "Only when the primary scores are equal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.15.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

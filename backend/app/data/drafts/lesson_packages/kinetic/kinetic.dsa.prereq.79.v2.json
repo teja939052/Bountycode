@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.79.v2",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.complexity",
+  "title": "Compare streaming input and materialized input",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.79.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient.",
+      "parameters": {
+        "concept": "Compare streaming input and materialized input",
+        "description": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Compare a sum of three values with an empty stream.",
+          "code": "print(sum(v for v in [3,5,7]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compare streaming input and materialized input.",
+      "parameters": {
+        "prompt": "Predict the output of \"Empty stream\".",
+        "options": [
+          "15",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.79.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Compare streaming input and materialized input.",
+      "parameters": {
+        "prompt": "Compare a sum of three values with an empty stream.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.79.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compare streaming input and materialized input.",
+      "parameters": {
+        "prompt": "Which task can be performed with a single running sum?",
+        "options": [
+          "Compute total of a stream",
+          "Return all input values in reverse order",
+          "Sort arbitrary input without storage",
+          "Return the original sequence after it ends"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.79.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compare streaming input and materialized input.",
+      "parameters": {
+        "left": "A streaming algorithm updates its result as each item arrives rather than keeping every item. A running sum needs one accumulator, whereas materializing a stream needs storage proportional to its length. Some tasks need more than one pass, so streaming is not always sufficient.",
+        "right": "Design a one-pass average using sum and count and handle empty input.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Compare streaming input and materialized input in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design a one-pass average using sum and count and handle empty input."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.79.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.79.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compare streaming input and materialized input without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which task can be performed with a single running sum?",
+        "options": [
+          "Compute total of a stream",
+          "Return all input values in reverse order",
+          "Sort arbitrary input without storage",
+          "Return the original sequence after it ends"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.79.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.79"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.79",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.complexity"
+  },
+  "prerequisites": []
+}

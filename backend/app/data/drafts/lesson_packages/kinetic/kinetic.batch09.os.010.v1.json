@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.os.010.v1",
+  "content_version": 1,
+  "skill_id": "os.inter_process_communication",
+  "title": "IPC choices — Pipe",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.os.010.v1.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Processes may communicate via pipes, sockets, message queues or shared memory. Shared memory typically requires synchronization for concurrent access.",
+      "parameters": {
+        "concept": "IPC choices — Pipe",
+        "description": "Processes may communicate via pipes, sockets, message queues or shared memory. Shared memory typically requires synchronization for concurrent access.",
+        "worked_example": {
+          "title": "Pipe",
+          "problem": "A standard anonymous pipe provides what basic abstraction?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for IPC choices — Pipe.",
+      "parameters": {
+        "prompt": "A standard anonymous pipe provides what basic abstraction?",
+        "options": [
+          "A filesystem directory tree",
+          "Random-access database table",
+          "Byte stream between endpoints",
+          "Shared global variables automatically"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.010.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using IPC choices — Pipe.",
+      "parameters": {
+        "prompt": "A standard anonymous pipe provides what basic abstraction?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.010.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in IPC choices — Pipe.",
+      "parameters": {
+        "prompt": "Two processes update a shared counter: what is needed to prevent lost updates?",
+        "options": [
+          "Separate process names",
+          "Synchronization or atomic operations",
+          "More filenames",
+          "No coordination"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.010.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for IPC choices — Pipe.",
+      "parameters": {
+        "left": "Processes may communicate via pipes, sockets, message queues or shared memory. Shared memory typically requires synchronization for concurrent access.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply IPC choices — Pipe in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.010.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.010.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for IPC choices — Pipe without reopening the explanation.",
+      "parameters": {
+        "prompt": "Two processes update a shared counter: what is needed to prevent lost updates?",
+        "options": [
+          "Separate process names",
+          "Synchronization or atomic operations",
+          "More filenames",
+          "No coordination"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.010.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.os.010",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.inter_process_communication"
+  },
+  "prerequisites": []
+}

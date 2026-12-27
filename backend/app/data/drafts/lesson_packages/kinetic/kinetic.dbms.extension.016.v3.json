@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.extension.016.v3",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.databases",
+  "title": "External data abstraction",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.extension.016.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An external schema exposes a user-specific representation of database data.",
+      "parameters": {
+        "concept": "External data abstraction",
+        "description": "An external schema exposes a user-specific representation of database data.",
+        "worked_example": {
+          "title": "Trace database behavior",
+          "problem": "Payroll views salary, directory users do not."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for External data abstraction.",
+      "parameters": {
+        "prompt": "Identify a role-specific representation.",
+        "options": [
+          "schema",
+          "instance",
+          "internal schema",
+          "external schema"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.016.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using External data abstraction.",
+      "parameters": {
+        "prompt": "Payroll views salary, directory users do not.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.016.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in External data abstraction.",
+      "parameters": {
+        "prompt": "Which level hides payroll data from directory users?",
+        "options": [
+          "instance",
+          "internal schema",
+          "external schema",
+          "schema"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.016.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for External data abstraction.",
+      "parameters": {
+        "left": "An external schema exposes a user-specific representation of database data.",
+        "right": "Construct a minimal relation or transaction schedule demonstrating external data abstraction, then explain what changes when a key assumption is removed.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply External data abstraction in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a minimal relation or transaction schedule demonstrating external data abstraction, then explain what changes when a key assumption is removed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.016.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    },
+    {
+      "id": "kinetic.dbms.extension.016.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for External data abstraction without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which level hides payroll data from directory users?",
+        "options": [
+          "instance",
+          "internal schema",
+          "external schema",
+          "schema"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.extension.016.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dbms.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dbms.016",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.databases"
+  },
+  "prerequisites": []
+}

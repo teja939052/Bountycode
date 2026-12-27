@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.103.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Add fractions with unlike denominators",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.103.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Use a common denominator; add equivalent numerators.",
+      "parameters": {
+        "concept": "Add fractions with unlike denominators",
+        "description": "Use a common denominator; add equivalent numerators.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Express 1/3+1/4 in denominator 12; find numerator."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Add fractions with unlike denominators.",
+      "parameters": {
+        "prompt": "Express 2/5+1/6 in denominator 30; find numerator.",
+        "options": [
+          "18",
+          "16",
+          "34",
+          "17"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.103.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Add fractions with unlike denominators.",
+      "parameters": {
+        "prompt": "Express 1/3+1/4 in denominator 12; find numerator.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.103.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Add fractions with unlike denominators.",
+      "parameters": {
+        "prompt": "Express 3/8+1/4 in denominator 8; find numerator.",
+        "options": [
+          "4",
+          "10",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.103.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Add fractions with unlike denominators.",
+      "parameters": {
+        "left": "Use a common denominator; add equivalent numerators.",
+        "right": "Reduce the resulting fraction.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Add fractions with unlike denominators in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Reduce the resulting fraction."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.103.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.103.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Add fractions with unlike denominators without reopening the explanation.",
+      "parameters": {
+        "prompt": "Express 3/8+1/4 in denominator 8; find numerator.",
+        "options": [
+          "4",
+          "10",
+          "5",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.103.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.103"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.103",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.fractions_decimals"
+  },
+  "prerequisites": []
+}

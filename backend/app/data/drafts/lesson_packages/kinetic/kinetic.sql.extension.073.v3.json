@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.073.v3",
+  "content_version": 1,
+  "skill_id": "sql.constraints",
+  "title": "Domain constraint",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.073.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: CHECK rejects FALSE but accepts UNKNOWN in standard SQL; add NOT NULL if needed.",
+      "parameters": {
+        "concept": "Domain constraint",
+        "description": "CHECK rejects FALSE but accepts UNKNOWN in standard SQL; add NOT NULL if needed.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "CHECK(price>=0) rejects negative prices."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Domain constraint.",
+      "parameters": {
+        "prompt": "Prevent negative prices. Which SQL construct or behavior fits?",
+        "options": [
+          "FOREIGN KEY",
+          "UNIQUE",
+          "CHECK",
+          "PRIMARY KEY"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.073.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Domain constraint.",
+      "parameters": {
+        "prompt": "CHECK(price>=0) rejects negative prices.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.073.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Domain constraint.",
+      "parameters": {
+        "prompt": "Enforce non-null scores within 0–100 using a check plus presence constraint. Which SQL construct or behavior fits?",
+        "options": [
+          "UNIQUE",
+          "CHECK",
+          "PRIMARY KEY",
+          "FOREIGN KEY"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.073.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Domain constraint.",
+      "parameters": {
+        "left": "CHECK rejects FALSE but accepts UNKNOWN in standard SQL; add NOT NULL if needed.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating domain constraint, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Domain constraint in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating domain constraint, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.073.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.073.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Domain constraint without reopening the explanation.",
+      "parameters": {
+        "prompt": "Enforce non-null scores within 0–100 using a check plus presence constraint. Which SQL construct or behavior fits?",
+        "options": [
+          "UNIQUE",
+          "CHECK",
+          "PRIMARY KEY",
+          "FOREIGN KEY"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.073.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.073"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.073",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.constraints"
+  },
+  "prerequisites": []
+}

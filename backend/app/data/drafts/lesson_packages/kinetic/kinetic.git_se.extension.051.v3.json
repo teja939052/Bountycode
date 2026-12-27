@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.extension.051.v3",
+  "content_version": 1,
+  "skill_id": "software_engineering.docker_basics",
+  "title": "Container build stages",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.extension.051.v3.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Use separate build and final stages to copy necessary artifacts into a smaller runtime image.",
+      "parameters": {
+        "concept": "Container build stages",
+        "description": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image.",
+        "worked_example": {
+          "title": "Trace the engineering workflow",
+          "problem": "Compile in SDK image then copy output into runtime image."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Container build stages.",
+      "parameters": {
+        "prompt": "Which Dockerfile technique separates compiler tools from runtime?",
+        "options": [
+          "multi-stage build",
+          "image",
+          "volume",
+          "environment variable"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.051.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Container build stages.",
+      "parameters": {
+        "prompt": "Compile in SDK image then copy output into runtime image.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.051.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Container build stages.",
+      "parameters": {
+        "prompt": "Which build technique reduces final image dependencies?",
+        "options": [
+          "image",
+          "volume",
+          "environment variable",
+          "multi-stage build"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.051.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Container build stages.",
+      "parameters": {
+        "left": "Use separate build and final stages to copy necessary artifacts into a smaller runtime image.",
+        "right": "Use a disposable local project to demonstrate container build stages and describe the evidence that confirms the expected behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Container build stages in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a disposable local project to demonstrate container build stages and describe the evidence that confirms the expected behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.051.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.051.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Container build stages without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which build technique reduces final image dependencies?",
+        "options": [
+          "image",
+          "volume",
+          "environment variable",
+          "multi-stage build"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.051.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.051"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.git_se.051",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.docker_basics"
+  },
+  "prerequisites": []
+}

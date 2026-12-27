@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.007.v2",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "GROUP BY",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.007.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: GROUP BY partitions input rows into groups with matching grouping values. Aggregate functions produce per-group results. An output grouping column identifies each group.",
+      "parameters": {
+        "concept": "GROUP BY",
+        "description": "GROUP BY partitions input rows into groups with matching grouping values. Aggregate functions produce per-group results. An output grouping column identifies each group.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Rows (A,10),(A,20),(B,7). GROUP BY dept with SUM(score): sum for A?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for GROUP BY.",
+      "parameters": {
+        "prompt": "Rows (A,10),(A,20),(B,7). GROUP BY dept with SUM(score): sum for A?",
+        "options": [
+          "10",
+          "20",
+          "37",
+          "30"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.007.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using GROUP BY.",
+      "parameters": {
+        "prompt": "Rows (A,10),(A,20),(B,7). GROUP BY dept with SUM(score): sum for A?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.007.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in GROUP BY.",
+      "parameters": {
+        "prompt": "Same rows, GROUP BY dept with COUNT(*) returns how many groups?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.007.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for GROUP BY.",
+      "parameters": {
+        "left": "GROUP BY partitions input rows into groups with matching grouping values. Aggregate functions produce per-group results. An output grouping column identifies each group.",
+        "right": "Write a query showing count and average for each department.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply GROUP BY in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a query showing count and average for each department."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.007.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    },
+    {
+      "id": "kinetic.sql.007.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for GROUP BY without reopening the explanation.",
+      "parameters": {
+        "prompt": "Same rows, GROUP BY dept with COUNT(*) returns how many groups?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.007.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.007"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.sql.007",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.group_by_aggregation"
+  },
+  "prerequisites": []
+}

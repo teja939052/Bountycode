@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.026.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.algebra",
+  "title": "Linear equations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.026.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A linear equation in one variable has degree one. Apply the same operation to both sides to preserve equality. Verify by substitution in the original equation.",
+      "parameters": {
+        "concept": "Linear equations",
+        "description": "A linear equation in one variable has degree one. Apply the same operation to both sides to preserve equality. Verify by substitution in the original equation.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Solve 3x+7=22."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Linear equations.",
+      "parameters": {
+        "prompt": "Solve 3x+7=22.",
+        "options": [
+          "3",
+          "7",
+          "5",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.026.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Linear equations.",
+      "parameters": {
+        "prompt": "Solve 3x+7=22.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.026.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Linear equations.",
+      "parameters": {
+        "prompt": "Solve 5(x−2)=2x+8.",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.026.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Linear equations.",
+      "parameters": {
+        "left": "A linear equation in one variable has degree one. Apply the same operation to both sides to preserve equality. Verify by substitution in the original equation.",
+        "right": "Translate a price-and-quantity word problem into a linear equation.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Linear equations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Translate a price-and-quantity word problem into a linear equation."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.026.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    },
+    {
+      "id": "kinetic.quant.026.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Linear equations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Solve 5(x−2)=2x+8.",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.026.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.026"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.026",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.algebra"
+  },
+  "prerequisites": []
+}

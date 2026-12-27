@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.113.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.compound_interest",
+  "title": "Population growth over multiple years",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.113.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For constant annual percent growth r, repeated multiplication gives P(1+r/100)^t.",
+      "parameters": {
+        "concept": "Population growth over multiple years",
+        "description": "For constant annual percent growth r, repeated multiplication gives P(1+r/100)^t.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Population 1000, annual growth 10%, for 3 years. Final population?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Population growth over multiple years.",
+      "parameters": {
+        "prompt": "Population 2000, annual growth 20%, for 2 years. Final population?",
+        "options": [
+          "5760",
+          "2880",
+          "2881",
+          "2879"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.113.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Population growth over multiple years.",
+      "parameters": {
+        "prompt": "Population 1000, annual growth 10%, for 3 years. Final population?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.113.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Population growth over multiple years.",
+      "parameters": {
+        "prompt": "Population 5000, annual growth 10%, for 2 years. Final population?",
+        "options": [
+          "6050",
+          "6051",
+          "6049",
+          "12100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.113.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Population growth over multiple years.",
+      "parameters": {
+        "left": "For constant annual percent growth r, repeated multiplication gives P(1+r/100)^t.",
+        "right": "Distinguish cumulative growth from annual growth.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Population growth over multiple years in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Distinguish cumulative growth from annual growth."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.113.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.113.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Population growth over multiple years without reopening the explanation.",
+      "parameters": {
+        "prompt": "Population 5000, annual growth 10%, for 2 years. Final population?",
+        "options": [
+          "6050",
+          "6051",
+          "6049",
+          "12100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.113.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.113"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.113",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.compound_interest"
+  },
+  "prerequisites": []
+}

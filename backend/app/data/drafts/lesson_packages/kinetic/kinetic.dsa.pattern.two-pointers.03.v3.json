@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.03.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Elimination proof",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum.",
+      "parameters": {
+        "concept": "Elimination proof",
+        "description": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<12:l+=1;print(a[l])\nelif s>12:r-=1;print(a[r])\nelse:print(s)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Elimination proof.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Too large\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.03.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Elimination proof.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.03.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Elimination proof.",
+      "parameters": {
+        "prompt": "What property proves that discarding a too-small left endpoint is safe?",
+        "options": [
+          "Every remaining partner is no larger than the right endpoint",
+          "There are exactly two pointers",
+          "The target is positive",
+          "All elements are distinct"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.03.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Elimination proof.",
+      "parameters": {
+        "left": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum.",
+        "right": "Explain why a[left]+a[right]>target justifies decrementing right, including duplicate and negative values.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Elimination proof in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why a[left]+a[right]>target justifies decrementing right, including duplicate and negative values."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.03.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.03.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Elimination proof without reopening the explanation.",
+      "parameters": {
+        "prompt": "What property proves that discarding a too-small left endpoint is safe?",
+        "options": [
+          "Every remaining partner is no larger than the right endpoint",
+          "There are exactly two pointers",
+          "The target is positive",
+          "All elements are distinct"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.03.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.03",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

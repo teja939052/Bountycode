@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.expressions.01.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.state_tracing",
+  "title": "Assignment",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An assignment evaluates the right side using the current state before updating the left side.",
+      "parameters": {
+        "concept": "Assignment",
+        "description": "An assignment evaluates the right side using the current state before updating the left side.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "a ← 4\nb ← a + 3\na ← b − 2\nPRINT a, b"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Assignment.",
+      "parameters": {
+        "prompt": "x←2; y←x+4; x←y+1. PRINT x,y.",
+        "options": [
+          "2,6",
+          "7,6",
+          "6,7",
+          "7,2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Assignment.",
+      "parameters": {
+        "prompt": "a ← 4\nb ← a + 3\na ← b − 2\nPRINT a, b",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Assignment.",
+      "parameters": {
+        "prompt": "a←8; b←a; a←1. PRINT b.",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Assignment.",
+      "parameters": {
+        "left": "An assignment evaluates the right side using the current state before updating the left side.",
+        "right": "Trace three assignments that reuse both old and updated state.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Assignment in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace three assignments that reuse both old and updated state."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Assignment without reopening the explanation.",
+      "parameters": {
+        "prompt": "a←8; b←a; a←1. PRINT b.",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.001",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.state_tracing"
+  },
+  "prerequisites": []
+}

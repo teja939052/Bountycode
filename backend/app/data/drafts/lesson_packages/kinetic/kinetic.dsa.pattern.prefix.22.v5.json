@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.22.v5",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Weighted range sum using two prefix tables",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For range [l,r), weights 1,2,... relative to l give sum (i-l+1)*a[i]. Precompute ordinary prefix sums and prefix sums of (i+1)*a[i]; subtract l times the ordinary range sum.",
+      "parameters": {
+        "concept": "Weighted range sum using two prefix tables",
+        "description": "For range [l,r), weights 1,2,... relative to l give sum (i-l+1)*a[i]. Precompute ordinary prefix sums and prefix sums of (i+1)*a[i]; subtract l times the ordinary range sum.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For range [l,r), weights 1,2,... relative to l give sum (i-l+1)*a[i]. Precompute ordinary prefix sums and prefix sums of (i+1)*a[i]; subtract l times the ordinary range sum.",
+          "code": "a=[2,3,4,5]\np=[0];w=[0]\nfor i,x in enumerate(a): p.append(p[-1]+x);w.append(w[-1]+(i+1)*x)\nl,r=1,4\nprint(w[r]-w[l]-l*(p[r]-p[l]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Weighted range sum using two prefix tables.",
+      "parameters": {
+        "prompt": "Predict the exact output for Weighted range [1,3) in [4,1,2], local weights start at 1.",
+        "options": [
+          "6",
+          "4",
+          "5",
+          "26"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.22.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Weighted range sum using two prefix tables.",
+      "parameters": {
+        "prompt": "For range [l,r), weights 1,2,... relative to l give sum (i-l+1)*a[i]. Precompute ordinary prefix sums and prefix sums of (i+1)*a[i]; subtract l times the ordinary range sum.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.22.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Weighted range sum using two prefix tables.",
+      "parameters": {
+        "prompt": "Why subtract l times the ordinary range sum?",
+        "options": [
+          "It removes the last array element",
+          "It makes all weights equal to zero",
+          "It converts the sum into an average",
+          "It converts each global weight i+1 to local weight i-l+1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.22.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Weighted range sum using two prefix tables.",
+      "parameters": {
+        "left": "For range [l,r), weights 1,2,... relative to l give sum (i-l+1)*a[i]. Precompute ordinary prefix sums and prefix sums of (i+1)*a[i]; subtract l times the ordinary range sum.",
+        "right": "Use weights beginning at zero instead of one and derive the changed formula.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Weighted range sum using two prefix tables in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use weights beginning at zero instead of one and derive the changed formula."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.22.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.22.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Weighted range sum using two prefix tables without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why subtract l times the ordinary range sum?",
+        "options": [
+          "It removes the last array element",
+          "It makes all weights equal to zero",
+          "It converts the sum into an average",
+          "It converts each global weight i+1 to local weight i-l+1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.22.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.22"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.22",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

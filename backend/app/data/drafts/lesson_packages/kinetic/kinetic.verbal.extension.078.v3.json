@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.078.v3",
+  "content_version": 1,
+  "skill_id": "verbal.verbal_reasoning",
+  "title": "Argument premise versus conclusion",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.078.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Premises are reasons supporting a conclusion; conclusion is the claim being argued for.",
+      "parameters": {
+        "concept": "Argument premise versus conclusion",
+        "description": "Premises are reasons supporting a conclusion; conclusion is the claim being argued for.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "All devices need testing; this is a device; therefore it needs testing. Final claim?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Argument premise versus conclusion.",
+      "parameters": {
+        "prompt": "All devices need testing; this is a device; therefore it needs testing. First claim?",
+        "options": [
+          "Conclusion",
+          "Example only",
+          "Unrelated",
+          "Premise"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.078.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Argument premise versus conclusion.",
+      "parameters": {
+        "prompt": "All devices need testing; this is a device; therefore it needs testing. Final claim?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.078.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Argument premise versus conclusion.",
+      "parameters": {
+        "prompt": "All devices need testing; this is a device; therefore it needs testing. Second claim?",
+        "options": [
+          "Example only",
+          "Unrelated",
+          "Premise",
+          "Conclusion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.078.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Argument premise versus conclusion.",
+      "parameters": {
+        "left": "Premises are reasons supporting a conclusion; conclusion is the claim being argued for.",
+        "right": "Write a new example of argument premise versus conclusion, explain the answer and correct a plausible mistake.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Argument premise versus conclusion in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a new example of argument premise versus conclusion, explain the answer and correct a plausible mistake."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.078.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.078.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Argument premise versus conclusion without reopening the explanation.",
+      "parameters": {
+        "prompt": "All devices need testing; this is a device; therefore it needs testing. Second claim?",
+        "options": [
+          "Example only",
+          "Unrelated",
+          "Premise",
+          "Conclusion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.078.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.078"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.078",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.verbal_reasoning"
+  },
+  "prerequisites": []
+}

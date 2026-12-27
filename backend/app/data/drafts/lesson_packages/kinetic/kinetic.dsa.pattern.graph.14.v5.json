@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.14.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dfs",
+  "title": "Find articulation points using DFS child counts",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A nonroot DFS vertex u is an articulation point if a child v has low[v]>=tin[u]. The root is an articulation point only if it has at least two DFS-tree children.",
+      "parameters": {
+        "concept": "Find articulation points using DFS child counts",
+        "description": "A nonroot DFS vertex u is an articulation point if a child v has low[v]>=tin[u]. The root is an articulation point only if it has at least two DFS-tree children.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A nonroot DFS vertex u is an articulation point if a child v has low[v]>=tin[u]. The root is an articulation point only if it has at least two DFS-tree children.",
+          "code": "g=[0,1,1,0,1,0,1,0,1,1,0,1,0,0,1,0]\nn=4\ntin=[0]*n\nlow=[0]*n\nclock=0\nbridges=0\ncut=set()\ndef dfs(u,parent):\n    global clock,bridges\n    clock+=1;tin[u]=low[u]=clock\n    children=0\n    for v in range(n):\n        if not g[u*n+v] or v==parent: continue\n        if tin[v]: low[u]=min(low[u],tin[v])\n        else:\n            children+=1;dfs(v,u);low[u]=min(low[u],low[v])\n            if low[v]>tin[u]: bridges+=1\n            if parent!=-1 and low[v]>=tin[u]: cut.add(u)\n    if parent==-1 and children>1: cut.add(u)\nfor u in range(n):\n    if not tin[u]: dfs(u,-1)\nprint(bridges if 1==0 else len(cut))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Find articulation points using DFS child counts.",
+      "parameters": {
+        "prompt": "Predict the exact output for 5 vertices, simple undirected edges [[0,1],[1,2],[2,3],[3,4]]; count articulation vertices.",
+        "options": [
+          "4",
+          "2",
+          "3",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.14.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Find articulation points using DFS child counts.",
+      "parameters": {
+        "prompt": "A nonroot DFS vertex u is an articulation point if a child v has low[v]>=tin[u]. The root is an articulation point only if it has at least two DFS-tree children.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.14.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Find articulation points using DFS child counts.",
+      "parameters": {
+        "prompt": "What is the separate articulation condition for a DFS root?",
+        "options": [
+          "At least two incident edges, regardless of traversal",
+          "Any back edge incident to the root",
+          "Exactly one DFS-tree child",
+          "At least two DFS-tree children"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.14.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Find articulation points using DFS child counts.",
+      "parameters": {
+        "left": "A nonroot DFS vertex u is an articulation point if a child v has low[v]>=tin[u]. The root is an articulation point only if it has at least two DFS-tree children.",
+        "right": "Remove each vertex on tiny random graphs and compare the component-count change against low-link results.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Find articulation points using DFS child counts in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Remove each vertex on tiny random graphs and compare the component-count change against low-link results."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.14.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.14.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Find articulation points using DFS child counts without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the separate articulation condition for a DFS root?",
+        "options": [
+          "At least two incident edges, regardless of traversal",
+          "Any back edge incident to the root",
+          "Exactly one DFS-tree child",
+          "At least two DFS-tree children"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.14.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.14"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.14",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dfs"
+  },
+  "prerequisites": []
+}

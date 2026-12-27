@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.003.v2",
+  "content_version": 1,
+  "skill_id": "technical_interview.code_walkthrough",
+  "title": "Project explanation",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Explain a project through problem, users, architecture, your contribution, trade-off and verification. Use a diagram or concise data flow rather than listing technologies with no purpose.",
+      "parameters": {
+        "concept": "Project explanation",
+        "description": "Explain a project through problem, users, architecture, your contribution, trade-off and verification. Use a diagram or concise data flow rather than listing technologies with no purpose.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "An interviewer asks how your expense tracker works. Which answer has useful structure?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Project explanation.",
+      "parameters": {
+        "prompt": "An interviewer asks how your expense tracker works. Which answer has useful structure?",
+        "options": [
+          "Recite every package name",
+          "Say the code is confidential even if it is yours",
+          "Only describe the colors",
+          "Explain the user problem, request flow, database choice, your contribution and validation"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Project explanation.",
+      "parameters": {
+        "prompt": "An interviewer asks how your expense tracker works. Which answer has useful structure?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Project explanation.",
+      "parameters": {
+        "prompt": "Asked why you chose a database, what is the best response?",
+        "options": [
+          "State the relevant requirements and compare the chosen option with a realistic alternative",
+          "Say it is always the best",
+          "Claim all other databases are useless",
+          "Mention only its logo"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Project explanation.",
+      "parameters": {
+        "left": "Explain a project through problem, users, architecture, your contribution, trade-off and verification. Use a diagram or concise data flow rather than listing technologies with no purpose.",
+        "right": "Draw one request-to-database flow for your real project and explain failure handling.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Project explanation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw one request-to-database flow for your real project and explain failure handling."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    },
+    {
+      "id": "kinetic.interview.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Project explanation without reopening the explanation.",
+      "parameters": {
+        "prompt": "Asked why you chose a database, what is the best response?",
+        "options": [
+          "State the relevant requirements and compare the chosen option with a realistic alternative",
+          "Say it is always the best",
+          "Claim all other databases are useless",
+          "Mention only its logo"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.003",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.code_walkthrough"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.01.v3",
+  "content_version": 1,
+  "skill_id": "dsa.searching",
+  "title": "First occurrence",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value.",
+      "parameters": {
+        "concept": "First occurrence",
+        "description": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[8,4,4,2]\nn=len(a)\nfound=-1\nfor i,v in enumerate(a):\n    if v==4:found=i;break\nprint(found)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for First occurrence.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Absent target\".",
+        "options": [
+          "1",
+          "-1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using First occurrence.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in First occurrence.",
+      "parameters": {
+        "prompt": "Why stop at the first match?",
+        "options": [
+          "Every element is unique",
+          "The array is sorted",
+          "The earlier prefix has already been ruled out",
+          "Later elements cannot equal the target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for First occurrence.",
+      "parameters": {
+        "left": "A first-occurrence scan maintains that all earlier indices do not match. Return the first matching index immediately; use -1 for absence, not for a valid value.",
+        "right": "Test target at index zero, final index, duplicates and empty input.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply First occurrence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test target at index zero, final index, duplicates and empty input."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for First occurrence without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why stop at the first match?",
+        "options": [
+          "Every element is unique",
+          "The array is sorted",
+          "The earlier prefix has already been ruled out",
+          "Later elements cannot equal the target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.01",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.searching"
+  },
+  "prerequisites": []
+}

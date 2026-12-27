@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.039.v3",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "Minimum observed value",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.039.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: MIN returns the least non-null orderable value.",
+      "parameters": {
+        "concept": "Minimum observed value",
+        "description": "MIN returns the least non-null orderable value.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "MIN of 8,NULL,3 is 3."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Minimum observed value.",
+      "parameters": {
+        "prompt": "Find lowest observed price. Which SQL construct or behavior fits?",
+        "options": [
+          "MIN",
+          "AVG",
+          "MAX",
+          "COALESCE(SUM(...),0)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.039.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Minimum observed value.",
+      "parameters": {
+        "prompt": "MIN of 8,NULL,3 is 3.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.039.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Minimum observed value.",
+      "parameters": {
+        "prompt": "Find earliest non-null start date. Which SQL construct or behavior fits?",
+        "options": [
+          "AVG",
+          "MAX",
+          "COALESCE(SUM(...),0)",
+          "MIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.039.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Minimum observed value.",
+      "parameters": {
+        "left": "MIN returns the least non-null orderable value.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating minimum observed value, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Minimum observed value in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating minimum observed value, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.039.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.039.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Minimum observed value without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find earliest non-null start date. Which SQL construct or behavior fits?",
+        "options": [
+          "AVG",
+          "MAX",
+          "COALESCE(SUM(...),0)",
+          "MIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.039.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.039"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.039",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.group_by_aggregation"
+  },
+  "prerequisites": []
+}

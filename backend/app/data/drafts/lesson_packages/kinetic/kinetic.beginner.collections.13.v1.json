@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.collections.13.v1",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Reverse traversal",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.collections.13.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Reverse traversal visits elements from the last valid index toward zero.",
+      "parameters": {
+        "concept": "Reverse traversal",
+        "description": "Reverse traversal visits elements from the last valid index toward zero.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "a=[1,4,9]; print values at indices 2,1,0."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reverse traversal.",
+      "parameters": {
+        "prompt": "Which value prints first?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.13.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Reverse traversal.",
+      "parameters": {
+        "prompt": "a=[1,4,9]; print values at indices 2,1,0.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.13.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reverse traversal.",
+      "parameters": {
+        "prompt": "Does visiting values in reverse necessarily modify the array?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sorted",
+          "Only for even length"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.13.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reverse traversal.",
+      "parameters": {
+        "left": "Reverse traversal visits elements from the last valid index toward zero.",
+        "right": "Compare reverse output with in-place reversal using swaps.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Reverse traversal in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare reverse output with in-place reversal using swaps."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.13.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.13.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reverse traversal without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does visiting values in reverse necessarily modify the array?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sorted",
+          "Only for even length"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.13.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.collections.13",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

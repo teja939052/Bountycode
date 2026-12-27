@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.009.v1",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "Half-open range arithmetic — Negative sum",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.009.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r].",
+      "parameters": {
+        "concept": "Half-open range arithmetic — Negative sum",
+        "description": "Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r].",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Build prefix sums and return the half-open range sum [l,r).",
+          "code": "a=[4,-7,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[0]\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Half-open range arithmetic — Negative sum.",
+      "parameters": {
+        "prompt": "a=[4,-7,2], sum [0,3)?",
+        "options": [
+          "13",
+          "3",
+          "9",
+          "−1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.009.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Half-open range arithmetic — Negative sum.",
+      "parameters": {
+        "prompt": "Build prefix sums and return the half-open range sum [l,r).",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.009.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Half-open range arithmetic — Negative sum.",
+      "parameters": {
+        "prompt": "a=[3,1,4,2], sum [1,3)?",
+        "options": [
+          "7",
+          "4",
+          "5",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.009.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Half-open range arithmetic — Negative sum.",
+      "parameters": {
+        "left": "Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r].",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Half-open range arithmetic — Negative sum in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.009.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.009.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Half-open range arithmetic — Negative sum without reopening the explanation.",
+      "parameters": {
+        "prompt": "a=[3,1,4,2], sum [1,3)?",
+        "options": [
+          "7",
+          "4",
+          "5",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.009.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.009",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

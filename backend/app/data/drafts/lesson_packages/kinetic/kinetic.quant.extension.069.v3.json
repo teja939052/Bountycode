@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.069.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.combined_work",
+  "title": "Work completed before a helper arrives",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.069.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Use work units: each worker completes a fraction per day, then remaining work is completed at the combined rate.",
+      "parameters": {
+        "concept": "Work completed before a helper arrives",
+        "description": "Use work units: each worker completes a fraction per day, then remaining work is completed at the combined rate.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "A alone needs 12 days, B alone 12. A works 4 days first. How many further days together?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Work completed before a helper arrives.",
+      "parameters": {
+        "prompt": "A alone needs 18 days, B alone 9. A works 6 days first. How many further days together?",
+        "options": [
+          "8",
+          "4",
+          "5",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.069.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Work completed before a helper arrives.",
+      "parameters": {
+        "prompt": "A alone needs 12 days, B alone 12. A works 4 days first. How many further days together?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.069.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Work completed before a helper arrives.",
+      "parameters": {
+        "prompt": "A alone needs 20 days, B alone 20. A works 8 days first. How many further days together?",
+        "options": [
+          "6",
+          "7",
+          "5",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.069.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Work completed before a helper arrives.",
+      "parameters": {
+        "left": "Use work units: each worker completes a fraction per day, then remaining work is completed at the combined rate.",
+        "right": "Construct a schedule where the helper leaves before the end.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Work completed before a helper arrives in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a schedule where the helper leaves before the end."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.069.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.069.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Work completed before a helper arrives without reopening the explanation.",
+      "parameters": {
+        "prompt": "A alone needs 20 days, B alone 20. A works 8 days first. How many further days together?",
+        "options": [
+          "6",
+          "7",
+          "5",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.069.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.069"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.069",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.combined_work"
+  },
+  "prerequisites": []
+}

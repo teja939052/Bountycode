@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.branching.11.v1",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Decision-table testing",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.branching.11.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A decision table lists combinations of relevant conditions and their expected outcomes.",
+      "parameters": {
+        "concept": "Decision-table testing",
+        "description": "A decision table lists combinations of relevant conditions and their expected outcomes.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A discount applies only when member AND purchase>=500. The four cases are neither, member only, threshold only, and both."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Decision-table testing.",
+      "parameters": {
+        "prompt": "How many combinations exist for two independent Boolean inputs?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.11.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Decision-table testing.",
+      "parameters": {
+        "prompt": "A discount applies only when member AND purchase>=500. The four cases are neither, member only, threshold only, and both.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.11.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Decision-table testing.",
+      "parameters": {
+        "prompt": "Which test reveals an accidental OR in place of AND?",
+        "options": [
+          "Member true, threshold false",
+          "Repeat both true",
+          "Both true",
+          "Both false"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.11.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Decision-table testing.",
+      "parameters": {
+        "left": "A decision table lists combinations of relevant conditions and their expected outcomes.",
+        "right": "Build a decision table for an eligibility rule with three Boolean conditions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Decision-table testing in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Build a decision table for an eligibility rule with three Boolean conditions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.11.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    },
+    {
+      "id": "kinetic.beginner.branching.11.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Decision-table testing without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which test reveals an accidental OR in place of AND?",
+        "options": [
+          "Member true, threshold false",
+          "Repeat both true",
+          "Both true",
+          "Both false"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.branching.11.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.branching.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.branching.11",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

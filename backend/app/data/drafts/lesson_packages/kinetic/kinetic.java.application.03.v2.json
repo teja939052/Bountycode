@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.03.v2",
+  "content_version": 1,
+  "skill_id": "coding.strings",
+  "title": "Understand string constant interning",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.03.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: String literals and compile-time constant string expressions are interned.",
+      "parameters": {
+        "concept": "Understand string constant interning",
+        "description": "String literals and compile-time constant string expressions are interned.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nString a=\"ab\",b=\"a\"+\"b\";System.out.println(a==b);\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Understand string constant interning.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "Compilation fails",
+          "false",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.03.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Understand string constant interning.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.03.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Understand string constant interning.",
+      "parameters": {
+        "prompt": "Which expression is reliable for comparing text from user input?",
+        "options": [
+          "a==b",
+          "a.hashCode()==b.hashCode()",
+          "a.length()==b.length()",
+          "a.equals(b) when a is non-null"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.03.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Understand string constant interning.",
+      "parameters": {
+        "left": "String literals and compile-time constant string expressions are interned.",
+        "right": "Compare a literal with text assembled at runtime.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Understand string constant interning in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare a literal with text assembled at runtime."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.03.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    },
+    {
+      "id": "kinetic.java.application.03.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Understand string constant interning without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which expression is reliable for comparing text from user input?",
+        "options": [
+          "a==b",
+          "a.hashCode()==b.hashCode()",
+          "a.length()==b.length()",
+          "a.equals(b) when a is non-null"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.03.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.03",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.strings"
+  },
+  "prerequisites": []
+}

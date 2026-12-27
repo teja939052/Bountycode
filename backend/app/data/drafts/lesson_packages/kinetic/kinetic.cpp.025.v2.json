@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.025.v2",
+  "content_version": 1,
+  "skill_id": "cpp.polymorphism",
+  "title": "Abstract classes",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.025.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class.",
+      "parameters": {
+        "concept": "Abstract classes",
+        "description": "A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\nstruct Shape{virtual int area()const=0;virtual ~Shape()=default;}; struct Square:Shape{int s;explicit Square(int x):s(x){}int area()const override{return s*s;}};\nint main() {\n    Square s(3); const Shape& shape=s; std::cout<<shape.area();\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Abstract classes.",
+      "parameters": {
+        "prompt": "What does the program in Case A print (ignore the final newline)?",
+        "options": [
+          "25",
+          "0",
+          "1",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.025.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": true,
+      "objective": "Build a solution using Abstract classes.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.025.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Abstract classes.",
+      "parameters": {
+        "prompt": "Can Shape itself be instantiated here?",
+        "options": [
+          "Only with area=0",
+          "Only in main",
+          "Yes",
+          "No, it is abstract"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.025.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Abstract classes.",
+      "parameters": {
+        "left": "A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class.",
+        "right": "Add a Rectangle implementation and call area through Shape references.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "cpp_polymorphism_v1",
+      "scored": true,
+      "objective": "Apply Abstract classes in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add a Rectangle implementation and call area through Shape references."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.025.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    },
+    {
+      "id": "kinetic.cpp.025.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Abstract classes without reopening the explanation.",
+      "parameters": {
+        "prompt": "Can Shape itself be instantiated here?",
+        "options": [
+          "Only with area=0",
+          "Only in main",
+          "Yes",
+          "No, it is abstract"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.025.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.025"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cpp.025",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.polymorphism"
+  },
+  "prerequisites": []
+}

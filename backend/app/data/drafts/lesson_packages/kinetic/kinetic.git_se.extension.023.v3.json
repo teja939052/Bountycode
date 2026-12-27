@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.extension.023.v3",
+  "content_version": 1,
+  "skill_id": "software_engineering.branching_strategies",
+  "title": "Trunk-based integration",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.extension.023.v3.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Integrate small changes frequently into the mainline with automated checks and feature controls.",
+      "parameters": {
+        "concept": "Trunk-based integration",
+        "description": "Integrate small changes frequently into the mainline with automated checks and feature controls.",
+        "worked_example": {
+          "title": "Trace the engineering workflow",
+          "problem": "Developers merge small reviewed changes daily."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Trunk-based integration.",
+      "parameters": {
+        "prompt": "Which workflow favors frequent small integrations to a shared mainline?",
+        "options": [
+          "trunk-based development",
+          "feature branch",
+          "release branch",
+          "feature flag"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.023.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Trunk-based integration.",
+      "parameters": {
+        "prompt": "Developers merge small reviewed changes daily.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.023.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Trunk-based integration.",
+      "parameters": {
+        "prompt": "Which model avoids long-lived divergent feature branches?",
+        "options": [
+          "feature branch",
+          "release branch",
+          "feature flag",
+          "trunk-based development"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.023.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Trunk-based integration.",
+      "parameters": {
+        "left": "Integrate small changes frequently into the mainline with automated checks and feature controls.",
+        "right": "Use a disposable local project to demonstrate trunk-based integration and describe the evidence that confirms the expected behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Trunk-based integration in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a disposable local project to demonstrate trunk-based integration and describe the evidence that confirms the expected behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.023.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.023.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Trunk-based integration without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which model avoids long-lived divergent feature branches?",
+        "options": [
+          "feature branch",
+          "release branch",
+          "feature flag",
+          "trunk-based development"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.023.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.023"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.git_se.023",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.branching_strategies"
+  },
+  "prerequisites": []
+}

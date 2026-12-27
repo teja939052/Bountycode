@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.15.v5",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Compute a strongly connected component by mutual reachability",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Vertices in the strongly connected component of a chosen vertex s are reachable from s and can reach s. Intersect a forward traversal with a traversal on reversed edges. This identifies one SCC, not all SCCs at once.",
+      "parameters": {
+        "concept": "Compute a strongly connected component by mutual reachability",
+        "description": "Vertices in the strongly connected component of a chosen vertex s are reachable from s and can reach s. Intersect a forward traversal with a traversal on reversed edges. This identifies one SCC, not all SCCs at once.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Vertices in the strongly connected component of a chosen vertex s are reachable from s and can reach s. Intersect a forward traversal with a traversal on reversed edges. This identifies one SCC, not all SCCs at once.",
+          "code": "g=[0,1,0,0,1,0,1,0,0,0,0,1,0,0,1,0]\nfrom collections import deque\nn=4\ndef reach(start,reverse):\n    seen={start};q=deque([start])\n    while q:\n        u=q.popleft()\n        for v in range(n):\n            edge=g[v*n+u] if reverse else g[u*n+v]\n            if edge and v not in seen: seen.add(v);q.append(v)\n    return seen\nprint(len(reach(1,False)&reach(1,True)))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compute a strongly connected component by mutual reachability.",
+      "parameters": {
+        "prompt": "Predict the exact output for 4 vertices, directed edges [[0,1],[1,2],[2,3]], size of SCC containing 2.",
+        "options": [
+          "No output",
+          "1",
+          "2",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.15.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Compute a strongly connected component by mutual reachability.",
+      "parameters": {
+        "prompt": "Vertices in the strongly connected component of a chosen vertex s are reachable from s and can reach s. Intersect a forward traversal with a traversal on reversed edges. This identifies one SCC, not all SCCs at once.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.15.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compute a strongly connected component by mutual reachability.",
+      "parameters": {
+        "prompt": "Why intersect forward and reverse reachable sets?",
+        "options": [
+          "Every reachable vertex can return automatically",
+          "Reversed edges remove all cycles",
+          "Only vertices with outdegree zero belong to SCCs",
+          "An SCC requires mutual reachability"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.15.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compute a strongly connected component by mutual reachability.",
+      "parameters": {
+        "left": "Vertices in the strongly connected component of a chosen vertex s are reachable from s and can reach s. Intersect a forward traversal with a traversal on reversed edges. This identifies one SCC, not all SCCs at once.",
+        "right": "Implement Kosaraju's algorithm to identify all SCCs and compare each component with this single-source oracle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Compute a strongly connected component by mutual reachability in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement Kosaraju's algorithm to identify all SCCs and compare each component with this single-source oracle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.15.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.15.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compute a strongly connected component by mutual reachability without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why intersect forward and reverse reachable sets?",
+        "options": [
+          "Every reachable vertex can return automatically",
+          "Reversed edges remove all cycles",
+          "Only vertices with outdegree zero belong to SCCs",
+          "An SCC requires mutual reachability"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.15.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

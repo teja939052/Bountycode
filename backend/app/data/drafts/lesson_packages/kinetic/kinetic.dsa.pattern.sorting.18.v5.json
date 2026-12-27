@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.18.v5",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Compute minimum adjacent swaps using inversion counts",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Each inversion is a pair of positions i<j with a[i]>a[j]. Swapping adjacent inverted neighbors removes exactly one inversion; repeatedly doing so sorts the array with the minimum possible adjacent swaps.",
+      "parameters": {
+        "concept": "Compute minimum adjacent swaps using inversion counts",
+        "description": "Each inversion is a pair of positions i<j with a[i]>a[j]. Swapping adjacent inverted neighbors removes exactly one inversion; repeatedly doing so sorts the array with the minimum possible adjacent swaps.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Each inversion is a pair of positions i<j with a[i]>a[j]. Swapping adjacent inverted neighbors removes exactly one inversion; repeatedly doing so sorts the array with the minimum possible adjacent swaps.",
+          "code": "a=[3,1,2]\nprint(sum(a[i]>a[j] for i in range(len(a)) for j in range(i+1,len(a))))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compute minimum adjacent swaps using inversion counts.",
+      "parameters": {
+        "prompt": "Predict the exact output for Minimum adjacent swaps to nondecreasing order for [2,2,1,1].",
+        "options": [
+          "5",
+          "3",
+          "4",
+          "2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.18.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Compute minimum adjacent swaps using inversion counts.",
+      "parameters": {
+        "prompt": "Each inversion is a pair of positions i<j with a[i]>a[j]. Swapping adjacent inverted neighbors removes exactly one inversion; repeatedly doing so sorts the array with the minimum possible adjacent swaps.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.18.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compute minimum adjacent swaps using inversion counts.",
+      "parameters": {
+        "prompt": "Why can a single adjacent swap reduce inversion count by at most one?",
+        "options": [
+          "Every inversion involves consecutive indices",
+          "An adjacent swap sorts the entire array",
+          "Equal elements must be exchanged twice",
+          "Only the swapped pair changes relative order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.18.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compute minimum adjacent swaps using inversion counts.",
+      "parameters": {
+        "left": "Each inversion is a pair of positions i<j with a[i]>a[j]. Swapping adjacent inverted neighbors removes exactly one inversion; repeatedly doing so sorts the array with the minimum possible adjacent swaps.",
+        "right": "Implement merge-based inversion counting and compare with an actual adjacent-swap trace.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Compute minimum adjacent swaps using inversion counts in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement merge-based inversion counting and compare with an actual adjacent-swap trace."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.18.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.18.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compute minimum adjacent swaps using inversion counts without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can a single adjacent swap reduce inversion count by at most one?",
+        "options": [
+          "Every inversion involves consecutive indices",
+          "An adjacent swap sorts the entire array",
+          "Equal elements must be exchanged twice",
+          "Only the swapped pair changes relative order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.18.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.18"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.18",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

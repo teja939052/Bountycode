@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.051.v1",
+  "content_version": 1,
+  "skill_id": "dsa.bit_manipulation",
+  "title": "Bit masks for flags — Toggle flag",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.051.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A mask 1 shifted left by k selects bit k. OR sets it, AND with complement clears it, XOR toggles it. Examples use nonnegative small integers.",
+      "parameters": {
+        "concept": "Bit masks for flags — Toggle flag",
+        "description": "A mask 1 shifted left by k selects bit k. OR sets it, AND with complement clears it, XOR toggles it. Examples use nonnegative small integers.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Set, clear or toggle bit k in a small nonnegative integer. Output the decimal result.",
+          "code": "x=5\nmask=1<<0\nmode=2\nif mode==0: res=x|mask\nelif mode==1: res=x&~mask\nelse: res=x^mask\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Bit masks for flags — Toggle flag.",
+      "parameters": {
+        "prompt": "Binary 0101 XOR 0001?",
+        "options": [
+          "1101",
+          "0100",
+          "0101",
+          "0001"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.051.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Bit masks for flags — Toggle flag.",
+      "parameters": {
+        "prompt": "Set, clear or toggle bit k in a small nonnegative integer. Output the decimal result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.051.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Bit masks for flags — Toggle flag.",
+      "parameters": {
+        "prompt": "Binary 0100 OR 0001?",
+        "options": [
+          "0101",
+          "0100",
+          "0000",
+          "1100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.051.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Bit masks for flags — Toggle flag.",
+      "parameters": {
+        "left": "A mask 1 shifted left by k selects bit k. OR sets it, AND with complement clears it, XOR toggles it. Examples use nonnegative small integers.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Bit masks for flags — Toggle flag in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.051.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.051.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Bit masks for flags — Toggle flag without reopening the explanation.",
+      "parameters": {
+        "prompt": "Binary 0100 OR 0001?",
+        "options": [
+          "0101",
+          "0100",
+          "0000",
+          "1100"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.051.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.051"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.051",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bit_manipulation"
+  },
+  "prerequisites": []
+}

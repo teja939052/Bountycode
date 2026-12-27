@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.37.v2",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Represent weighted edges without confusing vertex labels",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.37.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A weighted adjacency entry stores a destination vertex and an independent weight.",
+      "parameters": {
+        "concept": "Represent weighted edges without confusing vertex labels",
+        "description": "A weighted adjacency entry stores a destination vertex and an independent weight.",
+        "worked_example": {
+          "title": "Explore the operation, then implement it",
+          "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+          "code": "e=[(1,7),(2,3)]\nprint(*(v for v,w in e))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Represent weighted edges without confusing vertex labels.",
+      "parameters": {
+        "prompt": "What is the output of the \"Sum weights\" example?",
+        "options": [
+          "1 2",
+          "10",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.37.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Represent weighted edges without confusing vertex labels.",
+      "parameters": {
+        "prompt": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.37.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Represent weighted edges without confusing vertex labels.",
+      "parameters": {
+        "prompt": "What is the weight of an adjacency record (neighbor,weight)=(7,2)?",
+        "options": [
+          "7",
+          "9",
+          "2",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.37.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Represent weighted edges without confusing vertex labels.",
+      "parameters": {
+        "left": "A weighted adjacency entry stores a destination vertex and an independent weight.",
+        "right": "Represent three directed edges, including a negative weight; distinguish a valid weighted graph from the stricter assumptions of Dijkstra's algorithm.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Represent weighted edges without confusing vertex labels in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Represent three directed edges, including a negative weight; distinguish a valid weighted graph from the stricter assumptions of Dijkstra's algorithm."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.37.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.37.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Represent weighted edges without confusing vertex labels without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the weight of an adjacency record (neighbor,weight)=(7,2)?",
+        "options": [
+          "7",
+          "9",
+          "2",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.37.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.37"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.37",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.68.v2",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.complexity",
+  "title": "Distinguish exact integers from floating-point approximations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.68.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+      "parameters": {
+        "concept": "Distinguish exact integers from floating-point approximations",
+        "description": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Compare the changed input and predict the output.",
+          "code": "a=float(9007199254740991)\nprint(int(a+1.0!=a))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Distinguish exact integers from floating-point approximations.",
+      "parameters": {
+        "prompt": "Predict the exact output for input 9007199254740992.",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.68.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Distinguish exact integers from floating-point approximations.",
+      "parameters": {
+        "prompt": "Compare the changed input and predict the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.68.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Distinguish exact integers from floating-point approximations.",
+      "parameters": {
+        "prompt": "Why can adding one to a sufficiently large double leave it unchanged?",
+        "options": [
+          "The compiler skips every addition",
+          "Representable values are spaced farther apart",
+          "All floating-point values are integers",
+          "Addition changes only the sign"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.68.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Distinguish exact integers from floating-point approximations.",
+      "parameters": {
+        "left": "Binary floating-point cannot exactly represent every decimal or every large integer. For a typical IEEE binary64 double, consecutive integers cease to be representable beyond 2^53. Use exact integer arithmetic for counts and discrete decisions.",
+        "right": "Compare exact counts with floating-point conversions near 2^53.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Distinguish exact integers from floating-point approximations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare exact counts with floating-point conversions near 2^53."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.68.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.68.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Distinguish exact integers from floating-point approximations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can adding one to a sufficiently large double leave it unchanged?",
+        "options": [
+          "The compiler skips every addition",
+          "Representable values are spaced farther apart",
+          "All floating-point values are integers",
+          "Addition changes only the sign"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.68.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.68"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.68",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.complexity"
+  },
+  "prerequisites": []
+}

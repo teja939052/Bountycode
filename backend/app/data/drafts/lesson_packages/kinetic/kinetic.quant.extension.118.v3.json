@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.118.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.mixtures_alligation",
+  "title": "Alligation for two concentrations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.118.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To mix concentrations L<H to reach T between them, low:high=(H−T):(T−L).",
+      "parameters": {
+        "concept": "Alligation for two concentrations",
+        "description": "To mix concentrations L<H to reach T between them, low:high=(H−T):(T−L).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Mix 10% and 40% to get 20%. If low part is 20 L, high part litres?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Alligation for two concentrations.",
+      "parameters": {
+        "prompt": "Mix 20% and 60% to get 30%. If low part is 30 L, high part litres?",
+        "options": [
+          "10",
+          "11",
+          "9",
+          "20"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.118.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Alligation for two concentrations.",
+      "parameters": {
+        "prompt": "Mix 10% and 40% to get 20%. If low part is 20 L, high part litres?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.118.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Alligation for two concentrations.",
+      "parameters": {
+        "prompt": "Mix 15% and 45% to get 30%. If low part is 12 L, high part litres?",
+        "options": [
+          "13",
+          "11",
+          "24",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.118.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Alligation for two concentrations.",
+      "parameters": {
+        "left": "To mix concentrations L<H to reach T between them, low:high=(H−T):(T−L).",
+        "right": "Verify by calculating pure-solute quantities.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Alligation for two concentrations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Verify by calculating pure-solute quantities."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.118.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.118.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Alligation for two concentrations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Mix 15% and 45% to get 30%. If low part is 12 L, high part litres?",
+        "options": [
+          "13",
+          "11",
+          "24",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.118.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.118"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.118",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.mixtures_alligation"
+  },
+  "prerequisites": []
+}

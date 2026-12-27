@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.extension.018.v3",
+  "content_version": 1,
+  "skill_id": "coding.encapsulation",
+  "title": "Package scope in Java",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.extension.018.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Omitting an access modifier on an ordinary Java member grants package-level access, subject to context.",
+      "parameters": {
+        "concept": "Package scope in Java",
+        "description": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context.",
+        "worked_example": {
+          "title": "Trace the object design",
+          "problem": "Two classes in same package access an unmodified field."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Package scope in Java.",
+      "parameters": {
+        "prompt": "What access applies to a Java field with no modifier?",
+        "options": [
+          "protected",
+          "package-private",
+          "public",
+          "private"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.018.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Package scope in Java.",
+      "parameters": {
+        "prompt": "Two classes in same package access an unmodified field.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.018.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Package scope in Java.",
+      "parameters": {
+        "prompt": "Which visibility grants same-package access without public keyword?",
+        "options": [
+          "package-private",
+          "public",
+          "private",
+          "protected"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.018.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Package scope in Java.",
+      "parameters": {
+        "left": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context.",
+        "right": "Implement a small class or object collaboration demonstrating package scope in java in a supported language, test one edge case, and explain the design tradeoff.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Package scope in Java in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a small class or object collaboration demonstrating package scope in java in a supported language, test one edge case, and explain the design tradeoff."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.018.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.018.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Package scope in Java without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which visibility grants same-package access without public keyword?",
+        "options": [
+          "package-private",
+          "public",
+          "private",
+          "protected"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.018.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.018",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.encapsulation"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.50.v2",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Normalize one-based external positions once",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.50.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Convert one-based external positions to zero-based indices at the input boundary.",
+      "parameters": {
+        "concept": "Normalize one-based external positions once",
+        "description": "Convert one-based external positions to zero-based indices at the input boundary.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict before revealing.",
+          "code": "a=[8,9,10];p=1\nprint(a[p-1] if 1<=p<=len(a) else None)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Normalize one-based external positions once.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "None",
+          "8",
+          "An exception is raised",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.50.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Normalize one-based external positions once.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.50.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Normalize one-based external positions once.",
+      "parameters": {
+        "prompt": "What is the internal index for external one-based p?",
+        "options": [
+          "p+1",
+          "p-1",
+          "p",
+          "len(a)-p"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.50.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Normalize one-based external positions once.",
+      "parameters": {
+        "left": "Convert one-based external positions to zero-based indices at the input boundary.",
+        "right": "Convert a one-based inclusive query into a half-open range.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Normalize one-based external positions once in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert a one-based inclusive query into a half-open range."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.50.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.50.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Normalize one-based external positions once without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the internal index for external one-based p?",
+        "options": [
+          "p+1",
+          "p-1",
+          "p",
+          "len(a)-p"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.50.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.50"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.50",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

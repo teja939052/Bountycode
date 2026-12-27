@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.001.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.git_version_control",
+  "title": "Git working tree",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.001.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: The working tree contains editable files. The index records the next proposed commit snapshot, and HEAD identifies the currently checked-out commit. Changes in one location do not automatically update the others.",
+      "parameters": {
+        "concept": "Git working tree",
+        "description": "The working tree contains editable files. The index records the next proposed commit snapshot, and HEAD identifies the currently checked-out commit. Changes in one location do not automatically update the others.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "You edit a tracked file without staging it. Where is the change initially?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Git working tree.",
+      "parameters": {
+        "prompt": "You edit a tracked file without staging it. Where is the change initially?",
+        "options": [
+          "Index only",
+          "Working tree",
+          "Remote repository",
+          "Previous commit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.001.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Git working tree.",
+      "parameters": {
+        "prompt": "You edit a tracked file without staging it. Where is the change initially?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.001.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Git working tree.",
+      "parameters": {
+        "prompt": "Which command summarizes staged and unstaged changes?",
+        "options": [
+          "git push",
+          "git init",
+          "git status",
+          "git clone"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.001.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Git working tree.",
+      "parameters": {
+        "left": "The working tree contains editable files. The index records the next proposed commit snapshot, and HEAD identifies the currently checked-out commit. Changes in one location do not automatically update the others.",
+        "right": "Make an edit, inspect status, stage it and compare each state.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Git working tree in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Make an edit, inspect status, stage it and compare each state."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.001.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    },
+    {
+      "id": "kinetic.git_se.001.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Git working tree without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which command summarizes staged and unstaged changes?",
+        "options": [
+          "git push",
+          "git init",
+          "git status",
+          "git clone"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.001.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.001",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.git_version_control"
+  },
+  "prerequisites": []
+}

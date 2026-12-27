@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.080.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.blood_relations",
+  "title": "Maternal and paternal branches",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.080.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Maternal follows mother; paternal follows father.",
+      "parameters": {
+        "concept": "Maternal and paternal branches",
+        "description": "Maternal follows mother; paternal follows father.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Mother's mother?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Maternal and paternal branches.",
+      "parameters": {
+        "prompt": "Father's father?",
+        "options": [
+          "Maternal grandfather",
+          "Paternal grandfather",
+          "Maternal grandmother",
+          "Paternal grandmother"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.080.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Maternal and paternal branches.",
+      "parameters": {
+        "prompt": "Mother's mother?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.080.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Maternal and paternal branches.",
+      "parameters": {
+        "prompt": "Father's mother?",
+        "options": [
+          "Paternal grandfather",
+          "Maternal grandmother",
+          "Paternal grandmother",
+          "Maternal grandfather"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.080.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Maternal and paternal branches.",
+      "parameters": {
+        "left": "Maternal follows mother; paternal follows father.",
+        "right": "Construct a new instance of maternal and paternal branches, solve it under explicit assumptions, and justify why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Maternal and paternal branches in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new instance of maternal and paternal branches, solve it under explicit assumptions, and justify why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.080.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.080.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Maternal and paternal branches without reopening the explanation.",
+      "parameters": {
+        "prompt": "Father's mother?",
+        "options": [
+          "Paternal grandfather",
+          "Maternal grandmother",
+          "Paternal grandmother",
+          "Maternal grandfather"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.080.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.080"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.080",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.blood_relations"
+  },
+  "prerequisites": []
+}

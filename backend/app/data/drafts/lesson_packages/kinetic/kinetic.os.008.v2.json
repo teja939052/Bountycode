@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.008.v2",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "Priority scheduling",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.008.v2.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Priority scheduling chooses a ready task by a defined priority order. Preemption policy is separate. Aging gradually boosts waiting tasks to mitigate starvation.",
+      "parameters": {
+        "concept": "Priority scheduling",
+        "description": "Priority scheduling chooses a ready task by a defined priority order. Preemption policy is separate. Aging gradually boosts waiting tasks to mitigate starvation.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Smaller number means higher priority. A=3,B=1,C=2. Who runs first?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Priority scheduling.",
+      "parameters": {
+        "prompt": "Smaller number means higher priority. A=3,B=1,C=2. Who runs first?",
+        "options": [
+          "B",
+          "A",
+          "C",
+          "All simultaneously on one core"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.008.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Priority scheduling.",
+      "parameters": {
+        "prompt": "Smaller number means higher priority. A=3,B=1,C=2. Who runs first?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.008.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Priority scheduling.",
+      "parameters": {
+        "prompt": "Which method mitigates starvation of low-priority tasks?",
+        "options": [
+          "Lower their priority forever",
+          "Aging",
+          "Delete tasks",
+          "Ignore waiting time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.008.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Priority scheduling.",
+      "parameters": {
+        "left": "Priority scheduling chooses a ready task by a defined priority order. Preemption policy is separate. Aging gradually boosts waiting tasks to mitigate starvation.",
+        "right": "Compare preemptive and nonpreemptive priority scheduling.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Priority scheduling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare preemptive and nonpreemptive priority scheduling."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.008.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    },
+    {
+      "id": "kinetic.os.008.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Priority scheduling without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which method mitigates starvation of low-priority tasks?",
+        "options": [
+          "Lower their priority forever",
+          "Aging",
+          "Delete tasks",
+          "Ignore waiting time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.008.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.008"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.008",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.expressions.06.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.state_tracing",
+  "title": "Sequential assignment versus simultaneous update",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Sequential assignments immediately update the named state.",
+      "parameters": {
+        "concept": "Sequential assignment versus simultaneous update",
+        "description": "Sequential assignments immediately update the named state.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "a←2; b←9\nSequential: a←b; b←a\nSimultaneous alternative: (a,b)←(b,a)"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Sequential assignment versus simultaneous update.",
+      "parameters": {
+        "prompt": "Sequential a←3; b←7; a←b; b←a. Final pair?",
+        "options": [
+          "3,7",
+          "7,3",
+          "7,7",
+          "3,3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.06.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Sequential assignment versus simultaneous update.",
+      "parameters": {
+        "prompt": "a←2; b←9\nSequential: a←b; b←a\nSimultaneous alternative: (a,b)←(b,a)",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.06.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Sequential assignment versus simultaneous update.",
+      "parameters": {
+        "prompt": "Simultaneous (a,b)←(b,a) from (3,7). Final pair?",
+        "options": [
+          "7,3",
+          "3,7",
+          "3,3",
+          "7,7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.06.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Sequential assignment versus simultaneous update.",
+      "parameters": {
+        "left": "Sequential assignments immediately update the named state.",
+        "right": "Write a swap using a temporary variable and prove it preserves both original values.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Sequential assignment versus simultaneous update in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a swap using a temporary variable and prove it preserves both original values."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.06.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.06.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Sequential assignment versus simultaneous update without reopening the explanation.",
+      "parameters": {
+        "prompt": "Simultaneous (a,b)←(b,a) from (3,7). Final pair?",
+        "options": [
+          "7,3",
+          "3,7",
+          "3,3",
+          "7,7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.06.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.expressions.06",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.state_tracing"
+  },
+  "prerequisites": []
+}

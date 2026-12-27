@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.01.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Opposite ends",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain.",
+      "parameters": {
+        "concept": "Opposite ends",
+        "description": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Opposite ends.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Odd length\".",
+        "options": [
+          "4 3 2 1",
+          "8 5 2",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Opposite ends.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Opposite ends.",
+      "parameters": {
+        "prompt": "Why stop when left >= right?",
+        "options": [
+          "The original array must be sorted",
+          "Every value has become equal",
+          "No unresolved pair of distinct endpoints remains",
+          "The pointers have left the array"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Opposite ends.",
+      "parameters": {
+        "left": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain.",
+        "right": "Reverse an empty array, a singleton and [4,1,4,9]; trace the two boundaries after every swap.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Opposite ends in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Reverse an empty array, a singleton and [4,1,4,9]; trace the two boundaries after every swap."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Opposite ends without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why stop when left >= right?",
+        "options": [
+          "The original array must be sorted",
+          "Every value has become equal",
+          "No unresolved pair of distinct endpoints remains",
+          "The pointers have left the array"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.01",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

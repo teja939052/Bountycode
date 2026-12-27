@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.40.v2",
+  "content_version": 1,
+  "skill_id": "dsa.hashing",
+  "title": "Understand hash collisions without equating keys",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.40.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Two unequal keys can share a hash.",
+      "parameters": {
+        "concept": "Understand hash collisions without equating keys",
+        "description": "Two unequal keys can share a hash.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict before revealing.",
+          "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nprint(hash(K(2))==hash(K(3)),K(2)==K(3))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Understand hash collisions without equating keys.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "True False",
+          "None",
+          "2 b",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.40.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Understand hash collisions without equating keys.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.40.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Understand hash collisions without equating keys.",
+      "parameters": {
+        "prompt": "Do equal hashes imply equal keys?",
+        "options": [
+          "Yes",
+          "Only for sets",
+          "Only for numeric keys",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.40.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Understand hash collisions without equating keys.",
+      "parameters": {
+        "left": "Two unequal keys can share a hash.",
+        "right": "Explain why key equality is checked even when hashes match.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Understand hash collisions without equating keys in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why key equality is checked even when hashes match."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.40.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.40.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Understand hash collisions without equating keys without reopening the explanation.",
+      "parameters": {
+        "prompt": "Do equal hashes imply equal keys?",
+        "options": [
+          "Yes",
+          "Only for sets",
+          "Only for numeric keys",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.40.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.40"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.40",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.hashing"
+  },
+  "prerequisites": []
+}

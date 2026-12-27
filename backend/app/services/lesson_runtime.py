@@ -1133,6 +1133,8 @@ def _register_builtin_widgets() -> None:
         public_property_schema={
             "code_lines": "array[{line_number: number, code: string}]",
             "language": "string",
+            "call_frames": "array[{function: string, params: object, locals: object, return_address: number?}]",
+            "event": "object? (method_entry|method_return from deterministic runtime)",
         },
         allowed_actions=["step_forward", "step_backward", "predict_variable"],
         submission_payload_schema={"predicted_state": "object"},

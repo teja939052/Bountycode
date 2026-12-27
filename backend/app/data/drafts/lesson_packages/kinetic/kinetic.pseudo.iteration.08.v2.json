@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.iteration.08.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.state_tracing",
+  "title": "Update before versus after output",
+  "estimated_minutes": 8,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: The order of update and output changes what is observed, even when the final stored value is identical.",
+      "parameters": {
+        "concept": "Update before versus after output",
+        "description": "The order of update and output changes what is observed, even when the final stored value is identical.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "x←0\nREPEAT 3 TIMES: PRINT x; x←x+2"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Update before versus after output.",
+      "parameters": {
+        "prompt": "If update precedes PRINT, output?",
+        "options": [
+          "2,4,6",
+          "0,2,6",
+          "6,6,6",
+          "0,2,4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.08.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Update before versus after output.",
+      "parameters": {
+        "prompt": "x←0\nREPEAT 3 TIMES: PRINT x; x←x+2",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.08.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Update before versus after output.",
+      "parameters": {
+        "prompt": "Final x after either ordering?",
+        "options": [
+          "8",
+          "0",
+          "4",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.08.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Update before versus after output.",
+      "parameters": {
+        "left": "The order of update and output changes what is observed, even when the final stored value is identical.",
+        "right": "Construct two loop variants with identical final state but different output order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Update before versus after output in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct two loop variants with identical final state but different output order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.08.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.08.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Update before versus after output without reopening the explanation.",
+      "parameters": {
+        "prompt": "Final x after either ordering?",
+        "options": [
+          "8",
+          "0",
+          "4",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.08.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.iteration.08",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.state_tracing"
+  },
+  "prerequisites": []
+}

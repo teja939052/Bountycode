@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.extension.031.v3",
+  "content_version": 1,
+  "skill_id": "software_engineering.testing_unit",
+  "title": "Test doubles supplying known responses",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.extension.031.v3.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A stub supplies predetermined collaborator responses without necessarily verifying interactions.",
+      "parameters": {
+        "concept": "Test doubles supplying known responses",
+        "description": "A stub supplies predetermined collaborator responses without necessarily verifying interactions.",
+        "worked_example": {
+          "title": "Trace the engineering workflow",
+          "problem": "Repository stub returns a fixed customer."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Test doubles supplying known responses.",
+      "parameters": {
+        "prompt": "Which double returns controlled responses to isolate a unit?",
+        "options": [
+          "stub",
+          "boundary testing",
+          "equivalence partitioning",
+          "fake"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.031.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Test doubles supplying known responses.",
+      "parameters": {
+        "prompt": "Repository stub returns a fixed customer.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.031.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Test doubles supplying known responses.",
+      "parameters": {
+        "prompt": "What double simulates a dependency's response for a test?",
+        "options": [
+          "boundary testing",
+          "equivalence partitioning",
+          "fake",
+          "stub"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.031.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Test doubles supplying known responses.",
+      "parameters": {
+        "left": "A stub supplies predetermined collaborator responses without necessarily verifying interactions.",
+        "right": "Use a disposable local project to demonstrate test doubles supplying known responses and describe the evidence that confirms the expected behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Test doubles supplying known responses in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a disposable local project to demonstrate test doubles supplying known responses and describe the evidence that confirms the expected behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.031.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.031.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Test doubles supplying known responses without reopening the explanation.",
+      "parameters": {
+        "prompt": "What double simulates a dependency's response for a test?",
+        "options": [
+          "boundary testing",
+          "equivalence partitioning",
+          "fake",
+          "stub"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.031.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.git_se.031",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.testing_unit"
+  },
+  "prerequisites": []
+}

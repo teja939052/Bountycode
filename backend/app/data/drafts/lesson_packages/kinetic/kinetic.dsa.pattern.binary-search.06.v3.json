@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Upper bound",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix.",
+      "parameters": {
+        "concept": "Upper bound",
+        "description": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,3,3,7]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<=3:l=m+1\n    else:r=m\nprint(l)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Upper bound.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Below minimum\".",
+        "options": [
+          "3",
+          "No output",
+          "0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Upper bound.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Upper bound.",
+      "parameters": {
+        "prompt": "Which comparison discards equal values to find upper bound?",
+        "options": [
+          "a[m] < target",
+          "a[m] > target",
+          "a[m] != target",
+          "a[m] <= target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Upper bound.",
+      "parameters": {
+        "left": "Upper bound returns the first index whose value is > target, or n. Equal elements are deliberately assigned to the discarded left prefix.",
+        "right": "Compute multiplicity as upper_bound-lower_bound and test absence.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Upper bound in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compute multiplicity as upper_bound-lower_bound and test absence."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Upper bound without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which comparison discards equal values to find upper bound?",
+        "options": [
+          "a[m] < target",
+          "a[m] > target",
+          "a[m] != target",
+          "a[m] <= target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.02.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Transition",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist.",
+      "parameters": {
+        "concept": "Transition",
+        "description": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[6]\nn=len(a)\ndp=[0,1]+[0]*a[0]\nfor i in range(2,a[0]+1):dp[i]=dp[i-1]+dp[i-2]\nprint(dp[a[0]])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Transition.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Three\".",
+        "options": [
+          "8",
+          "No output",
+          "2",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.02.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Transition.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.02.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Transition.",
+      "parameters": {
+        "prompt": "Which states determine F(i) for i>=2?",
+        "options": [
+          "F(i+1) only",
+          "F(0) only",
+          "Every future value",
+          "F(i-1) and F(i-2)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.02.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Transition.",
+      "parameters": {
+        "left": "A transition combines smaller solved states. Fibonacci F(i)=F(i-1)+F(i-2) uses two earlier states, with F(0)=0 and F(1)=1. The formula is evaluated only after dependencies exist.",
+        "right": "Derive transition for tribonacci with specified base cases.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Transition in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive transition for tribonacci with specified base cases."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.02.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.02.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Transition without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which states determine F(i) for i>=2?",
+        "options": [
+          "F(i+1) only",
+          "F(0) only",
+          "Every future value",
+          "F(i-1) and F(i-2)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.02.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.02",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

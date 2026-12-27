@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.07.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Partitioning",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values.",
+      "parameters": {
+        "concept": "Partitioning",
+        "description": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[3,-1,2,-4]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partitioning.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"No negatives\".",
+        "options": [
+          "-1 -4 2 3",
+          "No output",
+          "An error occurs",
+          "0 2 5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.07.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Partitioning.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.07.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partitioning.",
+      "parameters": {
+        "prompt": "Which property is guaranteed after this partition?",
+        "options": [
+          "Every negative precedes every nonnegative",
+          "Every value is in ascending order",
+          "All original relative orders are preserved",
+          "The array has no duplicate values"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.07.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partitioning.",
+      "parameters": {
+        "left": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values.",
+        "right": "Partition even and odd values; separately design a stable partition and explain its storage trade-off.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Partitioning in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Partition even and odd values; separately design a stable partition and explain its storage trade-off."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.07.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.07.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partitioning without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which property is guaranteed after this partition?",
+        "options": [
+          "Every negative precedes every nonnegative",
+          "Every value is in ascending order",
+          "All original relative orders are preserved",
+          "The array has no duplicate values"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.07.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.07",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

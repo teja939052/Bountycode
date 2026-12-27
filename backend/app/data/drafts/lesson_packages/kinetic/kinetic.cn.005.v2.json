@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.005.v2",
+  "content_version": 1,
+  "skill_id": "networking.ip_addressing",
+  "title": "ARP",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: ARP resolves an IPv4 address to a link-layer address on a local network. For a remote destination, a host typically resolves its next-hop router, not the remote host's MAC.",
+      "parameters": {
+        "concept": "ARP",
+        "description": "ARP resolves an IPv4 address to a link-layer address on a local network. For a remote destination, a host typically resolves its next-hop router, not the remote host's MAC.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A host sends to an IPv4 address outside its subnet. Whose MAC does it normally resolve?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for ARP.",
+      "parameters": {
+        "prompt": "A host sends to an IPv4 address outside its subnet. Whose MAC does it normally resolve?",
+        "options": [
+          "Remote server's MAC directly",
+          "Default gateway or selected next hop",
+          "DNS server always",
+          "Its own MAC"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using ARP.",
+      "parameters": {
+        "prompt": "A host sends to an IPv4 address outside its subnet. Whose MAC does it normally resolve?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in ARP.",
+      "parameters": {
+        "prompt": "What does ARP commonly resolve?",
+        "options": [
+          "Domain to public IP",
+          "MAC to TCP port",
+          "IPv4 address to local link-layer address",
+          "URL to HTML"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for ARP.",
+      "parameters": {
+        "left": "ARP resolves an IPv4 address to a link-layer address on a local network. For a remote destination, a host typically resolves its next-hop router, not the remote host's MAC.",
+        "right": "Trace an ARP exchange for a local peer.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply ARP in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace an ARP exchange for a local peer."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    },
+    {
+      "id": "kinetic.cn.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for ARP without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does ARP commonly resolve?",
+        "options": [
+          "Domain to public IP",
+          "MAC to TCP port",
+          "IPv4 address to local link-layer address",
+          "URL to HTML"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.005",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.ip_addressing"
+  },
+  "prerequisites": []
+}

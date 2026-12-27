@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.cn.003.v1",
+  "content_version": 1,
+  "skill_id": "networking.http_https",
+  "title": "HTTP request semantics — GET",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.cn.003.v1.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: HTTP methods communicate intended semantics. GET is safe by definition; PUT is idempotent by intended effect, though responses may differ.",
+      "parameters": {
+        "concept": "HTTP request semantics — GET",
+        "description": "HTTP methods communicate intended semantics. GET is safe by definition; PUT is idempotent by intended effect, though responses may differ.",
+        "worked_example": {
+          "title": "GET",
+          "problem": "Which method is defined as safe for retrieval?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for HTTP request semantics — GET.",
+      "parameters": {
+        "prompt": "Which method is defined as safe for retrieval?",
+        "options": [
+          "GET",
+          "PATCH",
+          "POST",
+          "DELETE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.003.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using HTTP request semantics — GET.",
+      "parameters": {
+        "prompt": "Which method is defined as safe for retrieval?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.003.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in HTTP request semantics — GET.",
+      "parameters": {
+        "prompt": "Repeating the same valid PUT to the same URI should have what intended effect?",
+        "options": [
+          "Always delete resource",
+          "Same final resource state",
+          "Always append new objects",
+          "Each request must produce an identical HTTP status"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.003.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for HTTP request semantics — GET.",
+      "parameters": {
+        "left": "HTTP methods communicate intended semantics. GET is safe by definition; PUT is idempotent by intended effect, though responses may differ.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply HTTP request semantics — GET in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.003.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.003.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for HTTP request semantics — GET without reopening the explanation.",
+      "parameters": {
+        "prompt": "Repeating the same valid PUT to the same URI should have what intended effect?",
+        "options": [
+          "Always delete resource",
+          "Same final resource state",
+          "Always append new objects",
+          "Each request must produce an identical HTTP status"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.003.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.cn.003",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.http_https"
+  },
+  "prerequisites": []
+}

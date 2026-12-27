@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.39.v2",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Preserve isolated vertices in graph construction",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.39.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Build adjacency storage from the declared vertex count, not only from edges.",
+      "parameters": {
+        "concept": "Preserve isolated vertices in graph construction",
+        "description": "Build adjacency storage from the declared vertex count, not only from edges.",
+        "worked_example": {
+          "title": "Explore the operation, then implement it",
+          "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+          "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(len(g),len(g[-1]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Preserve isolated vertices in graph construction.",
+      "parameters": {
+        "prompt": "What is the output of the \"No edges, two vertices\" example?",
+        "options": [
+          "3 0",
+          "No output",
+          "An error occurs",
+          "2 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.39.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Preserve isolated vertices in graph construction.",
+      "parameters": {
+        "prompt": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.39.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Preserve isolated vertices in graph construction.",
+      "parameters": {
+        "prompt": "How many connected components does an edgeless undirected graph of four vertices have?",
+        "options": [
+          "4",
+          "0",
+          "1",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.39.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Preserve isolated vertices in graph construction.",
+      "parameters": {
+        "left": "Build adjacency storage from the declared vertex count, not only from edges.",
+        "right": "Create a five-vertex graph with edges (0,1) and (2,3). List every component, including vertex 4.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Preserve isolated vertices in graph construction in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a five-vertex graph with edges (0,1) and (2,3). List every component, including vertex 4."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.39.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.39.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Preserve isolated vertices in graph construction without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many connected components does an edgeless undirected graph of four vertices have?",
+        "options": [
+          "4",
+          "0",
+          "1",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.39.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.39"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.39",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

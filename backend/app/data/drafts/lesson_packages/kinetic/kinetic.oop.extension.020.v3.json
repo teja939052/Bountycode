@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.extension.020.v3",
+  "content_version": 1,
+  "skill_id": "coding.encapsulation",
+  "title": "Read-only external property",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.extension.020.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection.",
+      "parameters": {
+        "concept": "Read-only external property",
+        "description": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection.",
+        "worked_example": {
+          "title": "Trace the object design",
+          "problem": "getBalance returns a numeric value with no public setter."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Read-only external property.",
+      "parameters": {
+        "prompt": "What interface exposes a value without a corresponding write operation?",
+        "options": [
+          "validation guard",
+          "defensive copy",
+          "domain method",
+          "read-only accessor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.020.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Read-only external property.",
+      "parameters": {
+        "prompt": "getBalance returns a numeric value with no public setter.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.020.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Read-only external property.",
+      "parameters": {
+        "prompt": "What accessor style prevents clients directly setting balance?",
+        "options": [
+          "defensive copy",
+          "domain method",
+          "read-only accessor",
+          "validation guard"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.020.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Read-only external property.",
+      "parameters": {
+        "left": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection.",
+        "right": "Implement a small class or object collaboration demonstrating read-only external property in a supported language, test one edge case, and explain the design tradeoff.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Read-only external property in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a small class or object collaboration demonstrating read-only external property in a supported language, test one edge case, and explain the design tradeoff."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.020.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.020.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Read-only external property without reopening the explanation.",
+      "parameters": {
+        "prompt": "What accessor style prevents clients directly setting balance?",
+        "options": [
+          "defensive copy",
+          "domain method",
+          "read-only accessor",
+          "validation guard"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.020.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.020"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.020",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.encapsulation"
+  },
+  "prerequisites": []
+}

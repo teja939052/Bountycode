@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.objects.02.v2",
+  "content_version": 1,
+  "skill_id": "c.structs",
+  "title": "Pass struct by value versus pointer",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.objects.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Passing a struct by value copies its member values into a parameter.",
+      "parameters": {
+        "concept": "Pass struct by value versus pointer",
+        "description": "Passing a struct by value copies its member values into a parameter.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nstruct Pair{int x,y;};\nstatic void change(struct Pair *p){p->x+=3;}\nint main(void) {\n    struct Pair p={2,8}; change(&p); printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pass struct by value versus pointer.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5 8",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Build a solution using Pass struct by value versus pointer.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pass struct by value versus pointer.",
+      "parameters": {
+        "prompt": "If change accepted struct Pair p and modified p.x instead, caller x would be?",
+        "options": [
+          "8",
+          "0",
+          "2",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pass struct by value versus pointer.",
+      "parameters": {
+        "left": "Passing a struct by value copies its member values into a parameter.",
+        "right": "Implement a read-only total function and a separate mutating update function.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Apply Pass struct by value versus pointer in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a read-only total function and a separate mutating update function."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pass struct by value versus pointer without reopening the explanation.",
+      "parameters": {
+        "prompt": "If change accepted struct Pair p and modified p.x instead, caller x would be?",
+        "options": [
+          "8",
+          "0",
+          "2",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.objects.02",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.structs"
+  },
+  "prerequisites": []
+}

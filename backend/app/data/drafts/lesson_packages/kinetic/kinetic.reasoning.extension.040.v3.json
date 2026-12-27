@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.040.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Displacement quadrant",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.040.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Final horizontal and vertical signs determine the quadrant.",
+      "parameters": {
+        "concept": "Displacement quadrant",
+        "description": "Final horizontal and vertical signs determine the quadrant.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Move 4 east,3 north. Direction from origin?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Displacement quadrant.",
+      "parameters": {
+        "prompt": "Move 5 west,2 north. Direction from origin?",
+        "options": [
+          "Southwest",
+          "Northeast",
+          "Northwest",
+          "Southeast"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.040.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Displacement quadrant.",
+      "parameters": {
+        "prompt": "Move 4 east,3 north. Direction from origin?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.040.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Displacement quadrant.",
+      "parameters": {
+        "prompt": "Move 3 east,6 south. Direction from origin?",
+        "options": [
+          "Northeast",
+          "Northwest",
+          "Southeast",
+          "Southwest"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.040.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Displacement quadrant.",
+      "parameters": {
+        "left": "Final horizontal and vertical signs determine the quadrant.",
+        "right": "Construct a new example of displacement quadrant, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Displacement quadrant in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of displacement quadrant, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.040.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.040.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Displacement quadrant without reopening the explanation.",
+      "parameters": {
+        "prompt": "Move 3 east,6 south. Direction from origin?",
+        "options": [
+          "Northeast",
+          "Northwest",
+          "Southeast",
+          "Southwest"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.040.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.040"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.040",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.direction_sense"
+  },
+  "prerequisites": []
+}

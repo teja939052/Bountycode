@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dfs",
+  "title": "Undirected cycles",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "parameters": {
+        "concept": "Undirected cycles",
+        "description": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,1,2,2,0]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set()\ndef dfs(u,p):\n    seen.add(u)\n    for v in g[u]:\n        if v==p:continue\n        if v in seen or dfs(v,u):return True\n    return False\nprint(int(any(dfs(u,-1) for u in range(4) if u not in seen)))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Undirected cycles.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Chain\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Undirected cycles.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Undirected cycles.",
+      "parameters": {
+        "prompt": "Why ignore the parent edge?",
+        "options": [
+          "Parents never exist in graphs",
+          "A parent always indicates a cycle",
+          "Every undirected tree edge is stored in both directions",
+          "It removes every visited vertex"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Undirected cycles.",
+      "parameters": {
+        "left": "For undirected cycle detection in a simple graph, DFS ignores the immediate parent edge. Encountering another visited neighbor signals a cycle. Scan all components to cover disconnected graphs. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "right": "Adapt to multigraphs using edge IDs to distinguish parallel edges.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Undirected cycles in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Adapt to multigraphs using edge IDs to distinguish parallel edges."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Undirected cycles without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why ignore the parent edge?",
+        "options": [
+          "Parents never exist in graphs",
+          "A parent always indicates a cycle",
+          "Every undirected tree edge is stored in both directions",
+          "It removes every visited vertex"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dfs"
+  },
+  "prerequisites": []
+}

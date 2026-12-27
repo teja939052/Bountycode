@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.003.v2",
+  "content_version": 1,
+  "skill_id": "networking.switching",
+  "title": "Ethernet",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Ethernet is a family of link-layer technologies using frames and MAC addresses. A switched Ethernet network forwards frames within a local broadcast domain; routing between networks is a separate function.",
+      "parameters": {
+        "concept": "Ethernet",
+        "description": "Ethernet is a family of link-layer technologies using frames and MAC addresses. A switched Ethernet network forwards frames within a local broadcast domain; routing between networks is a separate function.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which address does an ordinary Ethernet switch learn for forwarding?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Ethernet.",
+      "parameters": {
+        "prompt": "Which address does an ordinary Ethernet switch learn for forwarding?",
+        "options": [
+          "HTTP URL",
+          "TCP sequence number",
+          "DNS name",
+          "Source MAC address"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Ethernet.",
+      "parameters": {
+        "prompt": "Which address does an ordinary Ethernet switch learn for forwarding?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Ethernet.",
+      "parameters": {
+        "prompt": "Which unit is carried at Ethernet link layer?",
+        "options": [
+          "Frame",
+          "Database tuple",
+          "HTTP cookie only",
+          "CPU instruction"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Ethernet.",
+      "parameters": {
+        "left": "Ethernet is a family of link-layer technologies using frames and MAC addresses. A switched Ethernet network forwards frames within a local broadcast domain; routing between networks is a separate function.",
+        "right": "Sketch a frame through two switches and a router.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Ethernet in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Sketch a frame through two switches and a router."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    },
+    {
+      "id": "kinetic.cn.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Ethernet without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which unit is carried at Ethernet link layer?",
+        "options": [
+          "Frame",
+          "Database tuple",
+          "HTTP cookie only",
+          "CPU instruction"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.003",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.switching"
+  },
+  "prerequisites": []
+}

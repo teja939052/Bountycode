@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.backtracking.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.backtracking",
+  "title": "N queens",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture.",
+      "parameters": {
+        "concept": "N queens",
+        "description": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4]\nn=len(a)\ndef f(n,r,cols,d1,d2):\n    if r==n:return 1\n    c=0\n    for j in range(n):\n        x,y,z=1<<j,1<<(r-j+n-1),1<<(r+j)\n        if not (cols&x or d1&y or d2&z):c+=f(n,r+1,cols|x,d1|y,d2|z)\n    return c\nprint(f(a[0],0,0,0,0))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for N queens.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Three queens\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using N queens.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in N queens.",
+      "parameters": {
+        "prompt": "Which coordinates identify the diagonals?",
+        "options": [
+          "r*c and r/c",
+          "r only and c only",
+          "r-c and r+c",
+          "r+c twice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for N queens.",
+      "parameters": {
+        "left": "N queens places one queen per row. A column and two diagonal identifiers r-c and r+c must remain unused. Recursion chooses a column, marks constraints, explores next row and restores. Masks are passed by value in this small-n fixture.",
+        "right": "Trace all failed placements for n=3 and enumerate boards for n=4.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply N queens in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace all failed placements for n=3 and enumerate boards for n=4."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for N queens without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which coordinates identify the diagonals?",
+        "options": [
+          "r*c and r/c",
+          "r only and c only",
+          "r-c and r+c",
+          "r+c twice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.backtracking.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.backtracking"
+  },
+  "prerequisites": []
+}

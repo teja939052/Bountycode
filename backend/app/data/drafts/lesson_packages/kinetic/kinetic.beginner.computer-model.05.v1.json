@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.computer-model.05.v1",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.computer_architecture",
+  "title": "Source code versus machine instructions",
+  "estimated_minutes": 5,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Source code is a human-readable description of computation.",
+      "parameters": {
+        "concept": "Source code versus machine instructions",
+        "description": "Source code is a human-readable description of computation.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "A statement such as total = price * quantity can require loads, arithmetic and a store in a compiled program."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Source code versus machine instructions.",
+      "parameters": {
+        "prompt": "Which is written primarily for human authors?",
+        "options": [
+          "Machine instruction encoding",
+          "Source code",
+          "Processor electrical signals",
+          "CPU register contents"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.05.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Source code versus machine instructions.",
+      "parameters": {
+        "prompt": "A statement such as total = price * quantity can require loads, arithmetic and a store in a compiled program.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.05.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Source code versus machine instructions.",
+      "parameters": {
+        "prompt": "Must one source line produce exactly one machine instruction?",
+        "options": [
+          "Yes",
+          "Only in C",
+          "No",
+          "Only on a laptop"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.05.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Source code versus machine instructions.",
+      "parameters": {
+        "left": "Source code is a human-readable description of computation.",
+        "right": "Explain why changing compiler optimization may change machine code without changing intended behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Source code versus machine instructions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why changing compiler optimization may change machine code without changing intended behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.05.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.05.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Source code versus machine instructions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Must one source line produce exactly one machine instruction?",
+        "options": [
+          "Yes",
+          "Only in C",
+          "No",
+          "Only on a laptop"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.05.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.computer-model.05",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture"
+  },
+  "prerequisites": []
+}

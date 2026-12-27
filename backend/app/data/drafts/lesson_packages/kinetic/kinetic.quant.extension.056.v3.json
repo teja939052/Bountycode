@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.056.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Time to reach a simple-interest target",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.056.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: With fixed principal and annual rate, interest grows linearly in time.",
+      "parameters": {
+        "concept": "Time to reach a simple-interest target",
+        "description": "With fixed principal and annual rate, interest grows linearly in time.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Principal ₹2000 earns simple interest ₹300 at 5% annually. How many years?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Time to reach a simple-interest target.",
+      "parameters": {
+        "prompt": "Principal ₹3000 earns simple interest ₹720 at 8% annually. How many years?",
+        "options": [
+          "2",
+          "6",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.056.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Time to reach a simple-interest target.",
+      "parameters": {
+        "prompt": "Principal ₹2000 earns simple interest ₹300 at 5% annually. How many years?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.056.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Time to reach a simple-interest target.",
+      "parameters": {
+        "prompt": "Principal ₹5000 earns simple interest ₹1000 at 4% annually. How many years?",
+        "options": [
+          "10",
+          "5",
+          "6",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.056.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Time to reach a simple-interest target.",
+      "parameters": {
+        "left": "With fixed principal and annual rate, interest grows linearly in time.",
+        "right": "Find months needed to earn a smaller target.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Time to reach a simple-interest target in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find months needed to earn a smaller target."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.056.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.056.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Time to reach a simple-interest target without reopening the explanation.",
+      "parameters": {
+        "prompt": "Principal ₹5000 earns simple interest ₹1000 at 4% annually. How many years?",
+        "options": [
+          "10",
+          "5",
+          "6",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.056.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.056"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.056",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.simple_interest"
+  },
+  "prerequisites": []
+}

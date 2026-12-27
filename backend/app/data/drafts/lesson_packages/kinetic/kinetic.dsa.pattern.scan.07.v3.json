@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.07.v3",
+  "content_version": 1,
+  "skill_id": "dsa.searching",
+  "title": "Stable tie handling",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead.",
+      "parameters": {
+        "concept": "Stable tie handling",
+        "description": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[3,9,9,2]\nn=len(a)\nbest=0\nfor i in range(1,n):\n    if a[i]>a[best]:best=i\nprint(best)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Stable tie handling.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"All equal\".",
+        "options": [
+          "1",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.07.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Stable tie handling.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.07.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Stable tie handling.",
+      "parameters": {
+        "prompt": "Which comparison preserves the earliest maximum?",
+        "options": [
+          "Strict greater-than",
+          "Greater-than-or-equal",
+          "Less-than",
+          "Equality only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.07.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Stable tie handling.",
+      "parameters": {
+        "left": "Stable tie handling is a deliberate comparison policy. To return the earliest index of a maximum, replace the best index only for strictly larger values. Replacing on equality selects the latest instead.",
+        "right": "Modify the comparison to return the latest maximum and explain the difference.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Stable tie handling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify the comparison to return the latest maximum and explain the difference."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.07.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.07.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Stable tie handling without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which comparison preserves the earliest maximum?",
+        "options": [
+          "Strict greater-than",
+          "Greater-than-or-equal",
+          "Less-than",
+          "Equality only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.07.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.07",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.searching"
+  },
+  "prerequisites": []
+}

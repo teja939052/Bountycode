@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.102.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Compare fractions by cross multiplication",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.102.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: With positive denominators, compare a/b and c/d by comparing ad and bc.",
+      "parameters": {
+        "concept": "Compare fractions by cross multiplication",
+        "description": "With positive denominators, compare a/b and c/d by comparing ad and bc.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Find cross-product difference ad−bc for fractions 3/7 and 2/5."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compare fractions by cross multiplication.",
+      "parameters": {
+        "prompt": "Find cross-product difference ad−bc for fractions 5/8 and 3/4.",
+        "options": [
+          "-4",
+          "-3",
+          "-5",
+          "-8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.102.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Compare fractions by cross multiplication.",
+      "parameters": {
+        "prompt": "Find cross-product difference ad−bc for fractions 3/7 and 2/5.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.102.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compare fractions by cross multiplication.",
+      "parameters": {
+        "prompt": "Find cross-product difference ad−bc for fractions 7/9 and 5/6.",
+        "options": [
+          "-2",
+          "-4",
+          "-6",
+          "-3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.102.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compare fractions by cross multiplication.",
+      "parameters": {
+        "left": "With positive denominators, compare a/b and c/d by comparing ad and bc.",
+        "right": "Use sign of the difference to rank the fractions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Compare fractions by cross multiplication in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use sign of the difference to rank the fractions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.102.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.102.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compare fractions by cross multiplication without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find cross-product difference ad−bc for fractions 7/9 and 5/6.",
+        "options": [
+          "-2",
+          "-4",
+          "-6",
+          "-3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.102.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.102"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.102",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.fractions_decimals"
+  },
+  "prerequisites": []
+}

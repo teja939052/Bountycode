@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.006.v2",
+  "content_version": 1,
+  "skill_id": "technical_interview.communication_during_interview",
+  "title": "Technical communication",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.006.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Technical communication explains assumptions, method, correctness and trade-offs in a clear order. Adapt the level of detail to the interviewer rather than overloading them with unexplained jargon.",
+      "parameters": {
+        "concept": "Technical communication",
+        "description": "Technical communication explains assumptions, method, correctness and trade-offs in a clear order. Adapt the level of detail to the interviewer rather than overloading them with unexplained jargon.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Asked to explain binary search, which opening is strongest?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Technical communication.",
+      "parameters": {
+        "prompt": "Asked to explain binary search, which opening is strongest?",
+        "options": [
+          "It is O(log n), that is all.",
+          "It is magic from a library.",
+          "It requires an ordered search space; each comparison rules out a portion of candidates.",
+          "It works on every array without assumptions."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.006.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Technical communication.",
+      "parameters": {
+        "prompt": "Asked to explain binary search, which opening is strongest?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.006.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Technical communication.",
+      "parameters": {
+        "prompt": "An interviewer says they did not understand your answer. What should you do?",
+        "options": [
+          "Repeat the exact same answer louder",
+          "Ignore them",
+          "Add unrelated jargon",
+          "Ask which part needs clarification, then explain with a small example"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.006.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Technical communication.",
+      "parameters": {
+        "left": "Technical communication explains assumptions, method, correctness and trade-offs in a clear order. Adapt the level of detail to the interviewer rather than overloading them with unexplained jargon.",
+        "right": "Explain one algorithm to a nontechnical listener, then to a developer.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Technical communication in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain one algorithm to a nontechnical listener, then to a developer."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.006.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    },
+    {
+      "id": "kinetic.interview.006.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Technical communication without reopening the explanation.",
+      "parameters": {
+        "prompt": "An interviewer says they did not understand your answer. What should you do?",
+        "options": [
+          "Repeat the exact same answer louder",
+          "Ignore them",
+          "Add unrelated jargon",
+          "Ask which part needs clarification, then explain with a small example"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.006.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.006"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.006",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.communication_during_interview"
+  },
+  "prerequisites": []
+}

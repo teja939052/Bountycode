@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.099.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.divisibility_rules",
+  "title": "Largest multiple below a bound",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.099.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a positive divisor d, largest multiple not exceeding N is d floor(N/d).",
+      "parameters": {
+        "concept": "Largest multiple below a bound",
+        "description": "For a positive divisor d, largest multiple not exceeding N is d floor(N/d).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Largest multiple of 8 not exceeding 97?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Largest multiple below a bound.",
+      "parameters": {
+        "prompt": "Largest multiple of 13 not exceeding 150?",
+        "options": [
+          "144",
+          "142",
+          "286",
+          "143"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.099.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Largest multiple below a bound.",
+      "parameters": {
+        "prompt": "Largest multiple of 8 not exceeding 97?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.099.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Largest multiple below a bound.",
+      "parameters": {
+        "prompt": "Largest multiple of 9 not exceeding 211?",
+        "options": [
+          "206",
+          "414",
+          "207",
+          "208"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.099.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Largest multiple below a bound.",
+      "parameters": {
+        "left": "For a positive divisor d, largest multiple not exceeding N is d floor(N/d).",
+        "right": "Change the condition to strictly less than N.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Largest multiple below a bound in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change the condition to strictly less than N."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.099.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.099.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Largest multiple below a bound without reopening the explanation.",
+      "parameters": {
+        "prompt": "Largest multiple of 9 not exceeding 211?",
+        "options": [
+          "206",
+          "414",
+          "207",
+          "208"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.099.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.099"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.099",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.divisibility_rules"
+  },
+  "prerequisites": []
+}

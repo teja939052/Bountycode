@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.16.v2",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Unit tests with unittest",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.16.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: unittest.TestCase methods named test_* check behavior using assertions.",
+      "parameters": {
+        "concept": "Unit tests with unittest",
+        "description": "unittest.TestCase methods named test_* check behavior using assertions.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "import unittest\nclass Tests(unittest.TestCase):\n    def test_sum(self): self.assertEqual(sum([2,3]),5)\nr=unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(Tests).run(r)\nprint(r.testsRun,r.wasSuccessful())\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Unit tests with unittest.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "1 True",
+          "None",
+          "An exception is raised",
+          "1 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.16.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Unit tests with unittest.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.16.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Unit tests with unittest.",
+      "parameters": {
+        "prompt": "Which assertion checks that an invalid argument raises ValueError?",
+        "options": [
+          "assertRaises(ValueError)",
+          "assertTrue(ValueError)",
+          "assertEqual(ValueError,None)",
+          "assertIsNone(ValueError)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.16.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Unit tests with unittest.",
+      "parameters": {
+        "left": "unittest.TestCase methods named test_* check behavior using assertions.",
+        "right": "Test a division function for ordinary values and a zero divisor.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Unit tests with unittest in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Test a division function for ordinary values and a zero divisor."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.16.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.16.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Unit tests with unittest without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which assertion checks that an invalid argument raises ValueError?",
+        "options": [
+          "assertRaises(ValueError)",
+          "assertTrue(ValueError)",
+          "assertEqual(ValueError,None)",
+          "assertIsNone(ValueError)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.16.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.16",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

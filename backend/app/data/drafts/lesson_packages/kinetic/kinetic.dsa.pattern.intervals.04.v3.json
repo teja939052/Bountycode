@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.intervals.04.v3",
+  "content_version": 1,
+  "skill_id": "dsa.greedy",
+  "title": "Insert interval",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Insert an interval into a sorted disjoint list by emitting earlier nonintersecting ranges, merging all ranges touching the new interval, then emitting later ranges. This fixture inserts [ARG,ARG2] with touching coalesced.",
+      "parameters": {
+        "concept": "Insert interval",
+        "description": "Insert an interval into a sorted disjoint list by emitting earlier nonintersecting ranges, merging all ranges touching the new interval, then emitting later ranges. This fixture inserts [ARG,ARG2] with touching coalesced.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,3,6,8]\nn=len(a)\nl,r=3,6;i=0;out=[]\nwhile i<n and a[i+1]<l:out+=a[i:i+2];i+=2\nwhile i<n and a[i]<=r:l=min(l,a[i]);r=max(r,a[i+1]);i+=2\nout.extend((l,r));out+=a[i:];print(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Insert interval.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Gap\".",
+        "options": [
+          "1 3 4 5 6 8",
+          "1 8",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Insert interval.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Insert interval.",
+      "parameters": {
+        "prompt": "When can the new interval be emitted safely?",
+        "options": [
+          "Before checking any later intervals",
+          "After all intervals that touch or overlap its growing range are merged",
+          "Only when its start equals zero",
+          "After sorting all endpoints independently"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Insert interval.",
+      "parameters": {
+        "left": "Insert an interval into a sorted disjoint list by emitting earlier nonintersecting ranges, merging all ranges touching the new interval, then emitting later ranges. This fixture inserts [ARG,ARG2] with touching coalesced.",
+        "right": "Insert before all, after all and across multiple ranges.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Insert interval in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Insert before all, after all and across multiple ranges."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.intervals.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Insert interval without reopening the explanation.",
+      "parameters": {
+        "prompt": "When can the new interval be emitted safely?",
+        "options": [
+          "Before checking any later intervals",
+          "After all intervals that touch or overlap its growing range are merged",
+          "Only when its start equals zero",
+          "After sorting all endpoints independently"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.intervals.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.intervals.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.intervals.04",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.greedy"
+  },
+  "prerequisites": []
+}

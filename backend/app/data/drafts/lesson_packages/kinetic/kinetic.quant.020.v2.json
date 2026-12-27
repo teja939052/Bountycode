@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.020.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.pipes_cisterns",
+  "title": "Pipes cisterns",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.020.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Filling rates are positive and draining rates negative. Add signed rates, then invert the net positive rate for time to fill an empty tank. Assume constant independent rates.",
+      "parameters": {
+        "concept": "Pipes cisterns",
+        "description": "Filling rates are positive and draining rates negative. Add signed rates, then invert the net positive rate for time to fill an empty tank. Assume constant independent rates.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A fills in 6 h; a drain empties in 12 h. Both open: fill time?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pipes cisterns.",
+      "parameters": {
+        "prompt": "A fills in 6 h; a drain empties in 12 h. Both open: fill time?",
+        "options": [
+          "12",
+          "4",
+          "6",
+          "18"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.020.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Pipes cisterns.",
+      "parameters": {
+        "prompt": "A fills in 6 h; a drain empties in 12 h. Both open: fill time?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.020.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pipes cisterns.",
+      "parameters": {
+        "prompt": "Two inlets fill in 8 h and 24 h. Together?",
+        "options": [
+          "16",
+          "6",
+          "12",
+          "32"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.020.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pipes cisterns.",
+      "parameters": {
+        "left": "Filling rates are positive and draining rates negative. Add signed rates, then invert the net positive rate for time to fill an empty tank. Assume constant independent rates.",
+        "right": "Determine whether a tank can fill when total drain rate equals inlet rate.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Pipes cisterns in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Determine whether a tank can fill when total drain rate equals inlet rate."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.020.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    },
+    {
+      "id": "kinetic.quant.020.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pipes cisterns without reopening the explanation.",
+      "parameters": {
+        "prompt": "Two inlets fill in 8 h and 24 h. Together?",
+        "options": [
+          "16",
+          "6",
+          "12",
+          "32"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.020.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.020"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.020",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.pipes_cisterns"
+  },
+  "prerequisites": []
+}

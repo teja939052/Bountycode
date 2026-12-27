@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.07.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Quicksort partition",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted.",
+      "parameters": {
+        "concept": "Quicksort partition",
+        "description": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4,1,3,2]\nn=len(a)\npivot=a[-1];w=0\nfor i in range(n-1):\n    if a[i]<=pivot:a[i],a[w]=a[w],a[i];w+=1\na[w],a[-1]=a[-1],a[w]\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Quicksort partition.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Repeated pivot\".",
+        "options": [
+          "1 2 3 4",
+          "No output",
+          "An error occurs",
+          "2 1 2 3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.07.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Quicksort partition.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.07.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Quicksort partition.",
+      "parameters": {
+        "prompt": "What is guaranteed about the pivot after partition?",
+        "options": [
+          "Every left value is <= pivot and every right value is > pivot",
+          "The entire input is sorted",
+          "The pivot is always the median",
+          "All equal values are removed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.07.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Quicksort partition.",
+      "parameters": {
+        "left": "Lomuto partition chooses the last value as pivot. Maintain a prefix of values <= pivot, scan the rest, then swap pivot into its final partition position. The returned position divides the range; neither side is necessarily sorted.",
+        "right": "Check the returned pivot index and partition property on random arrays.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Quicksort partition in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Check the returned pivot index and partition property on random arrays."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.07.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.07.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Quicksort partition without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is guaranteed about the pivot after partition?",
+        "options": [
+          "Every left value is <= pivot and every right value is > pivot",
+          "The entire input is sorted",
+          "The pivot is always the median",
+          "All equal values are removed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.07.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.07",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

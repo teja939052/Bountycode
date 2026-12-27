@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.019.v2",
+  "content_version": 1,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Critical reading",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.019.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Separate a text's claims, supporting evidence and limitations. A conclusion should not be stronger than the evidence. Notice sample size, selection and absolute language.",
+      "parameters": {
+        "concept": "Critical reading",
+        "description": "Separate a text's claims, supporting evidence and limitations. A conclusion should not be stronger than the evidence. Notice sample size, selection and absolute language.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A survey of 20 volunteers found 15 liked an app. Which claim is justified?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Critical reading.",
+      "parameters": {
+        "prompt": "A survey of 20 volunteers found 15 liked an app. Which claim is justified?",
+        "options": [
+          "75% of every student likes it",
+          "The app causes better grades",
+          "All users prefer it",
+          "15 of the surveyed volunteers liked it"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.019.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Critical reading.",
+      "parameters": {
+        "prompt": "A survey of 20 volunteers found 15 liked an app. Which claim is justified?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.019.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Critical reading.",
+      "parameters": {
+        "prompt": "A passage says a change may reduce errors. Which paraphrase preserves its strength?",
+        "options": [
+          "The change could reduce errors",
+          "The change eliminates all errors",
+          "The change never reduces errors",
+          "Errors no longer exist"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.019.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Critical reading.",
+      "parameters": {
+        "left": "Separate a text's claims, supporting evidence and limitations. A conclusion should not be stronger than the evidence. Notice sample size, selection and absolute language.",
+        "right": "Read a short report and label evidence, assumptions and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Critical reading in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Read a short report and label evidence, assumptions and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.019.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    },
+    {
+      "id": "kinetic.verbal.019.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Critical reading without reopening the explanation.",
+      "parameters": {
+        "prompt": "A passage says a change may reduce errors. Which paraphrase preserves its strength?",
+        "options": [
+          "The change could reduce errors",
+          "The change eliminates all errors",
+          "The change never reduces errors",
+          "Errors no longer exist"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.019.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.019"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.019",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.reading_comprehension"
+  },
+  "prerequisites": []
+}

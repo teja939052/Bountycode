@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.quant.015.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.data_interpretation",
+  "title": "Table interpretation — Ratio comparison",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.quant.015.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Read units and denominators carefully; distinguish absolute difference, percentage share, and change relative to a prior period.",
+      "parameters": {
+        "concept": "Table interpretation — Ratio comparison",
+        "description": "Read units and denominators carefully; distinguish absolute difference, percentage share, and change relative to a prior period.",
+        "worked_example": {
+          "title": "Ratio comparison",
+          "problem": "Team A 18/24 correct, B 20/30: higher accuracy?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Table interpretation — Ratio comparison.",
+      "parameters": {
+        "prompt": "Team A 18/24 correct, B 20/30: higher accuracy?",
+        "options": [
+          "A",
+          "B",
+          "B because 20 is larger",
+          "Equal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.015.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Table interpretation — Ratio comparison.",
+      "parameters": {
+        "prompt": "Team A 18/24 correct, B 20/30: higher accuracy?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.015.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Table interpretation — Ratio comparison.",
+      "parameters": {
+        "prompt": "Sales Jan 40, Feb 55 units: increase?",
+        "options": [
+          "95",
+          "55",
+          "15",
+          "37.5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.015.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Table interpretation — Ratio comparison.",
+      "parameters": {
+        "left": "Read units and denominators carefully; distinguish absolute difference, percentage share, and change relative to a prior period.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Table interpretation — Ratio comparison in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.015.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.015.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Table interpretation — Ratio comparison without reopening the explanation.",
+      "parameters": {
+        "prompt": "Sales Jan 40, Feb 55 units: increase?",
+        "options": [
+          "95",
+          "55",
+          "15",
+          "37.5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.015.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.015"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.quant.015",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.data_interpretation"
+  },
+  "prerequisites": []
+}

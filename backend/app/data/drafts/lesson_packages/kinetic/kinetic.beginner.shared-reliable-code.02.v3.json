@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.shared-reliable-code.02.v3",
+  "content_version": 1,
+  "skill_id": "coding.testing",
+  "title": "Classify parse failure with exception handling",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
+      "parameters": {
+        "concept": "Classify parse failure with exception handling",
+        "description": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
+        "worked_example": {
+          "title": "Trace the programming behavior",
+          "problem": "Predict the output and explain the rule for this concrete example.",
+          "code": "try:\n    print(int('12'))\nexcept ValueError:\n    print('invalid')\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Classify parse failure with exception handling.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(int('abc'))\nexcept ValueError:\n    print('invalid')",
+        "options": [
+          "-3",
+          "No output",
+          "invalid",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-reliable-code.02.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Classify parse failure with exception handling.",
+      "parameters": {
+        "prompt": "Predict the output and explain the rule for this concrete example.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-reliable-code.02.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Classify parse failure with exception handling.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(int('-3'))\nexcept ValueError:\n    print('invalid')",
+        "options": [
+          "No output",
+          "-3",
+          "12",
+          "invalid"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-reliable-code.02.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Classify parse failure with exception handling.",
+      "parameters": {
+        "left": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
+        "right": "Modify one input in the worked example for classify parse failure with exception handling, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Classify parse failure with exception handling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify one input in the worked example for classify parse failure with exception handling, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-reliable-code.02.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.shared-reliable-code.02.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Classify parse failure with exception handling without reopening the explanation.",
+      "parameters": {
+        "prompt": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(int('-3'))\nexcept ValueError:\n    print('invalid')",
+        "options": [
+          "No output",
+          "-3",
+          "12",
+          "invalid"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.shared-reliable-code.02.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.shared-reliable-code.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.shared-reliable-code.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.testing"
+  },
+  "prerequisites": []
+}

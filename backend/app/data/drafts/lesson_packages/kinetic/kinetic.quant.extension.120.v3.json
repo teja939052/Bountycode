@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.120.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.work_rate",
+  "title": "Efficiency ratio from completion times",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.120.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For the same job, efficiency is inversely proportional to completion time.",
+      "parameters": {
+        "concept": "Efficiency ratio from completion times",
+        "description": "For the same job, efficiency is inversely proportional to completion time.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "A needs 6 days, B 12 days. If B completes 4 units daily, A's daily units?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Efficiency ratio from completion times.",
+      "parameters": {
+        "prompt": "A needs 8 days, B 12 days. If B completes 6 units daily, A's daily units?",
+        "options": [
+          "8",
+          "18",
+          "9",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.120.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Efficiency ratio from completion times.",
+      "parameters": {
+        "prompt": "A needs 6 days, B 12 days. If B completes 4 units daily, A's daily units?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.120.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Efficiency ratio from completion times.",
+      "parameters": {
+        "prompt": "A needs 10 days, B 15 days. If B completes 8 units daily, A's daily units?",
+        "options": [
+          "24",
+          "12",
+          "13",
+          "11"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.120.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Efficiency ratio from completion times.",
+      "parameters": {
+        "left": "For the same job, efficiency is inversely proportional to completion time.",
+        "right": "Derive their combined daily rate.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Efficiency ratio from completion times in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive their combined daily rate."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.120.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.120.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Efficiency ratio from completion times without reopening the explanation.",
+      "parameters": {
+        "prompt": "A needs 10 days, B 15 days. If B completes 8 units daily, A's daily units?",
+        "options": [
+          "24",
+          "12",
+          "13",
+          "11"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.120.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.120"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.120",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.work_rate"
+  },
+  "prerequisites": []
+}

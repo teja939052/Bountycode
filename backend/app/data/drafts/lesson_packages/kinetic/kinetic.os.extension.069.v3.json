@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.069.v3",
+  "content_version": 1,
+  "skill_id": "os.inter_process_communication",
+  "title": "Asynchronous notification",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.069.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A Unix-like signal delivers event notification with restricted handler semantics.",
+      "parameters": {
+        "concept": "Asynchronous notification",
+        "description": "A Unix-like signal delivers event notification with restricted handler semantics.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "SIGTERM requests process termination."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Asynchronous notification.",
+      "parameters": {
+        "prompt": "Which IPC delivers asynchronous event notifications?",
+        "options": [
+          "message queue",
+          "shared memory",
+          "signal",
+          "pipe"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.069.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Asynchronous notification.",
+      "parameters": {
+        "prompt": "SIGTERM requests process termination.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.069.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Asynchronous notification.",
+      "parameters": {
+        "prompt": "Which mechanism can request termination without a data stream?",
+        "options": [
+          "shared memory",
+          "signal",
+          "pipe",
+          "message queue"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.069.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Asynchronous notification.",
+      "parameters": {
+        "left": "A Unix-like signal delivers event notification with restricted handler semantics.",
+        "right": "Trace a small scenario demonstrating asynchronous notification; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Asynchronous notification in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating asynchronous notification; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.069.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.069.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Asynchronous notification without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which mechanism can request termination without a data stream?",
+        "options": [
+          "shared memory",
+          "signal",
+          "pipe",
+          "message queue"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.069.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.069"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.069",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.inter_process_communication"
+  },
+  "prerequisites": []
+}

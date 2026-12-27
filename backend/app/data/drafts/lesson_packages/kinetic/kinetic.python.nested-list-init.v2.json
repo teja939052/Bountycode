@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.nested-list-init.v2",
+  "content_version": 1,
+  "skill_id": "python.object_references",
+  "title": "Avoid repeated inner-list aliases",
+  "estimated_minutes": 11,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.python.nested-list-init.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Repeating a list of mutable objects repeats references, not deep copies.",
+      "parameters": {
+        "concept": "Avoid repeated inner-list aliases",
+        "description": "Repeating a list of mutable objects repeats references, not deep copies.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "a = [[0]*2]*2\na[0][1] = 7\nprint(a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Avoid repeated inner-list aliases.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "[[0, 7], [0, 7]]",
+          "[[0, 7], [0, 0]]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.nested-list-init.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Build a solution using Avoid repeated inner-list aliases.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.nested-list-init.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Avoid repeated inner-list aliases.",
+      "parameters": {
+        "prompt": "Which creates independent rows?",
+        "options": [
+          "[row]*2",
+          "[[0]*2]*2",
+          "[[0]*2 for _ in range(2)]",
+          "a=b"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.nested-list-init.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Avoid repeated inner-list aliases.",
+      "parameters": {
+        "left": "Repeating a list of mutable objects repeats references, not deep copies.",
+        "right": "Initialize a 3-by-4 matrix and prove a write affects one row.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Apply Avoid repeated inner-list aliases in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Initialize a 3-by-4 matrix and prove a write affects one row."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.nested-list-init.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    },
+    {
+      "id": "kinetic.python.nested-list-init.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Avoid repeated inner-list aliases without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which creates independent rows?",
+        "options": [
+          "[row]*2",
+          "[[0]*2]*2",
+          "[[0]*2 for _ in range(2)]",
+          "a=b"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.nested-list-init.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.nested-list-init"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.nested-list-init",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.object_references"
+  },
+  "prerequisites": []
+}

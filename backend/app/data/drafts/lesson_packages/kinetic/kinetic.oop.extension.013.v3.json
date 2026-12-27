@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.extension.013.v3",
+  "content_version": 1,
+  "skill_id": "coding.classes",
+  "title": "Receiver of an instance call",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.extension.013.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An instance method operates with a receiver object, exposed as this or self according to language.",
+      "parameters": {
+        "concept": "Receiver of an instance call",
+        "description": "An instance method operates with a receiver object, exposed as this or self according to language.",
+        "worked_example": {
+          "title": "Trace the object design",
+          "problem": "a.deposit(5) invokes behavior on account a."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Receiver of an instance call.",
+      "parameters": {
+        "prompt": "Which object supplies the method's instance context?",
+        "options": [
+          "static field",
+          "method",
+          "receiver",
+          "instance field"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.013.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Receiver of an instance call.",
+      "parameters": {
+        "prompt": "a.deposit(5) invokes behavior on account a.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.013.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Receiver of an instance call.",
+      "parameters": {
+        "prompt": "What does this refer to in an ordinary Java instance call?",
+        "options": [
+          "method",
+          "receiver",
+          "instance field",
+          "static field"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.013.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Receiver of an instance call.",
+      "parameters": {
+        "left": "An instance method operates with a receiver object, exposed as this or self according to language.",
+        "right": "Implement a small class or object collaboration demonstrating receiver of an instance call in a supported language, test one edge case, and explain the design tradeoff.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Receiver of an instance call in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a small class or object collaboration demonstrating receiver of an instance call in a supported language, test one edge case, and explain the design tradeoff."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.013.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.013.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Receiver of an instance call without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does this refer to in an ordinary Java instance call?",
+        "options": [
+          "method",
+          "receiver",
+          "instance field",
+          "static field"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.013.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.013"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.013",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.classes"
+  },
+  "prerequisites": []
+}

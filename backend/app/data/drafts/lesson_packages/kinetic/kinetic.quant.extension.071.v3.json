@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.071.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.relative_speed",
+  "title": "Equal-distance average speed",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.071.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For equal distances at speeds u and v, average speed is harmonic mean 2uv/(u+v).",
+      "parameters": {
+        "concept": "Equal-distance average speed",
+        "description": "For equal distances at speeds u and v, average speed is harmonic mean 2uv/(u+v).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Travel equal distances at 30 and 60 km/h. Average speed?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Equal-distance average speed.",
+      "parameters": {
+        "prompt": "Travel equal distances at 40 and 60 km/h. Average speed?",
+        "options": [
+          "49",
+          "47",
+          "96",
+          "48"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.071.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Equal-distance average speed.",
+      "parameters": {
+        "prompt": "Travel equal distances at 30 and 60 km/h. Average speed?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.071.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Equal-distance average speed.",
+      "parameters": {
+        "prompt": "Travel equal distances at 45 and 90 km/h. Average speed?",
+        "options": [
+          "59",
+          "120",
+          "60",
+          "61"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.071.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Equal-distance average speed.",
+      "parameters": {
+        "left": "For equal distances at speeds u and v, average speed is harmonic mean 2uv/(u+v).",
+        "right": "Compare equal-distance and equal-time averages.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Equal-distance average speed in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare equal-distance and equal-time averages."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.071.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.071.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Equal-distance average speed without reopening the explanation.",
+      "parameters": {
+        "prompt": "Travel equal distances at 45 and 90 km/h. Average speed?",
+        "options": [
+          "59",
+          "120",
+          "60",
+          "61"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.071.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.071"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.071",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.relative_speed"
+  },
+  "prerequisites": []
+}

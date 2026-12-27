@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.bst.07.v3",
+  "content_version": 1,
+  "skill_id": "dsa.bst",
+  "title": "Kth smallest",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "parameters": {
+        "concept": "Kth smallest",
+        "description": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[3-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Kth smallest.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"First\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.bst.07.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Kth smallest.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.bst.07.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Kth smallest.",
+      "parameters": {
+        "prompt": "How does one-based rank k map into an inorder array?",
+        "options": [
+          "Index k-1",
+          "Index k",
+          "Index n-k always",
+          "Index k+1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.bst.07.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Kth smallest.",
+      "parameters": {
+        "left": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+        "right": "Implement early-stopping inorder and reject invalid k.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Kth smallest in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement early-stopping inorder and reject invalid k."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.bst.07.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.bst.07.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Kth smallest without reopening the explanation.",
+      "parameters": {
+        "prompt": "How does one-based rank k map into an inorder array?",
+        "options": [
+          "Index k-1",
+          "Index k",
+          "Index n-k always",
+          "Index k+1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.bst.07.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.bst.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.bst.07",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bst"
+  },
+  "prerequisites": []
+}

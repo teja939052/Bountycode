@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.037.v3",
+  "content_version": 1,
+  "skill_id": "os.deadlocks",
+  "title": "Cyclic waiting",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.037.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A cycle of tasks each waits for a resource held by the next.",
+      "parameters": {
+        "concept": "Cyclic waiting",
+        "description": "A cycle of tasks each waits for a resource held by the next.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "A waits for B, B waits for A."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cyclic waiting.",
+      "parameters": {
+        "prompt": "Which condition forms a cycle of waiting tasks?",
+        "options": [
+          "hold and wait",
+          "no preemption",
+          "circular wait",
+          "mutual exclusion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.037.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Cyclic waiting.",
+      "parameters": {
+        "prompt": "A waits for B, B waits for A.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.037.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cyclic waiting.",
+      "parameters": {
+        "prompt": "What describes A→B→C→A in a wait graph?",
+        "options": [
+          "no preemption",
+          "circular wait",
+          "mutual exclusion",
+          "hold and wait"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.037.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cyclic waiting.",
+      "parameters": {
+        "left": "A cycle of tasks each waits for a resource held by the next.",
+        "right": "Trace a small scenario demonstrating cyclic waiting; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Cyclic waiting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating cyclic waiting; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.037.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.037.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cyclic waiting without reopening the explanation.",
+      "parameters": {
+        "prompt": "What describes A→B→C→A in a wait graph?",
+        "options": [
+          "no preemption",
+          "circular wait",
+          "mutual exclusion",
+          "hold and wait"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.037.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.037"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.037",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.deadlocks"
+  },
+  "prerequisites": []
+}

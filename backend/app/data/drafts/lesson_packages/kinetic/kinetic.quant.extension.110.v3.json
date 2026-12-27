@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.110.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.marked_price_discounts",
+  "title": "Discount followed by sales tax",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.110.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Apply discount to marked price first; calculate the stated tax on discounted price.",
+      "parameters": {
+        "concept": "Discount followed by sales tax",
+        "description": "Apply discount to marked price first; calculate the stated tax on discounted price.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Marked price ₹1000, discount 20%, tax 10% on discounted price. Final price?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Discount followed by sales tax.",
+      "parameters": {
+        "prompt": "Marked price ₹2000, discount 25%, tax 12% on discounted price. Final price?",
+        "options": [
+          "1680",
+          "1681",
+          "1679",
+          "3360"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.110.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Discount followed by sales tax.",
+      "parameters": {
+        "prompt": "Marked price ₹1000, discount 20%, tax 10% on discounted price. Final price?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.110.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Discount followed by sales tax.",
+      "parameters": {
+        "prompt": "Marked price ₹500, discount 10%, tax 20% on discounted price. Final price?",
+        "options": [
+          "541",
+          "539",
+          "1080",
+          "540"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.110.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Discount followed by sales tax.",
+      "parameters": {
+        "left": "Apply discount to marked price first; calculate the stated tax on discounted price.",
+        "right": "Find original marked price from a final bill.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Discount followed by sales tax in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find original marked price from a final bill."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.110.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.110.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Discount followed by sales tax without reopening the explanation.",
+      "parameters": {
+        "prompt": "Marked price ₹500, discount 10%, tax 20% on discounted price. Final price?",
+        "options": [
+          "541",
+          "539",
+          "1080",
+          "540"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.110.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.110"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.110",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.marked_price_discounts"
+  },
+  "prerequisites": []
+}

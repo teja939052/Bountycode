@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.stack.04.v3",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Undo",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract.",
+      "parameters": {
+        "concept": "Undo",
+        "description": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,4,-1,7]\nn=len(a)\nst=[]\nfor x in a:\n    if x>=0:st.append(x)\n    elif st:st.pop()\nprint(*st)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Undo.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Repeated undo\".",
+        "options": [
+          "9",
+          "2 7",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Undo.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Undo.",
+      "parameters": {
+        "prompt": "Why is a stack appropriate for undo?",
+        "options": [
+          "Edits are always sorted",
+          "The latest surviving edit must be undone first",
+          "The oldest edit is removed first",
+          "All edits commute"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Undo.",
+      "parameters": {
+        "left": "Undo maintains a history of prior edits. In this simplified editor, nonnegative values represent inserted symbols and -1 means undo the latest surviving insertion. An undo on empty history is a no-op by contract.",
+        "right": "Design a redo stack and explain why a new edit invalidates redo history.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Undo in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Design a redo stack and explain why a new edit invalidates redo history."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Undo without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is a stack appropriate for undo?",
+        "options": [
+          "Edits are always sorted",
+          "The latest surviving edit must be undone first",
+          "The oldest edit is removed first",
+          "All edits commute"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.stack.04",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.stack"
+  },
+  "prerequisites": []
+}

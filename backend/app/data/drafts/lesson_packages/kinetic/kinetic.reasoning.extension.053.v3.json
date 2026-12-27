@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.053.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.syllogisms",
+  "title": "Universal statements and existence",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.053.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Universal inclusion alone does not assert an existing member.",
+      "parameters": {
+        "concept": "Universal statements and existence",
+        "description": "Universal inclusion alone does not assert an existing member.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "All analysts are graduates; some analysts exist. Some graduates exist?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Universal statements and existence.",
+      "parameters": {
+        "prompt": "All cats are animals. Some cats exist based only on premise?",
+        "options": [
+          "Must follow",
+          "Not guaranteed",
+          "Contradicted",
+          "Premises inconsistent"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.053.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Universal statements and existence.",
+      "parameters": {
+        "prompt": "All analysts are graduates; some analysts exist. Some graduates exist?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.053.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Universal statements and existence.",
+      "parameters": {
+        "prompt": "All A are B; no B are C; some A exist. Some A are C?",
+        "options": [
+          "Not guaranteed",
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.053.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Universal statements and existence.",
+      "parameters": {
+        "left": "Universal inclusion alone does not assert an existing member.",
+        "right": "Construct a new example of universal statements and existence, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Universal statements and existence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of universal statements and existence, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.053.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.053.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Universal statements and existence without reopening the explanation.",
+      "parameters": {
+        "prompt": "All A are B; no B are C; some A exist. Some A are C?",
+        "options": [
+          "Not guaranteed",
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.053.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.053"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.053",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.syllogisms"
+  },
+  "prerequisites": []
+}

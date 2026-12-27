@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.028.v2",
+  "content_version": 1,
+  "skill_id": "c.pointers",
+  "title": "Pointer arithmetic",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.028.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Pointer arithmetic is scaled in units of the pointed-to type, and must stay within the same array or its one-past position.",
+      "parameters": {
+        "concept": "Pointer arithmetic",
+        "description": "Pointer arithmetic is scaled in units of the pointed-to type, and must stay within the same array or its one-past position.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nint main(void) {\n    int a[]={3,8,5}; int *p=a; p+=2; printf(\"%d\\n\",*p);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pointer arithmetic.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.028.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Build a solution using Pointer arithmetic.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.028.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pointer arithmetic.",
+      "parameters": {
+        "prompt": "What does *(a+1) yield for the example?",
+        "options": [
+          "5",
+          "1",
+          "3",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.028.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pointer arithmetic.",
+      "parameters": {
+        "left": "Pointer arithmetic is scaled in units of the pointed-to type, and must stay within the same array or its one-past position.",
+        "right": "Traverse an array with a pointer and a valid one-past end sentinel.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Apply Pointer arithmetic in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Traverse an array with a pointer and a valid one-past end sentinel."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.028.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    },
+    {
+      "id": "kinetic.c.028.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pointer arithmetic without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does *(a+1) yield for the example?",
+        "options": [
+          "5",
+          "1",
+          "3",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.028.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.028"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.028",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.pointers"
+  },
+  "prerequisites": []
+}

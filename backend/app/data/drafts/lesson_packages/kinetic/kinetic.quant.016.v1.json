@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.016.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.quantitative",
+  "title": "Weighted average",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.quant.016.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An ordinary mean gives each observation equal weight.",
+      "parameters": {
+        "concept": "Weighted average",
+        "description": "An ordinary mean gives each observation equal weight.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "10 students average 60; 20 students average 75."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Weighted average.",
+      "parameters": {
+        "prompt": "Combined average?",
+        "options": [
+          "67.5",
+          "70",
+          "75",
+          "65"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.016.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Weighted average.",
+      "parameters": {
+        "prompt": "10 students average 60; 20 students average 75.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.016.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Weighted average.",
+      "parameters": {
+        "prompt": "A group of 5 averages 40 and a group of 15 averages 60. Combined mean?",
+        "options": [
+          "60",
+          "55",
+          "45",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.016.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Weighted average.",
+      "parameters": {
+        "left": "An ordinary mean gives each observation equal weight.",
+        "right": "Use weighted averages for mixture cost and aggregate performance.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Weighted average in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use weighted averages for mixture cost and aggregate performance."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.016.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    },
+    {
+      "id": "kinetic.quant.016.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Weighted average without reopening the explanation.",
+      "parameters": {
+        "prompt": "A group of 5 averages 40 and a group of 15 averages 60. Combined mean?",
+        "options": [
+          "60",
+          "55",
+          "45",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.016.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.016",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.quantitative"
+  },
+  "prerequisites": []
+}

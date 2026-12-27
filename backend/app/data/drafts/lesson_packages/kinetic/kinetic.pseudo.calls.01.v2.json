@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.calls.01.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.scope_parameter_behavior",
+  "title": "Functions",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.calls.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A function definition describes a body; a call binds arguments to parameters and executes it.",
+      "parameters": {
+        "concept": "Functions",
+        "description": "A function definition describes a body; a call binds arguments to parameters and executes it.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "FUNCTION f(x): RETURN 2*x+1; PRINT f(3)+f(1)"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Functions.",
+      "parameters": {
+        "prompt": "FUNCTION g(x): RETURN x*x; PRINT g(4)−g(2)",
+        "options": [
+          "16",
+          "20",
+          "4",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Functions.",
+      "parameters": {
+        "prompt": "FUNCTION f(x): RETURN 2*x+1; PRINT f(3)+f(1)",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Functions.",
+      "parameters": {
+        "prompt": "Does defining g execute its RETURN immediately?",
+        "options": [
+          "Always twice",
+          "Yes",
+          "No",
+          "Only with x=0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Functions.",
+      "parameters": {
+        "left": "A function definition describes a body; a call binds arguments to parameters and executes it.",
+        "right": "Trace a function that computes a square and another that calls it twice.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Functions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a function that computes a square and another that calls it twice."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.calls.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Functions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does defining g execute its RETURN immediately?",
+        "options": [
+          "Always twice",
+          "Yes",
+          "No",
+          "Only with x=0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.calls.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.016",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.scope_parameter_behavior"
+  },
+  "prerequisites": []
+}

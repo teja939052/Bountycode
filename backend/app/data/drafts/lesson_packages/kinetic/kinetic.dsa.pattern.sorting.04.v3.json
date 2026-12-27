@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.04.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Stable ties",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order.",
+      "parameters": {
+        "concept": "Stable ties",
+        "description": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[22,11,21,12]\nn=len(a)\nfor i in range(1,n):\n    x=a[i];j=i-1\n    while j>=0 and a[j]//10>x//10:a[j+1]=a[j];j-=1\n    a[j+1]=x\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Stable ties.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Reversed labels\".",
+        "options": [
+          "13 11 22",
+          "11 12 22 21",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Stable ties.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Stable ties.",
+      "parameters": {
+        "prompt": "Which sorting policy is stable for equal keys?",
+        "options": [
+          "Break ties by arbitrary swaps",
+          "Do not move an equal-key record ahead of an earlier one",
+          "Sort by the full encoded value always",
+          "Remove duplicate records"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Stable ties.",
+      "parameters": {
+        "left": "A stable sort preserves original order among records with equal keys. Here records encode key*10+label, with labels 0..9; sort only by key, not by label. Insertion with strict key comparison preserves equal-record order.",
+        "right": "Sort student records by score while retaining arrival order for equal scores.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Stable ties in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Sort student records by score while retaining arrival order for equal scores."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Stable ties without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which sorting policy is stable for equal keys?",
+        "options": [
+          "Break ties by arbitrary swaps",
+          "Do not move an equal-key record ahead of an earlier one",
+          "Sort by the full encoded value always",
+          "Remove duplicate records"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.04",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

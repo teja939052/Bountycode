@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.iteration.09.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.nested_iteration",
+  "title": "Dependent triangular loop bounds",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Dependent inner bounds require adding their actual counts.",
+      "parameters": {
+        "concept": "Dependent triangular loop bounds",
+        "description": "Dependent inner bounds require adding their actual counts.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "n←4; c←0\nFOR i←1 TO n: FOR j←1 TO i: c←c+1\nPRINT c"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Dependent triangular loop bounds.",
+      "parameters": {
+        "prompt": "For n=5, output?",
+        "options": [
+          "20",
+          "25",
+          "10",
+          "15"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.09.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Dependent triangular loop bounds.",
+      "parameters": {
+        "prompt": "n←4; c←0\nFOR i←1 TO n: FOR j←1 TO i: c←c+1\nPRINT c",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.09.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Dependent triangular loop bounds.",
+      "parameters": {
+        "prompt": "If j runs from i+1 to n inclusive, n=4, visits?",
+        "options": [
+          "16",
+          "4",
+          "6",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.09.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Dependent triangular loop bounds.",
+      "parameters": {
+        "left": "Dependent inner bounds require adding their actual counts.",
+        "right": "Compare triangular loop counts for strict and inclusive dependent bounds.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Dependent triangular loop bounds in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare triangular loop counts for strict and inclusive dependent bounds."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.09.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.09.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Dependent triangular loop bounds without reopening the explanation.",
+      "parameters": {
+        "prompt": "If j runs from i+1 to n inclusive, n=4, visits?",
+        "options": [
+          "16",
+          "4",
+          "6",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.09.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.iteration.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.iteration.09",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.nested_iteration"
+  },
+  "prerequisites": []
+}

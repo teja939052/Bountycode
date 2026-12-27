@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dbms.004.v1",
+  "content_version": 1,
+  "skill_id": "sql.normalization",
+  "title": "Functional dependencies",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dbms.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A functional dependency X→Y means that any two legal rows agreeing on X must agree on Y.",
+      "parameters": {
+        "concept": "Functional dependencies",
+        "description": "A functional dependency X→Y means that any two legal rows agreeing on X must agree on Y.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Enrollment(StudentID,CourseID,StudentName); StudentID→StudentName."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Functional dependencies.",
+      "parameters": {
+        "prompt": "Which determines StudentName under the stated rule?",
+        "options": [
+          "Nothing",
+          "CourseID",
+          "StudentID",
+          "Row position"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Functional dependencies.",
+      "parameters": {
+        "prompt": "Enrollment(StudentID,CourseID,StudentName); StudentID→StudentName.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Functional dependencies.",
+      "parameters": {
+        "prompt": "Does one sample satisfying X→Y prove the dependency for all valid database states?",
+        "options": [
+          "Yes",
+          "Only with 3 rows",
+          "No",
+          "Only if sorted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Functional dependencies.",
+      "parameters": {
+        "left": "A functional dependency X→Y means that any two legal rows agreeing on X must agree on Y.",
+        "right": "Decompose enrollment and student details; identify join key and update anomaly.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Functional dependencies in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Decompose enrollment and student details; identify join key and update anomaly."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.dbms.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Functional dependencies without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does one sample satisfying X→Y prove the dependency for all valid database states?",
+        "options": [
+          "Yes",
+          "Only with 3 rows",
+          "No",
+          "Only if sorted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dbms.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dbms.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dbms.004",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.normalization"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.061.v3",
+  "content_version": 1,
+  "skill_id": "sql.subqueries",
+  "title": "Named common table expression",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.061.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A CTE names a query expression within a statement; materialization is implementation-dependent.",
+      "parameters": {
+        "concept": "Named common table expression",
+        "description": "A CTE names a query expression within a statement; materialization is implementation-dependent.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "WITH totals AS (SELECT customer_id,SUM(amount) AS s FROM orders GROUP BY customer_id) SELECT * FROM totals; names totals."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Named common table expression.",
+      "parameters": {
+        "prompt": "Name a grouped query at statement start. Which SQL construct or behavior fits?",
+        "options": [
+          "IN subquery",
+          "derived table",
+          "WITH CTE",
+          "scalar subquery"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.061.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Named common table expression.",
+      "parameters": {
+        "prompt": "WITH totals AS (SELECT customer_id,SUM(amount) AS s FROM orders GROUP BY customer_id) SELECT * FROM totals; names totals.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.061.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Named common table expression.",
+      "parameters": {
+        "prompt": "Reference a reusable named intermediate relation. Which SQL construct or behavior fits?",
+        "options": [
+          "derived table",
+          "WITH CTE",
+          "scalar subquery",
+          "IN subquery"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.061.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Named common table expression.",
+      "parameters": {
+        "left": "A CTE names a query expression within a statement; materialization is implementation-dependent.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating named common table expression, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Named common table expression in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating named common table expression, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.061.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.061.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Named common table expression without reopening the explanation.",
+      "parameters": {
+        "prompt": "Reference a reusable named intermediate relation. Which SQL construct or behavior fits?",
+        "options": [
+          "derived table",
+          "WITH CTE",
+          "scalar subquery",
+          "IN subquery"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.061.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.061"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.061",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.subqueries"
+  },
+  "prerequisites": []
+}

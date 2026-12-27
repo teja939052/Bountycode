@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.functions.07.v1",
+  "content_version": 1,
+  "skill_id": "coding.functions",
+  "title": "Call stack basics",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.beginner.functions.07.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A call stack tracks active function calls.",
+      "parameters": {
+        "concept": "Call stack basics",
+        "description": "A call stack tracks active function calls.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "main calls twicePlusOne(4); twicePlusOne calls twice(4), then adds 1."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Call stack basics.",
+      "parameters": {
+        "prompt": "Which call returns first?",
+        "options": [
+          "twicePlusOne",
+          "twice",
+          "All simultaneously",
+          "main"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.07.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Call stack basics.",
+      "parameters": {
+        "prompt": "main calls twicePlusOne(4); twicePlusOne calls twice(4), then adds 1.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.07.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Call stack basics.",
+      "parameters": {
+        "prompt": "What value reaches main?",
+        "options": [
+          "9",
+          "None",
+          "4",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.07.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Call stack basics.",
+      "parameters": {
+        "left": "A call stack tracks active function calls.",
+        "right": "Draw the active frames for a three-function call chain.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Call stack basics in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw the active frames for a three-function call chain."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.07.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.functions.07.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Call stack basics without reopening the explanation.",
+      "parameters": {
+        "prompt": "What value reaches main?",
+        "options": [
+          "9",
+          "None",
+          "4",
+          "8"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.functions.07.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.functions.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.functions.07",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.functions"
+  },
+  "prerequisites": []
+}

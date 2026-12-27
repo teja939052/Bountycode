@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.reasoning.012.v1",
+  "content_version": 1,
+  "skill_id": "reasoning.constraint_satisfaction",
+  "title": "Constraint elimination — Nonadjacent",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A valid assignment must satisfy every constraint simultaneously. Eliminate a candidate only when a stated rule contradicts it.",
+      "parameters": {
+        "concept": "Constraint elimination — Nonadjacent",
+        "description": "A valid assignment must satisfy every constraint simultaneously. Eliminate a candidate only when a stated rule contradicts it.",
+        "worked_example": {
+          "title": "Nonadjacent",
+          "problem": "A at slot 2 of 1..4, B cannot be adjacent or same: B?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Constraint elimination — Nonadjacent.",
+      "parameters": {
+        "prompt": "A at slot 2 of 1..4, B cannot be adjacent or same: B?",
+        "options": [
+          "2",
+          "4",
+          "1",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.012.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Constraint elimination — Nonadjacent.",
+      "parameters": {
+        "prompt": "A at slot 2 of 1..4, B cannot be adjacent or same: B?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.012.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Constraint elimination — Nonadjacent.",
+      "parameters": {
+        "prompt": "A before B; slots 1,2 only: A's slot?",
+        "options": [
+          "1",
+          "Neither slot",
+          "2",
+          "Either"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.012.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Constraint elimination — Nonadjacent.",
+      "parameters": {
+        "left": "A valid assignment must satisfy every constraint simultaneously. Eliminate a candidate only when a stated rule contradicts it.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Constraint elimination — Nonadjacent in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.012.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.012.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Constraint elimination — Nonadjacent without reopening the explanation.",
+      "parameters": {
+        "prompt": "A before B; slots 1,2 only: A's slot?",
+        "options": [
+          "1",
+          "Neither slot",
+          "2",
+          "Either"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.012.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.012"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.reasoning.012",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.constraint_satisfaction"
+  },
+  "prerequisites": []
+}

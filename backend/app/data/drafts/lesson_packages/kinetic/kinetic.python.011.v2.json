@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.011.v2",
+  "content_version": 1,
+  "skill_id": "python.object_references",
+  "title": "Shallow copy",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A shallow copy duplicates the outer container but retains references to nested objects.",
+      "parameters": {
+        "concept": "Shallow copy",
+        "description": "A shallow copy duplicates the outer container but retains references to nested objects.",
+        "worked_example": {
+          "title": "Compare two Python examples",
+          "problem": "Select a case, predict output and compare.",
+          "code": "a = [[1], [2]]\nb = a.copy()\nb[0].append(3)\nprint(a, b)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Shallow copy.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "[[1], [2]] [[3], [2]]",
+          "0",
+          "None",
+          "[[1, 3], [2]] [[1, 3], [2]]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Build a solution using Shallow copy.",
+      "parameters": {
+        "prompt": "Select a case, predict output and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Shallow copy.",
+      "parameters": {
+        "prompt": "Which objects remain shared immediately after a shallow nested-list copy?",
+        "options": [
+          "Nothing",
+          "All names",
+          "Outer list only",
+          "Inner lists"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Shallow copy.",
+      "parameters": {
+        "left": "A shallow copy duplicates the outer container but retains references to nested objects.",
+        "right": "Copy a nested matrix and test whether editing one cell affects the original.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Apply Shallow copy in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Copy a nested matrix and test whether editing one cell affects the original."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    },
+    {
+      "id": "kinetic.python.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Shallow copy without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which objects remain shared immediately after a shallow nested-list copy?",
+        "options": [
+          "Nothing",
+          "All names",
+          "Outer list only",
+          "Inner lists"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.011",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.object_references"
+  },
+  "prerequisites": []
+}

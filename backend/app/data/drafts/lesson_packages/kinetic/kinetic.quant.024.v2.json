@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.024.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.relative_speed",
+  "title": "Relative speed",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.024.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Relative speed along a line is the difference of signed velocities. For opposite directions, magnitudes add; for same-direction pursuit, subtract the slower magnitude from the faster.",
+      "parameters": {
+        "concept": "Relative speed",
+        "description": "Relative speed along a line is the difference of signed velocities. For opposite directions, magnitudes add; for same-direction pursuit, subtract the slower magnitude from the faster.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Two cyclists approach each other at 12 and 18 km/h, 60 km apart. Meeting time?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Relative speed.",
+      "parameters": {
+        "prompt": "Two cyclists approach each other at 12 and 18 km/h, 60 km apart. Meeting time?",
+        "options": [
+          "2",
+          "3",
+          "5",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.024.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Relative speed.",
+      "parameters": {
+        "prompt": "Two cyclists approach each other at 12 and 18 km/h, 60 km apart. Meeting time?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.024.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Relative speed.",
+      "parameters": {
+        "prompt": "A car at 70 km/h pursues one at 50 km/h with a 40 km gap. Catch-up time?",
+        "options": [
+          "0.5",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.024.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Relative speed.",
+      "parameters": {
+        "left": "Relative speed along a line is the difference of signed velocities. For opposite directions, magnitudes add; for same-direction pursuit, subtract the slower magnitude from the faster.",
+        "right": "Sketch position-time graphs for pursuit and approach.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Relative speed in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Sketch position-time graphs for pursuit and approach."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.024.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    },
+    {
+      "id": "kinetic.quant.024.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Relative speed without reopening the explanation.",
+      "parameters": {
+        "prompt": "A car at 70 km/h pursues one at 50 km/h with a 40 km gap. Catch-up time?",
+        "options": [
+          "0.5",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.024.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.024"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.024",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.relative_speed"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.expressions.02.v1",
+  "content_version": 1,
+  "skill_id": "coding.expressions",
+  "title": "Expression precedence",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.expressions.02.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Operator precedence decides how an expression groups when parentheses are absent.",
+      "parameters": {
+        "concept": "Expression precedence",
+        "description": "Operator precedence decides how an expression groups when parentheses are absent.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "2 + 3 * 4 versus (2 + 3) * 4"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Expression precedence.",
+      "parameters": {
+        "prompt": "Evaluate 2 + 3 * 4.",
+        "options": [
+          "20",
+          "14",
+          "24",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.02.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Expression precedence.",
+      "parameters": {
+        "prompt": "2 + 3 * 4 versus (2 + 3) * 4",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.02.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Expression precedence.",
+      "parameters": {
+        "prompt": "Evaluate (2 + 3) * 4.",
+        "options": [
+          "14",
+          "12",
+          "20",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.02.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Expression precedence.",
+      "parameters": {
+        "left": "Operator precedence decides how an expression groups when parentheses are absent.",
+        "right": "Add parentheses to make a complex bill calculation unambiguous.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Expression precedence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add parentheses to make a complex bill calculation unambiguous."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.02.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.02.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Expression precedence without reopening the explanation.",
+      "parameters": {
+        "prompt": "Evaluate (2 + 3) * 4.",
+        "options": [
+          "14",
+          "12",
+          "20",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.02.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.expressions.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.expressions"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.001.v2",
+  "content_version": 1,
+  "skill_id": "sql.select_projection",
+  "title": "SELECT",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.001.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: SELECT projects named columns from input rows. It does not remove duplicate projected rows unless DISTINCT is specified. Use explicit columns to make output contracts clear.",
+      "parameters": {
+        "concept": "SELECT",
+        "description": "SELECT projects named columns from input rows. It does not remove duplicate projected rows unless DISTINCT is specified. Use explicit columns to make output contracts clear.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Students rows (1,Ana),(2,Ben),(3,Ana). SELECT name FROM Students returns how many rows?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for SELECT.",
+      "parameters": {
+        "prompt": "Students rows (1,Ana),(2,Ben),(3,Ana). SELECT name FROM Students returns how many rows?",
+        "options": [
+          "2",
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.001.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using SELECT.",
+      "parameters": {
+        "prompt": "Students rows (1,Ana),(2,Ben),(3,Ana). SELECT name FROM Students returns how many rows?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.001.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in SELECT.",
+      "parameters": {
+        "prompt": "Which query returns only the id column?",
+        "options": [
+          "SELECT * FROM Students",
+          "DELETE id FROM Students",
+          "SELECT id FROM Students",
+          "SELECT Students FROM id"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.001.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for SELECT.",
+      "parameters": {
+        "left": "SELECT projects named columns from input rows. It does not remove duplicate projected rows unless DISTINCT is specified. Use explicit columns to make output contracts clear.",
+        "right": "Write queries projecting name, id and both fields.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply SELECT in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write queries projecting name, id and both fields."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.001.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    },
+    {
+      "id": "kinetic.sql.001.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for SELECT without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which query returns only the id column?",
+        "options": [
+          "SELECT * FROM Students",
+          "DELETE id FROM Students",
+          "SELECT id FROM Students",
+          "SELECT Students FROM id"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.001.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.sql.001",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.select_projection"
+  },
+  "prerequisites": []
+}

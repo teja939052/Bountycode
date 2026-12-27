@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.computer-model.06.v1",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.computer_architecture",
+  "title": "Compiler versus interpreter",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A compiler translates a program into another representation before that representation is executed.",
+      "parameters": {
+        "concept": "Compiler versus interpreter",
+        "description": "A compiler translates a program into another representation before that representation is executed.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "A typical C build creates an executable; CPython commonly compiles Python source into bytecode that its virtual machine executes."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compiler versus interpreter.",
+      "parameters": {
+        "prompt": "What does a compiler primarily do?",
+        "options": [
+          "Translate code into another representation",
+          "Replace the CPU",
+          "Store only user passwords",
+          "Display all program output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.06.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Compiler versus interpreter.",
+      "parameters": {
+        "prompt": "A typical C build creates an executable; CPython commonly compiles Python source into bytecode that its virtual machine executes.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.06.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compiler versus interpreter.",
+      "parameters": {
+        "prompt": "Can an implementation use both compilation and interpretation?",
+        "options": [
+          "Never",
+          "Only for assembly",
+          "Yes",
+          "Only for database queries"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.06.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compiler versus interpreter.",
+      "parameters": {
+        "left": "A compiler translates a program into another representation before that representation is executed.",
+        "right": "Compare a C executable with a typical Python script run in terms of build and execution steps.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Compiler versus interpreter in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare a C executable with a typical Python script run in terms of build and execution steps."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.06.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.computer-model.06.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compiler versus interpreter without reopening the explanation.",
+      "parameters": {
+        "prompt": "Can an implementation use both compilation and interpretation?",
+        "options": [
+          "Never",
+          "Only for assembly",
+          "Yes",
+          "Only for database queries"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.computer-model.06.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.computer-model.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.computer-model.06",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture"
+  },
+  "prerequisites": []
+}

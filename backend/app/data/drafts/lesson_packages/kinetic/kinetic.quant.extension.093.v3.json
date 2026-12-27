@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.093.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.data_interpretation",
+  "title": "Percentage share of a category",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.093.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Category share is its amount divided by the total across categories, multiplied by 100.",
+      "parameters": {
+        "concept": "Percentage share of a category",
+        "description": "Category share is its amount divided by the total across categories, multiplied by 100.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Three categories have 20, 30, 50 units. What percent belongs to the first?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Percentage share of a category.",
+      "parameters": {
+        "prompt": "Three categories have 30, 45, 75 units. What percent belongs to the first?",
+        "options": [
+          "40",
+          "20",
+          "21",
+          "19"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.093.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Percentage share of a category.",
+      "parameters": {
+        "prompt": "Three categories have 20, 30, 50 units. What percent belongs to the first?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.093.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Percentage share of a category.",
+      "parameters": {
+        "prompt": "Three categories have 40, 60, 100 units. What percent belongs to the first?",
+        "options": [
+          "20",
+          "21",
+          "19",
+          "40"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.093.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Percentage share of a category.",
+      "parameters": {
+        "left": "Category share is its amount divided by the total across categories, multiplied by 100.",
+        "right": "Compare category share across two datasets with different totals.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Percentage share of a category in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare category share across two datasets with different totals."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.093.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.093.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Percentage share of a category without reopening the explanation.",
+      "parameters": {
+        "prompt": "Three categories have 40, 60, 100 units. What percent belongs to the first?",
+        "options": [
+          "20",
+          "21",
+          "19",
+          "40"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.093.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.093"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.093",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.data_interpretation"
+  },
+  "prerequisites": []
+}

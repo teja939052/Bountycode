@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.prefix.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.prefix_sum",
+  "title": "2D prefix",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A 2D exclusive prefix over a rectangular matrix stores sums above and left of each boundary. Add top and left prefixes, subtract their overlap, then add the current cell. To query a rectangle, use the same inclusion-exclusion at its four corners.",
+      "parameters": {
+        "concept": "2D prefix",
+        "description": "A 2D exclusive prefix over a rectangular matrix stores sums above and left of each boundary. Add top and left prefixes, subtract their overlap, then add the current cell. To query a rectangle, use the same inclusion-exclusion at its four corners.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,3,4]\nn=len(a)\np=[[0]*3 for _ in range(3)]\nfor r in range(1,3):\n    for c in range(1,3):p[r][c]=a[(r-1)*2+c-1]+p[r-1][c]+p[r][c-1]-p[r-1][c-1]\nprint(p[2][2]-p[1][2]-p[2][1]+p[1][1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for 2D prefix.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Whole matrix\".",
+        "options": [
+          "4",
+          "No output",
+          "10",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using 2D prefix.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in 2D prefix.",
+      "parameters": {
+        "prompt": "Why subtract the top-left prefix when building a 2D prefix?",
+        "options": [
+          "It is always zero",
+          "It contains all negative values",
+          "It is outside the matrix",
+          "It was counted in both top and left regions"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for 2D prefix.",
+      "parameters": {
+        "left": "A 2D exclusive prefix over a rectangular matrix stores sums above and left of each boundary. Add top and left prefixes, subtract their overlap, then add the current cell. To query a rectangle, use the same inclusion-exclusion at its four corners.",
+        "right": "Derive the formula for any half-open rectangle [r1,r2) × [c1,c2).",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply 2D prefix in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive the formula for any half-open rectangle [r1,r2) × [c1,c2)."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.prefix.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for 2D prefix without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why subtract the top-left prefix when building a 2D prefix?",
+        "options": [
+          "It is always zero",
+          "It contains all negative values",
+          "It is outside the matrix",
+          "It was counted in both top and left regions"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.prefix.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.prefix.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.prefix.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.prefix_sum"
+  },
+  "prerequisites": []
+}

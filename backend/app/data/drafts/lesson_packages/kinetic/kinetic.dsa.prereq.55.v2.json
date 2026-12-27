@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.55.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Justify a recurrence with induction",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.55.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Induction establishes a base and proves the next case from a correct smaller case.",
+      "parameters": {
+        "concept": "Justify a recurrence with induction",
+        "description": "Induction establishes a base and proves the next case from a correct smaller case.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict before revealing.",
+          "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(3))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Justify a recurrence with induction.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "9",
+          "16",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.55.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Justify a recurrence with induction.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.55.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Justify a recurrence with induction.",
+      "parameters": {
+        "prompt": "Which identity justifies the recurrence?",
+        "options": [
+          "(n-1)^2+n=n^2",
+          "2*n=n^2 always",
+          "(n-1)^2+2*n-1=n^2",
+          "n^2=(n-1)^2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.55.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Justify a recurrence with induction.",
+      "parameters": {
+        "left": "Induction establishes a base and proves the next case from a correct smaller case.",
+        "right": "Prove that the sum of the first n odd integers equals n squared.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Justify a recurrence with induction in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove that the sum of the first n odd integers equals n squared."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.55.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.55.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Justify a recurrence with induction without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which identity justifies the recurrence?",
+        "options": [
+          "(n-1)^2+n=n^2",
+          "2*n=n^2 always",
+          "(n-1)^2+2*n-1=n^2",
+          "n^2=(n-1)^2"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.55.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.55"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.55",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

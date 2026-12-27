@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.11.v2",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.complexity",
+  "title": "Estimate algorithm work from constraints",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.11.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Input limits suggest plausible operation counts, not universal time guarantees.",
+      "parameters": {
+        "concept": "Estimate algorithm work from constraints",
+        "description": "Input limits suggest plausible operation counts, not universal time guarantees.",
+        "worked_example": {
+          "title": "Explore the mechanism",
+          "problem": "Compare the two cases and predict the result before revealing.",
+          "code": "def costs(n):return n,n*(n-1)//2\nprint(costs(100))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Estimate algorithm work from constraints.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "(100, 4950)",
+          "None",
+          "(100000, 4999950000)",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.11.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Estimate algorithm work from constraints.",
+      "parameters": {
+        "prompt": "Compare the two cases and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.11.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Estimate algorithm work from constraints.",
+      "parameters": {
+        "prompt": "Which approach should you investigate first for a single membership query on a huge unsorted array?",
+        "options": [
+          "Enumerate all index pairs",
+          "Enumerate every subset",
+          "Sort every pair separately",
+          "One linear scan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.11.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Estimate algorithm work from constraints.",
+      "parameters": {
+        "left": "Input limits suggest plausible operation counts, not universal time guarantees.",
+        "right": "Compare n, n log2 n and n^2 estimates for n=20000.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Estimate algorithm work from constraints in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare n, n log2 n and n^2 estimates for n=20000."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.11.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.11.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Estimate algorithm work from constraints without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which approach should you investigate first for a single membership query on a huge unsorted array?",
+        "options": [
+          "Enumerate all index pairs",
+          "Enumerate every subset",
+          "Sort every pair separately",
+          "One linear scan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.11.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.11",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.complexity"
+  },
+  "prerequisites": []
+}

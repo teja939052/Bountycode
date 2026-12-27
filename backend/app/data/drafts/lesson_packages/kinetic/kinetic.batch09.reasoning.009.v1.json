@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.reasoning.009.v1",
+  "content_version": 1,
+  "skill_id": "reasoning.ordering_ranking",
+  "title": "Relative ranking — Reverse rank",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: When ordering is strict, each relation constrains position. Translate comparisons into arrows and derive only necessary conclusions.",
+      "parameters": {
+        "concept": "Relative ranking — Reverse rank",
+        "description": "When ordering is strict, each relation constrains position. Translate comparisons into arrows and derive only necessary conclusions.",
+        "worked_example": {
+          "title": "Reverse rank",
+          "problem": "7th from front in 20 people: rank from back?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Relative ranking — Reverse rank.",
+      "parameters": {
+        "prompt": "7th from front in 20 people: rank from back?",
+        "options": [
+          "14th",
+          "13th",
+          "7th",
+          "15th"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.009.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Relative ranking — Reverse rank.",
+      "parameters": {
+        "prompt": "7th from front in 20 people: rank from back?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.009.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Relative ranking — Reverse rank.",
+      "parameters": {
+        "prompt": "P taller than Q; Q taller than R: tallest?",
+        "options": [
+          "All are equal",
+          "Q",
+          "R",
+          "P"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.009.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Relative ranking — Reverse rank.",
+      "parameters": {
+        "left": "When ordering is strict, each relation constrains position. Translate comparisons into arrows and derive only necessary conclusions.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Relative ranking — Reverse rank in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.009.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.reasoning.009.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Relative ranking — Reverse rank without reopening the explanation.",
+      "parameters": {
+        "prompt": "P taller than Q; Q taller than R: tallest?",
+        "options": [
+          "All are equal",
+          "Q",
+          "R",
+          "P"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.reasoning.009.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.reasoning.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.reasoning.009",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.ordering_ranking"
+  },
+  "prerequisites": []
+}

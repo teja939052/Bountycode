@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.objects.03.v2",
+  "content_version": 1,
+  "skill_id": "c.type_casting_c",
+  "title": "Use size_t for object sizes",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.objects.03.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: sizeof yields size_t, an unsigned integer type suitable for object sizes.",
+      "parameters": {
+        "concept": "Use size_t for object sizes",
+        "description": "sizeof yields size_t, an unsigned integer type suitable for object sizes.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    char a[12]; size_t capacity=sizeof a; size_t used=5; printf(\"%zu\\n\",capacity-used);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Use size_t for object sizes.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "7",
+          "0",
+          "1",
+          "-1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.03.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Use size_t for object sizes.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.03.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Use size_t for object sizes.",
+      "parameters": {
+        "prompt": "What happens if unsigned used exceeds capacity and you subtract anyway?",
+        "options": [
+          "Compiler always rejects it",
+          "The result becomes a negative signed number automatically",
+          "Unsigned arithmetic can wrap to a large value",
+          "Always zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.03.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Use size_t for object sizes.",
+      "parameters": {
+        "left": "sizeof yields size_t, an unsigned integer type suitable for object sizes.",
+        "right": "Write a capacity check that reserves one extra byte for a terminator.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Use size_t for object sizes in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a capacity check that reserves one extra byte for a terminator."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.03.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    },
+    {
+      "id": "kinetic.c.objects.03.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Use size_t for object sizes without reopening the explanation.",
+      "parameters": {
+        "prompt": "What happens if unsigned used exceeds capacity and you subtract anyway?",
+        "options": [
+          "Compiler always rejects it",
+          "The result becomes a negative signed number automatically",
+          "Unsigned arithmetic can wrap to a large value",
+          "Always zero"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.objects.03.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.objects.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.objects.03",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.type_casting_c"
+  },
+  "prerequisites": []
+}

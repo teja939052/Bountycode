@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.078.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.algebra",
+  "title": "Solve a two-variable sum and difference",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.078.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If x+y=S and x-y=D, adding the equations gives x=(S+D)/2.",
+      "parameters": {
+        "concept": "Solve a two-variable sum and difference",
+        "description": "If x+y=S and x-y=D, adding the equations gives x=(S+D)/2.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Two numbers have sum 48 and difference 12 (larger minus smaller). Find larger."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Solve a two-variable sum and difference.",
+      "parameters": {
+        "prompt": "Two numbers have sum 70 and difference 18 (larger minus smaller). Find larger.",
+        "options": [
+          "44",
+          "45",
+          "43",
+          "88"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.078.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Solve a two-variable sum and difference.",
+      "parameters": {
+        "prompt": "Two numbers have sum 48 and difference 12 (larger minus smaller). Find larger.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.078.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Solve a two-variable sum and difference.",
+      "parameters": {
+        "prompt": "Two numbers have sum 96 and difference 24 (larger minus smaller). Find larger.",
+        "options": [
+          "61",
+          "59",
+          "120",
+          "60"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.078.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Solve a two-variable sum and difference.",
+      "parameters": {
+        "left": "If x+y=S and x-y=D, adding the equations gives x=(S+D)/2.",
+        "right": "Derive the smaller number and check both equations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Solve a two-variable sum and difference in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive the smaller number and check both equations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.078.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.078.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Solve a two-variable sum and difference without reopening the explanation.",
+      "parameters": {
+        "prompt": "Two numbers have sum 96 and difference 24 (larger minus smaller). Find larger.",
+        "options": [
+          "61",
+          "59",
+          "120",
+          "60"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.078.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.078"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.078",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.algebra"
+  },
+  "prerequisites": []
+}

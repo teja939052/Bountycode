@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.054.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.marked_price_discounts",
+  "title": "Markup needed before a discount",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.054.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If CP is known and target profit p% must remain after discount d%, marked price is CP×(100+p)/(100-d).",
+      "parameters": {
+        "concept": "Markup needed before a discount",
+        "description": "If CP is known and target profit p% must remain after discount d%, marked price is CP×(100+p)/(100-d).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Cost ₹200, target profit 20%, discount 20%. Find marked price."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Markup needed before a discount.",
+      "parameters": {
+        "prompt": "Cost ₹360, target profit 25%, discount 25%. Find marked price.",
+        "options": [
+          "600",
+          "601",
+          "599",
+          "1200"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.054.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Markup needed before a discount.",
+      "parameters": {
+        "prompt": "Cost ₹200, target profit 20%, discount 20%. Find marked price.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.054.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Markup needed before a discount.",
+      "parameters": {
+        "prompt": "Cost ₹450, target profit 20%, discount 10%. Find marked price.",
+        "options": [
+          "601",
+          "599",
+          "1200",
+          "600"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.054.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Markup needed before a discount.",
+      "parameters": {
+        "left": "If CP is known and target profit p% must remain after discount d%, marked price is CP×(100+p)/(100-d).",
+        "right": "Derive markup percentage relative to cost.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Markup needed before a discount in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive markup percentage relative to cost."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.054.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.054.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Markup needed before a discount without reopening the explanation.",
+      "parameters": {
+        "prompt": "Cost ₹450, target profit 20%, discount 10%. Find marked price.",
+        "options": [
+          "601",
+          "599",
+          "1200",
+          "600"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.054.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.054"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.054",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.marked_price_discounts"
+  },
+  "prerequisites": []
+}

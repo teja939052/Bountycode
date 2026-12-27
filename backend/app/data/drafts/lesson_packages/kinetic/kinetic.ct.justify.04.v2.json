@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.justify.04.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Prove no candidate was skipped",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.justify.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A coverage proof establishes that every candidate required by the contract is considered or safely eliminated.",
+      "parameters": {
+        "concept": "Prove no candidate was skipped",
+        "description": "A coverage proof establishes that every candidate required by the contract is considered or safely eliminated.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "For unordered distinct index pairs, iterate i from 0 to n−1 and j from i+1 to n−1."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Prove no candidate was skipped.",
+      "parameters": {
+        "prompt": "Which pair is visited for i=1,j=3?",
+        "options": [
+          "(1,1)",
+          "Neither",
+          "(3,1) only",
+          "(1,3)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Prove no candidate was skipped.",
+      "parameters": {
+        "prompt": "For unordered distinct index pairs, iterate i from 0 to n−1 and j from i+1 to n−1.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Prove no candidate was skipped.",
+      "parameters": {
+        "prompt": "Why can no valid unordered distinct pair be missed?",
+        "options": [
+          "The loop runs twice",
+          "Every pair has a unique smaller index",
+          "All values are equal",
+          "The array is sorted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Prove no candidate was skipped.",
+      "parameters": {
+        "left": "A coverage proof establishes that every candidate required by the contract is considered or safely eliminated.",
+        "right": "Prove coverage of all length-k contiguous windows for 1≤k≤n.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Prove no candidate was skipped in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove coverage of all length-k contiguous windows for 1≤k≤n."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Prove no candidate was skipped without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can no valid unordered distinct pair be missed?",
+        "options": [
+          "The loop runs twice",
+          "Every pair has a unique smaller index",
+          "All values are equal",
+          "The array is sorted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.justify.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.justify.04",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

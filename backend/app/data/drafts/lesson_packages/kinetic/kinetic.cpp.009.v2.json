@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.009.v2",
+  "content_version": 1,
+  "skill_id": "cpp.constructors_destructors",
+  "title": "Destructors",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An automatic object is destroyed when its lifetime ends on block exit.",
+      "parameters": {
+        "concept": "Destructors",
+        "description": "An automatic object is destroyed when its lifetime ends on block exit.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\nstruct Guard {int id; explicit Guard(int n):id(n){std::cout<<'+'<<id<<' ';} ~Guard(){std::cout<<'-'<<id;} };\nint main() {\n    {Guard g(2);}\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Destructors.",
+      "parameters": {
+        "prompt": "What does the program in Case A print (ignore the final newline)?",
+        "options": [
+          "1",
+          "+2 -2",
+          "+7 -7",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Destructors.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Destructors.",
+      "parameters": {
+        "prompt": "When does g's destructor run here?",
+        "options": [
+          "At the closing brace of its block",
+          "Only after another Guard is created",
+          "Before its constructor",
+          "Never"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Destructors.",
+      "parameters": {
+        "left": "An automatic object is destroyed when its lifetime ends on block exit.",
+        "right": "Nest two guards and predict reverse destruction order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Destructors in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Nest two guards and predict reverse destruction order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    },
+    {
+      "id": "kinetic.cpp.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Destructors without reopening the explanation.",
+      "parameters": {
+        "prompt": "When does g's destructor run here?",
+        "options": [
+          "At the closing brace of its block",
+          "Only after another Guard is created",
+          "Before its constructor",
+          "Never"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cpp.009",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.constructors_destructors"
+  },
+  "prerequisites": []
+}

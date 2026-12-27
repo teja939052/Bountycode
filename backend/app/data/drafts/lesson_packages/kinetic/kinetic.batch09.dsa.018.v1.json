@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.018.v1",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Monotonic stack pop conditions — Unresolved suffix",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.018.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another.",
+      "parameters": {
+        "concept": "Monotonic stack pop conditions — Unresolved suffix",
+        "description": "For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "code": "a=[9,6,2]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Monotonic stack pop conditions — Unresolved suffix.",
+      "parameters": {
+        "prompt": "[9,6,2]: next greater to the right for 6?",
+        "options": [
+          "2",
+          "6 itself",
+          "None",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.018.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Monotonic stack pop conditions — Unresolved suffix.",
+      "parameters": {
+        "prompt": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.018.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Monotonic stack pop conditions — Unresolved suffix.",
+      "parameters": {
+        "prompt": "Stack values [7,3], next value 5: which resolves?",
+        "options": [
+          "Both",
+          "3 only",
+          "Neither",
+          "7 only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.018.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Monotonic stack pop conditions — Unresolved suffix.",
+      "parameters": {
+        "left": "For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Monotonic stack pop conditions — Unresolved suffix in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.018.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.018.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Monotonic stack pop conditions — Unresolved suffix without reopening the explanation.",
+      "parameters": {
+        "prompt": "Stack values [7,3], next value 5: which resolves?",
+        "options": [
+          "Both",
+          "3 only",
+          "Neither",
+          "7 only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.018.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.018",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.stack"
+  },
+  "prerequisites": []
+}

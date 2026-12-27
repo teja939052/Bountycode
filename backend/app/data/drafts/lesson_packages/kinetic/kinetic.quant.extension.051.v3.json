@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.051.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Selling price from desired profit",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.051.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Profit percentage is measured against cost price, so SP=CP×(1+p/100).",
+      "parameters": {
+        "concept": "Selling price from desired profit",
+        "description": "Profit percentage is measured against cost price, so SP=CP×(1+p/100).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Cost price is ₹240. Find selling price for 25% profit."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Selling price from desired profit.",
+      "parameters": {
+        "prompt": "Cost price is ₹360. Find selling price for 15% profit.",
+        "options": [
+          "415",
+          "413",
+          "828",
+          "414"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.051.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Selling price from desired profit.",
+      "parameters": {
+        "prompt": "Cost price is ₹240. Find selling price for 25% profit.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.051.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Selling price from desired profit.",
+      "parameters": {
+        "prompt": "Cost price is ₹560. Find selling price for 10% profit.",
+        "options": [
+          "615",
+          "1232",
+          "616",
+          "617"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.051.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Selling price from desired profit.",
+      "parameters": {
+        "left": "Profit percentage is measured against cost price, so SP=CP×(1+p/100).",
+        "right": "Find the required price for a profit after a fixed selling expense.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Selling price from desired profit in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find the required price for a profit after a fixed selling expense."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.051.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.051.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Selling price from desired profit without reopening the explanation.",
+      "parameters": {
+        "prompt": "Cost price is ₹560. Find selling price for 10% profit.",
+        "options": [
+          "615",
+          "1232",
+          "616",
+          "617"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.051.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.051"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.051",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.profit_loss"
+  },
+  "prerequisites": []
+}

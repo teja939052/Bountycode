@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.009.v2",
+  "content_version": 1,
+  "skill_id": "verbal.vocabulary",
+  "title": "Vocabulary in context",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Use nearby clues and the sentence's purpose to infer a word's intended sense. The same word can have multiple meanings; select the meaning that fits this context.",
+      "parameters": {
+        "concept": "Vocabulary in context",
+        "description": "Use nearby clues and the sentence's purpose to infer a word's intended sense. The same word can have multiple meanings; select the meaning that fits this context.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "The team found a viable solution that fit the budget. Viable means?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Vocabulary in context.",
+      "parameters": {
+        "prompt": "The team found a viable solution that fit the budget. Viable means?",
+        "options": [
+          "Expensive",
+          "Feasible",
+          "Temporary",
+          "Invisible"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Vocabulary in context.",
+      "parameters": {
+        "prompt": "The team found a viable solution that fit the budget. Viable means?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Vocabulary in context.",
+      "parameters": {
+        "prompt": "The instructions were concise, covering the essentials in two lines. Concise means?",
+        "options": [
+          "Lengthy",
+          "Uncertain",
+          "Brief and clear",
+          "Incorrect"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Vocabulary in context.",
+      "parameters": {
+        "left": "Use nearby clues and the sentence's purpose to infer a word's intended sense. The same word can have multiple meanings; select the meaning that fits this context.",
+        "right": "Infer meanings of three unfamiliar words from a paragraph.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Vocabulary in context in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Infer meanings of three unfamiliar words from a paragraph."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    },
+    {
+      "id": "kinetic.verbal.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Vocabulary in context without reopening the explanation.",
+      "parameters": {
+        "prompt": "The instructions were concise, covering the essentials in two lines. Concise means?",
+        "options": [
+          "Lengthy",
+          "Uncertain",
+          "Brief and clear",
+          "Incorrect"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.009",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.vocabulary"
+  },
+  "prerequisites": []
+}

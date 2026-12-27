@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.decisions.08.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.state_tracing",
+  "title": "Boolean flags across decisions",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A Boolean flag carries the result of an earlier decision into later control flow.",
+      "parameters": {
+        "concept": "Boolean flags across decisions",
+        "description": "A Boolean flag carries the result of an earlier decision into later control flow.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "found←FALSE\nFOR each x in [4,2,5]: IF x=4 THEN found←TRUE ENDIF\nPRINT found"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Boolean flags across decisions.",
+      "parameters": {
+        "prompt": "What prints for [2,5,6]?",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "2",
+          "Undefined"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.08.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Boolean flags across decisions.",
+      "parameters": {
+        "prompt": "found←FALSE\nFOR each x in [4,2,5]: IF x=4 THEN found←TRUE ENDIF\nPRINT found",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.08.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Boolean flags across decisions.",
+      "parameters": {
+        "prompt": "If ELSE found←FALSE is added inside the loop, original input prints?",
+        "options": [
+          "FALSE",
+          "4",
+          "Undefined",
+          "TRUE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.08.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Boolean flags across decisions.",
+      "parameters": {
+        "left": "A Boolean flag carries the result of an earlier decision into later control flow.",
+        "right": "Trace a flag indicating whether all marks meet a threshold.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Boolean flags across decisions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a flag indicating whether all marks meet a threshold."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.08.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.08.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Boolean flags across decisions without reopening the explanation.",
+      "parameters": {
+        "prompt": "If ELSE found←FALSE is added inside the loop, original input prints?",
+        "options": [
+          "FALSE",
+          "4",
+          "Undefined",
+          "TRUE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.08.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.decisions.08",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.state_tracing"
+  },
+  "prerequisites": []
+}

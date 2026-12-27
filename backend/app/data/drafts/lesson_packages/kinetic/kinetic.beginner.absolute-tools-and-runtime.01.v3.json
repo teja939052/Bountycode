@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.absolute-tools-and-runtime.01.v3",
+  "content_version": 1,
+  "skill_id": "coding.modules",
+  "title": "Source editor role",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A source editor helps write and modify text; editing does not by itself execute the program.",
+      "parameters": {
+        "concept": "Source editor role",
+        "description": "A source editor helps write and modify text; editing does not by itself execute the program.",
+        "worked_example": {
+          "title": "Follow a concrete example",
+          "problem": "VS Code can display source even when a compiler is absent."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Source editor role.",
+      "parameters": {
+        "prompt": "Which tool is primarily used to modify source text?",
+        "options": [
+          "runtime",
+          "library",
+          "debugger",
+          "editor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-tools-and-runtime.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Source editor role.",
+      "parameters": {
+        "prompt": "VS Code can display source even when a compiler is absent.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-tools-and-runtime.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Source editor role.",
+      "parameters": {
+        "prompt": "What tool can edit Python source without itself running the program?",
+        "options": [
+          "library",
+          "debugger",
+          "editor",
+          "runtime"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-tools-and-runtime.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Source editor role.",
+      "parameters": {
+        "left": "A source editor helps write and modify text; editing does not by itself execute the program.",
+        "right": "Demonstrate source editor role in a small safe example on your own computer or a written trace, explaining the observed result.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Source editor role in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Demonstrate source editor role in a small safe example on your own computer or a written trace, explaining the observed result."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-tools-and-runtime.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-tools-and-runtime.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Source editor role without reopening the explanation.",
+      "parameters": {
+        "prompt": "What tool can edit Python source without itself running the program?",
+        "options": [
+          "library",
+          "debugger",
+          "editor",
+          "runtime"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-tools-and-runtime.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-tools-and-runtime.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.absolute-tools-and-runtime.01",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.modules"
+  },
+  "prerequisites": []
+}

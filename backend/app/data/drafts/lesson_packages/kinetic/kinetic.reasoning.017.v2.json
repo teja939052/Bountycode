@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.017.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.analytical_reasoning",
+  "title": "Cause effect",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.017.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Association alone does not establish cause. Consider common causes, reverse causality and alternative explanations; a causal claim needs evidence supporting the mechanism and temporal ordering.",
+      "parameters": {
+        "concept": "Cause effect",
+        "description": "Association alone does not establish cause. Consider common causes, reverse causality and alternative explanations; a causal claim needs evidence supporting the mechanism and temporal ordering.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Ice cream sales and swimming increase on hot days. What plausible explanation accounts for both?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cause effect.",
+      "parameters": {
+        "prompt": "Ice cream sales and swimming increase on hot days. What plausible explanation accounts for both?",
+        "options": [
+          "Ice cream forces everyone to swim",
+          "Hot weather is a common cause",
+          "Swimming always causes ice cream sales",
+          "Both trends prove a random event"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.017.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Cause effect.",
+      "parameters": {
+        "prompt": "Ice cream sales and swimming increase on hot days. What plausible explanation accounts for both?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.017.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cause effect.",
+      "parameters": {
+        "prompt": "A new study method is introduced before scores rise. Does timing alone prove it caused the rise?",
+        "options": [
+          "Yes, always",
+          "Only if scores are integers",
+          "No, other changes could explain it",
+          "No study methods affect scores"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.017.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cause effect.",
+      "parameters": {
+        "left": "Association alone does not establish cause. Consider common causes, reverse causality and alternative explanations; a causal claim needs evidence supporting the mechanism and temporal ordering.",
+        "right": "Distinguish correlation, plausible mechanism and causal evidence in an everyday claim.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Cause effect in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Distinguish correlation, plausible mechanism and causal evidence in an everyday claim."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.017.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.017.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cause effect without reopening the explanation.",
+      "parameters": {
+        "prompt": "A new study method is introduced before scores rise. Does timing alone prove it caused the rise?",
+        "options": [
+          "Yes, always",
+          "Only if scores are integers",
+          "No, other changes could explain it",
+          "No study methods affect scores"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.017.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.017"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.017",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.analytical_reasoning"
+  },
+  "prerequisites": []
+}

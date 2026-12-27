@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.032.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.permutations_combinations",
+  "title": "Combinations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.032.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Combinations count unordered selections without replacement. C(n,r)=n!/[r!(n−r)!], dividing ordered selections by r! because each set has r! orders.",
+      "parameters": {
+        "concept": "Combinations",
+        "description": "Combinations count unordered selections without replacement. C(n,r)=n!/[r!(n−r)!], dividing ordered selections by r! because each set has r! orders.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Choose two people from six for an unordered committee. Ways?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Combinations.",
+      "parameters": {
+        "prompt": "Choose two people from six for an unordered committee. Ways?",
+        "options": [
+          "15",
+          "30",
+          "12",
+          "36"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.032.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Combinations.",
+      "parameters": {
+        "prompt": "Choose two people from six for an unordered committee. Ways?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.032.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Combinations.",
+      "parameters": {
+        "prompt": "Choose three people from five. Ways?",
+        "options": [
+          "15",
+          "10",
+          "20",
+          "60"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.032.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Combinations.",
+      "parameters": {
+        "left": "Combinations count unordered selections without replacement. C(n,r)=n!/[r!(n−r)!], dividing ordered selections by r! because each set has r! orders.",
+        "right": "Contrast role assignment with committee selection for the same population.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Combinations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Contrast role assignment with committee selection for the same population."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.032.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    },
+    {
+      "id": "kinetic.quant.032.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Combinations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Choose three people from five. Ways?",
+        "options": [
+          "15",
+          "10",
+          "20",
+          "60"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.032.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.032"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.032",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.permutations_combinations"
+  },
+  "prerequisites": []
+}

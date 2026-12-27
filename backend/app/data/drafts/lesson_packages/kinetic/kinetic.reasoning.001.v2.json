@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.001.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.series",
+  "title": "Number series",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.001.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Look for consistent changes before attempting complicated rules. Differences, ratios and alternating subsequences are useful tests. A short sequence admits many mathematical continuations; choose the simplest pattern supported by the question.",
+      "parameters": {
+        "concept": "Number series",
+        "description": "Look for consistent changes before attempting complicated rules. Differences, ratios and alternating subsequences are useful tests. A short sequence admits many mathematical continuations; choose the simplest pattern supported by the question.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "3, 7, 13, 21, 31, ?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Number series.",
+      "parameters": {
+        "prompt": "3, 7, 13, 21, 31, ?",
+        "options": [
+          "41",
+          "43",
+          "42",
+          "45"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.001.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Number series.",
+      "parameters": {
+        "prompt": "3, 7, 13, 21, 31, ?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.001.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Number series.",
+      "parameters": {
+        "prompt": "2, 6, 18, 54, ?",
+        "options": [
+          "108",
+          "216",
+          "162",
+          "72"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.001.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Number series.",
+      "parameters": {
+        "left": "Look for consistent changes before attempting complicated rules. Differences, ratios and alternating subsequences are useful tests. A short sequence admits many mathematical continuations; choose the simplest pattern supported by the question.",
+        "right": "Create an alternating two-rule series and explain both subsequences.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Number series in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create an alternating two-rule series and explain both subsequences."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.001.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.001.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Number series without reopening the explanation.",
+      "parameters": {
+        "prompt": "2, 6, 18, 54, ?",
+        "options": [
+          "108",
+          "216",
+          "162",
+          "72"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.001.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.001",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.series"
+  },
+  "prerequisites": []
+}

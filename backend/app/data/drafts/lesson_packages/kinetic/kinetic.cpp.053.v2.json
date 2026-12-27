@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.053.v2",
+  "content_version": 1,
+  "skill_id": "cpp.classes_objects",
+  "title": "Optional",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.053.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: optional represents a value that may be absent without reserving a sentinel within the value type.",
+      "parameters": {
+        "concept": "Optional",
+        "description": "optional represents a value that may be absent without reserving a sentinel within the value type.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\n#include <optional>\nstd::optional<int> positive(int n){if(n>0)return n;return std::nullopt;}\nint main() {\n    auto r=positive(4); std::cout<<r.value_or(-1);\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Optional.",
+      "parameters": {
+        "prompt": "What does the program in Case A print (ignore the final newline)?",
+        "options": [
+          "4",
+          "-1",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.053.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Optional.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.053.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Optional.",
+      "parameters": {
+        "prompt": "Which operation gives a fallback without requiring an engaged optional?",
+        "options": [
+          "r.value() always",
+          "r.value_or(-1)",
+          "r.reset()",
+          "*r always"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.053.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Optional.",
+      "parameters": {
+        "left": "optional represents a value that may be absent without reserving a sentinel within the value type.",
+        "right": "Return optional<int> for a search whose valid values include zero.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Optional in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return optional<int> for a search whose valid values include zero."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.053.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    },
+    {
+      "id": "kinetic.cpp.053.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Optional without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which operation gives a fallback without requiring an engaged optional?",
+        "options": [
+          "r.value() always",
+          "r.value_or(-1)",
+          "r.reset()",
+          "*r always"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.053.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.053"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cpp.053",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.classes_objects"
+  },
+  "prerequisites": []
+}

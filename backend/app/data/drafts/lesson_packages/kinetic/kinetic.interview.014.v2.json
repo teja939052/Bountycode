@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.014.v2",
+  "content_version": 1,
+  "skill_id": "cs_fundamentals.operating_systems",
+  "title": "OS interview",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.014.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: An OS interview answer should explain mechanism, purpose and a concrete trade-off. Distinguish scheduling, synchronization and memory rather than collapsing them into performance terminology.",
+      "parameters": {
+        "concept": "OS interview",
+        "description": "An OS interview answer should explain mechanism, purpose and a concrete trade-off. Distinguish scheduling, synchronization and memory rather than collapsing them into performance terminology.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Why can two threads in one process need a mutex?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for OS interview.",
+      "parameters": {
+        "prompt": "Why can two threads in one process need a mutex?",
+        "options": [
+          "Threads never share memory",
+          "A mutex increases CPU clock speed",
+          "They may access shared writable state concurrently",
+          "Every thread is a separate computer"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.014.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using OS interview.",
+      "parameters": {
+        "prompt": "Why can two threads in one process need a mutex?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.014.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in OS interview.",
+      "parameters": {
+        "prompt": "What is the difference between turnaround and waiting time for a CPU-only job?",
+        "options": [
+          "They always equal",
+          "Waiting includes time before arrival",
+          "Turnaround excludes all waiting",
+          "Turnaround includes execution; waiting excludes CPU burst time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.014.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for OS interview.",
+      "parameters": {
+        "left": "An OS interview answer should explain mechanism, purpose and a concrete trade-off. Distinguish scheduling, synchronization and memory rather than collapsing them into performance terminology.",
+        "right": "Explain a race-condition example and how a synchronization primitive addresses it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply OS interview in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain a race-condition example and how a synchronization primitive addresses it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.014.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    },
+    {
+      "id": "kinetic.interview.014.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for OS interview without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the difference between turnaround and waiting time for a CPU-only job?",
+        "options": [
+          "They always equal",
+          "Waiting includes time before arrival",
+          "Turnaround excludes all waiting",
+          "Turnaround includes execution; waiting excludes CPU burst time"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.014.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.014"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.014",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cs_fundamentals.operating_systems"
+  },
+  "prerequisites": []
+}

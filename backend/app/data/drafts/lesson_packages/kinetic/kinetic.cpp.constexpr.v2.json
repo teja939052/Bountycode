@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.constexpr.v2",
+  "content_version": 1,
+  "skill_id": "cpp.templates",
+  "title": "Use functions in constant evaluation contexts",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.constexpr.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: constexpr permits constant evaluation when inputs and operations meet the rules.",
+      "parameters": {
+        "concept": "Use functions in constant evaluation contexts",
+        "description": "constexpr permits constant evaluation when inputs and operations meet the rules.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\nconstexpr int square(int n){return n*n;}\nint main() {\n    constexpr int v=square(3);std::cout<<v;\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Use functions in constant evaluation contexts.",
+      "parameters": {
+        "prompt": "What does Case A print (ignore the final newline)?",
+        "options": [
+          "9",
+          "49",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.constexpr.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Use functions in constant evaluation contexts.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.constexpr.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Use functions in constant evaluation contexts.",
+      "parameters": {
+        "prompt": "Can square be called with an ordinary runtime int?",
+        "options": [
+          "No",
+          "Only if void",
+          "Only from template",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.constexpr.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Use functions in constant evaluation contexts.",
+      "parameters": {
+        "left": "constexpr permits constant evaluation when inputs and operations meet the rules.",
+        "right": "Use static_assert with square(4) and compare a runtime call.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Use functions in constant evaluation contexts in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use static_assert with square(4) and compare a runtime call."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.constexpr.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    },
+    {
+      "id": "kinetic.cpp.constexpr.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Use functions in constant evaluation contexts without reopening the explanation.",
+      "parameters": {
+        "prompt": "Can square be called with an ordinary runtime int?",
+        "options": [
+          "No",
+          "Only if void",
+          "Only from template",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.constexpr.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.constexpr"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cpp.constexpr",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.templates"
+  },
+  "prerequisites": []
+}

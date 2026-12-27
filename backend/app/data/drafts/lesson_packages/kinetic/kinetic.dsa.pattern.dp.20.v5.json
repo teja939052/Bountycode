@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.20.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Maximum subarray ending at an index",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Kadane's recurrence chooses whether to extend the best nonempty subarray ending just before i or start at i. Keep the maximum ending value seen so far.",
+      "parameters": {
+        "concept": "Maximum subarray ending at an index",
+        "description": "Kadane's recurrence chooses whether to extend the best nonempty subarray ending just before i or start at i. Keep the maximum ending value seen so far.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Kadane's recurrence chooses whether to extend the best nonempty subarray ending just before i or start at i. Keep the maximum ending value seen so far.",
+          "code": "a=[-3,-2,-5]\nend=best=a[0]\nfor x in a[1:]:\n    end=max(x,end+x)\n    best=max(best,end)\nprint(best)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Maximum subarray ending at an index.",
+      "parameters": {
+        "prompt": "Predict the exact output for Nonempty maximum subarray of [2,-4,3,2,-1].",
+        "options": [
+          "5",
+          "-2",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.20.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Maximum subarray ending at an index.",
+      "parameters": {
+        "prompt": "Kadane's recurrence chooses whether to extend the best nonempty subarray ending just before i or start at i. Keep the maximum ending value seen so far.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.20.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Maximum subarray ending at an index.",
+      "parameters": {
+        "prompt": "Why not initialize best to zero?",
+        "options": [
+          "Every valid subarray must have positive sum",
+          "The recurrence requires sorted input",
+          "Zero cannot be represented in DP",
+          "An all-negative input has a negative nonempty optimum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.20.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Maximum subarray ending at an index.",
+      "parameters": {
+        "left": "Kadane's recurrence chooses whether to extend the best nonempty subarray ending just before i or start at i. Keep the maximum ending value seen so far.",
+        "right": "Extend to return the chosen left and right boundaries.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Maximum subarray ending at an index in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Extend to return the chosen left and right boundaries."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.20.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.20.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Maximum subarray ending at an index without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why not initialize best to zero?",
+        "options": [
+          "Every valid subarray must have positive sum",
+          "The recurrence requires sorted input",
+          "Zero cannot be represented in DP",
+          "An all-negative input has a negative nonempty optimum"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.20.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.20"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.20",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

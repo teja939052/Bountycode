@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.debugging.06.v1",
+  "content_version": 1,
+  "skill_id": "coding.debugging",
+  "title": "Minimal failing input",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.debugging.06.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A minimal failing input removes irrelevant data while preserving the failure.",
+      "parameters": {
+        "concept": "Minimal failing input",
+        "description": "A minimal failing input removes irrelevant data while preserving the failure.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A function skips the final element. It fails for [3,5,7,9] target 9, and also [9] target 9."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Minimal failing input.",
+      "parameters": {
+        "prompt": "Which is a useful smaller failing case?",
+        "options": [
+          "[9] target 9, expected 0",
+          "[9] target 1, expected −1",
+          "[1,9,3] target 9, expected 1",
+          "[] target 9, expected −1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.06.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Minimal failing input.",
+      "parameters": {
+        "prompt": "A function skips the final element. It fails for [3,5,7,9] target 9, and also [9] target 9.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.06.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Minimal failing input.",
+      "parameters": {
+        "prompt": "What must remain true while simplifying a failing test?",
+        "options": [
+          "The result always becomes correct",
+          "Every original value remains",
+          "The array length never changes",
+          "The failure still occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.06.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Minimal failing input.",
+      "parameters": {
+        "left": "A minimal failing input removes irrelevant data while preserving the failure.",
+        "right": "Reduce a duplicate-counting failure to the smallest useful input you can find.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Minimal failing input in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Reduce a duplicate-counting failure to the smallest useful input you can find."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.06.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.debugging.06.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Minimal failing input without reopening the explanation.",
+      "parameters": {
+        "prompt": "What must remain true while simplifying a failing test?",
+        "options": [
+          "The result always becomes correct",
+          "Every original value remains",
+          "The array length never changes",
+          "The failure still occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.debugging.06.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.debugging.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.debugging.06",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.debugging"
+  },
+  "prerequisites": []
+}

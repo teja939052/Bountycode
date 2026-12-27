@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.039.v3",
+  "content_version": 1,
+  "skill_id": "networking.switching",
+  "title": "Unknown destination flooding",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.039.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A switch may flood unknown unicast within its VLAN except ingress port.",
+      "parameters": {
+        "concept": "Unknown destination flooding",
+        "description": "A switch may flood unknown unicast within its VLAN except ingress port.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "Destination MAC absent from forwarding table, frame sent on eligible ports."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Unknown destination flooding.",
+      "parameters": {
+        "prompt": "Which behavior handles unknown destination MAC?",
+        "options": [
+          "unknown-unicast flooding",
+          "MAC learning",
+          "VLAN",
+          "spanning tree"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.039.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Unknown destination flooding.",
+      "parameters": {
+        "prompt": "Destination MAC absent from forwarding table, frame sent on eligible ports.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.039.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Unknown destination flooding.",
+      "parameters": {
+        "prompt": "What forwarding action occurs before destination location is learned?",
+        "options": [
+          "MAC learning",
+          "VLAN",
+          "spanning tree",
+          "unknown-unicast flooding"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.039.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Unknown destination flooding.",
+      "parameters": {
+        "left": "A switch may flood unknown unicast within its VLAN except ingress port.",
+        "right": "Draw or trace a packet-level example of unknown destination flooding, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Unknown destination flooding in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of unknown destination flooding, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.039.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.039.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Unknown destination flooding without reopening the explanation.",
+      "parameters": {
+        "prompt": "What forwarding action occurs before destination location is learned?",
+        "options": [
+          "MAC learning",
+          "VLAN",
+          "spanning tree",
+          "unknown-unicast flooding"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.039.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.039"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.039",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.switching"
+  },
+  "prerequisites": []
+}

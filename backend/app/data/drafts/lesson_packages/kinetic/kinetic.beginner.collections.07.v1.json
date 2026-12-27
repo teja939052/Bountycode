@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.collections.07.v1",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Insert and delete conceptually",
+  "estimated_minutes": 9,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.beginner.collections.07.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Insertion into the middle of a contiguous sequence requires making room; deletion closes the gap.",
+      "parameters": {
+        "concept": "Insert and delete conceptually",
+        "description": "Insertion into the middle of a contiguous sequence requires making room; deletion closes the gap.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Insert 9 at index 1 of [3,5,7], producing [3,9,5,7]. Delete index 2, producing [3,9,7]."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Insert and delete conceptually.",
+      "parameters": {
+        "prompt": "After insertion, which index holds 5?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.07.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Insert and delete conceptually.",
+      "parameters": {
+        "prompt": "Insert 9 at index 1 of [3,5,7], producing [3,9,5,7]. Delete index 2, producing [3,9,7].",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.07.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Insert and delete conceptually.",
+      "parameters": {
+        "prompt": "Worst-case shift count for inserting at the front of n elements?",
+        "options": [
+          "n",
+          "n²",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.07.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Insert and delete conceptually.",
+      "parameters": {
+        "left": "Insertion into the middle of a contiguous sequence requires making room; deletion closes the gap.",
+        "right": "Compare inserting at the beginning and appending with spare capacity.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Insert and delete conceptually in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare inserting at the beginning and appending with spare capacity."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.07.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    },
+    {
+      "id": "kinetic.beginner.collections.07.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Insert and delete conceptually without reopening the explanation.",
+      "parameters": {
+        "prompt": "Worst-case shift count for inserting at the front of n elements?",
+        "options": [
+          "n",
+          "n²",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.collections.07.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.collections.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.collections.07",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

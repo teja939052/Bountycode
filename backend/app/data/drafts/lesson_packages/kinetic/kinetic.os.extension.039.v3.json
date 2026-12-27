@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.039.v3",
+  "content_version": 1,
+  "skill_id": "os.deadlocks",
+  "title": "Mandatory lock ordering",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.039.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Consistent global acquisition order eliminates circular wait among covered locks.",
+      "parameters": {
+        "concept": "Mandatory lock ordering",
+        "description": "Consistent global acquisition order eliminates circular wait among covered locks.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "Both tasks acquire X before Y."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Mandatory lock ordering.",
+      "parameters": {
+        "prompt": "Which strategy makes a necessary deadlock condition impossible?",
+        "options": [
+          "deadlock prevention",
+          "Banker's algorithm",
+          "deadlock detection",
+          "deadlock recovery"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.039.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Mandatory lock ordering.",
+      "parameters": {
+        "prompt": "Both tasks acquire X before Y.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.039.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Mandatory lock ordering.",
+      "parameters": {
+        "prompt": "Classify a mandatory global lock order as a deadlock strategy.",
+        "options": [
+          "Banker's algorithm",
+          "deadlock detection",
+          "deadlock recovery",
+          "deadlock prevention"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.039.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Mandatory lock ordering.",
+      "parameters": {
+        "left": "Consistent global acquisition order eliminates circular wait among covered locks.",
+        "right": "Trace a small scenario demonstrating mandatory lock ordering; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Mandatory lock ordering in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating mandatory lock ordering; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.039.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.039.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Mandatory lock ordering without reopening the explanation.",
+      "parameters": {
+        "prompt": "Classify a mandatory global lock order as a deadlock strategy.",
+        "options": [
+          "Banker's algorithm",
+          "deadlock detection",
+          "deadlock recovery",
+          "deadlock prevention"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.039.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.039"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.039",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.deadlocks"
+  },
+  "prerequisites": []
+}

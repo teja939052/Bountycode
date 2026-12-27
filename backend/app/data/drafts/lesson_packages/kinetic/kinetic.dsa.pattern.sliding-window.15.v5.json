@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.15.v5",
+  "content_version": 1,
+  "skill_id": "dsa.fixed_sliding_window",
+  "title": "Return earliest minimum-sum fixed-window position",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Maintain the rolling window sum and the best start index. Update the best only for strictly smaller sums, so equal minima retain their earliest start.",
+      "parameters": {
+        "concept": "Return earliest minimum-sum fixed-window position",
+        "description": "Maintain the rolling window sum and the best start index. Update the best only for strictly smaller sums, so equal minima retain their earliest start.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Maintain the rolling window sum and the best start index. Update the best only for strictly smaller sums, so equal minima retain their earliest start.",
+          "code": "a=[3,1,2,1,4]\nk=2\ns=sum(a[:k]);best=s;index=0\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    if s<best: best=s;index=i-k+1\nprint(index)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Return earliest minimum-sum fixed-window position.",
+      "parameters": {
+        "prompt": "Predict the exact output for Earliest minimum-sum width-2 window start in [5,2,2,5].",
+        "options": [
+          "No output",
+          "1",
+          "2",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.15.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Return earliest minimum-sum fixed-window position.",
+      "parameters": {
+        "prompt": "Maintain the rolling window sum and the best start index. Update the best only for strictly smaller sums, so equal minima retain their earliest start.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.15.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Return earliest minimum-sum fixed-window position.",
+      "parameters": {
+        "prompt": "Why update the best index only when the sum is strictly smaller?",
+        "options": [
+          "A smaller sum can never be optimal",
+          "The window sum is always increasing",
+          "Strict comparison removes the need for a window",
+          "An equal sum must keep the earlier index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.15.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Return earliest minimum-sum fixed-window position.",
+      "parameters": {
+        "left": "Maintain the rolling window sum and the best start index. Update the best only for strictly smaller sums, so equal minima retain their earliest start.",
+        "right": "Return both the start index and sum; change the tie rule to latest and adjust only the comparison.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Return earliest minimum-sum fixed-window position in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return both the start index and sum; change the tie rule to latest and adjust only the comparison."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.15.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.15.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Return earliest minimum-sum fixed-window position without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why update the best index only when the sum is strictly smaller?",
+        "options": [
+          "A smaller sum can never be optimal",
+          "The window sum is always increasing",
+          "Strict comparison removes the need for a window",
+          "An equal sum must keep the earlier index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.15.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.fixed_sliding_window"
+  },
+  "prerequisites": []
+}

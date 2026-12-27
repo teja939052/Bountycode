@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.heap.10.v3",
+  "content_version": 1,
+  "skill_id": "dsa.heap",
+  "title": "Streaming median",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference.",
+      "parameters": {
+        "concept": "Streaming median",
+        "description": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4,1,7,2]\nn=len(a)\nimport heapq\nlo=[];hi=[];out=[]\nfor x in a:\n    heapq.heappush(lo,-x);heapq.heappush(hi,-heapq.heappop(lo))\n    if len(hi)>len(lo):heapq.heappush(lo,-heapq.heappop(hi))\n    out.append(-2*lo[0] if len(lo)>len(hi) else -lo[0]+hi[0])\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Streaming median.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Repeats\".",
+        "options": [
+          "8 5 8 6",
+          "No output",
+          "4 4 4",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.10.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Streaming median.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.10.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Streaming median.",
+      "parameters": {
+        "prompt": "What must the two heaps maintain?",
+        "options": [
+          "Both heaps contain every item",
+          "Both heaps have identical roots",
+          "Every insertion goes permanently into the same heap",
+          "Size balance and lower values no greater than upper values"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.10.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Streaming median.",
+      "parameters": {
+        "left": "A running median partitions values into a lower max-heap and upper min-heap. Maintain lower size equal to upper or one larger, and all lower values <= upper values. For even size average the two roots. The fixture prints twice the median after each insertion to avoid floating rounding; C uses a sorted-prefix reference.",
+        "right": "Implement C two-heap version and compare every median with sorted-prefix oracle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Streaming median in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement C two-heap version and compare every median with sorted-prefix oracle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.10.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.heap.10.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Streaming median without reopening the explanation.",
+      "parameters": {
+        "prompt": "What must the two heaps maintain?",
+        "options": [
+          "Both heaps contain every item",
+          "Both heaps have identical roots",
+          "Every insertion goes permanently into the same heap",
+          "Size balance and lower values no greater than upper values"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.heap.10.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.heap.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.heap.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.heap"
+  },
+  "prerequisites": []
+}

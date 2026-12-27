@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.004.v2",
+  "content_version": 1,
+  "skill_id": "networking.switching",
+  "title": "MAC addresses",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.004.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A MAC address identifies a link-layer interface within the relevant network context. It is not a reliable global identity or a replacement for IP routing; addresses can be changed or randomized.",
+      "parameters": {
+        "concept": "MAC addresses",
+        "description": "A MAC address identifies a link-layer interface within the relevant network context. It is not a reliable global identity or a replacement for IP routing; addresses can be changed or randomized.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A local Ethernet switch forwards using which destination field?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for MAC addresses.",
+      "parameters": {
+        "prompt": "A local Ethernet switch forwards using which destination field?",
+        "options": [
+          "Destination MAC",
+          "Destination domain name",
+          "Application username",
+          "SQL primary key"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.004.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using MAC addresses.",
+      "parameters": {
+        "prompt": "A local Ethernet switch forwards using which destination field?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.004.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in MAC addresses.",
+      "parameters": {
+        "prompt": "Does a MAC address necessarily identify one person permanently?",
+        "options": [
+          "Yes, always",
+          "No",
+          "Only when TCP is used",
+          "Only when DNS is disabled"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.004.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for MAC addresses.",
+      "parameters": {
+        "left": "A MAC address identifies a link-layer interface within the relevant network context. It is not a reliable global identity or a replacement for IP routing; addresses can be changed or randomized.",
+        "right": "Compare source and destination MAC across a routed path.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply MAC addresses in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare source and destination MAC across a routed path."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.004.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    },
+    {
+      "id": "kinetic.cn.004.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for MAC addresses without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does a MAC address necessarily identify one person permanently?",
+        "options": [
+          "Yes, always",
+          "No",
+          "Only when TCP is used",
+          "Only when DNS is disabled"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.004.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.004",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.switching"
+  },
+  "prerequisites": []
+}

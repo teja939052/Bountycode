@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.014.v1",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Monotone boundary decisions — All false",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.014.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target.",
+      "parameters": {
+        "concept": "Monotone boundary decisions — All false",
+        "description": "Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "code": "a=[0,0,0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Monotone boundary decisions — All false.",
+      "parameters": {
+        "prompt": "Predicate [F,F,F], first true with sentinel n?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.014.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Monotone boundary decisions — All false.",
+      "parameters": {
+        "prompt": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.014.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Monotone boundary decisions — All false.",
+      "parameters": {
+        "prompt": "lo=4, hi=10, floor midpoint?",
+        "options": [
+          "7",
+          "6",
+          "8",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.014.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Monotone boundary decisions — All false.",
+      "parameters": {
+        "left": "Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Monotone boundary decisions — All false in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.014.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.014.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Monotone boundary decisions — All false without reopening the explanation.",
+      "parameters": {
+        "prompt": "lo=4, hi=10, floor midpoint?",
+        "options": [
+          "7",
+          "6",
+          "8",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.014.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.014"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.014",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.25.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Maximum non-adjacent sum with empty selection allowed",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For maximum sum of nonadjacent elements, either skip the current value or include it plus the optimum two positions back. Empty selection is permitted, so the base optimum is zero.",
+      "parameters": {
+        "concept": "Maximum non-adjacent sum with empty selection allowed",
+        "description": "For maximum sum of nonadjacent elements, either skip the current value or include it plus the optimum two positions back. Empty selection is permitted, so the base optimum is zero.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For maximum sum of nonadjacent elements, either skip the current value or include it plus the optimum two positions back. Empty selection is permitted, so the base optimum is zero.",
+          "code": "a=[2,7,9,3,1]\nolder=prev=0\nfor x in a: older,prev=prev,max(prev,older+x)\nprint(prev)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Maximum non-adjacent sum with empty selection allowed.",
+      "parameters": {
+        "prompt": "Predict the exact output for Choose nonadjacent values from [-4,-1,-3].",
+        "options": [
+          "12",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.25.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Maximum non-adjacent sum with empty selection allowed.",
+      "parameters": {
+        "prompt": "For maximum sum of nonadjacent elements, either skip the current value or include it plus the optimum two positions back. Empty selection is permitted, so the base optimum is zero.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.25.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Maximum non-adjacent sum with empty selection allowed.",
+      "parameters": {
+        "prompt": "Which earlier state is compatible with taking the current element?",
+        "options": [
+          "The optimum including the immediately previous index",
+          "The maximum single element to the right",
+          "Only the current element itself",
+          "The optimum ending before the immediately previous index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.25.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Maximum non-adjacent sum with empty selection allowed.",
+      "parameters": {
+        "left": "For maximum sum of nonadjacent elements, either skip the current value or include it plus the optimum two positions back. Empty selection is permitted, so the base optimum is zero.",
+        "right": "Modify the recurrence to require at least one selection and test all-negative input.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Maximum non-adjacent sum with empty selection allowed in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Modify the recurrence to require at least one selection and test all-negative input."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.25.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.25.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Maximum non-adjacent sum with empty selection allowed without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which earlier state is compatible with taking the current element?",
+        "options": [
+          "The optimum including the immediately previous index",
+          "The maximum single element to the right",
+          "Only the current element itself",
+          "The optimum ending before the immediately previous index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.25.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.25"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.25",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

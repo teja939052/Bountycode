@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.052.v1",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Stable ordering decisions — Equal keys",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.052.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A stable sort preserves the original relative order of records with equal keys. Stability matters when previous ordering conveys secondary information.",
+      "parameters": {
+        "concept": "Stable ordering decisions — Equal keys",
+        "description": "A stable sort preserves the original relative order of records with equal keys. Stability matters when previous ordering conveys secondary information.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Stable-sort records by key and output original record IDs 1..n concatenated for these tiny examples.",
+          "code": "keys=[2,1,2]\nrecords=sorted(enumerate(keys,1),key=lambda p:p[1])\nres=0\nfor i,_ in records: res=res*10+i\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Stable ordering decisions — Equal keys.",
+      "parameters": {
+        "prompt": "Input (2,A),(1,B),(2,C): stable ascending order?",
+        "options": [
+          "B,C,A",
+          "A,C,B",
+          "B,A,C",
+          "A,B,C"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.052.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Stable ordering decisions — Equal keys.",
+      "parameters": {
+        "prompt": "Stable-sort records by key and output original record IDs 1..n concatenated for these tiny examples.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.052.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Stable ordering decisions — Equal keys.",
+      "parameters": {
+        "prompt": "Sort by score stably after sorting names: equal-score records keep what?",
+        "options": [
+          "Reverse names",
+          "Descending score order within the tie",
+          "Random order",
+          "Name order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.052.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Stable ordering decisions — Equal keys.",
+      "parameters": {
+        "left": "A stable sort preserves the original relative order of records with equal keys. Stability matters when previous ordering conveys secondary information.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Stable ordering decisions — Equal keys in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.052.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.052.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Stable ordering decisions — Equal keys without reopening the explanation.",
+      "parameters": {
+        "prompt": "Sort by score stably after sorting names: equal-score records keep what?",
+        "options": [
+          "Reverse names",
+          "Descending score order within the tie",
+          "Random order",
+          "Name order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.052.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.052"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.052",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

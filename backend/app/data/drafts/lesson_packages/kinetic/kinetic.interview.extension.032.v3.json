@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.extension.032.v3",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.failure_stories",
+  "title": "Own an implementation mistake",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.extension.032.v3.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Explain actual mistake, impact, correction and prevention without shifting blame.",
+      "parameters": {
+        "concept": "Own an implementation mistake",
+        "description": "Explain actual mistake, impact, correction and prevention without shifting blame.",
+        "worked_example": {
+          "title": "Analyze an interview response",
+          "problem": "Forgot edge case, added regression test and informed reviewer."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Own an implementation mistake.",
+      "parameters": {
+        "prompt": "Your change caused failed build. Best interview explanation?",
+        "options": [
+          "Raise risk before deadline",
+          "Identify failed assumption",
+          "State evidence and unknowns",
+          "Acknowledge impact and prevention"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.032.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Own an implementation mistake.",
+      "parameters": {
+        "prompt": "Forgot edge case, added regression test and informed reviewer.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.032.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Own an implementation mistake.",
+      "parameters": {
+        "prompt": "You omitted an important validation rule. How describe responsibility?",
+        "options": [
+          "Identify failed assumption",
+          "State evidence and unknowns",
+          "Acknowledge impact and prevention",
+          "Raise risk before deadline"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.032.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Own an implementation mistake.",
+      "parameters": {
+        "left": "Explain actual mistake, impact, correction and prevention without shifting blame.",
+        "right": "Give a 60–90 second spoken or written response demonstrating own an implementation mistake. Use a real example or label it hypothetical; distinguish your action, evidence and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Own an implementation mistake in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Give a 60–90 second spoken or written response demonstrating own an implementation mistake. Use a real example or label it hypothetical; distinguish your action, evidence and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.032.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.032.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Own an implementation mistake without reopening the explanation.",
+      "parameters": {
+        "prompt": "You omitted an important validation rule. How describe responsibility?",
+        "options": [
+          "Identify failed assumption",
+          "State evidence and unknowns",
+          "Acknowledge impact and prevention",
+          "Raise risk before deadline"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.032.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.032"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.interview.032",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.failure_stories"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.047.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.percentage_fundamentals",
+  "title": "Reverse a percentage increase",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.047.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If the final amount is original×(1+p/100), divide by that factor to recover the original.",
+      "parameters": {
+        "concept": "Reverse a percentage increase",
+        "description": "If the final amount is original×(1+p/100), divide by that factor to recover the original.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "After a 25% increase the amount is 150. What was the original?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Reverse a percentage increase.",
+      "parameters": {
+        "prompt": "After a 20% increase the amount is 240. What was the original?",
+        "options": [
+          "201",
+          "199",
+          "400",
+          "200"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.047.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Reverse a percentage increase.",
+      "parameters": {
+        "prompt": "After a 25% increase the amount is 150. What was the original?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.047.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Reverse a percentage increase.",
+      "parameters": {
+        "prompt": "After a 10% increase the amount is 330. What was the original?",
+        "options": [
+          "299",
+          "600",
+          "300",
+          "301"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.047.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Reverse a percentage increase.",
+      "parameters": {
+        "left": "If the final amount is original×(1+p/100), divide by that factor to recover the original.",
+        "right": "Derive the reverse formula for a decrease.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Reverse a percentage increase in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive the reverse formula for a decrease."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.047.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.047.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Reverse a percentage increase without reopening the explanation.",
+      "parameters": {
+        "prompt": "After a 10% increase the amount is 330. What was the original?",
+        "options": [
+          "299",
+          "600",
+          "300",
+          "301"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.047.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.047"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.047",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.percentage_fundamentals"
+  },
+  "prerequisites": []
+}

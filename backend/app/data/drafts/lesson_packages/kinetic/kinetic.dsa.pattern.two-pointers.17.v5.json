@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Intersect sorted multisets with duplicate multiplicity",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Compare sorted multiset heads. Advance the smaller head; on equality emit one copy and advance both. Matching copies are limited by the smaller multiplicity.",
+      "parameters": {
+        "concept": "Intersect sorted multisets with duplicate multiplicity",
+        "description": "Compare sorted multiset heads. Advance the smaller head; on equality emit one copy and advance both. Matching copies are limited by the smaller multiplicity.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Compare sorted multiset heads. Advance the smaller head; on equality emit one copy and advance both. Matching copies are limited by the smaller multiplicity.",
+          "code": "a=[1,2,2,4]\nb=[2,2,3]\ni=j=0\nout=[]\nwhile i<len(a) and j<len(b):\n    if a[i]==b[j]: out.append(a[i]);i+=1;j+=1\n    elif a[i]<b[j]: i+=1\n    else: j+=1\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Intersect sorted multisets with duplicate multiplicity.",
+      "parameters": {
+        "prompt": "Predict the exact output for Intersect multisets [1,1,3] and [1,2,3,3].",
+        "options": [
+          "2 2",
+          "No output",
+          "An error occurs",
+          "1 3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Intersect sorted multisets with duplicate multiplicity.",
+      "parameters": {
+        "prompt": "Compare sorted multiset heads. Advance the smaller head; on equality emit one copy and advance both. Matching copies are limited by the smaller multiplicity.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Intersect sorted multisets with duplicate multiplicity.",
+      "parameters": {
+        "prompt": "How many copies of x appear in the intersection?",
+        "options": [
+          "The maximum of its two multiplicities",
+          "Their product",
+          "Exactly one even when both contain duplicates",
+          "The minimum of its two multiplicities"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Intersect sorted multisets with duplicate multiplicity.",
+      "parameters": {
+        "left": "Compare sorted multiset heads. Advance the smaller head; on equality emit one copy and advance both. Matching copies are limited by the smaller multiplicity.",
+        "right": "Change the algorithm to compute distinct set intersection without duplicate results.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Intersect sorted multisets with duplicate multiplicity in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change the algorithm to compute distinct set intersection without duplicate results."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Intersect sorted multisets with duplicate multiplicity without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many copies of x appear in the intersection?",
+        "options": [
+          "The maximum of its two multiplicities",
+          "Their product",
+          "Exactly one even when both contain duplicates",
+          "The minimum of its two multiplicities"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

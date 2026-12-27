@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.005.v2",
+  "content_version": 1,
+  "skill_id": "sql.order_by_sorting",
+  "title": "ORDER BY",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: ORDER BY specifies result ordering, with ASC or DESC per expression. If ties need reproducible ordering, add a unique tie-breaker. Without ORDER BY, no presentation order is guaranteed.",
+      "parameters": {
+        "concept": "ORDER BY",
+        "description": "ORDER BY specifies result ordering, with ASC or DESC per expression. If ties need reproducible ordering, add a unique tie-breaker. Without ORDER BY, no presentation order is guaranteed.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Scores 20,90,50 ordered by score DESC. First score?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for ORDER BY.",
+      "parameters": {
+        "prompt": "Scores 20,90,50 ordered by score DESC. First score?",
+        "options": [
+          "20",
+          "90",
+          "50",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using ORDER BY.",
+      "parameters": {
+        "prompt": "Scores 20,90,50 ordered by score DESC. First score?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in ORDER BY.",
+      "parameters": {
+        "prompt": "Which ordering breaks equal scores by ascending id?",
+        "options": [
+          "ORDER BY id ASC, score DESC",
+          "ORDER BY score ASC, id DESC",
+          "ORDER BY score DESC, id ASC",
+          "GROUP BY score,id"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for ORDER BY.",
+      "parameters": {
+        "left": "ORDER BY specifies result ordering, with ASC or DESC per expression. If ties need reproducible ordering, add a unique tie-breaker. Without ORDER BY, no presentation order is guaranteed.",
+        "right": "Write an ordering for a leaderboard with stable tie behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply ORDER BY in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write an ordering for a leaderboard with stable tie behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    },
+    {
+      "id": "kinetic.sql.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for ORDER BY without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which ordering breaks equal scores by ascending id?",
+        "options": [
+          "ORDER BY id ASC, score DESC",
+          "ORDER BY score ASC, id DESC",
+          "ORDER BY score DESC, id ASC",
+          "GROUP BY score,id"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.sql.005",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.order_by_sorting"
+  },
+  "prerequisites": []
+}

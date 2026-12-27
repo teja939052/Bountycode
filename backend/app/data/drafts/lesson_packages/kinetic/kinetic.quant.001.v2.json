@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.001.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.number_systems",
+  "title": "Number systems",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.001.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Place value expresses a number as digits weighted by powers of the base. In decimal, the units weight is 1 and the hundreds weight is 100. Remainders isolate the last digit.",
+      "parameters": {
+        "concept": "Number systems",
+        "description": "Place value expresses a number as digits weighted by powers of the base. In decimal, the units weight is 1 and the hundreds weight is 100. Remainders isolate the last digit.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "What is the value contributed by the digit 7 in 5724?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Number systems.",
+      "parameters": {
+        "prompt": "What is the value contributed by the digit 7 in 5724?",
+        "options": [
+          "70",
+          "700",
+          "7",
+          "7000"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.001.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Number systems.",
+      "parameters": {
+        "prompt": "What is the value contributed by the digit 7 in 5724?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.001.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Number systems.",
+      "parameters": {
+        "prompt": "What is the tens digit of 4836?",
+        "options": [
+          "8",
+          "6",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.001.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Number systems.",
+      "parameters": {
+        "left": "Place value expresses a number as digits weighted by powers of the base. In decimal, the units weight is 1 and the hundreds weight is 100. Remainders isolate the last digit.",
+        "right": "Find the digit sum and reverse a five-digit integer without converting to text.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Number systems in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Find the digit sum and reverse a five-digit integer without converting to text."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.001.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    },
+    {
+      "id": "kinetic.quant.001.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Number systems without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the tens digit of 4836?",
+        "options": [
+          "8",
+          "6",
+          "3",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.001.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.001"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.001",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.number_systems"
+  },
+  "prerequisites": []
+}

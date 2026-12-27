@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.003.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.git_version_control",
+  "title": "Commits",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A commit records a repository snapshot and metadata, usually with one or more parents. Staging selects the snapshot contents; committing does not automatically publish it to a remote.",
+      "parameters": {
+        "concept": "Commits",
+        "description": "A commit records a repository snapshot and metadata, usually with one or more parents. Staging selects the snapshot contents; committing does not automatically publish it to a remote.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A staged edit is committed locally. Is it automatically pushed?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Commits.",
+      "parameters": {
+        "prompt": "A staged edit is committed locally. Is it automatically pushed?",
+        "options": [
+          "Yes, always",
+          "Only when a file is new",
+          "Only when HEAD is detached",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Commits.",
+      "parameters": {
+        "prompt": "A staged edit is committed locally. Is it automatically pushed?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Commits.",
+      "parameters": {
+        "prompt": "Which command ordinarily creates a commit from staged changes?",
+        "options": [
+          "git commit",
+          "git fetch",
+          "git status",
+          "git branch"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Commits.",
+      "parameters": {
+        "left": "A commit records a repository snapshot and metadata, usually with one or more parents. Staging selects the snapshot contents; committing does not automatically publish it to a remote.",
+        "right": "Create two small commits with descriptive messages and inspect their parent relationship.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Commits in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create two small commits with descriptive messages and inspect their parent relationship."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    },
+    {
+      "id": "kinetic.git_se.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Commits without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which command ordinarily creates a commit from staged changes?",
+        "options": [
+          "git commit",
+          "git fetch",
+          "git status",
+          "git branch"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.003",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.git_version_control"
+  },
+  "prerequisites": []
+}

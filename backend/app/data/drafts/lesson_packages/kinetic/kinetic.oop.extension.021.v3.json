@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.extension.021.v3",
+  "content_version": 1,
+  "skill_id": "coding.encapsulation",
+  "title": "Avoid leaking mutable representation",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.extension.021.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference.",
+      "parameters": {
+        "concept": "Avoid leaking mutable representation",
+        "description": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference.",
+        "worked_example": {
+          "title": "Trace the object design",
+          "problem": "Getter returns a new list rather than internal list."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Avoid leaking mutable representation.",
+      "parameters": {
+        "prompt": "Which technique prevents a caller modifying internal list via getter?",
+        "options": [
+          "read-only accessor",
+          "domain method",
+          "defensive copy",
+          "validation guard"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.021.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Avoid leaking mutable representation.",
+      "parameters": {
+        "prompt": "Getter returns a new list rather than internal list.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.021.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Avoid leaking mutable representation.",
+      "parameters": {
+        "prompt": "What can isolate mutable constructor input from subsequent caller changes?",
+        "options": [
+          "domain method",
+          "defensive copy",
+          "validation guard",
+          "read-only accessor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.021.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Avoid leaking mutable representation.",
+      "parameters": {
+        "left": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference.",
+        "right": "Implement a small class or object collaboration demonstrating avoid leaking mutable representation in a supported language, test one edge case, and explain the design tradeoff.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Avoid leaking mutable representation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a small class or object collaboration demonstrating avoid leaking mutable representation in a supported language, test one edge case, and explain the design tradeoff."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.021.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.021.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Avoid leaking mutable representation without reopening the explanation.",
+      "parameters": {
+        "prompt": "What can isolate mutable constructor input from subsequent caller changes?",
+        "options": [
+          "domain method",
+          "defensive copy",
+          "validation guard",
+          "read-only accessor"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.021.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.021",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.encapsulation"
+  },
+  "prerequisites": []
+}

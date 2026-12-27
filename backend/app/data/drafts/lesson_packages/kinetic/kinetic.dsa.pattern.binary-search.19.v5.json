@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.19.v5",
+  "content_version": 1,
+  "skill_id": "dsa.binary_search",
+  "title": "Find minimum capacity for contiguous package shipping",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a capacity C, greedily pack consecutive positive package weights until the next package would exceed C, then begin a new day. Required days never increase as capacity increases; binary-search the smallest capacity feasible within D days.",
+      "parameters": {
+        "concept": "Find minimum capacity for contiguous package shipping",
+        "description": "For a capacity C, greedily pack consecutive positive package weights until the next package would exceed C, then begin a new day. Required days never increase as capacity increases; binary-search the smallest capacity feasible within D days.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For a capacity C, greedily pack consecutive positive package weights until the next package would exceed C, then begin a new day. Required days never increase as capacity increases; binary-search the smallest capacity feasible within D days.",
+          "code": "a=[1,2,3,4,5]\nd=3\nlo,hi=max(a),sum(a)\nwhile lo<hi:\n    m=lo+(hi-lo)//2\n    days,load=1,0\n    for x in a:\n        if load+x>m: days+=1;load=0\n        load+=x\n    if days<=d: hi=m\n    else: lo=m+1\nprint(lo)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Find minimum capacity for contiguous package shipping.",
+      "parameters": {
+        "prompt": "Predict the exact output for Ship ordered packages [3,2,2,4,1,4] within 3 days.",
+        "options": [
+          "No output",
+          "6",
+          "7",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.19.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Find minimum capacity for contiguous package shipping.",
+      "parameters": {
+        "prompt": "For a capacity C, greedily pack consecutive positive package weights until the next package would exceed C, then begin a new day. Required days never increase as capacity increases; binary-search the smallest capacity feasible within D days.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.19.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Find minimum capacity for contiguous package shipping.",
+      "parameters": {
+        "prompt": "Why is max(weight) a valid lower bound?",
+        "options": [
+          "It is always the exact optimum",
+          "The total weight cannot exceed the heaviest weight",
+          "Packages may be split across days",
+          "Every individual package must fit in one day"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.19.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Find minimum capacity for contiguous package shipping.",
+      "parameters": {
+        "left": "For a capacity C, greedily pack consecutive positive package weights until the next package would exceed C, then begin a new day. Required days never increase as capacity increases; binary-search the smallest capacity feasible within D days.",
+        "right": "Compare the binary-search result with exhaustive capacity testing for small arrays.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Find minimum capacity for contiguous package shipping in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare the binary-search result with exhaustive capacity testing for small arrays."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.19.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.19.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Find minimum capacity for contiguous package shipping without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is max(weight) a valid lower bound?",
+        "options": [
+          "It is always the exact optimum",
+          "The total weight cannot exceed the heaviest weight",
+          "Packages may be split across days",
+          "Every individual package must fit in one day"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.19.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.19"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.19",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.binary_search"
+  },
+  "prerequisites": []
+}

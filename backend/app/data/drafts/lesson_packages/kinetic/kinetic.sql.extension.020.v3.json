@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.020.v3",
+  "content_version": 1,
+  "skill_id": "sql.where_filtering",
+  "title": "Pattern wildcard predicate",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.020.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Percent matches zero or more characters, underscore one arbitrary character.",
+      "parameters": {
+        "concept": "Pattern wildcard predicate",
+        "description": "Percent matches zero or more characters, underscore one arbitrary character.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "name LIKE 'A%' matches A and Anu."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pattern wildcard predicate.",
+      "parameters": {
+        "prompt": "Find names beginning with A using a wildcard. Which SQL construct or behavior fits?",
+        "options": [
+          "BETWEEN",
+          "IN",
+          "IS NULL",
+          "LIKE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.020.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Pattern wildcard predicate.",
+      "parameters": {
+        "prompt": "name LIKE 'A%' matches A and Anu.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.020.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pattern wildcard predicate.",
+      "parameters": {
+        "prompt": "Match A, one arbitrary character, then Z. Which SQL construct or behavior fits?",
+        "options": [
+          "IN",
+          "IS NULL",
+          "LIKE",
+          "BETWEEN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.020.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pattern wildcard predicate.",
+      "parameters": {
+        "left": "Percent matches zero or more characters, underscore one arbitrary character.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating pattern wildcard predicate, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Pattern wildcard predicate in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating pattern wildcard predicate, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.020.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.020.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pattern wildcard predicate without reopening the explanation.",
+      "parameters": {
+        "prompt": "Match A, one arbitrary character, then Z. Which SQL construct or behavior fits?",
+        "options": [
+          "IN",
+          "IS NULL",
+          "LIKE",
+          "BETWEEN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.020.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.020"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.020",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.where_filtering"
+  },
+  "prerequisites": []
+}

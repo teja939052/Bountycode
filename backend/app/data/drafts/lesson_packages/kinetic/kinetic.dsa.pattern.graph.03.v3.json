@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.03.v3",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Directed versus undirected",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge.",
+      "parameters": {
+        "concept": "Directed versus undirected",
+        "description": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1]\nn=len(a)\ng=[[0]*4 for _ in range(4)];g[a[0]][a[1]]=1\nif 0==1:g[a[1]][a[0]]=1\nprint(g[1][0])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Directed versus undirected.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Undirected\".",
+        "options": [
+          "0",
+          "No output",
+          "An error occurs",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.03.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Directed versus undirected.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.03.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Directed versus undirected.",
+      "parameters": {
+        "prompt": "Does directed u→v guarantee v→u?",
+        "options": [
+          "No",
+          "Yes always",
+          "Only if u<v",
+          "Only if graph has no cycles"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.03.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Directed versus undirected.",
+      "parameters": {
+        "left": "A directed edge u→v does not imply v→u. An undirected edge is represented by both directions in adjacency storage. Compare reverse adjacency after adding the same edge.",
+        "right": "Represent a one-way road network and compare with two-way roads.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Directed versus undirected in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Represent a one-way road network and compare with two-way roads."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.03.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.03.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Directed versus undirected without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does directed u→v guarantee v→u?",
+        "options": [
+          "No",
+          "Yes always",
+          "Only if u<v",
+          "Only if graph has no cycles"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.03.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.03",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

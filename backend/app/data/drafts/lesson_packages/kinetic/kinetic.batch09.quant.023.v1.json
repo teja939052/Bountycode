@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.quant.023.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.prime_factorization",
+  "title": "Prime powers and divisors — GCD powers",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.quant.023.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+      "parameters": {
+        "concept": "Prime powers and divisors — GCD powers",
+        "description": "Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+        "worked_example": {
+          "title": "GCD powers",
+          "problem": "GCD of 2³×3 and 2×3²?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Prime powers and divisors — GCD powers.",
+      "parameters": {
+        "prompt": "GCD of 2³×3 and 2×3²?",
+        "options": [
+          "24",
+          "72",
+          "12",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.023.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Prime powers and divisors — GCD powers.",
+      "parameters": {
+        "prompt": "GCD of 2³×3 and 2×3²?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.023.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Prime powers and divisors — GCD powers.",
+      "parameters": {
+        "prompt": "LCM of 12 and 18?",
+        "options": [
+          "72",
+          "6",
+          "216",
+          "36"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.023.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Prime powers and divisors — GCD powers.",
+      "parameters": {
+        "left": "Unique prime factorization supports divisor counting, divisibility checks and least common multiples. A number p^a q^b has (a+1)(b+1) positive divisors.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Prime powers and divisors — GCD powers in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.023.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.023.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Prime powers and divisors — GCD powers without reopening the explanation.",
+      "parameters": {
+        "prompt": "LCM of 12 and 18?",
+        "options": [
+          "72",
+          "6",
+          "216",
+          "36"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.023.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.023"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.quant.023",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.prime_factorization"
+  },
+  "prerequisites": []
+}

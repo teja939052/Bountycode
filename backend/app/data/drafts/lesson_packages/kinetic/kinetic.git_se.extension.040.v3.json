@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.extension.040.v3",
+  "content_version": 1,
+  "skill_id": "software_engineering.testing_e2e",
+  "title": "Unreliable test diagnosis",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.extension.040.v3.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment.",
+      "parameters": {
+        "concept": "Unreliable test diagnosis",
+        "description": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment.",
+        "worked_example": {
+          "title": "Trace the engineering workflow",
+          "problem": "A fixed sleep occasionally expires before server responds."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Unreliable test diagnosis.",
+      "parameters": {
+        "prompt": "What is a test with inconsistent outcomes on same code called?",
+        "options": [
+          "end-to-end test",
+          "smoke test",
+          "regression test",
+          "flaky test"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.040.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Unreliable test diagnosis.",
+      "parameters": {
+        "prompt": "A fixed sleep occasionally expires before server responds.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.040.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Unreliable test diagnosis.",
+      "parameters": {
+        "prompt": "Which test problem indicates nondeterminism rather than reliable defect evidence?",
+        "options": [
+          "smoke test",
+          "regression test",
+          "flaky test",
+          "end-to-end test"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.040.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Unreliable test diagnosis.",
+      "parameters": {
+        "left": "A flaky test passes or fails nondeterministically without intended code changes; investigate timing, state and environment.",
+        "right": "Use a disposable local project to demonstrate unreliable test diagnosis and describe the evidence that confirms the expected behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Unreliable test diagnosis in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a disposable local project to demonstrate unreliable test diagnosis and describe the evidence that confirms the expected behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.040.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.040.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Unreliable test diagnosis without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which test problem indicates nondeterminism rather than reliable defect evidence?",
+        "options": [
+          "smoke test",
+          "regression test",
+          "flaky test",
+          "end-to-end test"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.040.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.040"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.git_se.040",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.testing_e2e"
+  },
+  "prerequisites": []
+}

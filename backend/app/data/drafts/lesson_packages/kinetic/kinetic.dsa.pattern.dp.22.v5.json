@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.22.v5",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "Minimum cost to reach the last step",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For this task start at index 0, pay each visited step's cost, and move one or two positions. The cheapest path to i extends the cheaper of i-1 and i-2.",
+      "parameters": {
+        "concept": "Minimum cost to reach the last step",
+        "description": "For this task start at index 0, pay each visited step's cost, and move one or two positions. The cheapest path to i extends the cheaper of i-1 and i-2.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For this task start at index 0, pay each visited step's cost, and move one or two positions. The cheapest path to i extends the cheaper of i-1 and i-2.",
+          "code": "a=[3,10,2,4]\ndp=[a[0],a[0]+a[1]]\nfor i in range(2,len(a)): dp.append(a[i]+min(dp[i-1],dp[i-2]))\nprint(dp[-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Minimum cost to reach the last step.",
+      "parameters": {
+        "prompt": "Predict the exact output for Step costs [5,1,9,1,2], fixed start 0 and fixed last step.",
+        "options": [
+          "An error occurs",
+          "10",
+          "9",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.22.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Minimum cost to reach the last step.",
+      "parameters": {
+        "prompt": "For this task start at index 0, pay each visited step's cost, and move one or two positions. The cheapest path to i extends the cheaper of i-1 and i-2.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.22.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Minimum cost to reach the last step.",
+      "parameters": {
+        "prompt": "Why is dp[1] equal to cost[0]+cost[1] under this contract?",
+        "options": [
+          "Index 1 is always free",
+          "It must be reached from index 2",
+          "Both starting positions are free",
+          "Index 1 can only be reached from the required starting index 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.22.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Minimum cost to reach the last step.",
+      "parameters": {
+        "left": "For this task start at index 0, pay each visited step's cost, and move one or two positions. The cheapest path to i extends the cheaper of i-1 and i-2.",
+        "right": "Change the contract so a learner may start at index 0 or index 1; revise only the base cases.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Minimum cost to reach the last step in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change the contract so a learner may start at index 0 or index 1; revise only the base cases."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.22.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.22.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Minimum cost to reach the last step without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is dp[1] equal to cost[0]+cost[1] under this contract?",
+        "options": [
+          "Index 1 is always free",
+          "It must be reached from index 2",
+          "Both starting positions are free",
+          "Index 1 can only be reached from the required starting index 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.22.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.22"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.22",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

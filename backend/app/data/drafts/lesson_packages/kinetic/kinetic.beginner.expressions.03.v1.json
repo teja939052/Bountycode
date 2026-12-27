@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.expressions.03.v1",
+  "content_version": 1,
+  "skill_id": "coding.expressions",
+  "title": "Parentheses",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.expressions.03.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Parentheses mark a subexpression as a unit.",
+      "parameters": {
+        "concept": "Parentheses",
+        "description": "Parentheses mark a subexpression as a unit.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "An average of 10 and 20 is (10+20)/2 = 15. Without parentheses, 10+20/2 evaluates to 20."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Parentheses.",
+      "parameters": {
+        "prompt": "Which expression computes the average of a and b?",
+        "options": [
+          "a*b/2",
+          "a+b/2",
+          "(a+b)/2",
+          "a/(b+2)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.03.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Parentheses.",
+      "parameters": {
+        "prompt": "An average of 10 and 20 is (10+20)/2 = 15. Without parentheses, 10+20/2 evaluates to 20.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.03.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Parentheses.",
+      "parameters": {
+        "prompt": "Evaluate 3*(2+4) using integer arithmetic.",
+        "options": [
+          "10",
+          "18",
+          "14",
+          "24"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.03.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Parentheses.",
+      "parameters": {
+        "left": "Parentheses mark a subexpression as a unit.",
+        "right": "Explain how to use parentheses for the average of three scores.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Parentheses in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain how to use parentheses for the average of three scores."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.03.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.03.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Parentheses without reopening the explanation.",
+      "parameters": {
+        "prompt": "Evaluate 3*(2+4) using integer arithmetic.",
+        "options": [
+          "10",
+          "18",
+          "14",
+          "24"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.03.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.03"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.expressions.03",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.expressions"
+  },
+  "prerequisites": []
+}

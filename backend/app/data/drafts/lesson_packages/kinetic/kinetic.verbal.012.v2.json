@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.012.v2",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Cloze tests",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.012.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A cloze item combines grammar, context and discourse. Read the whole sentence, identify the missing word's role, then select an option that fits meaning and form.",
+      "parameters": {
+        "concept": "Cloze tests",
+        "description": "A cloze item combines grammar, context and discourse. Read the whole sentence, identify the missing word's role, then select an option that fits meaning and form.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "The server was overloaded; ___, response times increased."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cloze tests.",
+      "parameters": {
+        "prompt": "The server was overloaded; ___, response times increased.",
+        "options": [
+          "therefore",
+          "although",
+          "unless",
+          "instead"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.012.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Cloze tests.",
+      "parameters": {
+        "prompt": "The server was overloaded; ___, response times increased.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.012.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cloze tests.",
+      "parameters": {
+        "prompt": "The test was difficult; ___, most students passed.",
+        "options": [
+          "because",
+          "however",
+          "therefore",
+          "unless"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.012.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cloze tests.",
+      "parameters": {
+        "left": "A cloze item combines grammar, context and discourse. Read the whole sentence, identify the missing word's role, then select an option that fits meaning and form.",
+        "right": "Write a short paragraph with three blanks for logical connectors.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Cloze tests in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a short paragraph with three blanks for logical connectors."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.012.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    },
+    {
+      "id": "kinetic.verbal.012.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cloze tests without reopening the explanation.",
+      "parameters": {
+        "prompt": "The test was difficult; ___, most students passed.",
+        "options": [
+          "because",
+          "however",
+          "therefore",
+          "unless"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.012.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.012"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.012",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

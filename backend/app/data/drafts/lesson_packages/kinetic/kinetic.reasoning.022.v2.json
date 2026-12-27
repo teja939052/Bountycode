@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.022.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.visual_reasoning",
+  "title": "Cubes",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.022.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A painted cube cut into n×n×n equal cubes has 8 corner cubes with three painted faces for n≥2. Edge interiors have two painted faces; face interiors have one; internal cubes have none.",
+      "parameters": {
+        "concept": "Cubes",
+        "description": "A painted cube cut into n×n×n equal cubes has 8 corner cubes with three painted faces for n≥2. Edge interiors have two painted faces; face interiors have one; internal cubes have none.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A 3×3×3 cube is painted on all outer faces before cutting. How many small cubes have exactly three painted faces?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cubes.",
+      "parameters": {
+        "prompt": "A 3×3×3 cube is painted on all outer faces before cutting. How many small cubes have exactly three painted faces?",
+        "options": [
+          "6",
+          "12",
+          "8",
+          "27"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.022.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Cubes.",
+      "parameters": {
+        "prompt": "A 3×3×3 cube is painted on all outer faces before cutting. How many small cubes have exactly three painted faces?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.022.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cubes.",
+      "parameters": {
+        "prompt": "In the same cube, how many cubes have no painted faces?",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.022.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cubes.",
+      "parameters": {
+        "left": "A painted cube cut into n×n×n equal cubes has 8 corner cubes with three painted faces for n≥2. Edge interiors have two painted faces; face interiors have one; internal cubes have none.",
+        "right": "Derive each face-count category for a 4×4×4 cut.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Cubes in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Derive each face-count category for a 4×4×4 cut."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.022.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.022.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cubes without reopening the explanation.",
+      "parameters": {
+        "prompt": "In the same cube, how many cubes have no painted faces?",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.022.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.022"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.022",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.visual_reasoning"
+  },
+  "prerequisites": []
+}

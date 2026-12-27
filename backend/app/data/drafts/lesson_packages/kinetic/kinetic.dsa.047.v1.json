@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.047.v1",
+  "content_version": 1,
+  "skill_id": "dsa.topological_sort",
+  "title": "Topological sort",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.047.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A directed prerequisite edge u→v says u must occur first.",
+      "parameters": {
+        "concept": "Topological sort",
+        "description": "A directed prerequisite edge u→v says u must occur first.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Edges A→C, B→C, C→D. Initial indegrees A=0 B=0 C=2 D=1."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Topological sort.",
+      "parameters": {
+        "prompt": "Which vertex must occur after both A and B?",
+        "options": [
+          "D only",
+          "C",
+          "A",
+          "B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.047.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Topological sort.",
+      "parameters": {
+        "prompt": "Edges A→C, B→C, C→D. Initial indegrees A=0 B=0 C=2 D=1.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.047.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Topological sort.",
+      "parameters": {
+        "prompt": "What if a nonempty remaining graph has no zero-indegree vertex?",
+        "options": [
+          "Pick any and ignore edges",
+          "A directed cycle exists",
+          "It is necessarily a tree",
+          "All work complete"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.047.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Topological sort.",
+      "parameters": {
+        "left": "A directed prerequisite edge u→v says u must occur first.",
+        "right": "Use topological sort to explain build dependencies; O(V+E).",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Topological sort in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use topological sort to explain build dependencies; O(V+E)."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.047.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    },
+    {
+      "id": "kinetic.dsa.047.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Topological sort without reopening the explanation.",
+      "parameters": {
+        "prompt": "What if a nonempty remaining graph has no zero-indegree vertex?",
+        "options": [
+          "Pick any and ignore edges",
+          "A directed cycle exists",
+          "It is necessarily a tree",
+          "All work complete"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.047.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.dsa.047"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.dsa.047",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.topological_sort"
+  },
+  "prerequisites": []
+}

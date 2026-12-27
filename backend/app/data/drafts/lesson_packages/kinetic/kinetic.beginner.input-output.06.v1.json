@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.input-output.06.v1",
+  "content_version": 1,
+  "skill_id": "coding.input_output",
+  "title": "Format output",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.input-output.06.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Formatting controls how values appear, not necessarily the stored value.",
+      "parameters": {
+        "concept": "Format output",
+        "description": "Formatting controls how values appear, not necessarily the stored value.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "x=3.5; print(f'{x:.2f}') displays 3.50."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Format output.",
+      "parameters": {
+        "prompt": "How does 7 format with .2f?",
+        "options": [
+          "7.0",
+          "7.00",
+          "0.07",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.06.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Format output.",
+      "parameters": {
+        "prompt": "x=3.5; print(f'{x:.2f}') displays 3.50.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.06.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Format output.",
+      "parameters": {
+        "prompt": "Does formatting x to two decimals necessarily modify the original variable?",
+        "options": [
+          "Only for large values",
+          "Only when the decimal is zero",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.06.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Format output.",
+      "parameters": {
+        "left": "Formatting controls how values appear, not necessarily the stored value.",
+        "right": "Print a calculated percentage with exactly two decimal places.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Format output in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Print a calculated percentage with exactly two decimal places."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.06.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.input-output.06.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Format output without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does formatting x to two decimals necessarily modify the original variable?",
+        "options": [
+          "Only for large values",
+          "Only when the decimal is zero",
+          "Yes",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.input-output.06.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.input-output.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.input-output.06",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.input_output"
+  },
+  "prerequisites": []
+}

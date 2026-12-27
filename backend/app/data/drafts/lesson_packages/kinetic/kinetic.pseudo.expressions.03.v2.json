@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.expressions.03.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.operator_precedence",
+  "title": "Integer division",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For nonnegative integers a and positive b, DIV gives the integer quotient, discarding the remainder.",
+      "parameters": {
+        "concept": "Integer division",
+        "description": "For nonnegative integers a and positive b, DIV gives the integer quotient, discarding the remainder.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "PRINT 17 DIV 5\nPRINT (17 DIV 5)*5"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Integer division.",
+      "parameters": {
+        "prompt": "PRINT 19 DIV 4",
+        "options": [
+          "4.75",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.03.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Integer division.",
+      "parameters": {
+        "prompt": "PRINT 17 DIV 5\nPRINT (17 DIV 5)*5",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.03.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Integer division.",
+      "parameters": {
+        "prompt": "PRINT 7 DIV 2 * 2",
+        "options": [
+          "1",
+          "7",
+          "6",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.03.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Integer division.",
+      "parameters": {
+        "left": "For nonnegative integers a and positive b, DIV gives the integer quotient, discarding the remainder.",
+        "right": "Compare (a DIV b)*b with a for positive a and b.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Integer division in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare (a DIV b)*b with a for positive a and b."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.03.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.03.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Integer division without reopening the explanation.",
+      "parameters": {
+        "prompt": "PRINT 7 DIV 2 * 2",
+        "options": [
+          "1",
+          "7",
+          "6",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.03.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.003",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.operator_precedence"
+  },
+  "prerequisites": []
+}

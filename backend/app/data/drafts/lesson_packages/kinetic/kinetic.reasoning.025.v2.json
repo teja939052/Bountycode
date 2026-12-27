@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.025.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.analytical_reasoning",
+  "title": "Critical reasoning",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.025.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Critical reasoning evaluates the support between premises and conclusion. A strong objection identifies an assumption or counterexample relevant to the claim rather than attacking the speaker.",
+      "parameters": {
+        "concept": "Critical reasoning",
+        "description": "Critical reasoning evaluates the support between premises and conclusion. A strong objection identifies an assumption or counterexample relevant to the claim rather than attacking the speaker.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Claim: every student who uses app X improves. Which observation directly challenges it?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Critical reasoning.",
+      "parameters": {
+        "prompt": "Claim: every student who uses app X improves. Which observation directly challenges it?",
+        "options": [
+          "The app has a blue logo",
+          "A student used X under the stated conditions and did not improve",
+          "A student likes another app",
+          "The speaker is tall"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.025.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Critical reasoning.",
+      "parameters": {
+        "prompt": "Claim: every student who uses app X improves. Which observation directly challenges it?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.025.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Critical reasoning.",
+      "parameters": {
+        "prompt": "Claim: a method improves average scores. Which evidence is most useful?",
+        "options": [
+          "A logo survey",
+          "One unrelated anecdote",
+          "A comparable study measuring scores before and after with a suitable comparison group",
+          "A slogan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.025.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Critical reasoning.",
+      "parameters": {
+        "left": "Critical reasoning evaluates the support between premises and conclusion. A strong objection identifies an assumption or counterexample relevant to the claim rather than attacking the speaker.",
+        "right": "Identify premises, assumption and evidence in a short argument.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Critical reasoning in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Identify premises, assumption and evidence in a short argument."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.025.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.025.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Critical reasoning without reopening the explanation.",
+      "parameters": {
+        "prompt": "Claim: a method improves average scores. Which evidence is most useful?",
+        "options": [
+          "A logo survey",
+          "One unrelated anecdote",
+          "A comparable study measuring scores before and after with a suitable comparison group",
+          "A slogan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.025.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.025"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.025",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.analytical_reasoning"
+  },
+  "prerequisites": []
+}

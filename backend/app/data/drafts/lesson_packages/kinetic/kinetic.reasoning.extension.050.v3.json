@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.050.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.constraint_satisfaction",
+  "title": "Floor puzzle strict above below",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.050.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Model floors as distinct ordered integers and propagate comparisons.",
+      "parameters": {
+        "concept": "Floor puzzle strict above below",
+        "description": "Model floors as distinct ordered integers and propagate comparisons.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Four floors; D top; A above B above C. Bottom?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Floor puzzle strict above below.",
+      "parameters": {
+        "prompt": "Four floors; A bottom; B above C above D. Top?",
+        "options": [
+          "B",
+          "C",
+          "D",
+          "A"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.050.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Floor puzzle strict above below.",
+      "parameters": {
+        "prompt": "Four floors; D top; A above B above C. Bottom?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.050.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Floor puzzle strict above below.",
+      "parameters": {
+        "prompt": "Four floors; B top; C above D above A. Bottom?",
+        "options": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.050.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Floor puzzle strict above below.",
+      "parameters": {
+        "left": "Model floors as distinct ordered integers and propagate comparisons.",
+        "right": "Construct a new example of floor puzzle strict above below, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Floor puzzle strict above below in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of floor puzzle strict above below, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.050.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.050.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Floor puzzle strict above below without reopening the explanation.",
+      "parameters": {
+        "prompt": "Four floors; B top; C above D above A. Bottom?",
+        "options": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.050.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.050"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.050",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.constraint_satisfaction"
+  },
+  "prerequisites": []
+}

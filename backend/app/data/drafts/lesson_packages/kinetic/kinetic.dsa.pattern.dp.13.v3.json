@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dp.13.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dp",
+  "title": "LCS",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG.",
+      "parameters": {
+        "concept": "LCS",
+        "description": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,3,2,4,1,3]\nn=len(a)\nx,y=a[:3],a[3:];dp=[[0]*(len(y)+1) for _ in range(len(x)+1)]\nfor i,v in enumerate(x,1):\n    for j,w in enumerate(y,1):dp[i][j]=1+dp[i-1][j-1] if v==w else max(dp[i-1][j],dp[i][j-1])\nprint(dp[-1][-1])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for LCS.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"No overlap\".",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.13.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using LCS.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.13.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in LCS.",
+      "parameters": {
+        "prompt": "Which state is used when the final symbols match?",
+        "options": [
+          "Current state plus two",
+          "Only left state plus one",
+          "The diagonal smaller-prefix state plus one",
+          "The maximum symbol value"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.13.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for LCS.",
+      "parameters": {
+        "left": "Longest common subsequence allows skipping symbols without changing relative order. For prefixes i,j, if last symbols match add one to diagonal; otherwise take max of excluding one last symbol. The two encoded sequences are split at ARG.",
+        "right": "Recover one LCS and test repeated symbols and empty prefixes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply LCS in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Recover one LCS and test repeated symbols and empty prefixes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.13.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dp.13.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for LCS without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which state is used when the final symbols match?",
+        "options": [
+          "Current state plus two",
+          "Only left state plus one",
+          "The diagonal smaller-prefix state plus one",
+          "The maximum symbol value"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dp.13.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dp.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dp.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dp"
+  },
+  "prerequisites": []
+}

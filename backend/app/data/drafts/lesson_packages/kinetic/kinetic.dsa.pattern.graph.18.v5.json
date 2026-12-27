@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.18.v5",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Check whether an undirected graph has an Euler trail",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A simple undirected graph has an Euler trail if all nonzero-degree vertices belong to one connected component and exactly zero or two vertices have odd degree. An empty-edge graph is accepted as a trivial trail.",
+      "parameters": {
+        "concept": "Check whether an undirected graph has an Euler trail",
+        "description": "A simple undirected graph has an Euler trail if all nonzero-degree vertices belong to one connected component and exactly zero or two vertices have odd degree. An empty-edge graph is accepted as a trivial trail.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A simple undirected graph has an Euler trail if all nonzero-degree vertices belong to one connected component and exactly zero or two vertices have odd degree. An empty-edge graph is accepted as a trivial trail.",
+          "code": "g=[0,1,0,0,1,0,1,0,0,1,0,1,0,0,1,0]\nfrom collections import deque\nn=4\ndegree=[sum(g[u*n+v] for v in range(n)) for u in range(n)]\nactive={u for u in range(n) if degree[u]}\nseen=set()\nif active:\n    s=next(iter(active));seen={s};q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in range(n):\n            if g[u*n+v] and v not in seen: seen.add(v);q.append(v)\nprint(int(active<=seen and sum(d%2 for d in degree) in (0,2)))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Check whether an undirected graph has an Euler trail.",
+      "parameters": {
+        "prompt": "Predict the exact output for 6 vertices, undirected edges [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3]], Euler trail exists (1 or 0).",
+        "options": [
+          "-1",
+          "No output",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.18.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Check whether an undirected graph has an Euler trail.",
+      "parameters": {
+        "prompt": "A simple undirected graph has an Euler trail if all nonzero-degree vertices belong to one connected component and exactly zero or two vertices have odd degree. An empty-edge graph is accepted as a trivial trail.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.18.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Check whether an undirected graph has an Euler trail.",
+      "parameters": {
+        "prompt": "Why is even degree at every vertex insufficient by itself?",
+        "options": [
+          "Even degree guarantees every graph is a tree",
+          "An Euler trail must have exactly one odd vertex",
+          "Every even-degree graph has isolated vertices only",
+          "Separate edge-containing components cannot be joined into one trail"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.18.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Check whether an undirected graph has an Euler trail.",
+      "parameters": {
+        "left": "A simple undirected graph has an Euler trail if all nonzero-degree vertices belong to one connected component and exactly zero or two vertices have odd degree. An empty-edge graph is accepted as a trivial trail.",
+        "right": "Implement Hierholzer's algorithm and verify that every edge appears exactly once in the returned trail.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Check whether an undirected graph has an Euler trail in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement Hierholzer's algorithm and verify that every edge appears exactly once in the returned trail."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.18.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.18.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Check whether an undirected graph has an Euler trail without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is even degree at every vertex insufficient by itself?",
+        "options": [
+          "Even degree guarantees every graph is a tree",
+          "An Euler trail must have exactly one odd vertex",
+          "Every even-degree graph has isolated vertices only",
+          "Separate edge-containing components cannot be joined into one trail"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.18.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.18"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.18",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

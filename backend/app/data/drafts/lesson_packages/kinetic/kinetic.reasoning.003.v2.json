@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.003.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.analogies",
+  "title": "Analogies",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An analogy compares relationships, not just related words. Express the first pair as a sentence and apply the same direction of relationship to the second pair.",
+      "parameters": {
+        "concept": "Analogies",
+        "description": "An analogy compares relationships, not just related words. Express the first pair as a sentence and apply the same direction of relationship to the second pair.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Bird : nest :: bee : ?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Analogies.",
+      "parameters": {
+        "prompt": "Bird : nest :: bee : ?",
+        "options": [
+          "Flower",
+          "Honey",
+          "Wing",
+          "Hive"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Analogies.",
+      "parameters": {
+        "prompt": "Bird : nest :: bee : ?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Analogies.",
+      "parameters": {
+        "prompt": "Thermometer : temperature :: stopwatch : ?",
+        "options": [
+          "Time",
+          "Distance",
+          "Weight",
+          "Speed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Analogies.",
+      "parameters": {
+        "left": "An analogy compares relationships, not just related words. Express the first pair as a sentence and apply the same direction of relationship to the second pair.",
+        "right": "Explain why related but reversed relationships are distractors.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Analogies in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain why related but reversed relationships are distractors."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Analogies without reopening the explanation.",
+      "parameters": {
+        "prompt": "Thermometer : temperature :: stopwatch : ?",
+        "options": [
+          "Time",
+          "Distance",
+          "Weight",
+          "Speed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.003",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.analogies"
+  },
+  "prerequisites": []
+}

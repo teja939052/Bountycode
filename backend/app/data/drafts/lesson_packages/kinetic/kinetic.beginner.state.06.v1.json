@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.state.06.v1",
+  "content_version": 1,
+  "skill_id": "coding.variables",
+  "title": "Swap with a temporary",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.state.06.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+      "parameters": {
+        "concept": "Swap with a temporary",
+        "description": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "a=3; b=8; temp=a; a=b; b=temp"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Swap with a temporary.",
+      "parameters": {
+        "prompt": "After temp=a and a=b, what is temp?",
+        "options": [
+          "8",
+          "3",
+          "11",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.06.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Swap with a temporary.",
+      "parameters": {
+        "prompt": "a=3; b=8; temp=a; a=b; b=temp",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.06.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Swap with a temporary.",
+      "parameters": {
+        "prompt": "Why does a=b; b=a fail to swap distinct integers?",
+        "options": [
+          "It reverses twice",
+          "It changes their types",
+          "It loses the original a before b is assigned",
+          "It always causes overflow"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.06.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Swap with a temporary.",
+      "parameters": {
+        "left": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+        "right": "Use the same swap operation to explain one adjacent swap in bubble sort.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Swap with a temporary in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use the same swap operation to explain one adjacent swap in bubble sort."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.06.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.06.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Swap with a temporary without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why does a=b; b=a fail to swap distinct integers?",
+        "options": [
+          "It reverses twice",
+          "It changes their types",
+          "It loses the original a before b is assigned",
+          "It always causes overflow"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.06.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.state.06",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.variables"
+  },
+  "prerequisites": []
+}

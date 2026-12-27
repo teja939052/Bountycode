@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.transfer.26.v2",
+  "content_version": 1,
+  "skill_id": "java.exception_handling_java",
+  "title": "Handle suppressed exceptions on resource close",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.transfer.26.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed.",
+      "parameters": {
+        "concept": "Handle suppressed exceptions on resource close",
+        "description": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed.",
+        "worked_example": {
+          "title": "Trace and compare",
+          "problem": "Predict the result before revealing the changed case.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class R implements AutoCloseable{public void close()throws IOException{throw new IOException(\"close\");}}\npublic static void main(String[] args) throws Exception {\ntry(R r=new R()){throw new IOException(\"body\");}catch(IOException e){System.out.println(e.getMessage()+\":\"+e.getSuppressed()[0].getMessage());}\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Handle suppressed exceptions on resource close.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "body:close",
+          "close:0",
+          "Compilation fails",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.26.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Handle suppressed exceptions on resource close.",
+      "parameters": {
+        "prompt": "Predict the result before revealing the changed case.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.26.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Handle suppressed exceptions on resource close.",
+      "parameters": {
+        "prompt": "Where do secondary close failures appear?",
+        "options": [
+          "getCause() always",
+          "getStackTrace()[0]",
+          "getSuppressed()",
+          "System.out automatically"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.26.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Handle suppressed exceptions on resource close.",
+      "parameters": {
+        "left": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed.",
+        "right": "Trace two failing resource closures when the try body also fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Handle suppressed exceptions on resource close in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace two failing resource closures when the try body also fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.26.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    },
+    {
+      "id": "kinetic.java.transfer.26.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Handle suppressed exceptions on resource close without reopening the explanation.",
+      "parameters": {
+        "prompt": "Where do secondary close failures appear?",
+        "options": [
+          "getCause() always",
+          "getStackTrace()[0]",
+          "getSuppressed()",
+          "System.out automatically"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.transfer.26.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.transfer.26"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.transfer.26",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.exception_handling_java"
+  },
+  "prerequisites": []
+}

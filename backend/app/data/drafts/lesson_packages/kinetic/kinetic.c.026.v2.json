@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.026.v2",
+  "content_version": 1,
+  "skill_id": "c.pointers",
+  "title": "Pointer types",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.026.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A pointer type identifies the kind of object it can point to.",
+      "parameters": {
+        "concept": "Pointer types",
+        "description": "A pointer type identifies the kind of object it can point to.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\nint main(void) {\n    int n=7; int *p=&n; printf(\"%d\\n\",*p);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Pointer types.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "7"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.026.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Build a solution using Pointer types.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.026.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Pointer types.",
+      "parameters": {
+        "prompt": "What is the type of &n when n is int?",
+        "options": [
+          "int",
+          "int*",
+          "char*",
+          "void"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.026.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Pointer types.",
+      "parameters": {
+        "left": "A pointer type identifies the kind of object it can point to.",
+        "right": "Declare pointers to int and double and explain why their dereference types differ.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Apply Pointer types in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Declare pointers to int and double and explain why their dereference types differ."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.026.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    },
+    {
+      "id": "kinetic.c.026.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Pointer types without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the type of &n when n is int?",
+        "options": [
+          "int",
+          "int*",
+          "char*",
+          "void"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.026.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.026"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.026",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.pointers"
+  },
+  "prerequisites": []
+}

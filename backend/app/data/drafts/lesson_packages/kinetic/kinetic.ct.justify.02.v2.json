@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.justify.02.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.algorithmic_thinking",
+  "title": "Correctness",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.justify.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Correctness means that for every input satisfying the preconditions, the algorithm terminates and returns an output satisfying the contract.",
+      "parameters": {
+        "concept": "Correctness",
+        "description": "Correctness means that for every input satisfying the preconditions, the algorithm terminates and returns an output satisfying the contract.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "A first-index scan checks elements from left to right. Before each iteration, every earlier index has been rejected."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Correctness.",
+      "parameters": {
+        "prompt": "Which fact justifies first occurrence?",
+        "options": [
+          "The loop uses an integer",
+          "All earlier positions were rejected",
+          "The array is sorted",
+          "The result is nonnegative"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Correctness.",
+      "parameters": {
+        "prompt": "A first-index scan checks elements from left to right. Before each iteration, every earlier index has been rejected.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Correctness.",
+      "parameters": {
+        "prompt": "If the scan skips the last index, which contract case can fail?",
+        "options": [
+          "Target at last index only",
+          "Empty input only",
+          "All duplicates always",
+          "Target first"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Correctness.",
+      "parameters": {
+        "left": "Correctness means that for every input satisfying the preconditions, the algorithm terminates and returns an output satisfying the contract.",
+        "right": "Prove a first-positive search returns the earliest positive element.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Correctness in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove a first-positive search returns the earliest positive element."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    },
+    {
+      "id": "kinetic.ct.justify.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Correctness without reopening the explanation.",
+      "parameters": {
+        "prompt": "If the scan skips the last index, which contract case can fail?",
+        "options": [
+          "Target at last index only",
+          "Empty input only",
+          "All duplicates always",
+          "Target first"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.justify.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.ct.031",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking"
+  },
+  "prerequisites": []
+}

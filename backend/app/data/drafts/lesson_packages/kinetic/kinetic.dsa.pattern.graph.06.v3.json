@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.dfs",
+  "title": "DFS discovery",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+      "parameters": {
+        "concept": "DFS discovery",
+        "description": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,0,2,1,3]\nn=len(a)\ng=[[] for _ in range(4)]\nfor i in range(0,n,2):\n    u,v=a[i:i+2];g[u].append(v);g[v].append(u)\nseen=set();out=[]\ndef dfs(u):\n    seen.add(u);out.append(u)\n    for v in g[u]:\n        if v not in seen:dfs(v)\ndfs(0);print(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for DFS discovery.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Chain\".",
+        "options": [
+          "0 1 3 2",
+          "No output",
+          "0 2 1",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using DFS discovery.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in DFS discovery.",
+      "parameters": {
+        "prompt": "What must happen before exploring neighbors?",
+        "options": [
+          "Clear all visited state",
+          "Sort every edge globally",
+          "Remove current vertex from graph",
+          "Mark the current vertex visited"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for DFS discovery.",
+      "parameters": {
+        "left": "DFS marks current vertex then recursively explores each unseen neighbor. Discovery order depends on adjacency ordering. It reaches the same reachable set as BFS but uses a depth-first frontier. The fixture declares four vertices numbered 0..3; input is a flat list of edge endpoint pairs.",
+        "right": "Implement an iterative DFS preserving neighbor order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply DFS discovery in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement an iterative DFS preserving neighbor order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for DFS discovery without reopening the explanation.",
+      "parameters": {
+        "prompt": "What must happen before exploring neighbors?",
+        "options": [
+          "Clear all visited state",
+          "Sort every edge globally",
+          "Remove current vertex from graph",
+          "Mark the current vertex visited"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.dfs"
+  },
+  "prerequisites": []
+}

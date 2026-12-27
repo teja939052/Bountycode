@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.hashing.16.v5",
+  "content_version": 1,
+  "skill_id": "dsa.frequency_counting",
+  "title": "First non-repeating value with preserved input order",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Count all occurrences in a first pass, then scan the original sequence to return the earliest value of frequency one. A map's iteration order is not the required contract.",
+      "parameters": {
+        "concept": "First non-repeating value with preserved input order",
+        "description": "Count all occurrences in a first pass, then scan the original sequence to return the earliest value of frequency one. A map's iteration order is not the required contract.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Count all occurrences in a first pass, then scan the original sequence to return the earliest value of frequency one. A map's iteration order is not the required contract.",
+          "code": "a=[4,2,4,3,2]\nfrom collections import Counter\nf=Counter(a)\nprint(next((x for x in a if f[x]==1),-1))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for First non-repeating value with preserved input order.",
+      "parameters": {
+        "prompt": "Predict the exact output for Nonnegative stream [1,1,2,2]; -1 means absent.",
+        "options": [
+          "-1",
+          "3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.16.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using First non-repeating value with preserved input order.",
+      "parameters": {
+        "prompt": "Count all occurrences in a first pass, then scan the original sequence to return the earliest value of frequency one. A map's iteration order is not the required contract.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.16.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in First non-repeating value with preserved input order.",
+      "parameters": {
+        "prompt": "Why make a second pass through the original input?",
+        "options": [
+          "To sort values numerically",
+          "To delete every repeated value from the input",
+          "To make the count table unnecessary",
+          "To honor original position after all frequencies are known"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.16.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for First non-repeating value with preserved input order.",
+      "parameters": {
+        "left": "Count all occurrences in a first pass, then scan the original sequence to return the earliest value of frequency one. A map's iteration order is not the required contract.",
+        "right": "Return the first unique index instead of the value; test an input with no unique element.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply First non-repeating value with preserved input order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Return the first unique index instead of the value; test an input with no unique element."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.16.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.hashing.16.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for First non-repeating value with preserved input order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why make a second pass through the original input?",
+        "options": [
+          "To sort values numerically",
+          "To delete every repeated value from the input",
+          "To make the count table unnecessary",
+          "To honor original position after all frequencies are known"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.hashing.16.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.hashing.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.hashing.16",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.frequency_counting"
+  },
+  "prerequisites": []
+}

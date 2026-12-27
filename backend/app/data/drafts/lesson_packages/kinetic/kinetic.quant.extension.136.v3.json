@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.136.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.permutations_combinations",
+  "title": "Arrangements with a required adjacent pair",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.136.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Treat two specified distinct adjacent objects as one block, with two internal orders.",
+      "parameters": {
+        "concept": "Arrangements with a required adjacent pair",
+        "description": "Treat two specified distinct adjacent objects as one block, with two internal orders.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Arrange 4 distinct objects in a line with specified A,B adjacent. Count?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Arrangements with a required adjacent pair.",
+      "parameters": {
+        "prompt": "Arrange 5 distinct objects in a line with specified A,B adjacent. Count?",
+        "options": [
+          "47",
+          "96",
+          "48",
+          "49"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.136.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Arrangements with a required adjacent pair.",
+      "parameters": {
+        "prompt": "Arrange 4 distinct objects in a line with specified A,B adjacent. Count?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.136.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Arrangements with a required adjacent pair.",
+      "parameters": {
+        "prompt": "Arrange 6 distinct objects in a line with specified A,B adjacent. Count?",
+        "options": [
+          "480",
+          "240",
+          "241",
+          "239"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.136.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Arrangements with a required adjacent pair.",
+      "parameters": {
+        "left": "Treat two specified distinct adjacent objects as one block, with two internal orders.",
+        "right": "Count arrangements where the same pair is not adjacent.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Arrangements with a required adjacent pair in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Count arrangements where the same pair is not adjacent."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.136.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.136.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Arrangements with a required adjacent pair without reopening the explanation.",
+      "parameters": {
+        "prompt": "Arrange 6 distinct objects in a line with specified A,B adjacent. Count?",
+        "options": [
+          "480",
+          "240",
+          "241",
+          "239"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.136.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.136"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.136",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.permutations_combinations"
+  },
+  "prerequisites": []
+}

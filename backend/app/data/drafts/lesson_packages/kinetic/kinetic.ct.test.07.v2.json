@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.test.07.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.debugging_approach",
+  "title": "Separate root cause from symptom",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.test.07.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A symptom is the observed failure.",
+      "parameters": {
+        "concept": "Separate root cause from symptom",
+        "description": "A symptom is the observed failure.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "A sum of three values prints only the final value. Investigation finds total=0 inside the loop."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Separate root cause from symptom.",
+      "parameters": {
+        "prompt": "Which is the underlying defect?",
+        "options": [
+          "The number of array elements",
+          "The print statement's font",
+          "The displayed number",
+          "Resetting total inside the loop"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.07.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Separate root cause from symptom.",
+      "parameters": {
+        "prompt": "A sum of three values prints only the final value. Investigation finds total=0 inside the loop.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.07.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Separate root cause from symptom.",
+      "parameters": {
+        "prompt": "Which repair addresses the cause?",
+        "options": [
+          "Ignore the failing input",
+          "Hardcode the example answer",
+          "Initialize once before traversal",
+          "Print the value twice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.07.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Separate root cause from symptom.",
+      "parameters": {
+        "left": "A symptom is the observed failure.",
+        "right": "Explain a bug report with a separate symptom, cause, repair and regression case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Separate root cause from symptom in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain a bug report with a separate symptom, cause, repair and regression case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.07.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    },
+    {
+      "id": "kinetic.ct.test.07.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Separate root cause from symptom without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which repair addresses the cause?",
+        "options": [
+          "Ignore the failing input",
+          "Hardcode the example answer",
+          "Initialize once before traversal",
+          "Print the value twice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.test.07.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.test.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.test.07",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.debugging_approach"
+  },
+  "prerequisites": []
+}

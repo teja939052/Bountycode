@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.decisions.01.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.conditional_execution",
+  "title": "Conditionals",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A conditional executes the selected branch based on its current test.",
+      "parameters": {
+        "concept": "Conditionals",
+        "description": "A conditional executes the selected branch based on its current test.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "x←7\nIF x>5 THEN x←x−2 ELSE x←x+2\nPRINT x"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Conditionals.",
+      "parameters": {
+        "prompt": "x←4; IF x>4 THEN x←9 ELSE x←1. PRINT x.",
+        "options": [
+          "9",
+          "1",
+          "5",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Conditionals.",
+      "parameters": {
+        "prompt": "x←7\nIF x>5 THEN x←x−2 ELSE x←x+2\nPRINT x",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Conditionals.",
+      "parameters": {
+        "prompt": "x←8; IF x<3 THEN x←0. PRINT x.",
+        "options": [
+          "8",
+          "Undefined",
+          "0",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Conditionals.",
+      "parameters": {
+        "left": "A conditional executes the selected branch based on its current test.",
+        "right": "Trace both outcomes of a conditional followed by a common update.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Conditionals in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace both outcomes of a conditional followed by a common update."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Conditionals without reopening the explanation.",
+      "parameters": {
+        "prompt": "x←8; IF x<3 THEN x←0. PRINT x.",
+        "options": [
+          "8",
+          "Undefined",
+          "0",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.006"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.006",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.conditional_execution"
+  },
+  "prerequisites": []
+}

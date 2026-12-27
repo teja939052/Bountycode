@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.058.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.deductive_elimination",
+  "title": "Contrapositive of a conditional",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.058.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: P implies Q entails not Q implies not P; converse is not generally valid.",
+      "parameters": {
+        "concept": "Contrapositive of a conditional",
+        "description": "P implies Q entails not Q implies not P; converse is not generally valid.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "If approved then signed. Not signed. Not approved?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Contrapositive of a conditional.",
+      "parameters": {
+        "prompt": "If approved then signed. Signed. Approved?",
+        "options": [
+          "Not guaranteed",
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.058.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Contrapositive of a conditional.",
+      "parameters": {
+        "prompt": "If approved then signed. Not signed. Not approved?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.058.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Contrapositive of a conditional.",
+      "parameters": {
+        "prompt": "If approved then signed; approved and not signed asserted. Status?",
+        "options": [
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.058.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Contrapositive of a conditional.",
+      "parameters": {
+        "left": "P implies Q entails not Q implies not P; converse is not generally valid.",
+        "right": "Construct a new example of contrapositive of a conditional, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Contrapositive of a conditional in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of contrapositive of a conditional, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.058.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.058.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Contrapositive of a conditional without reopening the explanation.",
+      "parameters": {
+        "prompt": "If approved then signed; approved and not signed asserted. Status?",
+        "options": [
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.058.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.058"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.058",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.deductive_elimination"
+  },
+  "prerequisites": []
+}

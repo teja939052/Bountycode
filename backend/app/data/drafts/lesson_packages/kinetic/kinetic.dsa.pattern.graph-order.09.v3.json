@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.graph-order.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Negative cycle",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances.",
+      "parameters": {
+        "concept": "Negative cycle",
+        "description": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,1,1,2,-3,2,1,1]\nn=len(a)\nd=[10**6]*4;d[0]=0\nfor _ in range(3):\n    for i in range(0,n,3):\n        u,v,w=a[i:i+3]\n        if d[u]!=10**6 and d[u]+w<d[v]:d[v]=d[u]+w\nprint(int(any(d[a[i]]!=10**6 and d[a[i]]+a[i+2]<d[a[i+1]] for i in range(0,n,3))))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Negative cycle.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Unreachable cycle\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph-order.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Negative cycle.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph-order.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Negative cycle.",
+      "parameters": {
+        "prompt": "What does a reachable relaxation after V-1 passes indicate?",
+        "options": [
+          "Every edge is negative",
+          "The graph is a DAG",
+          "A reachable negative cycle",
+          "All vertices are unreachable"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph-order.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Negative cycle.",
+      "parameters": {
+        "left": "After V-1 Bellman-Ford passes, an additional successful relaxation from a reachable vertex indicates a reachable negative cycle. A cycle in a disconnected component does not invalidate source distances.",
+        "right": "Mark every vertex whose shortest distance is affected by a reachable negative cycle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Negative cycle in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Mark every vertex whose shortest distance is affected by a reachable negative cycle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph-order.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.graph-order.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Negative cycle without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does a reachable relaxation after V-1 passes indicate?",
+        "options": [
+          "Every edge is negative",
+          "The graph is a DAG",
+          "A reachable negative cycle",
+          "All vertices are unreachable"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.graph-order.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.graph-order.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.graph-order.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

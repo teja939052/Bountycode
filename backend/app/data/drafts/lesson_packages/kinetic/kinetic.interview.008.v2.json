@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.008.v2",
+  "content_version": 1,
+  "skill_id": "technical_interview.communication_during_interview",
+  "title": "Think aloud",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.008.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A useful think-aloud describes the reasoning that affects a decision: contract, candidate approach, invariant, edge case and next test. It need not verbalize every private mental step or fill every silence.",
+      "parameters": {
+        "concept": "Think aloud",
+        "description": "A useful think-aloud describes the reasoning that affects a decision: contract, candidate approach, invariant, edge case and next test. It need not verbalize every private mental step or fill every silence.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Before writing code for duplicate detection, which statement helps the interviewer?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Think aloud.",
+      "parameters": {
+        "prompt": "Before writing code for duplicate detection, which statement helps the interviewer?",
+        "options": [
+          "A set can track earlier values; I will check membership before insertion to avoid self-matches.",
+          "I know the answer but will not explain.",
+          "All problems use sorting.",
+          "I will code randomly until it passes."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.008.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Think aloud.",
+      "parameters": {
+        "prompt": "Before writing code for duplicate detection, which statement helps the interviewer?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.008.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Think aloud.",
+      "parameters": {
+        "prompt": "Your first algorithm is too slow for the constraints. What should you say?",
+        "options": [
+          "Hide the complexity",
+          "Identify the repeated work and propose a more efficient structure with its trade-offs",
+          "Claim the input size does not matter",
+          "Delete every test"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.008.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Think aloud.",
+      "parameters": {
+        "left": "A useful think-aloud describes the reasoning that affects a decision: contract, candidate approach, invariant, edge case and next test. It need not verbalize every private mental step or fill every silence.",
+        "right": "Practise a two-minute algorithm walkthrough including one rejected approach.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Think aloud in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Practise a two-minute algorithm walkthrough including one rejected approach."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.008.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    },
+    {
+      "id": "kinetic.interview.008.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Think aloud without reopening the explanation.",
+      "parameters": {
+        "prompt": "Your first algorithm is too slow for the constraints. What should you say?",
+        "options": [
+          "Hide the complexity",
+          "Identify the repeated work and propose a more efficient structure with its trade-offs",
+          "Claim the input size does not matter",
+          "Delete every test"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.008.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.008"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.008",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.communication_during_interview"
+  },
+  "prerequisites": []
+}

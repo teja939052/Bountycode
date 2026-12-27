@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.state.08.v1",
+  "content_version": 1,
+  "skill_id": "coding.booleans",
+  "title": "Boolean values",
+  "estimated_minutes": 5,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.state.08.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A Boolean represents truth or falsity.",
+      "parameters": {
+        "concept": "Boolean values",
+        "description": "A Boolean represents truth or falsity.",
+        "worked_example": {
+          "title": "Connect the rule to a concrete example",
+          "problem": "eligible = (age >= 18). For age 17, eligible is false."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Boolean values.",
+      "parameters": {
+        "prompt": "What truth value does 9 > 4 produce?",
+        "options": [
+          "False",
+          "9",
+          "True",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.08.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Boolean values.",
+      "parameters": {
+        "prompt": "eligible = (age >= 18). For age 17, eligible is false.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.08.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Boolean values.",
+      "parameters": {
+        "prompt": "For age 18, what is age >= 18?",
+        "options": [
+          "False",
+          "True",
+          "Undefined",
+          "17"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.08.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Boolean values.",
+      "parameters": {
+        "left": "A Boolean represents truth or falsity.",
+        "right": "Write Boolean conditions for whether a password meets a minimum length and whether an account is active.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Boolean values in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write Boolean conditions for whether a password meets a minimum length and whether an account is active."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.08.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    },
+    {
+      "id": "kinetic.beginner.state.08.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Boolean values without reopening the explanation.",
+      "parameters": {
+        "prompt": "For age 18, what is age >= 18?",
+        "options": [
+          "False",
+          "True",
+          "Undefined",
+          "17"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.state.08.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.state.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.state.08",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.booleans"
+  },
+  "prerequisites": []
+}

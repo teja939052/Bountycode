@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.analysis.01.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.dry_run_techniques",
+  "title": "Trace tables",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A trace table records the initial state and each executed update at consistent points.",
+      "parameters": {
+        "concept": "Trace tables",
+        "description": "A trace table records the initial state and each executed update at consistent points.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "s←0\nFOR i←1 TO 3:\n  s←s+i\nENDFOR\nPRINT s"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Trace tables.",
+      "parameters": {
+        "prompt": "State after i=2?",
+        "options": [
+          "2,2",
+          "2,3",
+          "3,6",
+          "1,3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.analysis.01.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Trace tables.",
+      "parameters": {
+        "prompt": "s←0\nFOR i←1 TO 3:\n  s←s+i\nENDFOR\nPRINT s",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.analysis.01.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Trace tables.",
+      "parameters": {
+        "prompt": "How many body-state rows for i=1 TO 4?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.analysis.01.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Trace tables.",
+      "parameters": {
+        "left": "A trace table records the initial state and each executed update at consistent points.",
+        "right": "Trace a sum and a count in separate columns, including the initial row.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Trace tables in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a sum and a count in separate columns, including the initial row."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.analysis.01.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.analysis.01.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Trace tables without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many body-state rows for i=1 TO 4?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.analysis.01.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.019"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.019",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.dry_run_techniques"
+  },
+  "prerequisites": []
+}

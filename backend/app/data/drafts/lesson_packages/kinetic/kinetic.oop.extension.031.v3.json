@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.extension.031.v3",
+  "content_version": 1,
+  "skill_id": "coding.polymorphism",
+  "title": "Compile-time binding of overloads",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.extension.031.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate.",
+      "parameters": {
+        "concept": "Compile-time binding of overloads",
+        "description": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate.",
+        "worked_example": {
+          "title": "Trace the object design",
+          "problem": "A Java overload f(Object) is chosen for an Object-typed argument even if its value is a String."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compile-time binding of overloads.",
+      "parameters": {
+        "prompt": "Which binding chooses an overload using declared argument types?",
+        "options": [
+          "static dispatch",
+          "virtual dispatch",
+          "super call",
+          "upcast"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.031.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Compile-time binding of overloads.",
+      "parameters": {
+        "prompt": "A Java overload f(Object) is chosen for an Object-typed argument even if its value is a String.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.031.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compile-time binding of overloads.",
+      "parameters": {
+        "prompt": "Which dispatch does not select a different overload merely from runtime argument type?",
+        "options": [
+          "virtual dispatch",
+          "super call",
+          "upcast",
+          "static dispatch"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.031.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compile-time binding of overloads.",
+      "parameters": {
+        "left": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate.",
+        "right": "Implement a small class or object collaboration demonstrating compile-time binding of overloads in a supported language, test one edge case, and explain the design tradeoff.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Compile-time binding of overloads in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement a small class or object collaboration demonstrating compile-time binding of overloads in a supported language, test one edge case, and explain the design tradeoff."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.031.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    },
+    {
+      "id": "kinetic.oop.extension.031.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compile-time binding of overloads without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which dispatch does not select a different overload merely from runtime argument type?",
+        "options": [
+          "virtual dispatch",
+          "super call",
+          "upcast",
+          "static dispatch"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.extension.031.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.031",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.polymorphism"
+  },
+  "prerequisites": []
+}

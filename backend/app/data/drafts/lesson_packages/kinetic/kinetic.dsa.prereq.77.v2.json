@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.77.v2",
+  "content_version": 1,
+  "skill_id": "dsa.recursion",
+  "title": "Estimate recursion stack memory from call depth",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.77.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+      "parameters": {
+        "concept": "Estimate recursion stack memory from call depth",
+        "description": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Compare the changed input and predict the output.",
+          "code": "def depth(n): return 1 if n==0 else 1+depth(n-1)\nprint(depth(3))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Estimate recursion stack memory from call depth.",
+      "parameters": {
+        "prompt": "Predict the exact output for input 0.",
+        "options": [
+          "4",
+          "1",
+          "0",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.77.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Estimate recursion stack memory from call depth.",
+      "parameters": {
+        "prompt": "Compare the changed input and predict the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.77.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Estimate recursion stack memory from call depth.",
+      "parameters": {
+        "prompt": "Which quantity determines maximum recursion-frame storage?",
+        "options": [
+          "Total number of calls always",
+          "Number of distinct return values",
+          "Maximum simultaneous call depth",
+          "Array length regardless of recursion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.77.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Estimate recursion stack memory from call depth.",
+      "parameters": {
+        "left": "A recursive algorithm may perform many calls but its maximum simultaneous active call depth determines stack-frame storage. A simple decreasing chain with base at zero has n+1 active calls at its deepest point.",
+        "right": "Trace active depth in a branching recurrence and compare with total calls.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Estimate recursion stack memory from call depth in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace active depth in a branching recurrence and compare with total calls."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.77.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.77.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Estimate recursion stack memory from call depth without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which quantity determines maximum recursion-frame storage?",
+        "options": [
+          "Total number of calls always",
+          "Number of distinct return values",
+          "Maximum simultaneous call depth",
+          "Array length regardless of recursion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.77.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.77"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.77",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.recursion"
+  },
+  "prerequisites": []
+}

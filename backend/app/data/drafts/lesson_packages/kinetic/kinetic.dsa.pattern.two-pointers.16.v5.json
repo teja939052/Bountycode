@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.16.v5",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Count pairs below a strict sum threshold",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: In a sorted array, if a[left]+a[right] is strictly below T, every partner between left+1 and right works for left. Add right-left at once, then advance left.",
+      "parameters": {
+        "concept": "Count pairs below a strict sum threshold",
+        "description": "In a sorted array, if a[left]+a[right] is strictly below T, every partner between left+1 and right works for left. Add right-left at once, then advance left.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "In a sorted array, if a[left]+a[right] is strictly below T, every partner between left+1 and right works for left. Add right-left at once, then advance left.",
+          "code": "a=[1,2,4,5]\nt=7\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    if a[l]+a[r]<t: res+=r-l;l+=1\n    else: r-=1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count pairs below a strict sum threshold.",
+      "parameters": {
+        "prompt": "Predict the exact output for Sorted values [1,1,2,3], sum strictly below 3.",
+        "options": [
+          "1",
+          "4",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.16.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count pairs below a strict sum threshold.",
+      "parameters": {
+        "prompt": "In a sorted array, if a[left]+a[right] is strictly below T, every partner between left+1 and right works for left. Add right-left at once, then advance left.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.16.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count pairs below a strict sum threshold.",
+      "parameters": {
+        "prompt": "Why add right-left when the endpoint sum qualifies?",
+        "options": [
+          "All intermediate values are equal",
+          "There are right-left distinct left cursors",
+          "Every pair in the entire array qualifies",
+          "Every intermediate right partner is no larger than a[right]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.16.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count pairs below a strict sum threshold.",
+      "parameters": {
+        "left": "In a sorted array, if a[left]+a[right] is strictly below T, every partner between left+1 and right works for left. Add right-left at once, then advance left.",
+        "right": "Count pairs with sum at most T and explain the changed comparison.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count pairs below a strict sum threshold in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Count pairs with sum at most T and explain the changed comparison."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.16.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.16.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count pairs below a strict sum threshold without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why add right-left when the endpoint sum qualifies?",
+        "options": [
+          "All intermediate values are equal",
+          "There are right-left distinct left cursors",
+          "Every pair in the entire array qualifies",
+          "Every intermediate right partner is no larger than a[right]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.16.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.16",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

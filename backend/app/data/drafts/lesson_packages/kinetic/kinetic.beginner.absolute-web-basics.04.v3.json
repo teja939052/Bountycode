@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.absolute-web-basics.04.v3",
+  "content_version": 1,
+  "skill_id": "internet.client_server",
+  "title": "Local versus remote execution",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Remote execution occurs on another computer or environment rather than the current device.",
+      "parameters": {
+        "concept": "Local versus remote execution",
+        "description": "Remote execution occurs on another computer or environment rather than the current device.",
+        "worked_example": {
+          "title": "Follow a concrete example",
+          "problem": "A browser sends a request and backend code runs on a server."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Local versus remote execution.",
+      "parameters": {
+        "prompt": "What describes code running on the server instead of your laptop?",
+        "options": [
+          "remote execution",
+          "client",
+          "server",
+          "URL"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Local versus remote execution.",
+      "parameters": {
+        "prompt": "A browser sends a request and backend code runs on a server.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Local versus remote execution.",
+      "parameters": {
+        "prompt": "Which execution context performs a backend calculation on a different machine?",
+        "options": [
+          "client",
+          "server",
+          "URL",
+          "remote execution"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Local versus remote execution.",
+      "parameters": {
+        "left": "Remote execution occurs on another computer or environment rather than the current device.",
+        "right": "Demonstrate local versus remote execution in a small safe example on your own computer or a written trace, explaining the observed result.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Local versus remote execution in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Demonstrate local versus remote execution in a small safe example on your own computer or a written trace, explaining the observed result."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Local versus remote execution without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which execution context performs a backend calculation on a different machine?",
+        "options": [
+          "client",
+          "server",
+          "URL",
+          "remote execution"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.absolute-web-basics.04",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "internet.client_server"
+  },
+  "prerequisites": []
+}

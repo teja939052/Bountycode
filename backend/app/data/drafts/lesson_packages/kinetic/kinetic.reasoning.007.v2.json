@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.007.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.blood_relations",
+  "title": "Blood relations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.007.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Draw people as nodes, with parent, sibling and spouse links clearly distinguished. Use explicit relationship facts; do not infer gender from a name alone.",
+      "parameters": {
+        "concept": "Blood relations",
+        "description": "Draw people as nodes, with parent, sibling and spouse links clearly distinguished. Use explicit relationship facts; do not infer gender from a name alone.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A is B's mother; C is B's sister. What is A to C, assuming siblings share that mother?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Blood relations.",
+      "parameters": {
+        "prompt": "A is B's mother; C is B's sister. What is A to C, assuming siblings share that mother?",
+        "options": [
+          "Aunt",
+          "Sister",
+          "Grandmother",
+          "Mother"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.007.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Blood relations.",
+      "parameters": {
+        "prompt": "A is B's mother; C is B's sister. What is A to C, assuming siblings share that mother?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.007.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Blood relations.",
+      "parameters": {
+        "prompt": "P is Q's father; Q is R's father. What is P to R?",
+        "options": [
+          "Paternal grandfather",
+          "Father",
+          "Uncle",
+          "Brother"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.007.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Blood relations.",
+      "parameters": {
+        "left": "Draw people as nodes, with parent, sibling and spouse links clearly distinguished. Use explicit relationship facts; do not infer gender from a name alone.",
+        "right": "Draw a four-generation family tree and explain three relationships.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Blood relations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw a four-generation family tree and explain three relationships."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.007.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.007.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Blood relations without reopening the explanation.",
+      "parameters": {
+        "prompt": "P is Q's father; Q is R's father. What is P to R?",
+        "options": [
+          "Paternal grandfather",
+          "Father",
+          "Uncle",
+          "Brother"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.007.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.007"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.007",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.blood_relations"
+  },
+  "prerequisites": []
+}

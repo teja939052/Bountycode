@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.006.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.merge_rebase",
+  "title": "Rebase",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.006.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Rebase reapplies commits onto a different base, creating replacement commit identities for the replayed commits. This can simplify local history but rewriting shared commits requires coordination.",
+      "parameters": {
+        "concept": "Rebase",
+        "description": "Rebase reapplies commits onto a different base, creating replacement commit identities for the replayed commits. This can simplify local history but rewriting shared commits requires coordination.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A local feature branch is rebased onto updated main. What usually changes?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Rebase.",
+      "parameters": {
+        "prompt": "A local feature branch is rebased onto updated main. What usually changes?",
+        "options": [
+          "Every remote branch automatically",
+          "Only file permissions",
+          "Identities of replayed commits",
+          "The repository name"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.006.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Rebase.",
+      "parameters": {
+        "prompt": "A local feature branch is rebased onto updated main. What usually changes?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.006.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Rebase.",
+      "parameters": {
+        "prompt": "Why avoid casually rebasing a branch others already use?",
+        "options": [
+          "It cannot ever finish",
+          "It deletes Git itself",
+          "It disables tests",
+          "It rewrites shared history and can disrupt collaborators"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.006.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Rebase.",
+      "parameters": {
+        "left": "Rebase reapplies commits onto a different base, creating replacement commit identities for the replayed commits. This can simplify local history but rewriting shared commits requires coordination.",
+        "right": "Compare the graph after merge and rebase on a disposable branch.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Rebase in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare the graph after merge and rebase on a disposable branch."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.006.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    },
+    {
+      "id": "kinetic.git_se.006.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Rebase without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why avoid casually rebasing a branch others already use?",
+        "options": [
+          "It cannot ever finish",
+          "It deletes Git itself",
+          "It disables tests",
+          "It rewrites shared history and can disrupt collaborators"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.006.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.006"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.006",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.merge_rebase"
+  },
+  "prerequisites": []
+}

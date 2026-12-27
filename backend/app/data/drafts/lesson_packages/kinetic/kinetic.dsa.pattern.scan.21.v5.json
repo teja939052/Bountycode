@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.21.v5",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "In-place row and column zeroing using original markers",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: If a matrix cell is zero, clear its entire row and column. Record all original zero locations before mutating the matrix; otherwise new zeros can trigger unintended clearing.",
+      "parameters": {
+        "concept": "In-place row and column zeroing using original markers",
+        "description": "If a matrix cell is zero, clear its entire row and column. Record all original zero locations before mutating the matrix; otherwise new zeros can trigger unintended clearing.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "If a matrix cell is zero, clear its entire row and column. Record all original zero locations before mutating the matrix; otherwise new zeros can trigger unintended clearing.",
+          "code": "a=[1,0,3,4,5,6]\nr,c=2,3\nzr=[False]*r\nzc=[False]*c\nfor i in range(r):\n    for j in range(c):\n        if a[i*c+j]==0: zr[i]=zc[j]=True\nfor i in range(r):\n    for j in range(c):\n        if zr[i] or zc[j]: a[i*c+j]=0\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for In-place row and column zeroing using original markers.",
+      "parameters": {
+        "prompt": "Predict the exact output for Zero original rows/columns in 3×2 matrix [1,2,3,4,0,6].",
+        "options": [
+          "0 0 0 4 0 6",
+          "No output",
+          "An error occurs",
+          "0 2 0 4 0 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.21.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using In-place row and column zeroing using original markers.",
+      "parameters": {
+        "prompt": "If a matrix cell is zero, clear its entire row and column. Record all original zero locations before mutating the matrix; otherwise new zeros can trigger unintended clearing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.21.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in In-place row and column zeroing using original markers.",
+      "parameters": {
+        "prompt": "Why collect row and column markers before writing zeros?",
+        "options": [
+          "Markers sort the matrix automatically",
+          "Every zero must trigger the entire matrix",
+          "Mutation cannot change any matrix values",
+          "Newly written zeros are not original triggers"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.21.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for In-place row and column zeroing using original markers.",
+      "parameters": {
+        "left": "If a matrix cell is zero, clear its entire row and column. Record all original zero locations before mutating the matrix; otherwise new zeros can trigger unintended clearing.",
+        "right": "Use the first row and column as markers while preserving separate flags for their original zeros.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply In-place row and column zeroing using original markers in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use the first row and column as markers while preserving separate flags for their original zeros."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.21.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.21.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for In-place row and column zeroing using original markers without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why collect row and column markers before writing zeros?",
+        "options": [
+          "Markers sort the matrix automatically",
+          "Every zero must trigger the entire matrix",
+          "Mutation cannot change any matrix values",
+          "Newly written zeros are not original triggers"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.21.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.21"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.21",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.os.002.v1",
+  "content_version": 1,
+  "skill_id": "os.deadlocks",
+  "title": "Resource wait cycles — Ordering prevention",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.os.002.v1.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Deadlock can occur when tasks hold resources while waiting for others in a cycle. For single-instance resources, a wait-for cycle implies deadlock under the usual model.",
+      "parameters": {
+        "concept": "Resource wait cycles — Ordering prevention",
+        "description": "Deadlock can occur when tasks hold resources while waiting for others in a cycle. For single-instance resources, a wait-for cycle implies deadlock under the usual model.",
+        "worked_example": {
+          "title": "Ordering prevention",
+          "problem": "If everyone acquires locks in one global increasing order, which condition is prevented?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Resource wait cycles — Ordering prevention.",
+      "parameters": {
+        "prompt": "If everyone acquires locks in one global increasing order, which condition is prevented?",
+        "options": [
+          "Hold and wait",
+          "All waiting",
+          "Circular wait",
+          "Mutual exclusion"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.002.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Resource wait cycles — Ordering prevention.",
+      "parameters": {
+        "prompt": "If everyone acquires locks in one global increasing order, which condition is prevented?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.002.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Resource wait cycles — Ordering prevention.",
+      "parameters": {
+        "prompt": "P waits for Q, Q waits for P: cycle?",
+        "options": [
+          "Only if P and Q are the same process",
+          "Yes",
+          "No",
+          "Only after restart"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.002.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Resource wait cycles — Ordering prevention.",
+      "parameters": {
+        "left": "Deadlock can occur when tasks hold resources while waiting for others in a cycle. For single-instance resources, a wait-for cycle implies deadlock under the usual model.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Resource wait cycles — Ordering prevention in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.002.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    },
+    {
+      "id": "kinetic.batch09.os.002.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Resource wait cycles — Ordering prevention without reopening the explanation.",
+      "parameters": {
+        "prompt": "P waits for Q, Q waits for P: cycle?",
+        "options": [
+          "Only if P and Q are the same process",
+          "Yes",
+          "No",
+          "Only after restart"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.os.002.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.os.002"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.os.002",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.deadlocks"
+  },
+  "prerequisites": []
+}

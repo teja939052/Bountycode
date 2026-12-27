@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.026.v2",
+  "content_version": 1,
+  "skill_id": "cpp.inheritance",
+  "title": "Multiple inheritance",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.026.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Multiple inheritance combines more than one base subobject.",
+      "parameters": {
+        "concept": "Multiple inheritance",
+        "description": "Multiple inheritance combines more than one base subobject.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\nstruct Left{int x=2;}; struct Right{int y=3;}; struct Both:Left,Right{int total(int n)const{return x+y+n;}};\nint main() {\n    Both b; std::cout<<b.total(1);\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Multiple inheritance.",
+      "parameters": {
+        "prompt": "What does the program in Case A print (ignore the final newline)?",
+        "options": [
+          "0",
+          "1",
+          "6",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.026.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Multiple inheritance.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.026.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Multiple inheritance.",
+      "parameters": {
+        "prompt": "If Left and Right both declared f(), how could Both explicitly call Left's version?",
+        "options": [
+          "std::f()",
+          "Left::f()",
+          "f() always unambiguous",
+          "Right::f()"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.026.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Multiple inheritance.",
+      "parameters": {
+        "left": "Multiple inheritance combines more than one base subobject.",
+        "right": "Compare multiple interface inheritance with composition of stateful components.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Multiple inheritance in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare multiple interface inheritance with composition of stateful components."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.026.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    },
+    {
+      "id": "kinetic.cpp.026.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Multiple inheritance without reopening the explanation.",
+      "parameters": {
+        "prompt": "If Left and Right both declared f(), how could Both explicitly call Left's version?",
+        "options": [
+          "std::f()",
+          "Left::f()",
+          "f() always unambiguous",
+          "Right::f()"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.026.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cpp.026"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cpp.026",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.inheritance"
+  },
+  "prerequisites": []
+}

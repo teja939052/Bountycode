@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.13.v2",
+  "content_version": 1,
+  "skill_id": "python.multiple_inheritance",
+  "title": "Cooperative super in a diamond hierarchy",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.13.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: super follows the instance class's method resolution order, not simply a named parent.",
+      "parameters": {
+        "concept": "Cooperative super in a diamond hierarchy",
+        "description": "super follows the instance class's method resolution order, not simply a named parent.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "class A:\n    def f(self): return 'A'\nclass B(A):\n    def f(self): return 'B'+super().f()\nclass C(A):\n    def f(self): return 'C'+super().f()\nclass D(B,C): pass\nprint(D().f())\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cooperative super in a diamond hierarchy.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "CBA",
+          "BCA",
+          "None",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.13.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Cooperative super in a diamond hierarchy.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.13.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cooperative super in a diamond hierarchy.",
+      "parameters": {
+        "prompt": "Which attribute exposes class method resolution order?",
+        "options": [
+          "__dict__",
+          "__mro__",
+          "__name__",
+          "__slots__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.13.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cooperative super in a diamond hierarchy.",
+      "parameters": {
+        "left": "super follows the instance class's method resolution order, not simply a named parent.",
+        "right": "Add a cooperative mixin and predict the method sequence.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Cooperative super in a diamond hierarchy in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Add a cooperative mixin and predict the method sequence."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.13.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.13.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cooperative super in a diamond hierarchy without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which attribute exposes class method resolution order?",
+        "options": [
+          "__dict__",
+          "__mro__",
+          "__name__",
+          "__slots__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.13.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.13",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.multiple_inheritance"
+  },
+  "prerequisites": []
+}

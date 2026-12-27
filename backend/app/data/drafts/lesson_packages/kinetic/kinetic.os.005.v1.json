@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.005.v1",
+  "content_version": 1,
+  "skill_id": "os.cpu_scheduling_algorithms",
+  "title": "Scheduling FCFS",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.os.005.v1.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: First-come, first-served schedules ready processes by arrival order without preemption.",
+      "parameters": {
+        "concept": "Scheduling FCFS",
+        "description": "First-come, first-served schedules ready processes by arrival order without preemption.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "All arrive at 0 in order P1=5, P2=2, P3=1. Timeline: 0–5,5–7,7–8."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Scheduling FCFS.",
+      "parameters": {
+        "prompt": "What is P3 waiting time?",
+        "options": [
+          "7",
+          "8",
+          "5",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.005.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Scheduling FCFS.",
+      "parameters": {
+        "prompt": "All arrive at 0 in order P1=5, P2=2, P3=1. Timeline: 0–5,5–7,7–8.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.005.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Scheduling FCFS.",
+      "parameters": {
+        "prompt": "What is the average waiting time for this schedule?",
+        "options": [
+          "4",
+          "5",
+          "8",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.005.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Scheduling FCFS.",
+      "parameters": {
+        "left": "First-come, first-served schedules ready processes by arrival order without preemption.",
+        "right": "Compare FCFS with nonpreemptive shortest-job-first on the same arrival assumptions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Scheduling FCFS in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare FCFS with nonpreemptive shortest-job-first on the same arrival assumptions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.005.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    },
+    {
+      "id": "kinetic.os.005.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Scheduling FCFS without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is the average waiting time for this schedule?",
+        "options": [
+          "4",
+          "5",
+          "8",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.005.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.005",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.cpu_scheduling_algorithms"
+  },
+  "prerequisites": []
+}

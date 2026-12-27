@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.059.v3",
+  "content_version": 1,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Cause and effect in a passage",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.059.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A cause explains an outcome; an effect is the resulting event.",
+      "parameters": {
+        "concept": "Cause and effect in a passage",
+        "description": "A cause explains an outcome; an effect is the resulting event.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Text: Road flooded because rain continued. Continued rain is the?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cause and effect in a passage.",
+      "parameters": {
+        "prompt": "Text: Road flooded because rain continued. Flooding is the?",
+        "options": [
+          "Both necessarily",
+          "Cause",
+          "Effect",
+          "No causal link stated"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.059.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Cause and effect in a passage.",
+      "parameters": {
+        "prompt": "Text: Road flooded because rain continued. Continued rain is the?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.059.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cause and effect in a passage.",
+      "parameters": {
+        "prompt": "Text: Road flooded and office opened. What causal relationship is asserted between these events?",
+        "options": [
+          "Cause",
+          "Effect",
+          "No causal link stated",
+          "Both necessarily"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.059.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cause and effect in a passage.",
+      "parameters": {
+        "left": "A cause explains an outcome; an effect is the resulting event.",
+        "right": "Create a new sentence or short passage demonstrating cause and effect in a passage. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Cause and effect in a passage in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating cause and effect in a passage. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.059.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.059.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cause and effect in a passage without reopening the explanation.",
+      "parameters": {
+        "prompt": "Text: Road flooded and office opened. What causal relationship is asserted between these events?",
+        "options": [
+          "Cause",
+          "Effect",
+          "No causal link stated",
+          "Both necessarily"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.059.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.059"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.059",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.reading_comprehension"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.021.v3",
+  "content_version": 1,
+  "skill_id": "os.process_management",
+  "title": "Parent termination and reparenting",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.021.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A live child whose original parent terminates can be reparented under OS rules.",
+      "parameters": {
+        "concept": "Parent termination and reparenting",
+        "description": "A live child whose original parent terminates can be reparented under OS rules.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "A background process survives its parent."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Parent termination and reparenting.",
+      "parameters": {
+        "prompt": "What is a running child whose parent exited called?",
+        "options": [
+          "exec",
+          "wait",
+          "orphan",
+          "fork"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.021.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Parent termination and reparenting.",
+      "parameters": {
+        "prompt": "A background process survives its parent.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.021.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Parent termination and reparenting.",
+      "parameters": {
+        "prompt": "Which term differs from zombie because the child still runs?",
+        "options": [
+          "wait",
+          "orphan",
+          "fork",
+          "exec"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.021.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Parent termination and reparenting.",
+      "parameters": {
+        "left": "A live child whose original parent terminates can be reparented under OS rules.",
+        "right": "Trace a small scenario demonstrating parent termination and reparenting; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Parent termination and reparenting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating parent termination and reparenting; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.021.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.021.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Parent termination and reparenting without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which term differs from zombie because the child still runs?",
+        "options": [
+          "wait",
+          "orphan",
+          "fork",
+          "exec"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.021.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.021",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.process_management"
+  },
+  "prerequisites": []
+}

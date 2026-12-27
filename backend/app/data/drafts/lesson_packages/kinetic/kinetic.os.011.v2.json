@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.011.v2",
+  "content_version": 1,
+  "skill_id": "os.concurrency_synchronization",
+  "title": "Synchronization",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Synchronization coordinates concurrent operations to preserve invariants and ordering. A shared counter increment is a read-modify-write sequence unless the language or primitive guarantees atomicity.",
+      "parameters": {
+        "concept": "Synchronization",
+        "description": "Synchronization coordinates concurrent operations to preserve invariants and ordering. A shared counter increment is a read-modify-write sequence unless the language or primitive guarantees atomicity.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Two threads read counter 0, both compute 1, both write 1. Expected two increments but observed? "
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Synchronization.",
+      "parameters": {
+        "prompt": "Two threads read counter 0, both compute 1, both write 1. Expected two increments but observed? ",
+        "options": [
+          "0",
+          "2",
+          "3",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Synchronization.",
+      "parameters": {
+        "prompt": "Two threads read counter 0, both compute 1, both write 1. Expected two increments but observed?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Synchronization.",
+      "parameters": {
+        "prompt": "Which approach protects a non-atomic read-modify-write?",
+        "options": [
+          "Guard the operation with a shared lock",
+          "Use two unrelated locks",
+          "Add comments",
+          "Assume a fast CPU prevents races"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Synchronization.",
+      "parameters": {
+        "left": "Synchronization coordinates concurrent operations to preserve invariants and ordering. A shared counter increment is a read-modify-write sequence unless the language or primitive guarantees atomicity.",
+        "right": "Trace two interleavings and verify a synchronized counter.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Synchronization in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace two interleavings and verify a synchronized counter."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    },
+    {
+      "id": "kinetic.os.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Synchronization without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which approach protects a non-atomic read-modify-write?",
+        "options": [
+          "Guard the operation with a shared lock",
+          "Use two unrelated locks",
+          "Add comments",
+          "Assume a fast CPU prevents races"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.os.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.os.011",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.concurrency_synchronization"
+  },
+  "prerequisites": []
+}

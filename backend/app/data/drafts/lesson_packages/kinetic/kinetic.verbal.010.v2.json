@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.010.v2",
+  "content_version": 1,
+  "skill_id": "verbal.vocabulary",
+  "title": "Synonyms",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.010.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Synonyms share a similar meaning in a particular context, but may differ in tone or collocation. Substitute each candidate in the sentence and preserve its sense.",
+      "parameters": {
+        "concept": "Synonyms",
+        "description": "Synonyms share a similar meaning in a particular context, but may differ in tone or collocation. Substitute each candidate in the sentence and preserve its sense.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A meticulous reviewer checks every detail. Closest synonym?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Synonyms.",
+      "parameters": {
+        "prompt": "A meticulous reviewer checks every detail. Closest synonym?",
+        "options": [
+          "Careless",
+          "Hasty",
+          "Thorough",
+          "Indifferent"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.010.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Synonyms.",
+      "parameters": {
+        "prompt": "A meticulous reviewer checks every detail. Closest synonym?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.010.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Synonyms.",
+      "parameters": {
+        "prompt": "The outage was brief. Closest synonym for brief?",
+        "options": [
+          "Permanent",
+          "Complex",
+          "Expensive",
+          "Short"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.010.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Synonyms.",
+      "parameters": {
+        "left": "Synonyms share a similar meaning in a particular context, but may differ in tone or collocation. Substitute each candidate in the sentence and preserve its sense.",
+        "right": "Compare 'strong' and 'powerful' in two different contexts.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Synonyms in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare 'strong' and 'powerful' in two different contexts."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.010.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    },
+    {
+      "id": "kinetic.verbal.010.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Synonyms without reopening the explanation.",
+      "parameters": {
+        "prompt": "The outage was brief. Closest synonym for brief?",
+        "options": [
+          "Permanent",
+          "Complex",
+          "Expensive",
+          "Short"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.010.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.010",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.vocabulary"
+  },
+  "prerequisites": []
+}

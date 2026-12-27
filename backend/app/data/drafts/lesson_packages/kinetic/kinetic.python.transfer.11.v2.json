@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.transfer.11.v2",
+  "content_version": 1,
+  "skill_id": "coding.classes",
+  "title": "Dataclass default factory",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.transfer.11.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list.",
+      "parameters": {
+        "concept": "Dataclass default factory",
+        "description": "A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Change the case, inspect the code and predict before revealing.",
+          "code": "from dataclasses import dataclass,field\n@dataclass\nclass Bag:\n    items:list=field(default_factory=list)\na,b=Bag(),Bag()\na.items.append(7)\nprint(a.items,b.items)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Dataclass default factory.",
+      "parameters": {
+        "prompt": "Predict the exact output of Case B.",
+        "options": [
+          "[7] []",
+          "None",
+          "[0, 7] [0]",
+          "An exception is raised"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.11.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Build a solution using Dataclass default factory.",
+      "parameters": {
+        "prompt": "Change the case, inspect the code and predict before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.11.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Dataclass default factory.",
+      "parameters": {
+        "prompt": "What should default_factory receive?",
+        "options": [
+          "An already created list",
+          "A field name string",
+          "An instance of Bag",
+          "A zero-argument callable"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.11.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Dataclass default factory.",
+      "parameters": {
+        "left": "A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list.",
+        "right": "Create a dataclass with an independent dictionary for every object.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "python_reference_v1",
+      "scored": true,
+      "objective": "Apply Dataclass default factory in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a dataclass with an independent dictionary for every object."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.11.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    },
+    {
+      "id": "kinetic.python.transfer.11.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Dataclass default factory without reopening the explanation.",
+      "parameters": {
+        "prompt": "What should default_factory receive?",
+        "options": [
+          "An already created list",
+          "A field name string",
+          "An instance of Bag",
+          "A zero-argument callable"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.transfer.11.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.python.transfer.11"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.python.transfer.11",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.classes"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.iteration.04.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.nested_iteration",
+  "title": "Nested loops",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Nested loops restart the inner iteration for each outer visit.",
+      "parameters": {
+        "concept": "Nested loops",
+        "description": "Nested loops restart the inner iteration for each outer visit.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "FOR i←1 TO 2\n  FOR j←1 TO 3: PRINT i,j"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Nested loops.",
+      "parameters": {
+        "prompt": "Fourth printed pair?",
+        "options": [
+          "2,1",
+          "2,2",
+          "3,1",
+          "1,4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Nested loops.",
+      "parameters": {
+        "prompt": "FOR i←1 TO 2\n  FOR j←1 TO 3: PRINT i,j",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Nested loops.",
+      "parameters": {
+        "prompt": "FOR i←1 TO 3 and j←2 TO 5: visits?",
+        "options": [
+          "15",
+          "9",
+          "7",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Nested loops.",
+      "parameters": {
+        "left": "Nested loops restart the inner iteration for each outer visit.",
+        "right": "Trace a 2×3 loop after exchanging the outer and inner dimensions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Nested loops in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a 2×3 loop after exchanging the outer and inner dimensions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.iteration.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Nested loops without reopening the explanation.",
+      "parameters": {
+        "prompt": "FOR i←1 TO 3 and j←2 TO 5: visits?",
+        "options": [
+          "15",
+          "9",
+          "7",
+          "12"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.iteration.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.pseudocode.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.pseudocode.011",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.nested_iteration"
+  },
+  "prerequisites": []
+}

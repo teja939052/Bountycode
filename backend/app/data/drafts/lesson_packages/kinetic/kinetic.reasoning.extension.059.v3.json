@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.059.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.deductive_elimination",
+  "title": "Disjunction elimination",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.059.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Inclusive OR requires at least one proposition; eliminate a known false option.",
+      "parameters": {
+        "concept": "Disjunction elimination",
+        "description": "Inclusive OR requires at least one proposition; eliminate a known false option.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "A or B; A false. B true?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Disjunction elimination.",
+      "parameters": {
+        "prompt": "A or B; A true. B false?",
+        "options": [
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.059.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Disjunction elimination.",
+      "parameters": {
+        "prompt": "A or B; A false. B true?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.059.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Disjunction elimination.",
+      "parameters": {
+        "prompt": "A or B; A false. B false?",
+        "options": [
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed",
+          "Contradicted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.059.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Disjunction elimination.",
+      "parameters": {
+        "left": "Inclusive OR requires at least one proposition; eliminate a known false option.",
+        "right": "Construct a new example of disjunction elimination, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Disjunction elimination in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of disjunction elimination, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.059.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.059.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Disjunction elimination without reopening the explanation.",
+      "parameters": {
+        "prompt": "A or B; A false. B false?",
+        "options": [
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed",
+          "Contradicted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.059.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.059"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.059",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.deductive_elimination"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.007.v2",
+  "content_version": 1,
+  "skill_id": "verbal.grammar",
+  "title": "Parallelism",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.007.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Parallel structure expresses coordinated items in matching grammatical forms. A list of tasks should consistently use nouns, gerunds or verb phrases rather than switching forms without reason.",
+      "parameters": {
+        "concept": "Parallelism",
+        "description": "Parallel structure expresses coordinated items in matching grammatical forms. A list of tasks should consistently use nouns, gerunds or verb phrases rather than switching forms without reason.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Choose the parallel list."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Parallelism.",
+      "parameters": {
+        "prompt": "Choose the parallel list.",
+        "options": [
+          "The role requires coding, testing and to document.",
+          "The role requires to code, testing and documentation.",
+          "The role requires code, testing and to document.",
+          "The role requires coding, testing and documenting."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.007.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Parallelism.",
+      "parameters": {
+        "prompt": "Choose the parallel list.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.007.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Parallelism.",
+      "parameters": {
+        "prompt": "Choose the parallel sentence.",
+        "options": [
+          "She plans to learn, to practise and to revise.",
+          "She plans to learn, practising and revision.",
+          "She plans learning, to practise and revises.",
+          "She plans to learn, practice and revision."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.007.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Parallelism.",
+      "parameters": {
+        "left": "Parallel structure expresses coordinated items in matching grammatical forms. A list of tasks should consistently use nouns, gerunds or verb phrases rather than switching forms without reason.",
+        "right": "Rewrite a resume bullet with three coordinated action verbs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Parallelism in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Rewrite a resume bullet with three coordinated action verbs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.007.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    },
+    {
+      "id": "kinetic.verbal.007.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Parallelism without reopening the explanation.",
+      "parameters": {
+        "prompt": "Choose the parallel sentence.",
+        "options": [
+          "She plans to learn, to practise and to revise.",
+          "She plans to learn, practising and revision.",
+          "She plans learning, to practise and revises.",
+          "She plans to learn, practice and revision."
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.007.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.007"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.007",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.grammar"
+  },
+  "prerequisites": []
+}

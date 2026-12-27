@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.13.v5",
+  "content_version": 1,
+  "skill_id": "dsa.fixed_sliding_window",
+  "title": "Fixed-window average as an integer-sum comparison",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For integer threshold t and positive fixed width k, average>=t is equivalent to sum>=k*t. Rolling sums avoid recomputing each average and avoid floating-point rounding.",
+      "parameters": {
+        "concept": "Fixed-window average as an integer-sum comparison",
+        "description": "For integer threshold t and positive fixed width k, average>=t is equivalent to sum>=k*t. Rolling sums avoid recomputing each average and avoid floating-point rounding.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For integer threshold t and positive fixed width k, average>=t is equivalent to sum>=k*t. Rolling sums avoid recomputing each average and avoid floating-point rounding.",
+          "code": "a=[2,2,2,2,5,5]\nk,t=3,3\ns=res=0\nfor i,x in enumerate(a):\n    s+=x\n    if i>=k: s-=a[i-k]\n    if i>=k-1 and s>=k*t: res+=1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Fixed-window average as an integer-sum comparison.",
+      "parameters": {
+        "prompt": "Predict the exact output for Count width-2 windows with average at least 3 in [1,2,3,4].",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.13.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Fixed-window average as an integer-sum comparison.",
+      "parameters": {
+        "prompt": "For integer threshold t and positive fixed width k, average>=t is equivalent to sum>=k*t. Rolling sums avoid recomputing each average and avoid floating-point rounding.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.13.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Fixed-window average as an integer-sum comparison.",
+      "parameters": {
+        "prompt": "Why multiply the threshold by k rather than divide the sum?",
+        "options": [
+          "Integer division always rounds to the nearest integer",
+          "Multiplication changes which windows qualify",
+          "Window width may be zero under this contract",
+          "k is positive, so the equivalent comparison avoids fractional rounding"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.13.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Fixed-window average as an integer-sum comparison.",
+      "parameters": {
+        "left": "For integer threshold t and positive fixed width k, average>=t is equivalent to sum>=k*t. Rolling sums avoid recomputing each average and avoid floating-point rounding.",
+        "right": "Support a rational threshold p/q by comparing q*sum against p*k using bounded wide arithmetic.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Fixed-window average as an integer-sum comparison in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Support a rational threshold p/q by comparing q*sum against p*k using bounded wide arithmetic."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.13.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.13.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Fixed-window average as an integer-sum comparison without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why multiply the threshold by k rather than divide the sum?",
+        "options": [
+          "Integer division always rounds to the nearest integer",
+          "Multiplication changes which windows qualify",
+          "Window width may be zero under this contract",
+          "k is positive, so the equivalent comparison avoids fractional rounding"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.13.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.fixed_sliding_window"
+  },
+  "prerequisites": []
+}

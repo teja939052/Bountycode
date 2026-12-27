@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.021.v3",
+  "content_version": 1,
+  "skill_id": "networking.tcp_ip_stack",
+  "title": "Orderly half-close",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.021.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: TCP FIN signals that its sender has no more data to send; the other direction can remain open.",
+      "parameters": {
+        "concept": "Orderly half-close",
+        "description": "TCP FIN signals that its sender has no more data to send; the other direction can remain open.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "Client finishes sending while receiving a response."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Orderly half-close.",
+      "parameters": {
+        "prompt": "Which TCP flag requests orderly send-side closure?",
+        "options": [
+          "cumulative ACK",
+          "retransmission",
+          "FIN",
+          "three-way handshake"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.021.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Orderly half-close.",
+      "parameters": {
+        "prompt": "Client finishes sending while receiving a response.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.021.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Orderly half-close.",
+      "parameters": {
+        "prompt": "Which flag closes one direction of a byte stream?",
+        "options": [
+          "retransmission",
+          "FIN",
+          "three-way handshake",
+          "cumulative ACK"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.021.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Orderly half-close.",
+      "parameters": {
+        "left": "TCP FIN signals that its sender has no more data to send; the other direction can remain open.",
+        "right": "Draw or trace a packet-level example of orderly half-close, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Orderly half-close in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of orderly half-close, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.021.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.021.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Orderly half-close without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which flag closes one direction of a byte stream?",
+        "options": [
+          "retransmission",
+          "FIN",
+          "three-way handshake",
+          "cumulative ACK"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.021.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.021"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.021",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.tcp_ip_stack"
+  },
+  "prerequisites": []
+}

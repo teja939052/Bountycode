@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.12.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sliding_window",
+  "title": "Negative-number counterexamples",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration.",
+      "parameters": {
+        "concept": "Negative-number counterexamples",
+        "description": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,1,3]\nn=len(a)\nl=s=fast=slow=0\nfor r,x in enumerate(a):\n    s+=x\n    while l<=r and s>3:s-=a[l];l+=1\n    fast=max(fast,r-l+1)\nfor i in range(n):\n    t=0\n    for j in range(i,n):\n        t+=a[j]\n        if t<=3:slow=max(slow,j-i+1)\nprint(fast,slow)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Negative-number counterexamples.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Negative counterexample\".",
+        "options": [
+          "1 2",
+          "2 2",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.12.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Negative-number counterexamples.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.12.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Negative-number counterexamples.",
+      "parameters": {
+        "prompt": "Why is the first 5 unsafe to discard in [5,-4]?",
+        "options": [
+          "The array has length two",
+          "A later negative value can make the full window feasible",
+          "The value 5 equals the target",
+          "Negative values cannot be summed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.12.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Negative-number counterexamples.",
+      "parameters": {
+        "left": "Negative values break the ordinary sum<=limit shrinking rule. On [5,-4] with limit 2, shrinking immediately discards 5, missing the valid length-two range of sum 1. Compare the flawed nonnegative-window algorithm with exhaustive enumeration.",
+        "right": "For arbitrary signed values, derive an appropriate prefix-sum-based method for a stated query; do not assume the same window algorithm.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Negative-number counterexamples in an unfamiliar context.",
+      "parameters": {
+        "prompt": "For arbitrary signed values, derive an appropriate prefix-sum-based method for a stated query; do not assume the same window algorithm."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.12.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.12.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Negative-number counterexamples without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is the first 5 unsafe to discard in [5,-4]?",
+        "options": [
+          "The array has length two",
+          "A later negative value can make the full window feasible",
+          "The value 5 equals the target",
+          "Negative values cannot be summed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.12.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.12"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.12",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sliding_window"
+  },
+  "prerequisites": []
+}

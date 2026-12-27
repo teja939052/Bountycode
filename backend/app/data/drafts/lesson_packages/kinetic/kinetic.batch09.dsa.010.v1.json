@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.010.v1",
+  "content_version": 1,
+  "skill_id": "dsa.hashing",
+  "title": "Frequency map reasoning — Repeated key",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.010.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries.",
+      "parameters": {
+        "concept": "Frequency map reasoning — Repeated key",
+        "description": "Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "code": "a=[4,1,4,4]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[4]\nif 0==1: res=int(res>0)\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Frequency map reasoning — Repeated key.",
+      "parameters": {
+        "prompt": "Stream 4,1,4,4: count of 4?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.010.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Frequency map reasoning — Repeated key.",
+      "parameters": {
+        "prompt": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.010.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Frequency map reasoning — Repeated key.",
+      "parameters": {
+        "prompt": "Seen values {2,8}; target 11 and current 3: complement present?",
+        "options": [
+          "No",
+          "Yes, 8",
+          "Yes, 2",
+          "Yes, 3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.010.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Frequency map reasoning — Repeated key.",
+      "parameters": {
+        "left": "Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Frequency map reasoning — Repeated key in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.010.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.010.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Frequency map reasoning — Repeated key without reopening the explanation.",
+      "parameters": {
+        "prompt": "Seen values {2,8}; target 11 and current 3: complement present?",
+        "options": [
+          "No",
+          "Yes, 8",
+          "Yes, 2",
+          "Yes, 3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.010.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.010",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.hashing"
+  },
+  "prerequisites": []
+}

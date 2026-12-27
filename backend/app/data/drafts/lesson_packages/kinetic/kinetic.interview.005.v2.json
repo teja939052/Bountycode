@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.005.v2",
+  "content_version": 1,
+  "skill_id": "behavioral_interview.ownership",
+  "title": "Behavioral questions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.005.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Behavioral interviews seek evidence of past actions under constraints. Describe the actual situation, your role, specific action and outcome or learning. An unfavorable outcome can still show responsibility and reflection.",
+      "parameters": {
+        "concept": "Behavioral questions",
+        "description": "Behavioral interviews seek evidence of past actions under constraints. Describe the actual situation, your role, specific action and outcome or learning. An unfavorable outcome can still show responsibility and reflection.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Asked about a missed deadline, which response best shows ownership?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Behavioral questions.",
+      "parameters": {
+        "prompt": "Asked about a missed deadline, which response best shows ownership?",
+        "options": [
+          "Blame everyone else",
+          "Describe what caused the delay, your contribution, how you communicated and what changed afterward",
+          "Say you have never faced any deadline",
+          "Invent a successful result"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.005.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Behavioral questions.",
+      "parameters": {
+        "prompt": "Asked about a missed deadline, which response best shows ownership?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.005.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Behavioral questions.",
+      "parameters": {
+        "prompt": "Your team disagreed about a design. Which response is strongest?",
+        "options": [
+          "Say everyone else was wrong",
+          "Claim you won by authority",
+          "Explain how you compared options, listened and agreed on a testable decision",
+          "Avoid explaining the disagreement"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.005.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Behavioral questions.",
+      "parameters": {
+        "left": "Behavioral interviews seek evidence of past actions under constraints. Describe the actual situation, your role, specific action and outcome or learning. An unfavorable outcome can still show responsibility and reflection.",
+        "right": "Prepare one real example of a setback, collaboration and ownership.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Behavioral questions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prepare one real example of a setback, collaboration and ownership."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.005.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    },
+    {
+      "id": "kinetic.interview.005.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Behavioral questions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Your team disagreed about a design. Which response is strongest?",
+        "options": [
+          "Say everyone else was wrong",
+          "Claim you won by authority",
+          "Explain how you compared options, listened and agreed on a testable decision",
+          "Avoid explaining the disagreement"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.005.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.005"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.005",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "behavioral_interview.ownership"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.heap-pop-order.v2",
+  "content_version": 1,
+  "skill_id": "cpp.stl_containers",
+  "title": "Extract priority values in order",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Repeated top and pop extracts priority order.",
+      "parameters": {
+        "concept": "Extract priority values in order",
+        "description": "Repeated top and pop extracts priority order.",
+        "worked_example": {
+          "title": "Change the example and predict",
+          "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+          "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> q;q.push(2);q.push(5);q.push(3);while(!q.empty()){std::cout<<q.top()<<' ';q.pop();}\n    std::cout << '\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Extract priority values in order.",
+      "parameters": {
+        "prompt": "What does Case A print (ignore the final newline)?",
+        "options": [
+          "5 3 2 ",
+          "8 5 2 ",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.heap-pop-order.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Extract priority values in order.",
+      "parameters": {
+        "prompt": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.heap-pop-order.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Extract priority values in order.",
+      "parameters": {
+        "prompt": "Does q.pop() return the removed integer?",
+        "options": [
+          "No, returns void",
+          "Only for max-heap",
+          "Only if size one",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.heap-pop-order.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Extract priority values in order.",
+      "parameters": {
+        "left": "Repeated top and pop extracts priority order.",
+        "right": "Extract the first K priorities and preserve remaining entries.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Extract priority values in order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Extract the first K priorities and preserve remaining entries."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.heap-pop-order.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    },
+    {
+      "id": "kinetic.cpp.heap-pop-order.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Extract priority values in order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Does q.pop() return the removed integer?",
+        "options": [
+          "No, returns void",
+          "Only for max-heap",
+          "Only if size one",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.heap-pop-order.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.heap-pop-order"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cpp.heap-pop-order",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.stl_containers"
+  },
+  "prerequisites": []
+}

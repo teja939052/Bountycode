@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.extension.025.v3",
+  "content_version": 1,
+  "skill_id": "software_engineering.merge_rebase",
+  "title": "Fast-forward integration",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.extension.025.v3.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: When target is ancestor of source, Git can advance target reference without creating merge commit.",
+      "parameters": {
+        "concept": "Fast-forward integration",
+        "description": "When target is ancestor of source, Git can advance target reference without creating merge commit.",
+        "worked_example": {
+          "title": "Trace the engineering workflow",
+          "problem": "Main has no new commits after feature branches."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Fast-forward integration.",
+      "parameters": {
+        "prompt": "Which merge mode advances a branch pointer along existing history?",
+        "options": [
+          "cherry-pick",
+          "git merge --abort",
+          "fast-forward merge",
+          "merge commit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.025.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Fast-forward integration.",
+      "parameters": {
+        "prompt": "Main has no new commits after feature branches.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.025.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Fast-forward integration.",
+      "parameters": {
+        "prompt": "Which integration needs no new merge commit when ancestry permits?",
+        "options": [
+          "git merge --abort",
+          "fast-forward merge",
+          "merge commit",
+          "cherry-pick"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.025.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Fast-forward integration.",
+      "parameters": {
+        "left": "When target is ancestor of source, Git can advance target reference without creating merge commit.",
+        "right": "Use a disposable local project to demonstrate fast-forward integration and describe the evidence that confirms the expected behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Fast-forward integration in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use a disposable local project to demonstrate fast-forward integration and describe the evidence that confirms the expected behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.025.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    },
+    {
+      "id": "kinetic.git_se.extension.025.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Fast-forward integration without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which integration needs no new merge commit when ancestry permits?",
+        "options": [
+          "git merge --abort",
+          "fast-forward merge",
+          "merge commit",
+          "cherry-pick"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.extension.025.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.git_se.025"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.git_se.025",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.merge_rebase"
+  },
+  "prerequisites": []
+}

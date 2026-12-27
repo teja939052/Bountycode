@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.011.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.compound_interest",
+  "title": "Compound interest",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: With annual compounding, each year multiplies the balance by 1+r/100; interest earned becomes part of the next year's principal. Amount=P(1+r/100)^t.",
+      "parameters": {
+        "concept": "Compound interest",
+        "description": "With annual compounding, each year multiplies the balance by 1+r/100; interest earned becomes part of the next year's principal. Amount=P(1+r/100)^t.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "₹1000 at 10% compounded annually for 2 years: amount?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compound interest.",
+      "parameters": {
+        "prompt": "₹1000 at 10% compounded annually for 2 years: amount?",
+        "options": [
+          "1200",
+          "1100",
+          "210",
+          "1210"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Compound interest.",
+      "parameters": {
+        "prompt": "₹1000 at 10% compounded annually for 2 years: amount?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compound interest.",
+      "parameters": {
+        "prompt": "₹2000 at 5% compounded annually for 2 years: interest?",
+        "options": [
+          "205",
+          "200",
+          "210",
+          "2205"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compound interest.",
+      "parameters": {
+        "left": "With annual compounding, each year multiplies the balance by 1+r/100; interest earned becomes part of the next year's principal. Amount=P(1+r/100)^t.",
+        "right": "Compare simple and compound interest for three years under the same rate.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Compound interest in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare simple and compound interest for three years under the same rate."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    },
+    {
+      "id": "kinetic.quant.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compound interest without reopening the explanation.",
+      "parameters": {
+        "prompt": "₹2000 at 5% compounded annually for 2 years: interest?",
+        "options": [
+          "205",
+          "200",
+          "210",
+          "2205"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.011",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.compound_interest"
+  },
+  "prerequisites": []
+}

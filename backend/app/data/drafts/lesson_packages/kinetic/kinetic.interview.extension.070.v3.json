@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.extension.070.v3",
+  "content_version": 1,
+  "skill_id": "technical_interview.debugging_interview",
+  "title": "Verify fix and neighboring behavior",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.extension.070.v3.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: After fixing, test original failure, adjacent boundaries and relevant regressions.",
+      "parameters": {
+        "concept": "Verify fix and neighboring behavior",
+        "description": "After fixing, test original failure, adjacent boundaries and relevant regressions.",
+        "worked_example": {
+          "title": "Analyze an interview response",
+          "problem": "Fix off-by-one then test lengths 0,1,2 and existing samples."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Verify fix and neighboring behavior.",
+      "parameters": {
+        "prompt": "Previously failing sample now passes. What further evidence needed?",
+        "options": [
+          "Change unrelated code without checking the failure",
+          "Run failure and regression tests",
+          "Construct minimal reproducer",
+          "Compare first divergent state"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.070.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Verify fix and neighboring behavior.",
+      "parameters": {
+        "prompt": "Fix off-by-one then test lengths 0,1,2 and existing samples.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.070.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Verify fix and neighboring behavior.",
+      "parameters": {
+        "prompt": "How verify boundary change did not break neighboring cases?",
+        "options": [
+          "Run failure and regression tests",
+          "Construct minimal reproducer",
+          "Compare first divergent state",
+          "Change unrelated code without checking the failure"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.070.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Verify fix and neighboring behavior.",
+      "parameters": {
+        "left": "After fixing, test original failure, adjacent boundaries and relevant regressions.",
+        "right": "Give a 60–90 second spoken or written response demonstrating verify fix and neighboring behavior. Use a real example or label it hypothetical; distinguish your action, evidence and limitations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Verify fix and neighboring behavior in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Give a 60–90 second spoken or written response demonstrating verify fix and neighboring behavior. Use a real example or label it hypothetical; distinguish your action, evidence and limitations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.070.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    },
+    {
+      "id": "kinetic.interview.extension.070.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Verify fix and neighboring behavior without reopening the explanation.",
+      "parameters": {
+        "prompt": "How verify boundary change did not break neighboring cases?",
+        "options": [
+          "Run failure and regression tests",
+          "Construct minimal reproducer",
+          "Compare first divergent state",
+          "Change unrelated code without checking the failure"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.extension.070.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.interview.070"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.interview.070",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "technical_interview.debugging_interview"
+  },
+  "prerequisites": []
+}

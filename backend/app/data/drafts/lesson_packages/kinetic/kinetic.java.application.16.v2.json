@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.16.v2",
+  "content_version": 1,
+  "skill_id": "coding.types",
+  "title": "Compare wrapper values without identity assumptions",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.16.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Boxed integers can share cached objects; Integer.valueOf caches at least -128 through 127.",
+      "parameters": {
+        "concept": "Compare wrapper values without identity assumptions",
+        "description": "Boxed integers can share cached objects; Integer.valueOf caches at least -128 through 127.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nInteger a=127,b=127;System.out.println(a==b);\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compare wrapper values without identity assumptions.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "Compilation fails",
+          "No output",
+          "null",
+          "true"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.16.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Compare wrapper values without identity assumptions.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.16.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compare wrapper values without identity assumptions.",
+      "parameters": {
+        "prompt": "Should Integer identity be used for general value equality?",
+        "options": [
+          "No, use equals or deliberate unboxing",
+          "Yes for all int values",
+          "Yes for all wrapper types",
+          "Only compare hash codes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.16.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compare wrapper values without identity assumptions.",
+      "parameters": {
+        "left": "Boxed integers can share cached objects; Integer.valueOf caches at least -128 through 127.",
+        "right": "Compare two input-derived Integer values safely, including null.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Compare wrapper values without identity assumptions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare two input-derived Integer values safely, including null."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.16.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    },
+    {
+      "id": "kinetic.java.application.16.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compare wrapper values without identity assumptions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Should Integer identity be used for general value equality?",
+        "options": [
+          "No, use equals or deliberate unboxing",
+          "Yes for all int values",
+          "Yes for all wrapper types",
+          "Only compare hash codes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.16.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.16",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.types"
+  },
+  "prerequisites": []
+}

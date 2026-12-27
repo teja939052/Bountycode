@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.16.v5",
+  "content_version": 1,
+  "skill_id": "dsa.variable_sliding_window",
+  "title": "Maintain a window with at most k odd elements",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Count all subarrays containing at most k odd values. Shrink the left boundary until the odd-count constraint holds; every suffix ending at the current right boundary then qualifies.",
+      "parameters": {
+        "concept": "Maintain a window with at most k odd elements",
+        "description": "Count all subarrays containing at most k odd values. Shrink the left boundary until the odd-count constraint holds; every suffix ending at the current right boundary then qualifies.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Count all subarrays containing at most k odd values. Shrink the left boundary until the odd-count constraint holds; every suffix ending at the current right boundary then qualifies.",
+          "code": "a=[1,2,1]\nk=1\nleft=odd=res=0\nfor right,x in enumerate(a):\n    odd+=x&1\n    while odd>k: odd-=a[left]&1;left+=1\n    res+=right-left+1\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Maintain a window with at most k odd elements.",
+      "parameters": {
+        "prompt": "Predict the exact output for Count subarrays with at most 0 odds in [2,4,6].",
+        "options": [
+          "6",
+          "5",
+          "7",
+          "No output"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.16.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Maintain a window with at most k odd elements.",
+      "parameters": {
+        "prompt": "Count all subarrays containing at most k odd values. Shrink the left boundary until the odd-count constraint holds; every suffix ending at the current right boundary then qualifies.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.16.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Maintain a window with at most k odd elements.",
+      "parameters": {
+        "prompt": "Why do all suffixes of a valid window satisfy the odd-count limit?",
+        "options": [
+          "Every suffix has exactly k odd elements",
+          "All suffixes have the same length",
+          "Odd elements vanish when a suffix is selected",
+          "Removing elements cannot increase the number of odd elements"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.16.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Maintain a window with at most k odd elements.",
+      "parameters": {
+        "left": "Count all subarrays containing at most k odd values. Shrink the left boundary until the odd-count constraint holds; every suffix ending at the current right boundary then qualifies.",
+        "right": "Use atMost(k)-atMost(k-1) to count subarrays with exactly k odds; define atMost(-1)=0.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Maintain a window with at most k odd elements in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use atMost(k)-atMost(k-1) to count subarrays with exactly k odds; define atMost(-1)=0."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.16.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.16.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Maintain a window with at most k odd elements without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why do all suffixes of a valid window satisfy the odd-count limit?",
+        "options": [
+          "Every suffix has exactly k odd elements",
+          "All suffixes have the same length",
+          "Odd elements vanish when a suffix is selected",
+          "Removing elements cannot increase the number of odd elements"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.16.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.16"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.16",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.variable_sliding_window"
+  },
+  "prerequisites": []
+}

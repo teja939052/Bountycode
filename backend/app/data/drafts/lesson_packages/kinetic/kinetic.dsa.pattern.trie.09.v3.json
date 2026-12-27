@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.trie.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.strings",
+  "title": "KMP prefix function",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information.",
+      "parameters": {
+        "concept": "KMP prefix function",
+        "description": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,1,2,1]\nn=len(a)\np=[0]*n\nfor i in range(1,n):\n    j=p[i-1]\n    while j and a[i]!=a[j]:j=p[j-1]\n    if a[i]==a[j]:j+=1\n    p[i]=j\nprint(*p)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for KMP prefix function.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Constant symbols\".",
+        "options": [
+          "0 0 1 2 3",
+          "0 1 2",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using KMP prefix function.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in KMP prefix function.",
+      "parameters": {
+        "prompt": "What does pi[i] measure?",
+        "options": [
+          "Number of repeated symbols anywhere",
+          "Longest complete suffix only",
+          "Longest proper prefix also a suffix of prefix ending at i",
+          "The first mismatch index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for KMP prefix function.",
+      "parameters": {
+        "left": "KMP prefix function pi[i] is the longest proper prefix of pattern[0:i+1] that is also a suffix. On mismatch, fall back to pi[j-1] rather than restarting from zero; this reuses known border information.",
+        "right": "Use the prefix function to search a text with overlapping matches.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply KMP prefix function in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use the prefix function to search a text with overlapping matches."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for KMP prefix function without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does pi[i] measure?",
+        "options": [
+          "Number of repeated symbols anywhere",
+          "Longest complete suffix only",
+          "Longest proper prefix also a suffix of prefix ending at i",
+          "The first mismatch index"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.trie.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.strings"
+  },
+  "prerequisites": []
+}

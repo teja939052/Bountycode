@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.074.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.trains_boats_streams",
+  "title": "Train passing a stationary pole",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.074.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To completely pass a point, the train travels its own length. Convert km/h to m/s using 5/18.",
+      "parameters": {
+        "concept": "Train passing a stationary pole",
+        "description": "To completely pass a point, the train travels its own length. Convert km/h to m/s using 5/18.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Train length 180 m, speed 54 km/h. Seconds to pass a pole?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Train passing a stationary pole.",
+      "parameters": {
+        "prompt": "Train length 240 m, speed 72 km/h. Seconds to pass a pole?",
+        "options": [
+          "12",
+          "13",
+          "11",
+          "24"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.074.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Train passing a stationary pole.",
+      "parameters": {
+        "prompt": "Train length 180 m, speed 54 km/h. Seconds to pass a pole?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.074.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Train passing a stationary pole.",
+      "parameters": {
+        "prompt": "Train length 150 m, speed 36 km/h. Seconds to pass a pole?",
+        "options": [
+          "16",
+          "14",
+          "30",
+          "15"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.074.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Train passing a stationary pole.",
+      "parameters": {
+        "left": "To completely pass a point, the train travels its own length. Convert km/h to m/s using 5/18.",
+        "right": "Compare passing a pole and a platform.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Train passing a stationary pole in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare passing a pole and a platform."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.074.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.074.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Train passing a stationary pole without reopening the explanation.",
+      "parameters": {
+        "prompt": "Train length 150 m, speed 36 km/h. Seconds to pass a pole?",
+        "options": [
+          "16",
+          "14",
+          "30",
+          "15"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.074.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.074"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.074",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.trains_boats_streams"
+  },
+  "prerequisites": []
+}

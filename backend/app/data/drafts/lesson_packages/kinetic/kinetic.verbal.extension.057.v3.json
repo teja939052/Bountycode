@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.057.v3",
+  "content_version": 1,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Central claim versus supporting detail",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.057.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: The central claim encompasses the passage; details support or illustrate it.",
+      "parameters": {
+        "concept": "Central claim versus supporting detail",
+        "description": "The central claim encompasses the passage; details support or illustrate it.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "Text: Trees cool streets. Shade reduces heat and leaves release water. Claim: Trees cool streets."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Central claim versus supporting detail.",
+      "parameters": {
+        "prompt": "Text: Trees cool streets. Shade reduces heat and leaves release water. Claim: Shade reduces heat.",
+        "options": [
+          "Supporting detail",
+          "Unrelated",
+          "Contradiction",
+          "Main claim"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.057.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Central claim versus supporting detail.",
+      "parameters": {
+        "prompt": "Text: Trees cool streets. Shade reduces heat and leaves release water. Claim: Trees cool streets.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.057.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Central claim versus supporting detail.",
+      "parameters": {
+        "prompt": "Text: Trees cool streets. Shade reduces heat and leaves release water. Claim: Trees make streets hotter.",
+        "options": [
+          "Unrelated",
+          "Contradiction",
+          "Main claim",
+          "Supporting detail"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.057.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Central claim versus supporting detail.",
+      "parameters": {
+        "left": "The central claim encompasses the passage; details support or illustrate it.",
+        "right": "Create a new sentence or short passage demonstrating central claim versus supporting detail. Explain the intended answer and why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Central claim versus supporting detail in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a new sentence or short passage demonstrating central claim versus supporting detail. Explain the intended answer and why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.057.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.057.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Central claim versus supporting detail without reopening the explanation.",
+      "parameters": {
+        "prompt": "Text: Trees cool streets. Shade reduces heat and leaves release water. Claim: Trees make streets hotter.",
+        "options": [
+          "Unrelated",
+          "Contradiction",
+          "Main claim",
+          "Supporting detail"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.057.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.057"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.057",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.reading_comprehension"
+  },
+  "prerequisites": []
+}

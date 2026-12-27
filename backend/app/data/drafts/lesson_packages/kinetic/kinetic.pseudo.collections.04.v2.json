@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.collections.04.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.state_tracing",
+  "title": "Shift a suffix without losing values",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.collections.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: To open an insertion gap in a contiguous buffer with spare capacity, shift the occupied suffix right from its last element toward the insertion point.",
+      "parameters": {
+        "concept": "Shift a suffix without losing values",
+        "description": "To open an insertion gap in a contiguous buffer with spare capacity, shift the occupied suffix right from its last element toward the insertion point.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "A←[2,4,6,0]; logical length=3; insert 9 at index 1 by copying A[3]←A[2], A[2]←A[1], A[1]←9."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Shift a suffix without losing values.",
+      "parameters": {
+        "prompt": "A←[1,3,5,0]; A[2]←A[1]; A[3]←A[2]; A[1]←8. Final array?",
+        "options": [
+          "[8,1,3,5]",
+          "[1,8,3,5]",
+          "[1,8,3,3]",
+          "[1,3,5,8]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Shift a suffix without losing values.",
+      "parameters": {
+        "prompt": "A←[2,4,6,0]; logical length=3; insert 9 at index 1 by copying A[3]←A[2], A[2]←A[1], A[1]←9.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Shift a suffix without losing values.",
+      "parameters": {
+        "prompt": "For inserting at index 2 of a logical length 5, how many occupied elements shift?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Shift a suffix without losing values.",
+      "parameters": {
+        "left": "To open an insertion gap in a contiguous buffer with spare capacity, shift the occupied suffix right from its last element toward the insertion point.",
+        "right": "Trace insertion at the first and last possible positions of a buffer with one spare slot.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Shift a suffix without losing values in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace insertion at the first and last possible positions of a buffer with one spare slot."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.collections.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Shift a suffix without losing values without reopening the explanation.",
+      "parameters": {
+        "prompt": "For inserting at index 2 of a logical length 5, how many occupied elements shift?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.collections.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.collections.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.collections.04",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.state_tracing"
+  },
+  "prerequisites": []
+}

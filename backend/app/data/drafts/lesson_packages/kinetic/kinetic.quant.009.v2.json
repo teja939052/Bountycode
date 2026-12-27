@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.009.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.marked_price_discounts",
+  "title": "Discount",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.009.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Discount is a reduction from marked price. The price factor is 1-d/100. Multiple discounts multiply their factors rather than adding their rates.",
+      "parameters": {
+        "concept": "Discount",
+        "description": "Discount is a reduction from marked price. The price factor is 1-d/100. Multiple discounts multiply their factors rather than adding their rates.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A ₹1200 marked price has a 25% discount. Final price?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Discount.",
+      "parameters": {
+        "prompt": "A ₹1200 marked price has a 25% discount. Final price?",
+        "options": [
+          "300",
+          "900",
+          "950",
+          "1000"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.009.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Discount.",
+      "parameters": {
+        "prompt": "A ₹1200 marked price has a 25% discount. Final price?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.009.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Discount.",
+      "parameters": {
+        "prompt": "A ₹1000 item gets 10% and then 20% off. Final price?",
+        "options": [
+          "700",
+          "800",
+          "720",
+          "900"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.009.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Discount.",
+      "parameters": {
+        "left": "Discount is a reduction from marked price. The price factor is 1-d/100. Multiple discounts multiply their factors rather than adding their rates.",
+        "right": "Calculate the equivalent single discount for two successive reductions.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Discount in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Calculate the equivalent single discount for two successive reductions."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.009.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    },
+    {
+      "id": "kinetic.quant.009.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Discount without reopening the explanation.",
+      "parameters": {
+        "prompt": "A ₹1000 item gets 10% and then 20% off. Final price?",
+        "options": [
+          "700",
+          "800",
+          "720",
+          "900"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.009.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.009",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.marked_price_discounts"
+  },
+  "prerequisites": []
+}

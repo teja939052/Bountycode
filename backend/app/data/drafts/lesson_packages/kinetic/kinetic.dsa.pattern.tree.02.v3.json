@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.tree.02.v3",
+  "content_version": 1,
+  "skill_id": "dsa.trees",
+  "title": "Height depth",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+      "parameters": {
+        "concept": "Height depth",
+        "description": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4,2,6,1,3,5,7]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\npool=[Node(x) if x!=-99 else None for x in a]\nfor i,p in enumerate(pool):\n    if p is not None:\n        if 2*i+1<n:p.l=pool[2*i+1]\n        if 2*i+2<n:p.r=pool[2*i+2]\nroot=pool[0] if n else None\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Height depth.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Empty\".",
+        "options": [
+          "3",
+          "No output",
+          "0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.tree.02.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Height depth.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.tree.02.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Height depth.",
+      "parameters": {
+        "prompt": "What is leaf height in this convention?",
+        "options": [
+          "0",
+          "2",
+          "Its value",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.tree.02.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Height depth.",
+      "parameters": {
+        "left": "Depth counts edges from the root; height in nodes is 1+max(child heights), with empty height zero. A leaf height is one. Input fixtures build linked nodes from complete-array position labels; -99 marks absence.",
+        "right": "Compute node depths and convert height to edge convention.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Height depth in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compute node depths and convert height to edge convention."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.tree.02.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.tree.02.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Height depth without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is leaf height in this convention?",
+        "options": [
+          "0",
+          "2",
+          "Its value",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.tree.02.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.tree.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.tree.02",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.trees"
+  },
+  "prerequisites": []
+}

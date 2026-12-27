@@ -6,6 +6,7 @@ MAX_PROGRAM = 128
 MAX_INT = 10**12
 MAX_ARRAY = 64
 MAX_STRING = 256
+MAX_CALL_DEPTH = 32
 
 class MachineError(ValueError):
     pass
@@ -67,38 +68,91 @@ def expr(e, variables, depth=0):
 def initialize(program, variables=None):
     if not isinstance(program,list) or not 1 <= len(program) <= MAX_PROGRAM: raise MachineError('invalid program size')
     for ins in program:
-        if not isinstance(ins,dict) or ins.get('op') not in ('assign','array_assign','print','branch','jump','halt'):
+        if not isinstance(ins,dict) or ins.get('op') not in ('assign','array_assign','print','branch','jump','call','return','halt'):
             raise MachineError('unsupported instruction')
         for key in ('target','if_true','if_false'):
             if key in ins and (type(ins[key]) is not int or not 0 <= ins[key] < len(program)):
                 raise MachineError('invalid jump target')
         if ins['op']=='branch' and not {'if_true','if_false'} <= ins.keys(): raise MachineError('missing branch target')
         if ins['op']=='jump' and 'target' not in ins: raise MachineError('missing jump target')
+        if ins['op']=='call':
+            if type(ins.get('target')) is not int or not 0 <= ins['target'] < len(program):
+                raise MachineError('invalid call target')
+            if 'arguments' in ins and type(ins['arguments']) is not dict:
+                raise MachineError('call arguments must be an object')
+        if ins['op']=='return' and 'expression' in ins and type(ins['expression']) is not dict:
+            raise MachineError('invalid return expression')
     initial = {k:value(v) for k,v in (variables or {}).items()}
-    return {'program':deepcopy(program),'initial':initial,'history':[{'pc':0,'variables':deepcopy(initial),'output':[],'status':'running','event':None}],'cursor':0}
+    return {'program':deepcopy(program),'initial':initial,'history':[{
+        'pc':0,'variables':deepcopy(initial),'output':[],'status':'running','event':None,
+        'call_stack':[{
+            'frame_id':'main:0','function':'main','params':{},'locals':{},
+            'return_address':None,'return_variable':None,'status':'active',
+        }],
+    }],'cursor':0}
 
 def step(state):
     s=deepcopy(state); i=s['cursor']; old=s['history'][i]
     if old['status']!='running': return s
     if i+1 < len(s['history']): s['cursor']+=1; return s
     new=deepcopy(old); pc=old['pc']; ins=s['program'][pc]; op=ins['op']; v=new['variables']
+    new.setdefault('call_stack',[{
+        'frame_id':'main:0','function':'main','params':{},'locals':{},
+        'return_address':None,'return_variable':None,'status':'active',
+    }])
     new['pc']=pc+1; new['event']={'pc':pc,'op':op,'changed':[]}
+    active = new['call_stack'][-1]
+    scope = dict(v)
+    scope.update(active.get('locals', {}))
+
+    def assign_visible(name, result):
+        if len(new['call_stack']) > 1:
+            active.setdefault('locals', {})[name] = result
+        else:
+            v[name] = result
+
     try:
         if i>=MAX_STEPS: raise MachineError('step limit reached')
         if op=='assign':
             name=ins.get('variable')
             if not isinstance(name,str) or not name.isidentifier(): raise MachineError('invalid variable')
-            v[name]=expr(ins.get('expression'),v)
+            assign_visible(name, expr(ins.get('expression'),scope))
         elif op=='array_assign':
-            name=ins.get('array'); arr=v.get(name); idx=integer(expr(ins.get('index'),v))
+            name=ins.get('array'); arr=scope.get(name); idx=integer(expr(ins.get('index'),scope))
             if type(arr) is not list or not 0<=idx<len(arr): raise MachineError('array index out of bounds')
-            arr[idx]=integer(expr(ins.get('value'),v))
-        elif op=='print': new['output'].append(expr(ins.get('expression'),v))
+            arr[idx]=integer(expr(ins.get('value'),scope))
+        elif op=='print': new['output'].append(expr(ins.get('expression'),scope))
         elif op=='branch':
-            cond=expr(ins.get('condition'),v)
+            cond=expr(ins.get('condition'),scope)
             if type(cond) is not bool: raise MachineError('branch requires boolean')
             new['pc']=ins['if_true' if cond else 'if_false']; new['event']['condition']=cond
         elif op=='jump': new['pc']=ins['target']
+        elif op=='call':
+            if len(new['call_stack']) >= MAX_CALL_DEPTH: raise MachineError('call depth limit reached')
+            arguments = {name: expr(argument, scope) for name, argument in (ins.get('arguments') or {}).items()}
+            function = ins.get('function')
+            if not isinstance(function, str) or not function.strip(): raise MachineError('invalid function name')
+            frame_id = f"{function}:{i}"
+            new['call_stack'].append({
+                'frame_id':frame_id,'function':function,'params':arguments,
+                'locals':dict(arguments),'return_address':ins.get('return_address', pc + 1),
+                'return_variable':ins.get('return_variable'),'status':'active',
+            })
+            new['pc']=ins['target']
+            new['event'].update(kind='method_entry', function=function, frame_id=frame_id, parameters=arguments)
+        elif op=='return':
+            if len(new['call_stack']) == 1: raise MachineError('return outside method')
+            returned = expr(ins['expression'], scope) if ins.get('expression') is not None else None
+            removed = new['call_stack'].pop()
+            caller = new['call_stack'][-1]
+            return_variable = removed.get('return_variable')
+            if return_variable:
+                if len(new['call_stack']) > 1:
+                    caller.setdefault('locals', {})[return_variable] = returned
+                else:
+                    v[return_variable] = returned
+            new['pc']=removed.get('return_address', pc + 1)
+            new['event'].update(kind='method_return', function=removed.get('function'), frame_id=removed.get('frame_id'), return_value=returned, frame_removed=True)
         elif op=='halt': new['status']='halted'; new['pc']=pc
         if new['pc']>=len(s['program']): new['status']='halted'
         new['event']['changed']=[k for k in v if k not in old['variables'] or v[k]!=old['variables'][k]]
@@ -118,6 +172,17 @@ def transition(state, action):
 def public_view(state):
     # Only current state, not future snapshots or grading answers.
     i=state['cursor']; frame=deepcopy(state['history'][i]); frame['step']=i
+    frame['call_frames']=[{
+        'frame_id': item.get('frame_id'),
+        'function': item.get('function'),
+        'params': deepcopy(item.get('params', {})),
+        'locals': deepcopy(item.get('locals', {})),
+        'return_address': item.get('return_address'),
+        'status': item.get('status', 'active'),
+    } for item in frame.get('call_stack', [])]
+    frame.pop('call_stack', None)
+    frame.pop('program', None)
+    frame.pop('initial', None)
     frame['allowed_actions']=['reset']+(['step_backward'] if i else [])+(['step_forward'] if frame['status']=='running' else [])
     return frame
 

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.088.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.syllogisms",
+  "title": "Disjointness conversion",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.088.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: No A are B entails no B are A; intersection is symmetric.",
+      "parameters": {
+        "concept": "Disjointness conversion",
+        "description": "No A are B entails no B are A; intersection is symmetric.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "No engineers are minors. No minors are engineers?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Disjointness conversion.",
+      "parameters": {
+        "prompt": "No A are B. Some A exist?",
+        "options": [
+          "Contradicted",
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.088.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Disjointness conversion.",
+      "parameters": {
+        "prompt": "No engineers are minors. No minors are engineers?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.088.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Disjointness conversion.",
+      "parameters": {
+        "prompt": "No A are B. Some B are A?",
+        "options": [
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed",
+          "Contradicted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.088.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Disjointness conversion.",
+      "parameters": {
+        "left": "No A are B entails no B are A; intersection is symmetric.",
+        "right": "Construct a new instance of disjointness conversion, solve it under explicit assumptions, and justify why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Disjointness conversion in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new instance of disjointness conversion, solve it under explicit assumptions, and justify why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.088.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.088.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Disjointness conversion without reopening the explanation.",
+      "parameters": {
+        "prompt": "No A are B. Some B are A?",
+        "options": [
+          "Premises inconsistent",
+          "Must follow",
+          "Not guaranteed",
+          "Contradicted"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.088.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.088"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.088",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.syllogisms"
+  },
+  "prerequisites": []
+}

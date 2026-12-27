@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.010.v2",
+  "content_version": 1,
+  "skill_id": "coding.oop",
+  "title": "Object lifetime and resource ownership",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.010.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Memory lifetime and resource lifetime are separate. C uses explicit allocation/free, C++ RAII can tie resources to object lifetime, Java and Python have managed memory but external resources should be explicitly closed with suitable language constructs.",
+      "parameters": {
+        "concept": "Object lifetime and resource ownership",
+        "description": "Memory lifetime and resource lifetime are separate. C uses explicit allocation/free, C++ RAII can tie resources to object lifetime, Java and Python have managed memory but external resources should be explicitly closed with suitable language constructs.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A file object is no longer needed. What is the safest general policy?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Object lifetime and resource ownership.",
+      "parameters": {
+        "prompt": "A file object is no longer needed. What is the safest general policy?",
+        "options": [
+          "Wait indefinitely for garbage collection",
+          "Assume memory collection instantly closes everything",
+          "Close the file deterministically using the language's resource mechanism",
+          "Leak the handle deliberately"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.010.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Object lifetime and resource ownership.",
+      "parameters": {
+        "prompt": "A file object is no longer needed. What is the safest general policy?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.010.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Object lifetime and resource ownership.",
+      "parameters": {
+        "prompt": "What is a common C++ technique for releasing owned resources at scope exit?",
+        "options": [
+          "A global mutable flag only",
+          "A Python decorator",
+          "Ignoring destructors",
+          "RAII"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.010.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Object lifetime and resource ownership.",
+      "parameters": {
+        "left": "Memory lifetime and resource lifetime are separate. C uses explicit allocation/free, C++ RAII can tie resources to object lifetime, Java and Python have managed memory but external resources should be explicitly closed with suitable language constructs.",
+        "right": "Compare C cleanup paths, C++ RAII, Python with and Java try-with-resources.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Object lifetime and resource ownership in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare C cleanup paths, C++ RAII, Python with and Java try-with-resources."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.010.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    },
+    {
+      "id": "kinetic.oop.010.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Object lifetime and resource ownership without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is a common C++ technique for releasing owned resources at scope exit?",
+        "options": [
+          "A global mutable flag only",
+          "A Python decorator",
+          "Ignoring destructors",
+          "RAII"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.010.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.010",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.oop"
+  },
+  "prerequisites": []
+}

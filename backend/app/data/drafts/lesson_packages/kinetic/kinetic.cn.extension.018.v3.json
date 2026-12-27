@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.extension.018.v3",
+  "content_version": 1,
+  "skill_id": "networking.tcp_ip_stack",
+  "title": "Connection establishment sequence",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.extension.018.v3.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: TCP establishes connection state with SYN, SYN-ACK and ACK under the ordinary handshake.",
+      "parameters": {
+        "concept": "Connection establishment sequence",
+        "description": "TCP establishes connection state with SYN, SYN-ACK and ACK under the ordinary handshake.",
+        "worked_example": {
+          "title": "Trace the network behavior",
+          "problem": "Client SYN is followed by server SYN-ACK and client ACK."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Connection establishment sequence.",
+      "parameters": {
+        "prompt": "Which mechanism establishes TCP connection state?",
+        "options": [
+          "FIN",
+          "three-way handshake",
+          "cumulative ACK",
+          "retransmission"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.018.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Connection establishment sequence.",
+      "parameters": {
+        "prompt": "Client SYN is followed by server SYN-ACK and client ACK.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.018.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Connection establishment sequence.",
+      "parameters": {
+        "prompt": "What exchange normally precedes TCP application data?",
+        "options": [
+          "three-way handshake",
+          "cumulative ACK",
+          "retransmission",
+          "FIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.018.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Connection establishment sequence.",
+      "parameters": {
+        "left": "TCP establishes connection state with SYN, SYN-ACK and ACK under the ordinary handshake.",
+        "right": "Draw or trace a packet-level example of connection establishment sequence, then explain the result if one relevant condition changes.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Connection establishment sequence in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw or trace a packet-level example of connection establishment sequence, then explain the result if one relevant condition changes."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.018.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    },
+    {
+      "id": "kinetic.cn.extension.018.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Connection establishment sequence without reopening the explanation.",
+      "parameters": {
+        "prompt": "What exchange normally precedes TCP application data?",
+        "options": [
+          "three-way handshake",
+          "cumulative ACK",
+          "retransmission",
+          "FIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.extension.018.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cn.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cn.018",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.tcp_ip_stack"
+  },
+  "prerequisites": []
+}

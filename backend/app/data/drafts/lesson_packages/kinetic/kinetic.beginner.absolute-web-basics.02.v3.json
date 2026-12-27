@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.absolute-web-basics.02.v3",
+  "content_version": 1,
+  "skill_id": "internet.client_server",
+  "title": "Server response role",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A server handles requests and provides responses or services according to protocol and implementation.",
+      "parameters": {
+        "concept": "Server response role",
+        "description": "A server handles requests and provides responses or services according to protocol and implementation.",
+        "worked_example": {
+          "title": "Follow a concrete example",
+          "problem": "A web service returns a requested page."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Server response role.",
+      "parameters": {
+        "prompt": "Which participant handles an incoming web request?",
+        "options": [
+          "URL",
+          "remote execution",
+          "server",
+          "client"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.02.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Server response role.",
+      "parameters": {
+        "prompt": "A web service returns a requested page.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.02.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Server response role.",
+      "parameters": {
+        "prompt": "What role is the program accepting API requests?",
+        "options": [
+          "remote execution",
+          "server",
+          "client",
+          "URL"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.02.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Server response role.",
+      "parameters": {
+        "left": "A server handles requests and provides responses or services according to protocol and implementation.",
+        "right": "Demonstrate server response role in a small safe example on your own computer or a written trace, explaining the observed result.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Server response role in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Demonstrate server response role in a small safe example on your own computer or a written trace, explaining the observed result."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.02.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-web-basics.02.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Server response role without reopening the explanation.",
+      "parameters": {
+        "prompt": "What role is the program accepting API requests?",
+        "options": [
+          "remote execution",
+          "server",
+          "client",
+          "URL"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-web-basics.02.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-web-basics.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.absolute-web-basics.02",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "internet.client_server"
+  },
+  "prerequisites": []
+}

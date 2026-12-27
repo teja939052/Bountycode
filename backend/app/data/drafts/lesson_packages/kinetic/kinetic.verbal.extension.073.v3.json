@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.extension.073.v3",
+  "content_version": 1,
+  "skill_id": "verbal.sentence_correction",
+  "title": "Comma splice recognition",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.extension.073.v3.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Two independent clauses cannot normally be joined by only a comma; use a conjunction, semicolon or period.",
+      "parameters": {
+        "concept": "Comma splice recognition",
+        "description": "Two independent clauses cannot normally be joined by only a comma; use a conjunction, semicolon or period.",
+        "worked_example": {
+          "title": "Follow the language rule",
+          "problem": "The test failed, we reran it. Classify."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Comma splice recognition.",
+      "parameters": {
+        "prompt": "The test failed, so we reran it. Classify.",
+        "options": [
+          "Comma splice",
+          "Correct coordination",
+          "Fragment",
+          "Question"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.073.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Comma splice recognition.",
+      "parameters": {
+        "prompt": "The test failed, we reran it. Classify.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.073.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Comma splice recognition.",
+      "parameters": {
+        "prompt": "Although the test failed. Classify.",
+        "options": [
+          "Correct coordination",
+          "Fragment",
+          "Question",
+          "Comma splice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.073.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Comma splice recognition.",
+      "parameters": {
+        "left": "Two independent clauses cannot normally be joined by only a comma; use a conjunction, semicolon or period.",
+        "right": "Write a new example of comma splice recognition, explain the answer and correct a plausible mistake.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Comma splice recognition in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a new example of comma splice recognition, explain the answer and correct a plausible mistake."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.073.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    },
+    {
+      "id": "kinetic.verbal.extension.073.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Comma splice recognition without reopening the explanation.",
+      "parameters": {
+        "prompt": "Although the test failed. Classify.",
+        "options": [
+          "Correct coordination",
+          "Fragment",
+          "Question",
+          "Comma splice"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.extension.073.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.verbal.073"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.verbal.073",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.sentence_correction"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.039.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.divisibility_rules",
+  "title": "Count multiples in an inclusive interval",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.039.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: There are floor(R/d)-floor((L-1)/d) multiples of positive d in [L,R].",
+      "parameters": {
+        "concept": "Count multiples in an inclusive interval",
+        "description": "There are floor(R/d)-floor((L-1)/d) multiples of positive d in [L,R].",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "How many multiples of 6 lie in the inclusive interval 13 to 48?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count multiples in an inclusive interval.",
+      "parameters": {
+        "prompt": "How many multiples of 7 lie in the inclusive interval 20 to 79?",
+        "options": [
+          "10",
+          "8",
+          "18",
+          "9"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.039.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Count multiples in an inclusive interval.",
+      "parameters": {
+        "prompt": "How many multiples of 6 lie in the inclusive interval 13 to 48?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.039.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count multiples in an inclusive interval.",
+      "parameters": {
+        "prompt": "How many multiples of 8 lie in the inclusive interval 31 to 99?",
+        "options": [
+          "8",
+          "18",
+          "9",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.039.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count multiples in an inclusive interval.",
+      "parameters": {
+        "left": "There are floor(R/d)-floor((L-1)/d) multiples of positive d in [L,R].",
+        "right": "Handle an interval whose endpoints are both multiples of d.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Count multiples in an inclusive interval in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Handle an interval whose endpoints are both multiples of d."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.039.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.039.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count multiples in an inclusive interval without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many multiples of 8 lie in the inclusive interval 31 to 99?",
+        "options": [
+          "8",
+          "18",
+          "9",
+          "10"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.039.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.039"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.039",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.divisibility_rules"
+  },
+  "prerequisites": []
+}

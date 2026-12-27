@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.binary-search.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.boundary_search",
+  "title": "Count values in a closed interval using two search boundaries",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a sorted array, count values in [L,R] by subtracting the first index with value>=L from the first index with value>R. Duplicate boundary values are handled by the different comparisons.",
+      "parameters": {
+        "concept": "Count values in a closed interval using two search boundaries",
+        "description": "For a sorted array, count values in [L,R] by subtracting the first index with value>=L from the first index with value>R. Duplicate boundary values are handled by the different comparisons.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "For a sorted array, count values in [L,R] by subtracting the first index with value>=L from the first index with value>R. Duplicate boundary values are handled by the different comparisons.",
+          "code": "a=[1,2,2,4,5]\nfrom bisect import bisect_left,bisect_right\nprint(bisect_right(a,4)-bisect_left(a,2))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count values in a closed interval using two search boundaries.",
+      "parameters": {
+        "prompt": "Predict the exact output for Count values in [2,2] in [1,3,3,5].",
+        "options": [
+          "3",
+          "1",
+          "-1",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Count values in a closed interval using two search boundaries.",
+      "parameters": {
+        "prompt": "For a sorted array, count values in [L,R] by subtracting the first index with value>=L from the first index with value>R. Duplicate boundary values are handled by the different comparisons.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count values in a closed interval using two search boundaries.",
+      "parameters": {
+        "prompt": "Which right boundary includes every occurrence equal to R?",
+        "options": [
+          "The first index greater than or equal to R",
+          "The last index strictly less than R",
+          "The first index equal to L",
+          "The first index strictly greater than R"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count values in a closed interval using two search boundaries.",
+      "parameters": {
+        "left": "For a sorted array, count values in [L,R] by subtracting the first index with value>=L from the first index with value>R. Duplicate boundary values are handled by the different comparisons.",
+        "right": "Use two searches to answer many interval-count queries on immutable sorted data.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Count values in a closed interval using two search boundaries in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use two searches to answer many interval-count queries on immutable sorted data."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.binary-search.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count values in a closed interval using two search boundaries without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which right boundary includes every occurrence equal to R?",
+        "options": [
+          "The first index greater than or equal to R",
+          "The last index strictly less than R",
+          "The first index equal to L",
+          "The first index strictly greater than R"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.binary-search.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.binary-search.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.binary-search.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.boundary_search"
+  },
+  "prerequisites": []
+}

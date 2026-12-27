@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.expressions.01.v1",
+  "content_version": 1,
+  "skill_id": "coding.expressions",
+  "title": "Arithmetic operators",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.expressions.01.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Arithmetic transforms numeric inputs into new values.",
+      "parameters": {
+        "concept": "Arithmetic operators",
+        "description": "Arithmetic transforms numeric inputs into new values.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "A shop has 12 boxes of 6 items and sells 5 items. Remaining stock = 12×6−5 = 67."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Arithmetic operators.",
+      "parameters": {
+        "prompt": "Three packets with eight items each contain how many?",
+        "options": [
+          "5",
+          "38",
+          "11",
+          "24"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.01.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Arithmetic operators.",
+      "parameters": {
+        "prompt": "A shop has 12 boxes of 6 items and sells 5 items. Remaining stock = 12×6−5 = 67.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.01.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Arithmetic operators.",
+      "parameters": {
+        "prompt": "After selling seven of those 24 items, what remains?",
+        "options": [
+          "7",
+          "31",
+          "17",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.01.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Arithmetic operators.",
+      "parameters": {
+        "left": "Arithmetic transforms numeric inputs into new values.",
+        "right": "Express a two-item bill including quantities and a fixed delivery charge.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Arithmetic operators in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Express a two-item bill including quantities and a fixed delivery charge."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.01.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.expressions.01.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Arithmetic operators without reopening the explanation.",
+      "parameters": {
+        "prompt": "After selling seven of those 24 items, what remains?",
+        "options": [
+          "7",
+          "31",
+          "17",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.expressions.01.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.expressions.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.expressions.01",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.expressions"
+  },
+  "prerequisites": []
+}

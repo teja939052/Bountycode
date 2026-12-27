@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.20.v5",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Traverse matrix anti-diagonals by coordinate sum",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An anti-diagonal groups cells with the same row-plus-column index. Iterate that sum from zero through rows+cols-2; derive the legal row range and compute column=sum-row.",
+      "parameters": {
+        "concept": "Traverse matrix anti-diagonals by coordinate sum",
+        "description": "An anti-diagonal groups cells with the same row-plus-column index. Iterate that sum from zero through rows+cols-2; derive the legal row range and compute column=sum-row.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "An anti-diagonal groups cells with the same row-plus-column index. Iterate that sum from zero through rows+cols-2; derive the legal row range and compute column=sum-row.",
+          "code": "a=[1,2,3,4,5,6]\nr,c=2,3\nout=[]\nfor s in range(r+c-1):\n    for i in range(max(0,s-c+1),min(r-1,s)+1): out.append(a[i*c+s-i])\nprint(*out)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Traverse matrix anti-diagonals by coordinate sum.",
+      "parameters": {
+        "prompt": "Predict the exact output for 3×2 row-major matrix [1,2,3,4,5,6], increasing diagonal sum and row.",
+        "options": [
+          "1 2 3 4 5 6",
+          "1 2 4 3 5 6",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.20.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Traverse matrix anti-diagonals by coordinate sum.",
+      "parameters": {
+        "prompt": "An anti-diagonal groups cells with the same row-plus-column index. Iterate that sum from zero through rows+cols-2; derive the legal row range and compute column=sum-row.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.20.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Traverse matrix anti-diagonals by coordinate sum.",
+      "parameters": {
+        "prompt": "Which equation identifies cells on one anti-diagonal?",
+        "options": [
+          "row-column is constant",
+          "row equals column",
+          "row times column is constant",
+          "row+column is constant"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.20.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Traverse matrix anti-diagonals by coordinate sum.",
+      "parameters": {
+        "left": "An anti-diagonal groups cells with the same row-plus-column index. Iterate that sum from zero through rows+cols-2; derive the legal row range and compute column=sum-row.",
+        "right": "Alternate the row iteration direction for successive anti-diagonals to form zigzag traversal.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Traverse matrix anti-diagonals by coordinate sum in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Alternate the row iteration direction for successive anti-diagonals to form zigzag traversal."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.20.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.20.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Traverse matrix anti-diagonals by coordinate sum without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which equation identifies cells on one anti-diagonal?",
+        "options": [
+          "row-column is constant",
+          "row equals column",
+          "row times column is constant",
+          "row+column is constant"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.20.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.20"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.20",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

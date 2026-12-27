@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.039.v2",
+  "content_version": 1,
+  "skill_id": "c.dynamic_memory",
+  "title": "Malloc",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.039.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: malloc allocates a requested number of bytes and returns a pointer or null on failure.",
+      "parameters": {
+        "concept": "Malloc",
+        "description": "malloc allocates a requested number of bytes and returns a pointer or null on failure.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(3*sizeof *p); if(!p)return EXIT_FAILURE; for(int i=0;i<3;i++)p[i]=i+2; printf(\"%d\\n\",p[0]+p[2]); free(p);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Malloc.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.039.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Build a solution using Malloc.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.039.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Malloc.",
+      "parameters": {
+        "prompt": "Can the program assume malloc returns zero-filled int elements?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sizeof(int)==4",
+          "Only for three elements"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.039.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Malloc.",
+      "parameters": {
+        "left": "malloc allocates a requested number of bytes and returns a pointer or null on failure.",
+        "right": "Allocate n ints with a checked size and compute their sum after initialization.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "c_memory_v1",
+      "scored": true,
+      "objective": "Apply Malloc in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Allocate n ints with a checked size and compute their sum after initialization."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.039.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    },
+    {
+      "id": "kinetic.c.039.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Malloc without reopening the explanation.",
+      "parameters": {
+        "prompt": "Can the program assume malloc returns zero-filled int elements?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sizeof(int)==4",
+          "Only for three elements"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.039.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.c.039"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.c.039",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.dynamic_memory"
+  },
+  "prerequisites": []
+}

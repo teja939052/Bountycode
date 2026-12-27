@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.003.v2",
+  "content_version": 1,
+  "skill_id": "sql.where_filtering",
+  "title": "NULL",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.003.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: NULL represents missing or unknown information, not numeric zero or empty string. Ordinary equality to NULL yields UNKNOWN; IS NULL tests for missingness.",
+      "parameters": {
+        "concept": "NULL",
+        "description": "NULL represents missing or unknown information, not numeric zero or empty string. Ordinary equality to NULL yields UNKNOWN; IS NULL tests for missingness.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which predicate finds rows with missing email?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for NULL.",
+      "parameters": {
+        "prompt": "Which predicate finds rows with missing email?",
+        "options": [
+          "email = NULL",
+          "email = ''",
+          "email <> NULL",
+          "email IS NULL"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.003.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using NULL.",
+      "parameters": {
+        "prompt": "Which predicate finds rows with missing email?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.003.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in NULL.",
+      "parameters": {
+        "prompt": "Scores: 10,NULL,20. COUNT(score) returns?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "30"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.003.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for NULL.",
+      "parameters": {
+        "left": "NULL represents missing or unknown information, not numeric zero or empty string. Ordinary equality to NULL yields UNKNOWN; IS NULL tests for missingness.",
+        "right": "Compare COUNT(*), COUNT(column), AVG(column) and IS NULL.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply NULL in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare COUNT(*), COUNT(column), AVG(column) and IS NULL."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.003.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    },
+    {
+      "id": "kinetic.sql.003.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for NULL without reopening the explanation.",
+      "parameters": {
+        "prompt": "Scores: 10,NULL,20. COUNT(score) returns?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "30"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.003.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.003"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.sql.003",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.where_filtering"
+  },
+  "prerequisites": []
+}

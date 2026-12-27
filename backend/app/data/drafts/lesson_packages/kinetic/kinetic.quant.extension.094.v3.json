@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.094.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.data_interpretation",
+  "title": "Weighted success rate across groups",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.094.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Aggregate successes and attempts before dividing; do not average rates with unequal denominators.",
+      "parameters": {
+        "concept": "Weighted success rate across groups",
+        "description": "Aggregate successes and attempts before dividing; do not average rates with unequal denominators.",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Group A has 18 successes of 20, B has 24 of 40. Overall success percentage?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Weighted success rate across groups.",
+      "parameters": {
+        "prompt": "Group A has 12 successes of 20, B has 36 of 40. Overall success percentage?",
+        "options": [
+          "80",
+          "81",
+          "79",
+          "160"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.094.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Weighted success rate across groups.",
+      "parameters": {
+        "prompt": "Group A has 18 successes of 20, B has 24 of 40. Overall success percentage?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.094.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Weighted success rate across groups.",
+      "parameters": {
+        "prompt": "Group A has 25 successes of 50, B has 15 of 30. Overall success percentage?",
+        "options": [
+          "51",
+          "49",
+          "100",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.094.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Weighted success rate across groups.",
+      "parameters": {
+        "left": "Aggregate successes and attempts before dividing; do not average rates with unequal denominators.",
+        "right": "Construct an example where the unweighted average of group rates differs.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Weighted success rate across groups in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct an example where the unweighted average of group rates differs."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.094.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.094.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Weighted success rate across groups without reopening the explanation.",
+      "parameters": {
+        "prompt": "Group A has 25 successes of 50, B has 15 of 30. Overall success percentage?",
+        "options": [
+          "51",
+          "49",
+          "100",
+          "50"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.094.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.094"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.094",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.data_interpretation"
+  },
+  "prerequisites": []
+}

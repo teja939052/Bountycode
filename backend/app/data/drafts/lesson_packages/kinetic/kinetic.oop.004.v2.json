@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.oop.004.v2",
+  "content_version": 1,
+  "skill_id": "coding.classes",
+  "title": "Construction and initialization",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.oop.004.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Construction establishes a valid initial state. C++ constructors and Java constructors initialize objects, Python __init__ configures an already created instance, and C uses explicit initialization functions or aggregate initializers. Do not expose partially initialized state.",
+      "parameters": {
+        "concept": "Construction and initialization",
+        "description": "Construction establishes a valid initial state. C++ constructors and Java constructors initialize objects, Python __init__ configures an already created instance, and C uses explicit initialization functions or aggregate initializers. Do not expose partially initialized state.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "A bounded stack capacity must be positive. When should invalid capacity be rejected?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Construction and initialization.",
+      "parameters": {
+        "prompt": "A bounded stack capacity must be positive. When should invalid capacity be rejected?",
+        "options": [
+          "During creation or initialization before use",
+          "Only after the tenth push",
+          "Never",
+          "After freeing the stack"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.004.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Construction and initialization.",
+      "parameters": {
+        "prompt": "A bounded stack capacity must be positive. When should invalid capacity be rejected?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.004.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Construction and initialization.",
+      "parameters": {
+        "prompt": "In Python, which method commonly initializes instance attributes after creation?",
+        "options": [
+          "__str__",
+          "__init__",
+          "__len__",
+          "__eq__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.004.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Construction and initialization.",
+      "parameters": {
+        "left": "Construction establishes a valid initial state. C++ constructors and Java constructors initialize objects, Python __init__ configures an already created instance, and C uses explicit initialization functions or aggregate initializers. Do not expose partially initialized state.",
+        "right": "Implement valid and invalid construction cases for a stack.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Construction and initialization in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement valid and invalid construction cases for a stack."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.004.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    },
+    {
+      "id": "kinetic.oop.004.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Construction and initialization without reopening the explanation.",
+      "parameters": {
+        "prompt": "In Python, which method commonly initializes instance attributes after creation?",
+        "options": [
+          "__str__",
+          "__init__",
+          "__len__",
+          "__eq__"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.oop.004.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.oop.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.oop.004",
+    "source_version": "1.0.0",
+    "domain": "oop",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.classes"
+  },
+  "prerequisites": []
+}

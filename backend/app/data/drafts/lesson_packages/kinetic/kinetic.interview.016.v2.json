@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.016.v2",
+  "content_version": 1,
+  "skill_id": "interview.communication",
+  "title": "HR questions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.016.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: HR questions often explore motivation, availability, teamwork and expectations. Answer honestly, link interests to the role, and discuss constraints without claiming skills or commitments you do not have. No single script suits every person.",
+      "parameters": {
+        "concept": "HR questions",
+        "description": "HR questions often explore motivation, availability, teamwork and expectations. Answer honestly, link interests to the role, and discuss constraints without claiming skills or commitments you do not have. No single script suits every person.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Asked why you want this role, what response is most credible?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for HR questions.",
+      "parameters": {
+        "prompt": "Asked why you want this role, what response is most credible?",
+        "options": [
+          "Connect your genuine interests and a relevant learning or project experience to the role's responsibilities",
+          "Say any job is identical",
+          "Invent a lifelong passion for the company",
+          "Promise skills you do not possess"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.016.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using HR questions.",
+      "parameters": {
+        "prompt": "Asked why you want this role, what response is most credible?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.016.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in HR questions.",
+      "parameters": {
+        "prompt": "Asked about relocation, but you have a genuine limitation. What is appropriate?",
+        "options": [
+          "Promise relocation regardless of your situation",
+          "Explain the limitation and ask about possible arrangements",
+          "Hide the limitation until joining",
+          "Criticize the recruiter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.016.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for HR questions.",
+      "parameters": {
+        "left": "HR questions often explore motivation, availability, teamwork and expectations. Answer honestly, link interests to the role, and discuss constraints without claiming skills or commitments you do not have. No single script suits every person.",
+        "right": "Prepare truthful answers for motivation, location, learning goals and availability.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply HR questions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prepare truthful answers for motivation, location, learning goals and availability."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.016.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    },
+    {
+      "id": "kinetic.interview.016.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for HR questions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Asked about relocation, but you have a genuine limitation. What is appropriate?",
+        "options": [
+          "Promise relocation regardless of your situation",
+          "Explain the limitation and ask about possible arrangements",
+          "Hide the limitation until joining",
+          "Criticize the recruiter"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.016.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.016"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.016",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "interview.communication"
+  },
+  "prerequisites": []
+}

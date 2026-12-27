@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.extension.055.v3",
+  "content_version": 1,
+  "skill_id": "aptitude.simple_interest",
+  "title": "Recover principal from simple interest",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.extension.055.v3.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Simple interest I=P×r×t/100, so principal is 100I/(rt).",
+      "parameters": {
+        "concept": "Recover principal from simple interest",
+        "description": "Simple interest I=P×r×t/100, so principal is 100I/(rt).",
+        "worked_example": {
+          "title": "Work through the calculation",
+          "problem": "Simple interest ₹240 over 2 years at 6% per year. Principal?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recover principal from simple interest.",
+      "parameters": {
+        "prompt": "Simple interest ₹360 over 3 years at 8% per year. Principal?",
+        "options": [
+          "1501",
+          "1499",
+          "3000",
+          "1500"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.055.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Recover principal from simple interest.",
+      "parameters": {
+        "prompt": "Simple interest ₹240 over 2 years at 6% per year. Principal?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.055.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recover principal from simple interest.",
+      "parameters": {
+        "prompt": "Simple interest ₹450 over 5 years at 6% per year. Principal?",
+        "options": [
+          "1499",
+          "3000",
+          "1500",
+          "1501"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.055.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recover principal from simple interest.",
+      "parameters": {
+        "left": "Simple interest I=P×r×t/100, so principal is 100I/(rt).",
+        "right": "Convert months to years before using an annual interest rate.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Recover principal from simple interest in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Convert months to years before using an annual interest rate."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.055.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    },
+    {
+      "id": "kinetic.quant.extension.055.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recover principal from simple interest without reopening the explanation.",
+      "parameters": {
+        "prompt": "Simple interest ₹450 over 5 years at 6% per year. Principal?",
+        "options": [
+          "1499",
+          "3000",
+          "1500",
+          "1501"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.extension.055.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.quant.055"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.quant.055",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.simple_interest"
+  },
+  "prerequisites": []
+}

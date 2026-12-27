@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.041.v3",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "Empty aggregate fallback",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.041.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: An empty SUM returns NULL; explicitly map absence to zero when desired.",
+      "parameters": {
+        "concept": "Empty aggregate fallback",
+        "description": "An empty SUM returns NULL; explicitly map absence to zero when desired.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE 1=0 returns 0."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Empty aggregate fallback.",
+      "parameters": {
+        "prompt": "Show zero when no orders match. Which SQL construct or behavior fits?",
+        "options": [
+          "MIN",
+          "MAX",
+          "COALESCE(SUM(...),0)",
+          "AVG"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.041.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Empty aggregate fallback.",
+      "parameters": {
+        "prompt": "SELECT COALESCE(SUM(amount),0) FROM orders WHERE 1=0 returns 0.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.041.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Empty aggregate fallback.",
+      "parameters": {
+        "prompt": "Map empty expense total to zero. Which SQL construct or behavior fits?",
+        "options": [
+          "MAX",
+          "COALESCE(SUM(...),0)",
+          "AVG",
+          "MIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.041.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Empty aggregate fallback.",
+      "parameters": {
+        "left": "An empty SUM returns NULL; explicitly map absence to zero when desired.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating empty aggregate fallback, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Empty aggregate fallback in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating empty aggregate fallback, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.041.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.041.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Empty aggregate fallback without reopening the explanation.",
+      "parameters": {
+        "prompt": "Map empty expense total to zero. Which SQL construct or behavior fits?",
+        "options": [
+          "MAX",
+          "COALESCE(SUM(...),0)",
+          "AVG",
+          "MIN"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.041.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.041"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.041",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.group_by_aggregation"
+  },
+  "prerequisites": []
+}

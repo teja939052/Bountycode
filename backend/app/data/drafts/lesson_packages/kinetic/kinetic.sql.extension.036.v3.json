@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.036.v3",
+  "content_version": 1,
+  "skill_id": "sql.group_by_aggregation",
+  "title": "Count distinct observed values",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.036.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: COUNT DISTINCT counts unique non-NULL values.",
+      "parameters": {
+        "concept": "Count distinct observed values",
+        "description": "COUNT DISTINCT counts unique non-NULL values.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "10,NULL,10,20 gives 2 distinct values."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Count distinct observed values.",
+      "parameters": {
+        "prompt": "Count unique known customer IDs. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(*)",
+          "COUNT(column)",
+          "SUM",
+          "COUNT(DISTINCT column)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.036.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Count distinct observed values.",
+      "parameters": {
+        "prompt": "10,NULL,10,20 gives 2 distinct values.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.036.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Count distinct observed values.",
+      "parameters": {
+        "prompt": "Count unique non-null department codes. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(column)",
+          "SUM",
+          "COUNT(DISTINCT column)",
+          "COUNT(*)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.036.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Count distinct observed values.",
+      "parameters": {
+        "left": "COUNT DISTINCT counts unique non-NULL values.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating count distinct observed values, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Count distinct observed values in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating count distinct observed values, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.036.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.036.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Count distinct observed values without reopening the explanation.",
+      "parameters": {
+        "prompt": "Count unique non-null department codes. Which SQL construct or behavior fits?",
+        "options": [
+          "COUNT(column)",
+          "SUM",
+          "COUNT(DISTINCT column)",
+          "COUNT(*)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.036.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.036"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.036",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.group_by_aggregation"
+  },
+  "prerequisites": []
+}

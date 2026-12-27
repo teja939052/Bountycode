@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.010.v2",
+  "content_version": 1,
+  "skill_id": "networking.routing",
+  "title": "Routing",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.010.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A router selects a next hop based on a routing table. IP forwarding normally uses longest-prefix match: the most specific matching destination prefix wins.",
+      "parameters": {
+        "concept": "Routing",
+        "description": "A router selects a next hop based on a routing table. IP forwarding normally uses longest-prefix match: the most specific matching destination prefix wins.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Both 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3. Which prefix is more specific?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Routing.",
+      "parameters": {
+        "prompt": "Both 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3. Which prefix is more specific?",
+        "options": [
+          "10.0.0.0/8",
+          "Both equally",
+          "10.1.0.0/16",
+          "Default route"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.010.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Routing.",
+      "parameters": {
+        "prompt": "Both 10.0.0.0/8 and 10.1.0.0/16 match 10.1.2.3. Which prefix is more specific?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.010.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Routing.",
+      "parameters": {
+        "prompt": "What does a default IPv4 route /0 match?",
+        "options": [
+          "Only address 0.0.0.0",
+          "Only local subnet",
+          "Only multicast",
+          "Every IPv4 destination if no more specific route wins"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.010.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Routing.",
+      "parameters": {
+        "left": "A router selects a next hop based on a routing table. IP forwarding normally uses longest-prefix match: the most specific matching destination prefix wins.",
+        "right": "Construct a routing table and resolve three destinations.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Routing in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a routing table and resolve three destinations."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.010.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    },
+    {
+      "id": "kinetic.cn.010.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Routing without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does a default IPv4 route /0 match?",
+        "options": [
+          "Only address 0.0.0.0",
+          "Only local subnet",
+          "Only multicast",
+          "Every IPv4 destination if no more specific route wins"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.010.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.010"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.010",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.routing"
+  },
+  "prerequisites": []
+}

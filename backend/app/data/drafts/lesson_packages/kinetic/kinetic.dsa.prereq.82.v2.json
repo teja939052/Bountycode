@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.82.v2",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Represent directed edge multiplicity and self-loops",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.82.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract.",
+      "parameters": {
+        "concept": "Represent directed edge multiplicity and self-loops",
+        "description": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Count outgoing entries and self-loops.",
+          "code": "a=[0,1,1]\nprint(len(a),a.count(0))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Represent directed edge multiplicity and self-loops.",
+      "parameters": {
+        "prompt": "Predict the output of \"No self-loop\".",
+        "options": [
+          "3 1",
+          "No output",
+          "2 0",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.82.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Represent directed edge multiplicity and self-loops.",
+      "parameters": {
+        "prompt": "Count outgoing entries and self-loops.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.82.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Represent directed edge multiplicity and self-loops.",
+      "parameters": {
+        "prompt": "What does a set-based adjacency representation lose in a directed multigraph?",
+        "options": [
+          "Every vertex label",
+          "Direction automatically",
+          "All reachability information",
+          "Parallel edge multiplicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.82.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Represent directed edge multiplicity and self-loops.",
+      "parameters": {
+        "left": "A directed multigraph can contain multiple edges with the same endpoints, including self-loops. An adjacency list retains separate edge records. A set of neighbors loses multiplicity, so choose the representation according to the graph contract.",
+        "right": "Represent two self-loops and three parallel edges from vertex zero.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Represent directed edge multiplicity and self-loops in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Represent two self-loops and three parallel edges from vertex zero."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.82.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.82.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Represent directed edge multiplicity and self-loops without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does a set-based adjacency representation lose in a directed multigraph?",
+        "options": [
+          "Every vertex label",
+          "Direction automatically",
+          "All reachability information",
+          "Parallel edge multiplicity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.82.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.82"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.82",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

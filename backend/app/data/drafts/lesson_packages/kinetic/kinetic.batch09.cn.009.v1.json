@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.cn.009.v1",
+  "content_version": 1,
+  "skill_id": "networking.firewalls",
+  "title": "Network rule boundaries — Inbound rule",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.cn.009.v1.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A firewall permits or denies traffic according to rules and state. It is one control, not a substitute for application authentication.",
+      "parameters": {
+        "concept": "Network rule boundaries — Inbound rule",
+        "description": "A firewall permits or denies traffic according to rules and state. It is one control, not a substitute for application authentication.",
+        "worked_example": {
+          "title": "Inbound rule",
+          "problem": "Rule permits TCP destination 443 only; new inbound TCP 22 with default deny?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Network rule boundaries — Inbound rule.",
+      "parameters": {
+        "prompt": "Rule permits TCP destination 443 only; new inbound TCP 22 with default deny?",
+        "options": [
+          "Allowed",
+          "Converted to 443",
+          "Denied",
+          "Allowed because it is TCP"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.009.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Network rule boundaries — Inbound rule.",
+      "parameters": {
+        "prompt": "Rule permits TCP destination 443 only; new inbound TCP 22 with default deny?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.009.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Network rule boundaries — Inbound rule.",
+      "parameters": {
+        "prompt": "Firewall permits HTTPS: does that authenticate each app user?",
+        "options": [
+          "Yes",
+          "Only when the port is 443",
+          "Only if DNS exists",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.009.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Network rule boundaries — Inbound rule.",
+      "parameters": {
+        "left": "A firewall permits or denies traffic according to rules and state. It is one control, not a substitute for application authentication.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Network rule boundaries — Inbound rule in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.009.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    },
+    {
+      "id": "kinetic.batch09.cn.009.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Network rule boundaries — Inbound rule without reopening the explanation.",
+      "parameters": {
+        "prompt": "Firewall permits HTTPS: does that authenticate each app user?",
+        "options": [
+          "Yes",
+          "Only when the port is 443",
+          "Only if DNS exists",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.cn.009.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.cn.009"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.cn.009",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.firewalls"
+  },
+  "prerequisites": []
+}

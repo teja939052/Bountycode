@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.c.memory.04.v2",
+  "content_version": 1,
+  "skill_id": "c.dynamic_memory",
+  "title": "Initialize allocated elements",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.c.memory.04.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Allocated int storage must be initialized before reading its elements.",
+      "parameters": {
+        "concept": "Initialize allocated elements",
+        "description": "Allocated int storage must be initialized before reading its elements.",
+        "worked_example": {
+          "title": "Run and trace a complete C17 program",
+          "problem": "Read the program, predict its output, then compile and compare.",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *a=malloc(4*sizeof *a); if(!a)return EXIT_FAILURE; size_t used=2; a[0]=3;a[1]=8; int sum=0;for(size_t i=0;i<used;i++)sum+=a[i];printf(\"%d\\n\",sum);free(a);\n    return 0;\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Initialize allocated elements.",
+      "parameters": {
+        "prompt": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "11",
+          "0",
+          "1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.memory.04.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Initialize allocated elements.",
+      "parameters": {
+        "prompt": "Read the program, predict its output, then compile and compare.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.memory.04.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Initialize allocated elements.",
+      "parameters": {
+        "prompt": "Why does the loop stop at used rather than four?",
+        "options": [
+          "Array index four is always valid",
+          "To skip the first two",
+          "Only two elements have been initialized",
+          "malloc initializes only the last two"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.memory.04.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Initialize allocated elements.",
+      "parameters": {
+        "left": "Allocated int storage must be initialized before reading its elements.",
+        "right": "Extend the initialized prefix by one element and update used only after writing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Initialize allocated elements in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Extend the initialized prefix by one element and update used only after writing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.memory.04.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    },
+    {
+      "id": "kinetic.c.memory.04.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Initialize allocated elements without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why does the loop stop at used rather than four?",
+        "options": [
+          "Array index four is always valid",
+          "To skip the first two",
+          "Only two elements have been initialized",
+          "malloc initializes only the last two"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.c.memory.04.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.c.memory.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.c.memory.04",
+    "source_version": "1.0.0",
+    "domain": "c",
+    "language": "c",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "c.dynamic_memory"
+  },
+  "prerequisites": []
+}

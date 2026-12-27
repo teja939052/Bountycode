@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.quant.031.v2",
+  "content_version": 1,
+  "skill_id": "aptitude.permutations_combinations",
+  "title": "Permutations",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.quant.031.v2.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Permutations count ordered selections without replacement. For n distinct items and r ordered slots, P(n,r)=n!/(n−r)!. Position order matters.",
+      "parameters": {
+        "concept": "Permutations",
+        "description": "Permutations count ordered selections without replacement. For n distinct items and r ordered slots, P(n,r)=n!/(n−r)!. Position order matters.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Choose president and secretary from five distinct people. Ways?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Permutations.",
+      "parameters": {
+        "prompt": "Choose president and secretary from five distinct people. Ways?",
+        "options": [
+          "10",
+          "25",
+          "120",
+          "20"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.031.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Permutations.",
+      "parameters": {
+        "prompt": "Choose president and secretary from five distinct people. Ways?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.031.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Permutations.",
+      "parameters": {
+        "prompt": "Arrange four distinct books on a shelf. Ways?",
+        "options": [
+          "24",
+          "16",
+          "12",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.031.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Permutations.",
+      "parameters": {
+        "left": "Permutations count ordered selections without replacement. For n distinct items and r ordered slots, P(n,r)=n!/(n−r)!. Position order matters.",
+        "right": "Explain how identical books change the arrangement count.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Permutations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Explain how identical books change the arrangement count."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.031.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    },
+    {
+      "id": "kinetic.quant.031.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Permutations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Arrange four distinct books on a shelf. Ways?",
+        "options": [
+          "24",
+          "16",
+          "12",
+          "4"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.quant.031.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.quant.031"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.quant.031",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.permutations_combinations"
+  },
+  "prerequisites": []
+}

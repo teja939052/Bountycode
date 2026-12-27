@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.decisions.10.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.conditional_execution",
+  "title": "Trace a three-condition decision table",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A decision table explicitly enumerates relevant input combinations.",
+      "parameters": {
+        "concept": "Trace a three-condition decision table",
+        "description": "A decision table explicitly enumerates relevant input combinations.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "Approve if A AND (B OR C). A=true, B=false, C=true."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Trace a three-condition decision table.",
+      "parameters": {
+        "prompt": "A=false,B=true,C=true: approve?",
+        "options": [
+          "Undefined",
+          "Either",
+          "TRUE",
+          "FALSE"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Trace a three-condition decision table.",
+      "parameters": {
+        "prompt": "Approve if A AND (B OR C). A=true, B=false, C=true.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Trace a three-condition decision table.",
+      "parameters": {
+        "prompt": "A=true,B=false,C=false: approve?",
+        "options": [
+          "Either",
+          "TRUE",
+          "FALSE",
+          "Undefined"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Trace a three-condition decision table.",
+      "parameters": {
+        "left": "A decision table explicitly enumerates relevant input combinations.",
+        "right": "Construct all eight input rows and compare with (A AND B) OR C.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Trace a three-condition decision table in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct all eight input rows and compare with (A AND B) OR C."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.decisions.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Trace a three-condition decision table without reopening the explanation.",
+      "parameters": {
+        "prompt": "A=true,B=false,C=false: approve?",
+        "options": [
+          "Either",
+          "TRUE",
+          "FALSE",
+          "Undefined"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.decisions.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.decisions.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.decisions.10",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.conditional_execution"
+  },
+  "prerequisites": []
+}

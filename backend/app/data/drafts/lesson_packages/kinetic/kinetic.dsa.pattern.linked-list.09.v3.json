@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.linked-list.09.v3",
+  "content_version": 1,
+  "skill_id": "dsa.linked_list",
+  "title": "Cycle entry",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence.",
+      "parameters": {
+        "concept": "Cycle entry",
+        "description": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[5,6,7,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.next=None\npool=[Node(v) for v in a]\nfor i in range(n-1):pool[i].next=pool[i+1]\nhead=pool[0] if n else None\npool[-1].next=pool[2]\ns=f=head\nwhile True:\n    s=s.next;f=f.next.next\n    if s is f:break\ns=head\nwhile s is not f:s=s.next;f=f.next\nprint(s.v)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Cycle entry.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Cycle begins at head\".",
+        "options": [
+          "7",
+          "8",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.09.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Cycle entry.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.09.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Cycle entry.",
+      "parameters": {
+        "prompt": "After detecting a cycle, how are entry-finding cursors advanced?",
+        "options": [
+          "Fast still moves two links",
+          "Both reset to head",
+          "One link each, starting one at head and one at meeting",
+          "Move both backward"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.09.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Cycle entry.",
+      "parameters": {
+        "left": "After Floyd's meeting, move one cursor back to head and advance both one link at a time. The next identity meeting is the cycle entry. If the initial phase finds no cycle, report absence.",
+        "right": "Prove the distance relation and extend the demo with an acyclic check.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Cycle entry in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove the distance relation and extend the demo with an acyclic check."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.09.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.linked-list.09.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Cycle entry without reopening the explanation.",
+      "parameters": {
+        "prompt": "After detecting a cycle, how are entry-finding cursors advanced?",
+        "options": [
+          "Fast still moves two links",
+          "Both reset to head",
+          "One link each, starting one at head and one at meeting",
+          "Move both backward"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.linked-list.09.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.linked-list.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.linked-list.09",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.linked_list"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.091.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.data_sufficiency",
+  "title": "Determine product with partial data",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.091.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A requested product may be fixed without both factors, e.g. one factor zero.",
+      "parameters": {
+        "concept": "Determine product with partial data",
+        "description": "A requested product may be fixed without both factors, e.g. one factor zero.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Find xy. I:x=0. II:y=5."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Determine product with partial data.",
+      "parameters": {
+        "prompt": "Find xy. I:x=2. II:y=3.",
+        "options": [
+          "II alone only",
+          "Both together only",
+          "Neither even together",
+          "I alone only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.091.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Determine product with partial data.",
+      "parameters": {
+        "prompt": "Find xy. I:x=0. II:y=5.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.091.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Determine product with partial data.",
+      "parameters": {
+        "prompt": "Find xy. I:x>0. II:y>0.",
+        "options": [
+          "Both together only",
+          "Neither even together",
+          "I alone only",
+          "II alone only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.091.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Determine product with partial data.",
+      "parameters": {
+        "left": "A requested product may be fixed without both factors, e.g. one factor zero.",
+        "right": "Construct a new instance of determine product with partial data, solve it under explicit assumptions, and justify why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Determine product with partial data in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new instance of determine product with partial data, solve it under explicit assumptions, and justify why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.091.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.091.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Determine product with partial data without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find xy. I:x>0. II:y>0.",
+        "options": [
+          "Both together only",
+          "Neither even together",
+          "I alone only",
+          "II alone only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.091.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.091"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.091",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.data_sufficiency"
+  },
+  "prerequisites": []
+}

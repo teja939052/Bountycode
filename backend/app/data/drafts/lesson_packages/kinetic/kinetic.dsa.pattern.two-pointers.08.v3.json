@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.08.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Palindrome test",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy.",
+      "parameters": {
+        "concept": "Palindrome test",
+        "description": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[1,2,3,2,1]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Palindrome test.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Mismatch\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.08.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Palindrome test.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.08.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Palindrome test.",
+      "parameters": {
+        "prompt": "When may the algorithm return false immediately?",
+        "options": [
+          "When the middle position is reached",
+          "When one mirrored pair differs",
+          "Whenever the sequence has odd length",
+          "When the endpoints are equal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.08.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Palindrome test.",
+      "parameters": {
+        "left": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy.",
+        "right": "Implement an ASCII case-insensitive palindrome test that ignores spaces, and state its normalization contract.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Palindrome test in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement an ASCII case-insensitive palindrome test that ignores spaces, and state its normalization contract."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.08.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.08.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Palindrome test without reopening the explanation.",
+      "parameters": {
+        "prompt": "When may the algorithm return false immediately?",
+        "options": [
+          "When the middle position is reached",
+          "When one mirrored pair differs",
+          "Whenever the sequence has odd length",
+          "When the endpoints are equal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.08.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.08",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

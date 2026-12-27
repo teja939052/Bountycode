@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dsa.040.v1",
+  "content_version": 1,
+  "skill_id": "dsa.greedy",
+  "title": "Greedy interval decisions — First choice",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dsa.040.v1.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For maximum count of non-overlapping half-open intervals, choosing the earliest finishing compatible interval leaves the most room for future choices.",
+      "parameters": {
+        "concept": "Greedy interval decisions — First choice",
+        "description": "For maximum count of non-overlapping half-open intervals, choosing the earliest finishing compatible interval leaves the most room for future choices.",
+        "worked_example": {
+          "title": "Trace the implementation in your language",
+          "problem": "Sort half-open intervals by finishing time, then greedily count compatible intervals. All example endpoints are nonnegative.",
+          "code": "intervals=[[1,7],[2,3],[3,5]]\nlast=-1\nres=0\nfor s,e in sorted(intervals,key=lambda p:p[1]):\n    if s>=last:\n        res+=1\n        last=e\nprint(res)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Greedy interval decisions — First choice.",
+      "parameters": {
+        "prompt": "For maximum count of non-overlapping half-open intervals [1,7),[2,3),[3,5), which is the greedy first choice?",
+        "options": [
+          "[1,7)",
+          "[3,5)",
+          "[2,3)",
+          "Reject all intervals"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.040.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Greedy interval decisions — First choice.",
+      "parameters": {
+        "prompt": "Sort half-open intervals by finishing time, then greedily count compatible intervals. All example endpoints are nonnegative.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.040.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Greedy interval decisions — First choice.",
+      "parameters": {
+        "prompt": "Selected [2,4); candidate [4,6): compatible?",
+        "options": [
+          "No",
+          "Only if both intervals have equal length",
+          "Only if gap exceeds 1",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.040.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Greedy interval decisions — First choice.",
+      "parameters": {
+        "left": "For maximum count of non-overlapping half-open intervals, choosing the earliest finishing compatible interval leaves the most room for future choices.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Greedy interval decisions — First choice in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.040.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dsa.040.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Greedy interval decisions — First choice without reopening the explanation.",
+      "parameters": {
+        "prompt": "Selected [2,4); candidate [4,6): compatible?",
+        "options": [
+          "No",
+          "Only if both intervals have equal length",
+          "Only if gap exceeds 1",
+          "Yes"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dsa.040.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dsa.040"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dsa.040",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.greedy"
+  },
+  "prerequisites": []
+}

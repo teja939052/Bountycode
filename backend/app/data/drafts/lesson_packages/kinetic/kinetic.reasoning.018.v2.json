@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.018.v2",
+  "content_version": 1,
+  "skill_id": "reasoning.data_sufficiency",
+  "title": "Data sufficiency",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.018.v2.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Evaluate whether information determines a unique answer, not whether it merely relates to the question. Check each statement alone before combining.",
+      "parameters": {
+        "concept": "Data sufficiency",
+        "description": "Evaluate whether information determines a unique answer, not whether it merely relates to the question. Check each statement alone before combining.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Find x. I: x+y=10. II: y=3. Which statements suffice?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Data sufficiency.",
+      "parameters": {
+        "prompt": "Find x. I: x+y=10. II: y=3. Which statements suffice?",
+        "options": [
+          "I alone",
+          "II alone",
+          "Both together only",
+          "Neither even together"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.018.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Data sufficiency.",
+      "parameters": {
+        "prompt": "Find x. I: x+y=10. II: y=3. Which statements suffice?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.018.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Data sufficiency.",
+      "parameters": {
+        "prompt": "Find positive x. I: x²=25. II: x<10. Which suffices?",
+        "options": [
+          "II alone",
+          "Both together only",
+          "Neither even together",
+          "I alone"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.018.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Data sufficiency.",
+      "parameters": {
+        "left": "Evaluate whether information determines a unique answer, not whether it merely relates to the question. Check each statement alone before combining.",
+        "right": "Write a pair of sufficient statements that independently determine the same value.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Data sufficiency in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a pair of sufficient statements that independently determine the same value."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.018.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.018.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Data sufficiency without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find positive x. I: x²=25. II: x<10. Which suffices?",
+        "options": [
+          "II alone",
+          "Both together only",
+          "Neither even together",
+          "I alone"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.018.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.018",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.data_sufficiency"
+  },
+  "prerequisites": []
+}

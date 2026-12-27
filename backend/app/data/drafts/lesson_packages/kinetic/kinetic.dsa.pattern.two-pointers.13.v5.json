@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.13.v5",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Move zeros with a stable write cursor",
+  "estimated_minutes": 15,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A stable write cursor compacts nonzero values in original order, then fills the remaining suffix with zeros.",
+      "parameters": {
+        "concept": "Move zeros with a stable write cursor",
+        "description": "A stable write cursor compacts nonzero values in original order, then fills the remaining suffix with zeros.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "A stable write cursor compacts nonzero values in original order, then fills the remaining suffix with zeros.",
+          "code": "a=[0,3,0,2,1]\nw=0\nfor x in a:\n    if x!=0:\n        a[w]=x\n        w+=1\nwhile w<len(a):\n    a[w]=0\n    w+=1\nprint(*a)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Move zeros with a stable write cursor.",
+      "parameters": {
+        "prompt": "Predict the exact output for Move zeros in [0,0,4,0].",
+        "options": [
+          "3 2 1 0 0",
+          "No output",
+          "An error occurs",
+          "4 0 0 0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.13.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Move zeros with a stable write cursor.",
+      "parameters": {
+        "prompt": "A stable write cursor compacts nonzero values in original order, then fills the remaining suffix with zeros.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.13.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Move zeros with a stable write cursor.",
+      "parameters": {
+        "prompt": "What is guaranteed about positions before the write cursor?",
+        "options": [
+          "They contain only zeros",
+          "They are sorted numerically",
+          "They contain all unprocessed values",
+          "They contain the processed nonzero values in original order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.13.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Move zeros with a stable write cursor.",
+      "parameters": {
+        "left": "A stable write cursor compacts nonzero values in original order, then fills the remaining suffix with zeros.",
+        "right": "Adapt stable compaction to remove all occurrences of a selected value.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Move zeros with a stable write cursor in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Adapt stable compaction to remove all occurrences of a selected value."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.13.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.13.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Move zeros with a stable write cursor without reopening the explanation.",
+      "parameters": {
+        "prompt": "What is guaranteed about positions before the write cursor?",
+        "options": [
+          "They contain only zeros",
+          "They are sorted numerically",
+          "They contain all unprocessed values",
+          "They contain the processed nonzero values in original order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.13.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.13"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.13",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}

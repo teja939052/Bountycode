@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.quant.018.v1",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry_mensuration",
+  "title": "Measurement and scaling — Cube scaling",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.quant.018.v1.discover",
+      "intent": "discover",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Length scales linearly, area scales with the square of linear scale, and volume with its cube. Match units to the quantity.",
+      "parameters": {
+        "concept": "Measurement and scaling — Cube scaling",
+        "description": "Length scales linearly, area scales with the square of linear scale, and volume with its cube. Match units to the quantity.",
+        "worked_example": {
+          "title": "Cube scaling",
+          "problem": "Triple cube side: volume factor?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Measurement and scaling — Cube scaling.",
+      "parameters": {
+        "prompt": "Triple cube side: volume factor?",
+        "options": [
+          "27",
+          "9",
+          "3",
+          "6"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.018.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.construct",
+      "intent": "construct",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Build a solution using Measurement and scaling — Cube scaling.",
+      "parameters": {
+        "prompt": "Triple cube side: volume factor?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.018.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.debug",
+      "intent": "debug",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Measurement and scaling — Cube scaling.",
+      "parameters": {
+        "prompt": "Base 10 cm, perpendicular height 6 cm: area?",
+        "options": [
+          "30 cm²",
+          "20 cm²",
+          "60 cm²",
+          "16 cm²"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.018.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Measurement and scaling — Cube scaling.",
+      "parameters": {
+        "left": "Length scales linearly, area scales with the square of linear scale, and volume with its cube. Match units to the quantity.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "math_lab",
+      "simulation_engine_id": "mathematical_v1",
+      "scored": true,
+      "objective": "Apply Measurement and scaling — Cube scaling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.018.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    },
+    {
+      "id": "kinetic.batch09.quant.018.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Measurement and scaling — Cube scaling without reopening the explanation.",
+      "parameters": {
+        "prompt": "Base 10 cm, perpendicular height 6 cm: area?",
+        "options": [
+          "30 cm²",
+          "20 cm²",
+          "60 cm²",
+          "16 cm²"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.quant.018.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.quant.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.quant.018",
+    "source_version": "1.0.0",
+    "domain": "quant",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "aptitude.geometry_mensuration"
+  },
+  "prerequisites": []
+}

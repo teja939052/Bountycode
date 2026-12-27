@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.interview.017.v2",
+  "content_version": 1,
+  "skill_id": "interview.communication",
+  "title": "Mock interview",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.interview.017.v2.discover",
+      "intent": "discover",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A mock interview is a structured rehearsal with independent prompts and specific feedback. Evaluate accuracy, clarity, evidence, boundary handling and time; a rehearsal score does not establish real employer readiness.",
+      "parameters": {
+        "concept": "Mock interview",
+        "description": "A mock interview is a structured rehearsal with independent prompts and specific feedback. Evaluate accuracy, clarity, evidence, boundary handling and time; a rehearsal score does not establish real employer readiness.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which mock-interview feedback is most actionable?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Mock interview.",
+      "parameters": {
+        "prompt": "Which mock-interview feedback is most actionable?",
+        "options": [
+          "You are bad at everything",
+          "You omitted the empty-input contract; add it before discussing the algorithm",
+          "Perfect, no feedback needed",
+          "Just speak louder"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.017.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.construct",
+      "intent": "construct",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Mock interview.",
+      "parameters": {
+        "prompt": "Which mock-interview feedback is most actionable?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.017.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.debug",
+      "intent": "debug",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Mock interview.",
+      "parameters": {
+        "prompt": "After feedback on a weak answer, what is a useful retest?",
+        "options": [
+          "Repeat the same memorized answer only",
+          "Change the score manually",
+          "Answer a new related prompt without reading the previous script",
+          "Avoid the topic forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.017.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Mock interview.",
+      "parameters": {
+        "left": "A mock interview is a structured rehearsal with independent prompts and specific feedback. Evaluate accuracy, clarity, evidence, boundary handling and time; a rehearsal score does not establish real employer readiness.",
+        "right": "Conduct a timed mock covering introduction, project, coding explanation and CS fundamentals; record feedback and retry new prompts.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "interview_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Mock interview in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Conduct a timed mock covering introduction, project, coding explanation and CS fundamentals; record feedback and retry new prompts."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.017.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    },
+    {
+      "id": "kinetic.interview.017.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Mock interview without reopening the explanation.",
+      "parameters": {
+        "prompt": "After feedback on a weak answer, what is a useful retest?",
+        "options": [
+          "Repeat the same memorized answer only",
+          "Change the score manually",
+          "Answer a new related prompt without reading the previous script",
+          "Avoid the topic forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.interview.017.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.interview.017"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.interview.017",
+    "source_version": "1.0.0",
+    "domain": "interview",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "interview.communication"
+  },
+  "prerequisites": []
+}

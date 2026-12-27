@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.011.v2",
+  "content_version": 1,
+  "skill_id": "sql.left_join",
+  "title": "LEFT JOIN",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.011.v2.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: LEFT JOIN retains every left row and matching right rows; unmatched left rows receive NULL-extended right columns. Multiple matches can multiply output rows. A right-side WHERE predicate can remove unmatched rows.",
+      "parameters": {
+        "concept": "LEFT JOIN",
+        "description": "LEFT JOIN retains every left row and matching right rows; unmatched left rows receive NULL-extended right columns. Multiple matches can multiply output rows. A right-side WHERE predicate can remove unmatched rows.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Customers ids 1,2; Orders has customer_id 1 twice. LEFT JOIN by id returns how many rows?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for LEFT JOIN.",
+      "parameters": {
+        "prompt": "Customers ids 1,2; Orders has customer_id 1 twice. LEFT JOIN by id returns how many rows?",
+        "options": [
+          "2",
+          "1",
+          "4",
+          "3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.011.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using LEFT JOIN.",
+      "parameters": {
+        "prompt": "Customers ids 1,2; Orders has customer_id 1 twice. LEFT JOIN by id returns how many rows?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.011.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in LEFT JOIN.",
+      "parameters": {
+        "prompt": "How can a condition on right status preserve unmatched left rows?",
+        "options": [
+          "Put the right-side restriction in the ON condition",
+          "Always put right.status='paid' in WHERE",
+          "Use INNER JOIN",
+          "Remove the join predicate"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.011.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for LEFT JOIN.",
+      "parameters": {
+        "left": "LEFT JOIN retains every left row and matching right rows; unmatched left rows receive NULL-extended right columns. Multiple matches can multiply output rows. A right-side WHERE predicate can remove unmatched rows.",
+        "right": "Compare an ON filter with a WHERE filter on a left join.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply LEFT JOIN in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare an ON filter with a WHERE filter on a left join."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.011.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    },
+    {
+      "id": "kinetic.sql.011.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for LEFT JOIN without reopening the explanation.",
+      "parameters": {
+        "prompt": "How can a condition on right status preserve unmatched left rows?",
+        "options": [
+          "Put the right-side restriction in the ON condition",
+          "Always put right.status='paid' in WHERE",
+          "Use INNER JOIN",
+          "Remove the join predicate"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.011.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.sql.011"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.sql.011",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.left_join"
+  },
+  "prerequisites": []
+}

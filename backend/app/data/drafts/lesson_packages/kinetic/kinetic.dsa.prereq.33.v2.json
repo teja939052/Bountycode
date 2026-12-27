@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.33.v2",
+  "content_version": 1,
+  "skill_id": "dsa.heap",
+  "title": "Distinguish heap order from sorted order",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.33.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A min-heap enforces a local rule: every parent is no larger than its children.",
+      "parameters": {
+        "concept": "Distinguish heap order from sorted order",
+        "description": "A min-heap enforces a local rule: every parent is no larger than its children.",
+        "worked_example": {
+          "title": "Explore the operation, then implement it",
+          "problem": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+          "code": "a=[1,4,2,8,5,3]\nprint(int(all(a[(i-1)//2]<=a[i] for i in range(1,len(a)))))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Distinguish heap order from sorted order.",
+      "parameters": {
+        "prompt": "What is the output of the \"Invalid heap\" example?",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.33.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Distinguish heap order from sorted order.",
+      "parameters": {
+        "prompt": "Predict the selected example before revealing its output. The observable result is shared by all four languages.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.33.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Distinguish heap order from sorted order.",
+      "parameters": {
+        "prompt": "Which position is guaranteed minimum in a nonempty min-heap?",
+        "options": [
+          "Last element",
+          "Rightmost leaf",
+          "Root",
+          "Every sibling"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.33.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Distinguish heap order from sorted order.",
+      "parameters": {
+        "left": "A min-heap enforces a local rule: every parent is no larger than its children.",
+        "right": "Validate an empty heap, singleton, duplicate values and an array with exactly one violated parent-child relation.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Distinguish heap order from sorted order in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Validate an empty heap, singleton, duplicate values and an array with exactly one violated parent-child relation."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.33.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.33.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Distinguish heap order from sorted order without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which position is guaranteed minimum in a nonempty min-heap?",
+        "options": [
+          "Last element",
+          "Rightmost leaf",
+          "Root",
+          "Every sibling"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.33.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.33"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.33",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.heap"
+  },
+  "prerequisites": []
+}

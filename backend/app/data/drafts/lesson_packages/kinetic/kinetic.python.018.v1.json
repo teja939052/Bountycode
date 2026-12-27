@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.python.018.v1",
+  "content_version": 1,
+  "skill_id": "python.list_comprehensions",
+  "title": "Comprehensions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.python.018.v1.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A list comprehension creates a list by iterating, optionally filtering, and transforming each retained item.",
+      "parameters": {
+        "concept": "Comprehensions",
+        "description": "A list comprehension creates a list by iterating, optionally filtering, and transforming each retained item.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "[x*x for x in range(5) if x%2==0]"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Comprehensions.",
+      "parameters": {
+        "prompt": "What list is produced?",
+        "options": [
+          "[4,16]",
+          "[0,4,16]",
+          "[0,1,4,9,16]",
+          "[2,4]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.018.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Comprehensions.",
+      "parameters": {
+        "prompt": "[x*x for x in range(5) if x%2==0]",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.018.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Comprehensions.",
+      "parameters": {
+        "prompt": "Which part determines which x values are included?",
+        "options": [
+          "x*x",
+          "the if clause",
+          "the outer brackets alone",
+          "the assignment target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.018.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Comprehensions.",
+      "parameters": {
+        "left": "A list comprehension creates a list by iterating, optionally filtering, and transforming each retained item.",
+        "right": "Rewrite a loop that collects positive squared values as a comprehension.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Comprehensions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Rewrite a loop that collects positive squared values as a comprehension."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.018.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    },
+    {
+      "id": "kinetic.python.018.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Comprehensions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which part determines which x values are included?",
+        "options": [
+          "x*x",
+          "the if clause",
+          "the outer brackets alone",
+          "the assignment target"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.python.018.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.python.018"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.python.018",
+    "source_version": "1.0.0",
+    "domain": "python",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "python.list_comprehensions"
+  },
+  "prerequisites": []
+}

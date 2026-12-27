@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.queue.04.v3",
+  "content_version": 1,
+  "skill_id": "dsa.arrays",
+  "title": "Queue using stacks",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue.",
+      "parameters": {
+        "concept": "Queue using stacks",
+        "description": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Queue using stacks.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Two batches\".",
+        "options": [
+          "5 7 8",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Queue using stacks.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Queue using stacks.",
+      "parameters": {
+        "prompt": "When should input-stack items be moved to output?",
+        "options": [
+          "After every enqueue",
+          "Only when the output stack is empty and a dequeue needs an item",
+          "Before every operation regardless of state",
+          "Never"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Queue using stacks.",
+      "parameters": {
+        "left": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue.",
+        "right": "Prove amortized constant dequeue and test an empty queue.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Queue using stacks in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove amortized constant dequeue and test an empty queue."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Queue using stacks without reopening the explanation.",
+      "parameters": {
+        "prompt": "When should input-stack items be moved to output?",
+        "options": [
+          "After every enqueue",
+          "Only when the output stack is empty and a dequeue needs an item",
+          "Before every operation regardless of state",
+          "Never"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.queue.04",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.arrays"
+  },
+  "prerequisites": []
+}

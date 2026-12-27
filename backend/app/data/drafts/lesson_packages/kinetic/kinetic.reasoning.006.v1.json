@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.006.v1",
+  "content_version": 1,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Directions",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.006.v1.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Represent movements using coordinates: east increases x, west decreases x, north increases y and south decreases y.",
+      "parameters": {
+        "concept": "Directions",
+        "description": "Represent movements using coordinates: east increases x, west decreases x, north increases y and south decreases y.",
+        "worked_example": {
+          "title": "Trace the mechanism",
+          "problem": "Walk 3 km east, 4 km north, 3 km west."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Directions.",
+      "parameters": {
+        "prompt": "Which direction is the endpoint from the start?",
+        "options": [
+          "West",
+          "South",
+          "East",
+          "North"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.006.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Directions.",
+      "parameters": {
+        "prompt": "Walk 3 km east, 4 km north, 3 km west.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.006.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Directions.",
+      "parameters": {
+        "prompt": "What total distance was walked?",
+        "options": [
+          "3 km",
+          "4 km",
+          "7 km",
+          "10 km"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.006.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Directions.",
+      "parameters": {
+        "left": "Represent movements using coordinates: east increases x, west decreases x, north increases y and south decreases y.",
+        "right": "Distinguish shortest straight-line distance from route length using a coordinate sketch.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Directions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Distinguish shortest straight-line distance from route length using a coordinate sketch."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.006.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.006.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Directions without reopening the explanation.",
+      "parameters": {
+        "prompt": "What total distance was walked?",
+        "options": [
+          "3 km",
+          "4 km",
+          "7 km",
+          "10 km"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.006.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.reasoning.006"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.reasoning.006",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.direction_sense"
+  },
+  "prerequisites": []
+}

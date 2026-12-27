@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.greedy.10.v3",
+  "content_version": 1,
+  "skill_id": "dsa.greedy",
+  "title": "Compare DP",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item.",
+      "parameters": {
+        "concept": "Compare DP",
+        "description": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[6,10,6]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compare DP.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Greedy wins\".",
+        "options": [
+          "10 12",
+          "No output",
+          "9 9",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.10.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Compare DP.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.10.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compare DP.",
+      "parameters": {
+        "prompt": "Why retain alternative prefix results in DP?",
+        "options": [
+          "DP always selects every element",
+          "All values must be sorted",
+          "Greedy never respects constraints",
+          "A locally best choice can eliminate a better combination"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.10.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compare DP.",
+      "parameters": {
+        "left": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item.",
+        "right": "Generalize to n values with the house-robber recurrence and compare exhaustive subsets.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Compare DP in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Generalize to n values with the house-robber recurrence and compare exhaustive subsets."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.10.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.10.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compare DP without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why retain alternative prefix results in DP?",
+        "options": [
+          "DP always selects every element",
+          "All values must be sorted",
+          "Greedy never respects constraints",
+          "A locally best choice can eliminate a better combination"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.10.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.greedy.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.greedy"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.dsu.04.v3",
+  "content_version": 1,
+  "skill_id": "dsa.union_find",
+  "title": "Union by size",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded.",
+      "parameters": {
+        "concept": "Union by size",
+        "description": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,2,0]\nn=len(a)\np=list(range(4));s=[1]*4\ndef find(x):\n    while p[x]!=x:p[x]=p[p[x]];x=p[x]\n    return x\ndef unite(x,y):\n    x,y=find(x),find(y)\n    if x==y:return 0\n    if s[x]<s[y]:x,y=y,x\n    p[y]=x;s[x]+=s[y];return 1\nfor i in range(0,n,2):unite(a[i],a[i+1])\nr=find(2);print(r,s[r])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Union by size.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Two pairs\".",
+        "options": [
+          "2 2",
+          "0 3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.04.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Union by size.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.04.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Union by size.",
+      "parameters": {
+        "prompt": "Which root's size should be increased?",
+        "options": [
+          "Every member's size",
+          "The root that remains representative",
+          "The smaller root after attachment",
+          "The input vertex regardless of root"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.04.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Union by size.",
+      "parameters": {
+        "left": "Union by size attaches the smaller root under the larger root. Only the surviving root's size is updated. Ties in this implementation keep the first representative. This bounds tree height even without compression. The fixtures use four declared vertices; parent and size arrays are bounded.",
+        "right": "Prove height O(log n) for size linking without compression.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Union by size in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Prove height O(log n) for size linking without compression."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.04.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.dsu.04.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Union by size without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which root's size should be increased?",
+        "options": [
+          "Every member's size",
+          "The root that remains representative",
+          "The smaller root after attachment",
+          "The input vertex regardless of root"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.dsu.04.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.dsu.04"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.dsu.04",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.union_find"
+  },
+  "prerequisites": []
+}

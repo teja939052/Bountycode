@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sliding-window.10.v3",
+  "content_version": 1,
+  "skill_id": "dsa.sliding_window",
+  "title": "Replacement budget",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit.",
+      "parameters": {
+        "concept": "Replacement budget",
+        "description": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,1,0,2,0]\nn=len(a)\nf=[0]*3;l=best=0\nfor r,x in enumerate(a):\n    f[x]+=1\n    while r-l+1-max(f)>1:f[a[l]]-=1;l+=1\n    best=max(best,r-l+1)\nprint(best)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Replacement budget.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Two replacements\".",
+        "options": [
+          "3",
+          "No output",
+          "5",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.10.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Replacement budget.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.10.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Replacement budget.",
+      "parameters": {
+        "prompt": "How many replacements are needed to make a window uniform?",
+        "options": [
+          "Number of distinct symbols",
+          "Highest frequency only",
+          "Window length divided by k",
+          "window length minus highest frequency"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.10.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Replacement budget.",
+      "parameters": {
+        "left": "For a window that can be made uniform by replacing at most k symbols, the required replacements are length minus the maximum symbol frequency. This reference recomputes the maximum over a small alphabet 0..2 after each change, making the feasibility invariant explicit.",
+        "right": "Compare exact maximum recomputation with the stale-maximum optimization and prove the latter separately.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Replacement budget in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare exact maximum recomputation with the stale-maximum optimization and prove the latter separately."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.10.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sliding-window.10.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Replacement budget without reopening the explanation.",
+      "parameters": {
+        "prompt": "How many replacements are needed to make a window uniform?",
+        "options": [
+          "Number of distinct symbols",
+          "Highest frequency only",
+          "Window length divided by k",
+          "window length minus highest frequency"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sliding-window.10.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sliding-window.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sliding-window.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sliding_window"
+  },
+  "prerequisites": []
+}

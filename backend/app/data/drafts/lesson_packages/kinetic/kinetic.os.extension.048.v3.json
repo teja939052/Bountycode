@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.os.extension.048.v3",
+  "content_version": 1,
+  "skill_id": "os.memory_management",
+  "title": "Merge adjacent free blocks",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.os.extension.048.v3.discover",
+      "intent": "discover",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Merge physically adjacent free blocks into one contiguous region.",
+      "parameters": {
+        "concept": "Merge adjacent free blocks",
+        "description": "Merge physically adjacent free blocks into one contiguous region.",
+        "worked_example": {
+          "title": "Trace the operating system",
+          "problem": "Neighboring free 4KiB blocks form 8KiB."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Merge adjacent free blocks.",
+      "parameters": {
+        "prompt": "What operation combines adjacent free holes?",
+        "options": [
+          "best fit",
+          "worst fit",
+          "buddy allocation",
+          "coalescing"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.048.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.construct",
+      "intent": "construct",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Merge adjacent free blocks.",
+      "parameters": {
+        "prompt": "Neighboring free 4KiB blocks form 8KiB.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.048.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.debug",
+      "intent": "debug",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Merge adjacent free blocks.",
+      "parameters": {
+        "prompt": "Which operation reduces adjacent-hole fragmentation without relocating live blocks?",
+        "options": [
+          "worst fit",
+          "buddy allocation",
+          "coalescing",
+          "best fit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.048.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Merge adjacent free blocks.",
+      "parameters": {
+        "left": "Merge physically adjacent free blocks into one contiguous region.",
+        "right": "Trace a small scenario demonstrating merge adjacent free blocks; alter one relevant assumption and explain the resulting behavior.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "system_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Merge adjacent free blocks in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a small scenario demonstrating merge adjacent free blocks; alter one relevant assumption and explain the resulting behavior."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.048.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    },
+    {
+      "id": "kinetic.os.extension.048.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Merge adjacent free blocks without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which operation reduces adjacent-hole fragmentation without relocating live blocks?",
+        "options": [
+          "worst fit",
+          "buddy allocation",
+          "coalescing",
+          "best fit"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.os.extension.048.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.os.048"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.os.048",
+    "source_version": "1.0.0",
+    "domain": "os",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "os.memory_management"
+  },
+  "prerequisites": []
+}

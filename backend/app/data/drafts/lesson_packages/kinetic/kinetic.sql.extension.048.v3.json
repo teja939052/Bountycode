@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.048.v3",
+  "content_version": 1,
+  "skill_id": "sql.inner_join",
+  "title": "Non-equality join",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.048.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Join predicates may compare ranges or inequalities, not merely equality.",
+      "parameters": {
+        "concept": "Non-equality join",
+        "description": "Join predicates may compare ranges or inequalities, not merely equality.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "JOIN bands b ON score>=b.low AND score<b.high matches bands."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Non-equality join.",
+      "parameters": {
+        "prompt": "Associate scores with containing ranges. Which SQL construct or behavior fits?",
+        "options": [
+          "multiple ON conditions",
+          "one-to-many join",
+          "explicit ON predicate",
+          "theta join"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.048.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Non-equality join.",
+      "parameters": {
+        "prompt": "JOIN bands b ON score>=b.low AND score<b.high matches bands.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.048.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Non-equality join.",
+      "parameters": {
+        "prompt": "Match timestamps to containing half-open intervals. Which SQL construct or behavior fits?",
+        "options": [
+          "one-to-many join",
+          "explicit ON predicate",
+          "theta join",
+          "multiple ON conditions"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.048.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Non-equality join.",
+      "parameters": {
+        "left": "Join predicates may compare ranges or inequalities, not merely equality.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating non-equality join, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Non-equality join in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating non-equality join, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.048.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.048.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Non-equality join without reopening the explanation.",
+      "parameters": {
+        "prompt": "Match timestamps to containing half-open intervals. Which SQL construct or behavior fits?",
+        "options": [
+          "one-to-many join",
+          "explicit ON predicate",
+          "theta join",
+          "multiple ON conditions"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.048.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.048"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.048",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.inner_join"
+  },
+  "prerequisites": []
+}

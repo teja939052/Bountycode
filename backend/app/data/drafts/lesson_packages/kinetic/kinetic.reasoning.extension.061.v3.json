@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.061.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.data_sufficiency",
+  "title": "Determine a sum without individual values",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.061.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Sufficiency concerns the requested expression, not each variable.",
+      "parameters": {
+        "concept": "Determine a sum without individual values",
+        "description": "Sufficiency concerns the requested expression, not each variable.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Find x+y. I: x+y=10. II: x=3."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Determine a sum without individual values.",
+      "parameters": {
+        "prompt": "Find x+y. I: x=3. II: y=5.",
+        "options": [
+          "I alone only",
+          "II alone only",
+          "Both together only",
+          "Neither even together"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.061.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Determine a sum without individual values.",
+      "parameters": {
+        "prompt": "Find x+y. I: x+y=10. II: x=3.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.061.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Determine a sum without individual values.",
+      "parameters": {
+        "prompt": "Find x+y. I: x−y=4. II: 2x−2y=8.",
+        "options": [
+          "II alone only",
+          "Both together only",
+          "Neither even together",
+          "I alone only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.061.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Determine a sum without individual values.",
+      "parameters": {
+        "left": "Sufficiency concerns the requested expression, not each variable.",
+        "right": "Construct a new example of determine a sum without individual values, change one premise or input, solve it, and explain which stated rule remains valid.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Determine a sum without individual values in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new example of determine a sum without individual values, change one premise or input, solve it, and explain which stated rule remains valid."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.061.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.061.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Determine a sum without individual values without reopening the explanation.",
+      "parameters": {
+        "prompt": "Find x+y. I: x−y=4. II: 2x−2y=8.",
+        "options": [
+          "II alone only",
+          "Both together only",
+          "Neither even together",
+          "I alone only"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.061.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.061"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.061",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.data_sufficiency"
+  },
+  "prerequisites": []
+}

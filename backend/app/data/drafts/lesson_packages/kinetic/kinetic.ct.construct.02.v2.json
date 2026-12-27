@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.construct.02.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.flowcharts",
+  "title": "Flowcharts",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.construct.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A flowchart represents control flow: start/end, actions and decisions connected by directed arrows.",
+      "parameters": {
+        "concept": "Flowcharts",
+        "description": "A flowchart represents control flow: start/end, actions and decisions connected by directed arrows.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "Start → read n → decision n%2=0 → output even or odd → end."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Flowcharts.",
+      "parameters": {
+        "prompt": "Which node selects between branches?",
+        "options": [
+          "Decision",
+          "End",
+          "Start",
+          "Input action"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.construct.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Flowcharts.",
+      "parameters": {
+        "prompt": "Start → read n → decision n%2=0 → output even or odd → end.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.construct.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Flowcharts.",
+      "parameters": {
+        "prompt": "What label belongs on the branch for n=7?",
+        "options": [
+          "Both true and false",
+          "True for n%2=0",
+          "False for n%2=0",
+          "Loop forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.construct.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Flowcharts.",
+      "parameters": {
+        "left": "A flowchart represents control flow: start/end, actions and decisions connected by directed arrows.",
+        "right": "Draw a flowchart for a loop that sums n input values and includes the final failed condition.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Flowcharts in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw a flowchart for a loop that sums n input values and includes the final failed condition."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.construct.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    },
+    {
+      "id": "kinetic.ct.construct.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Flowcharts without reopening the explanation.",
+      "parameters": {
+        "prompt": "What label belongs on the branch for n=7?",
+        "options": [
+          "Both true and false",
+          "True for n%2=0",
+          "False for n%2=0",
+          "Loop forever"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.construct.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.ct.024"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.ct.024",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.flowcharts"
+  },
+  "prerequisites": []
+}

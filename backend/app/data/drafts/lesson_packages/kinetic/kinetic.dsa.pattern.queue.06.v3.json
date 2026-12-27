@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.queue.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.fixed_sliding_window",
+  "title": "Monotonic deque",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order.",
+      "parameters": {
+        "concept": "Monotonic deque",
+        "description": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[5,2,4,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Monotonic deque.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Equal candidates\".",
+        "options": [
+          "5 4 1",
+          "No output",
+          "3 1",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Monotonic deque.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Monotonic deque.",
+      "parameters": {
+        "prompt": "Why can the newer greater value eliminate a smaller older tail candidate?",
+        "options": [
+          "It always has a smaller index",
+          "The deque sorts every input value",
+          "The older value was never inserted",
+          "It is at least as good and expires no earlier"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Monotonic deque.",
+      "parameters": {
+        "left": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order.",
+        "right": "Draw the deque after each insertion for [4,1,3,2,5].",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Monotonic deque in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw the deque after each insertion for [4,1,3,2,5]."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.queue.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Monotonic deque without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why can the newer greater value eliminate a smaller older tail candidate?",
+        "options": [
+          "It always has a smaller index",
+          "The deque sorts every input value",
+          "The older value was never inserted",
+          "It is at least as good and expires no earlier"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.queue.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.queue.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.queue.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.fixed_sliding_window"
+  },
+  "prerequisites": []
+}

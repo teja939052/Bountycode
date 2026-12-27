@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.verbal.020.v2",
+  "content_version": 1,
+  "skill_id": "verbal.business_communication",
+  "title": "Business communication",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.verbal.020.v2.discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Workplace communication should make purpose, context, requested action and deadline clear. Use a respectful tone and include essential information without unnecessary detail.",
+      "parameters": {
+        "concept": "Business communication",
+        "description": "Workplace communication should make purpose, context, requested action and deadline clear. Use a respectful tone and include essential information without unnecessary detail.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which message makes a request actionable?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Business communication.",
+      "parameters": {
+        "prompt": "Which message makes a request actionable?",
+        "options": [
+          "Could you review the attached draft by Thursday at 4 p.m. and flag any data errors?",
+          "Please do the thing soon",
+          "URGENT!!!",
+          "Read my mind"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.020.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Business communication.",
+      "parameters": {
+        "prompt": "Which message makes a request actionable?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.020.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.debug",
+      "intent": "debug",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Business communication.",
+      "parameters": {
+        "prompt": "A task will miss its deadline. Which update is most useful?",
+        "options": [
+          "Say nothing",
+          "State the delay, reason, revised estimate and help needed",
+          "Blame everyone without details",
+          "Promise an impossible date"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.020.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Business communication.",
+      "parameters": {
+        "left": "Workplace communication should make purpose, context, requested action and deadline clear. Use a respectful tone and include essential information without unnecessary detail.",
+        "right": "Write a concise email requesting review and a separate delay update.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Business communication in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Write a concise email requesting review and a separate delay update."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.020.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    },
+    {
+      "id": "kinetic.verbal.020.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Business communication without reopening the explanation.",
+      "parameters": {
+        "prompt": "A task will miss its deadline. Which update is most useful?",
+        "options": [
+          "Say nothing",
+          "State the delay, reason, revised estimate and help needed",
+          "Blame everyone without details",
+          "Promise an impossible date"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.verbal.020.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.verbal.020"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.verbal.020",
+    "source_version": "1.0.0",
+    "domain": "verbal",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "verbal.business_communication"
+  },
+  "prerequisites": []
+}

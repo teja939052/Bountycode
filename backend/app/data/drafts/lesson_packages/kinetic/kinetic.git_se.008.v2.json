@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.git_se.008.v2",
+  "content_version": 1,
+  "skill_id": "software_engineering.git_version_control",
+  "title": "Remote tracking",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.git_se.008.v2.discover",
+      "intent": "discover",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: Remote-tracking references such as origin/main describe the last fetched state of a remote branch. Fetch updates remote information without automatically integrating it into the current branch.",
+      "parameters": {
+        "concept": "Remote tracking",
+        "description": "Remote-tracking references such as origin/main describe the last fetched state of a remote branch. Fetch updates remote information without automatically integrating it into the current branch.",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "Which operation refreshes origin/main without merging into the current branch?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Remote tracking.",
+      "parameters": {
+        "prompt": "Which operation refreshes origin/main without merging into the current branch?",
+        "options": [
+          "git fetch origin",
+          "git commit",
+          "git add",
+          "git init"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.008.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.construct",
+      "intent": "construct",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Remote tracking.",
+      "parameters": {
+        "prompt": "Which operation refreshes origin/main without merging into the current branch?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.008.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.debug",
+      "intent": "debug",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Remote tracking.",
+      "parameters": {
+        "prompt": "After fetching, local main differs from origin/main. Does that alone mean local files changed?",
+        "options": [
+          "Yes always",
+          "No",
+          "Only if files are staged",
+          "Only if origin uses HTTPS"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.008.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Remote tracking.",
+      "parameters": {
+        "left": "Remote-tracking references such as origin/main describe the last fetched state of a remote branch. Fetch updates remote information without automatically integrating it into the current branch.",
+        "right": "Inspect ahead/behind counts and choose merge or rebase deliberately.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "git_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Remote tracking in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Inspect ahead/behind counts and choose merge or rebase deliberately."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.008.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    },
+    {
+      "id": "kinetic.git_se.008.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Remote tracking without reopening the explanation.",
+      "parameters": {
+        "prompt": "After fetching, local main differs from origin/main. Does that alone mean local files changed?",
+        "options": [
+          "Yes always",
+          "No",
+          "Only if files are staged",
+          "Only if origin uses HTTPS"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.git_se.008.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.git_se.008"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.git_se.008",
+    "source_version": "1.0.0",
+    "domain": "git_se",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "software_engineering.git_version_control"
+  },
+  "prerequisites": []
+}

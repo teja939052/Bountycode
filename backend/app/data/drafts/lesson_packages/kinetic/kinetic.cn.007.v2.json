@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cn.007.v2",
+  "content_version": 1,
+  "skill_id": "networking.subnetting",
+  "title": "Subnetting",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cn.007.v2.discover",
+      "intent": "discover",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice the core mechanism: A prefix /p fixes the first p IPv4 bits, leaving 32−p host bits. A conventional /26 subnet has 64 total addresses and usually 62 usable host addresses (special prefix policies differ).",
+      "parameters": {
+        "concept": "Subnetting",
+        "description": "A prefix /p fixes the first p IPv4 bits, leaving 32−p host bits. A conventional /26 subnet has 64 total addresses and usually 62 usable host addresses (special prefix policies differ).",
+        "worked_example": {
+          "title": "Understand through an example",
+          "problem": "How many total IPv4 addresses in /26?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Subnetting.",
+      "parameters": {
+        "prompt": "How many total IPv4 addresses in /26?",
+        "options": [
+          "32",
+          "62",
+          "256",
+          "64"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.007.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.construct",
+      "intent": "construct",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Build a solution using Subnetting.",
+      "parameters": {
+        "prompt": "How many total IPv4 addresses in /26?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.007.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.debug",
+      "intent": "debug",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Subnetting.",
+      "parameters": {
+        "prompt": "For a conventional /27 subnet, how many usable host addresses?",
+        "options": [
+          "30",
+          "32",
+          "31",
+          "16"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.007.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Subnetting.",
+      "parameters": {
+        "left": "A prefix /p fixes the first p IPv4 bits, leaving 32−p host bits. A conventional /26 subnet has 64 total addresses and usually 62 usable host addresses (special prefix policies differ).",
+        "right": "Split a /24 into four equal /26 networks.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "network_lab",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Subnetting in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Split a /24 into four equal /26 networks."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.007.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    },
+    {
+      "id": "kinetic.cn.007.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Subnetting without reopening the explanation.",
+      "parameters": {
+        "prompt": "For a conventional /27 subnet, how many usable host addresses?",
+        "options": [
+          "30",
+          "32",
+          "31",
+          "16"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cn.007.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "plan.cn.007"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "plan.cn.007",
+    "source_version": "1.0.0",
+    "domain": "cn",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "networking.subnetting"
+  },
+  "prerequisites": []
+}

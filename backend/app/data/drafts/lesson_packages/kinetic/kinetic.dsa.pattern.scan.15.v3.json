@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.scan.15.v3",
+  "content_version": 1,
+  "skill_id": "dsa.bit_manipulation",
+  "title": "XOR cancellation of paired values",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential.",
+      "parameters": {
+        "concept": "XOR cancellation of paired values",
+        "description": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[4,7,4,9,7]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for XOR cancellation of paired values.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Singleton zero\".",
+        "options": [
+          "9",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.15.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using XOR cancellation of paired values.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.15.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in XOR cancellation of paired values.",
+      "parameters": {
+        "prompt": "Which property cancels the paired values?",
+        "options": [
+          "x XOR x equals zero",
+          "x XOR x equals x",
+          "XOR sorts values",
+          "XOR counts occurrences"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.15.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for XOR cancellation of paired values.",
+      "parameters": {
+        "left": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential.",
+        "right": "Construct a case with two singletons and show why this contract no longer holds.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply XOR cancellation of paired values in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a case with two singletons and show why this contract no longer holds."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.15.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.scan.15.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for XOR cancellation of paired values without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which property cancels the paired values?",
+        "options": [
+          "x XOR x equals zero",
+          "x XOR x equals x",
+          "XOR sorts values",
+          "XOR counts occurrences"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.scan.15.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.scan.15"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.scan.15",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.bit_manipulation"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.decompose.05.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.problem_decomposition",
+  "title": "Compose subproblem outputs",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.decompose.05.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Subproblem outputs can feed later subproblems.",
+      "parameters": {
+        "concept": "Compose subproblem outputs",
+        "description": "Subproblem outputs can feed later subproblems.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "subtotal=200, discount fraction=0.10. Final=subtotal×(1−fraction)."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Compose subproblem outputs.",
+      "parameters": {
+        "prompt": "What is final amount?",
+        "options": [
+          "180",
+          "190",
+          "200",
+          "20"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.decompose.05.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Compose subproblem outputs.",
+      "parameters": {
+        "prompt": "subtotal=200, discount fraction=0.10. Final=subtotal×(1−fraction).",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.decompose.05.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Compose subproblem outputs.",
+      "parameters": {
+        "prompt": "Which value represents a 15% fraction?",
+        "options": [
+          "0.15",
+          "150",
+          "15",
+          "1.5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.decompose.05.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Compose subproblem outputs.",
+      "parameters": {
+        "left": "Subproblem outputs can feed later subproblems.",
+        "right": "Connect a distance conversion function to a travel-cost calculator with explicit units.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Compose subproblem outputs in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Connect a distance conversion function to a travel-cost calculator with explicit units."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.decompose.05.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    },
+    {
+      "id": "kinetic.ct.decompose.05.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Compose subproblem outputs without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which value represents a 15% fraction?",
+        "options": [
+          "0.15",
+          "150",
+          "15",
+          "1.5"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.decompose.05.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.decompose.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.decompose.05",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.problem_decomposition"
+  },
+  "prerequisites": []
+}

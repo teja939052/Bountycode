@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.prereq.84.v2",
+  "content_version": 1,
+  "skill_id": "dsa.graph",
+  "title": "Recognize shared substructures versus cycles in reference graphs",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.prereq.84.v2.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems.",
+      "parameters": {
+        "concept": "Recognize shared substructures versus cycles in reference graphs",
+        "description": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems.",
+        "worked_example": {
+          "title": "Trace the operation in your chosen language",
+          "problem": "Inspect a small shared-child graph versus a back edge.",
+          "code": "g=[[1,2],[3],[3],[0] if 0 else []]\nc=[0]*4\ndef dfs(u):\n    if c[u]==1:return True\n    if c[u]==2:return False\n    c[u]=1\n    if any(dfs(v) for v in g[u]):return True\n    c[u]=2\n    return False\nprint(int(dfs(0)))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Recognize shared substructures versus cycles in reference graphs.",
+      "parameters": {
+        "prompt": "Predict the output of \"Back edge\".",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.84.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Recognize shared substructures versus cycles in reference graphs.",
+      "parameters": {
+        "prompt": "Inspect a small shared-child graph versus a back edge.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.84.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Recognize shared substructures versus cycles in reference graphs.",
+      "parameters": {
+        "prompt": "Why is visiting an already seen node insufficient to prove a directed cycle?",
+        "options": [
+          "Every graph is a tree",
+          "It may be shared by two acyclic paths",
+          "Visited nodes have no outgoing edges",
+          "All repeated vertices are self-loops"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.84.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Recognize shared substructures versus cycles in reference graphs.",
+      "parameters": {
+        "left": "Two references can point to the same shared object without forming a cycle. A directed cycle exists only when following a path returns to an ancestor on that path. Global visited state and active-path state solve different problems.",
+        "right": "Draw a diamond DAG and then add one edge creating a cycle.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Recognize shared substructures versus cycles in reference graphs in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Draw a diamond DAG and then add one edge creating a cycle."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.84.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    },
+    {
+      "id": "kinetic.dsa.prereq.84.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Recognize shared substructures versus cycles in reference graphs without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why is visiting an already seen node insufficient to prove a directed cycle?",
+        "options": [
+          "Every graph is a tree",
+          "It may be shared by two acyclic paths",
+          "Visited nodes have no outgoing edges",
+          "All repeated vertices are self-loops"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.prereq.84.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.dsa.prereq.84"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.dsa.prereq.84",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.graph"
+  },
+  "prerequisites": []
+}

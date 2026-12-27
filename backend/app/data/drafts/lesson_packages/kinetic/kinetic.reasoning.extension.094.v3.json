@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.reasoning.extension.094.v3",
+  "content_version": 1,
+  "skill_id": "reasoning.clocks_calendars",
+  "title": "Smaller angle at whole hours",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.reasoning.extension.094.v3.discover",
+      "intent": "discover",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Hour hand advances 30° per hour, minute hand is at 12; take smaller angular distance.",
+      "parameters": {
+        "concept": "Smaller angle at whole hours",
+        "description": "Hour hand advances 30° per hour, minute hand is at 12; take smaller angular distance.",
+        "worked_example": {
+          "title": "Follow the reasoning",
+          "problem": "Smaller angle at 3:00?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Smaller angle at whole hours.",
+      "parameters": {
+        "prompt": "At 10:00?",
+        "options": [
+          "30°",
+          "60°",
+          "90°",
+          "120°"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.094.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.construct",
+      "intent": "construct",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Build a solution using Smaller angle at whole hours.",
+      "parameters": {
+        "prompt": "Smaller angle at 3:00?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.094.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.debug",
+      "intent": "debug",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Smaller angle at whole hours.",
+      "parameters": {
+        "prompt": "At 8:00?",
+        "options": [
+          "60°",
+          "90°",
+          "120°",
+          "30°"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.094.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Smaller angle at whole hours.",
+      "parameters": {
+        "left": "Hour hand advances 30° per hour, minute hand is at 12; take smaller angular distance.",
+        "right": "Construct a new instance of smaller angle at whole hours, solve it under explicit assumptions, and justify why an alternative fails.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "constraint_lab",
+      "simulation_engine_id": "constraint_v1",
+      "scored": true,
+      "objective": "Apply Smaller angle at whole hours in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Construct a new instance of smaller angle at whole hours, solve it under explicit assumptions, and justify why an alternative fails."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.094.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    },
+    {
+      "id": "kinetic.reasoning.extension.094.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Smaller angle at whole hours without reopening the explanation.",
+      "parameters": {
+        "prompt": "At 8:00?",
+        "options": [
+          "60°",
+          "90°",
+          "120°",
+          "30°"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.reasoning.extension.094.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.reasoning.094"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.reasoning.094",
+    "source_version": "1.0.0",
+    "domain": "reasoning",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "reasoning.clocks_calendars"
+  },
+  "prerequisites": []
+}

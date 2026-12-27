@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.beginner.absolute-structured-data-basics.01.v3",
+  "content_version": 1,
+  "skill_id": "coding.json",
+  "title": "Plain text versus structured representation",
+  "estimated_minutes": 10,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A structured format specifies syntax for fields and relationships so software can parse data predictably.",
+      "parameters": {
+        "concept": "Plain text versus structured representation",
+        "description": "A structured format specifies syntax for fields and relationships so software can parse data predictably.",
+        "worked_example": {
+          "title": "Follow a concrete example",
+          "problem": "JSON object has named keys and values instead of arbitrary prose."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Plain text versus structured representation.",
+      "parameters": {
+        "prompt": "What kind of format provides explicit fields for reliable parsing?",
+        "options": [
+          "object",
+          "array",
+          "null",
+          "structured format"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-structured-data-basics.01.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Plain text versus structured representation.",
+      "parameters": {
+        "prompt": "JSON object has named keys and values instead of arbitrary prose.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-structured-data-basics.01.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Plain text versus structured representation.",
+      "parameters": {
+        "prompt": "What representation helps a program retrieve a named property rather than interpret free prose?",
+        "options": [
+          "array",
+          "null",
+          "structured format",
+          "object"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-structured-data-basics.01.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Plain text versus structured representation.",
+      "parameters": {
+        "left": "A structured format specifies syntax for fields and relationships so software can parse data predictably.",
+        "right": "Demonstrate plain text versus structured representation in a small safe example on your own computer or a written trace, explaining the observed result.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Plain text versus structured representation in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Demonstrate plain text versus structured representation in a small safe example on your own computer or a written trace, explaining the observed result."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-structured-data-basics.01.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    },
+    {
+      "id": "kinetic.beginner.absolute-structured-data-basics.01.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Plain text versus structured representation without reopening the explanation.",
+      "parameters": {
+        "prompt": "What representation helps a program retrieve a named property rather than interpret free prose?",
+        "options": [
+          "array",
+          "null",
+          "structured format",
+          "object"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.beginner.absolute-structured-data-basics.01.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.foundation.absolute-structured-data-basics.01"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.foundation.absolute-structured-data-basics.01",
+    "source_version": "1.0.0",
+    "domain": "shared_programming",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "coding.json"
+  },
+  "prerequisites": []
+}

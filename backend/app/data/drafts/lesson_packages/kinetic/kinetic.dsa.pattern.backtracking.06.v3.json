@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.backtracking.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.backtracking",
+  "title": "Duplicate permutations",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2.",
+      "parameters": {
+        "concept": "Duplicate permutations",
+        "description": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[1,1,2]\nn=len(a)\nfreq=[a.count(x) for x in range(3)]\ndef f(left):\n    if not left:return 1\n    c=0\n    for v in range(3):\n        if freq[v]:freq[v]-=1;c+=f(left-1);freq[v]+=1\n    return c\nprint(f(n))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Duplicate permutations.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"All equal\".",
+        "options": [
+          "3",
+          "No output",
+          "1",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Duplicate permutations.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Duplicate permutations.",
+      "parameters": {
+        "prompt": "Why choose by value rather than by equal-position identity?",
+        "options": [
+          "It forbids every repeated value",
+          "It makes the input unique",
+          "It eliminates recursion entirely",
+          "Equal copies produce indistinguishable output choices"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Duplicate permutations.",
+      "parameters": {
+        "left": "Unique permutations can be generated from a frequency table instead of individual equal-valued positions. Choose a value with positive remaining count, decrement, recurse, restore. The fixture bounds values to 0..2.",
+        "right": "Compare counts to n! divided by multiplicity factorials.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Duplicate permutations in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare counts to n! divided by multiplicity factorials."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.backtracking.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Duplicate permutations without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why choose by value rather than by equal-position identity?",
+        "options": [
+          "It forbids every repeated value",
+          "It makes the input unique",
+          "It eliminates recursion entirely",
+          "Equal copies produce indistinguishable output choices"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.backtracking.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.backtracking.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.backtracking.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.backtracking"
+  },
+  "prerequisites": []
+}

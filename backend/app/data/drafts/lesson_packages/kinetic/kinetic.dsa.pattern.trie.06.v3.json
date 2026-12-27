@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.trie.06.v3",
+  "content_version": 1,
+  "skill_id": "dsa.tries",
+  "title": "Delete word",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "parameters": {
+        "concept": "Delete word",
+        "description": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[12,123]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12)\nif p>=0:end[p]=False\nprint(count(0))\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Delete word.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Delete absent\".",
+        "options": [
+          "1",
+          "No output",
+          "2",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.06.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Delete word.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.06.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Delete word.",
+      "parameters": {
+        "prompt": "When is physical pruning of a node safe?",
+        "options": [
+          "Whenever a prefix word is deleted",
+          "Whenever it has one child",
+          "Every time search misses",
+          "When it is nonterminal and has no child"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.06.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Delete word.",
+      "parameters": {
+        "left": "Logical deletion clears the terminal flag without destroying shared prefixes. A physical pruning implementation may remove a node only if it is nonterminal and has no children. This fixture uses logical deletion. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+        "right": "Implement bottom-up pruning and test deletion of a shared prefix.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Delete word in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Implement bottom-up pruning and test deletion of a shared prefix."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.06.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.06.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Delete word without reopening the explanation.",
+      "parameters": {
+        "prompt": "When is physical pruning of a node safe?",
+        "options": [
+          "Whenever a prefix word is deleted",
+          "Whenever it has one child",
+          "Every time search misses",
+          "When it is nonterminal and has no child"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.06.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.06"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.trie.06",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.tries"
+  },
+  "prerequisites": []
+}

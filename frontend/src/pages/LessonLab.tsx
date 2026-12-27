@@ -297,6 +297,8 @@ export default function LessonLab() {
         output={simulationView?.output}
         variables={simulationView?.variables}
         current_line={simulationView?.current_line}
+        callFrames={simulationView?.call_frames as any}
+        runtimeEvent={simulationView?.event as any}
         onAction={handleWidgetAction}
       />
     </Suspense>

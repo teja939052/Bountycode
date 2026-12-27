@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.batch09.dbms.004.v1",
+  "content_version": 1,
+  "skill_id": "sql.acid_transactions",
+  "title": "Transaction anomaly reasoning — Rollback",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.batch09.dbms.004.v1.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: A transaction groups operations; rollback undoes its uncommitted changes. Isolation governs what concurrent transactions can observe. Exact behavior depends on the isolation level and database.",
+      "parameters": {
+        "concept": "Transaction anomaly reasoning — Rollback",
+        "description": "A transaction groups operations; rollback undoes its uncommitted changes. Isolation governs what concurrent transactions can observe. Exact behavior depends on the isolation level and database.",
+        "worked_example": {
+          "title": "Rollback",
+          "problem": "Debit 100 then error before credit; both in one transaction and rollback succeeds: debit persists?"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Transaction anomaly reasoning — Rollback.",
+      "parameters": {
+        "prompt": "Debit 100 then error before credit; both in one transaction and rollback succeeds: debit persists?",
+        "options": [
+          "Only the credit persists",
+          "Yes",
+          "Half persists",
+          "No"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dbms.004.v1:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Transaction anomaly reasoning — Rollback.",
+      "parameters": {
+        "prompt": "Debit 100 then error before credit; both in one transaction and rollback succeeds: debit persists?",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dbms.004.v1:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Transaction anomaly reasoning — Rollback.",
+      "parameters": {
+        "prompt": "Reading another transaction's uncommitted update is called?",
+        "options": [
+          "Dirty read",
+          "Lost file",
+          "Phantom read",
+          "Index scan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dbms.004.v1:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Transaction anomaly reasoning — Rollback.",
+      "parameters": {
+        "left": "A transaction groups operations; rollback undoes its uncommitted changes. Isolation governs what concurrent transactions can observe. Exact behavior depends on the isolation level and database.",
+        "right": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Transaction anomaly reasoning — Rollback in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change one input or constraint in the worked example. Predict the new outcome and justify it using the rule; compare against the original case."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dbms.004.v1:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    },
+    {
+      "id": "kinetic.batch09.dbms.004.v1.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Transaction anomaly reasoning — Rollback without reopening the explanation.",
+      "parameters": {
+        "prompt": "Reading another transaction's uncommitted update is called?",
+        "options": [
+          "Dirty read",
+          "Lost file",
+          "Phantom read",
+          "Index scan"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.batch09.dbms.004.v1:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "batch09.dbms.004"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "batch09.dbms.004",
+    "source_version": "1.0.0",
+    "domain": "dbms",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.acid_transactions"
+  },
+  "prerequisites": []
+}

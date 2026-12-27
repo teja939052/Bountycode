@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.greedy.08.v3",
+  "content_version": 1,
+  "skill_id": "dsa.greedy",
+  "title": "Interval scheduling",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end.",
+      "parameters": {
+        "concept": "Interval scheduling",
+        "description": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[0,2,2,4,4,6]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Interval scheduling.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Conflict\".",
+        "options": [
+          "2",
+          "3",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.08.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Interval scheduling.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.08.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Interval scheduling.",
+      "parameters": {
+        "prompt": "Which comparison permits touching half-open activities?",
+        "options": [
+          "start > previous end only",
+          "start >= previous end",
+          "start < previous end",
+          "start == previous start"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.08.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Interval scheduling.",
+      "parameters": {
+        "left": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end.",
+        "right": "Change to closed intervals and quantify the difference.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Interval scheduling in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Change to closed intervals and quantify the difference."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.08.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.greedy.08.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Interval scheduling without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which comparison permits touching half-open activities?",
+        "options": [
+          "start > previous end only",
+          "start >= previous end",
+          "start < previous end",
+          "start == previous start"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.greedy.08.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.greedy.08"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.greedy.08",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.greedy"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.stack.10.v3",
+  "content_version": 1,
+  "skill_id": "dsa.stack",
+  "title": "Histogram area",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars.",
+      "parameters": {
+        "concept": "Histogram area",
+        "description": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[2,1,5,6,2,3]\nn=len(a)\nst=[];best=0\nfor i in range(n+1):\n    h=0 if i==n else a[i]\n    while st and a[st[-1]]>h:\n        j=st.pop();l=st[-1] if st else -1;best=max(best,a[j]*(i-l-1))\n    if i<n:st.append(i)\nprint(best)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Histogram area.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Equal bars\".",
+        "options": [
+          "10",
+          "No output",
+          "6",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.10.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Histogram area.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.10.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Histogram area.",
+      "parameters": {
+        "prompt": "Which width is available when a bar is popped at i and new top is l?",
+        "options": [
+          "i-l",
+          "i+1",
+          "l-i",
+          "i-l-1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.10.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Histogram area.",
+      "parameters": {
+        "left": "Largest histogram rectangle: maintain indices of increasing bar heights. When a shorter bar appears, pop taller bars; the popped bar's rectangle extends from one after the new stack top to one before the current index. A zero sentinel flushes remaining bars.",
+        "right": "Compare with exhaustive rectangle minimum heights on short nonnegative arrays.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Histogram area in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compare with exhaustive rectangle minimum heights on short nonnegative arrays."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.10.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.stack.10.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Histogram area without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which width is available when a bar is popped at i and new top is l?",
+        "options": [
+          "i-l",
+          "i+1",
+          "l-i",
+          "i-l-1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.stack.10.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.stack.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.stack.10",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.stack"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.sorting.17.v5",
+  "content_version": 1,
+  "skill_id": "dsa.sorting",
+  "title": "Partition by a predicate with stable output",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Stable partition groups items by a predicate without reordering within either group. A simple two-pass algorithm emits qualifying items first and nonqualifying items second.",
+      "parameters": {
+        "concept": "Partition by a predicate with stable output",
+        "description": "Stable partition groups items by a predicate without reordering within either group. A simple two-pass algorithm emits qualifying items first and nonqualifying items second.",
+        "worked_example": {
+          "title": "Trace and implement",
+          "problem": "Stable partition groups items by a predicate without reordering within either group. A simple two-pass algorithm emits qualifying items first and nonqualifying items second.",
+          "code": "a=[3,2,5,4,1]\nprint(*[x for x in a if x%2==0],*[x for x in a if x%2!=0])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Partition by a predicate with stable output.",
+      "parameters": {
+        "prompt": "Predict the exact output for Stable partition evens before odds in [6,2,3,1].",
+        "options": [
+          "2 4 3 5 1",
+          "No output",
+          "An error occurs",
+          "6 2 3 1"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.17.v5:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Partition by a predicate with stable output.",
+      "parameters": {
+        "prompt": "Stable partition groups items by a predicate without reordering within either group. A simple two-pass algorithm emits qualifying items first and nonqualifying items second.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.17.v5:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Partition by a predicate with stable output.",
+      "parameters": {
+        "prompt": "What does stability require within the odd group?",
+        "options": [
+          "Odd values must be sorted ascending",
+          "Odd values must be reversed",
+          "Only one odd value may remain",
+          "Odd values retain their original relative order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.17.v5:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Partition by a predicate with stable output.",
+      "parameters": {
+        "left": "Stable partition groups items by a predicate without reordering within either group. A simple two-pass algorithm emits qualifying items first and nonqualifying items second.",
+        "right": "Partition tagged records by a boolean flag and verify that both output subsequences preserve their original order.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Partition by a predicate with stable output in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Partition tagged records by a boolean flag and verify that both output subsequences preserve their original order."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.17.v5:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.sorting.17.v5.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Partition by a predicate with stable output without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does stability require within the odd group?",
+        "options": [
+          "Odd values must be sorted ascending",
+          "Odd values must be reversed",
+          "Only one odd value may remain",
+          "Odd values retain their original relative order"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.sorting.17.v5:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.sorting.17"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.sorting.17",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.sorting"
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.sql.extension.086.v3",
+  "content_version": 1,
+  "skill_id": "sql.queries",
+  "title": "Rank peers with gaps",
+  "estimated_minutes": 12,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.sql.extension.086.v3.discover",
+      "intent": "discover",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Peers share rank; next rank skips positions consumed by ties.",
+      "parameters": {
+        "concept": "Rank peers with gaps",
+        "description": "Peers share rank; next rank skips positions consumed by ties.",
+        "worked_example": {
+          "title": "Trace the SQL operation",
+          "problem": "100,100,90 gives ranks 1,1,3."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Rank peers with gaps.",
+      "parameters": {
+        "prompt": "Use competition ranks with gaps. Which SQL construct or behavior fits?",
+        "options": [
+          "SUM OVER",
+          "RANK",
+          "DENSE_RANK",
+          "ROW_NUMBER"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.086.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.construct",
+      "intent": "construct",
+      "widget_id": "sql_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Build a solution using Rank peers with gaps.",
+      "parameters": {
+        "prompt": "100,100,90 gives ranks 1,1,3.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.086.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.debug",
+      "intent": "debug",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Rank peers with gaps.",
+      "parameters": {
+        "prompt": "Rank tied leaders then next as third. Which SQL construct or behavior fits?",
+        "options": [
+          "RANK",
+          "DENSE_RANK",
+          "ROW_NUMBER",
+          "SUM OVER"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.086.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Rank peers with gaps.",
+      "parameters": {
+        "left": "Peers share rank; next rank skips positions consumed by ties.",
+        "right": "Create a minimal table with relevant edge cases, write a query demonstrating rank peers with gaps, and predict its output before executing it.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "relational_lab",
+      "simulation_engine_id": "relational_table_v1",
+      "scored": true,
+      "objective": "Apply Rank peers with gaps in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Create a minimal table with relevant edge cases, write a query demonstrating rank peers with gaps, and predict its output before executing it."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.086.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    },
+    {
+      "id": "kinetic.sql.extension.086.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Rank peers with gaps without reopening the explanation.",
+      "parameters": {
+        "prompt": "Rank tied leaders then next as third. Which SQL construct or behavior fits?",
+        "options": [
+          "RANK",
+          "DENSE_RANK",
+          "ROW_NUMBER",
+          "SUM OVER"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.sql.extension.086.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.sql.086"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.sql.086",
+    "source_version": "1.0.0",
+    "domain": "sql",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "sql.queries"
+  },
+  "prerequisites": []
+}

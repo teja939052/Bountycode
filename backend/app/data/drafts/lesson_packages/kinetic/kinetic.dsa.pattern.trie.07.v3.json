@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.trie.07.v3",
+  "content_version": 1,
+  "skill_id": "dsa.tries",
+  "title": "Autocomplete",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+      "parameters": {
+        "concept": "Autocomplete",
+        "description": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+        "worked_example": {
+          "title": "Trace and implement the algorithm",
+          "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+          "code": "a=[12,123,21]\nn=len(a)\nch=[{}];end=[False]\ndef path(x,add=False):\n    p=0\n    for v in str(x):\n        if v not in ch[p]:\n            if not add:return -1\n            ch[p][v]=len(ch);ch.append({});end.append(False)\n        p=ch[p][v]\n    return p\ndef insert(x):end[path(x,True)]=True\ndef count(p):return int(end[p])+sum(count(v) for v in ch[p].values())\nfor x in a:insert(x)\np=path(12);print(count(p) if p>=0 else 0)\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Autocomplete.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"Missing\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.07.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Autocomplete.",
+      "parameters": {
+        "prompt": "Read the contract, trace the two inputs and predict the result before revealing.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.07.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Autocomplete.",
+      "parameters": {
+        "prompt": "Where should completion traversal start?",
+        "options": [
+          "At the node representing the requested prefix",
+          "Always root regardless of prefix",
+          "At an arbitrary leaf",
+          "At the longest stored word"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.07.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Autocomplete.",
+      "parameters": {
+        "left": "Autocomplete first locates the prefix node, then traverses descendants to enumerate terminal completions. Counting terminals in that subtree gives the number of matches; producing actual words additionally costs their output size. Words are encoded by digits 1,2,3, representing a three-symbol alphabet; fixtures use nonempty words and a bounded arena.",
+        "right": "Emit lexicographically ordered completions with an explicit limit.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Autocomplete in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Emit lexicographically ordered completions with an explicit limit."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.07.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.trie.07.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Autocomplete without reopening the explanation.",
+      "parameters": {
+        "prompt": "Where should completion traversal start?",
+        "options": [
+          "At the node representing the requested prefix",
+          "Always root regardless of prefix",
+          "At an arbitrary leaf",
+          "At the longest stored word"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.trie.07.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.trie.07"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.trie.07",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.tries"
+  },
+  "prerequisites": []
+}

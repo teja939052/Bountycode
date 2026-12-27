@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.ct.measure.02.v2",
+  "content_version": 1,
+  "skill_id": "computational_thinking.complexity_awareness",
+  "title": "Estimate work at stated constraints",
+  "estimated_minutes": 9,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.ct.measure.02.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Estimate operation counts at the stated input limit before optimizing.",
+      "parameters": {
+        "concept": "Estimate work at stated constraints",
+        "description": "Estimate operation counts at the stated input limit before optimizing.",
+        "worked_example": {
+          "title": "Reason through a concrete case",
+          "problem": "n=1000. Distinct unordered pair enumeration visits 499,500 pairs; a full scan visits 1000 items."
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Estimate work at stated constraints.",
+      "parameters": {
+        "prompt": "Pairs for n=100?",
+        "options": [
+          "4950",
+          "10000",
+          "100",
+          "9900"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.02.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Estimate work at stated constraints.",
+      "parameters": {
+        "prompt": "n=1000. Distinct unordered pair enumeration visits 499,500 pairs; a full scan visits 1000 items.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.02.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Estimate work at stated constraints.",
+      "parameters": {
+        "prompt": "Can this count alone prove a specific execution time?",
+        "options": [
+          "Only when n=100",
+          "Yes",
+          "No",
+          "Only in C"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.02.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Estimate work at stated constraints.",
+      "parameters": {
+        "left": "Estimate operation counts at the stated input limit before optimizing.",
+        "right": "Estimate full scan, all pairs and repeated halving counts for n=10,000.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Estimate work at stated constraints in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Estimate full scan, all pairs and repeated halving counts for n=10,000."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.02.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    },
+    {
+      "id": "kinetic.ct.measure.02.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Estimate work at stated constraints without reopening the explanation.",
+      "parameters": {
+        "prompt": "Can this count alone prove a specific execution time?",
+        "options": [
+          "Only when n=100",
+          "Yes",
+          "No",
+          "Only in C"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.ct.measure.02.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.ct.measure.02"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.ct.measure.02",
+    "source_version": "1.0.0",
+    "domain": "ct",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "computational_thinking.complexity_awareness"
+  },
+  "prerequisites": []
+}

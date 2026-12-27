@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.java.application.28.v2",
+  "content_version": 1,
+  "skill_id": "java.collections_framework",
+  "title": "Choose the intended List.remove overload",
+  "estimated_minutes": 11,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.java.application.28.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value.",
+      "parameters": {
+        "concept": "Choose the intended List.remove overload",
+        "description": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value.",
+        "worked_example": {
+          "title": "Predict and compare",
+          "problem": "Inspect the changed code and predict its result.",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(1,9,4));a.remove(1);System.out.println(a);\n}\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Choose the intended List.remove overload.",
+      "parameters": {
+        "prompt": "Predict Case B's exact output.",
+        "options": [
+          "[1, 4]",
+          "Compilation fails",
+          "No output",
+          "[9, 4]"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.28.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Choose the intended List.remove overload.",
+      "parameters": {
+        "prompt": "Inspect the changed code and predict its result.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.28.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Choose the intended List.remove overload.",
+      "parameters": {
+        "prompt": "How do you remove the value 9, not index 9?",
+        "options": [
+          "a.remove(Integer.valueOf(9))",
+          "a.remove(9)",
+          "a.get(9)",
+          "a.set(9,0)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.28.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Choose the intended List.remove overload.",
+      "parameters": {
+        "left": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value.",
+        "right": "Use values [1,9,4] to demonstrate different results for remove(1) and remove(Integer.valueOf(1)).",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Choose the intended List.remove overload in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Use values [1,9,4] to demonstrate different results for remove(1) and remove(Integer.valueOf(1))."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.28.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    },
+    {
+      "id": "kinetic.java.application.28.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Choose the intended List.remove overload without reopening the explanation.",
+      "parameters": {
+        "prompt": "How do you remove the value 9, not index 9?",
+        "options": [
+          "a.remove(Integer.valueOf(9))",
+          "a.remove(9)",
+          "a.get(9)",
+          "a.set(9,0)"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.java.application.28.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.java.application.28"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.java.application.28",
+    "source_version": "1.0.0",
+    "domain": "java",
+    "language": "java",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "java.collections_framework"
+  },
+  "prerequisites": []
+}

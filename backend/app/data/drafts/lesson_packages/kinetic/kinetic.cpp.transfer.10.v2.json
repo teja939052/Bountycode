@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.cpp.transfer.10.v2",
+  "content_version": 1,
+  "skill_id": "cpp.object_lifetime",
+  "title": "Rule-of-zero resource composition review",
+  "estimated_minutes": 14,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.cpp.transfer.10.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: The rule of zero relies on resource-managing members to provide correct copy, move and destruction.",
+      "parameters": {
+        "concept": "Rule-of-zero resource composition review",
+        "description": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction.",
+        "worked_example": {
+          "title": "Compare two concrete cases",
+          "problem": "Select a case and predict the output.",
+          "code": "#include <iostream>\n#include <vector>\n#include <string>\nstruct Record{std::string name;std::vector<int> scores;};\nint main(){\n    Record a{\"A\",{2,3}};Record b=a;b.scores.push_back(4);std::cout<<a.scores.size()<<','<<b.scores.size();\n    std::cout<<'\\n';\n}\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Rule-of-zero resource composition review.",
+      "parameters": {
+        "prompt": "Predict Case B's output.",
+        "options": [
+          "A,B",
+          "0",
+          "1",
+          "2,3"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.transfer.10.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Rule-of-zero resource composition review.",
+      "parameters": {
+        "prompt": "Select a case and predict the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.transfer.10.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Rule-of-zero resource composition review.",
+      "parameters": {
+        "prompt": "Why avoid a custom destructor here?",
+        "options": [
+          "Copying becomes impossible",
+          "Vector requires malloc",
+          "Members manage their own resources",
+          "Destructors are illegal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.transfer.10.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Rule-of-zero resource composition review.",
+      "parameters": {
+        "left": "The rule of zero relies on resource-managing members to provide correct copy, move and destruction.",
+        "right": "Compose a record of optional and vector members and test value-copy independence.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Rule-of-zero resource composition review in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Compose a record of optional and vector members and test value-copy independence."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.transfer.10.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    },
+    {
+      "id": "kinetic.cpp.transfer.10.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Rule-of-zero resource composition review without reopening the explanation.",
+      "parameters": {
+        "prompt": "Why avoid a custom destructor here?",
+        "options": [
+          "Copying becomes impossible",
+          "Vector requires malloc",
+          "Members manage their own resources",
+          "Destructors are illegal"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.cpp.transfer.10.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.cpp.transfer.10"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.cpp.transfer.10",
+    "source_version": "1.0.0",
+    "domain": "cpp",
+    "language": "cpp",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "cpp.object_lifetime"
+  },
+  "prerequisites": []
+}

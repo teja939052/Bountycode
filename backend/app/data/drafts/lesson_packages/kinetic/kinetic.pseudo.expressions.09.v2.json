@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.pseudo.expressions.09.v2",
+  "content_version": 1,
+  "skill_id": "pseudocode.conditional_execution",
+  "title": "Short-circuit and guarded expressions",
+  "estimated_minutes": 8,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: With left-to-right short-circuit AND, a false first operand prevents evaluation of the second.",
+      "parameters": {
+        "concept": "Short-circuit and guarded expressions",
+        "description": "With left-to-right short-circuit AND, a false first operand prevents evaluation of the second.",
+        "worked_example": {
+          "title": "Dry-run the pseudocode",
+          "problem": "x←0\nIF x≠0 AND 12 DIV x > 2 THEN PRINT 1 ELSE PRINT 0"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Short-circuit and guarded expressions.",
+      "parameters": {
+        "prompt": "With short-circuit OR, TRUE OR (1 DIV 0=1) gives?",
+        "options": [
+          "Undefined by the stated convention",
+          "TRUE",
+          "FALSE",
+          "Division failure"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.09.v2:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Build a solution using Short-circuit and guarded expressions.",
+      "parameters": {
+        "prompt": "x←0\nIF x≠0 AND 12 DIV x > 2 THEN PRINT 1 ELSE PRINT 0",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.09.v2:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.debug",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Short-circuit and guarded expressions.",
+      "parameters": {
+        "prompt": "Which guard is safe with x=0 under left-to-right short-circuit AND?",
+        "options": [
+          "12 DIV x > 2 AND x≠0",
+          "x≠0 AND 12 DIV x > 2",
+          "x=0 AND 12 DIV x > 2",
+          "12 DIV x=0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.09.v2:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Short-circuit and guarded expressions.",
+      "parameters": {
+        "left": "With left-to-right short-circuit AND, a false first operand prevents evaluation of the second.",
+        "right": "Trace a guarded array read under short-circuit evaluation.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.transfer",
+      "intent": "transfer",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": true,
+      "objective": "Apply Short-circuit and guarded expressions in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Trace a guarded array read under short-circuit evaluation."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.09.v2:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    },
+    {
+      "id": "kinetic.pseudo.expressions.09.v2.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Short-circuit and guarded expressions without reopening the explanation.",
+      "parameters": {
+        "prompt": "Which guard is safe with x=0 under left-to-right short-circuit AND?",
+        "options": [
+          "12 DIV x > 2 AND x≠0",
+          "x≠0 AND 12 DIV x > 2",
+          "x=0 AND 12 DIV x > 2",
+          "12 DIV x=0"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.pseudo.expressions.09.v2:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pseudo.expressions.09"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pseudo.expressions.09",
+    "source_version": "1.0.0",
+    "domain": "pseudocode",
+    "language": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "pseudocode.conditional_execution"
+  },
+  "prerequisites": []
+}

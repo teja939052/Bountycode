@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "lesson_id": "kinetic.dsa.pattern.two-pointers.05.v3",
+  "content_version": 1,
+  "skill_id": "dsa.two_pointers",
+  "title": "Same-direction read/write",
+  "estimated_minutes": 15,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.discover",
+      "intent": "discover",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": false,
+      "objective": "Notice the core mechanism: Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved.",
+      "parameters": {
+        "concept": "Same-direction read/write",
+        "description": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved.",
+        "worked_example": {
+          "title": "Reason about the pointer invariant",
+          "problem": "Trace the changed input before revealing the output.",
+          "code": "a=[0,4,0,2,7]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w])\n"
+        }
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result before revealing feedback for Same-direction read/write.",
+      "parameters": {
+        "prompt": "Predict the exact output of \"All zero\".",
+        "options": [
+          "4 2 7",
+          "empty",
+          "No output",
+          "An error occurs"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.05.v3:predict",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.construct",
+      "intent": "construct",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Build a solution using Same-direction read/write.",
+      "parameters": {
+        "prompt": "Trace the changed input before revealing the output.",
+        "starter_code": ""
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.05.v3:construct",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.debug",
+      "intent": "debug",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Find the first incorrect assumption in Same-direction read/write.",
+      "parameters": {
+        "prompt": "What does write represent during stable compaction?",
+        "options": [
+          "The next unread input position",
+          "The number of removed values only",
+          "The length of the retained processed prefix",
+          "The original array capacity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.05.v3:debug",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.compare",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare the worked mechanism with its transfer context for Same-direction read/write.",
+      "parameters": {
+        "left": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved.",
+        "right": "Remove negative values in place while preserving order. Return the logical length and test all-rejected input.",
+        "prompt": "Which invariant remains the same?"
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.transfer",
+      "intent": "transfer",
+      "widget_id": "data_structure_lab",
+      "simulation_engine_id": "array_algorithm_v1",
+      "scored": true,
+      "objective": "Apply Same-direction read/write in an unfamiliar context.",
+      "parameters": {
+        "prompt": "Remove negative values in place while preserving order. Return the logical length and test all-rejected input."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.05.v3:transfer",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    },
+    {
+      "id": "kinetic.dsa.pattern.two-pointers.05.v3.retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Recall the rule for Same-direction read/write without reopening the explanation.",
+      "parameters": {
+        "prompt": "What does write represent during stable compaction?",
+        "options": [
+          "The next unread input position",
+          "The number of removed values only",
+          "The length of the retained processed prefix",
+          "The original array capacity"
+        ]
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": "draft:kinetic.dsa.pattern.two-pointers.05.v3:retrieve",
+      "hints": [],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "source_planning_id": "expand.pattern.two-pointers.05"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_draft_activities_complete",
+  "personalization_metadata": {
+    "draft_only": true,
+    "source": "kinetic_intake",
+    "planning_id": "expand.pattern.two-pointers.05",
+    "source_version": "1.0.0",
+    "domain": "dsa",
+    "language": "python",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "srs_concept_tag": "dsa.two_pointers"
+  },
+  "prerequisites": []
+}
