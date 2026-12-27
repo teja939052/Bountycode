@@ -98,6 +98,7 @@ jobs:
         run: >
           python -m pytest
           tests/test_learning_cycle_postgres.py
+          tests/test_coding_submission_learning_postgres.py
           tests/test_independent_assessment_postgres.py
           tests/test_srs_postgres_contract.py
           tests/test_srs_schedule_integrity.py
@@ -123,6 +124,7 @@ jobs:
           python -m pytest \
             tests/test_supabase_migration_compatibility.py \
             tests/test_learning_cycle_postgres.py \
+            tests/test_coding_submission_learning_postgres.py \
             tests/test_independent_assessment_postgres.py \
             tests/test_srs_postgres_contract.py \
             tests/test_srs_schedule_integrity.py \
