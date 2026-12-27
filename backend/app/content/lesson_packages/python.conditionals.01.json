@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "python.conditionals.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "coding.conditionals",
   "title": "Python Conditionals",
   "estimated_minutes": 15,
@@ -11,55 +11,28 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
       "objective": "Python uses indentation to define blocks",
       "parameters": {
         "program": [
-          {
-            "op": "assign",
-            "variable": "score",
-            "expression": {
-              "kind": "literal",
-              "value": 75
-            }
-          },
-          {
-            "op": "if",
-            "condition": {
-              "kind": "comparison",
-              "left": {
-                "kind": "variable",
-                "name": "score"
-              },
-              "operator": ">=",
-              "right": {
-                "kind": "literal",
-                "value": 60
-              }
-            },
-            "then_line": 3,
-            "exit_line": 6
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": 1
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          }
+          {"op": "assign", "variable": "score", "expression": {"kind": "literal", "value": 82}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 90}}, "if_true": 2, "if_false": 4},
+          {"op": "print", "expression": {"kind": "literal", "value": "A"}},
+          {"op": "jump", "target": 10},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 75}}, "if_true": 5, "if_false": 7},
+          {"op": "print", "expression": {"kind": "literal", "value": "B"}},
+          {"op": "jump", "target": 10},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 60}}, "if_true": 8, "if_false": 9},
+          {"op": "print", "expression": {"kind": "literal", "value": "C"}},
+          {"op": "print", "expression": {"kind": "literal", "value": "Needs practice"}},
+          {"op": "halt"}
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
@@ -67,62 +40,35 @@
         "if/elif/else chains evaluate conditions in order"
       ],
       "misconception_ids": [],
-      "completion_condition": "student_action_required",
+      "completion_condition": "trace_halted",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
       "objective": "Predict the outcome for Python Conditionals",
       "parameters": {
         "program": [
-          {
-            "op": "assign",
-            "variable": "score",
-            "expression": {
-              "kind": "literal",
-              "value": 75
-            }
-          },
-          {
-            "op": "if",
-            "condition": {
-              "kind": "comparison",
-              "left": {
-                "kind": "variable",
-                "name": "score"
-              },
-              "operator": ">=",
-              "right": {
-                "kind": "literal",
-                "value": 60
-              }
-            },
-            "then_line": 3,
-            "exit_line": 6
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": 1
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          }
+          {"op": "assign", "variable": "score", "expression": {"kind": "literal", "value": 59}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 90}}, "if_true": 2, "if_false": 4},
+          {"op": "print", "expression": {"kind": "literal", "value": "A"}},
+          {"op": "jump", "target": 10},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 75}}, "if_true": 5, "if_false": 7},
+          {"op": "print", "expression": {"kind": "literal", "value": "B"}},
+          {"op": "jump", "target": 10},
+          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 60}}, "if_true": 8, "if_false": 9},
+          {"op": "print", "expression": {"kind": "literal", "value": "C"}},
+          {"op": "print", "expression": {"kind": "literal", "value": "Needs practice"}},
+          {"op": "halt"}
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
@@ -130,7 +76,7 @@
         "if/elif/else chains evaluate conditions in order"
       ],
       "misconception_ids": [],
-      "completion_condition": "student_action_required",
+      "completion_condition": "trace_halted",
       "personalization_metadata": {}
     },
     {
