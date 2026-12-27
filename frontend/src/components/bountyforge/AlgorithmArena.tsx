@@ -49,6 +49,14 @@ function eventTitle(event: VisualEvent | undefined): string {
   return labels[event.kind];
 }
 
+function eventTone(kind: VisualEvent["kind"]): string {
+  if (kind === "diagnostic") return "border-[#efb2a7] bg-[#fff2ef] text-[#a33a2b]";
+  if (kind === "call") return "border-[#ddcfee] bg-[#fbf7ff] text-[#6a4c93]";
+  if (kind === "variable-write" || kind === "allocation") return "border-[#f0d18a] bg-[#fff8e8] text-[#8a5a22]";
+  if (kind === "output" || kind === "complete") return "border-[#b9d9c3] bg-[#f4fbf5] text-[#1f7a5c]";
+  return "border-[#cbdcf2] bg-[#f5f9ff] text-[#315d8f]";
+}
+
 function frameForEvent(frames: VisualFrame[], event: VisualEvent | undefined, index: number): VisualFrame | undefined {
   if (event?.line) {
     const matching = frames.find((item) => item.line === event.line);
@@ -191,8 +199,8 @@ export default function AlgorithmArena({ source, trace, runtimeTrace }: Algorith
           <span className="text-xs text-[#718077]">Arena step {stepLabel}</span>
         </div>
         <input type="range" min="0" max={Math.max(0, events.length - 1)} value={Math.min(index, Math.max(0, events.length - 1))} onChange={(next) => { setPlaying(false); setDirection(1); setIndex(Number(next.target.value)); }} className="mt-3 w-full accent-[#1f7a5c]" aria-label="Algorithm Arena timeline" />
-        <div className="mt-3 flex max-h-24 flex-wrap gap-2 overflow-y-auto" aria-label="Algorithm Arena event steps">
-          {events.slice(0, 64).map((item, itemIndex) => <button key={item.id} type="button" onClick={() => { setPlaying(false); setIndex(itemIndex); }} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${itemIndex === index ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df] text-[#526158] hover:border-[#1f7a5c]"}`}>{itemIndex + 1}. {item.kind}</button>)}
+        <div className="mt-3 grid max-h-40 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-2" aria-label="Algorithm Arena event steps">
+          {events.slice(0, 64).map((item, itemIndex) => <button key={item.id} type="button" aria-current={itemIndex === index ? "step" : undefined} onClick={() => { setPlaying(false); setIndex(itemIndex); }} className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-[11px] font-bold transition-transform hover:translate-x-0.5 ${itemIndex === index ? "border-[#386bff] bg-[#eef3ff] text-[#1b3f83] shadow-sm" : eventTone(item.kind)}`}><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/80 font-mono text-[10px]">{itemIndex + 1}</span><span className="truncate">{item.kind}</span>{item.line && <span className="ml-auto font-mono text-[10px] opacity-70">L{item.line}</span>}</button>)}
         </div>
       </div>
     </section>
