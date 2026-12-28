@@ -97,3 +97,34 @@ def test_java_reference_engine_reads_legacy_stack_heap_authoring_shape():
     assert view["primitives"]["count"]["value"] == 2
     assert view["references"]["word"] == "String#1"
     assert view["heap"][0]["fields"]["value"] == '"hi"'
+
+def test_java_reference_completion_requires_a_real_state_change():
+    engine, state = build_engine_state()
+    assert "complete" not in engine.allowed_actions(state)
+    state = engine.transition(state, "complete", {})
+    assert engine.completion_condition(state) is False
+    state = engine.transition(state, "alias_reference", {"source": "a", "target": "b"})
+    assert "complete" in engine.allowed_actions(state)
+    state = engine.transition(state, "complete", {})
+    assert engine.completion_condition(state) is True
+
+
+def test_java_dispatch_completion_requires_a_resolved_method():
+    engine = __import__("app.services.simulation_engines", fromlist=["JavaDispatchEngine"]).JavaDispatchEngine()
+    state = engine.initialize(
+        {
+            "classes": [
+                {"name": "Animal", "methods": [{"name": "speak", "class": "Animal"}]},
+                {"name": "Dog", "super": "Animal", "methods": [{"name": "speak", "class": "Dog"}]},
+            ],
+            "objects": [{"id": "dog1", "class": "Dog"}],
+        },
+        1,
+    )
+    assert "complete" not in engine.allowed_actions(state)
+    state = engine.transition(state, "invoke_method", {"object_id": "missing", "method_name": "speak"})
+    assert "complete" not in engine.allowed_actions(state)
+    state = engine.transition(state, "invoke_method", {"object_id": "dog1", "method_name": "speak"})
+    assert "complete" in engine.allowed_actions(state)
+    state = engine.transition(state, "complete", {})
+    assert engine.completion_condition(state) is True
