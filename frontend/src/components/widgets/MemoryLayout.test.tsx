@@ -27,7 +27,9 @@ describe("MemoryLayout Java reference lab", () => {
     const user = userEvent.setup();
     render(<MemoryLayout skillId="java.references" stack={stack} heap={heap} />);
 
-    await user.type(screen.getByRole("textbox", { name: "Field name" }), "name");
+    const fieldName = screen.getByRole("textbox", { name: "Field name" });
+    await user.clear(fieldName);
+    await user.type(fieldName, "name");
     await user.type(screen.getByRole("textbox", { name: "Field value" }), "Mira");
     await user.click(screen.getByRole("button", { name: /Mutate shared object/ }));
 
