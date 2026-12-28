@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapSkill } from "./experience";
+import { mapAssessmentCatalogItem, mapSkill } from "./experience";
 
 const evidence = {
   skill_id: "java.loops",
@@ -36,4 +36,27 @@ describe("mapSkill", () => {
       });
     },
   );
+});
+
+describe("mapAssessmentCatalogItem", () => {
+  it("only launches checks when the server reports an available released check", () => {
+    expect(mapAssessmentCatalogItem({ skill_id: "java.loops", available: 2 })).toMatchObject({
+      launchable: true,
+      destination: "/prepare/assessment/java.loops",
+      reason: "2 unused or resumable released checks",
+    });
+    expect(mapAssessmentCatalogItem({ skill_id: "java.loops", available: 0 })).toMatchObject({
+      launchable: false,
+      destination: undefined,
+      reason: "No unused or resumable released checks are available.",
+    });
+  });
+
+  it("fails closed when availability is malformed", () => {
+    expect(mapAssessmentCatalogItem({ skill_id: "java.loops", available: "2" })).toMatchObject({
+      launchable: false,
+      destination: undefined,
+      reason: "Assessment availability could not be verified.",
+    });
+  });
 });
