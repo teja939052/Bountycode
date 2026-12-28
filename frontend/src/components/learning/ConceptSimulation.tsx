@@ -51,6 +51,11 @@ function arrayFrames(params: Params): SimulationFrame[] {
   const algorithm = String(params.algorithm || "traverse").toLowerCase();
   const frames: SimulationFrame[] = [{ label: "Initial state", detail: `The sequence starts as [${original.join(", ")}].`, values: { algorithm }, tone: "blue" }];
   const values = [...original];
+  const requiresSortedInput = algorithm.includes("binary") || algorithm.includes("pointer");
+  if (requiresSortedInput && values.some((value, index) => index > 0 && values[index - 1] > value)) {
+    const concept = algorithm.includes("binary") ? "Binary search" : "The two-pointer sum trace";
+    return [{ label: "Sorted input required", detail: `${concept} can discard or move ranges safely only when the sequence is sorted. Sort the values or author a different verified trace.`, values: { algorithm, array: original, supported: false }, tone: "rose" }];
+  }
   const push = (label: string, detail: string, highlight: number[], tone: SimulationFrame["tone"] = "orange") => frames.push({ label, detail, values: { array: [...values], algorithm }, highlight, tone });
 
   if (algorithm.includes("binary")) {
