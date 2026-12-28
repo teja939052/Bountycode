@@ -8,6 +8,47 @@
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice why one Java call can produce behavior specific to each object.",
+      "parameters": {
+        "question": "A dashboard stores Circle and Rectangle objects as Shape references, then calls area() on each. Why can one loop work for both?",
+        "options": [
+          {
+            "id": "override",
+            "text": "Each runtime object supplies its own area() override"
+          },
+          {
+            "id": "variable",
+            "text": "The variable name changes the method body"
+          },
+          {
+            "id": "copy",
+            "text": "Each Shape reference copies every subclass method"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "Look at the actual object behind each Shape reference and its override."
+      ],
+      "misconception_ids": [
+        "java.dispatch.static_vs_runtime_type"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "rendering multiple Shape implementations"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "memory_layout",
