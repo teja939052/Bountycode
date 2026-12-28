@@ -1,0 +1,34 @@
+# Curriculum production checkpoint
+
+Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state after each push with `git log -1 --format=%H` and `git status --short`.
+
+## Counted modules
+
+- Technically complete in this pass: **0**. A candidate count or schema pass does not meet the student journey and content trust gates.
+- In progress: `coding.variables.intro.01`. The canonical package has a functioning value-copy and repair lab, but its authored activities do not yet cover the Feel beat; most assessment references remain null, and independent server grading plus PostgreSQL learner-state persistence have not been proven end to end.
+- Blocked: Kinetic candidates explicitly listed by `selection_audit.blocked_lessons`; their topic rule has no supported visual adapter. All 2,204 Kinetic candidates remain `UNVERIFIED` and `UNPUBLISHED`.
+
+## Current implementation
+
+- The canonical coverage ledger now includes module production phases and a deterministic resume cursor. It records evidence without promoting content.
+- The existing Kinetic candidate factory has auditable topic selection and explicit blocked activities for unmatched topics. Its authoring sequence is seven canonical intents; the wider intent registry contains aliases, so it is not used as the activity sequence. Private choice contracts are keyed only when public options match the source options.
+- A browser capability audit inspects engine registration and playback accessibility contracts without claiming an execution trace.
+
+## Next module sequence
+
+1. Finish `coding.variables.intro.01` through the real student route: authored Feel, unique prediction and transfer, real independent grading contract, fail → hint → repair → new retest, saved evidence and SRS. Confirm mobile and desktop behavior.
+2. Then `c.conditions.if_else.01`, `c.loops.for.01`, and the first Python/Java equivalents in curriculum order. Verify each ID before counting it.
+3. Reconcile blocked Kinetic topic rules against the canonical visual registry; author concept-specific adapters only where behavior can be validated.
+
+## Verification and blockers
+
+- `python -m pytest -q backend/tests/test_curriculum_coverage_ledger.py backend/tests/test_curriculum_production_cursor.py`: 6 passed in this session.
+- `python -m pytest -q backend/tests/test_kinetic_lesson_upgrade.py backend/tests/test_kinetic_candidate_factory_audit.py --maxfail=1`: 12 passed.
+- `npx vitest run src/components/learning/production/capabilityAudit.test.tsx src/components/learning/foundation-labs/variables.test.ts`: 7 passed.
+- `npm run check:ts`: passed after repairing the Java memory widget reference name, lesson widget typing, assessment availability narrowing, and visual lesson step type.
+- PostgreSQL integration needs an isolated test database. The Java preview URL was inaccessible through the available web reader; inspect it in a browser before claiming visual parity.
+- No human content approval, public publication, main merge, or production deployment is implied by this checkpoint.
+
+## Resume
+
+Run `git status --short`, inspect latest remote HEAD, and read `docs/BOUNTYCODE_VISION_LOCK.md` and `docs/PRD_SERVICE_BASED_V1.md`. Then run the focused package, candidate factory, and student route tests. Continue the in-progress module before generating more candidates.

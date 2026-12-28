@@ -9,7 +9,7 @@ import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
-import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, useRef, lazy, Suspense, type ComponentType } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -966,7 +966,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const StepWidget = step.simulation_engine_id === "java_dispatch_v1" ? JavaDispatchLab : hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null;
+  const StepWidget = (step.simulation_engine_id === "java_dispatch_v1" ? JavaDispatchLab : hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null) as ComponentType<Record<string, unknown>> | null;
   const visualNeedsInteraction = hasRegisteredVisualWidget(step);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)

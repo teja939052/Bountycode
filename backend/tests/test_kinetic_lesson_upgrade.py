@@ -34,7 +34,7 @@ def test_full_intake_is_upgraded_with_private_contracts_and_topic_rules():
         package = LessonPackage.model_validate(package_data)
         assert len(package.activities) == 7
         assert {activity.intent for activity in package.activities} == {
-            "discover", "predict", "construct", "debug", "compare", "transfer", "retrieve"
+            "feel", "discover", "predict", "construct", "debug", "transfer", "retrieve"
         }
         assert package.prerequisites
         assert package.misconception_ids
@@ -80,7 +80,7 @@ def test_scored_activity_public_contracts_are_exact_and_repairs_are_linked():
 def test_dns_and_specialized_lessons_get_real_scenarios():
     packages, contracts, _ = upgrade_recovered_lessons()
     dns = next(package for package in packages if package["personalization_metadata"]["topic_key"] == "dns_ttl_cache")
-    discover = dns["activities"][0]
+    discover = next(activity for activity in dns["activities"] if activity["intent"] == "discover")
     assert discover["widget_id"] == "network_lab"
     assert discover["parameters"]["network_scenario"] == "dns_ttl_cache"
     assert discover["parameters"]["records"][0]["ttl_seconds"] > 0
@@ -88,7 +88,7 @@ def test_dns_and_specialized_lessons_get_real_scenarios():
     specialized = next(package for package in packages if package["personalization_metadata"]["topic_key"] == "c_pointer_memory")
     assert specialized["activities"][0]["simulation_engine_id"] == "c_memory_v1"
     assert specialized["activities"][0]["parameters"]["initial_values"]
-    ref = specialized["activities"][1]["assessment_ref"]
+    ref = next(activity["assessment_ref"] for activity in specialized["activities"] if activity["intent"] == "predict")
     assert contracts[ref]["status"] == "UNVERIFIED"
     assert "answer_key" in contracts[ref]
 

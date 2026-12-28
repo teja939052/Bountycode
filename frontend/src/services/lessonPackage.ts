@@ -33,7 +33,7 @@ export interface LessonContentShape {
 
 export interface LessonContentStep {
   id: string;
-  step_type: "interactive" | "assessment";
+  step_type: "interactive" | "assessment" | "visual_lab";
   title: string;
   content: string;
   visual?: string;

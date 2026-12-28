@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -40,6 +40,10 @@ _FORBIDDEN_PUBLIC_KEYS = frozenset({
     "answer_key", "solution", "solutions", "test_cases", "test_cases_hidden",
 })
 _WORD_RE = re.compile(r"[a-z0-9]+")
+_SELECTION_AUDIT_VERSION = "kinetic-topic-selection-v1"
+_BLOCKED_TOPIC_KEY = "unsupported_topic"
+_BLOCKED_MISCONCEPTION = "content.misconception.topic_adapter_required"
+_CANDIDATE_INTENTS = ("feel", "discover", "predict", "construct", "debug", "transfer", "retrieve")
 
 
 @dataclass(frozen=True)
@@ -48,6 +52,10 @@ class TopicSpec:
     widget: str
     engine: str | None
     misconception: str
+    selection_rule: str = ""
+    matched_terms: tuple[str, ...] = ()
+    selection_status: str = "matched"
+    block_reason: str | None = None
 
 
 def _text(value: Any, fallback: str) -> str:
@@ -72,7 +80,29 @@ def _public_options(question: Mapping[str, Any]) -> list[str]:
     return [str(value) for value in options] if isinstance(options, list) else []
 
 
-def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
+def _blocked_scenario(
+    row: Mapping[str, Any],
+    *,
+    reason: str = "no_supported_topic_rule",
+) -> tuple[TopicSpec, dict[str, Any]]:
+    """Return an explicit authoring block instead of guessing a simulator."""
+
+    return TopicSpec(
+        _BLOCKED_TOPIC_KEY,
+        "decision_card",
+        None,
+        _BLOCKED_MISCONCEPTION,
+        selection_rule="blocked.unsupported_topic",
+        selection_status="blocked",
+        block_reason=reason,
+    ), {
+        "availability": "blocked",
+        "blocked_reason": reason,
+        "source_domain": _text(row.get("domain"), "unknown"),
+    }
+
+
+def _scenario_unaudited(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
     """Select a real visual scenario from the concept, not only its domain."""
 
     text = _joined(row)
@@ -199,9 +229,11 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             return TopicSpec("hash_table", "hash_table_lab", None, "dsa.misconception.collision_handling"), {
                 "capacity": 8, "load_factor": 0.75, "collision_strategy": "chaining", "keys": [12, 20, 28],
             }
-        return TopicSpec("array_state", "array_lab", "array_algorithm_v1", "dsa.misconception.pointer_invariant"), {
-            "algorithm": "traverse", "array": [12, 7, 19, 3, 15], "pointers": {"left": 0, "right": 4},
-        }
+        if any(term in text for term in ("array", "travers", "index", "scan")):
+            return TopicSpec("array_state", "array_lab", "array_algorithm_v1", "dsa.misconception.pointer_invariant"), {
+                "algorithm": "traverse", "array": [12, 7, 19, 3, 15], "pointers": {"left": 0, "right": 4},
+            }
+        return _blocked_scenario(row, reason="dsa_topic_has_no_registered_visual_rule")
     if domain == "quant":
         problem_type = next((name for terms, name in (
             (("successive", "percentage"), "successive_percentage"), (("percentage",), "percentage_change"),
@@ -261,11 +293,13 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             "scenario": "explain_tradeoff", "constraints": ["clarity", "evidence", "tradeoff"],
         }
 
-    # Programming and computational-thinking fallback. Pick a genuinely
-    # different state machine for the concept instead of showing one generic
-    # accumulator for every recovered lesson.
+    if domain not in {"c", "cpp", "python", "java", "pseudocode", "ct", "shared_programming", "oop"}:
+        return _blocked_scenario(row, reason="domain_has_no_registered_topic_rules")
+
+    # Programming and computational-thinking rules are intentionally narrow.
+    # An unmatched title must not silently become a generic accumulator lesson.
     seed = sum(ord(char) for char in _text(row.get("title"), "lesson")) % 5 + 2
-    if any(term in text for term in ("loop", "iteration", "repeat", "for ", "while ")):
+    if any(term in text for term in ("loop", "iteration", "repeat", "for loop", "for-loop", "while loop", "while-loop")):
         program = [
             {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
             {"op": "loop", "variable": "i", "condition": {"operator": "<", "right": seed}, "body": [{"op": "print", "expression": {"kind": "variable", "name": "i"}}], "update": {"operator": "+", "value": 1}},
@@ -296,14 +330,73 @@ def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
             {"op": "halt"},
         ]
         return TopicSpec("function_state", "execution_lab", "programming_state_v1", "programming.misconception.parameter_binding"), {"program": program, "call_stack": ["main", "double"], "arguments": {"value": seed}, "trace_focus": "call_bind_return"}
-    program = [
-        {"op": "assign", "variable": "left", "expression": {"kind": "literal", "value": seed}},
-        {"op": "assign", "variable": "right", "expression": {"kind": "literal", "value": seed + 3}},
-        {"op": "assign", "variable": "result", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "left"}, "right": {"kind": "variable", "name": "right"}}},
-        {"op": "print", "expression": {"kind": "variable", "name": "result"}},
-        {"op": "halt"},
-    ]
-    return TopicSpec("arithmetic_state", "execution_lab", "programming_state_v1", "programming.misconception.state_transition"), {"program": program, "variables": {"left": seed, "right": seed + 3}, "trace_focus": "expression_evaluation"}
+    if any(term in text for term in (
+        "variable", "assign", "expression", "operator", "value", "type", "integer",
+        "arithmetic", "addition", "subtraction", "comparison",
+    )):
+        program = [
+            {"op": "assign", "variable": "left", "expression": {"kind": "literal", "value": seed}},
+            {"op": "assign", "variable": "right", "expression": {"kind": "literal", "value": seed + 3}},
+            {"op": "assign", "variable": "result", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "left"}, "right": {"kind": "variable", "name": "right"}}},
+            {"op": "print", "expression": {"kind": "variable", "name": "result"}},
+            {"op": "halt"},
+        ]
+        return TopicSpec("arithmetic_state", "execution_lab", "programming_state_v1", "programming.misconception.state_transition"), {"program": program, "variables": {"left": seed, "right": seed + 3}, "trace_focus": "expression_evaluation"}
+    return _blocked_scenario(row)
+
+
+def _selection_evidence(row: Mapping[str, Any], spec: TopicSpec) -> tuple[str, ...]:
+    """Return compact evidence that a reviewer can use to audit selection."""
+
+    domain = _text(row.get("domain"), "unknown")
+    evidence = [f"domain:{domain}"]
+    if spec.selection_status == "blocked":
+        evidence.append(f"blocked:{spec.block_reason or 'unspecified'}")
+        return tuple(evidence)
+
+    source_tokens = set(_WORD_RE.findall(_joined(row)))
+    for token in spec.key.split("_"):
+        if len(token) > 2 and token in source_tokens:
+            evidence.append(f"term:{token}")
+    if len(evidence) == 1:
+        evidence.append("rule:explicit_domain_mapping")
+    return tuple(evidence)
+
+
+def _topic_selection_metadata(row: Mapping[str, Any], spec: TopicSpec) -> dict[str, Any]:
+    """Expose the deterministic selection decision without exposing answers."""
+
+    return {
+        "audit_version": _SELECTION_AUDIT_VERSION,
+        "rule_id": spec.selection_rule or f"topic.{spec.key}",
+        "status": spec.selection_status,
+        "topic_key": spec.key,
+        "source_domain": _text(row.get("domain"), "unknown"),
+        "source_skill_id": _text(row.get("skill_id"), "unknown"),
+        "matched_terms": list(spec.matched_terms),
+        "engine_id": spec.engine,
+        "rendering_mode": (
+            "blocked"
+            if spec.selection_status == "blocked"
+            else "deterministic_engine" if spec.engine else "visual_only"
+        ),
+        "blocked_reason": spec.block_reason,
+    }
+
+
+def _scenario(row: Mapping[str, Any]) -> tuple[TopicSpec, dict[str, Any]]:
+    """Select a scenario and attach an auditable, deterministic rule record."""
+
+    spec, scenario = _scenario_unaudited(row)
+    audited = replace(
+        spec,
+        selection_rule=spec.selection_rule or f"topic.{spec.key}",
+        matched_terms=spec.matched_terms or _selection_evidence(row, spec),
+    )
+    return audited, {
+        **scenario,
+        "topic_selection": _topic_selection_metadata(row, audited),
+    }
 
 
 def _prerequisites(skill_id: str, domain: str) -> list[str]:
@@ -336,6 +429,9 @@ def _misconceptions(spec: TopicSpec, skill_id: str) -> list[str]:
 
 def _hints(title: str, spec: TopicSpec, intent: str) -> list[str]:
     focus = {
+        "feel": f"Connect {title} to a concrete situation before changing the {spec.key} state.",
+        "context": f"Place {title} in a concrete learner situation and identify the decision the {spec.key} model must explain.",
+        "story": f"Follow the short {title} scenario and name the observation that makes the {spec.key} idea useful.",
         "discover": f"Watch how {title} changes the visible {spec.key} state one action at a time.",
         "predict": f"Trace the {spec.key} state before choosing an outcome for {title}.",
         "construct": f"Start with the invariant for {title}, then change one input at a time.",
@@ -344,7 +440,8 @@ def _hints(title: str, spec: TopicSpec, intent: str) -> list[str]:
         "transfer": f"Name the invariant that survives when the {spec.key} context changes.",
         "retrieve": f"Recall the rule for {title} before reopening the worked example.",
     }
-    return [focus[intent], f"Use the {spec.key} visual to isolate the relevant variable or constraint.", "Explain why the other plausible choice fails."]
+    first = focus.get(intent, f"Inspect the {spec.key} state before changing one input for {title}.")
+    return [first, f"Use the {spec.key} visual to isolate the relevant variable or constraint.", "Explain why the other plausible choice fails."]
 
 
 def _fallback_options(title: str, spec: TopicSpec) -> list[str]:
@@ -384,7 +481,7 @@ def _contract(
     options = [str(value) for value in params.get("options", [])] if isinstance(params.get("options"), list) else []
     source_options = _public_options(source)
     answer_index = source.get("correct_index")
-    mode = "choice" if options and type(answer_index) is int and 0 <= answer_index < len(options) else "manual_review_required"
+    mode = "choice" if options and options == source_options and type(answer_index) is int and 0 <= answer_index < len(options) else "manual_review_required"
     if intent == "construct":
         mode = "code_judge"
     result = {
@@ -399,6 +496,7 @@ def _contract(
         "independent": intent in {"transfer", "retrieve"},
         "source_options_match": options == source_options,
         "source_provenance": row.get("source_provenance", {}),
+        "topic_selection": params.get("topic_selection"),
     }
     if mode == "choice":
         result["answer_key"] = {
@@ -425,8 +523,30 @@ def _activity(
     scored = intent in {"predict", "construct", "debug", "transfer", "retrieve"}
     ref = _assessment_ref(row["lesson_id"], intent) if scored else None
     public_scenario = dict(scenario)
+    selection_metadata = _topic_selection_metadata(row, spec)
 
-    if intent == "discover":
+    if spec.selection_status == "blocked":
+        widget, engine = "decision_card", None
+        params = {
+            "availability": "blocked",
+            "blocked_reason": spec.block_reason or "unsupported_topic",
+            "prompt": f"{intent.title()}: {title} needs a reviewed visual adapter before this activity can be played.",
+            "options": [],
+        }
+        allowed = []
+    elif intent == "feel":
+        widget, engine = spec.widget, spec.engine
+        params = {
+            **public_scenario,
+            "phase": intent,
+            "concept": title,
+            "prompt": _hints(title, spec, intent)[0],
+            "description": _text(row.get("description"), title),
+        }
+        allowed = ["inspect", "step_forward", "reset"]
+        scored = False
+        ref = None
+    elif intent == "discover":
         widget, engine = spec.widget, spec.engine
         params = {**public_scenario, "concept": title, "description": _text(row.get("description"), title)}
         allowed = ["inspect", "step_forward", "reset"]
@@ -474,6 +594,11 @@ def _activity(
         }
         allowed = ["select_option", "submit"]
 
+    # Keep the selection decision next to the activity so review tooling can
+    # audit it without re-running the factory. It contains no answer-bearing
+    # fields and is safe for an unreleased preview.
+    params["topic_selection"] = selection_metadata
+
     # Do not attach engines to widgets that cannot consume their action model.
     if engine and widget not in WIDGET_TYPES:
         engine = None
@@ -496,9 +621,14 @@ def _activity(
         "assessment_ref": ref,
         "hints": _hints(title, spec, intent),
         "misconception_ids": _misconceptions(spec, skill_id),
-        "completion_condition": "server_evidence" if scored else "student_action_required",
+        "completion_condition": (
+            "blocked_pending_authoring"
+            if spec.selection_status == "blocked"
+            else "server_evidence" if scored else "student_action_required"
+        ),
         "personalization_metadata": {
             "topic_key": spec.key,
+            "topic_selection": selection_metadata,
             "source_planning_id": row["planning_id"],
             "repair": repair if intent == "debug" else {"misconception_id": spec.misconception, "retest_activity_id": f"{row['lesson_id']}.transfer"},
         },
@@ -518,7 +648,7 @@ def upgrade_row_to_package(row: Mapping[str, Any]) -> tuple[dict[str, Any], list
     spec, scenario = _scenario(row)
     activities: list[dict[str, Any]] = []
     contracts: list[dict[str, Any]] = []
-    for index, intent in enumerate(INSTRUCTIONAL_INTENT):
+    for index, intent in enumerate(_CANDIDATE_INTENTS):
         activity, contract = _activity(row, spec, scenario, intent, index)
         activities.append(activity)
         if contract:
@@ -549,6 +679,7 @@ def upgrade_row_to_package(row: Mapping[str, Any]) -> tuple[dict[str, Any], list
             "review_state": row.get("review_state", "unverified"),
             "topic_key": spec.key,
             "engine_id": spec.engine,
+            "topic_selection": _topic_selection_metadata(row, spec),
             "repair_links": {
                 "misconception_ids": sorted({item for activity in activities for item in activity["misconception_ids"]}),
                 "repair_activity_id": f"{lesson_id}.debug",
@@ -586,13 +717,25 @@ def upgrade_recovered_lessons(*, minimum: int = 1452) -> tuple[list[dict[str, An
     packages: list[dict[str, Any]] = []
     contracts: dict[str, dict[str, Any]] = {}
     rules = Counter()
+    selection_rules = Counter()
+    selection_statuses = Counter()
+    blocked_lessons: list[dict[str, str]] = []
     for lesson_id, row in sorted(rows.items()):
         package, package_contracts = upgrade_row_to_package(row)
         assert_public_package(package)
         packages.append(package)
         for contract in package_contracts:
             contracts[contract["assessment_ref"]] = contract
-        rules[package["personalization_metadata"]["topic_key"]] += 1
+        selection = package["personalization_metadata"]["topic_selection"]
+        rules[selection["topic_key"]] += 1
+        selection_rules[selection["rule_id"]] += 1
+        selection_statuses[selection["status"]] += 1
+        if selection["status"] == "blocked":
+            blocked_lessons.append({
+                "lesson_id": lesson_id,
+                "domain": selection["source_domain"],
+                "reason": selection["blocked_reason"] or "unspecified",
+            })
     if len(packages) < minimum:
         raise ValueError(f"Only {len(packages)} candidate lessons were upgraded; minimum is {minimum}")
     report = {
@@ -600,7 +743,13 @@ def upgrade_recovered_lessons(*, minimum: int = 1452) -> tuple[list[dict[str, An
         "candidate_count": len(packages),
         "assessment_contract_count": len(contracts),
         "topic_rules": dict(sorted(rules.items())),
-        "all_activity_intents": list(INSTRUCTIONAL_INTENT),
+        "selection_audit": {
+            "version": _SELECTION_AUDIT_VERSION,
+            "rules": dict(sorted(selection_rules.items())),
+            "statuses": dict(sorted(selection_statuses.items())),
+            "blocked_lessons": blocked_lessons,
+        },
+        "all_activity_intents": list(_CANDIDATE_INTENTS),
         "trust_status": "UNVERIFIED",
         "publication_status": "UNPUBLISHED",
         "runtime_serving": False,
