@@ -70,7 +70,8 @@
       "allowed_actions": [
         "move_pointer",
         "inspect",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -144,7 +145,8 @@
       "allowed_actions": [
         "step_forward",
         "step_backward",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -272,7 +274,8 @@
         "inspect",
         "select_range",
         "trace",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -310,7 +313,14 @@
         "prog.off_by_one"
       ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.arrays",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
