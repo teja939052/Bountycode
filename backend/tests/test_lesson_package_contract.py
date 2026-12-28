@@ -105,6 +105,25 @@ def test_duplicate_activity_ids_rejected_at_construction():
         ])
 
 
+@pytest.mark.parametrize("intent", ["feel", "context", "story"])
+def test_feel_context_story_intents_cover_the_notebook_feel_beat(intent):
+    pkg = _base_package(activities=[
+        Activity(
+            id="feel-context",
+            intent=intent,
+            widget_id="decision_card",
+            scored=False,
+            objective="Connect the lesson to a concrete student situation",
+            parameters={"question": "What would you expect to happen?", "options": ["A", "B"]},
+            allowed_actions=["select_option", "reset"],
+        ),
+    ])
+    lesson = package_to_lesson_definition(pkg)
+    feel = next(beat for beat in lesson["lesson_beats"] if beat["id"] == "feel")
+    assert feel["covered"] is True
+    assert feel["activity_ids"] == ["feel-context"]
+
+
 def test_package_to_lesson_definition_shape():
     pkg = _base_package()
     ld = package_to_lesson_definition(pkg)
