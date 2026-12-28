@@ -157,20 +157,25 @@
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
+      "scored": false,
       "objective": "Implement a Java method with parameters and a return value, then call it from main.",
-      "parameters": {},
+      "parameters": {
+        "starter_code": "public class Main {\n  static int add(int a, int b) {\n    // Return the sum.\n    return 0;\n  }\n\n  public static void main(String[] args) {\n    int total = add(4, 3);\n    System.out.println(total);\n  }\n}",
+        "task": "Replace the placeholder return with a + b. Run the program and inspect the add frame, returned value, and caller's total.",
+        "repair_link": "java.methods.01.debug"
+      },
       "allowed_actions": [
         "write_code",
         "run_tests",
-        "submit"
+        "reset"
       ],
-      "assessment_ref": "java.methods.01.construct.v2",
+      "assessment_ref": null,
       "hints": [
-        "Write the return type and parameter list first; return the computed value instead of printing inside the method."
+        "A non-void method must return a value of its declared type.",
+        "The caller's total changes only when it stores the returned value."
       ],
       "misconception_ids": [
-        "java.pass_by_value"
+        "java.method.return_vs_print"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
@@ -274,7 +279,7 @@
         "The method should return the comparison itself; main decides how to display it."
       ],
       "misconception_ids": [
-        "java.pass_by_value"
+        "java.method.return_type"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
