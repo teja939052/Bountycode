@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.boilerplate.01",
+  "content_version": 1,
+  "skill_id": "java.boilerplate",
+  "title": "Java Boilerplate",
+  "estimated_minutes": 10,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect Java program structure to familiar form-filling scaffolding.",
+      "parameters": {
+        "prompt": "Before a Java program can run, it needs a fixed structure — like a form with required fields. Which part tells the JVM where to start execution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "public static void main(String[] args)"
+          },
+          {
+            "id": "b",
+            "text": "System.out.println"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The JVM looks for a specific method signature to launch the program.",
+        "That method must be public, static, return void, and be named main."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe the three required parts of Java boilerplate: class declaration, main entry point, and print statement.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}",
+        "scene": "source_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "Every Java program needs: a public class whose name matches the file, a public static void main(String[] args) entry point, and statements inside main that the JVM executes top to bottom.",
+        "prompt": "Step through the code. Notice that only the statement inside main executes."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The class must be public and named Main when the file is Main.java.",
+        "The JVM invokes main exactly — no other method starts the program.",
+        "System.out.println writes text followed by a newline."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the console output of a two-line print program without running it.",
+      "parameters": {
+        "language": "java",
+        "prompt": "Given this exact program, how many lines appear on the console?",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"First line\");\n        System.out.println(\"Second line\");\n    }\n}"
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "java.boilerplate.01.predict.assess",
+      "hints": [
+        "Each println call produces one line of output.",
+        "Two println calls produce two lines."
+      ],
+      "misconception_ids": [
+        "java.print_vs_println"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a complete Java boilerplate program from scratch with your own message.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n\n    }\n}",
+        "prompt": "Add a System.out.println statement with your own message inside main. The file must be Main.java and the class must be public class Main."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.boilerplate.01.construct.assess",
+      "hints": [
+        "Start with public class Main {",
+        "Add public static void main(String[] args) {",
+        "Inside main, add System.out.println(\"your message\");",
+        "Close both braces."
+      ],
+      "misconception_ids": [
+        "java.filename_mismatch",
+        "java.missing_static",
+        "java.wrong_method_name"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the missing static keyword and read the compiler diagnostic.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public void main(String[] args) {\n        System.out.println(\"Hello\");\n    }\n}",
+        "source_reference": "discover",
+        "scene": "source_trace",
+        "prompt": "Remove static from main and trace. The JVM cannot invoke a non-static main without constructing an object first. What diagnostic does the compiler report?",
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Without static, the JVM cannot call main without creating a Main instance.",
+        "The compiler error reports that main is not static.",
+        "Restore static to fix the entry point."
+      ],
+      "misconception_ids": [
+        "java.missing_static"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply the same boilerplate to print three different values on separate lines.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n\n    }\n}",
+        "prompt": "Print your name, your age, and your favorite programming language — each on its own line using System.out.println. The structure stays the same; only the values change."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.boilerplate.01.transfer.assess",
+      "hints": [
+        "Keep public class Main and public static void main(String[] args).",
+        "Add three System.out.println statements, one per value.",
+        "Each println ends the current line automatically."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall the Java boilerplate contract before independent assessment.",
+      "parameters": {
+        "prompt": "Which three elements must every Java program have to compile and run?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A public class matching the filename, a public static void main(String[] args) entry point, and statements inside main"
+          },
+          {
+            "id": "b",
+            "text": "A package declaration, an import, and a main method without args"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The class must be public and its name must match the .java filename.",
+        "The JVM always starts at public static void main(String[] args).",
+        "All executable statements live inside main."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [
+    "The class name must match the filename exactly.",
+    "The JVM starts at public static void main(String[] args) — no other method."
+  ],
+  "misconception_ids": [
+    "java.filename_mismatch",
+    "java.missing_static",
+    "java.wrong_method_name",
+    "java.print_vs_println"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "java.boilerplate",
+    "objective_hint": "Java Boilerplate",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": []
+}

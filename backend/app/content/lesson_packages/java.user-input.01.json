@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.user-input.01",
+  "content_version": 1,
+  "skill_id": "java.user_input",
+  "title": "User Input with Scanner",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect one-way output programs to two-way programs that read user input.",
+      "parameters": {
+        "prompt": "Programs that only print cannot respond to the user. To read input from the console, Java uses which class from java.util?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Scanner"
+          },
+          {
+            "id": "b",
+            "text": "Printer"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Scanner wraps System.in, the standard input stream.",
+        "It lets your program read text and numbers typed by the user."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe how Scanner reads a line of text and echoes it back.",
+      "parameters": {
+        "language": "java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter your name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+        "scene": "source_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "Reading input in Java requires importing java.util.Scanner, creating Scanner sc = new Scanner(System.in), then calling sc.nextLine() to read one full line of text.",
+        "prompt": "Step through. Notice import brings Scanner into scope, System.in connects to console input, and nextLine reads the full line."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "import java.util.Scanner; brings the Scanner class into scope.",
+        "new Scanner(System.in) creates a reader connected to console input.",
+        "sc.nextLine() reads one full line of text the user types.",
+        "System.out.print prints without a newline so typing stays on the same line."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the console output of a two-integer sum program given specific input.",
+      "parameters": {
+        "language": "java",
+        "prompt": "The user types 7 then 3. What is the exact console output?",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter first number: \");\n        int a = sc.nextInt();\n        System.out.print(\"Enter second number: \");\n        int b = sc.nextInt();\n        System.out.println(\"Sum: \" + (a + b));\n    }\n}"
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "java.user-input.01.predict.assess",
+      "hints": [
+        "Each print prompt appears before its corresponding read.",
+        "The final println prints \"Sum: \" followed by the computed sum.",
+        "For input 7 and 3, the sum is 10."
+      ],
+      "misconception_ids": [
+        "java.nextint_nextline_trap"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a program that reads a name and age, then echoes them back.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n\n    }\n}",
+        "prompt": "Read a name using nextLine() and an age using nextInt(). Print: \"Hello, <name>! You are <age> years old.\""
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.user-input.01.construct.assess",
+      "hints": [
+        "Add import java.util.Scanner; at the top.",
+        "Create Scanner sc = new Scanner(System.in);",
+        "Use sc.nextLine() for the name and sc.nextInt() for the age.",
+        "Print the result with System.out.println."
+      ],
+      "misconception_ids": [
+        "java.nextint_nextline_trap"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the nextInt + nextLine trap where the second input is skipped.",
+      "parameters": {
+        "language": "java",
+        "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter age: \");\n        int age = sc.nextInt();\n        System.out.print(\"Enter name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Name: \" + name);\n    }\n}",
+        "source_reference": "discover",
+        "scene": "source_trace",
+        "prompt": "Trace after nextInt reads the number. The leftover newline stays in the buffer, so the next nextLine reads an empty string. Add an extra nextLine after nextInt to consume it."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "nextInt reads the number but leaves the Enter key (newline) in the buffer.",
+        "The next nextLine reads that leftover newline and returns empty.",
+        "Add sc.nextLine() after nextInt to discard the leftover newline before reading the name."
+      ],
+      "misconception_ids": [
+        "java.nextint_nextline_trap"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply Scanner to build a simple calculator that reads two numbers and prints product and difference.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n\n    }\n}",
+        "prompt": "Read two integers using nextInt(). Print their product on one line and their difference on the next."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.user-input.01.transfer.assess",
+      "hints": [
+        "Create Scanner connected to System.in.",
+        "Read both numbers before computing.",
+        "Print product first, then difference."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall Scanner usage before independent assessment.",
+      "parameters": {
+        "prompt": "Which three steps are required to read user input in Java?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Import java.util.Scanner, create new Scanner(System.in), call sc.nextLine() or sc.nextInt()"
+          },
+          {
+            "id": "b",
+            "text": "Create a Scanner, call System.in.read(), print the result"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Import the Scanner class, create it with System.in, then call a read method.",
+        "nextLine reads text; nextInt reads integers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [
+    "Scanner needs import java.util.Scanner; before use.",
+    "nextInt leaves the newline in the buffer — consume it before calling nextLine again."
+  ],
+  "misconception_ids": [
+    "java.nextint_nextline_trap"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "java.user_input",
+    "objective_hint": "User Input with Scanner",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "java.boilerplate"
+  ]
+}
