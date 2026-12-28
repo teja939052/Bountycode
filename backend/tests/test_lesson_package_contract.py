@@ -199,6 +199,11 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
         assert required_engines[lesson_id] <= registered, (
             f"{lesson_id} is missing its concept-specific engine binding"
         )
+        for activity in package.activities:
+            if activity.simulation_engine_id:
+                assert "complete" in activity.allowed_actions, (
+                    f"{lesson_id}:{activity.id} has no learner completion action"
+                )
         build = next(activity for activity in package.activities if activity.intent == "construct")
         repair = next(activity for activity in package.activities if activity.intent == "debug")
         assert build.widget_id == "code_sandbox" and build.parameters.get("starter_code")
