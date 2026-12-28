@@ -70,5 +70,29 @@ describe("QuestionExperienceStage", () => {
     expect(screen.queryByText("42")).not.toBeInTheDocument();
     expect(screen.getByText("7")).toBeInTheDocument();
   });
+
+  it("renders an animated domain storyboard for conceptual questions without inventing state", () => {
+    const view = visualization("sql.relational_operation", "Relational operation map", {
+      kind: "combine",
+      focus: "join cardinality",
+      message: "Match keys and preserve the stated row semantics.",
+      state: "conceptual_model",
+    });
+    view.provenance.trace_kind = "conceptual_model" as typeof view.provenance.trace_kind;
+    view.provenance.execution_verified = false;
+    view.steps = [
+      { kind: "relations", focus: "relation schema", message: "Identify the relations." },
+      { kind: "combine", focus: "join cardinality", message: "Match the keys." },
+      { kind: "aggregate", focus: "group and project", message: "Project only after the row set is correct." },
+    ];
+    view.playback.step_count = view.steps.length;
+
+    render(<QuestionExperienceStage visualization={view} step={view.steps[1]} stepIndex={1} />);
+
+    expect(screen.getByLabelText("Sql concept animation")).toBeInTheDocument();
+    expect(screen.getByText("Concept storyboard")).toBeInTheDocument();
+    expect(screen.getByText("Join cardinality")).toBeInTheDocument();
+    expect(screen.getByText("Current lens")).toBeInTheDocument();
+  });
 });
 

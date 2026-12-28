@@ -80,3 +80,17 @@ The full-bank test exercised all 10,000 materialized candidates and produced:
 
 These counts describe this audit artifact only. They do not promote any
 question and do not imply that conceptual models have runtime evidence.
+
+## Student-facing visual stage
+
+The shared `QuestionExperienceStage` consumes both lanes without collapsing
+their evidence boundary. Runtime frames use the existing domain renderer and
+returned state. Conceptual models use a deterministic domain storyboard with
+distinct station sequences for arrays, formulas, SQL, operating systems,
+networking, graph traversal, and reasoning/verbal questions. Each storyboard
+is anchored to the visible question statement and any released input/schema
+context; it does not invent an execution state or an answer.
+
+The workspace provides animated step transitions, a clickable trace timeline,
+replay, speed controls, and reduced-motion behavior. The full bank remains
+trust-gated: visual availability is not correctness or publication evidence.

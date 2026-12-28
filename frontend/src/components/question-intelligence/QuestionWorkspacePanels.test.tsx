@@ -90,6 +90,8 @@ describe("QuestionWorkspacePanels", () => {
     expect(screen.getByText("See the concept, then predict the next move")).toBeInTheDocument();
     expect(screen.getByText("Conceptual teaching model.")).toBeInTheDocument();
     expect(screen.getByLabelText("shared question visual")).toHaveTextContent("move");
+    expect(screen.getByRole("button", { name: "Replay visual trace" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go to visual step 1" })).toBeInTheDocument();
   });
 
   it("connects an observed failure to repair, independent retest, and outcome states", async () => {

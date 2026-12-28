@@ -7,6 +7,8 @@ import {
   Network,
   Table2,
 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import useReducedMotion from "../../hooks/useReducedMotion";
 import type { QuestionVisualizationResponse } from "../../services/api/questionVisualization";
 
 type RecordValue = Record<string, unknown>;
@@ -15,6 +17,7 @@ export interface QuestionExperienceStageProps {
   visualization: QuestionVisualizationResponse;
   step: RecordValue;
   stepIndex: number;
+  questionContext?: string;
 }
 
 const asRecord = (value: unknown): RecordValue =>
@@ -300,6 +303,101 @@ function StructuredData({ value, title }: { value: unknown; title: string }) {
 
 type ExperienceKind = "array" | "formula" | "sql" | "os" | "network" | "graph" | "reasoning";
 
+const SCENE_STATIONS: Record<ExperienceKind, string[]> = {
+  array: ["Input region", "Invariant", "Pointer move", "Boundary proof"],
+  formula: ["Quantity map", "Formula choice", "Ordered calculation", "Sanity check"],
+  sql: ["Relations", "Selection", "Join cardinality", "Projection"],
+  os: ["Ready queue", "Dispatch", "Time slice", "Schedule metric"],
+  network: ["Payload", "Segmentation", "Route", "Delivery"],
+  graph: ["Known nodes", "Frontier", "Visited set", "Termination"],
+  reasoning: ["Claim", "Evidence", "Eliminate", "Verify"],
+};
+
+const SCENE_GLYPHS: Record<ExperienceKind, string> = {
+  array: "▦",
+  formula: "∑",
+  sql: "⊞",
+  os: "◷",
+  network: "⇢",
+  graph: "●",
+  reasoning: "✦",
+};
+
+function ConceptScaffold({
+  kind,
+  step,
+  stepIndex,
+  stepCount,
+  questionContext,
+  context,
+}: {
+  kind: ExperienceKind;
+  step: RecordValue;
+  stepIndex: number;
+  stepCount: number;
+  questionContext?: string;
+  context: RecordValue;
+}) {
+  const stations = SCENE_STATIONS[kind];
+  const activeIndex = Math.min(stepIndex, stations.length - 1);
+  const activeLabel = stations[activeIndex] || stations[0];
+  const focus = text(step.focus, text(step.kind, activeLabel));
+  const contextEntries = safeEntries(context).filter(([key]) => key !== "source").slice(0, 2);
+
+  return (
+    <div
+      className={`visual-scene visual-scene-${kind}`}
+      aria-label={`${humanize(kind)} concept animation`}
+      role="img"
+    >
+      <div className="visual-scene-glow" aria-hidden="true" />
+      <div className="relative z-10 flex items-center justify-between gap-3">
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Concept storyboard</div>
+          <p className="mt-1 text-sm font-semibold text-text">Follow the {humanize(kind)} lens</p>
+        </div>
+        <span className="visual-scene-glyph" aria-hidden="true">{SCENE_GLYPHS[kind]}</span>
+      </div>
+      <div className="relative z-10 mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {stations.map((station, index) => {
+          const active = index === activeIndex;
+          const complete = index < activeIndex;
+          return (
+            <motion.div
+              key={station}
+              className={`visual-scene-station ${active ? "visual-scene-station-active" : ""} ${complete ? "visual-scene-station-complete" : ""}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0, scale: active ? 1.02 : 1 }}
+              transition={{ delay: index * 0.06, duration: 0.28, ease: "easeOut" }}
+            >
+              <span className="visual-scene-station-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="mt-3 block text-xs font-semibold leading-5 text-text">{station}</span>
+              <span className="mt-1 block text-[10px] uppercase tracking-[0.12em] text-text-muted">{index === activeIndex ? "Now" : complete ? "Passed" : "Next"}</span>
+            </motion.div>
+          );
+        })}
+      </div>
+      <div className="relative z-10 mt-5 rounded-xl border border-primary/15 bg-surface/70 px-3 py-3">
+        <div className="flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted">
+          <span>Current lens</span>
+          <span className="tabular-nums">{stepIndex + 1} / {stepCount}</span>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-primary shadow-[0_0_12px_rgba(99,102,241,0.8)]" />
+          <span className="text-sm font-semibold text-text">{activeLabel}</span>
+        </div>
+        <p className="mt-2 text-xs leading-5 text-text-muted">{focus}</p>
+      </div>
+      {(questionContext || contextEntries.length > 0) && (
+        <div className="relative z-10 mt-3 grid gap-3 md:grid-cols-[1.35fr_1fr]">
+          {questionContext && <div className="rounded-xl border border-border bg-surface/70 px-3 py-3"><div className="text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted">Question anchor</div><p className="mt-1 line-clamp-3 text-xs leading-5 text-text">{questionContext}</p></div>}
+          {contextEntries.length > 0 && <div className="rounded-xl border border-border bg-surface/70 px-3 py-3"><div className="text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted">Visible context</div><div className="mt-1 space-y-1">{contextEntries.map(([key, value]) => <div key={key} className="flex items-start justify-between gap-2 text-xs"><span className="font-mono text-text-muted">{key}</span><span className="max-w-[70%] break-words text-right font-mono text-text">{renderValue(value)}</span></div>)}</div></div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function experienceKind(visualization: QuestionVisualizationResponse, step: RecordValue): ExperienceKind {
   const signature = [visualization.canonical_topic, visualization.algorithm, visualization.engine, visualization.provenance.trace_kind, step.event, step.action, step.message].join(" ").toLowerCase();
   if (/sql|query|join|database|dbms|relational/.test(signature)) return "sql";
@@ -311,7 +409,8 @@ function experienceKind(visualization: QuestionVisualizationResponse, step: Reco
   return "array";
 }
 
-export default function QuestionExperienceStage({ visualization, step, stepIndex }: QuestionExperienceStageProps) {
+export default function QuestionExperienceStage({ visualization, step, stepIndex, questionContext }: QuestionExperienceStageProps) {
+  const reduced = useReducedMotion();
   const kind = experienceKind(visualization, step);
   const title = {
     array: "Array and pointer state",
@@ -324,20 +423,35 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
   }[kind];
   const Icon = { array: GitBranch, formula: Calculator, sql: Table2, os: Clock3, network: Network, graph: GitBranch, reasoning: Database }[kind];
 
+  const isConceptual = String(visualization.provenance.trace_kind).toLowerCase().includes("conceptual");
+
   return (
     <section className="rounded-2xl border border-border bg-surface p-4" aria-label={`${title}, step ${stepIndex + 1}`}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-text-muted"><Icon size={15} className="text-primary" /> {title}</div>
         <span className="rounded-full border border-border bg-surface-hover px-2 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-text-muted">{humanize(visualization.canonical_topic)}</span>
       </div>
-      <StepNarrative step={step} stepIndex={stepIndex} />
-      {kind === "array" && <ArrayPointerView step={step} />}
-      {kind === "formula" && <FormulaView step={step} />}
-      {kind === "sql" && <SqlView step={step} />}
-      {kind === "os" && <OsView step={step} />}
-      {kind === "network" && <NetworkView step={step} />}
-      {kind === "graph" && <GraphView step={step} />}
-      {kind === "reasoning" && <ReasoningView step={step} />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={`${visualization.canonical_topic}-${stepIndex}`}
+          initial={reduced ? false : { opacity: 0, x: 18, filter: "blur(3px)" }}
+          animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          exit={reduced ? undefined : { opacity: 0, x: -12 }}
+          transition={{ duration: reduced ? 0 : 0.3, ease: "easeOut" }}
+          aria-live="polite"
+        >
+          <StepNarrative step={step} stepIndex={stepIndex} />
+          {isConceptual ? <ConceptScaffold kind={kind} step={step} stepIndex={stepIndex} stepCount={visualization.steps.length} questionContext={questionContext} context={asRecord(visualization.inputs)} /> : <>
+            {kind === "array" && <ArrayPointerView step={step} />}
+            {kind === "formula" && <FormulaView step={step} />}
+            {kind === "sql" && <SqlView step={step} />}
+            {kind === "os" && <OsView step={step} />}
+            {kind === "network" && <NetworkView step={step} />}
+            {kind === "graph" && <GraphView step={step} />}
+            {kind === "reasoning" && <ReasoningView step={step} />}
+          </>}
+        </motion.div>
+      </AnimatePresence>
       <EvidenceBoundary visualization={visualization} />
     </section>
   );
