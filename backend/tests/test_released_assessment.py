@@ -39,6 +39,7 @@ async def test_first_answer_and_exact_replay(context):
     assert writer.call_args.kwargs["award_reward"] is True
     assert result["result"]["xp_awarded"]==15
     assert writer.call_args.kwargs["activity_data"]["hints_used"]==0
+    assert writer.call_args.kwargs["activity_data"]["_bound_encounter"] is True
     assert writer.call_args.kwargs["assessment_session_id"]==row.id
     assert await assessment.answer(session,uid,row.id,op,"1","1")==result
     writer.assert_awaited_once()

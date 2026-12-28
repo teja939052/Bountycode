@@ -103,10 +103,10 @@ describe("ConceptSimulation", () => {
     expect(frames.some((frame) => frame.values?.output?.toString() === "Practice")).toBe(false);
   });
 
-  it("normalizes canonical SQL maps and infers authored join and aggregate keys", () => {
-    const join = buildSimulationFrames({ operation: "join", tables: { employees: [{ id: 1, dept_id: 10 }, { id: 2, dept_id: 20 }], departments: [{ id: 10, name: "Engineering" }] } });
+  it("normalizes canonical SQL maps and honors explicit join and aggregate contracts", () => {
+    const join = buildSimulationFrames({ operation: "join", left_key: "dept_id", right_key: "id", tables: { employees: [{ id: 1, dept_id: 10 }, { id: 2, dept_id: 20 }], departments: [{ id: 10, name: "Engineering" }] } });
     expect(join.at(-1)?.values?.rows).toEqual([{ id: 1, dept_id: 10, "departments.id": 10, name: "Engineering" }]);
-    const aggregate = buildSimulationFrames({ operation: "aggregate", tables: { employees: [{ dept_id: 10, salary: 50000 }, { dept_id: 10, salary: 55000 }, { dept_id: 20, salary: 60000 }] } });
+    const aggregate = buildSimulationFrames({ operation: "aggregate", group_by: "dept_id", aggregate: "avg", value_column: "salary", tables: { employees: [{ dept_id: 10, salary: 50000 }, { dept_id: 10, salary: 55000 }, { dept_id: 20, salary: 60000 }] } });
     expect(aggregate.at(-1)?.values?.rows).toEqual([{ dept_id: 10, avg: 52500 }, { dept_id: 20, avg: 60000 }]);
   });
 
@@ -122,5 +122,33 @@ describe("ConceptSimulation", () => {
     expect(loop.at(-1)?.values?.output).toEqual([15]);
     const search = buildSimulationFrames({ kind: "program", scenario: "binary_search", a: [2, 5, 8, 12, 16, 23], target: 16 });
     expect(search.some((frame) => frame.label === "Check index 4")).toBe(true);
+  });
+
+  it("preserves language arithmetic semantics and isolates function locals", () => {
+    const java = buildSimulationFrames({ language: "java", program: [{ op: "assign", variable: "result", expression: "5 / 2" }, { op: "print", expression: "result" }] });
+    const python = buildSimulationFrames({ language: "python", program: [{ op: "assign", variable: "result", expression: "5 / 2" }, { op: "print", expression: "result" }] });
+    expect(java.at(-1)?.values?.output).toEqual([2]);
+    expect(python.at(-1)?.values?.output).toEqual([2.5]);
+
+    const call = buildSimulationFrames({ language: "java", program: [{ op: "call", function: "double", parameters: ["value"], args: [5], body: [{ op: "assign", variable: "local", expression: "value + 1" }, { op: "return", expression: "local", assign_to: "answer" }] }, { op: "print", expression: "answer" }] });
+    expect(call.at(-1)?.values?.output).toEqual([6]);
+    expect(call.at(-1)?.values?.variables).not.toHaveProperty("value");
+  });
+
+  it("reports truncation and bounds errors instead of normal success", () => {
+    const loop = buildSimulationFrames({ program: [{ op: "loop", condition: "true", body: [] }] });
+    expect(loop.at(-1)?.tone).toBe("rose");
+    expect(loop.at(-1)?.detail).toMatch(/truncated/i);
+    const bounds = buildSimulationFrames({ program: [{ op: "assign", variable: "items", value: [1, 2] }, { op: "read", array: "items", index: 2 }] });
+    expect(bounds.at(-1)?.detail).toMatch(/Bounds error/i);
+  });
+
+  it("applies SQL NULL rules, explicit join contracts and real object mutation", () => {
+    const average = buildSimulationFrames({ operation: "aggregate", group_by: "dept_id", aggregate: "avg", value_column: "salary", tables: { employees: [{ dept_id: 1, salary: 50000 }, { dept_id: 1, salary: null }] } });
+    expect(average.at(-1)?.values?.rows).toEqual([{ dept_id: 1, avg: 50000 }]);
+    const missingContract = buildSimulationFrames({ operation: "join", tables: { employees: [{ id: 1 }], departments: [{ id: 1 }] } });
+    expect(missingContract[0].tone).toBe("rose");
+    const mutation = buildSimulationFrames({ stack: [{ name: "a", value: "ref → 0x1" }, { name: "b", value: "ref → 0x1" }], heap: [{ id: "obj", value: "old", address: "0x1", referencedBy: ["a", "b"] }], mutation: { object_id: "obj", value: "new" } });
+    expect(mutation.at(-2)?.values).toMatchObject({ after: { value: "new" }, observers: ["a", "b"] });
   });
 });

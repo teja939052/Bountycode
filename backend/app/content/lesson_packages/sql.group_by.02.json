@@ -16,6 +16,9 @@
       "objective": "Understand that GROUP BY groups rows for aggregation",
       "parameters": {
         "operation": "aggregate",
+        "group_by": "dept_id",
+        "aggregate": "avg",
+        "value_column": "salary",
         "tables": {
           "employees": [
             {
@@ -60,6 +63,9 @@
       "objective": "Predict average salary per department",
       "parameters": {
         "operation": "aggregate",
+        "group_by": "dept_id",
+        "aggregate": "avg",
+        "value_column": "salary",
         "tables": {
           "employees": [
             {

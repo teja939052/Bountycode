@@ -835,6 +835,19 @@ def diagnose_misconceptions(
         confidence = 0.0
         matched_evidence: List[str] = []
 
+        # A trusted, server-resolved question may carry an explicit reviewed
+        # misconception signal.  This is stronger evidence than a topic or
+        # keyword match, but it is only accepted when the caller proves the
+        # question came from the trusted release boundary.
+        authored_signals = activity_context.get("misconception_signals")
+        if (
+            activity_context.get("question_release_trusted") is True
+            and isinstance(authored_signals, (list, tuple, set))
+            and mid in authored_signals
+        ):
+            confidence = max(confidence, misconception.confidence_threshold)
+            matched_evidence.append("trusted question carries a reviewed misconception signal")
+
         # Map diagnosis codes to misconception evidence
         code_evidence_map: Dict[str, List[str]] = {
             CONCEPT_GAP: ["conceptual gap in student work"],

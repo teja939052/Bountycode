@@ -212,7 +212,7 @@ function splitBinary(expression: string, operators: string[]): [string, string, 
   return null;
 }
 
-function applyBinary(left: any, operator: string, right: any): EvalResult {
+function applyBinary(left: any, operator: string, right: any, language = "c"): EvalResult {
   switch (operator) {
     case "||": return { ok: true, value: Boolean(left) || Boolean(right) };
     case "&&": return { ok: true, value: Boolean(left) && Boolean(right) };
@@ -225,7 +225,11 @@ function applyBinary(left: any, operator: string, right: any): EvalResult {
     case "+": return { ok: true, value: left + right };
     case "-": return { ok: true, value: left - right };
     case "*": return { ok: true, value: left * right };
-    case "/": return { ok: right !== 0, value: right === 0 ? undefined : left / right };
+    case "/": {
+      if (right === 0) return { ok: false };
+      const integerLanguage = !["python", "py"].includes(language.toLowerCase());
+      return { ok: true, value: integerLanguage && Number.isInteger(left) && Number.isInteger(right) ? Math.trunc(left / right) : left / right };
+    }
     case "%": return { ok: right !== 0, value: right === 0 ? undefined : left % right };
     default: return { ok: false };
   }
@@ -235,18 +239,19 @@ function expressionInput(value: any): unknown {
   return value && typeof value === "object" ? value : value?.value ?? value;
 }
 
-function evaluateExpression(input: unknown, variables: Record<string, any>): EvalResult {
+function evaluateExpression(input: unknown, variables: Record<string, any>, language = "c"): EvalResult {
+  if (Array.isArray(input)) return { ok: true, value: input };
   if (input !== null && typeof input === "object") {
     const node = input as any;
     if (node.kind === "literal") return { ok: true, value: node.value };
     if (node.kind === "variable") return Object.prototype.hasOwnProperty.call(variables, node.name) ? { ok: true, value: variables[node.name] } : { ok: false };
     if (node.kind === "binary") {
-      const left = evaluateExpression(node.left, variables);
-      const right = evaluateExpression(node.right, variables);
-      return left.ok && right.ok ? applyBinary(left.value, String(node.operator), right.value) : { ok: false };
+      const left = evaluateExpression(node.left, variables, language);
+      const right = evaluateExpression(node.right, variables, language);
+      return left.ok && right.ok ? applyBinary(left.value, String(node.operator), right.value, language) : { ok: false };
     }
     if (node.kind === "unary") {
-      const value = evaluateExpression(node.operand ?? node.value, variables);
+      const value = evaluateExpression(node.operand ?? node.value, variables, language);
       if (!value.ok) return { ok: false };
       return node.operator === "!" ? { ok: true, value: !value.value } : node.operator === "-" ? { ok: true, value: -value.value } : { ok: false };
     }
@@ -267,8 +272,8 @@ function evaluateExpression(input: unknown, variables: Record<string, any>): Eva
   const indexMatch = expression.match(/^([A-Za-z_$][\w$]*)\[(.*)\]$/);
   if (indexMatch) {
     const source = variables[indexMatch[1]];
-    const index = evaluateExpression(indexMatch[2], variables);
-    if (!index.ok || source === undefined || source === null) return { ok: false };
+    const index = evaluateExpression(indexMatch[2], variables, language);
+    if (!index.ok || source === undefined || source === null || !Number.isInteger(index.value) || index.value < 0 || index.value >= source.length) return { ok: false };
     return { ok: true, value: source[index.value] };
   }
   const lengthMatch = expression.match(/^([A-Za-z_$][\w$]*)\.length$/);
@@ -276,13 +281,13 @@ function evaluateExpression(input: unknown, variables: Record<string, any>): Eva
   for (const operators of [["||"], ["&&"], ["==", "!="], ["<=", ">=", "<", ">"], ["+", "-"], ["*", "/", "%"]]) {
     const split = splitBinary(expression, operators);
     if (!split) continue;
-    const left = evaluateExpression(split[0], variables);
-    const right = evaluateExpression(split[2], variables);
+    const left = evaluateExpression(split[0], variables, language);
+    const right = evaluateExpression(split[2], variables, language);
     if (!left.ok || !right.ok) return { ok: false };
-    return applyBinary(left.value, split[1], right.value);
+    return applyBinary(left.value, split[1], right.value, language);
   }
   if (expression.startsWith("!") || expression.startsWith("-")) {
-    const value = evaluateExpression(expression.slice(1), variables);
+    const value = evaluateExpression(expression.slice(1), variables, language);
     if (!value.ok) return { ok: false };
     return { ok: true, value: expression[0] === "!" ? !value.value : -value.value };
   }
@@ -293,40 +298,43 @@ function evaluateExpression(input: unknown, variables: Record<string, any>): Eva
 function programFrames(params: Params): SimulationFrame[] {
   const program = Array.isArray(params.program) ? params.program : [];
   if (!program.length) return [];
-  const frames: SimulationFrame[] = [{ label: "Program ready", detail: "The next action is highlighted before it executes.", values: { variables: params.variables || {}, output: [], callStack: params.call_stack || ["main"] }, tone: "blue" }];
-  const variables: Record<string, any> = { ...(params.variables || {}) };
+  const language = String(params.language || params.language_id || "c").toLowerCase();
+  const frames: SimulationFrame[] = [{ label: "Program ready", detail: "The next action is highlighted before it executes.", values: { variables: params.variables || {}, output: [], callStack: params.call_stack || ["main"], scopeDepth: 1 }, tone: "blue" }];
+  let variables: Record<string, any> = { ...(params.variables || {}) };
+  const scopes: Array<Record<string, any>> = [variables];
   const stack = Array.isArray(params.call_stack) ? [...params.call_stack] : ["main"];
   const output: any[] = [];
   let steps = 0;
-  const snapshot = (index: number, op: string, detail: string, tone: SimulationFrame["tone"] = "orange") => frames.push({ label: `Line ${index + 1} · ${op}`, detail, values: { variables: { ...variables }, output: [...output], callStack: [...stack] }, tone });
+  const visibleVariables = () => Object.assign({}, ...scopes);
+  const snapshot = (index: number, op: string, detail: string, tone: SimulationFrame["tone"] = "orange", extra: Record<string, unknown> = {}) => frames.push({ label: `Line ${index + 1} · ${op}`, detail, values: { variables: visibleVariables(), output: [...output], callStack: [...stack], scopeDepth: scopes.length, language, ...extra }, tone });
   const unsupported = (index: number, op: string, detail: string) => { snapshot(index, op, detail, "rose"); return false; };
   const execute = (operation: any, index: number, depth = 0): boolean => {
-    if (steps++ >= 80 || depth > 12) return unsupported(index, "limit", "Execution tracing stopped at the safety limit; the authored program may not terminate.");
+    if (steps++ >= 80 || depth > 12) return unsupported(index, "limit", "Execution trace truncated at the safety limit; no normal exit is being claimed.");
     const op = String(operation?.op || "step").toLowerCase();
     if (op === "assign") {
-      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables);
+      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables, language);
       if (!operation.variable || !evaluated.ok) return unsupported(index, op, "This assignment expression is not supported by the deterministic evaluator.");
       variables[operation.variable] = evaluated.value;
       snapshot(index, op, `${operation.variable} becomes ${asText(evaluated.value)} after evaluating the expression.`);
       return true;
     }
     if (op === "print" || op === "output") {
-      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables);
+      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables, language);
       if (!evaluated.ok) return unsupported(index, op, "The output expression could not be evaluated deterministically.");
       output.push(evaluated.value);
       snapshot(index, op, `Append ${asText(evaluated.value)} to program output.`);
       return true;
     }
     if (op === "read" || op === "index") {
-      const source = evaluateExpression(operation.array ?? operation.source, variables);
-      const indexValue = evaluateExpression(operation.index, variables);
-      if (!source.ok || !indexValue.ok || !Array.isArray(source.value)) return unsupported(index, op, "The indexed read needs an authored array and numeric index.");
+      const source = evaluateExpression(expressionInput(operation.array ?? operation.source), variables, language);
+      const indexValue = evaluateExpression(expressionInput(operation.index), variables, language);
+      if (!source.ok || !indexValue.ok || !Array.isArray(source.value) || !Number.isInteger(indexValue.value) || indexValue.value < 0 || indexValue.value >= source.value.length) return unsupported(index, op, "Bounds error: the indexed read needs an in-range integer index.");
       variables[operation.variable || "readValue"] = source.value[indexValue.value];
       snapshot(index, op, `Read index ${indexValue.value} and bind the value to ${operation.variable || "readValue"}.`);
       return true;
     }
     if (op === "branch" || op === "if") {
-      const condition = evaluateExpression(expressionInput(operation.condition), variables);
+      const condition = evaluateExpression(expressionInput(operation.condition), variables, language);
       if (!condition.ok) return unsupported(index, op, "The branch condition is not supported by the deterministic evaluator.");
       const chosen = condition.value ? operation.then : operation.else;
       snapshot(index, op, `Condition evaluates to ${Boolean(condition.value)}; follow the ${condition.value ? "then" : "else"} path.`);
@@ -334,10 +342,10 @@ function programFrames(params: Params): SimulationFrame[] {
       return true;
     }
     if (op === "loop") {
-      if (operation.initial) execute(operation.initial, index, depth + 1);
+      if (operation.initial && !execute(operation.initial, index, depth + 1)) return false;
       let iterations = 0;
       while (iterations < 40) {
-        const condition = operation.condition === undefined ? { ok: true, value: iterations < Number(operation.iterations ?? 0) } : evaluateExpression(expressionInput(operation.condition), variables);
+        const condition = operation.condition === undefined ? { ok: true, value: iterations < Number(operation.iterations ?? 0) } : evaluateExpression(expressionInput(operation.condition), variables, language);
         if (!condition.ok) return unsupported(index, op, "The loop condition is not supported by the deterministic evaluator.");
         if (!condition.value) break;
         snapshot(index, op, `Loop iteration ${iterations + 1} begins while the condition is true.`);
@@ -348,24 +356,39 @@ function programFrames(params: Params): SimulationFrame[] {
         }
         iterations += 1;
       }
+      if (iterations >= 40) return unsupported(index, op, "Execution trace truncated after 40 loop iterations; no normal exit is being claimed.");
       snapshot(index, op, `Loop exits after ${iterations} iteration${iterations === 1 ? "" : "s"}.`, "green");
       return true;
     }
     if (op === "call") {
       if (!operation.function) return unsupported(index, op, "A call needs an authored function name.");
+      const rawArguments = Array.isArray(operation.args) ? operation.args : operation.arguments && typeof operation.arguments === "object" ? Object.values(operation.arguments) : [];
+      const argumentValues = rawArguments.map((arg: any) => evaluateExpression(expressionInput(arg), variables, language));
+      if (argumentValues.some((argument: EvalResult) => !argument.ok)) return unsupported(index, op, "A call argument could not be evaluated deterministically.");
+      const local: Record<string, any> = {};
+      const parameterNames = Array.isArray(operation.parameters) ? operation.parameters : operation.arguments && typeof operation.arguments === "object" ? Object.keys(operation.arguments) : [];
+      parameterNames.forEach((name: string, parameterIndex: number) => { local[name] = argumentValues[parameterIndex]?.value; });
+      scopes.push(local);
+      variables = local;
       stack.push(String(operation.function));
-      const args = Array.isArray(operation.args) ? operation.args.map((arg: any) => evaluateExpression(arg, variables).value) : [];
-      (operation.parameters || []).forEach((name: string, parameterIndex: number) => { variables[name] = args[parameterIndex]; });
       snapshot(index, op, `Enter ${operation.function}; the caller remains below it on the stack.`);
+      if (Array.isArray(operation.body) && !operation.body.every((child: any) => execute(child, index, depth + 1))) return false;
       return true;
     }
     if (op === "return") {
+      let returnValue: any = undefined;
       if (operation.expression !== undefined) {
-        const evaluated = evaluateExpression(expressionInput(operation.expression), variables);
+        const evaluated = evaluateExpression(expressionInput(operation.expression), variables, language);
         if (!evaluated.ok) return unsupported(index, op, "The return expression is not supported by the deterministic evaluator.");
-        variables.return_value = evaluated.value;
+        returnValue = evaluated.value;
       }
-      if (stack.length > 1) stack.pop();
+      if (stack.length > 1 && scopes.length > 1) {
+        scopes.pop();
+        stack.pop();
+        variables = scopes[scopes.length - 1];
+        if (operation.assign_to) variables[operation.assign_to] = returnValue;
+        else if (returnValue !== undefined) variables.return_value = returnValue;
+      } else if (returnValue !== undefined) variables.return_value = returnValue;
       snapshot(index, op, "Resolve the return value, then unwind to the caller.", "green");
       return true;
     }
@@ -377,7 +400,7 @@ function programFrames(params: Params): SimulationFrame[] {
     const operation = program[programCounter];
     const op = String(operation?.op || "step").toLowerCase();
     if ((op === "branch" || op === "if") && Number.isInteger(operation?.if_true) && Number.isInteger(operation?.if_false)) {
-      const condition = evaluateExpression(operation.condition, variables);
+      const condition = evaluateExpression(operation.condition, variables, language);
       if (!condition.ok) { unsupported(programCounter, op, "The branch condition is not supported by the deterministic evaluator."); break; }
       snapshot(programCounter, op, `Condition evaluates to ${Boolean(condition.value)}; jump to line ${(condition.value ? operation.if_true : operation.if_false) + 1}.`);
       steps += 1;
@@ -394,6 +417,7 @@ function programFrames(params: Params): SimulationFrame[] {
     programCounter += 1;
     if (!completed) break;
   }
+  if (steps >= 80 && frames[frames.length - 1]?.tone !== "rose") snapshot(programCounter, "limit", "Execution trace truncated at the safety limit; no normal exit is being claimed.", "rose", { truncated: true });
   return frames;
 }
 
@@ -523,10 +547,24 @@ function memoryFrames(params: Params): SimulationFrame[] {
 
 function referenceFrames(params: Params): SimulationFrame[] {
   const names = Array.isArray(params.stack) ? params.stack : [];
-  const heap = Array.isArray(params.heap) ? params.heap : [];
+  const heap = Array.isArray(params.heap) ? params.heap.map((object: any) => ({ ...object, fields: object?.fields ? { ...object.fields } : object?.fields })) : [];
   if (!names.length && !heap.length) return [];
   const frames: SimulationFrame[] = [{ label: "Bind names to objects", detail: "Names live in the stack frame; the mutable object lives in the heap.", values: { stack: names, heap }, tone: "blue" }];
-  heap.forEach((object: any, index) => frames.push({ label: `Mutate ${object?.id || `object ${index + 1}`}`, detail: `Follow every name that points to this object before deciding whether a mutation is shared.`, values: { object, names }, highlight: [index], tone: "orange" }));
+  const mutation = params.mutation && typeof params.mutation === "object" ? params.mutation : null;
+  if (mutation) {
+    const targetId = String(mutation.object_id || mutation.object || mutation.id || "");
+    const targetIndex = heap.findIndex((object: any) => String(object?.id || object?.name || object?.address) === targetId);
+    if (targetIndex < 0) return [{ label: "Invalid mutation target", detail: "The authored mutation must name an existing heap object; no object was changed.", values: { supported: false, mutation }, tone: "rose" }];
+    const target = heap[targetIndex];
+    const before = JSON.parse(JSON.stringify(target));
+    if (mutation.field) target.fields = { ...(target.fields || {}), [mutation.field]: mutation.value };
+    else if (Object.prototype.hasOwnProperty.call(mutation, "value")) target.value = mutation.value;
+    else return [{ label: "Unsupported mutation", detail: "The authored mutation needs a field or value to change; no object was changed.", values: { supported: false, mutation }, tone: "rose" }];
+    const observers = Array.isArray(target.referencedBy) ? target.referencedBy : [];
+    frames.push({ label: `Mutate ${target?.id || target?.name || `object ${targetIndex + 1}`}`, detail: `${observers.length ? observers.join(", ") : "No named references"} observes the same object after the mutation; reassignment and object mutation remain distinct.`, values: { before, after: target, observers, stack: names, heap }, highlight: [targetIndex], tone: "orange" });
+  } else {
+    heap.forEach((object: any, index) => frames.push({ label: `Inspect ${object?.id || object?.name || `object ${index + 1}`}`, detail: "No mutation is authored for this frame; inspect aliases before changing the object.", values: { object, names }, highlight: [index], tone: "orange" }));
+  }
   frames.push({ label: "Check aliasing", detail: "Compare object identity, not just equal-looking values, before choosing copy or mutation.", values: { names, heap }, tone: "green" });
   return frames;
 }
@@ -653,9 +691,9 @@ function sqlFrames(params: Params): SimulationFrame[] {
     const rightRows = tableRows(right);
     const leftColumnsForJoin = Array.isArray(left?.columns) ? left.columns : Object.keys(leftRows[0] || {});
     const rightColumnsForJoin = Array.isArray(right?.columns) ? right.columns : Object.keys(rightRows[0] || {});
-    const inferredLeftKey = leftColumnsForJoin.find((column) => column.endsWith("_id") && rightColumnsForJoin.includes("id"));
-    const leftKey = String(params.left_key || params.join_on?.left || inferredLeftKey || "id");
-    const rightKey = String(params.right_key || params.join_on?.right || (inferredLeftKey ? "id" : leftKey));
+    const leftKey = String(params.left_key || params.join_on?.left || params.on_column?.left || "");
+    const rightKey = String(params.right_key || params.join_on?.right || params.on_column?.right || "");
+    if (!leftKey || !rightKey) return [{ ...frames[0], label: "Missing SQL join contract", detail: "This visual requires explicit left and right join columns; no key was guessed and no result was fabricated.", values: { supported: false, operation, required: ["left_key", "right_key"] }, tone: "rose" }];
     const leftColumns = leftColumnsForJoin;
     const rightColumns = rightColumnsForJoin;
     columns = [...leftColumns, ...rightColumns.map((column) => leftColumns.includes(column) ? `${right?.name || "right"}.${column}` : column)];
@@ -700,8 +738,8 @@ function sqlFrames(params: Params): SimulationFrame[] {
     sourceRows.forEach((row) => { const key = row[groupColumn]; groups.set(key, [...(groups.get(key) || []), row]); });
     columns = [groupColumn, aggregate];
     rows = [...groups.entries()].map(([key, group]) => {
-      const values = group.map((row) => Number(row[valueColumn])).filter(Number.isFinite);
-      const result = aggregate === "sum" ? values.reduce((sum, value) => sum + value, 0) : aggregate === "avg" ? (values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1)) : aggregate === "min" ? Math.min(...values) : aggregate === "max" ? Math.max(...values) : group.length;
+      const values = group.filter((row) => row[valueColumn] !== null && row[valueColumn] !== undefined && row[valueColumn] !== "").map((row) => Number(row[valueColumn])).filter(Number.isFinite);
+      const result = aggregate === "sum" ? values.reduce((sum, value) => sum + value, 0) : aggregate === "avg" ? (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null) : aggregate === "min" ? (values.length ? Math.min(...values) : null) : aggregate === "max" ? (values.length ? Math.max(...values) : null) : valueColumn ? values.length : group.length;
       return { [groupColumn]: key, [aggregate]: result };
     });
     frames.push({ label: "Aggregate groups", detail: `Group by ${groupColumn} and compute ${aggregate}${valueColumn ? ` of ${valueColumn}` : ""}.`, values: { groupColumn, aggregate, rows }, tone: "orange" });

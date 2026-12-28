@@ -511,6 +511,8 @@ class QuestionIntelligenceService:
             "passed": False,
             "hints_used": hints_used,
             "time_spent_seconds": time_spent,
+            "misconception_signals": question.get("misconception_signals", []),
+            "question_release_trusted": metadata.get("trust_status") == "TRUSTED",
         }
         misconception_matches = (
             diagnose_misconceptions(codes, activity_context, subject)

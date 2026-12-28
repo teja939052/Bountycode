@@ -210,7 +210,8 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         user_id=uid,activity_type="assessment",score=10 if verdict["correct"] else 0,
         activity_data={"skill_id":q["skill_id"],"question_id":q["id"],
             "content_version":version,"grading_version":"reserved-mcq-v1",
-            "server_graded":True,"submitted_answer":option_id,"source":"released_assessment",
+            "server_graded":True,"_bound_encounter":True,
+            "submitted_answer":option_id,"source":"released_assessment",
             "idempotency_key":"assessment:"+str(row.id),"hints_used":0,"attempt_number":1,
             **({"repair_mission_id": row.simulation_states.get("repair_mission_id")}
                if row.simulation_states.get("repair_mission_id") else {})},
