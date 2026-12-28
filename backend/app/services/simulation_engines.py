@@ -17,6 +17,7 @@ so the Lesson Runtime can route steps to the correct engine.
 from __future__ import annotations
 
 import random
+import copy
 from typing import Any, Dict, List, Optional
 
 from app.services.lesson_runtime import (
@@ -1076,6 +1077,7 @@ REGISTERED_ENGINES = [
     "programming_state_v1",
     "c_memory_v1",
     "python_reference_v1",
+    "java_reference_v1",
     "java_dispatch_v1",
     "cpp_polymorphism_v1",
 ]
