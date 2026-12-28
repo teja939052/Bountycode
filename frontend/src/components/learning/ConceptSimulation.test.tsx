@@ -116,4 +116,11 @@ describe("ConceptSimulation", () => {
     const schedule = buildSimulationFrames({ algorithm: "round_robin", time_quantum: 3, processes: [{ id: "P1", arrival: 0, burst: 5 }, { id: "P2", arrival: 0, burst: 3 }] });
     expect(schedule.at(-1)?.values?.gantt).toEqual([{ id: "P1", start: 0, end: 3 }, { id: "P2", start: 3, end: 6 }, { id: "P1", start: 6, end: 8 }]);
   });
+
+  it("runs canonical program experiments without inventing a source listing", () => {
+    const loop = buildSimulationFrames({ kind: "program", scenario: "loop", limit: 5, inclusive: true });
+    expect(loop.at(-1)?.values?.output).toEqual([15]);
+    const search = buildSimulationFrames({ kind: "program", scenario: "binary_search", a: [2, 5, 8, 12, 16, 23], target: 16 });
+    expect(search.some((frame) => frame.label === "Check index 4")).toBe(true);
+  });
 });

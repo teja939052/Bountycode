@@ -465,6 +465,27 @@ function recursionFrames(params: Params): SimulationFrame[] {
   return [{ label: "Unsupported recursion model", detail: `No verified recursion trace is registered for ${kind}; this lesson must remain blocked until its state machine is authored.`, values: { functionType: kind }, tone: "rose" }];
 }
 
+function experimentFrames(params: Params): SimulationFrame[] {
+  const scenario = String(params.scenario || "").toLowerCase();
+  if (scenario === "binary_search" && Array.isArray(params.a)) return arrayFrames({ array: params.a, algorithm: "binary_search", target: params.target });
+  if (scenario === "loop") {
+    const limit = Number(params.limit);
+    if (!Number.isFinite(limit) || limit < 0 || limit > 100) return [{ label: "Unsupported loop input", detail: "The authored loop limit must be a bounded non-negative number.", values: { supported: false, limit }, tone: "rose" }];
+    let i = 1;
+    let sum = 0;
+    const inclusive = params.inclusive !== false;
+    const frames: SimulationFrame[] = [{ label: "Initialize accumulator", detail: "Start with sum = 0 and i = 1 before testing the loop boundary.", values: { variables: { sum, i }, output: [] }, tone: "blue" }];
+    while (inclusive ? i <= limit : i < limit) {
+      sum += i;
+      frames.push({ label: `Add ${i}`, detail: `The loop body adds i to sum, giving sum = ${sum}.`, values: { variables: { sum, i }, output: [] }, tone: "orange" });
+      i += 1;
+    }
+    frames.push({ label: "Print accumulator", detail: `The loop exits when i = ${i}; print the final sum ${sum}.`, values: { variables: { sum, i }, output: [sum] }, tone: "green" });
+    return frames;
+  }
+  return [{ label: "Unsupported program experiment", detail: `No verified program experiment is registered for ${scenario || "this scenario"}; the lesson is blocked from release.`, values: { supported: false, scenario }, tone: "rose" }];
+}
+
 function dpFrames(params: Params): SimulationFrame[] {
   const target = Math.max(1, Number(params.target || 6));
   const coins = numericArray(params.coins).filter((coin) => coin > 0);
@@ -705,6 +726,7 @@ export function buildSimulationFrames(params: Params, widgetId?: string, engineI
   if (params.objects && params.classes) return dispatchFrames(params);
   if (params.array && ["sort", "binary", "window", "pointer"].some((token) => String(params.algorithm || "").toLowerCase().includes(token))) return arrayFrames(params);
   if (params.program) return programFrames(params);
+  if (params.kind === "program" && params.scenario) return experimentFrames(params);
   if (params.recursion || params.function_type) return recursionFrames(params);
   if ((params.nodes && params.edges) || params.graph || String(engineId || params.kind || "").toLowerCase().startsWith("bfs")) return graphFrames({ ...params, algorithm: params.algorithm || params.kind || engineId });
   if (params.coins && params.target) return dpFrames(params);
