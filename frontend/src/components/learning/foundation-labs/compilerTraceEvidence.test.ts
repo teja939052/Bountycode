@@ -40,8 +40,8 @@ describe("compilerTraceToEvidenceTrace", () => {
 
   it("assigns different identities to different programs with the same step count", () => {
     const normalized = normalizeTrace(response, 2);
-    const first = compilerTraceToEvidenceTrace(normalized, "python", "x = 7\\nprint(x)");
-    const second = compilerTraceToEvidenceTrace(normalized, "python", "x = 9\\nprint(x)");
+    const first = compilerTraceToEvidenceTrace(normalized, "python", "x = 7\nprint(x)");
+    const second = compilerTraceToEvidenceTrace(normalized, "python", "x = 9\nprint(x)");
 
     expect(first?.frames).toHaveLength(second?.frames.length);
     expect(first?.id).not.toBe(second?.id);
