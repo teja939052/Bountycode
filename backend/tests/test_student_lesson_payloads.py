@@ -70,10 +70,20 @@ def test_foundation_slice_has_concept_specific_interactions_and_server_build_gat
     assert any(activity.scored and activity.assessment_ref for activity in variables.activities)
     assert any(activity.scored and activity.assessment_ref for activity in arrays.activities)
 
+    feel = variables.activities[0]
+    assert feel.intent == "feel"
+    assert feel.widget_id == "decision_card"
+    assert feel.scored is False and feel.assessment_ref is None
+    assert feel.allowed_actions == ["select_option", "continue"]
+    assert len(feel.parameters["options"]) == 2
+    assert not any("correct" in option for option in feel.parameters["options"])
+
     # The package contract reports exactly what is authored; it does not turn
     # the new formative activities into mastery or human-review evidence.
     for package in (variables, arrays, conditionals):
         coverage = {item["id"]: item for item in notebook_beat_coverage(package.activities)}
+        if package.lesson_id == "coding.variables.intro.01":
+            assert coverage["feel"]["covered"] is True
         assert coverage["discover"]["covered"] is True
         assert coverage["predict"]["covered"] is True
         assert coverage["build"]["covered"] is True

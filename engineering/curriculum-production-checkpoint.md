@@ -5,7 +5,7 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 ## Counted modules
 
 - Technically complete in this pass: **0**. A candidate count or schema pass does not meet the student journey and content trust gates.
-- In progress: `coding.variables.intro.01`. The canonical package has a functioning value-copy and repair lab, but its authored activities do not yet cover the Feel beat; most assessment references remain null, and independent server grading plus PostgreSQL learner-state persistence have not been proven end to end.
+- In progress: `coding.variables.intro.01`. Its Feel choice, value-copy visual, repair trace, transfer and retrieval are authored. The scored build activity references `coding.variables.intro.01.assess`, but the runtime currently returns "not connected to an approved server-side grader" for assessment refs. The independent grader, fresh retest, PostgreSQL learner-state persistence, and desktop/mobile journey remain unverified.
 - Blocked: Kinetic candidates explicitly listed by `selection_audit.blocked_lessons`; their topic rule has no supported visual adapter. All 2,204 Kinetic candidates remain `UNVERIFIED` and `UNPUBLISHED`.
 
 ## Current implementation
@@ -16,7 +16,7 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 
 ## Next module sequence
 
-1. Finish `coding.variables.intro.01` through the real student route: authored Feel, unique prediction and transfer, real independent grading contract, fail → hint → repair → new retest, saved evidence and SRS. Confirm mobile and desktop behavior.
+1. Finish `coding.variables.intro.01` through the real student route: resolve the trusted assessment reference and create a distinct retest, then verify fail → hint → repair → retest, saved evidence and SRS. Confirm mobile and desktop behavior.
 2. Then `c.conditions.if_else.01`, `c.loops.for.01`, and the first Python/Java equivalents in curriculum order. Verify each ID before counting it.
 3. Reconcile blocked Kinetic topic rules against the canonical visual registry; author concept-specific adapters only where behavior can be validated.
 
@@ -26,6 +26,7 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 - `python -m pytest -q backend/tests/test_kinetic_lesson_upgrade.py backend/tests/test_kinetic_candidate_factory_audit.py backend/tests/test_curriculum_production_cursor.py --maxfail=1`: 16 passed after reconciling the latest remote lesson work.
 - `npx vitest run src/components/learning/production/capabilityAudit.test.tsx src/components/learning/foundation-labs/variables.test.ts`: 7 passed.
 - `npm run check:ts`: passed after merging the latest remote lesson work.
+- `python -m pytest -q backend/tests/test_student_lesson_payloads.py backend/tests/test_lesson_runtime_route_contract.py --maxfail=1`: 17 passed after adding the variables Feel activity.
 - PostgreSQL integration needs an isolated test database. The Java preview URL was inaccessible through the available web reader; inspect it in a browser before claiming visual parity.
 - No human content approval, public publication, main merge, or production deployment is implied by this checkpoint.
 

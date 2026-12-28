@@ -8,6 +8,30 @@
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A classmate saves a score before changing the original. Choose what you need to find out before opening the trace.",
+      "parameters": {
+        "question": "You copy a score into saved, then update score. Which question should we investigate?",
+        "options": [
+          {"id": "copy", "text": "Does saved keep the earlier value or change with score?"},
+          {"id": "order", "text": "Does the order of the two assignments matter?"}
+        ]
+      },
+      "allowed_actions": ["select_option", "continue"],
+      "assessment_ref": null,
+      "hints": [
+        "Think of saved as a snapshot taken at one moment.",
+        "The next visual lets you test both the value and the order."
+      ],
+      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {"formative_only": true}
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
