@@ -343,6 +343,9 @@ def activity_to_step(act: Activity, index: int) -> Dict[str, Any]:
         "expected_assignment": {},
         "hints": act.hints,
         "correct_index": None,
+        "assessment_ref": act.assessment_ref,
+        "scored": act.scored,
+        "allowed_actions": act.allowed_actions,
     }
 
 
