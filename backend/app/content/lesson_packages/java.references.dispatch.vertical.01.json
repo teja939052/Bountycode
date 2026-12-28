@@ -198,7 +198,7 @@
         "starter_code": "class Shape { double area() { return 0; } }\nclass Circle extends Shape {\n  double radius;\n  Circle(double radius) { this.radius = radius; }\n  // Override area.\n}\npublic class Main {\n  public static void main(String[] args) {\n    Shape shape = new Circle(2);\n    System.out.println(shape.area());\n  }\n}",
         "task": "Override area() and trace the reference type, actual object type, and method implementation selected at runtime.",
         "repair_link": "java.references.dispatch.vertical.01.debug",
-        "independent_assessment_skill": "java.classes_objects_java",
+        "independent_assessment_skill": "coding.classes",
         "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
@@ -353,7 +353,7 @@
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "coding.classes",
+    "coding.memory_model",
     "coding.functions"
   ]
 }
