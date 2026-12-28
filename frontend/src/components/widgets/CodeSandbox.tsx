@@ -193,7 +193,7 @@ export default function CodeSandbox({
               const run = await runBrowserCode(language, code);
               setPracticeOutput((run.stdout + "\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
               onAction?.("run_local", { language, success: run.success });
-            } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); onAction?.("run_local", { language, success: false }); }
+            } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); }
             finally { setPracticeRunning(false); }
           }}>
             <Play size={14} /> Run
