@@ -40,6 +40,9 @@ _FORBIDDEN_PUBLIC_KEYS = frozenset({
     "answer_key", "solution", "solutions", "test_cases", "test_cases_hidden",
 })
 _WORD_RE = re.compile(r"[a-z0-9]+")
+# Explicit lesson sequence: the global intent registry also contains aliases
+# and is not an ordered authoring recipe.
+_CANDIDATE_INTENTS = ("feel", "discover", "predict", "construct", "debug", "transfer", "retrieve")
 
 
 @dataclass(frozen=True)
@@ -336,6 +339,7 @@ def _misconceptions(spec: TopicSpec, skill_id: str) -> list[str]:
 
 def _hints(title: str, spec: TopicSpec, intent: str) -> list[str]:
     focus = {
+        "feel": f"Think about where {title} appears in a real task before exploring it.",
         "discover": f"Watch how {title} changes the visible {spec.key} state one action at a time.",
         "predict": f"Trace the {spec.key} state before choosing an outcome for {title}.",
         "construct": f"Start with the invariant for {title}, then change one input at a time.",
@@ -384,7 +388,7 @@ def _contract(
     options = [str(value) for value in params.get("options", [])] if isinstance(params.get("options"), list) else []
     source_options = _public_options(source)
     answer_index = source.get("correct_index")
-    mode = "choice" if options and type(answer_index) is int and 0 <= answer_index < len(options) else "manual_review_required"
+    mode = "choice" if options and options == source_options and type(answer_index) is int and 0 <= answer_index < len(options) else "manual_review_required"
     if intent == "construct":
         mode = "code_judge"
     result = {
@@ -426,7 +430,14 @@ def _activity(
     ref = _assessment_ref(row["lesson_id"], intent) if scored else None
     public_scenario = dict(scenario)
 
-    if intent == "discover":
+    if intent == "feel":
+        widget, engine = "decision_card", None
+        params = {"question": f"Where could {title} help solve a problem?", "options": [
+            {"id": "explore", "text": "Explore an example"},
+            {"id": "predict", "text": "Predict what might happen"},
+        ]}
+        allowed = ["select_option", "continue"]
+    elif intent == "discover":
         widget, engine = spec.widget, spec.engine
         params = {**public_scenario, "concept": title, "description": _text(row.get("description"), title)}
         allowed = ["inspect", "step_forward", "reset"]
@@ -518,7 +529,7 @@ def upgrade_row_to_package(row: Mapping[str, Any]) -> tuple[dict[str, Any], list
     spec, scenario = _scenario(row)
     activities: list[dict[str, Any]] = []
     contracts: list[dict[str, Any]] = []
-    for index, intent in enumerate(INSTRUCTIONAL_INTENT):
+    for index, intent in enumerate(_CANDIDATE_INTENTS):
         activity, contract = _activity(row, spec, scenario, intent, index)
         activities.append(activity)
         if contract:
@@ -600,7 +611,7 @@ def upgrade_recovered_lessons(*, minimum: int = 1452) -> tuple[list[dict[str, An
         "candidate_count": len(packages),
         "assessment_contract_count": len(contracts),
         "topic_rules": dict(sorted(rules.items())),
-        "all_activity_intents": list(INSTRUCTIONAL_INTENT),
+        "all_activity_intents": list(_CANDIDATE_INTENTS),
         "trust_status": "UNVERIFIED",
         "publication_status": "UNPUBLISHED",
         "runtime_serving": False,
