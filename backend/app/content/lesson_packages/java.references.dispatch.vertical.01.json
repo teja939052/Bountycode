@@ -98,7 +98,8 @@
         "reassign_reference",
         "mutate_object",
         "copy_object",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -173,7 +174,8 @@
       "allowed_actions": [
         "invoke_method",
         "inspect",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -249,7 +251,8 @@
       "allowed_actions": [
         "inspect",
         "reassign_reference",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -287,7 +290,14 @@
         "java.overloading_vs_overriding"
       ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.polymorphism",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
