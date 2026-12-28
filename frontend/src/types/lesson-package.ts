@@ -17,6 +17,9 @@ export const EXPERIENCE_TEMPLATES = [
 export type ExperienceTemplate = (typeof EXPERIENCE_TEMPLATES)[number];
 
 export const INSTRUCTIONAL_INTENTS = [
+  "feel",
+  "context",
+  "story",
   "discover",
   "predict",
   "construct",
