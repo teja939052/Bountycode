@@ -141,7 +141,8 @@
         "step_forward",
         "step_backward",
         "inspect",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -286,7 +287,8 @@
         "step_forward",
         "step_backward",
         "inspect",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -323,7 +325,14 @@
         "java.method.return_type"
       ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.functions",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
