@@ -784,6 +784,9 @@ export function buildSimulationFrames(params: Params, widgetId?: string, engineI
 }
 
 function challengeFor(params: Params): { prompt: string; choices: string[] } {
+  if (typeof params.prediction_prompt === "string" && Array.isArray(params.prediction_options) && params.prediction_options.length >= 2 && params.prediction_options.every((choice: unknown) => typeof choice === "string")) {
+    return { prompt: params.prediction_prompt, choices: params.prediction_options };
+  }
   const label = String(params.algorithm || params.system_scenario || params.network_scenario || params.problem_type || "this concept").replaceAll("_", " ");
   if (String(params.algorithm).includes("sort")) return { prompt: "Which move protects the algorithm's invariant?", choices: ["Compare the highlighted values before swapping", "Skip the comparison and jump to the final order", "Change two unrelated positions"] };
   if (params.nodes && params.edges) return { prompt: "What should happen when a visited node appears again?", choices: ["Ignore it and keep the frontier bounded", "Visit it forever", "Erase the visited set"] };
@@ -806,10 +809,11 @@ export default function ConceptSimulation({ params, widgetId, engineId, reducedM
   const [frameIndex, setFrameIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
+  const waitingForPrediction = params.prediction_required === true && selected === null;
 
   useEffect(() => { setFrameIndex(0); setPlaying(false); setSelected(null); setInputValue(Number(params.clock_seconds ?? params.target ?? 0)); }, [params, widgetId]);
   useEffect(() => {
-    if (!playing || frames.length < 2) return;
+    if (!playing || waitingForPrediction || frames.length < 2) return;
     const timer = window.setInterval(() => {
       setFrameIndex((current) => {
         if (current >= frames.length - 1) { setPlaying(false); return current; }
@@ -819,12 +823,15 @@ export default function ConceptSimulation({ params, widgetId, engineId, reducedM
       });
     }, reducedMotion ? 1800 : 850);
     return () => window.clearInterval(timer);
-  }, [frames, onEvidence, playing, reducedMotion]);
+  }, [frames, onEvidence, playing, reducedMotion, waitingForPrediction]);
 
   const frame = frames[Math.min(frameIndex, Math.max(frames.length - 1, 0))] || { label: "No authored frame", detail: "This visual is not available yet.", tone: "rose" as const };
   const tone = frame.tone === "green" ? { bg: palette.greenWash, color: palette.green } : frame.tone === "blue" ? { bg: palette.blueWash, color: palette.blue } : frame.tone === "rose" ? { bg: palette.roseWash, color: palette.rose } : { bg: palette.orangeWash, color: palette.orange };
   const values = frame.values || {};
   const array = Array.isArray((values as any).array) ? (values as any).array : null;
+  const variableEntries = params.program && values.variables && typeof values.variables === "object" && !Array.isArray(values.variables)
+    ? Object.entries(values.variables as Record<string, unknown>) : [];
+  const programOutput = params.program && Array.isArray(values.output) ? values.output : [];
 
   return (
     <section className="rounded-2xl border border-[#ead9c6] bg-white p-4 sm:p-6" aria-label="Interactive concept simulation">
@@ -834,12 +841,18 @@ export default function ConceptSimulation({ params, widgetId, engineId, reducedM
       </div>
       <p className="mt-3 text-sm leading-6" style={{ color: palette.muted }}>{frame.detail}</p>
 
+      {params.program && <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="rounded-xl border border-[#dce2e7] bg-[#fbfcfd] p-3" aria-label="Variable state"><p className="text-[10px] font-bold uppercase tracking-widest text-[#52616b]">Named values</p><div className="mt-2 flex flex-wrap gap-2">{variableEntries.length ? variableEntries.map(([name, value]) => <div key={name} className="rounded-lg border border-[#e3c9ae] bg-white px-3 py-2"><span className="block font-mono text-[11px] text-[#6a5b4d]">{name}</span><strong className="font-mono text-sm text-[#252b32]">{asText(value)}</strong></div>) : <span className="text-xs text-[#6a5b4d]">No assignments yet</span>}</div></div>
+        <div className="rounded-xl border border-[#dce2e7] bg-[#fbfcfd] p-3" aria-label="Program output"><p className="text-[10px] font-bold uppercase tracking-widest text-[#52616b]">Printed output</p><pre className="mt-2 whitespace-pre-wrap font-mono text-sm text-[#252b32]">{programOutput.length ? programOutput.map(asText).join("\n") : "—"}</pre></div>
+      </div>}
+
       {array ? <div className="mt-4 flex flex-wrap gap-2" aria-label="Current sequence state">{array.map((value: unknown, index: number) => <div key={index} className={`min-w-14 rounded-lg border px-3 py-2 text-center ${frame.highlight?.includes(index) ? "border-[#e87524] bg-[#fff0e3]" : "border-[#dce2e7] bg-[#fbfcfd]"}`}><span className="block text-[10px] text-[#7a6d61]">[{index}]</span><span className="font-mono text-sm font-semibold text-[#252b32]">{asText(value)}</span></div>)}</div> : null}
       {params.network_scenario === "dns_ttl_cache" && <label className="mt-4 block text-xs font-medium text-[#5e5146]">Advance resolver time: <strong>{inputValue}s</strong><input aria-label="Advance resolver time" className="mt-2 w-full accent-[#e87524]" type="range" min="0" max="180" value={inputValue} onChange={(event) => { setInputValue(Number(event.target.value)); setFrameIndex(0); }} /></label>}
       {typeof params.target === "number" && !params.network_scenario && <label className="mt-4 block text-xs font-medium text-[#5e5146]">Change target input: <strong>{inputValue}</strong><input aria-label="Change target input" className="mt-2 w-full accent-[#e87524]" type="range" min="0" max="30" value={inputValue} onChange={(event) => { setInputValue(Number(event.target.value)); setFrameIndex(0); }} /></label>}
       <details className="mt-4 rounded-xl border border-[#ead9c6] bg-[#fffaf4] p-3"><summary className="cursor-pointer text-xs font-semibold text-[#77411f]">Inspect current state</summary><pre className="mt-3 max-h-44 overflow-auto whitespace-pre-wrap text-xs leading-5 text-[#4b5560]">{JSON.stringify(values, null, 2)}</pre></details>
+      {waitingForPrediction && <p role="status" className="mt-4 text-xs text-[#77411f]">Choose a prediction below before revealing the execution.</p>}
 
-      <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Simulation playback controls"><button type="button" onClick={() => setPlaying((current) => !current)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#e87524] px-3 text-xs font-bold text-white hover:bg-[#c85f17]">{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? "Pause" : "Play"}</button><button type="button" onClick={() => setFrameIndex((current) => Math.max(0, current - 1))} disabled={frameIndex === 0} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d] disabled:opacity-40"><ChevronLeft size={14} /> Previous</button><button type="button" onClick={() => setFrameIndex((current) => Math.min(frames.length - 1, current + 1))} disabled={frameIndex >= frames.length - 1} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d] disabled:opacity-40">Next <ChevronRight size={14} /></button><button type="button" onClick={() => { setFrameIndex(0); setPlaying(false); setSelected(null); }} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d]"><RotateCcw size={14} /> Reset</button><span className="ml-auto text-[11px] text-[#a58f7d]">Frame {Math.min(frameIndex + 1, frames.length)} / {Math.max(frames.length, 1)}</span></div>
+      <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Simulation playback controls"><button type="button" disabled={waitingForPrediction} onClick={() => setPlaying((current) => !current)} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#e87524] px-3 text-xs font-bold text-white hover:bg-[#c85f17] disabled:opacity-40">{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? "Pause" : "Play"}</button><button type="button" onClick={() => setFrameIndex((current) => Math.max(0, current - 1))} disabled={frameIndex === 0} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d] disabled:opacity-40"><ChevronLeft size={14} /> Previous</button><button type="button" onClick={() => setFrameIndex((current) => Math.min(frames.length - 1, current + 1))} disabled={waitingForPrediction || frameIndex >= frames.length - 1} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d] disabled:opacity-40">Next <ChevronRight size={14} /></button><button type="button" onClick={() => { setFrameIndex(0); setPlaying(false); setSelected(null); }} className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#ead9c6] px-3 text-xs font-semibold text-[#6a5b4d]"><RotateCcw size={14} /> Reset</button><span className="ml-auto text-[11px] text-[#a58f7d]">Frame {Math.min(frameIndex + 1, frames.length)} / {Math.max(frames.length, 1)}</span></div>
 
       <div className="mt-5 rounded-xl border border-[#ead9c6] bg-[#fffaf4] p-4"><p className="text-sm font-semibold text-[#252b32]">Challenge · {challenge.prompt}</p><div className="mt-3 grid gap-2">{challenge.choices.map((choice, index) => <button key={choice} type="button" onClick={() => { setSelected(index); onEvidence?.({ type: "challenge", index, label: choice }); }} aria-pressed={selected === index} className={`rounded-lg border px-3 py-3 text-left text-sm ${selected === index ? "border-[#e87524] bg-[#fff0e3] text-[#7a3a0d]" : "border-[#dce2e7] bg-white text-[#4b5560] hover:border-[#e3a46f]"}`}>{choice}</button>)}</div>{selected !== null && <p role="status" className="mt-3 text-xs text-[#6a5b4d]">Your choice is recorded as formative interaction. The trusted assessment path remains server-authoritative.</p>}</div>
     </section>

@@ -28,6 +28,38 @@ describe("ConceptSimulation", () => {
     expect(screen.getByRole("status")).toHaveTextContent(/formative interaction/i);
   });
 
+  it("holds an authored value-copy trace until the learner predicts", async () => {
+    const user = userEvent.setup();
+    const onEvidence = vi.fn();
+    render(<ConceptSimulation params={{
+      prediction_required: true,
+      prediction_prompt: "What does b contain after a changes?",
+      prediction_options: ["The copied value", "The new value"],
+      program: [
+        { op: "assign", variable: "a", value: 5 },
+        { op: "assign", variable: "b", expression: "a" },
+        { op: "assign", variable: "a", value: 9 },
+        { op: "print", expression: "b" },
+      ],
+    }} onEvidence={onEvidence} />);
+    expect(screen.getByRole("button", { name: "Play" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Next/ })).toBeDisabled();
+    expect(screen.getByRole("heading", { name: "Program ready" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "The copied value" }));
+    expect(onEvidence).toHaveBeenCalledWith(expect.objectContaining({ type: "challenge", index: 0 }));
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    expect(screen.getByRole("heading", { name: "Line 1 · assign" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Variable state")).toHaveTextContent("a5");
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    expect(screen.getByLabelText("Variable state")).toHaveTextContent("a9");
+    expect(screen.getByLabelText("Variable state")).toHaveTextContent("b5");
+    expect(screen.getByLabelText("Program output")).toHaveTextContent("5");
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Play" })).toBeDisabled();
+  });
+
   it("renders concept-specific memory and dependency states", async () => {
     const user = userEvent.setup();
     const { rerender } = render(<ConceptSimulation params={{ array_size: 2, element_size: 4, base_address: 1000, initial_values: [7, 9], initial_pointers: { p: 1 } }} />);
