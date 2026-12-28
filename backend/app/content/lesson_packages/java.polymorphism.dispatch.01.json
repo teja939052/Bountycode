@@ -115,7 +115,8 @@
         "inspect_class",
         "inspect_object",
         "invoke_method",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -126,6 +127,66 @@
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
+    },
+    {
+      "id": "compare_references",
+      "intent": "compare",
+      "widget_id": "memory_layout",
+      "simulation_engine_id": "java_reference_v1",
+      "scored": false,
+      "objective": "Rebind one Shape reference to different objects and inspect what changed and what stayed the same.",
+      "parameters": {
+        "variables": [
+          {
+            "name": "shape",
+            "type": "Shape"
+          }
+        ],
+        "objects": [
+          {
+            "id": "circle1",
+            "class": "Circle",
+            "fields": {
+              "radius": 2,
+              "area": 12.56
+            },
+            "address": "0x4000"
+          },
+          {
+            "id": "rectangle1",
+            "class": "Rectangle",
+            "fields": {
+              "width": 3,
+              "height": 4,
+              "area": 12
+            },
+            "address": "0x4004"
+          }
+        ],
+        "references": {
+          "shape": "circle1"
+        },
+        "task": "Inspect shape, then reassign it to rectangle1. The reference changes target; neither object is copied or mutated."
+      },
+      "allowed_actions": [
+        "inspect",
+        "reassign_reference",
+        "copy_object",
+        "reset",
+        "complete"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A reference stores which object it points to.",
+        "Reassignment changes the target; it does not copy fields between objects."
+      ],
+      "misconception_ids": [
+        "java.references.assignment_copies_reference"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "repair_link": "java.polymorphism.dispatch.01.debug"
+      }
     },
     {
       "id": "predict",
@@ -189,7 +250,8 @@
       "allowed_actions": [
         "invoke_method",
         "inspect",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -295,7 +357,14 @@
         "java.overloading_vs_overriding"
       ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.polymorphism",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
