@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import QuestionWorkspacePanels, { type QuestionWorkspacePanelsProps } from "./QuestionWorkspacePanels";
@@ -11,6 +11,7 @@ vi.mock("../leetcode/LeetCodeEditorPanel", () => ({
 
 vi.mock("./QuestionExperienceStage", () => ({
   default: ({ step }: { step: Record<string, unknown> }) => <div aria-label="shared question visual">{String(step.event || "server step")}</div>,
+  getVisualizationEvidenceMode: () => "static",
 }));
 
 const visualization: QuestionVisualizationResponse = {
@@ -31,7 +32,10 @@ const visualization: QuestionVisualizationResponse = {
   inputs: {},
   manipulation: { applied: false, parameters: {} },
   initial: {},
-  steps: [{ event: "move", values: [2, 4, 7], left: 0, right: 2 }],
+  steps: [
+    { event: "move", values: [2, 4, 7], left: 0, right: 2 },
+    { event: "compare", values: [2, 4, 7], left: 1, right: 2 },
+  ],
   playback: { mode: "manual", loop: false, start_step: 0, speed: 1, speed_bounds: { min: 0.5, max: 2 }, step_count: 1, controls: ["next"] },
 };
 
@@ -80,7 +84,8 @@ function renderPanels(props: QuestionWorkspacePanelsProps) {
 
 describe("QuestionWorkspacePanels", () => {
   it("keeps Solve/Run as the entry point and switches to the shared visual experience", async () => {
-    renderPanels(makeProps());
+    const props = makeProps();
+    renderPanels(props);
 
     expect(screen.getByRole("tab", { name: /Solve \/ Run/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("Read the problem before touching the editor")).toBeInTheDocument();
@@ -88,10 +93,17 @@ describe("QuestionWorkspacePanels", () => {
 
     await screen.getByRole("tab", { name: "Visualize" }).click();
     expect(screen.getByText("See the concept, then predict the next move")).toBeInTheDocument();
-    expect(screen.getByText("Conceptual teaching model.")).toBeInTheDocument();
+    expect(screen.getByText("Static deterministic trace.")).toBeInTheDocument();
+    expect(screen.getByText("Keep the prompt in view while you trace")).toBeInTheDocument();
+    expect(screen.getByText("Find the pair that reaches the target.")).toBeInTheDocument();
     expect(screen.getByLabelText("shared question visual")).toHaveTextContent("move");
     expect(screen.getByRole("button", { name: "Replay visual trace" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Go to visual step 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Go to visual step 1/ })).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Visual trace progress" })).toHaveAttribute("aria-valuenow", "1");
+    expect(screen.getByLabelText("Speed")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Speed"), { target: { value: "2" } });
+    expect(props.setPlaybackSpeed).toHaveBeenCalledWith(2);
   });
 
   it("connects an observed failure to repair, independent retest, and outcome states", async () => {

@@ -26,7 +26,7 @@ import { Link } from "react-router-dom";
 import { Button } from "../../design-system/Button";
 import { Card } from "../../design-system/Card";
 import LeetCodeEditorPanel from "../leetcode/LeetCodeEditorPanel";
-import QuestionExperienceStage from "./QuestionExperienceStage";
+import QuestionExperienceStage, { getVisualizationEvidenceMode } from "./QuestionExperienceStage";
 import type {
   QuestionIntelligenceResult,
   QuestionWorkspaceQuestion,
@@ -119,14 +119,17 @@ function PanelHeader({ eyebrow, title, description, icon }: { eyebrow: string; t
 
 function EvidenceBoundary({ visualization }: { visualization: QuestionVisualizationResponse }) {
   const traceKind = text(visualization.provenance.trace_kind, "conceptual trace");
-  const isRuntime = traceKind.toLowerCase().includes("runtime") && visualization.provenance.execution_verified;
-  const isStatic = traceKind.toLowerCase().includes("static") || traceKind.toLowerCase().includes("ast");
-  const label = isRuntime ? "Runtime-verified evidence" : isStatic ? "Static AST evidence" : "Conceptual teaching model";
+  const evidenceMode = getVisualizationEvidenceMode(visualization);
+  const label = evidenceMode === "runtime"
+    ? "Runtime-verified evidence"
+    : evidenceMode === "conceptual"
+      ? "Conceptual teaching model"
+      : "Static deterministic trace";
 
   return (
-    <div className="flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 py-2.5 text-xs leading-5 text-text-muted" role="note">
-      <Info size={15} className="mt-0.5 shrink-0 text-primary" />
-      <span><strong className="text-text">{label}.</strong>{" "}{isRuntime ? "Recorded by the server runtime." : "Server-provided learning evidence, not execution of your code."}</span>
+    <div className={`question-visual-evidence question-visual-evidence-${evidenceMode} flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs leading-5`} role="note">
+      <Info size={15} className="question-visual-evidence-icon mt-0.5 shrink-0" />
+      <span><strong className="text-text">{label}.</strong>{" "}{evidenceMode === "runtime" ? `Recorded by the server · ${humanize(traceKind)}.` : `Server-provided learning evidence · ${humanize(traceKind)}. This is not execution of your code.`}</span>
     </div>
   );
 }
@@ -175,6 +178,27 @@ function ProblemBrief({ statement, constraints, examples }: Pick<QuestionWorkspa
   );
 }
 
+function VisualQuestionContext({ statement, constraints, examples }: Pick<QuestionWorkspacePanelsProps, "statement" | "constraints" | "examples">) {
+  return (
+    <section className="question-visual-context" aria-labelledby="question-visual-context-title">
+      <div className="flex items-start gap-3">
+        <div className="question-visual-context-mark" aria-hidden="true"><Code2 size={17} /></div>
+        <div className="min-w-0 flex-1">
+          <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">Question anchor</div>
+          <h3 id="question-visual-context-title" className="mt-1 text-base font-bold text-text">Keep the prompt in view while you trace</h3>
+          <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-text">{statement || "The released question statement is unavailable."}</p>
+        </div>
+      </div>
+      {(constraints.length > 0 || examples.length > 0) && (
+        <div className="question-visual-context-footer">
+          {constraints.length > 0 && <span><strong>Constraints:</strong> {constraints.length} visible</span>}
+          {examples.length > 0 && <span><strong>Examples:</strong> {examples.length} visible in Solve / Run</span>}
+        </div>
+      )}
+    </section>
+  );
+}
+
 function VisualizePanel({
   visualization,
   visualizationLoading,
@@ -188,7 +212,9 @@ function VisualizePanel({
   traceQuestionId,
   traceVersion,
   statement,
-}: Pick<QuestionWorkspacePanelsProps, "visualization" | "visualizationLoading" | "visualizationError" | "visualStep" | "setVisualStep" | "isPlaying" | "setIsPlaying" | "playbackSpeed" | "setPlaybackSpeed" | "traceQuestionId" | "traceVersion" | "statement">) {
+  constraints,
+  examples,
+}: Pick<QuestionWorkspacePanelsProps, "visualization" | "visualizationLoading" | "visualizationError" | "visualStep" | "setVisualStep" | "isPlaying" | "setIsPlaying" | "playbackSpeed" | "setPlaybackSpeed" | "traceQuestionId" | "traceVersion" | "statement" | "constraints" | "examples">) {
   const currentStep = visualization?.steps[visualStep] || null;
   const stepCount = visualization?.steps.length || 0;
 
@@ -198,47 +224,51 @@ function VisualizePanel({
       {visualizationLoading && <div className="rounded-2xl border border-border bg-surface-hover p-5 text-sm text-text-muted" role="status">Loading the question-bound visual evidence…</div>}
       {!visualizationLoading && visualization && currentStep && (
         <div className="space-y-4">
+          <VisualQuestionContext statement={statement} constraints={constraints} examples={examples} />
           <EvidenceBoundary visualization={visualization} />
           <div className="rounded-2xl border border-border bg-surface-hover p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div><div className="text-xs font-mono uppercase tracking-[0.16em] text-text-muted">{text(currentStep.action, text(currentStep.event, "Trace step"))}</div><p className="mt-1 text-sm text-text">Question {traceQuestionId} · {traceVersion}</p></div>
-              <span className="text-xs font-semibold tabular-nums text-text-muted">Step {visualStep + 1} / {stepCount}</span>
+              <span className="question-visual-step-status text-xs font-semibold tabular-nums text-text-muted" role="status" aria-live="polite">Step {visualStep + 1} of {stepCount}</span>
             </div>
             <div className="mt-5"><QuestionExperienceStage visualization={visualization} step={asRecord(currentStep)} stepIndex={visualStep} questionContext={statement} /></div>
-            <div className="mt-4 rounded-xl border border-border bg-surface p-3" aria-label="Visual step timeline">
+            <div className="question-visual-timeline mt-4 rounded-xl border border-border bg-surface p-3" aria-label="Visual step timeline">
               <div className="mb-2 flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-text-muted">
                 <span>Trace timeline</span>
                 <span>{stepCount} deterministic stages</span>
               </div>
-              <div className="flex gap-1.5 overflow-x-auto pb-1">
+              <div className="question-visual-progress" role="progressbar" aria-label="Visual trace progress" aria-valuemin={1} aria-valuemax={stepCount} aria-valuenow={visualStep + 1} aria-valuetext={`Step ${visualStep + 1} of ${stepCount}`}><span style={{ width: `${((visualStep + 1) / stepCount) * 100}%` }} /></div>
+              <ol className="question-visual-timeline-list flex gap-1.5 overflow-x-auto pb-1" aria-label="Trace steps">
                 {Array.from({ length: stepCount }, (_, index) => {
                   const step = asRecord(visualization.steps[index]);
                   const label = text(step.action, text(step.event, text(step.kind, `Step ${index + 1}`)));
                   return (
-                    <button
-                      key={`visual-step-${index}`}
-                      type="button"
-                      aria-label={`Go to visual step ${index + 1}`}
-                      aria-current={visualStep === index ? "step" : undefined}
-                      onClick={() => { setIsPlaying(false); setVisualStep(index); }}
-                      className={`min-w-[7.5rem] rounded-lg border px-2.5 py-2 text-left transition-all ${visualStep === index ? "border-primary bg-primary/10 text-text shadow-sm" : "border-border bg-surface-hover text-text-muted hover:border-primary/40 hover:text-text"}`}
-                    >
-                      <span className="block text-[10px] font-mono font-bold tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                      <span className="mt-1 block truncate text-xs font-semibold">{label}</span>
-                    </button>
+                    <li key={`visual-step-${index}`} className="min-w-[7.5rem]">
+                      <button
+                        type="button"
+                        aria-label={`Go to visual step ${index + 1}: ${label}`}
+                        aria-current={visualStep === index ? "step" : undefined}
+                        onClick={() => { setIsPlaying(false); setVisualStep(index); }}
+                        className={`question-visual-timeline-step w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${visualStep === index ? "question-visual-timeline-step-active border-primary bg-primary/10 text-text shadow-sm" : "border-border bg-surface-hover text-text-muted hover:border-primary/40 hover:text-text"}`}
+                      >
+                        <span className="block text-[10px] font-mono font-bold tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="mt-1 block truncate text-xs font-semibold">{label}</span>
+                      </button>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </div>
-            <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="question-visual-controls mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <span className="text-xs text-text-muted">Only state returned by the selected evidence source is displayed.</span>
-              <div className="flex items-center gap-2">
-                <label className="sr-only" htmlFor="trace-speed">Trace speed</label>
-                <select id="trace-speed" value={playbackSpeed} onChange={(event) => setPlaybackSpeed(Number(event.target.value))} className="rounded-lg border border-border bg-surface px-2 py-2 text-xs text-text"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
-                <button type="button" aria-label={isPlaying ? "Pause visual trace" : "Play visual trace"} onClick={() => setIsPlaying(!isPlaying)} disabled={stepCount < 2} className="rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40">{isPlaying ? <Pause size={15} /> : <Play size={15} />}</button>
-                <button type="button" aria-label="Replay visual trace" onClick={() => { setIsPlaying(false); setVisualStep(0); }} disabled={stepCount < 1} className="rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><RotateCcw size={15} /></button>
-                <button type="button" aria-label="Previous visual step" onClick={() => { setIsPlaying(false); setVisualStep(Math.max(0, visualStep - 1)); }} disabled={visualStep === 0} className="rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronLeft size={15} /></button>
-                <button type="button" aria-label="Next visual step" onClick={() => { setIsPlaying(false); setVisualStep(Math.min(stepCount - 1, visualStep + 1)); }} disabled={visualStep >= stepCount - 1} className="rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronRight size={15} /></button>
+              <div className="flex flex-wrap items-center gap-2" aria-label="Visual trace playback controls">
+                <label className="text-xs font-semibold text-text-muted" htmlFor="trace-speed">Speed</label>
+                <select id="trace-speed" value={playbackSpeed} onChange={(event) => setPlaybackSpeed(Number(event.target.value))} aria-describedby="trace-speed-help" className="question-visual-speed rounded-lg border border-border bg-surface px-2 py-2 text-xs text-text"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+                <span id="trace-speed-help" className="sr-only">Playback speed for the visual trace.</span>
+                <button type="button" aria-label={isPlaying ? "Pause visual trace" : "Play visual trace"} aria-pressed={isPlaying} onClick={() => setIsPlaying(!isPlaying)} disabled={stepCount < 2} className="question-visual-control rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40">{isPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>
+                <button type="button" aria-label="Replay visual trace" onClick={() => { setIsPlaying(false); setVisualStep(0); }} disabled={stepCount < 1} className="question-visual-control rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><RotateCcw size={15} aria-hidden="true" /></button>
+                <button type="button" aria-label="Previous visual step" onClick={() => { setIsPlaying(false); setVisualStep(Math.max(0, visualStep - 1)); }} disabled={visualStep === 0} className="question-visual-control rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronLeft size={15} aria-hidden="true" /></button>
+                <button type="button" aria-label="Next visual step" onClick={() => { setIsPlaying(false); setVisualStep(Math.min(stepCount - 1, visualStep + 1)); }} disabled={visualStep >= stepCount - 1} className="question-visual-control rounded-lg border border-border p-2.5 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronRight size={15} aria-hidden="true" /></button>
               </div>
             </div>
           </div>

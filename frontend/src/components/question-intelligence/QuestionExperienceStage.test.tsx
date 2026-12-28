@@ -43,7 +43,8 @@ describe("QuestionExperienceStage", () => {
     expect(screen.getByLabelText("Array and pointer visualization")).toBeInTheDocument();
     expect(screen.getByText("left")).toBeInTheDocument();
     expect(screen.getByText("right")).toBeInTheDocument();
-    expect(screen.getByText("Conceptual/static trace · Algorithm. This is server-provided teaching evidence, not execution of your code.")).toBeInTheDocument();
+    expect(screen.getByText(/Runtime-verified evidence/)).toBeInTheDocument();
+    expect(screen.getByText(/Recorded by the server/)).toBeInTheDocument();
   });
 
   it.each([
@@ -59,7 +60,7 @@ describe("QuestionExperienceStage", () => {
 
     expect(screen.getByLabelText(label)).toBeInTheDocument();
     expect(screen.getByLabelText(label)).toHaveTextContent(expected);
-    expect(screen.getByText(/Conceptual\/static trace/)).toBeInTheDocument();
+    expect(screen.getByText(/Runtime-verified evidence/)).toBeInTheDocument();
     unmount();
   });
 
@@ -93,6 +94,18 @@ describe("QuestionExperienceStage", () => {
     expect(screen.getByText("Concept storyboard")).toBeInTheDocument();
     expect(screen.getAllByText("join cardinality").length).toBeGreaterThan(0);
     expect(screen.getByText("Current lens")).toBeInTheDocument();
+  });
+
+  it("keeps conceptual evidence visibly separate from runtime evidence", () => {
+    const view = visualization("dsa.two_pointers", "two_pointers", { event: "move", values: [1, 3], left: 0, right: 1 });
+    view.provenance.execution_verified = false;
+    view.provenance.trace_kind = "conceptual_model" as typeof view.provenance.trace_kind;
+
+    render(<QuestionExperienceStage visualization={view} step={view.steps[0]} stepIndex={0} />);
+
+    expect(screen.getByText("Conceptual")).toBeInTheDocument();
+    expect(screen.getByText(/Conceptual teaching model/)).toBeInTheDocument();
+    expect(screen.getByText(/not execution of your code/)).toBeInTheDocument();
   });
 });
 

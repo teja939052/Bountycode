@@ -270,6 +270,16 @@ def _specialized_concept(candidate: Mapping[str, Any], payload: Mapping[str, Any
         return any(term in pattern for term in terms)
 
     if domain in {"dsa", "coding"}:
+        if has("sql query", "employee table", "second highest salary", "department and salary"):
+            return _specialized_model("sql.query_story", "SQL result pipeline", "Keep the table rows, predicate, grouping, and projected columns visible in the order the query applies them.", "sql.query_semantics", (("schema", "Place the visible table columns and identify the fields required by the requested result.", "table schema"), ("filter", "Apply the stated predicate to rows before projecting or aggregating.", "row filter"), ("compute", "Perform the requested aggregate, ordering, or ranking on the surviving rows.", "query operation"), ("project", "Return only the requested columns and verify the boundary case for ties or empty results.", "result relation")))
+        if has("rotate image", "matrix"):
+            return _specialized_model("dsa.matrix_story", "Matrix transformation", "Make coordinate layers and in-place swaps visible while preserving the matrix boundary.", "dsa.matrix_transform", (("layers", "Mark the outer layer and the coordinate pairs that participate in one rotation.", "matrix layers"), ("hold", "Save the visible value that would otherwise be overwritten in the next swap.", "temporary value"), ("rotate", "Move each coordinate to its target position using the stated rotation direction.", "coordinate mapping"), ("check", "Advance to the next layer and verify dimensions, corners, and in-place constraints.", "matrix invariant")))
+        if has("swap two numbers", "sum of digits", "even or odd", "digit of"):
+            return _specialized_model("pseudocode.output_story", "Scalar-state walkthrough", "Connect each visible statement to the scalar state that determines the returned or printed value.", "pseudocode.output_prediction", (("inputs", "List the visible initial values and the statements that can change them.", "initial state"), ("trace", "Apply one statement at a time in source order and record only the changed state.", "state transition"), ("emit", "Evaluate the return or print expression from the traced state, preserving operator precedence.", "output expression"), ("check", "Replay the boundary path and confirm the output contract without using hidden cases.", "output check")))
+        if has("for loop", "while loop", "factorial"):
+            return _specialized_model("pseudocode.loop_story", "Loop state machine", "Expose variable state, guard checks, and termination for every iteration.", "pseudocode.loops", (("seed", "Write the initial variables and identify which statement can change each one.", "initial state"), ("guard", "Evaluate the loop condition before entering the body and record the branch taken.", "guard"), ("body", "Apply one body iteration and write the new state before incrementing or repeating.", "iteration"), ("halt", "Check progress toward termination and distinguish a final state from a repeated state.", "termination")))
+        if has("invert binary tree"):
+            return _specialized_model("dsa.tree_story", "Tree transformation map", "Keep parent/child relationships and the swap at each visited node visible.", "dsa.trees", (("root", "Place the root and identify the supplied child relationships.", "root"), ("visit", "Select the next node according to the traversal order and record its current children.", "visit order"), ("swap", "Exchange the visible left and right child references without losing either subtree.", "child swap"), ("close", "Confirm every reachable node was handled and the transformed tree remains connected.", "tree invariant")))
         if has("two pointer", "two sum", "pair sum", "k sum"):
             return _specialized_model("dsa.two_pointers_story", "Two-pointer decision path", "Make the left/right invariant visible and move only the boundary justified by the comparison.", "dsa.two_pointers", (("anchor", "Place the two boundaries on the visible sequence and state what the active interval means.", "left and right"), ("compare", "Compare the boundary values with the target relation before moving anything.", "comparison"), ("move", "Move exactly one boundary according to the invariant; the discarded region must be provably safe.", "pointer move"), ("prove", "Check termination and confirm the surviving interval still represents every possible match.", "invariant proof")))
         if has("sliding window", "window", "longest subarray", "substring"):
@@ -300,6 +310,8 @@ def _specialized_concept(candidate: Mapping[str, Any], payload: Mapping[str, Any
             return _specialized_model("dsa.string_story", "String window", "Make character positions, matching constraints, and the scan invariant visible.", "dsa.strings", (("index", "Mark the active character positions and the comparison or matching rule.", "character index"), ("match", "Advance through matching characters while preserving the current candidate region.", "match state"), ("repair", "On a mismatch, apply the stated fallback or boundary movement instead of skipping evidence.", "mismatch"), ("verify", "Check the final segment or prefix against the contract and edge cases.", "string proof")))
 
     if domain == "aptitude":
+        if has("unit digit", "last digit", "power"):
+            return _specialized_model("aptitude.power_story", "Power-cycle map", "Reduce a repeated power using the visible cycle of last digits instead of expanding the whole number.", "aptitude.number_system", (("base", "Write the base and identify the repeating last-digit cycle it produces.", "base cycle"), ("period", "Measure the cycle length and reduce the exponent using the correct remainder rule.", "cycle period"), ("select", "Choose the cycle position for the visible exponent without changing the base.", "cycle position"), ("check", "Raise the selected small power and verify only its final digit is used.", "digit check")))
         if has("percentage", "percent", "profit", "loss", "discount"):
             return _specialized_model("aptitude.percent_story", "Percentage transformation", "Keep the original base, rate, and transformed quantity visible through each percentage operation.", "aptitude.percentages", (("base", "Identify the original quantity that the rate is applied to; do not silently change the base.", "original base"), ("rate", "Place the percentage as a ratio and label whether it is increase, decrease, profit, loss, or discount.", "rate"), ("transform", "Apply the rate to the correct base and preserve units through the transformation.", "transformed value"), ("check", "Reverse-check the relation and test the zero, boundary, and order-of-operations cases.", "sanity check")))
         if has("ratio", "proportion", "partnership"):
@@ -352,10 +364,14 @@ def _specialized_concept(candidate: Mapping[str, Any], payload: Mapping[str, Any
             return _specialized_model("verbal.comprehension_story", "Passage evidence trail", "Keep claims tied to explicit passage evidence and distinguish inference from outside knowledge.", "verbal.comprehension", (("locate", "Locate the sentence or paragraph that addresses the question's claim.", "evidence location"), ("quote", "Restate only the information supported by the visible passage.", "supported fact"), ("infer", "Connect two supported facts only when the inference does not add an unstated assumption.", "inference"), ("reject", "Eliminate choices that overstate, reverse, or import information from outside the passage.", "evidence check")))
 
     if domain == "pseudocode":
+        if has("array problem", "minimum element", "maximum element", "duplicate element"):
+            return _specialized_model("pseudocode.array_scan_story", "Array scan state", "Keep the scan index, candidate value, and update condition visible for each array pass.", "pseudocode.arrays", (("seed", "Place the visible array and initialize the candidate or seen-state before scanning.", "initial state"), ("inspect", "Read one indexed element and compare it with the current candidate or seen set.", "array index"), ("update", "Apply the minimum, maximum, duplicate, or membership rule only when the comparison justifies it.", "candidate update"), ("finish", "Stop at the array boundary and check the result against the scan invariant.", "scan invariant")))
         if has("loop", "iteration", "for", "while", "nested"):
             return _specialized_model("pseudocode.loop_story", "Loop state machine", "Expose variable state, guard checks, and termination for every iteration.", "pseudocode.loops", (("seed", "Write the initial variables and identify which statement can change each one.", "initial state"), ("guard", "Evaluate the loop condition before entering the body and record the branch taken.", "guard"), ("body", "Apply one body iteration and write the new state before incrementing or repeating.", "iteration"), ("halt", "Check progress toward termination and distinguish a final state from a repeated state.", "termination")))
         if has("if", "else", "boolean", "condition", "logic"):
             return _specialized_model("pseudocode.branch_story", "Branch decision flow", "Follow boolean predicates and branch transitions in source order.", "pseudocode.conditions", (("inputs", "List the visible variable values and the predicate each condition reads.", "inputs"), ("evaluate", "Evaluate one predicate with its operator precedence intact.", "predicate"), ("branch", "Take the selected branch and mark any short-circuit behavior.", "branch"), ("continue", "Return to the next statement and check whether the state changes the next decision.", "control flow")))
+        if has("output", "code snippet", "return value", "function", "programming logic"):
+            return _specialized_model("pseudocode.output_story", "Output-state walkthrough", "Connect each visible statement to the state that determines the returned or printed value.", "pseudocode.output_prediction", (("inputs", "List the visible initial values and the statements that can change them.", "initial state"), ("trace", "Apply one statement at a time in source order and record only the changed state.", "state transition"), ("emit", "Evaluate the return or print expression from the traced state, preserving operator precedence.", "output expression"), ("check", "Replay the boundary path and confirm the output contract without using hidden cases.", "output check")))
 
     if domain == "computational_thinking":
         return _specialized_model("computational_thinking.logic_story", "Logic decision flow", "Decompose a problem into predicates, transitions, and boundary tests.", "computational_thinking.logic", (("decompose", "Split the prompt into atomic predicates and label which visible fact supports each one.", "predicates"), ("combine", "Apply AND, OR, NOT, or XOR with the stated precedence.", "logic gate"), ("decide", "Follow the branch selected by the combined predicate and record the state change.", "decision"), ("stress", "Change one boundary fact and check whether the decision flips for the stated reason.", "boundary test")))
@@ -456,6 +472,24 @@ def _domain(candidate: Mapping[str, Any], payload: Mapping[str, Any]) -> str:
         or payload.get("primary_section")
     )
     key = _normal_key(raw)
+    classification_text = " ".join(
+        _text(payload.get(field))
+        for field in ("id", "type", "topic", "sub_topic", "title", "question_title", "question", "description")
+    ).lower()
+    # Some legacy imports put verbal and output-prediction records in the
+    # aptitude bucket. Prefer strong visible subject signals over that stale
+    # source label when selecting a visual teaching grammar.
+    if key in {"aptitude", "quantitative_aptitude", "quant"}:
+        if "verbal" in classification_text or any(
+            marker in classification_text
+            for marker in ("synonym", "antonym", "grammar", "comprehension", "passage", "vocabulary", "sentence correction")
+        ):
+            return "verbal"
+        if "programming_logic" in classification_text or any(
+            marker in classification_text
+            for marker in ("output prediction", "return value", "code snippet", "loop code", "what is the output")
+        ):
+            return "pseudocode"
     aliases = {
         "database": "dbms",
         "database_management": "dbms",
@@ -478,6 +512,7 @@ def _question_text(candidate: Mapping[str, Any], payload: Mapping[str, Any]) -> 
 
 
 def _concept(candidate: Mapping[str, Any], payload: Mapping[str, Any], domain: str) -> tuple[str, dict[str, Any]] | None:
+    source_domain = domain
     base = _CONCEPTS.get(domain)
     if base is None and domain == "cs_fundamentals":
         base = _CONCEPTS["cs_fundamentals"]
@@ -495,26 +530,37 @@ def _concept(candidate: Mapping[str, Any], payload: Mapping[str, Any], domain: s
             base = _CONCEPTS["networking"]
             domain = "networking"
     specialized = _specialized_concept(candidate, payload, domain)
-    if specialized is not None:
+    # Keep the canonical systems models for cs_fundamentals; their identifiers
+    # are shared with the lesson registry and are already concept-specific.
+    specialized_selected = specialized is not None and not (
+        source_domain == "cs_fundamentals" and domain in {"dbms", "os", "networking"}
+    )
+    if specialized_selected:
         base = specialized
     result = deepcopy(base)
     result["domain"] = domain
     mapping = _mapping(candidate.get("mapping"))
-    concept_ref = next(
-        (
-            _text(value)
-            for value in (
-                candidate.get("canonical_skill_id"),
-                candidate.get("concept_id"),
-                mapping.get("canonical_skill_id"),
-                mapping.get("concept_id"),
-                candidate.get("pattern"),
-                payload.get("sub_topic"),
-                payload.get("topic"),
-            )
-            if _text(value)
-        ),
-    )
+    if specialized_selected:
+        # The specialized selector used visible subject/prompt signals. Keep
+        # that evidence authoritative instead of carrying forward a stale
+        # imported pattern such as aptitude.formula_ladder.
+        concept_ref = _text(result.get("lesson")) or _text(result.get("experience_id"))
+    else:
+        concept_ref = next(
+            (
+                _text(value)
+                for value in (
+                    candidate.get("canonical_skill_id"),
+                    candidate.get("concept_id"),
+                    mapping.get("canonical_skill_id"),
+                    mapping.get("concept_id"),
+                    candidate.get("pattern"),
+                    payload.get("sub_topic"),
+                    payload.get("topic"),
+                )
+                if _text(value)
+            ),
+        )
     result["concept_ref"] = concept_ref or result["experience_id"]
     return result["experience_id"], result
 

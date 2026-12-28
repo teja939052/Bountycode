@@ -1600,6 +1600,136 @@ input:focus, textarea:focus, select:focus {
 .visual-scene-sql .visual-scene-station-active { border-color: color-mix(in srgb, var(--pp-subject-verbal) 62%, var(--pp-border)); }
 .visual-scene-os .visual-scene-station-active { border-color: color-mix(in srgb, var(--pp-subject-coding) 62%, var(--pp-border)); }
 .visual-scene-network .visual-scene-station-active { border-color: color-mix(in srgb, var(--pp-subject-reasoning) 62%, var(--pp-border)); }
+/* ── Question visual workspace ──
+   These styles keep evidence, context, and playback controls legible as one
+   responsive learning surface. They do not create or imply client-side state. */
+.question-visual-stage {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--pp-surface) 96%, var(--pp-primary)), var(--pp-surface));
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--pp-text) 6%, transparent);
+}
+
+.question-visual-context {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--pp-primary) 22%, var(--pp-border));
+  border-radius: 1rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pp-primary) 8%, var(--pp-surface)), var(--pp-surface));
+  padding: 1rem;
+}
+
+.question-visual-context-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--pp-primary) 24%, var(--pp-border));
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--pp-primary) 12%, var(--pp-surface));
+  color: var(--pp-primary);
+}
+
+.question-visual-context-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--pp-border) 85%, transparent);
+  padding-top: .75rem;
+  color: var(--pp-text-muted);
+  font-size: .72rem;
+  line-height: 1.35;
+}
+
+.question-visual-evidence {
+  border: 1px solid color-mix(in srgb, var(--pp-primary) 18%, var(--pp-border));
+  background: color-mix(in srgb, var(--pp-primary) 7%, var(--pp-surface));
+  color: var(--pp-text-muted);
+}
+
+.question-visual-evidence-runtime {
+  border-color: color-mix(in srgb, var(--pp-subject-verbal) 28%, var(--pp-border));
+  background: color-mix(in srgb, var(--pp-subject-verbal) 8%, var(--pp-surface));
+}
+
+.question-visual-evidence-static {
+  border-color: color-mix(in srgb, var(--pp-subject-aptitude) 24%, var(--pp-border));
+  background: color-mix(in srgb, var(--pp-subject-aptitude) 7%, var(--pp-surface));
+}
+
+.question-visual-evidence-icon { color: var(--pp-primary); }
+.question-visual-evidence-dot { background-color: var(--pp-primary); }
+.question-visual-evidence-runtime .question-visual-evidence-icon { color: var(--pp-subject-verbal); }
+.question-visual-evidence-runtime .question-visual-evidence-dot { background-color: var(--pp-subject-verbal); }
+.question-visual-evidence-static .question-visual-evidence-icon { color: var(--pp-subject-aptitude); }
+.question-visual-evidence-static .question-visual-evidence-dot { background-color: var(--pp-subject-aptitude); }
+
+.question-visual-mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--pp-primary) 25%, var(--pp-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pp-primary) 9%, var(--pp-surface));
+  padding: .22rem .55rem;
+  color: var(--pp-primary);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.question-visual-mode-runtime { color: var(--pp-subject-verbal); border-color: color-mix(in srgb, var(--pp-subject-verbal) 32%, var(--pp-border)); background: color-mix(in srgb, var(--pp-subject-verbal) 9%, var(--pp-surface)); }
+.question-visual-mode-static { color: var(--pp-subject-aptitude); border-color: color-mix(in srgb, var(--pp-subject-aptitude) 30%, var(--pp-border)); background: color-mix(in srgb, var(--pp-subject-aptitude) 8%, var(--pp-surface)); }
+
+.question-visual-step-status { white-space: nowrap; }
+.question-visual-progress {
+  height: .35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pp-border) 75%, var(--pp-surface));
+}
+.question-visual-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pp-primary);
+}
+.question-visual-timeline-list {
+  margin-top: .7rem;
+  scrollbar-color: color-mix(in srgb, var(--pp-primary) 55%, var(--pp-border)) transparent;
+  scrollbar-width: thin;
+}
+.question-visual-timeline-step {
+  min-height: 3.55rem;
+}
+.question-visual-timeline-step-active {
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--pp-primary) 12%, transparent);
+}
+.question-visual-control,
+.question-visual-speed {
+  min-height: 2.75rem;
+}
+.question-visual-control:focus-visible,
+.question-visual-speed:focus-visible,
+.question-visual-timeline-step:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--pp-primary) 38%, transparent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .question-visual-timeline-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    overflow: visible;
+  }
+  .question-visual-timeline-list li { min-width: 0; }
+}
+
+@media (max-width: 640px) {
+  .question-visual-context { padding: .875rem; }
+  .question-visual-controls { align-items: stretch; }
+  .question-visual-controls > div { justify-content: space-between; }
+  .question-visual-control { width: 2.75rem; }
+}
 
 @media (max-width: 640px) {
   .visual-scene-station::after { display: none; }

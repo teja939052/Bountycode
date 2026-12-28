@@ -20,6 +20,8 @@ export interface QuestionExperienceStageProps {
   questionContext?: string;
 }
 
+export type VisualizationEvidenceMode = "runtime" | "conceptual" | "static";
+
 const asRecord = (value: unknown): RecordValue =>
   value && typeof value === "object" && !Array.isArray(value) ? (value as RecordValue) : {};
 
@@ -51,6 +53,15 @@ const humanize = (value: string) =>
     .replace(/[_.-]+/g, " ")
     .replace(/\b\w/g, (character) => character.toUpperCase());
 
+export function getVisualizationEvidenceMode(
+  visualization: QuestionVisualizationResponse,
+): VisualizationEvidenceMode {
+  const traceKind = text(visualization.provenance.trace_kind, "conceptual_model").toLowerCase();
+  if (visualization.provenance.execution_verified || traceKind.includes("runtime")) return "runtime";
+  if (traceKind.includes("concept") || traceKind.includes("model") || traceKind.includes("teaching")) return "conceptual";
+  return "static";
+}
+
 function StepNarrative({ step, stepIndex }: { step: RecordValue; stepIndex: number }) {
   const label = text(step.action, text(step.event, text(step.phase, `Step ${stepIndex + 1}`)));
   const message = text(step.message, text(step.explanation));
@@ -65,15 +76,21 @@ function StepNarrative({ step, stepIndex }: { step: RecordValue; stepIndex: numb
 
 function EvidenceBoundary({ visualization }: { visualization: QuestionVisualizationResponse }) {
   const traceKind = text(visualization.provenance.trace_kind, "conceptual trace");
-  const isRuntime = traceKind.toLowerCase().includes("runtime") && visualization.provenance.execution_verified;
+  const evidenceMode = getVisualizationEvidenceMode(visualization);
+  const modeLabel = evidenceMode === "runtime"
+    ? "Runtime-verified evidence"
+    : evidenceMode === "conceptual"
+      ? "Conceptual teaching model"
+      : "Static deterministic trace";
 
   return (
-    <div className="mt-4 flex items-start gap-2 rounded-xl border border-primary/15 bg-primary/5 px-3 py-2 text-xs leading-5 text-text-muted" role="note">
-      <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+    <div className={`question-visual-evidence question-visual-evidence-${evidenceMode} mt-4 flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs leading-5`} role="note">
+      <span className="question-visual-evidence-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
       <span>
-        {isRuntime
-          ? "Recorded runtime evidence from the server."
-          : `Conceptual/static trace · ${humanize(traceKind)}. This is server-provided teaching evidence, not execution of your code.`}
+        <strong className="text-text">{modeLabel}.</strong>{" "}
+        {evidenceMode === "runtime"
+          ? `Recorded by the server · ${humanize(traceKind)}.`
+          : `Server-provided teaching evidence · ${humanize(traceKind)}. This is not execution of your code.`}
       </span>
     </div>
   );
@@ -354,7 +371,7 @@ function ConceptScaffold({
     <div
       className={`visual-scene visual-scene-${kind}`}
       aria-label={`${humanize(kind)} concept animation`}
-      role="img"
+      role="region"
     >
       <div className="visual-scene-glow" aria-hidden="true" />
       <div className="relative z-10 flex items-center justify-between gap-3">
@@ -429,13 +446,18 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
   }[kind];
   const Icon = { array: GitBranch, formula: Calculator, sql: Table2, os: Clock3, network: Network, graph: GitBranch, reasoning: Database }[kind];
 
-  const isConceptual = String(visualization.provenance.trace_kind).toLowerCase().includes("conceptual");
+  const evidenceMode = getVisualizationEvidenceMode(visualization);
 
   return (
-    <section className="rounded-2xl border border-border bg-surface p-4" aria-label={`${title}, step ${stepIndex + 1}`}>
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <section className="question-visual-stage rounded-2xl border border-border bg-surface p-4 sm:p-5" aria-label={`${title}, step ${stepIndex + 1}`}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-text-muted"><Icon size={15} className="text-primary" /> {title}</div>
-        <span className="rounded-full border border-border bg-surface-hover px-2 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-text-muted">{humanize(visualization.canonical_topic)}</span>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <span className={`question-visual-mode question-visual-mode-${evidenceMode}`}>
+            {evidenceMode === "runtime" ? "Runtime" : evidenceMode === "conceptual" ? "Conceptual" : "Static"}
+          </span>
+          <span className="rounded-full border border-border bg-surface-hover px-2 py-1 text-[10px] font-mono uppercase tracking-[0.12em] text-text-muted">{humanize(visualization.canonical_topic)}</span>
+        </div>
       </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -447,7 +469,7 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
           aria-live="polite"
         >
           <StepNarrative step={step} stepIndex={stepIndex} />
-          {isConceptual ? <ConceptScaffold kind={kind} step={step} stepIndex={stepIndex} stepCount={visualization.steps.length} questionContext={questionContext} context={asRecord(visualization.inputs)} storySteps={visualization.steps.map(asRecord)} /> : <>
+          {evidenceMode === "conceptual" ? <ConceptScaffold kind={kind} step={step} stepIndex={stepIndex} stepCount={visualization.steps.length} questionContext={questionContext} context={asRecord(visualization.inputs)} storySteps={visualization.steps.map(asRecord)} /> : <>
             {kind === "array" && <ArrayPointerView step={step} />}
             {kind === "formula" && <FormulaView step={step} />}
             {kind === "sql" && <SqlView step={step} />}

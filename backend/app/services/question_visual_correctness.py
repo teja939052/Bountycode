@@ -66,13 +66,15 @@ _IGNORED_PATTERN_WORDS = frozenset(
 # Lexical anchors never choose an engine; the canonical binding and
 # build_visualization call remain authoritative for that.
 _PATTERN_ANCHORS: dict[str, tuple[str, ...]] = {
-    "dsa.two_pointers": ("two pointer", "two sum", "two-sum", "pair sum", "k-sum", "number of pairs"),
-    "dsa.sliding_window": ("sliding window", "fixed window", "longest subarray", "window"),
+    "dsa.two_pointers": ("two pointer", "two sum", "two-sum", "pair sum", "k-sum", "number of pairs", "subarray product", "move zeroes", "merge sorted array", "4sum", "remove element", "sort colors", "sort array by parity", "reverse the array", "pair sums"),
+    "dsa.two_pointers_story": ("two pointer", "two sum", "two-sum", "pair sum", "k-sum", "number of pairs", "subarray product", "move zeroes", "merge sorted array", "4sum", "remove element", "sort colors", "sort array by parity", "reverse the array", "pair sums"),
+    "dsa.sliding_window": ("sliding window", "fixed window", "longest subarray", "window", "substring", "anagram", "minimum window", "palindromic substring", "repeated substring"),
+    "dsa.sliding_window_story": ("sliding window", "fixed window", "longest subarray", "window", "substring", "anagram", "minimum window", "palindromic substring", "repeated substring"),
     "dsa.prefix_sum": ("prefix sum", "range sum", "subarray sum"),
     "dsa.kadane": ("kadane", "maximum subarray"),
     "dsa.binary_search": ("binary search", "lower bound", "search in sorted"),
     "dsa.linear_search": ("linear search", "index of", "return the index", "if absent"),
-    "dsa.bit_manipulation": ("bit manipulation", "bitwise", "set bit", "count bits"),
+    "dsa.bit_manipulation": ("bit manipulation", "bitwise", "set bit", "count bits", "xor"),
     "dsa.bitwise_xor": ("xor", "bitwise", " ^ "),
     "dsa.power_of_two": ("power of two", "power of 2"),
     "dsa.primality": ("is prime", "prime number", "primality"),
@@ -85,6 +87,7 @@ _PATTERN_ANCHORS: dict[str, tuple[str, ...]] = {
     "dsa.graphs.bfs": ("breadth first", "bfs"),
     "dsa.graphs.dfs": ("depth first", "dfs"),
     "dsa.trees.traversal": ("tree traversal", "inorder", "preorder", "postorder"),
+    "dsa.trees.bst_insert": ("binary search tree", "bst", "validate binary search tree", "tree"),
     "aptitude.interest": ("simple interest", "interest"),
     "aptitude.compound_interest": ("compound interest"),
     "aptitude.percent_of": ("% of", "percentage of", "percent of"),
@@ -93,7 +96,7 @@ _PATTERN_ANCHORS: dict[str, tuple[str, ...]] = {
     "aptitude.profit_loss": ("profit", "loss"),
     "aptitude.average": ("average", "averages"),
     "aptitude.average_of": ("average of", "average"),
-    "aptitude.time_work": ("time and work", "time & work", "combined work", "finish a work"),
+    "aptitude.time_work": ("time and work", "time & work", "combined work", "finish a work", "can do a work", "days"),
     "aptitude.speed_distance": ("speed and distance", "speed & distance", "relative speed", "train travels"),
     "aptitude.distance": ("speed", "km/h", "distance", "travels at"),
     "aptitude.ratio": ("ratio", "proportion"),
@@ -111,6 +114,52 @@ _PATTERN_ANCHORS: dict[str, tuple[str, ...]] = {
     "reasoning.direction_sense": ("direction", "displacement"),
     "reasoning.ranking": ("rank", "ranking"),
     "reasoning.syllogisms": ("syllogism", "all a are b"),
+    "reasoning.syllogism_story": ("syllogism", "all a", "all b", "conclusion"),
+    "reasoning.pattern_story": ("series", "analogy", "pattern", "code"),
+    "reasoning.constraint_map": ("constraint", "clue", "arrangement", "logic"),
+    "reasoning.seating_story": ("seating", "arrangement", "sit in a row", "circular"),
+    "reasoning.direction_story": ("direction", "north", "south", "east", "west"),
+    "reasoning.ranking_story": ("rank", "ranking", "position"),
+    "reasoning.set_story": ("union", "intersection", "only a", "venn"),
+    "dsa.graph_story": ("graph", "bfs", "dfs", "dijkstra", "shortest path", "topological", "union find"),
+    "dsa.tree_story": ("tree", "bst", "binary tree", "traversal", "inorder", "preorder", "postorder", "heap"),
+    "dsa.stack_queue_story": ("stack", "queue", "push", "pop", "enqueue", "dequeue", "monotonic"),
+    "dsa.recursion_story": ("recursion", "recursive", "backtracking", "call stack"),
+    "dsa.recursion.call_stack": ("recursion", "recursive", "backtracking", "call stack", "invert binary tree"),
+    "dsa.dynamic_programming_story": ("dynamic programming", "knapsack", "fibonacci", "coin change", "climbing stairs", "memo", "rob", "adjacent houses"),
+    "dsa.greedy_story": ("greedy", "interval", "activity selection", "minimum spanning"),
+    "dsa.binary_search_story": ("binary search", "lower bound", "search in sorted"),
+    "dsa.sorting_story": ("sort", "sorting", "merge sort", "quick sort", "selection sort", "bubble sort"),
+    "dsa.string_story": ("string", "substring", "palindrome", "trie", "pattern matching"),
+    "dsa.bit_story": ("bit", "32-bit", "xor", "binary", "overflow signed 32-bit"),
+    "dsa.invariant_walkthrough": ("array", "algorithm", "invariant", "data structure", "complexity"),
+    "aptitude.percent_story": ("percent", "percentage", "profit", "loss", "discount"),
+    "aptitude.ratio_story": ("ratio", "proportion", "partnership"),
+    "aptitude.average_story": ("average", "mean"),
+    "aptitude.speed_story": ("speed", "distance", "train", "average speed"),
+    "aptitude.work_story": ("time and work", "work", "pipes", "efficiency"),
+    "aptitude.interest_story": ("interest", "principal", "compound"),
+    "aptitude.probability_story": ("probability", "permutation", "combination", "counting"),
+    "aptitude.number_story": ("number system", "remainder", "divisibility", "hcf", "lcm", "prime"),
+    "aptitude.series_story": ("series", "sequence", "progression", "next number"),
+    "aptitude.constraint_story": ("clock", "calendar", "age", "mixture", "alligation", "equation"),
+    "sql.join_story": ("join", "relation", "foreign key", "inner join", "left join"),
+    "sql.aggregate_story": ("group by", "having", "aggregate", "count", "sum", "avg", "how many", "each department", "employees"),
+    "sql.window_story": ("window", "over(", "rank", "row number", "partition"),
+    "verbal.vocabulary_story": ("synonym", "antonym", "vocabulary", "meaning", "diligent", "significant", "important", "fill", "blank", "sentence"),
+    "verbal.grammar_story": ("grammar", "sentence", "agreement", "tense", "error", "fill"),
+    "verbal.comprehension_story": ("passage", "comprehension", "inference", "according to", "paragraph"),
+    "verbal.evidence_ladder": ("verbal", "sentence", "word", "meaning", "inference"),
+    "dsa.hashing_story": ("hash", "frequency", "distinct", "anagram", "lookup", "count"),
+    "dbms.state_story": ("transaction", "isolation", "commit", "rollback", "deadlock", "lock", "index", "normalization", "bank transfer", "crashes before adding", "atomicity"),
+    "pseudocode.loop_story": ("loop", "iteration", "for", "while", "nested", "factorial"),
+    "pseudocode.branch_story": ("if", "else", "boolean", "condition", "logic"),
+    "pseudocode.output_story": ("output", "return value", "code snippet", "function", "programming logic", "swap two numbers", "sum of digits", "even or odd"),
+    "pseudocode.array_scan_story": ("array problem", "minimum element", "maximum element", "duplicate element"),
+    "dsa.matrix_story": ("rotate image", "matrix"),
+    "sql.query_story": ("sql query", "employee table", "second highest salary", "department and salary"),
+    "aptitude.power_story": ("unit digit", "last digit", "power"),
+    "pseudocode.state_machine": ("loop", "iteration", "output", "code snippet", "if", "condition"),
     "sql.joins.row_match": ("join", "inner join", "left join"),
     "sql.select.filter": ("where", "filter rows"),
     "sql.group_by.having": ("group by", "having"),
@@ -281,11 +330,20 @@ def _raw_visible_input(candidate: Mapping[str, Any], source: str) -> Any:
 
 
 def _derived_numeric(value: float, input_data: Mapping[str, Any], raw_text: str, source: str) -> bool:
+    visible = _numbers(raw_text)
+    if source.endswith("normalized_units"):
+        if value * 100 in visible or value * 1000 in visible:
+            return True
+    # Ratio engines expose value_per_part, while the authored statement often
+    # publishes only the total and the two ratio terms.  Derive the part only
+    # when the exact multiplication is recoverable from those visible values.
+    if "value_per_part" in input_data:
+        ratios = re.findall(r"(\d+)\s*[:/]\s*(\d+)", raw_text)
+        for left, right in ratios:
+            if value * (int(left) + int(right)) in visible:
+                return True
     if not source.endswith("normalized_units"):
         return False
-    visible = _numbers(raw_text)
-    if value * 100 in visible or value * 1000 in visible:
-        return True
     # Re-check the percentage adapter's derived base from a stated
     # percentage/part pair rather than trusting the returned value by name.
     if "base" in input_data:
@@ -335,6 +393,7 @@ def _input_grounding(binding: Mapping[str, Any], candidate: Mapping[str, Any]) -
         }
 
     raw_text = raw if isinstance(raw, str) else _stable_json(raw)
+    question_text = _question_text(candidate)
     visible_numbers = _numbers(raw_text)
     missing: list[str] = []
     for value in _flatten_numbers(input_data):
@@ -342,7 +401,13 @@ def _input_grounding(binding: Mapping[str, Any], candidate: Mapping[str, Any]) -
             missing.append(str(value))
     if isinstance(input_data, (str, list, Mapping)):
         for value in _flatten_strings(input_data):
-            if value not in raw_text.casefold() and value not in _flatten_strings(raw):
+            normalized_value = value.casefold().replace("_", " ").replace("-", " ")
+            normalized_question = question_text.replace("_", " ").replace("-", " ")
+            if (
+                value not in raw_text.casefold()
+                and value not in _flatten_strings(raw)
+                and normalized_value not in normalized_question
+            ):
                 if not re.fullmatch(r"[-+]?\d+(?:\.\d+)?", value):
                     missing.append(value)
     missing = sorted(set(missing))

@@ -94,8 +94,8 @@ def test_conceptual_lane_selects_pattern_specific_storyboards_without_inputs():
         ("percentages", "A price increases by 20 percent.", "aptitude.percent_story"),
         ("Time & Work", "A and B complete a job together.", "aptitude.work_story"),
         ("SQL joins", "Join employees to departments.", "sql.join_story"),
-        ("Operating System scheduling", "Compare round robin scheduling.", "os.state_story"),
-        ("networking", "Trace a TCP packet across a route.", "network.state_story"),
+        ("Operating System scheduling", "Compare round robin scheduling.", "os.scheduler_timeline"),
+        ("networking", "Trace a TCP packet across a route.", "networking.packet_flow"),
     ]
     for pattern, question, expected in cases:
         result = bind_question_visualization(_candidate(pattern=pattern, question=question, domain=("aptitude" if pattern == "percentages" or "Work" in pattern else "sql" if pattern == "SQL joins" else "cs_fundamentals" if "Operating" in pattern or pattern == "networking" else "dsa")))

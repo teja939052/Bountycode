@@ -902,6 +902,63 @@ _ENGINES.update({
     ),
 })
 
+# Placement concepts that already have bounded learning-studio models but were
+# missing a question-visualization registration. These stay on the canonical
+# domain adapter; the registry only supplies the DTO contract and aliases.
+_ENGINES.update({
+    "dsa.trees.heap_parent": _model_spec(
+        "dsa.trees.heap_parent", "dsa_heap_parent", {"child_index": 8},
+        (("child_index", 1, 31),), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_tree_state",
+    ),
+    "dsa.dp.inversions": _model_spec(
+        "dsa.dp.inversions", "dsa_inversions", {"a": 2, "b": 1, "c": 3, "d": 1},
+        (("a", 0, 3), ("b", 0, 3), ("c", 0, 3), ("d", 0, 3)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_dynamic_programming",
+    ),
+    "aptitude.probability.dice_sum": _model_spec(
+        "aptitude.probability.dice_sum", "apt_dice", {"target": 7},
+        (("target", 2, 12),), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_probability",
+    ),
+    # Window traces execute a fixed, read-only SQLite query through the
+    # existing SQL engine. Rows are the only runtime state.
+    "sql.window.row_number": _EngineSpec(
+        "sql.window.row_number", "sql_window_row_number",
+        {"rows": [
+            {"partition": "A", "order": 2, "value": 20},
+            {"partition": "A", "order": 1, "value": 10},
+            {"partition": "B", "order": 1, "value": 7},
+        ]},
+        frozenset({"rows"}), adapter="sql_window", engine="sql_engine",
+        source="app.services.sql_engine.SQLEngine", trace_kind="deterministic_sql_window",
+    ),
+    "sql.window.rank": _EngineSpec(
+        "sql.window.rank", "sql_window_rank",
+        {"rows": [
+            {"partition": "A", "order": 10, "value": 20},
+            {"partition": "A", "order": 10, "value": 18},
+            {"partition": "A", "order": 8, "value": 12},
+        ]},
+        frozenset({"rows"}), adapter="sql_window", engine="sql_engine",
+        source="app.services.sql_engine.SQLEngine", trace_kind="deterministic_sql_window",
+    ),
+    "sql.window.running_sum": _EngineSpec(
+        "sql.window.running_sum", "sql_window_running_sum",
+        {"rows": [
+            {"partition": "A", "order": 1, "value": 10},
+            {"partition": "A", "order": 2, "value": 20},
+            {"partition": "B", "order": 1, "value": 7},
+        ]},
+        frozenset({"rows"}), adapter="sql_window", engine="sql_engine",
+        source="app.services.sql_engine.SQLEngine", trace_kind="deterministic_sql_window",
+    ),
+})
+
 _ALIASES: dict[str, str] = {
     "dsa.sliding_window": "dsa.sliding_window",
     "dsa.fixed_sliding_window": "dsa.sliding_window",
@@ -1217,6 +1274,46 @@ _ALIASES.update({
     "stop_wait": "networking.stop_wait",
 })
 
+_ALIASES.update({
+    # Placement naming variants for the already-backed DSA models.
+    "tree_traversal": "dsa.trees.traversal",
+    "binary_tree_traversal": "dsa.trees.traversal",
+    "heap_parent": "dsa.trees.heap_parent",
+    "dsa.heap_parent": "dsa.trees.heap_parent",
+    "dsa.trees.heap_parent": "dsa.trees.heap_parent",
+    "recursion": "dsa.recursion.call_stack",
+    "recursive_execution": "dsa.recursion.call_stack",
+    "dsa.recursive_execution": "dsa.recursion.call_stack",
+    "dsa.inversions": "dsa.dp.inversions",
+    "dsa.dp.inversions": "dsa.dp.inversions",
+    # SQL aggregation is the same canonical domain model regardless of the
+    # legacy skill/tag spelling; window functions retain a row-level trace.
+    "sql.aggregation": "sql.group_by.having",
+    "sql.group_by_aggregation": "sql.group_by.having",
+    "aggregation": "sql.group_by.having",
+    "sql.window": "sql.window.row_number",
+    "sql.window_functions": "sql.window.row_number",
+    "window_functions": "sql.window.row_number",
+    "sql.window.row_number": "sql.window.row_number",
+    "sql.window.rank": "sql.window.rank",
+    "sql.window.running_sum": "sql.window.running_sum",
+    # OS/CS and networking lesson IDs use these placement-facing names.
+    "os.cpu_scheduling_fcfs": "os.scheduling.fcfs",
+    "os.cpu_scheduling_round_robin": "os.scheduling.round_robin",
+    "cpu_scheduling_fcfs": "os.scheduling.fcfs",
+    "cpu_scheduling_round_robin": "os.scheduling.round_robin",
+    "networking.ip_addressing": "networking.subnetting",
+    "ip_addressing": "networking.subnetting",
+    # Probability/reasoning aliases used by aptitude and logical-placement
+    # banks, all backed by a specific deterministic model.
+    "probability": "aptitude.probability",
+    "aptitude.dice_probability": "aptitude.probability.dice_sum",
+    "dice_probability": "aptitude.probability.dice_sum",
+    "aptitude.probability.dice_sum": "aptitude.probability.dice_sum",
+    "reasoning.ordering": "reasoning.ranking",
+    "reasoning.clocks_calendars": "reasoning.calendar",
+})
+
 # Broad canonical topics are valid context only when paired with a supported
 # pattern.  They must never select an engine by themselves.
 _CONTEXT_TOPICS = frozenset({
@@ -1362,6 +1459,29 @@ def _validate_join_rows(value: Any, name: str) -> list[dict[str, Any]]:
         if not isinstance(row, dict) or any(type(v) not in (type(None), int, str) for v in row.values()):
             raise InvalidVisualizationInput(f"{name} rows must contain only integer, string or NULL values.")
         rows.append(deepcopy(row))
+    return rows
+
+
+def _validate_window_rows(value: Any) -> list[dict[str, Any]]:
+    """Validate the small relation used by the SQL window adapter."""
+
+    if not isinstance(value, list) or not 1 <= len(value) <= 32:
+        raise InvalidVisualizationInput("rows must contain 1–32 window rows.")
+    rows: list[dict[str, Any]] = []
+    for row in value:
+        if (
+            not isinstance(row, dict)
+            or set(row) != {"partition", "order", "value"}
+            or not isinstance(row["partition"], str)
+            or not row["partition"]
+            or len(row["partition"]) > 30
+            or type(row["order"]) is not int
+            or type(row["value"]) is not int
+        ):
+            raise InvalidVisualizationInput(
+                "each window row must be {partition: string, order: integer, value: integer}."
+            )
+        rows.append(row.copy())
     return rows
 
 
@@ -1546,6 +1666,65 @@ def _question_math_frames(algorithm: str, values: dict[str, Any]) -> list[dict[s
     raise ValueError(f"Unknown question math algorithm: {algorithm}")
 
 
+def _sql_window_frames(algorithm: str, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Run a fixed SQL window query and expose each computed row in order."""
+
+    import sqlite3
+
+    from app.services.sql_engine import SQLEngine
+
+    connection = sqlite3.connect(":memory:")
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            "CREATE TABLE window_rows ("
+            "row_id INTEGER PRIMARY KEY, partition_key TEXT NOT NULL, "
+            "sort_key INTEGER NOT NULL, value INTEGER NOT NULL)"
+        )
+        cursor.executemany(
+            "INSERT INTO window_rows(row_id, partition_key, sort_key, value) VALUES (?, ?, ?, ?)",
+            [(index, row["partition"], row["order"], row["value"]) for index, row in enumerate(rows)],
+        )
+        if algorithm == "sql_window_row_number":
+            expression = "ROW_NUMBER() OVER (PARTITION BY partition_key ORDER BY sort_key, row_id)"
+        elif algorithm == "sql_window_rank":
+            expression = "RANK() OVER (PARTITION BY partition_key ORDER BY sort_key)"
+        elif algorithm == "sql_window_running_sum":
+            expression = (
+                "SUM(value) OVER (PARTITION BY partition_key ORDER BY sort_key, row_id "
+                "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)"
+            )
+        else:
+            raise ValueError(f"Unknown SQL window algorithm: {algorithm}")
+        query = (
+            "SELECT row_id, partition_key, sort_key, value, "
+            f"{expression} AS window_value FROM window_rows "
+            "ORDER BY partition_key, sort_key, row_id"
+        )
+        columns, result_rows, error = SQLEngine._execute_query(cursor, query)
+        if error:
+            raise ValueError(error)
+        materialized = [dict(zip(columns, row)) for row in result_rows]
+        frames: list[dict[str, Any]] = [{
+            "event": "initialize",
+            "message": "Execute the fixed window query after partitioning and ordering the visible rows.",
+            "rows": [],
+        }]
+        for index, row in enumerate(materialized, start=1):
+            frames.append({
+                "event": "window_row",
+                "message": (
+                    f"Partition {row['partition_key']} row {row['row_id']} receives "
+                    f"window value {row['window_value']}."
+                ),
+                "row": row,
+                "rows": materialized[:index],
+            })
+        return frames
+    finally:
+        connection.close()
+
+
 def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     base = _mapping(raw, "input_data")
     patch = _mapping(manipulation, "manipulation") if manipulation is not None else {}
@@ -1665,6 +1844,9 @@ def _validated_inputs(spec: _EngineSpec, raw: Any, manipulation: Any) -> tuple[d
             raise InvalidVisualizationInput("process ids must be unique and total burst must be at most 500.")
         values["processes"] = normalized
 
+    if spec.adapter == "sql_window":
+        values["rows"] = _validate_window_rows(values.get("rows"))
+
     if spec.algorithm == "binary_search" and values["array"] != sorted(values["array"]):
         raise InvalidVisualizationInput("binary_search requires a non-decreasing array.")
     if spec.algorithm == "two_sum" and values["array"] != sorted(values["array"]):
@@ -1767,6 +1949,8 @@ def _trace_for(spec: _EngineSpec, values: dict[str, Any]) -> dict[str, Any]:
 
             result = round_robin_frames(values["processes"], values["quantum"])
             trace = _frames_trace(spec, result["frames"])
+        elif spec.adapter == "sql_window":
+            trace = _frames_trace(spec, _sql_window_frames(spec.algorithm, values["rows"]))
         elif spec.adapter == "question_math":
             trace = _frames_trace(spec, _question_math_frames(spec.algorithm, values), version="question-math-v1")
         else:

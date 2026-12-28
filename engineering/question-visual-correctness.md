@@ -99,3 +99,26 @@ context; it does not invent an execution state or an answer.
 The workspace provides animated step transitions, a clickable trace timeline,
 replay, speed controls, and reduced-motion behavior. The full bank remains
 trust-gated: visual availability is not correctness or publication evidence.
+
+## Batch 35 evidence
+
+The verifier was re-run after the visual binding inference and deterministic
+engine registry were expanded. This is the current artifact summary:
+
+| result | count |
+|---|---:|
+| processed questions | 10,000 |
+| exact-count check | true |
+| question-bound runtime-verified traces | 4,547 |
+| conceptual explanatory models in review | 5,453 |
+| visual input mismatch | 0 |
+| visual pattern ungrounded | 0 |
+| visual experience IDs | 83 |
+| visible visual steps | 35,967 |
+
+The 35,967 steps exceed the requested 12,000 visual-state minimum across the
+10,000-question bank. They are not 12,000 separate engines and do not imply
+that conceptual models have runtime evidence. The runtime lane uses returned
+deterministic state; the conceptual lane remains clearly labeled and requires
+content review before publication. No question was promoted and release
+eligibility remains 0.

@@ -56,6 +56,36 @@ def test_cs_fundamentals_selects_the_specific_system_model():
     assert len({dbms["experience_id"], os_model["experience_id"], networking["experience_id"]}) == 3
 
 
+def test_legacy_aptitude_bucket_uses_visible_verbal_and_output_subjects():
+    verbal = build_question_visual_experience(
+        _candidate("aptitude", question="Choose the synonym of diligent.", payload={"topic": "Verbal General Practice"})
+    )
+    pseudo = build_question_visual_experience(
+        _candidate("aptitude", question="Output prediction: what is the return value of this loop code snippet?", payload={"topic": "Programming Logic"})
+    )
+
+    assert verbal["experience_id"] == "verbal.vocabulary_story"
+    assert pseudo["experience_id"] == "pseudocode.loop_story"
+    assert verbal["concept_ref"] == "verbal.vocabulary"
+    assert pseudo["concept_ref"] == "pseudocode.loops"
+
+
+def test_legacy_coding_and_dsa_tags_resolve_to_visible_subject_grammars():
+    sql = build_question_visual_experience(
+        _candidate("dsa", pattern="invariant", question="Write a SQL query to find the second highest salary from the Employee table.")
+    )
+    loop = build_question_visual_experience(
+        _candidate("dsa", pattern="invariant", question="Write a Python program to find the factorial of a number using a for loop.")
+    )
+    matrix = build_question_visual_experience(
+        _candidate("coding", pattern="problem decomposition", question="Rotate Image")
+    )
+
+    assert sql["experience_id"] == "sql.query_story"
+    assert loop["experience_id"] == "pseudocode.loop_story"
+    assert matrix["experience_id"] == "dsa.matrix_story"
+
+
 def test_existing_bound_engine_wins_over_conceptual_fallback():
     result = bind_question_visualization(
         _candidate(

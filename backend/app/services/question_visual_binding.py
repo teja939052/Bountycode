@@ -75,11 +75,14 @@ def _inferred_patterns(candidate: Mapping[str, Any], payload: Mapping[str, Any])
     add("dsa.prefix_sum", "prefix sum", "range sum", "subarray sum")
     add("dsa.kadane", "kadane", "maximum subarray")
     add("dsa.binary_search", "binary search", "lower bound", "search in sorted")
-    add("dsa.bit_manipulation", "bit manipulation", "bitwise", "set bit", "count bits", "xor")
-    add("dsa.bitwise_xor", "^", "xor")
+    add("dsa.bitwise_xor", "xor")
+    if "^" in text and "unit digit" not in text and "power" not in text:
+        add("dsa.bitwise_xor", "^")
+    add("dsa.bit_manipulation", "bit manipulation", "bitwise", "set bit", "count bits")
     add("dsa.power_of_two", "power of two", "power of 2")
     add("dsa.primality", "is prime", "prime number", "primality")
     add("dsa.number_palindrome", "palindrome", "same forwards and backwards", "same forward and backward")
+    add("aptitude.power_story", "unit digit", "last digit", "power")
     add("dsa.linear_search", "linear search", "return the index", "index of", "if absent")
     add("dsa.dp.coin_change", "coin change", "minimum coins")
     add("dsa.dp.knapsack", "knapsack", "0/1 knapsack", "0_1 knapsack")
@@ -97,9 +100,13 @@ def _inferred_patterns(candidate: Mapping[str, Any], payload: Mapping[str, Any])
     add("dsa.trees.bst_insert", "binary search tree", "bst")
     add("dsa.trees.heap_insert", "heap", "priority queue")
     add("dsa.trees.traversal", "tree traversal", "inorder", "preorder", "postorder")
+    add("dsa.trees.traversal", "invert binary tree", "validate binary search tree", "binary tree")
     add("dsa.trees.level_count", "perfect binary tree", "tree height", "tree depth")
     add("dsa.linked_list.reverse", "reverse linked list", "linked list reversal")
     add("dsa.greedy.intervals", "interval scheduling", "activity selection")
+    add("pseudocode.loops", "for loop", "while loop", "factorial")
+    add("pseudocode.output_story", "swap two numbers", "sum of digits", "even or odd")
+    add("sql.query_story", "sql query", "employee table", "second highest salary")
     add("aptitude.interest", "simple interest", "interest")
     add("aptitude.compound_interest", "compound interest")
     add("aptitude.percent_of", "% of", "percentage of", "percent of")
@@ -575,7 +582,13 @@ def bind_question_visualization(candidate: Mapping[str, Any]) -> dict[str, Any]:
     """Build and verify a trace bound to a candidate's visible inputs."""
 
     payload = candidate.get("payload") if isinstance(candidate.get("payload"), Mapping) else {}
-    patterns = _pattern_values(candidate, payload) + _inferred_patterns(candidate, payload)
+    # Visible high-signal semantics outrank stale imported tags. Explicit
+    # patterns remain the fallback when the prompt does not identify a safer
+    # concept.
+    inferred = _inferred_patterns(candidate, payload)
+    # Visible high-signal semantics outrank stale imported tags. Explicit
+    # patterns remain the fallback when the prompt is not specific enough.
+    patterns = inferred or _pattern_values(candidate, payload)
     seen: set[str] = set()
     reasons: list[str] = []
     for pattern in patterns:

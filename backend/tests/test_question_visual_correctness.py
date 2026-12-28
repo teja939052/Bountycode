@@ -85,6 +85,40 @@ def test_explicit_normalized_units_are_accepted_only_with_expanded_statement_val
     assert record["input_grounding"]["status"] == "question_bound_normalized_units"
 
 
+def test_ratio_part_is_derived_from_visible_total_and_ratio(monkeypatch):
+    binding = _binding({"first_ratio": 3, "second_ratio": 5, "value_per_part": 50})
+    binding["canonical_topic"] = "aptitude.ratio"
+    binding["input_source"] = "payload.visible_statement"
+    binding["request"]["pattern"] = "aptitude.ratio"
+    candidate = _candidate()
+    candidate["payload"]["question"] = "Divide 400 in the ratio 3:5. What is the larger share?"
+    candidate["payload"]["pattern"] = "aptitude.ratio"
+    monkeypatch.setattr(module, "bind_question_visualization", lambda _candidate: binding)
+    monkeypatch.setattr(module, "build_visualization", lambda _request: _engine_trace("aptitude.ratio"))
+
+    record = module.evaluate_visual(candidate)
+
+    assert record["status"] == "QUESTION_BOUND_VERIFIED"
+    assert record["input_grounding"]["grounded"] is True
+
+
+def test_tree_order_is_grounded_by_visible_question_when_example_input_omits_label(monkeypatch):
+    binding = _binding({"tree": {"value": 2, "left": {"value": 1}, "right": {"value": 3}}, "order": "inorder"})
+    binding["canonical_topic"] = "dsa.trees.traversal"
+    binding["input_source"] = "payload.examples[0].input"
+    binding["request"]["pattern"] = "dsa.trees.traversal"
+    candidate = _candidate()
+    candidate["payload"]["question"] = "Inorder traversal of a binary search tree"
+    candidate["payload"]["examples"] = [{"input": "root = [2,1,3]"}]
+    monkeypatch.setattr(module, "bind_question_visualization", lambda _candidate: binding)
+    monkeypatch.setattr(module, "build_visualization", lambda _request: _engine_trace("dsa.trees.traversal"))
+
+    record = module.evaluate_visual(candidate)
+
+    assert record["status"] == "QUESTION_BOUND_VERIFIED"
+    assert record["input_grounding"]["grounded"] is True
+
+
 def test_concept_only_visual_is_reviewable_but_not_runtime_verified(monkeypatch):
     binding = _binding(None)
     binding["status"] = "conceptual"
