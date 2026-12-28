@@ -204,7 +204,9 @@
       "parameters": {
         "starter_code": "public class Main {\n  static int add(int a, int b) {\n    // Return the sum.\n    return 0;\n  }\n\n  public static void main(String[] args) {\n    int total = add(4, 3);\n    System.out.println(total);\n  }\n}",
         "task": "Replace the placeholder return with a + b. Run the program and inspect the add frame, returned value, and caller's total.",
-        "repair_link": "java.methods.01.debug"
+        "repair_link": "java.methods.01.debug",
+        "independent_assessment_skill": "coding.functions",
+        "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
         "write_code",
@@ -281,7 +283,8 @@
           }
         ],
         "buggy_line": "add(5, 7);",
-        "repair_prompt": "The method returns 12, but the caller still prints 0. Store the returned value in answer before printing."
+        "repair_prompt": "The method returns 12, but the caller still prints 0. Store the returned value in answer before printing.",
+        "repair_link": "java.methods.01.construct"
       },
       "allowed_actions": [
         "step_forward",
