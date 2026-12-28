@@ -1,65 +1,164 @@
-import { useState } from "react";
-import { Cpu, ArrowLeftRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowLeftRight, Copy, RotateCcw } from "lucide-react";
 import { Card } from "@/components/design-system/Card";
 
-interface MemoryLayoutProps {
+type StackCell = { name: string; value: unknown; address: string; kind?: "primitive" | "reference"; type?: string; object_id?: string | null };
+type HeapCell = { id?: string; name: string; value?: unknown; fields?: Record<string, unknown>; address: string; referencedBy?: string[]; class?: string };
+type MemoryView = { stack?: StackCell[]; heap?: HeapCell[]; error?: string | null; last_action?: string | null };
+type MemoryLayoutProps = {
   skillId?: string;
-  stack: Array<{ name: string; value: string; address: string }>;
-  heap: Array<{ name: string; value: string; address: string; referencedBy?: string[] }>;
+  stack?: StackCell[];
+  heap?: HeapCell[];
+  simulationView?: MemoryView | null;
+  sessionId?: string;
+  onAction?: (action: string, payload?: Record<string, unknown>) => void | Promise<void>;
+  onComplete?: (correct: boolean) => void;
+};
+
+function objectId(object: HeapCell): string {
+  return object.id || object.address || object.name;
+}
+
+function isReference(variable: StackCell, heap: HeapCell[]): boolean {
+  return variable.kind === "reference"
+    || Boolean(variable.object_id)
+    || (typeof variable.value === "string" && variable.value.startsWith("ref → "))
+    || heap.some((object) => object.referencedBy?.includes(variable.name));
+}
+
+function bindLocalReference(stack: StackCell[], heap: HeapCell[], source: string, target: string) {
+  const sourceCell = stack.find((item) => item.name === source);
+  if (!sourceCell || !target.trim()) return { stack, heap };
+  const targetCell = stack.find((item) => item.name === target);
+  const nextValue = sourceCell.value;
+  const nextStack = targetCell
+    ? stack.map((item) => item.name === target ? { ...item, kind: "reference" as const, value: nextValue, object_id: sourceCell.object_id } : item)
+    : [...stack, { name: target, kind: "reference" as const, value: nextValue, object_id: sourceCell.object_id, address: `frame:${target}` }];
+  const nextHeap = heap.map((object) => {
+    const refs = new Set(object.referencedBy || []);
+    if (targetCell) refs.delete(target);
+    if (object.referencedBy?.includes(source)) refs.add(target);
+    return { ...object, referencedBy: [...refs] };
+  });
+  return { stack: nextStack, heap: nextHeap };
 }
 
 export default function MemoryLayout({
   skillId = "c.memory_layout",
   stack = [],
   heap = [],
+  simulationView,
+  sessionId,
+  onAction,
 }: MemoryLayoutProps) {
+  const [sourceName, setSourceName] = useState("");
+  const [aliasName, setAliasName] = useState("backup");
+  const [selectedObject, setSelectedObject] = useState("");
+  const [selectedField, setSelectedField] = useState("value");
+  const [replacementValue, setReplacementValue] = useState("");
+  const sourceKey = useMemo(() => JSON.stringify([stack, heap]), [stack, heap]);
+  const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[] }>({ key: sourceKey, stack, heap });
+  const visibleStack = simulationView?.stack ?? (localSnapshot.key === sourceKey ? localSnapshot.stack : stack);
+  const visibleHeap = simulationView?.heap ?? (localSnapshot.key === sourceKey ? localSnapshot.heap : heap);
+  const references = visibleStack.filter((item) => isReference(item, visibleHeap));
+  const source = references.find((item) => item.name === sourceName) || references[0];
+  const chosenObject = visibleHeap.find((item) => objectId(item) === selectedObject) || visibleHeap[0];
+  const serverOwned = Boolean(sessionId && onAction);
+  const canEdit = references.length > 0 && visibleHeap.length > 0;
+
+  function submitAction(action: string, payload: Record<string, unknown>, preview: () => { stack: StackCell[]; heap: HeapCell[] }) {
+    if (serverOwned && onAction) {
+      void onAction(action, payload);
+      return;
+    }
+    const next = preview();
+    setLocalSnapshot({ key: sourceKey, ...next });
+  }
+
   return (
-    <Card tone="programming" interactive={false} className="max-w-3xl mx-auto">
-      <div className="px-6 py-4 border-b border-border bg-surface-elevated">
-        <div className="flex items-center justify-between">
-          <h3 className="font-bold text-text-primary text-sm">Memory Layout</h3>
-          <span className="text-xs text-text-muted">Stack & Heap</span>
+    <Card tone="programming" interactive={false} className="mx-auto max-w-3xl">
+      <div className="border-b border-border bg-surface-elevated px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-text-primary">Java memory · stack and heap</h3>
+          <span className="text-xs text-text-muted">{serverOwned ? "Lesson runtime state" : "Local exploration · not saved"}</span>
         </div>
+        <p className="mt-1 text-xs text-text-secondary">Primitive assignment copies a value. Object assignment copies a reference; field mutation changes the shared heap object.</p>
       </div>
 
-      <div className="p-6 grid grid-cols-2 gap-6">
-        {/* Stack */}
-        <div className="flex flex-col h-64 border border-border rounded-lg p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-text-primary">Stack (LIFO)</span>
-            <span className="text-[10px] text-text-muted">{stack.length} frames</span>
+      <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6">
+        <section className="min-h-48 rounded-lg border border-border p-3" aria-label="Stack variables">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-bold text-text-primary">Stack</span>
+            <span className="text-[10px] text-text-muted">{visibleStack.length} variables</span>
           </div>
-          <div className="flex-1 overflow-y-auto border-t border-border/30 mt-1">
-            {stack.map((frame, idx) => (
-              <div key={idx} className="flex items-center justify-between py-1 px-2 text-xs font-mono border-b border-border/10 last:border-0">
-                <span className="text-text-secondary">{frame.address}</span>
-                <span className="text-text-primary">{frame.name}</span>
-                <span className="ml-2 text-text-primary">{frame.value}</span>
+          <div className="space-y-1 border-t border-border/30 pt-2">
+            {visibleStack.map((variable) => (
+              <div key={variable.name} className="grid grid-cols-[1fr_auto] gap-2 rounded-md bg-surface-base px-2 py-2 font-mono text-[11px]">
+                <span className="text-text-secondary">{variable.name} · {variable.type || (isReference(variable, visibleHeap) ? "reference" : "primitive")}</span>
+                <span className={isReference(variable, visibleHeap) ? "text-emerald-700" : "text-text-primary"}>{String(variable.value ?? "null")}</span>
+                <span className="col-span-2 text-[10px] text-text-muted">{variable.address}</span>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Heap */}
-        <div className="flex flex-col h-64 border border-border rounded-lg p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-bold text-xs text-text-primary">Heap (Dynamic)</span>
-            <span className="text-[10px] text-text-muted">{heap.length} objects</span>
+        <section className="min-h-48 rounded-lg border border-border p-3" aria-label="Heap objects">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-bold text-text-primary">Heap objects</span>
+            <span className="text-[10px] text-text-muted">{visibleHeap.length} objects</span>
           </div>
-          <div className="flex-1 overflow-y-auto border-t border-border/30 mt-1">
-            {heap.map((obj, idx) => (
-              <div key={idx} className="flex items-center justify-between py-1 px-2 text-xs font-mono border-b border-border/10 last:border-0">
-                <span className="text-text-secondary">{obj.address}</span>
-                <span className="text-text-primary">{obj.name}</span>
-                <span className="ml-2 text-text-primary">{obj.value}</span>
-                {obj.referencedBy && obj.referencedBy.length > 0 && (
-                  <span className="ml-1 text-[10px] text-emerald-500">{obj.referencedBy.join(",")}</span>
-                )}
+          <div className="space-y-1 border-t border-border/30 pt-2">
+            {visibleHeap.map((object) => (
+              <div key={objectId(object)} className="rounded-md bg-surface-base px-2 py-2 font-mono text-[11px]">
+                <div className="flex justify-between gap-2"><span className="font-semibold text-text-primary">{object.class || object.name}</span><span className="text-text-muted">{object.address}</span></div>
+                <pre className="mt-1 whitespace-pre-wrap text-text-secondary">{JSON.stringify(object.fields ?? object.value ?? null)}</pre>
+                <p className="mt-1 text-[10px] text-emerald-700">Referenced by: {object.referencedBy?.join(", ") || "none"}</p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
+
+      {canEdit && (
+        <section className="border-t border-border px-4 py-4 sm:px-6" aria-label="Java reference actions">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="text-xs text-text-secondary">Reference to act on
+              <select aria-label="Reference to act on" className="mt-1 w-full rounded-lg border border-border bg-white px-2 py-2 text-sm text-text-primary" value={source?.name || ""} onChange={(event) => setSourceName(event.target.value)}>
+                {references.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
+              </select>
+            </label>
+            <label className="text-xs text-text-secondary">Heap object
+              <select aria-label="Heap object" className="mt-1 w-full rounded-lg border border-border bg-white px-2 py-2 text-sm text-text-primary" value={objectId(chosenObject)} onChange={(event) => setSelectedObject(event.target.value)}>
+                {visibleHeap.map((item) => <option key={objectId(item)} value={objectId(item)}>{item.class || item.name} · {item.address}</option>)}
+              </select>
+            </label>
+            <label className="text-xs text-text-secondary">New reference variable
+              <input aria-label="New reference variable" className="mt-1 w-full rounded-lg border border-border px-2 py-2 text-sm text-text-primary" value={aliasName} onChange={(event) => setAliasName(event.target.value)} />
+            </label>
+            <label className="text-xs text-text-secondary">Field value
+              <input aria-label="Field value" className="mt-1 w-full rounded-lg border border-border px-2 py-2 text-sm text-text-primary" value={replacementValue} onChange={(event) => setReplacementValue(event.target.value)} placeholder="Enter a new field value" />
+            </label>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={!source || !aliasName.trim()} onClick={() => submitAction("alias_reference", { source: source?.name, target: aliasName.trim() }, () => bindLocalReference(visibleStack, visibleHeap, source?.name || "", aliasName.trim()))}>
+              <ArrowLeftRight size={13} /> Copy reference
+            </button>
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={!source} onClick={() => submitAction("reassign_reference", { variable: source?.name, object_id: objectId(chosenObject) }, () => ({ stack: visibleStack.map((item) => item.name === source?.name ? { ...item, object_id: objectId(chosenObject), value: `ref → ${chosenObject.address}` } : item), heap: visibleHeap.map((item) => ({ ...item, referencedBy: item === chosenObject ? [...new Set([...(item.referencedBy || []), source?.name || ""])] : (item.referencedBy || []).filter((name) => name !== source?.name) })) }))}>
+              Reassign reference
+            </button>
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={!chosenObject || !replacementValue} onClick={() => submitAction("mutate_object", { object_id: objectId(chosenObject), field: selectedField, value: replacementValue }, () => ({ stack: visibleStack, heap: visibleHeap.map((item) => item === chosenObject ? { ...item, fields: { ...(item.fields || { value: item.value }), [selectedField]: replacementValue }, value: selectedField === "value" ? replacementValue : item.value } : item) }))}>
+              Mutate shared object
+            </button>
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary" onClick={() => submitAction("reset", {}, () => ({ stack, heap }))}>
+              <RotateCcw size={13} /> Reset
+            </button>
+          </div>
+          {simulationView?.error && <p role="alert" className="mt-3 text-xs text-red-700">{simulationView.error}</p>}
+          <p role="status" className="mt-3 text-[10px] text-text-muted">
+            {serverOwned ? "Actions go through the saved lesson runtime; the displayed stack and heap update from its returned state." : "Try aliasing a reference or changing a field. This preview is local and does not save progress."}
+          </p>
+        </section>
+      )}
     </Card>
   );
 }
