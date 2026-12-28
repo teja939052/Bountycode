@@ -9,13 +9,15 @@ function canonicalLevel(value: unknown): number | null {
   if (typeof value === "string" && /^level_[0-5]$/.test(value)) return Number(value.slice(-1));
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 5 ? value : null;
 }
-function mapSkill(row: EvidenceRow): Skill {
-  const mastery = row.distinct_questions===0 ? null : canonicalLevel(row.mastery_level);
+export function mapSkill(row: EvidenceRow): Skill {
+  const hasValidEvidenceCount = Number.isInteger(row.distinct_questions) && row.distinct_questions >= 0;
+  const independentCount = hasValidEvidenceCount ? row.distinct_questions : 0;
+  const mastery = !hasValidEvidenceCount || independentCount === 0 ? null : canonicalLevel(row.mastery_level);
   return {
     id: row.skill_id, title: row.name, domain: row.domain, mastery,
-    independent_count: row.distinct_questions,
+    independent_count: independentCount,
     status: mastery === 5 ? "mastered" : "available",
-    reason: mastery === null ? "Canonical mastery not measured" : "Recorded canonical mastery",
+    reason: !hasValidEvidenceCount ? "Evidence count unavailable" : mastery === null ? "Canonical mastery not measured" : "Recorded canonical mastery",
   };
 }
 const fresh = { cache: "no-store" as const };
