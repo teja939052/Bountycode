@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "coding.variables.intro.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "coding.variables",
   "title": "Variables and Assignment",
   "estimated_minutes": 15,
@@ -17,19 +17,32 @@
       "parameters": {
         "question": "You copy a score into saved, then update score. Which question should we investigate?",
         "options": [
-          {"id": "copy", "text": "Does saved keep the earlier value or change with score?"},
-          {"id": "order", "text": "Does the order of the two assignments matter?"}
+          {
+            "id": "copy",
+            "text": "Does saved keep the earlier value or change with score?"
+          },
+          {
+            "id": "order",
+            "text": "Does the order of the two assignments matter?"
+          }
         ]
       },
-      "allowed_actions": ["select_option", "continue"],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
       "assessment_ref": null,
       "hints": [
         "Think of saved as a snapshot taken at one moment.",
         "The next visual lets you test both the value and the order."
       ],
-      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {"formative_only": true}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "discover",
@@ -184,31 +197,49 @@
           {
             "op": "assign",
             "variable": "a",
-            "expression": {"kind": "literal", "value": 4}
+            "expression": {
+              "kind": "literal",
+              "value": 4
+            }
           },
           {
             "op": "assign",
             "variable": "b",
-            "expression": {"kind": "variable", "name": "a"}
+            "expression": {
+              "kind": "variable",
+              "name": "a"
+            }
           },
           {
             "op": "assign",
             "variable": "a",
-            "expression": {"kind": "literal", "value": 7}
+            "expression": {
+              "kind": "literal",
+              "value": 7
+            }
           },
           {
             "op": "print",
-            "expression": {"kind": "variable", "name": "b"}
+            "expression": {
+              "kind": "variable",
+              "name": "b"
+            }
           }
         ]
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "b received a value when it was assigned; it is not an alias for a.",
         "The final print reads b, not the later value of a."
       ],
-      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -224,31 +255,49 @@
           {
             "op": "assign",
             "variable": "score",
-            "expression": {"kind": "literal", "value": 10}
+            "expression": {
+              "kind": "literal",
+              "value": 10
+            }
           },
           {
             "op": "assign",
             "variable": "saved",
-            "expression": {"kind": "variable", "name": "score"}
+            "expression": {
+              "kind": "variable",
+              "name": "score"
+            }
           },
           {
             "op": "assign",
             "variable": "score",
-            "expression": {"kind": "literal", "value": 18}
+            "expression": {
+              "kind": "literal",
+              "value": 18
+            }
           },
           {
             "op": "print",
-            "expression": {"kind": "variable", "name": "saved"}
+            "expression": {
+              "kind": "variable",
+              "name": "saved"
+            }
           }
         ]
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "Repair the misconception by tracing the value copied into saved before score changes.",
         "The final print reads saved, so it should still be 10."
       ],
-      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -258,18 +307,23 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Transfer assignment to a small billing example by storing a subtotal, changing a discount and explaining which value stays unchanged.",
+      "objective": "Run the billing example, change subtotal again, and explain why saved_subtotal keeps its earlier value.",
       "parameters": {
-        "language": "pseudocode",
-        "starter_code": "subtotal = 800\ndiscounted = subtotal\n# change subtotal, then print both values\n",
+        "language": "python",
+        "starter_code": "subtotal = 800\nsaved_subtotal = subtotal\nsubtotal = 650\nprint(subtotal)\nprint(saved_subtotal)\n",
         "test_cases": []
       },
-      "allowed_actions": ["write_code", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
       "assessment_ref": null,
       "hints": [
-        "Treat the assignment as a value copy, then state why discounted does not change by itself."
+        "Assignment copies the current value; change subtotal and compare both printed values."
       ],
-      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -283,15 +337,30 @@
       "parameters": {
         "question": "x = 3; y = x; x = 10. What does y contain?",
         "options": [
-          {"id": "a", "text": "3"},
-          {"id": "b", "text": "10"},
-          {"id": "c", "text": "It depends on the print order"}
+          {
+            "id": "a",
+            "text": "3"
+          },
+          {
+            "id": "b",
+            "text": "10"
+          },
+          {
+            "id": "c",
+            "text": "It depends on the print order"
+          }
         ]
       },
-      "allowed_actions": ["select_option"],
+      "allowed_actions": [
+        "select_option"
+      ],
       "assessment_ref": null,
-      "hints": ["Assignment copies the current value; it does not create a live link."],
-      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "hints": [
+        "Assignment copies the current value; it does not create a live link."
+      ],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
