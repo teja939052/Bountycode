@@ -705,6 +705,97 @@ async def get_daily_plan(
     return serialize_daily_plan(plan)
 
 
+_NEXT_ACTION_PHASES = {
+    "lesson": "learn",
+    "learning": "learn",
+    "practice": "practice",
+    "challenge": "practice",
+    "project": "practice",
+    "repair": "repair",
+    "assessment": "prove",
+    "independent_assessment": "prove",
+    "review": "revise",
+    "revision": "revise",
+}
+
+
+def serialize_next_action_contract(
+    task: Optional[DailyTask],
+    *,
+    source: str = "daily_planner",
+    empty_reason: str = "no_action",
+) -> dict:
+    """Project a planned task into the single student next-action contract.
+
+    The daily planner remains the only selector.  This is a view-model adapter,
+    not a second scheduler or persistence path.  ``phase`` deliberately uses
+    the five journey verbs consumed by clients: learn, practice, repair, prove,
+    and revise.
+    """
+    if task is None:
+        return {
+            "contract_version": "next-action-v1",
+            "available": False,
+            "phase": None,
+            "kind": None,
+            "id": None,
+            "content_id": None,
+            "content_version": None,
+            "skill_id": None,
+            "domain": None,
+            "title": None,
+            "to": None,
+            "estimated_minutes": 0,
+            "status": "no_action",
+            "reason": [empty_reason],
+            "source": source,
+            "server_authoritative": True,
+        }
+
+    kind = (task.type or "").strip().lower()
+    phase = _NEXT_ACTION_PHASES.get(kind)
+    if phase is None:
+        # A new planner kind must not silently become a learner-facing action.
+        return {
+            "contract_version": "next-action-v1",
+            "available": False,
+            "phase": None,
+            "kind": kind or None,
+            "id": task.id,
+            "content_id": task.content_id or None,
+            "content_version": task.content_version or None,
+            "skill_id": task.skill_id,
+            "domain": task.domain or None,
+            "title": task.title,
+            "to": task.to,
+            "estimated_minutes": task.estimated_minutes,
+            "status": "blocked",
+            "reason": ["unsupported_planner_action", kind or "missing_kind"],
+            "source": source,
+            "server_authoritative": True,
+        }
+
+    reasons = [part for part in (task.reason or "").split("; ") if part]
+    return {
+        "contract_version": "next-action-v1",
+        "available": True,
+        "phase": phase,
+        "kind": kind,
+        "id": task.id,
+        "content_id": task.content_id or None,
+        "content_version": task.content_version or None,
+        "skill_id": task.skill_id,
+        "domain": task.domain or None,
+        "title": task.title,
+        "to": task.to,
+        "estimated_minutes": task.estimated_minutes,
+        "status": task.status,
+        "reason": reasons,
+        "source": source,
+        "server_authoritative": True,
+    }
+
+
 def serialize_daily_plan(plan: DailyPlan) -> dict:
     """One response contract for Today and Week, with honest empty states."""
     if plan.study_budget_minutes == 0:
@@ -750,6 +841,10 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "guidance": plan.guidance,
         "tasks": [asdict(t) for t in plan.tasks],
         "next_action": asdict(plan.next_action) if plan.next_action else None,
+        "next_action_contract": serialize_next_action_contract(
+            plan.next_action,
+            empty_reason=status,
+        ),
         "excluded": plan.excluded,
     }
 
@@ -763,7 +858,7 @@ async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
             snapshot={**snapshot, "forecast_excluded": frozenset(forecast_excluded)})
         view = serialize_daily_plan(plan)
         view["forecast_only"] = offset > 0
-        if offset > 0 and view["status"] == "no_eligible_activity" and forecast_excluded:
+        if offset > 0 and view["status"] in {"no_eligible_activity", "no_released_content"} and forecast_excluded:
             view["status"] = "awaiting_progress"
         days.append(view)
         # Forecast reservations are NOT completions and cannot unlock prerequisites.

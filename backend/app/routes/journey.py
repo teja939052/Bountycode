@@ -46,6 +46,7 @@ async def get_journey_state(user=Depends(get_current_user)):
         "skills": skills,
         "readiness": readiness,
         "next_action": next_action,
+        "next_action_contract": today.get("next_action_contract"),
         "total_skills": len(skills),
         "mastered_skills": sum(1 for s in skills if s.get("mastery_probability", 0) >= 0.80),
         "assessed_skills": sum(1 for s in skills if s.get("status") != "insufficient_evidence"),
@@ -104,19 +105,35 @@ async def get_roadmap(company: Optional[str] = None, user=Depends(get_current_us
 
 @router.get("/next-action")
 async def get_next_action(
-    target_skill_id: str,
+    target_skill_id: Optional[str] = None,
     time_budget_minutes: float = 30.0,
     user=Depends(get_current_user),
 ):
-    """Get the canonical next action for a target skill.
+    """Get the canonical next action for the student journey.
 
-    Uses BKT + prerequisite graph + BALMA action ranking.
+    With no target skill, this returns the same planner-owned contract used by
+    ``/state`` and ``/study/today``.  The target-skill form remains compatible
+    with the older BKT/prerequisite response and adds that same contract as a
+    projection, so callers have one stable action shape.
     """
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    result = await select_next_action(
-        str(uid), target_skill_id, time_budget_minutes
-    )
-    return result
+    today = await get_daily_plan(str(uid))
+    contract = today.get("next_action_contract")
+    if not target_skill_id:
+        return {
+            "success": True,
+            "user_id": str(uid),
+            "next_action": contract,
+            "source": "daily_planner",
+            "date": today.get("date"),
+        }
+
+    result = await select_next_action(str(uid), target_skill_id, time_budget_minutes)
+    return {
+        **result,
+        "next_action_contract": contract,
+        "contract_source": "daily_planner",
+    }
