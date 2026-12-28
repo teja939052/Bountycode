@@ -82,7 +82,7 @@ These counts describe this audit artifact only. They do not promote any
 question and do not imply that conceptual models have runtime evidence.
 
 The binding layer itself returned an available visual experience for all
-10,000 materialized questions, spanning 39 deterministic runtime/concept
+10,000 materialized questions, spanning 49 deterministic runtime/concept
 experience IDs. The strict verifier still distinguishes 4,421 question-bound
 runtime traces from conceptual teaching scenes and review blockers.
 
