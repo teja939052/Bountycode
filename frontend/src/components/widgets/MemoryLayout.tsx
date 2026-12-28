@@ -4,7 +4,7 @@ import { Card } from "@/components/design-system/Card";
 
 type StackCell = { name: string; value: unknown; address: string; kind?: "primitive" | "reference"; type?: string; object_id?: string | null };
 type HeapCell = { id?: string; name: string; value?: unknown; fields?: Record<string, unknown>; address: string; referencedBy?: string[]; class?: string };
-type MemoryView = { stack?: StackCell[]; heap?: HeapCell[]; error?: string | null; last_action?: string | null };
+type MemoryView = { stack?: StackCell[]; heap?: HeapCell[]; error?: string | null; last_action?: string | null; can_complete?: boolean; completed?: boolean };
 type MemoryLayoutProps = {
   skillId?: string;
   stack?: StackCell[];
@@ -94,7 +94,7 @@ export default function MemoryLayout({
   const initialStack = stack.length ? stack : normalizedStack;
   const initialHeap = heap.length ? heap : normalizedObjects;
   const sourceKey = useMemo(() => JSON.stringify([initialStack, initialHeap]), [initialStack, initialHeap]);
-  const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[] }>({ key: sourceKey, stack: initialStack, heap: initialHeap });
+  const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[]; canComplete: boolean; completed: boolean }>({ key: sourceKey, stack: initialStack, heap: initialHeap, canComplete: false, completed: false });
   const visibleStack = simulationView?.stack ?? (localSnapshot.key === sourceKey ? localSnapshot.stack : initialStack);
   const visibleHeap = simulationView?.heap ?? (localSnapshot.key === sourceKey ? localSnapshot.heap : initialHeap);
   const references = visibleStack.filter((item) => isReference(item, visibleHeap));
@@ -102,6 +102,8 @@ export default function MemoryLayout({
   const chosenObject = visibleHeap.find((item) => objectId(item) === selectedObject) || visibleHeap[0];
   const serverOwned = Boolean(sessionId && onAction);
   const canEdit = references.length > 0 && visibleHeap.length > 0;
+  const localCanComplete = localSnapshot.key === sourceKey && localSnapshot.canComplete;
+  const complete = simulationView?.completed === true || (!serverOwned && localSnapshot.key === sourceKey && localSnapshot.completed);
 
   function submitAction(action: string, payload: Record<string, unknown>, preview: () => { stack: StackCell[]; heap: HeapCell[] }) {
     if (serverOwned && onAction) {
@@ -109,7 +111,12 @@ export default function MemoryLayout({
       return;
     }
     const next = preview();
-    setLocalSnapshot({ key: sourceKey, ...next });
+    setLocalSnapshot({
+      key: sourceKey,
+      ...next,
+      canComplete: action === "reset" || action === "complete" ? false : true,
+      completed: action === "complete",
+    });
   }
 
   return (
@@ -189,13 +196,18 @@ export default function MemoryLayout({
             <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={!chosenObject || !replacementValue} onClick={() => submitAction("mutate_object", { object_id: objectId(chosenObject), field: selectedField, value: replacementValue }, () => ({ stack: visibleStack, heap: visibleHeap.map((item) => item === chosenObject ? { ...item, fields: { ...(item.fields || { value: item.value }), [selectedField]: replacementValue }, value: selectedField === "value" ? replacementValue : item.value } : item) }))}>
               Mutate shared object
             </button>
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={serverOwned ? simulationView?.can_complete !== true : !localCanComplete} onClick={() => submitAction("complete", {}, () => ({ stack: visibleStack, heap: visibleHeap }))}>
+              Complete exploration
+            </button>
             <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary" onClick={() => submitAction("reset", {}, () => ({ stack: initialStack, heap: initialHeap }))}>
               <RotateCcw size={13} /> Reset
             </button>
           </div>
           {simulationView?.error && <p role="alert" className="mt-3 text-xs text-red-700">{simulationView.error}</p>}
           <p role="status" className="mt-3 text-[10px] text-text-muted">
-            {serverOwned ? "Actions go through the saved lesson runtime; the displayed stack and heap update from its returned state." : "Try aliasing a reference or changing a field. This preview is local and does not save progress."}
+            {complete
+              ? serverOwned ? "Exploration complete in the lesson runtime. Continue to the next beat." : "Local exploration complete. This preview does not save progress."
+              : serverOwned ? "Actions go through the saved lesson runtime; Complete becomes available after a state change." : "Try aliasing a reference or changing a field. Complete is local; progress is not saved."}
           </p>
         </section>
       )}
