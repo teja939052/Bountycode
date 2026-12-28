@@ -1,4 +1,5 @@
 """Authenticated public question catalog. Grading keys stay server-side."""
+import random
 from typing import Optional
 from pydantic import BaseModel, Field
 from app.services import released_practice, released_assessment
@@ -14,12 +15,154 @@ from app.services.question_visual_binding import bind_question_visualization
 router = APIRouter(prefix="/api/v1/questions", tags=["questions"])
 
 
+_VISUAL_PROVENANCE_KEYS = (
+    "engine",
+    "engine_version",
+    "source",
+    "trace_kind",
+    "execution_verified",
+    "runtime_state_inferred",
+    "answer_key_included",
+    "private_tests_included",
+)
+_VISUAL_SECRET_MARKERS = (
+    "answer",
+    "correct",
+    "expected",
+    "solution",
+    "hidden",
+    "private",
+)
+
+
+def _resolved(value):
+    """Make direct route-function calls behave like FastAPI-resolved values."""
+    return getattr(value, "default", value)
+
+
+def _catalog_state(count: int) -> dict:
+    """Describe the live release catalog without implying source-bank state."""
+    empty = count == 0
+    return {
+        "authority": "question_store.postgresql_release",
+        "trust_status": "TRUSTED",
+        "serving_status": "PUBLISHED",
+        "status": "empty" if empty else "ready",
+        "total": count,
+        "message": (
+            "No trusted published questions are available."
+            if empty else "Trusted published questions only."
+        ),
+    }
+
+
+def _visual_candidate(question: dict) -> dict:
+    """Build a visual candidate only from the already-safe student DTO."""
+    return {
+        "domain": question.get("domain") or question.get("topic") or "",
+        "pattern": question.get("pattern"),
+        "canonical_skill_id": question.get("skill_id") or question.get("canonical_skill_id"),
+        "mapping": question.get("mapping") if isinstance(question.get("mapping"), dict) else {},
+        "payload": question,
+    }
+
+
+def _safe_visual_provenance(visual: dict) -> dict:
+    """Allow only scalar provenance facts; never pass engine payloads through."""
+    raw = visual.get("provenance") if isinstance(visual.get("provenance"), dict) else {}
+    result = {
+        key: raw[key]
+        for key in _VISUAL_PROVENANCE_KEYS
+        if key in raw and isinstance(raw[key], (str, bool, int, float))
+    }
+    for key in ("experience_id", "lesson", "concept_ref", "visualization_kind", "mode"):
+        value = visual.get(key)
+        if isinstance(value, str) and value.strip():
+            result[key] = value
+    return result
+
+
+def _safe_visual_summary(question: dict) -> dict:
+    """Return a LeetCode-style visual contract without trace inputs or frames."""
+    visual = bind_question_visualization(_visual_candidate(question))
+    return {
+        "available": visual.get("available") is True,
+        "status": visual.get("status", "unavailable"),
+        "pattern": visual.get("canonical_topic") or visual.get("pattern"),
+        "experience_id": visual.get("experience_id"),
+        "kind": visual.get("visualization_kind") or visual.get("trace_kind"),
+        "step_count": visual.get("step_count") if isinstance(visual.get("step_count"), int) else None,
+        "provenance": _safe_visual_provenance(visual),
+    }
+
+
+def _redact_visualization(value):
+    """Defensively remove answer/test-bearing keys at the student boundary."""
+    if isinstance(value, list):
+        return [_redact_visualization(item) for item in value]
+    if not isinstance(value, dict):
+        return value
+    result = {}
+    for raw_key, raw_value in value.items():
+        key = str(raw_key)
+        normalized = key.casefold().replace("_", "").replace("-", "")
+        if any(marker in normalized for marker in _VISUAL_SECRET_MARKERS):
+            continue
+        result[key] = _redact_visualization(raw_value)
+    return result
+
+
+def _student_question(question: dict) -> dict:
+    """Add safe student affordances to the question-store public projection."""
+    # ``question_store`` already returns its explicit public allowlist.  Keep a
+    # second, cheap boundary guard here so a future store DTO cannot accidentally
+    # turn this student route into a hidden-answer or private-test read path.
+    result = _redact_visualization(dict(question))
+    result["visualization"] = _safe_visual_summary(result)
+    result["release"] = {
+        "authority": "question_store.postgresql_release",
+        "trust_status": "TRUSTED",
+        "serving_status": "PUBLISHED",
+    }
+    return result
+
+
+def _workspace_capabilities(question: dict, visual: dict) -> dict:
+    question_type = str(question.get("type", "")).lower()
+    is_code = question_type == "coding"
+    return {
+        "answer_mode": question.get("format", "unknown"),
+        "visual": {
+            "available": visual.get("available") is True,
+            "playback": bool(visual.get("request")) or visual.get("mode") in {"manual", "autoplay"},
+            "input_manipulation": bool(visual.get("request", {}).get("input_data"))
+            if isinstance(visual.get("request"), dict) else False,
+        },
+        "compiler": {
+            "available": is_code,
+            "languages": [question["language"]] if isinstance(question.get("language"), str) else [],
+            "run": is_code,
+            "submit": is_code,
+        },
+        "hints": {
+            "available": bool(question.get("hint_count", 0)),
+            "count": question.get("hint_count", 0),
+            "requires_authorized_practice_session": True,
+        },
+        "diagnosis": True,
+        "repair": True,
+        "independent_retest": True,
+        "revision": True,
+    }
+
+
 @router.get("/browse")
 async def browse_questions(
     user=Depends(get_current_user),
     topic: Optional[str] = Query(None),
     difficulty: Optional[str] = Query(None),
     company: Optional[str] = Query(None),
+    language: Optional[str] = Query(None),
     type: Optional[str] = Query(None),
     format: Optional[str] = Query(None),
     pattern: Optional[str] = Query(None),
@@ -27,12 +170,70 @@ async def browse_questions(
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
+    topic, difficulty, company, language = map(
+        _resolved, (topic, difficulty, company, language)
+    )
+    type, format, pattern, skill_id = map(
+        _resolved, (type, format, pattern, skill_id)
+    )
+    page, limit = _resolved(page), _resolved(limit)
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
-                              "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
-    questions = await question_store.find(query)
+                              "company": company, "language": language, "type": type,
+                              "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
+    questions = [_student_question(item) for item in await question_store.find(query)]
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
-            "page": page, "pages": (total+limit-1)//limit}
+            "page": page, "pages": (total+limit-1)//limit,
+            "catalog": _catalog_state(total)}
+
+
+@router.get("/random")
+async def random_question(
+    user=Depends(get_current_user),
+    topic: Optional[str] = Query(None),
+    difficulty: Optional[str] = Query(None),
+    company: Optional[str] = Query(None),
+    language: Optional[str] = Query(None),
+    type: Optional[str] = Query(None),
+    exclude_solved: bool = Query(False),
+    session=Depends(get_session),
+):
+    """Choose one question from the live trusted catalog, never from a bank file."""
+    topic, difficulty, company, language, type = map(
+        _resolved, (topic, difficulty, company, language, type)
+    )
+    exclude_solved = _resolved(exclude_solved)
+    query = {k: v for k, v in {
+        "topic": topic,
+        "difficulty": difficulty,
+        "company": company,
+        "language": language,
+        "type": type,
+    }.items() if v is not None}
+    questions = await question_store.find(query, session=session)
+
+    if exclude_solved and questions:
+        from app.repositories.assessments import SolvedProblemRepository
+
+        solved = await SolvedProblemRepository(session).get_solved_problem_ids(
+            UUID(str(user["id"])), [item["id"] for item in questions]
+        )
+        questions = [item for item in questions if item["id"] not in solved]
+
+    if not questions:
+        return {
+            "question": None,
+            "catalog": _catalog_state(0),
+            "empty_reason": (
+                "No trusted published questions match the selected filters."
+            ),
+            "filters": query,
+        }
+    return {
+        "question": _student_question(random.choice(questions)),
+        "catalog": _catalog_state(len(questions)),
+        "filters": query,
+    }
 
 
 class PracticeStart(BaseModel):
@@ -154,6 +355,7 @@ async def get_question_filters(user=Depends(get_current_user)):
             "topics": sorted({q["topic"] for q in items}),
             "difficulties": sorted({q["difficulty"] for q in items}),
             "types": sorted({q["type"] for q in items}),
+            "languages": sorted({q["language"] for q in items if isinstance(q.get("language"), str)}),
             "skills": sorted({q["skill_id"] for q in items if q.get("format") == "single" and q.get("skill_id")})}
 
 
@@ -168,19 +370,15 @@ async def get_question_workspace(question_id: str, user=Depends(get_current_user
     question = await question_store.get_student_question(question_id)
     if question is None:
         raise HTTPException(404, "Question not available")
-    candidate = {
-        "domain": question.get("domain") or question.get("topic") or "",
-        "pattern": question.get("pattern"),
-        "canonical_skill_id": question.get("skill_id") or question.get("canonical_skill_id"),
-        "mapping": question.get("mapping") if isinstance(question.get("mapping"), dict) else {},
-        "payload": question,
-    }
-    visual = bind_question_visualization(candidate)
+    visual = bind_question_visualization(_visual_candidate(question))
+    safe_question = _student_question(question)
     return {
-        "question": question,
-        "visualization": visual,
+        "question": safe_question,
+        "visualization": _redact_visualization(visual),
         "workspace": {
             "version": "question-workspace-v1",
+            "catalog": _catalog_state(1),
+            "capabilities": _workspace_capabilities(question, visual),
             "hints": {"available_via": "authorized_practice_session", "answer_disclosure": "restricted"},
             "compiler": {"available": str(question.get("type", "")).lower() == "coding"},
             "independent_assessment": {
@@ -276,7 +474,7 @@ async def get_question_detail(question_id: str, user=Depends(get_current_user)):
     q = await question_store.get_student_question(question_id)
     if q is None:
         raise HTTPException(404, "Question not available")
-    return q
+    return _student_question(q)
 
 
 @router.get("/{question_id}/solution")
