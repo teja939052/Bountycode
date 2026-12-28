@@ -66,18 +66,24 @@ def _public_step(step: Any) -> dict[str, Any]:
 
     if not isinstance(step, dict):
         return {}
+
+    def redact(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {
+                str(child_key): redact(child_value)
+                for child_key, child_value in value.items()
+                if str(child_key).lower() not in _SECRET_KEYS
+            }
+        if isinstance(value, list):
+            return [redact(item) for item in value]
+        return deepcopy(value)
+
     result: dict[str, Any] = {}
     for key, value in step.items():
         normalized = str(key).lower()
         if normalized in _SECRET_KEYS or key not in _SAFE_STEP_KEYS:
             continue
-        if isinstance(value, dict):
-            value = {
-                child_key: child_value
-                for child_key, child_value in value.items()
-                if str(child_key).lower() not in _SECRET_KEYS
-            }
-        result[key] = deepcopy(value)
+        result[key] = redact(value)
     return result
 
 
@@ -85,7 +91,7 @@ def _kind_for(trace: dict[str, Any]) -> TraceEvidenceKind:
     if trace.get("execution_verified") is True:
         return "runtime_verified"
     source = str(trace.get("source", ""))
-    if source == "static_ast":
+    if source in {"static_ast", "static_lexical"} or trace.get("trace_kind") in {"static", "static_ast"}:
         return "static_ast"
     if trace.get("trace_kind") in {"illustrative", "simulated"} or source in {"ai_trace", "simulated"}:
         return "illustrative"

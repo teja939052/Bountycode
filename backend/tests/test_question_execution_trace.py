@@ -66,6 +66,34 @@ async def test_non_python_ai_trace_is_explicitly_illustrative(monkeypatch):
     assert "secret-looking output" not in result.model_dump_json()
 
 
+def test_non_python_static_landmarks_are_not_presented_as_runtime():
+    raw = trace_service.inspect_source("int main() { return 0; }", "cpp")
+    result = trace_service._project_trace(
+        question_id="q-trace-1",
+        question=_question(language="cpp"),
+        language="cpp",
+        trace=raw,
+    )
+
+    assert raw["source"] == "static_lexical"
+    assert result.evidence_kind == "static_ast"
+    assert result.execution_verified is False
+
+
+def test_public_step_redacts_nested_answer_channels():
+    projected = trace_service._public_step({
+        "step": 1,
+        "variables": {"safe": 1, "nested": {"expected_output": "secret", "visible": 2}},
+        "data_structures": [{"result": 3, "solution": "secret"}],
+    })
+
+    assert projected == {
+        "step": 1,
+        "variables": {"safe": 1, "nested": {"visible": 2}},
+        "data_structures": [{"result": 3}],
+    }
+
+
 @pytest.mark.asyncio
 async def test_unreleased_question_is_not_used_as_trace_oracle(monkeypatch):
     async def missing(*args, **kwargs):

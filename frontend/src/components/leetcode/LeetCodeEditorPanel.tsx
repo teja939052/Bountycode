@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle, Bot, Sparkles } from "lucide-react";
+import { Activity, Bug, CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle, Bot } from "lucide-react";
 import api from "../../services/api";
 import { browserCompilerEnabled, runBrowserCode, runBrowserTests, isStandaloneProgram } from "../../services/browserCompiler";
 import { parseFunctionContract, supportsFunctionContract } from "../../services/browserFunctionHarness";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { Mentor } from "../../design-system/Mentor";
+import { normalizeTrace } from "../../utils/tracePresentation.mjs";
+import { questionIntelligenceApi, type CompilerEvidenceResponse } from "../../services/api/questionIntelligence";
 
 const LANGUAGES = [
   { id: "python", label: "Python" },
@@ -65,7 +67,7 @@ function formatMemory(bytes: number | null | undefined) {
 
 function summarizeVerdict(result: any) {
   if (!result) return { label: "Ready", tone: "text-brand-muted", detail: "Run samples or submit your solution" };
-  if (result.source === "browser-practice") return {label: result.all_passed ? "Samples passed" : result.success ? "Local run finished" : "Local practice failed", tone: result.success ? "text-emerald-600" : "text-brand-coral", detail:"Practice only — submit for verified grading"};
+  if (result.surface === "practice" || result.source === "browser-practice") return {label: result.all_passed ? "Samples passed" : result.success ? "Practice run finished" : "Practice run failed", tone: result.success ? "text-emerald-600" : "text-brand-coral", detail:"Practice only — submit for server grading"};
   if (result.solved || result.all_passed) {
     return { label: "Accepted", tone: "text-emerald-600", detail: result.summary || "All checks passed" };
   }
@@ -76,6 +78,62 @@ function summarizeVerdict(result: any) {
     return { label: "Error", tone: "text-brand-coral", detail: result.error || result.stderr || "Execution failed" };
   }
   return { label: "Done", tone: "text-brand-secondary", detail: result.summary || "" };
+}
+
+type WorkspaceMode = "sample" | "input" | "result" | "evidence" | "submissions";
+
+type TraceEvidence = {
+  runtime?: CompilerEvidenceResponse;
+  staticAnalysis?: CompilerEvidenceResponse;
+  runtimeError?: string;
+  staticError?: string;
+};
+
+function evidenceLabel(kind: string | undefined) {
+  switch (kind) {
+    case "recorded": return "Recorded runtime";
+    case "observed": return "Browser observation · practice only";
+    case "static": return "Static source landmarks";
+    case "illustrative": return "Illustrative only · not measured";
+    case "queued": return "Queued · awaiting worker";
+    default: return "Unavailable";
+  }
+}
+
+function failureSignal(result: any, fallback = "No diagnostic returned") {
+  const declared = typeof result?.error_type === "string" ? result.error_type : "";
+  if (declared) return declared.replace(/[_.-]+/g, " ");
+  const raw = [result?.compile_error, result?.stderr, result?.error, fallback].filter(Boolean).join(" ").toLowerCase();
+  if (raw.includes("timeout") || raw.includes("timed out")) return "Timeout";
+  if (result?.compile_error || /syntax|compile|compiler/.test(raw)) return "Compile or syntax error";
+  if (result?.results?.some((row: any) => !row.passed)) return "Output mismatch";
+  if (result?.stderr || result?.error) return "Runtime error";
+  return "Execution failed";
+}
+
+function asCompilerEvidence(trace: {
+  evidence_kind: "runtime_verified" | "static_ast" | "illustrative" | "unavailable";
+  source: string;
+  execution_verified: boolean;
+  steps: Array<Record<string, unknown>>;
+  message?: string | null;
+  error_code?: string | null;
+}): CompilerEvidenceResponse {
+  const source = trace.evidence_kind === "runtime_verified"
+    ? "runtime_trace"
+    : trace.evidence_kind === "static_ast"
+      ? "static_ast"
+      : trace.evidence_kind === "illustrative"
+        ? "ai_trace"
+        : "unavailable";
+  return {
+    success: trace.evidence_kind !== "unavailable",
+    source,
+    execution_verified: trace.execution_verified,
+    trace_kind: trace.evidence_kind,
+    steps: trace.steps,
+    error: trace.evidence_kind === "unavailable" ? trace.message || trace.error_code || "Trace unavailable" : undefined,
+  };
 }
 
 type Props = {
@@ -94,7 +152,11 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string>("");
-  const [mode, setMode] = useState<"sample" | "result" | "submissions">("sample");
+  const [customInput, setCustomInput] = useState("");
+  const [mode, setMode] = useState<WorkspaceMode>("sample");
+  const [traceEvidence, setTraceEvidence] = useState<TraceEvidence | null>(null);
+  const [traceLoading, setTraceLoading] = useState(false);
+  const [traceError, setTraceError] = useState("");
   const [captainMessage, setCaptainMessage] = useState<string>("");
   const [captainLoading, setCaptainLoading] = useState(false);
   const [captainMood, setCaptainMood] = useState<"welcome" | "briefing" | "proud" | "encouraging" | "serious" | "celebrating">("encouraging");
@@ -121,8 +183,11 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     setCode(cached || DEFAULT_CODE[nextLanguage] || DEFAULT_CODE.python);
     setResult(null);
     setError("");
+    setCustomInput(samples[0]?.input || "");
+    setTraceEvidence(null);
+    setTraceError("");
     setMode("sample");
-  }, [problemId, problem]);
+  }, [problemId, problem, samples]);
 
   useEffect(() => {
     saveCachedCode(problemId, language, code);
@@ -133,6 +198,8 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     setCode(loadCachedCode(problemId, language) || fallback);
     setResult(null);
     setError("");
+    setTraceEvidence(null);
+    setTraceError("");
   };
 
   const handleCopy = async () => {
@@ -153,11 +220,11 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
           test_cases: samples.map((s) => ({ input: s.input, expected: s.expected })),
           timeout: 10,
         });
-        setResult({ kind: "samples", ...data });
+        setResult({ kind: "samples", surface: "practice", ...data });
         setMode("result");
       } else {
         const data: any = local ? await runBrowserCode(language, code) : await api.executeCompilerCode({ code, language, stdin: "", timeout: 10 });
-        setResult({ kind: "run", ...data });
+        setResult({ kind: "run", surface: "practice", ...data });
         setMode("result");
       }
     } catch (err: any) {
@@ -168,12 +235,50 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     }
   }, [code, language, samples, problem]);
 
+  const runCustomInput = useCallback(async () => {
+    setRunning(true);
+    setError("");
+    try {
+      const local = browserCompilerEnabled(language) && isStandaloneProgram(language, code);
+      const data: any = local
+        ? await runBrowserCode(language, code, customInput)
+        : await questionIntelligenceApi.runPractice({ code, language, stdin: customInput, timeout: 10 });
+      setResult({ kind: "custom", surface: "practice", ...data });
+      setMode("result");
+    } catch (err: any) {
+      setError(err?.message || "Failed to run custom input");
+      setMode("result");
+    } finally {
+      setRunning(false);
+    }
+  }, [code, customInput, language]);
+
+  const inspectCode = useCallback(async () => {
+    setTraceLoading(true);
+    setTraceError("");
+    setTraceEvidence(null);
+    setMode("evidence");
+
+    const [runtime, staticAnalysis] = await Promise.allSettled([
+      questionIntelligenceApi.traceQuestionCode(problemId, { code, language, stdin: customInput }).then(asCompilerEvidence),
+      questionIntelligenceApi.analyzeSource({ code, language }),
+    ]);
+    const next: TraceEvidence = {};
+    if (runtime.status === "fulfilled") next.runtime = runtime.value;
+    else next.runtimeError = runtime.reason instanceof Error ? runtime.reason.message : "Runtime trace unavailable.";
+    if (staticAnalysis.status === "fulfilled") next.staticAnalysis = staticAnalysis.value;
+    else next.staticError = staticAnalysis.reason instanceof Error ? staticAnalysis.reason.message : "Static source inspection unavailable.";
+    if (!next.runtime && !next.staticAnalysis) setTraceError("No trace or source evidence is available for this run.");
+    setTraceEvidence(next);
+    setTraceLoading(false);
+  }, [code, customInput, language]);
+
   const submitSolution = useCallback(async () => {
     setSubmitting(true);
     setError("");
     try {
       const data = await api.questions.submitCode(problemId, { code, language });
-      setResult({ kind: "submit", ...data });
+      setResult({ kind: "submit", surface: "server-grading", ...data });
       setMode("result");
       onResult?.(data);
       if (data?.passed || data?.all_passed) onSolved?.(data);
@@ -219,6 +324,14 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
   const verdict = summarizeVerdict(result);
   const completedCount = result?.results?.filter((r: any) => r.passed).length || 0;
   const totalCount = result?.results?.length || 0;
+  const lineCount = Math.max(1, code.split(/\r?\n/).length);
+  const runtimeTrace = traceEvidence?.runtime ? normalizeTrace(traceEvidence.runtime, lineCount) : null;
+  const staticTrace = traceEvidence?.staticAnalysis ? normalizeTrace(traceEvidence.staticAnalysis, lineCount) : null;
+  const practiceResult = result?.surface === "practice";
+  const outputText = practiceResult && typeof (result?.stdout ?? result?.output) === "string"
+    ? String(result.stdout ?? result.output)
+    : "";
+  const diagnosticText = result?.compile_error || result?.stderr || result?.error;
 
   return (
     <motion.section
@@ -251,7 +364,15 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
             className="inline-flex items-center gap-1.5 rounded-xl bg-brand-secondary px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-nature-moss disabled:opacity-50"
           >
             <Play size={12} />
-            Run
+            Run samples
+          </button>
+          <button
+            onClick={inspectCode}
+            disabled={traceLoading}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-brand-primary/15 bg-white px-3 py-2 text-xs font-semibold text-brand-muted transition-colors hover:text-text-primary disabled:opacity-50"
+          >
+            <Bug size={12} />
+            {traceLoading ? "Inspecting…" : "Trace & debug"}
           </button>
           <button
             onClick={submitSolution}
@@ -317,10 +438,23 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
               Samples
             </button>
             <button
+              onClick={() => setMode("input")}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${mode === "input" ? "bg-brand-primary text-white" : "bg-white text-brand-muted"}`}
+            >
+              Custom input
+            </button>
+            <button
               onClick={() => setMode("result")}
               className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${mode === "result" ? "bg-brand-primary text-white" : "bg-white text-brand-muted"}`}
             >
-              Result
+              Output
+            </button>
+            <button
+              onClick={() => setMode("evidence")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${mode === "evidence" ? "bg-brand-primary text-white" : "bg-white text-brand-muted"}`}
+            >
+              <Activity size={12} />
+              Trace & debug
             </button>
             <button
               onClick={() => setMode("submissions")}
@@ -360,6 +494,38 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
             </div>
           )}
 
+          {mode === "input" && (
+            <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <label htmlFor="question-custom-input" className="text-xs font-semibold text-text-primary">Standard input</label>
+                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-text-muted">Practice only</span>
+                </div>
+                <textarea
+                  id="question-custom-input"
+                  aria-label="Custom input"
+                  value={customInput}
+                  onChange={(event) => setCustomInput(event.target.value)}
+                  placeholder="Enter stdin for this run…"
+                  className="mt-2 min-h-28 w-full resize-y rounded-2xl border border-brand-primary/10 bg-brand-bg p-3 font-mono text-xs text-text-primary outline-none transition-colors focus:border-brand-primary/40"
+                  spellCheck={false}
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-primary/10 bg-brand-bg p-4">
+                <p className="max-w-xl text-xs leading-5 text-brand-muted">Run your current source against this input only. It does not change the assessment attempt or reveal private tests.</p>
+                <button
+                  type="button"
+                  onClick={runCustomInput}
+                  disabled={running}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-secondary px-3 py-2 text-xs font-semibold text-text-primary transition-colors hover:bg-nature-moss disabled:opacity-50"
+                >
+                  <Play size={12} />
+                  {running ? "Running…" : "Run custom input"}
+                </button>
+              </div>
+            </div>
+          )}
+
           {mode === "result" && (
             <div className="space-y-3">
               {running && (
@@ -374,6 +540,17 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
               )}
                   {result && !error && (
                     <div className="space-y-3">
+                      <div className={`flex items-start gap-3 rounded-2xl border p-4 ${practiceResult ? "border-brand-primary/10 bg-brand-bg" : "border-emerald-200 bg-emerald-50"}`}>
+                        <Activity size={16} className={`mt-0.5 shrink-0 ${practiceResult ? "text-brand-muted" : "text-emerald-600"}`} />
+                        <div>
+                          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-text-primary">
+                            {practiceResult ? "Browser practice" : "Authoritative server grading"}
+                          </div>
+                          <p className="mt-1 text-xs leading-5 text-text-muted">
+                            {practiceResult ? "This run is feedback only. Submit when you want the server-owned assessment result." : "Private tests and answer keys remain server-side; this response is the grading record."}
+                          </p>
+                        </div>
+                      </div>
                       {captainMessage && (
                         <Mentor
                           mood={captainMood}
@@ -395,6 +572,23 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
                     </div>
                   </div>
 
+                  {practiceResult && outputText && (
+                    <div className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4">
+                      <div className="mb-2 flex items-center justify-between gap-3">
+                        <div className="text-xs font-semibold uppercase tracking-[0.14em] text-text-primary">Program output</div>
+                        <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-text-muted">Local observation</span>
+                      </div>
+                      <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-xl bg-white p-3 font-mono text-xs text-text-primary">{outputText}</pre>
+                    </div>
+                  )}
+
+                  {diagnosticText && (
+                    <div className="rounded-2xl border border-brand-coral/20 bg-brand-coral-pale p-4">
+                      <div className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-coral">{failureSignal(result)}</div>
+                      <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap font-mono text-xs text-brand-coral">{String(diagnosticText)}</pre>
+                    </div>
+                  )}
+
                   {result.results?.length > 0 && (
                     <div className="space-y-2">
                       {result.results.map((row: any, index: number) => (
@@ -402,7 +596,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
                           {row.passed ? <CheckCircle2 size={16} className="text-emerald-600" /> : <XCircle size={16} className="text-brand-coral" />}
                           <div className="min-w-0 flex-1">
                             <div className="text-sm font-medium text-text-primary">Test {index + 1}</div>
-                            {!row.passed && row.actual && <div className="mt-1 text-xs text-brand-muted">Actual: {row.actual}</div>}
+                            {!row.passed && row.actual && practiceResult && row.is_hidden !== true && <div className="mt-1 text-xs text-brand-muted">Actual: {row.actual}</div>}
                           </div>
                           {typeof row.execution_time === "number" && <div className="text-xs font-mono text-brand-muted">{row.execution_time.toFixed(3)}s</div>}
                         </div>
@@ -410,6 +604,95 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
                     </div>
                   )}
                 </div>
+              )}
+            </div>
+          )}
+
+          {mode === "evidence" && (
+            <div className="space-y-4">
+              {traceLoading && (
+                <div className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4 text-sm text-text-muted" role="status">
+                  Inspecting the existing runtime and source-analysis services…
+                </div>
+              )}
+              {!traceLoading && (
+                <>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    <div className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="text-xs font-semibold uppercase tracking-[0.14em] text-text-primary">Runtime trace</div>
+                        <span className="rounded-full border border-brand-primary/10 bg-white px-2 py-1 text-[10px] font-semibold text-text-muted">
+                          {evidenceLabel(runtimeTrace?.kind)}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-5 text-text-muted">
+                        {runtimeTrace?.message || traceEvidence?.runtimeError || "No runtime trace response was returned."}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="text-xs font-semibold uppercase tracking-[0.14em] text-text-primary">Source analysis</div>
+                        <span className="rounded-full border border-brand-primary/10 bg-white px-2 py-1 text-[10px] font-semibold text-text-muted">
+                          {evidenceLabel(staticTrace?.kind)}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-xs leading-5 text-text-muted">
+                        {staticTrace?.message || traceEvidence?.staticError || "No static source response was returned."}
+                      </p>
+                    </div>
+                  </div>
+
+                  {traceError && (
+                    <div className="rounded-2xl border border-brand-coral/20 bg-brand-coral-pale p-4 text-sm text-brand-coral">
+                      {traceError}
+                    </div>
+                  )}
+
+                  {runtimeTrace && runtimeTrace.steps.length > 0 && runtimeTrace.kind !== "unavailable" && runtimeTrace.kind !== "queued" && (
+                    <div className="rounded-2xl border border-brand-primary/10 bg-white p-4">
+                      <div className="mb-3 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-text-primary">Trace events</div>
+                          <p className="mt-1 text-xs text-text-muted">Only values provided by the selected evidence source are shown.</p>
+                        </div>
+                        <span className="text-xs tabular-nums text-text-muted">{runtimeTrace.steps.length} shown</span>
+                      </div>
+                      <div className="space-y-2">
+                        {runtimeTrace.steps.slice(0, 12).map((step, index) => (
+                          <div key={`${step.line ?? "na"}-${index}`} className="rounded-xl border border-brand-primary/10 bg-brand-bg p-3">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="text-sm font-medium text-text-primary">{step.action}</div>
+                              <span className="shrink-0 text-[10px] font-mono uppercase tracking-[0.12em] text-text-muted">
+                                {step.line ? `Line ${step.line}` : "Line unavailable"}
+                              </span>
+                            </div>
+                            {step.explanation && <p className="mt-1 text-xs leading-5 text-text-muted">{step.explanation}</p>}
+                            {step.cells.length > 0 && (
+                              <div className="mt-2 flex flex-wrap gap-2">
+                                {step.cells.map((cell) => (
+                                  <span key={cell.label} className="rounded-lg border border-brand-primary/10 bg-white px-2 py-1 font-mono text-[11px] text-text-primary">
+                                    {cell.label} = {cell.value}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      {runtimeTrace.output && (
+                        <div className="mt-3 border-t border-brand-primary/10 pt-3">
+                          <div className="mb-1 text-[10px] font-mono uppercase tracking-[0.16em] text-text-muted">Observed output</div>
+                          <pre className="whitespace-pre-wrap rounded-xl bg-brand-bg p-3 font-mono text-xs text-text-primary">{runtimeTrace.output}</pre>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="rounded-2xl border border-brand-primary/10 bg-brand-bg p-4 text-xs leading-5 text-text-muted">
+                    <div className="font-semibold text-text-primary">Evidence boundary</div>
+                    <p className="mt-1">Recorded runtime is shown only when the response explicitly carries verified runtime provenance. Static landmarks, browser observations, illustrative traces, queued jobs, and unavailable responses are labeled as such and never become grading evidence.</p>
+                  </div>
+                </>
               )}
             </div>
           )}

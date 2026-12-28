@@ -26,6 +26,39 @@ export interface QuestionWorkspaceSubmission {
   [key: string]: unknown;
 }
 
+/**
+ * Shared envelope for compiler observations. The UI must not infer that a
+ * response is recorded execution from the presence of `steps` alone; the
+ * server's provenance fields are rendered explicitly by the workspace.
+ */
+export interface CompilerEvidenceResponse {
+  success?: boolean;
+  status?: string;
+  source?: string;
+  execution_verified?: boolean;
+  trace_kind?: string;
+  steps?: Array<Record<string, unknown>>;
+  stdout?: string;
+  stderr?: string;
+  output?: string;
+  error?: string;
+  errors?: string[];
+  diagnostic?: Record<string, unknown>;
+  [key: string]: unknown;
+}
+
+export interface QuestionExecutionTraceResponse {
+  question_id: string;
+  question_version?: string | null;
+  language: string;
+  evidence_kind: "runtime_verified" | "static_ast" | "illustrative" | "unavailable";
+  source: string;
+  execution_verified: boolean;
+  steps: Array<Record<string, unknown>>;
+  message?: string | null;
+  error_code?: string | null;
+}
+
 export interface QuestionWorkspaceResponse {
   question: QuestionWorkspaceQuestion;
   visualization?: Record<string, unknown>;
@@ -45,6 +78,42 @@ export interface QuestionIntelligenceResult {
 }
 
 export const questionIntelligenceApi = {
+  runPractice(payload: {
+    code: string;
+    language: string;
+    stdin?: string;
+    timeout?: number;
+  }): Promise<CompilerEvidenceResponse> {
+    return request<CompilerEvidenceResponse>("/api/v1/compiler/execute", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  traceQuestionCode(
+    questionId: string,
+    payload: { code: string; language: string; stdin?: string },
+  ): Promise<QuestionExecutionTraceResponse> {
+    return request<QuestionExecutionTraceResponse>(
+      `/api/v1/questions/${encodeURIComponent(questionId)}/execution-trace`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      },
+    );
+  },
+
+  analyzeSource(payload: {
+    code: string;
+    language: string;
+  }): Promise<CompilerEvidenceResponse> {
+    return request<CompilerEvidenceResponse>("/api/v1/compiler/source-analysis", {
+      method: "POST",
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    });
+  },
+
   getWorkspace(questionId: string): Promise<QuestionWorkspaceResponse> {
     return request<QuestionWorkspaceResponse>(
       `/api/v1/questions/${encodeURIComponent(questionId)}/workspace`,

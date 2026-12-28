@@ -62,6 +62,7 @@ jobs:
         working-directory: frontend
         run: |
           npm ci
+          npm run test:unit -- --run src/components/leetcode/LeetCodeEditorPanel.test.tsx src/pages/question-intelligence.integration.test.tsx src/utils/offlineQuestionEvents.test.ts
           npm run typecheck
           npm run build
       - name: Upload certification evidence
