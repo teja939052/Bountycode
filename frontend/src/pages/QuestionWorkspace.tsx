@@ -23,6 +23,7 @@ import {
 import { Button } from "../design-system/Button";
 import { Card, SectionHeader } from "../design-system/Card";
 import LeetCodeEditorPanel from "../components/leetcode/LeetCodeEditorPanel";
+import QuestionExperienceStage from "../components/question-intelligence/QuestionExperienceStage";
 import { usePageMeta } from "../hooks/usePageMeta";
 import useReducedMotion from "../hooks/useReducedMotion";
 import {
@@ -86,6 +87,43 @@ function renderValue(value: unknown): string {
   }
 }
 
+function conceptualVisualization(binding: RecordValue): QuestionVisualizationResponse | null {
+  if (binding.visualization_kind !== "conceptual_model" && binding.status !== "conceptual") return null;
+  const steps = asArray(binding.steps).map(asRecord).filter((step) => Object.keys(step).length > 0);
+  if (steps.length === 0) return null;
+  const provenance = asRecord(binding.provenance);
+  const playback = asRecord(binding.playback);
+  return {
+    version: "question-visualization-conceptual-v1",
+    kind: "question_visualization",
+    status: "ok",
+    canonical_topic: text(binding.canonical_topic, text(binding.experience_id, "question.concept")),
+    engine: text(binding.engine, "learning_studio_conceptual"),
+    algorithm: text(binding.title, "Concept model"),
+    provenance: {
+      engine: text(provenance.engine, text(binding.engine, "learning_studio_conceptual")),
+      engine_version: text(provenance.engine_version, "concept-model-v1"),
+      source: text(provenance.source, "app.services.question_visual_experience"),
+      trace_kind: text(provenance.trace_kind, "conceptual_model") as QuestionVisualizationResponse["provenance"]["trace_kind"],
+      execution_verified: provenance.execution_verified === true,
+      runtime_state_inferred: provenance.runtime_state_inferred === true,
+    },
+    inputs: asRecord(binding.context),
+    manipulation: { applied: false, parameters: {} },
+    initial: {},
+    steps,
+    playback: {
+      mode: playback.mode === "autoplay" ? "autoplay" : "manual",
+      loop: playback.loop === true,
+      start_step: numberValue(playback.start_step, 0),
+      speed: numberValue(playback.speed, 1),
+      speed_bounds: { min: 0.5, max: 2 },
+      step_count: steps.length,
+      controls: asArray(playback.controls).map((control) => String(control)),
+    },
+  };
+}
+
 function QuestionMeta({ question }: { question: QuestionWorkspaceQuestion }) {
   const companyValues = Array.isArray(question.company)
     ? question.company
@@ -118,30 +156,6 @@ function QuestionMeta({ question }: { question: QuestionWorkspaceQuestion }) {
           Metadata unavailable
         </span>
       )}
-    </div>
-  );
-}
-
-function TraceState({ step }: { step: RecordValue }) {
-  const variables = asRecord(step.variables || step.state || step.snapshot);
-  const entries = Object.entries(variables);
-
-  if (entries.length === 0) {
-    return (
-      <div className="rounded-xl border border-border bg-surface-hover p-4 text-sm text-text-muted">
-        This verified trace step has no exposed variable state.
-      </div>
-    );
-  }
-
-  return (
-    <div className="grid gap-2 sm:grid-cols-2">
-      {entries.map(([key, value]) => (
-        <div key={key} className="rounded-xl border border-border bg-surface-hover p-3">
-          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-text-muted">{key}</div>
-          <div className="mt-1 break-words font-mono text-sm text-text">{renderValue(value)}</div>
-        </div>
-      ))}
     </div>
   );
 }
@@ -224,7 +238,12 @@ export default function QuestionWorkspace() {
         setQuestion(result.question);
         const binding = asRecord(result.visualization);
         const request = asRecord(binding.request);
-        if (binding.available === true && Object.keys(asRecord(request.input_data)).length > 0) {
+        const conceptual = conceptualVisualization(binding);
+        if (conceptual) {
+          setVisualization(conceptual);
+          setVisualStep(0);
+          setPlaybackSpeed(conceptual.playback.speed || 1);
+        } else if (binding.available === true && Object.keys(asRecord(request.input_data)).length > 0) {
           setVisualizationLoading(true);
           try {
             const trace = await questionIntelligenceApi.generateVisualization(
@@ -273,12 +292,17 @@ export default function QuestionWorkspace() {
       const boundQuestionId = text(binding.question_id);
       const request = asRecord(binding.request);
       const inputData = asRecord(request.input_data);
-      const available = binding.status === "available";
+      const conceptual = conceptualVisualization(binding);
+      const available = binding.status === "available" || binding.available === true;
 
-      if (!available) {
+      if (!available && !conceptual) {
         setVisualizationError(text(binding.reason, "No deterministic visual trace is available for this evidence."));
       } else if (boundQuestionId && boundQuestionId !== questionId) {
         setVisualizationError("The server returned a trace for a different question; it was not shown.");
+      } else if (conceptual) {
+        setVisualization(conceptual);
+        setVisualStep(Math.min(conceptual.playback.start_step, conceptual.steps.length - 1));
+        setPlaybackSpeed(conceptual.playback.speed || 1);
       } else if (Object.keys(inputData).length === 0) {
         setVisualizationError("The server did not provide bound input data for this trace.");
       } else {
@@ -457,9 +481,9 @@ export default function QuestionWorkspace() {
             </Card>
 
             <Card>
-              <div className="mb-5 flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Eye size={15} /> Deterministic trace</div><h2 className="mt-1 text-xl font-bold text-text">See the reasoning, step by step</h2></div>{visualization && <span className="rounded-full border border-subject-verbal/20 bg-subject-verbal/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-subject-verbal">{visualization.provenance.execution_verified ? "Execution verified" : "Deterministic trace"}</span>}</div>
+              <div className="mb-5 flex flex-wrap items-start justify-between gap-3"><div><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary"><Eye size={15} /> Concept-specific visual</div><h2 className="mt-1 text-xl font-bold text-text">See the reasoning, step by step</h2></div>{visualization && <span className="rounded-full border border-subject-verbal/20 bg-subject-verbal/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-subject-verbal">{visualization.provenance.trace_kind.includes("runtime") && visualization.provenance.execution_verified ? "Runtime evidence" : "Concept trace · server-provided"}</span>}</div>
               {visualizationLoading && <div className="rounded-2xl border border-border bg-surface-hover p-5 text-sm text-text-muted" role="status">Loading the question-bound visual trace…</div>}
-              {!visualizationLoading && visualization && currentStep && <div className="rounded-2xl border border-border bg-surface-hover p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs font-mono uppercase tracking-[0.16em] text-text-muted">{text(currentStep.action, "Trace step")}</div><p className="mt-1 text-sm text-text">Question {traceQuestionId} · {traceVersion}</p></div><span className="text-xs font-semibold tabular-nums text-text-muted">Step {visualStep + 1} / {stepCount}</span></div><div className="mt-4"><TraceState step={asRecord(currentStep)} /></div><div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><span className="text-xs text-text-muted">Only server-provided trace state is displayed.</span><div className="flex items-center gap-2"><label className="sr-only" htmlFor="trace-speed">Trace speed</label><select id="trace-speed" value={playbackSpeed} onChange={(event) => setPlaybackSpeed(Number(event.target.value))} className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-text"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button type="button" aria-label={isPlaying ? "Pause visual trace" : "Play visual trace"} onClick={() => setIsPlaying((current) => !current)} disabled={stepCount < 2} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40">{isPlaying ? <Pause size={15} /> : <Play size={15} />}</button><button type="button" aria-label="Previous visual step" onClick={() => { setIsPlaying(false); setVisualStep((current) => Math.max(0, current - 1)); }} disabled={visualStep === 0} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronLeft size={15} /></button><button type="button" aria-label="Next visual step" onClick={() => { setIsPlaying(false); setVisualStep((current) => Math.min(stepCount - 1, current + 1)); }} disabled={visualStep >= stepCount - 1} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronRight size={15} /></button></div></div></div>}
+              {!visualizationLoading && visualization && currentStep && <div className="rounded-2xl border border-border bg-surface-hover p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs font-mono uppercase tracking-[0.16em] text-text-muted">{text(currentStep.action, "Trace step")}</div><p className="mt-1 text-sm text-text">Question {traceQuestionId} · {traceVersion}</p></div><span className="text-xs font-semibold tabular-nums text-text-muted">Step {visualStep + 1} / {stepCount}</span></div><div className="mt-4"><QuestionExperienceStage visualization={visualization} step={asRecord(currentStep)} stepIndex={visualStep} /></div><div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3"><span className="text-xs text-text-muted">Only server-provided trace state is displayed.</span><div className="flex items-center gap-2"><label className="sr-only" htmlFor="trace-speed">Trace speed</label><select id="trace-speed" value={playbackSpeed} onChange={(event) => setPlaybackSpeed(Number(event.target.value))} className="rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-text"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button type="button" aria-label={isPlaying ? "Pause visual trace" : "Play visual trace"} onClick={() => setIsPlaying((current) => !current)} disabled={stepCount < 2} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40">{isPlaying ? <Pause size={15} /> : <Play size={15} />}</button><button type="button" aria-label="Previous visual step" onClick={() => { setIsPlaying(false); setVisualStep((current) => Math.max(0, current - 1)); }} disabled={visualStep === 0} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronLeft size={15} /></button><button type="button" aria-label="Next visual step" onClick={() => { setIsPlaying(false); setVisualStep((current) => Math.min(stepCount - 1, current + 1)); }} disabled={visualStep >= stepCount - 1} className="rounded-lg border border-border p-2 text-text-muted transition-colors hover:border-primary hover:text-primary disabled:opacity-40"><ChevronRight size={15} /></button></div></div></div>}
               {!visualizationLoading && !visualization && <EmptyEvidence message={visualizationError || "A trace will appear only when the server binds a deterministic engine to this released question and evidence."} />}
             </Card>
 

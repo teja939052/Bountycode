@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import QuestionExperienceStage from "./QuestionExperienceStage";
+import type { QuestionVisualizationResponse } from "../../services/api/questionVisualization";
+
+function visualization(canonical_topic: string, algorithm: string, step: Record<string, unknown>): QuestionVisualizationResponse {
+  return {
+    version: "test-v1",
+    kind: "question_visualization",
+    status: "ok",
+    canonical_topic,
+    engine: "deterministic-test-engine",
+    algorithm,
+    provenance: {
+      engine: "deterministic-test-engine",
+      engine_version: "test-v1",
+      source: "test-fixture",
+      trace_kind: "deterministic_algorithm",
+      execution_verified: true,
+      runtime_state_inferred: false,
+    },
+    inputs: {},
+    manipulation: { applied: false, parameters: {} },
+    initial: {},
+    steps: [step],
+    playback: {
+      mode: "manual",
+      loop: false,
+      start_step: 0,
+      speed: 1,
+      speed_bounds: { min: 0.5, max: 2 },
+      step_count: 1,
+      controls: ["previous", "next"],
+    },
+  };
+}
+
+describe("QuestionExperienceStage", () => {
+  it("renders the shared array/pointer experience from server state", () => {
+    render(<QuestionExperienceStage visualization={visualization("dsa.two_pointers", "two_pointers", { event: "move", values: [2, 4, 7], left: 0, right: 2 })} step={{ event: "move", values: [2, 4, 7], left: 0, right: 2 }} stepIndex={0} />);
+
+    expect(screen.getByLabelText("Array and pointer visualization")).toBeInTheDocument();
+    expect(screen.getByText("left")).toBeInTheDocument();
+    expect(screen.getByText("right")).toBeInTheDocument();
+    expect(screen.getByText("Conceptual/static trace · Algorithm. This is server-provided teaching evidence, not execution of your code.")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["sql.joins.row_match", "row_match", { event: "compare", headers: ["id", "name"], rows: [[1, "Asha"]], match: true }, "SQL table and join visualization", "Asha"],
+    ["os.scheduling", "round_robin", { event: "run", process: "P1", start: 0, end: 2, queue: ["P2"] }, "Operating system scheduling visualization", "P1"],
+    ["cn.networking", "packet_flow", { event: "forward", path: ["Client", "Router", "Server"], protocol: "TCP" }, "Networking packet flow visualization", "Router"],
+    ["dsa.graphs.bfs", "bfs", { event: "visit", node: "B", visited: ["A", "B"], queue: ["C"] }, "Tree and graph traversal visualization", "Current node: B"],
+    ["aptitude.percent", "percentage", { event: "multiply", formula: "base × rate", rows: [["base", 80], ["rate", 25]] }, "Formula and math visualization", "base × rate"],
+    ["verbal.star", "evidence_map", { event: "support", situation: "Missed a deadline", action: "Changed the review cadence", result: "Delivery recovered" }, "Reasoning and verbal evidence map", "Changed the review cadence"],
+  ] as const)("renders the %s concept-specific view", (topic, algorithm, step, label, expected) => {
+    const view = visualization(topic, algorithm, step);
+    const { unmount } = render(<QuestionExperienceStage visualization={view} step={step} stepIndex={1} />);
+
+    expect(screen.getByLabelText(label)).toBeInTheDocument();
+    expect(screen.getByLabelText(label)).toHaveTextContent(expected);
+    expect(screen.getByText(/Conceptual\/static trace/)).toBeInTheDocument();
+    unmount();
+  });
+
+  it("does not expose answer-shaped fields in the shared evidence view", () => {
+    const step = { event: "calculate", rows: [["answer", 42], ["visible_state", 7]], expected: "42" };
+    render(<QuestionExperienceStage visualization={visualization("aptitude.percent", "percentage", step)} step={step} stepIndex={0} />);
+
+    expect(screen.queryByText("42")).not.toBeInTheDocument();
+    expect(screen.getByText("7")).toBeInTheDocument();
+  });
+});
+
