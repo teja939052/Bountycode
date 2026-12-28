@@ -199,6 +199,14 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
         assert required_engines[lesson_id] <= registered, (
             f"{lesson_id} is missing its concept-specific engine binding"
         )
+        build = next(activity for activity in package.activities if activity.intent == "construct")
+        repair = next(activity for activity in package.activities if activity.intent == "debug")
+        assert build.widget_id == "code_sandbox" and build.parameters.get("starter_code")
+        assert repair.parameters.get("repair_prompt")
+        assert build.parameters.get("repair_link") == f"{lesson_id}.debug"
+        assert repair.parameters.get("repair_link") == f"{lesson_id}.construct"
+        assert build.parameters.get("independent_assessment_skill") == package.skill_id
+        assert build.parameters.get("assessment_availability") == "server_catalog_only"
 
 
 def test_all_registry_values_are_non_empty():
