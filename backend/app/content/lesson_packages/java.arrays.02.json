@@ -169,7 +169,7 @@
         "starter_code": "public class Main {\n  public static void main(String[] args) {\n    int[] values = {12, 7, 19, 4};\n    int total = 0;\n    // Visit every valid index exactly once and add its value.\n  }\n}",
         "task": "Implement a boundary-safe loop that visits indexes 0 through values.length - 1, computes the total, and prints it.",
         "repair_link": "java.arrays.02.debug",
-        "independent_assessment_skill": "coding.arrays",
+        "independent_assessment_skill": "dsa.arrays",
         "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
@@ -268,7 +268,8 @@
         ],
         "buggy_code": "int[] values = {12, 7, 19, 4};\nfor (int i = 0; i <= values.length; i++) {\n  System.out.println(values[i]);\n}",
         "symptom": "The traversal eventually requests an index that the array does not contain.",
-        "repair_prompt": "Change only the loop condition and trace the final valid index."
+        "repair_prompt": "Change only the loop condition and trace the final valid index.",
+        "repair_link": "java.arrays.02.construct"
       },
       "allowed_actions": [
         "inspect",
