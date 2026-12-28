@@ -33,3 +33,15 @@ def test_teaching_acknowledgement_is_not_scored():
     result=evaluate({"step_type":"explain"},"continue",{})
     assert result.correct is None and result.max_score==0
     assert result.next_state==LessonState.TRANSITIONING
+
+def test_unresolved_package_assessment_fails_closed_instead_of_grading_wrong():
+    result = evaluate(
+        {"step_type": "assessment", "assessment_ref": "java.arrays.02.construct.v2"},
+        "submit_answer",
+        {"selected_index": 0},
+    )
+    assert result.correct is None
+    assert result.score == 0
+    assert result.max_score == 0
+    assert result.next_state == LessonState.ERROR
+    assert "approved server-side grader" in result.feedback
