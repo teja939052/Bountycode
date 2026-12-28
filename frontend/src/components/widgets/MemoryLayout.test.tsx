@@ -44,4 +44,20 @@ describe("MemoryLayout Java reference lab", () => {
     expect(onAction).toHaveBeenCalledWith("alias_reference", { source: "a", target: "backup" });
     expect(screen.getByText("Lesson runtime state")).toBeInTheDocument();
   });
+
+  it("hydrates normalized Java variables, references, and objects in local preview", () => {
+    render(
+      <MemoryLayout
+        skillId="java.references"
+        variables={[{ name: "count", type: "int", value: 2 }, { name: "word", type: "String" }]}
+        objects={[{ id: "text1", class: "String", fields: { value: "hi" }, address: "0x1000" }]}
+        references={{ word: "text1" }}
+      />,
+    );
+
+    expect(screen.getByText("count · int")).toBeInTheDocument();
+    expect(screen.getByText("word · String")).toBeInTheDocument();
+    expect(screen.getByText("ref → 0x1000")).toBeInTheDocument();
+    expect(screen.getByText('{"value":"hi"}')).toBeInTheDocument();
+  });
 });
