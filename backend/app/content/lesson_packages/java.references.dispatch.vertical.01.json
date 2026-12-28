@@ -10,6 +10,47 @@
   "language": "java",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect Java object references to a notification service that handles different message types.",
+      "parameters": {
+        "question": "An Alert reference points to an EmailAlert object. Which fact helps you predict the method call?",
+        "options": [
+          {
+            "id": "both",
+            "text": "The reference type controls callable methods; the object type selects an override"
+          },
+          {
+            "id": "ref_only",
+            "text": "Only the declared reference type chooses the implementation"
+          },
+          {
+            "id": "name",
+            "text": "The variable name determines which method runs"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "Separate what the compiler lets the reference call from which override the runtime object provides."
+      ],
+      "misconception_ids": [
+        "java.dispatch.static_vs_runtime_type"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "EmailAlert sent through a shared Alert interface"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "memory_layout",
