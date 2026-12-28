@@ -16,6 +16,29 @@ def _package(lesson_id: str) -> LessonPackage:
     )
 
 
+def test_python_conditionals_notebooks_execute_the_authored_branches():
+    from app.services.program_machine import initialize, public_view, transition
+
+    expected_outputs = {
+        "python.conditionals.if_else.01": {"discover": ["negative", "nonnegative"], "predict": ["Pay"]},
+        "python.conditionals.if_elif_else.01": {"discover": ["pass"], "predict": ["excellent"]},
+    }
+    for lesson_id, outputs in expected_outputs.items():
+        package = _package(lesson_id)
+        assert all(beat["covered"] for beat in notebook_beat_coverage(package.activities))
+        assert not [error for error in validate_semantic(package) if error.severity == "error"]
+        by_id = {activity.id: activity for activity in package.activities}
+        assert by_id["predict"].parameters["prediction_required"] is True
+        for activity_id, output in outputs.items():
+            state = initialize(by_id[activity_id].parameters["program"], {})
+            for _ in range(40):
+                if public_view(state)["status"] != "running":
+                    break
+                state = transition(state, "step_forward")
+            assert public_view(state)["status"] == "halted"
+            assert public_view(state)["output"] == output
+
+
 def test_foundation_slice_contains_real_break_transfer_and_return_payloads():
     expected = {
         "coding.variables.intro.01": {"debug", "transfer", "retrieve"},

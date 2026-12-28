@@ -1,169 +1,163 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.loop_tracing.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "pseudocode.tracing",
   "title": "Loop Tracing: Watch the Counter Change",
   "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose a trace that can locate the first wrong running total in a checkout log.",
+      "parameters": {
+        "question": "A checkout program gives the wrong total. Which notes would let you find the first pass that went wrong?",
+        "options": [
+          {"id": "final", "text": "Only the total printed at the end."},
+          {"id": "rows", "text": "The item counter and running total for each pass."},
+          {"id": "counter", "text": "Only the item counter for each pass."}
+        ],
+        "explanation": "Pair the current item counter with the running total for each pass. The first mismatched row narrows down where to inspect."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The final output tells you that a mistake happened. What would tell you when it first happened?"
+      ],
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Trace a loop by writing down the counter and any other variables after each iteration.",
+      "objective": "Trace i = 1 and total = 0. While i <= 3, add i to total, then add 1 to i. After each update, record i and total together before the next test.",
       "parameters": {
         "program": [
-          {
-            "op": "assign",
-            "variable": "i",
-            "expression": {
-              "kind": "literal",
-              "value": 1
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "total",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          },
-          {
-            "op": "loop",
-            "condition": {
-              "kind": "comparison",
-              "left": "i",
-              "op": "<=",
-              "right": 3
-            },
-            "body": [
-              {
-                "op": "assign",
-                "variable": "total",
-                "expression": {
-                  "kind": "arithmetic",
-                  "left": "total",
-                  "op": "+",
-                  "right": "i"
-                }
-              },
-              {
-                "op": "assign",
-                "variable": "i",
-                "expression": {
-                  "kind": "arithmetic",
-                  "left": "i",
-                  "op": "+",
-                  "right": 1
-                }
-              }
-            ]
-          }
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 1}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 0}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 3}}, "if_true": 3, "if_false": 6},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "i"}}},
+          {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
+          {"op": "jump", "target": 2},
+          {"op": "print", "expression": {"kind": "variable", "name": "total"}},
+          {"op": "halt"}
+        ],
+        "prediction_prompt": "Why does the final row contain i = 4 even though 4 was never added?",
+        "prediction_options": [
+          "The guard rejects 4 after the preceding update.",
+          "The guard rejects 3.",
+          "The print statement increments i."
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Record total and i at the start of every iteration. total grows by i each time."
+        "Step through one addition and one counter update separately. The total changes before the counter.",
+        "At the next test, i names the next candidate addend."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
+      ],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict the final value of total after the loop i = 1 to 3 adding i each time.",
+      "objective": "Predict how changing the order inside the body affects the accumulator.",
       "parameters": {
-        "question": "Final total = 1 + 2 + 3 = ____.",
-        "expected": 6
+        "question": "Start with i = 1 and total = 0. While i <= 3, first do i = i + 1, then total = total + i. What total is printed after the loop?",
+        "options": [
+          {"id": "same_total", "text": "6"},
+          {"id": "advance_first", "text": "9"},
+          {"id": "skip_last", "text": "5"}
+        ],
+        "explanation": "The tests admit i = 1, 2 and 3. Each of those passes increments i before adding it, so the addends are 2, 3 and 4."
       },
       "allowed_actions": [
-        "enter_value",
-        "submit"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Add the counter value each iteration: 1, then 1+2=3, then 3+3=6."
+        "For the first pass, test i = 1, update i, then write down the value that actually gets added.",
+        "The condition is tested again only after both assignments in the body."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "construct",
       "intent": "construct",
-      "widget_id": "cloze_tokens",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Fill in the trace: after iteration 2, i = __ and total = __.",
+      "objective": "Build a dry-run table with columns for pass number, the value added, and the pair (i, total) just after the increment. Trace i = 2, total = 1; while i <= 4, do total = total + i and then i = i + 1. Compare your second completed row with the trace.",
       "parameters": {
-        "text": "After iteration 2: i = ____, total = ____.",
-        "tokens": [
-          {
-            "id": "t1",
-            "text": "3",
-            "options": [
-              "2",
-              "3",
-              "4"
-            ]
-          },
-          {
-            "id": "t2",
-            "text": "3",
-            "options": [
-              "1",
-              "3",
-              "6"
-            ]
-          }
-        ]
+        "program": [
+          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 2}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 1}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 4}}, "if_true": 3, "if_false": 6},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "i"}}},
+          {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
+          {"op": "jump", "target": 2},
+          {"op": "print", "expression": {"kind": "variable", "name": "total"}},
+          {"op": "halt"}
+        ],
+        "prediction_prompt": "Which pair belongs in the table after the second pass, including the increment?",
+        "prediction_options": [
+          "(3, 6)",
+          "(4, 3)",
+          "(4, 6)"
+        ],
+        "prediction_required": true
       },
       "allowed_actions": [
-        "select_token_option"
+        "step_forward",
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Iteration 1: i=1,total=1. Iteration 2: i=2,total=3."
+        "Use the same point in each pass: finish both assignments before recording the row.",
+        "The second pass adds 3 to the running total from the first pass."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
-    },
-    {
-      "id": "transfer",
-      "intent": "transfer",
-      "widget_id": "code_sandbox",
-      "simulation_engine_id": null,
-      "scored": false,
-      "objective": "Trace a loop that multiplies: factor starts at 1, loop i = 1 to 4, factor = factor * i.",
-      "parameters": {
-        "language": "pseudocode",
-        "starter_code": "// factor = 1; for i = 1 to 4: factor = factor * i\n// final factor = ______\n",
-        "test_cases": []
-      },
-      "allowed_actions": [
-        "write_code",
-        "submit"
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
       ],
-      "assessment_ref": null,
-      "hints": [
-        "1*1=1, 1*2=2, 2*3=6, 6*4=24."
-      ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "break",
@@ -171,28 +165,88 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Break a dry run with a skipped update and find why the loop never reaches the expected total.",
+      "objective": "The loop should add i while i <= 3, but the update says i = i. This probe runs one body, performs the next guard check, then stops. Explain why the counter stays fixed and name the repair.",
       "parameters": {
         "program": [
           {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 1}},
-          {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 0}},
-          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "left": {"kind": "variable", "name": "total"}, "operator": "+", "right": {"kind": "variable", "name": "i"}}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 3}}, "if_true": 2, "if_false": 6},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "i"}}},
           {"op": "assign", "variable": "i", "expression": {"kind": "variable", "name": "i"}},
-          {"op": "print", "expression": {"kind": "variable", "name": "total"}}
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 3}}, "if_true": 5, "if_false": 6},
+          {"op": "print", "expression": {"kind": "variable", "name": "total"}},
+          {"op": "halt"}
         ],
-        "question": "Which line fails to make progress toward the next iteration?",
-        "options": [
-          {"id": "a", "text": "The assignment that leaves i unchanged"},
-          {"id": "b", "text": "The total initialization"},
-          {"id": "c", "text": "The print statement"}
-        ]
+        "prediction_prompt": "The guard is still true after one pass. Which edit makes i progress toward a false check?",
+        "prediction_options": [
+          "Keep i = i and reset total to 0.",
+          "Update i to i + 1.",
+          "Initialize i to 0 and leave the update alone."
+        ],
+        "variables": {
+          "total": 0
+        }
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset", "select_option"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["A loop needs a state change that eventually makes its condition false."],
-      "misconception_ids": ["ct.loop_missing_progress"],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "hints": [
+        "After the assignment i = i, look at i rather than total. Only i controls the test.",
+        "The displayed total is a probe snapshot. In the original loop the next true check would enter the same body again."
+      ],
+      "misconception_ids": [
+        "ct.loop_missing_progress"
+      ],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Trace a batch multiplier with a different update and stopping rule: set factor = 1 and size = 2. While size < 7, multiply factor by size, then add 2 to size. Predict the printed factor before checking the trace.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "factor", "expression": {"kind": "literal", "value": 1}},
+          {"op": "assign", "variable": "size", "expression": {"kind": "literal", "value": 2}},
+          {"op": "branch", "condition": {"kind": "binary", "operator": "<", "left": {"kind": "variable", "name": "size"}, "right": {"kind": "literal", "value": 7}}, "if_true": 3, "if_false": 6},
+          {"op": "assign", "variable": "factor", "expression": {"kind": "binary", "operator": "*", "left": {"kind": "variable", "name": "factor"}, "right": {"kind": "variable", "name": "size"}}},
+          {"op": "assign", "variable": "size", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "size"}, "right": {"kind": "literal", "value": 2}}},
+          {"op": "jump", "target": 2},
+          {"op": "print", "expression": {"kind": "variable", "name": "factor"}},
+          {"op": "halt"}
+        ],
+        "prediction_prompt": "What does the program print after the failed check?",
+        "prediction_options": [
+          "12",
+          "48",
+          "384"
+        ],
+        "prediction_required": true
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List the sizes visited using a step of 2. Keep the first rejected size out of the product.",
+        "The identity for multiplication is 1; carry forward the product from the previous row."
+      ],
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
+      ],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "return",
@@ -200,21 +254,31 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Retrieve the two values that must be recorded on each loop iteration.",
+      "objective": "Reconstruct a consistent dry-run table without reopening the examples.",
       "parameters": {
-        "question": "A useful dry-run table records the current counter and what else?",
+        "question": "When you log each pass just before the next guard check, which row should you write?",
         "options": [
-          {"id": "a", "text": "Every variable that changes"},
-          {"id": "b", "text": "Only the final output"},
-          {"id": "c", "text": "The source file name"}
-        ]
+          {"id": "mix_times", "text": "The counter from the start of the pass and the updated accumulator."},
+          {"id": "both_updated", "text": "The counter and accumulator as they both stand after the pass."},
+          {"id": "just_output", "text": "Only the value that will be printed at the end."}
+        ],
+        "explanation": "A row at the next guard check uses the current counter and the current accumulator. This lets you start the next pass from that row."
       },
-      "allowed_actions": ["select_option"],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
       "assessment_ref": null,
-      "hints": ["Record changing state after each instruction, not only the final line."],
-      "misconception_ids": ["ct.dry_run.final_value_only"],
+      "hints": [
+        "Read both columns at the same point in execution."
+      ],
+      "misconception_ids": [
+        "ct.dry_run.final_value_only"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     }
   ],
   "hints": [],

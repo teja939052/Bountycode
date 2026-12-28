@@ -1,12 +1,43 @@
 {
   "schema_version": 1,
   "lesson_id": "python.conditionals.if_elif_else.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "python.conditionals",
   "title": "Python if/elif/else",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "A score of 95 meets both the pass and distinction thresholds. What decides which label prints?",
+      "parameters": {
+        "question": "A score of 95 meets both the pass and distinction thresholds. What decides which label prints?",
+        "options": [
+          {
+            "id": "0",
+            "text": "The order of the conditions"
+          },
+          {
+            "id": "1",
+            "text": "Both labels must always print"
+          }
+        ]
+      },
+      "hints": [
+        "Think about the first true condition."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
     {
       "id": "discover",
       "intent": "discover",
@@ -190,6 +221,14 @@
           {
             "op": "halt"
           }
+        ],
+        "language": "python",
+        "prediction_required": true,
+        "prediction_prompt": "Score is 95. The chain checks >= 90 first, then >= 60. What prints?",
+        "prediction_options": [
+          "excellent only",
+          "excellent and pass",
+          "pass only"
         ]
       },
       "allowed_actions": [
@@ -206,6 +245,112 @@
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
+    },
+    {
+      "id": "guided_build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "scored": false,
+      "objective": "Build a grade classifier. Run it for scores 59, 60, 89 and 90.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "score = 90\n# Print Distinction at 90+, Pass at 60+, or Retry.\n",
+        "test_cases": []
+      },
+      "hints": [
+        "Check the narrower range first.",
+        "Use elif for the second threshold."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "scored": false,
+      "objective": "Repair the chain so a score of 90 prints Distinction.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "score = 90\nif score >= 60:\n    print(\"Pass\")\nelif score >= 90:\n    print(\"Distinction\")\nelse:\n    print(\"Retry\")\n",
+        "test_cases": []
+      },
+      "hints": [
+        "Which branch already accepts 90?",
+        "Try moving the stricter condition first, then check 59 and 60."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "scored": false,
+      "objective": "Print Local up to 2 km, Regional up to 10 km, and Out of range otherwise.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "distance = 10\n# Use one if/elif/else chain. Try 2, 3, 10 and 11.\n",
+        "test_cases": []
+      },
+      "hints": [
+        "Start with the smaller upper limit."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "When does Python evaluate an elif condition?",
+      "parameters": {
+        "question": "When does Python evaluate an elif condition?",
+        "options": [
+          {
+            "id": "0",
+            "text": "After all earlier conditions in its chain were false"
+          },
+          {
+            "id": "1",
+            "text": "After the first true condition"
+          },
+          {
+            "id": "2",
+            "text": "Before the if condition"
+          }
+        ]
+      },
+      "hints": [
+        "A chain stops selecting branches once a condition succeeds."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
     },
     {
       "id": "construct",
@@ -234,7 +379,10 @@
     "objective_hint": "Python if/elif/else",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "authored_prerequisite_lesson_ids": [
+      "python.conditionals.if_else.01"
+    ]
   },
   "prerequisites": []
 }

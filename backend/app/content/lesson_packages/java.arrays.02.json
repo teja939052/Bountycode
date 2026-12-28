@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.02",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "dsa.arrays",
   "title": "Java Arrays — Indexes, Loops and Boundaries",
   "estimated_minutes": 25,
@@ -13,32 +13,31 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Connect zero-based indexing to a real list of student scores.",
+      "objective": "Map a one-based position in a score report to a zero-based Java array index.",
       "parameters": {
-        "question": "A class has four scores stored in an array. Which index names the fourth score?",
+        "question": "A report displays four scores as entries 1 through 4. Java stores them in int[] scores = {12, 7, 19, 4};. Which expression reads the fourth entry?",
         "options": [
           {
-            "id": "three",
-            "text": "3, because indexes start at 0"
-          },
-          {
             "id": "four",
-            "text": "4, because the fourth item has index 4"
+            "text": "scores[4]"
           },
           {
-            "id": "length",
-            "text": "The array length, because it points to the last cell"
+            "id": "three",
+            "text": "scores[3]"
+          },
+          {
+            "id": "two",
+            "text": "scores[2]"
           }
         ],
-        "reveal_mode": "after_student_choice"
+        "explanation": "scores[3] gives 4. The position on the report is one more than its array index. scores[4] is out of bounds."
       },
       "allowed_actions": [
         "select_option",
-        "inspect",
-        "reset"
+        "continue"
       ],
       "hints": [
-        "The first cell is index 0; count forward from there."
+        "Start counting indexes at 0 under the first displayed score."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -54,7 +53,7 @@
       "widget_id": "array_manipulation",
       "simulation_engine_id": "array_algorithm_v1",
       "scored": false,
-      "objective": "Observe how an index selects one array cell and how a traversal moves through the array.",
+      "objective": "Explore the fixed-length scores {12, 7, 19, 4}. Traverse and match each displayed index to its value. Move from index 0 to index 3 and notice that length stays 4.",
       "parameters": {
         "array": [
           12,
@@ -64,18 +63,21 @@
         ],
         "algorithm": "traverse",
         "pointers": {
-          "index": 0
-        }
+          "window_start": 0
+        },
+        "window_size": 1
       },
       "allowed_actions": [
         "move_pointer",
+        "advance",
         "inspect",
         "reset",
         "complete"
       ],
       "assessment_ref": null,
       "hints": [
-        "The first cell is index 0; each move changes the index, not the array length."
+        "There are four legal indexes: 0, 1, 2 and 3.",
+        "The lab can resize its illustrative sequence. A Java int[] has a fixed length; Java code would need a new array to change capacity."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -89,23 +91,35 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict which branch a Java loop takes before it reaches the array boundary.",
+      "objective": "Predict the next action after the last score has been printed. The trace starts at i = 3 with length = 4, immediately before the loop update.",
       "parameters": {
+        "language": "java",
+        "prediction_required": true,
+        "prediction_prompt": "A loop over {12, 7, 19, 4} uses for (int i = 0; i < scores.length; i++). It has just printed scores[3]. What happens next?",
+        "prediction_options": [
+          "It reads scores[4] and then stops",
+          "i becomes 4, the test is false, and the body does not run",
+          "i never becomes 4 because it would be invalid"
+        ],
+        "variables": {
+          "i": 3,
+          "length": 4
+        },
         "program": [
           {
             "op": "assign",
             "variable": "i",
             "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "limit",
-            "expression": {
-              "kind": "literal",
-              "value": 3
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
             }
           },
           {
@@ -119,28 +133,23 @@
               },
               "right": {
                 "kind": "variable",
-                "name": "limit"
+                "name": "length"
               }
             },
-            "if_true": 3,
-            "if_false": 5
+            "if_true": 2,
+            "if_false": 3
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "i"
+              "kind": "literal",
+              "value": "Read next score"
             }
-          },
-          {
-            "op": "jump",
-            "target": 5
           },
           {
             "op": "halt"
           }
-        ],
-        "language_note": "Java uses i < values.length for a safe zero-based traversal."
+        ]
       },
       "allowed_actions": [
         "step_forward",
@@ -150,7 +159,7 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "With length 3, valid indexes are 0, 1 and 2; index 3 is outside the array."
+        "Put the update, condition check and next array access in execution order."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -164,22 +173,24 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Write a Java loop that visits every array element exactly once and computes an aggregate.",
+      "objective": "Build a boundary-safe sum that works for arrays of different lengths.",
       "parameters": {
-        "starter_code": "public class Main {\n  public static void main(String[] args) {\n    int[] values = {12, 7, 19, 4};\n    int total = 0;\n    // Visit every valid index exactly once and add its value.\n  }\n}",
-        "task": "Implement a boundary-safe loop that visits indexes 0 through values.length - 1, computes the total, and prints it.",
+        "language": "java",
+        "description": "Implement sum, then run all three inputs. The expected totals are 42, -5 and 0, one per line. An empty array should skip the body.",
+        "starter_code": "public class Main {\n  static int sum(int[] values) {\n    int total = 0;\n    // TODO: Visit every valid index and add that element to total.\n    return total;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(sum(new int[]{12, 7, 19, 4}));\n    System.out.println(sum(new int[]{-5}));\n    System.out.println(sum(new int[]{}));\n  }\n}",
         "repair_link": "java.arrays.02.debug",
         "independent_assessment_skill": "dsa.arrays",
         "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
-        "write_code",
-        "run_tests",
-        "reset"
+        "run_local",
+        "reset",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Start at index 0 and stop before values.length. Do not use <= for the upper bound."
+        "Initialize the running total before the loop.",
+        "Start i at zero and compare it with values.length before each read."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -193,23 +204,29 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Find the boundary mistake that reads one cell past the end of a Java array.",
+      "objective": "Trace i <= values.length. Watch the model print the four valid values and flag the attempted fifth read. Then reproduce the real Java exception in the repair lab.",
       "parameters": {
+        "language": "java",
         "program": [
+          {
+            "op": "assign",
+            "variable": "values",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                12,
+                7,
+                19,
+                4
+              ]
+            }
+          },
           {
             "op": "assign",
             "variable": "i",
             "expression": {
               "kind": "literal",
               "value": 0
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "length",
-            "expression": {
-              "kind": "literal",
-              "value": 4
             }
           },
           {
@@ -222,18 +239,39 @@
                 "name": "i"
               },
               "right": {
-                "kind": "variable",
-                "name": "length"
+                "kind": "length",
+                "array": "values"
               }
             },
             "if_true": 3,
-            "if_false": 6
+            "if_false": 8
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "values"
+              }
+            },
+            "if_true": 4,
+            "if_false": 7
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "i"
+              "kind": "array_access",
+              "array": "values",
+              "index": {
+                "kind": "variable",
+                "name": "i"
+              }
             }
           },
           {
@@ -257,30 +295,29 @@
             "target": 2
           },
           {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "Read blocked: i equals values.length"
+            }
+          },
+          {
             "op": "halt"
           }
         ],
-        "array": [
-          12,
-          7,
-          19,
-          4
-        ],
-        "buggy_code": "int[] values = {12, 7, 19, 4};\nfor (int i = 0; i <= values.length; i++) {\n  System.out.println(values[i]);\n}",
-        "symptom": "The traversal eventually requests an index that the array does not contain.",
-        "repair_prompt": "Change only the loop condition and trace the final valid index.",
+        "repair_prompt": "Change the condition so that a read happens only when i is below values.length. Try the fix in the next activity.",
         "repair_link": "java.arrays.02.construct"
       },
       "allowed_actions": [
-        "inspect",
-        "select_range",
-        "trace",
+        "step_forward",
+        "step_backward",
         "reset",
         "complete"
       ],
       "assessment_ref": null,
       "hints": [
-        "length is a count; the last index is length - 1. Stop before length."
+        "At i = 4, compare the condition's result with the range of legal indexes.",
+        "The model flags the invalid access. Java throws ArrayIndexOutOfBoundsException if the read is attempted."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -289,26 +326,56 @@
       "personalization_metadata": {}
     },
     {
+      "id": "debug_repair",
+      "intent": "debug",
+      "scored": false,
+      "assessment_ref": null,
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {},
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "objective": "Reproduce the exception in Java and repair the loop guard.",
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "hints": [
+        "On the empty input, the first condition check must already be false."
+      ],
+      "parameters": {
+        "language": "java",
+        "description": "Run once to reproduce the exception. Edit only the loop condition, then run again. A correct run prints 12, 7, 19 and 4 once each, then prints Finished. The second call uses an empty array.",
+        "starter_code": "public class Main {\n  static void printScores(int[] values) {\n    for (int i = 0; i <= values.length; i++) {\n      System.out.println(values[i]);\n    }\n  }\n\n  public static void main(String[] args) {\n    printScores(new int[]{12, 7, 19, 4});\n    printScores(new int[]{});\n    System.out.println(\"Finished\");\n  }\n}",
+        "repair_prompt": "Edit the upper-bound comparison while keeping the update and array read intact.",
+        "repair_link": "java.arrays.02.construct"
+      }
+    },
+    {
       "id": "transfer",
       "intent": "transfer",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Transfer safe traversal to a search that stops early when a matching value is found.",
+      "objective": "Transfer safe traversal to a search that stops as soon as it finds a match.",
       "parameters": {
-        "starter_code": "int[] scores = {42, 58, 71, 63};\nboolean found = false;\n// Traverse safely and set found when score 71 is reached.",
-        "task": "Add the loop and the boundary-safe condition. Explain why a break is safe after a match.",
-        "focus": "array traversal plus conditional exit"
+        "language": "java",
+        "description": "Implement firstIndex. Return the first matching index, or -1 if the value is absent. Run the sample, checking that the lines are 0, 1, 3, -1 and -1.",
+        "starter_code": "public class Main {\n  static int firstIndex(int[] scores, int target) {\n    // TODO: Traverse safely and return as soon as you see a match.\n    return -1;\n  }\n\n  public static void main(String[] args) {\n    int[] scores = {42, 58, 58, 63};\n    System.out.println(firstIndex(scores, 42));\n    System.out.println(firstIndex(scores, 58));\n    System.out.println(firstIndex(scores, 63));\n    System.out.println(firstIndex(scores, 99));\n    System.out.println(firstIndex(new int[]{}, 42));\n  }\n}",
+        "focus": "Boundary-safe traversal with an early return and an absent-target result."
       },
       "allowed_actions": [
-        "write_code",
-        "run_tests",
-        "write_explanation",
-        "reset"
+        "run_local",
+        "reset",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Use i < scores.length, then compare scores[i] with 71 before deciding whether to stop."
+        "Compare scores[i] with the target only after the loop guard passes.",
+        "Returning from inside the loop preserves the first match. Reach the fallback only after every valid slot has been checked."
       ],
       "misconception_ids": [
         "prog.off_by_one"
@@ -329,35 +396,35 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Retrieve the array-boundary rule without reopening the worked example.",
+      "objective": "Recall the bounds rule for a direct read, including an empty array.",
       "parameters": {
-        "question": "Which condition visits every valid index of an array called values?",
+        "question": "An int[] named values may have any length, including zero. Which guard makes values[i] safe for an arbitrary int i?",
         "options": [
+          {
+            "id": "upper_only",
+            "text": "i < values.length"
+          },
+          {
+            "id": "inclusive",
+            "text": "i >= 0 && i <= values.length"
+          },
           {
             "id": "safe",
             "text": "i >= 0 && i < values.length"
-          },
-          {
-            "id": "too_far",
-            "text": "i <= values.length"
-          },
-          {
-            "id": "one_based",
-            "text": "i > 0 && i <= values.length"
           }
         ],
-        "delay_label": "Recall after a short break"
+        "explanation": "Both tests are needed. A negative index can pass the upper bound by itself. The strict upper bound rejects length, and together the tests admit no index for an empty array."
       },
       "allowed_actions": [
         "select_option",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Zero is a valid first index; length itself is not a valid index."
+        "Check the proposed guard with i = -1 and again with i = values.length."
       ],
       "misconception_ids": [
-        "java.misconception.off_by_one"
+        "prog.off_by_one"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}

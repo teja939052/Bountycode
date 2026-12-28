@@ -966,7 +966,11 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const StepWidget = (step.simulation_engine_id === "java_dispatch_v1" ? JavaDispatchLab : hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null) as ComponentType<Record<string, unknown>> | null;
+  const hasAuthoredPrediction = step.scored === false && step.widget_id === "execution_stepper"
+    && step.simulation_engine_id === "programming_state_v1"
+    && step.simulation_parameters?.prediction_required === true;
+  const registeredWidget = hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null;
+  const StepWidget = (step.simulation_engine_id === "java_dispatch_v1" ? JavaDispatchLab : registeredWidget) as ComponentType<Record<string, unknown>> | null;
   const visualNeedsInteraction = hasRegisteredVisualWidget(step);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
@@ -1005,7 +1009,7 @@ export default function LessonPlayer() {
     setShowExplanation(false);
     setStepError("");
   };
-  const hasAuthoredVisual = Boolean(StepWidget || step.cresnel_lab);
+  const hasAuthoredVisual = Boolean(StepWidget || step.cresnel_lab || hasAuthoredPrediction);
   const hasAuthoredTrace = Boolean(
     step.widget_id === "execution_stepper"
       || step.widget_id === "execution_lab"
@@ -1205,10 +1209,11 @@ export default function LessonPlayer() {
             </section>
           )}
 
-          {StepWidget && (
+          {StepWidget && !hasAuthoredPrediction && (
             <section className="mb-4 rounded-2xl border border-[var(--nb-border,#bde6dc)] bg-[var(--nb-surface,#f4fdfa)] p-3" aria-label="Interactive lesson visual">
               <Suspense fallback={<p role="status" className="p-4 text-sm text-text-secondary">Opening interactive visual…</p>}>
                 <StepWidget
+                  key={activeStepKey}
                   {...(step.simulation_parameters || {})}
                   parameters={step.simulation_parameters}
                   starterCode={step.simulation_parameters?.starter_code ?? step.simulation_parameters?.starterCode ?? ""}
@@ -1251,9 +1256,10 @@ export default function LessonPlayer() {
             </section>
           )}
 
-          {!StepWidget && (step.simulation_parameters || step.simulation_engine_id) && (
+          {(!StepWidget || hasAuthoredPrediction) && (step.simulation_parameters || step.simulation_engine_id) && (
             <section className="mb-4 rounded-2xl border border-[#e8d6c3] bg-[#fffaf4] p-3" aria-label="Concept simulation">
               <ConceptSimulation
+                key={activeStepKey}
                 params={step.simulation_parameters || {}}
                 widgetId={step.widget_id}
                 engineId={step.simulation_engine_id}
@@ -1264,7 +1270,7 @@ export default function LessonPlayer() {
             </section>
           )}
 
-          {step.step_type === "visual_lab" && step.widget_id && !StepWidget && (
+          {step.step_type === "visual_lab" && step.widget_id && !StepWidget && !hasAuthoredPrediction && (
             <section role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               <p className="font-semibold">This interactive visual is not available in this release.</p>
               <p className="mt-1">The written visual model above remains available. You may continue, but this step is not counted as interactive evidence or mastery.</p>

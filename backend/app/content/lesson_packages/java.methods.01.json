@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.methods.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "coding.functions",
   "title": "Java Methods — Parameters, Returns and Calls",
   "estimated_minutes": 30,
@@ -13,32 +13,31 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Connect method return values to a total displayed by a placement-preparation app.",
+      "objective": "Follow a practice total from the helper that calculates it to the screen that uses it.",
       "parameters": {
-        "question": "A method calculates a practice score and returns 7. What must the caller do to use that value later?",
+        "question": "The practice dashboard calls add(4, 3); on its own. add only runs return a + b;. What appears in the console?",
         "options": [
           {
-            "id": "store",
-            "text": "Store the returned value in a variable or use it in an expression"
+            "id": "number",
+            "text": "7"
           },
           {
-            "id": "print",
-            "text": "Assume return automatically prints it"
+            "id": "silent",
+            "text": "Nothing"
           },
           {
-            "id": "ignore",
-            "text": "Ignore the return; the caller's variables change automatically"
+            "id": "zero",
+            "text": "0"
           }
         ],
-        "reveal_mode": "after_student_choice"
+        "explanation": "The call returns 7 to main. A stand-alone call discards that result. Printing would require a separate action such as System.out.println(add(4, 3))."
       },
       "allowed_actions": [
         "select_option",
-        "inspect",
-        "reset"
+        "continue"
       ],
       "hints": [
-        "A returned value travels back to the call site; it is not the same as console output."
+        "Look for a print statement in either method."
       ],
       "misconception_ids": [
         "java.method.return_vs_print"
@@ -54,8 +53,9 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Trace how arguments enter a method and how the returned value becomes the caller's value.",
+      "objective": "Step through int total = add(left, right); with left = 4 and right = 3. Watch the caller pause while the add frame holds a and b. On return, check total before stepping over the print.",
       "parameters": {
+        "language": "java",
         "program": [
           {
             "op": "assign",
@@ -76,7 +76,7 @@
           {
             "op": "call",
             "function": "add",
-            "target": 6,
+            "target": 5,
             "arguments": {
               "a": {
                 "kind": "variable",
@@ -87,15 +87,7 @@
                 "name": "right"
               }
             },
-            "return_variable": "return_value"
-          },
-          {
-            "op": "assign",
-            "variable": "total",
-            "expression": {
-              "kind": "variable",
-              "name": "return_value"
-            }
+            "return_variable": "total"
           },
           {
             "op": "print",
@@ -122,32 +114,18 @@
               }
             }
           }
-        ],
-        "call_frame": {
-          "method": "add",
-          "parameters": [
-            "a",
-            "b"
-          ],
-          "return_value": "total",
-          "call_site": "add(left, right)",
-          "expected_stack": [
-            "main",
-            "add"
-          ],
-          "return_expression": "a + b"
-        }
+        ]
       },
       "allowed_actions": [
         "step_forward",
         "step_backward",
-        "inspect",
         "reset",
         "complete"
       ],
       "assessment_ref": null,
       "hints": [
-        "A parameter receives the argument; return sends a value back to the caller."
+        "Java copies the int argument values into the method's parameters.",
+        "After return, the add frame is gone and main can use total."
       ],
       "misconception_ids": [
         "java.method.return_vs_print"
@@ -161,33 +139,32 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict whether a method call changes the caller's variable when the method returns a new value.",
+      "objective": "Predict what happens when a method reassigns a primitive parameter.",
       "parameters": {
-        "question": "int result = add(4, 3); where add returns a + b. What should result hold?",
+        "question": "static int boost(int score) { score += 2; return score; } In main, int score = 5; int next = boost(score);. What are main's score and next afterward?",
         "options": [
           {
-            "id": "seven",
-            "text": "7, the value returned by add"
+            "id": "both_seven",
+            "text": "score = 7, next = 7"
           },
           {
-            "id": "four",
-            "text": "4, because parameters cannot be used in expressions"
+            "id": "both_five",
+            "text": "score = 5, next = 5"
           },
           {
-            "id": "void",
-            "text": "Nothing, because every method call is void"
+            "id": "copy",
+            "text": "score = 5, next = 7"
           }
         ],
-        "reveal_mode": "after_student_choice"
+        "explanation": "The parameter starts with a copy of 5. Reassigning it changes only boost's local score. The caller stores the returned 7 in next."
       },
       "allowed_actions": [
         "select_option",
-        "inspect",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "The caller can store the expression value produced by a non-void method."
+        "Track the caller's score and the method's parameter in separate boxes."
       ],
       "misconception_ids": [
         "java.pass_by_value"
@@ -201,23 +178,24 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Implement a Java method with parameters and a return value, then call it from main.",
+      "objective": "Build and call a two-parameter method that returns the number of practice tasks left.",
       "parameters": {
-        "starter_code": "public class Main {\n  static int add(int a, int b) {\n    // Return the sum.\n    return 0;\n  }\n\n  public static void main(String[] args) {\n    int total = add(4, 3);\n    System.out.println(total);\n  }\n}",
-        "task": "Replace the placeholder return with a + b. Run the program and inspect the add frame, returned value, and caller's total.",
+        "language": "java",
+        "description": "Run the starter, then implement remaining and run again. Read the three lines in order. The expected results are 5, 0 and 8. completed is always between 0 and planned, inclusive.",
+        "starter_code": "public class Main {\n  static int remaining(int planned, int completed) {\n    // TODO: Return the number of tasks still to do.\n    return 0;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(remaining(8, 3));\n    System.out.println(remaining(6, 6));\n    System.out.println(remaining(8, 0));\n  }\n}",
         "repair_link": "java.methods.01.debug",
         "independent_assessment_skill": "coding.functions",
         "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
-        "write_code",
-        "run_tests",
-        "reset"
+        "run_local",
+        "reset",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "A non-void method must return a value of its declared type.",
-        "The caller's total changes only when it stores the returned value."
+        "Use both parameters in the return expression.",
+        "Subtract the tasks already completed from the number planned."
       ],
       "misconception_ids": [
         "java.method.return_vs_print"
@@ -228,75 +206,26 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
-      "objective": "Locate the method-call mistake that discards a return value.",
+      "objective": "Reproduce and repair a call that discards its returned value.",
       "parameters": {
-        "program": [
-          {
-            "op": "assign",
-            "variable": "answer",
-            "expression": {
-              "kind": "literal",
-              "value": 0
-            }
-          },
-          {
-            "op": "call",
-            "function": "add",
-            "target": 4,
-            "arguments": {
-              "a": {
-                "kind": "literal",
-                "value": 5
-              },
-              "b": {
-                "kind": "literal",
-                "value": 7
-              }
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "answer"
-            }
-          },
-          {
-            "op": "halt"
-          },
-          {
-            "op": "return",
-            "expression": {
-              "kind": "binary",
-              "operator": "+",
-              "left": {
-                "kind": "variable",
-                "name": "a"
-              },
-              "right": {
-                "kind": "variable",
-                "name": "b"
-              }
-            }
-          }
-        ],
-        "buggy_line": "add(5, 7);",
-        "repair_prompt": "The method returns 12, but the caller still prints 0. Store the returned value in answer before printing.",
+        "language": "java",
+        "description": "Run the program. It prints 5 even though boost computes 7. Change only the call in main so the dashboard prints 7, then run again.",
+        "starter_code": "public class Main {\n  static int boost(int score) {\n    score += 2;\n    return score;\n  }\n\n  public static void main(String[] args) {\n    int score = 5;\n    boost(score);\n    System.out.println(score);\n  }\n}",
+        "repair_prompt": "Keep boost as written. Assign its result to the variable that main prints.",
         "repair_link": "java.methods.01.construct"
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "inspect",
+        "run_local",
         "reset",
-        "complete"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Calling a non-void method and ignoring its result is different from assigning that result."
+        "Follow where the returned int goes when the call has no assignment.",
+        "Store the returned int back into main's score."
       ],
       "misconception_ids": [
         "java.method.return_vs_print"
@@ -310,20 +239,22 @@
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Transfer the method model to a validation helper that returns a boolean.",
+      "objective": "Use a boolean method result to route a submission at a configurable cutoff.",
       "parameters": {
-        "starter_code": "public class Main {\n  static boolean isPassing(int score) {\n    // Return whether score reaches the passing threshold.\n    return false;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(isPassing(72));\n  }\n}",
-        "task": "Replace the placeholder return with a condition that works for both passing and failing scores.",
-        "focus": "return values can be booleans, not only numbers"
+        "language": "java",
+        "description": "Implement isPassing and run below, at, and above the cutoff. The last two calls use the same score with different cutoffs. The expected lines are Retry, Review unlocked, Review unlocked, Retry.",
+        "starter_code": "public class Main {\n  static boolean isPassing(int score, int cutoff) {\n    // TODO: Return whether the score meets the cutoff.\n    return false;\n  }\n\n  static void displayResult(int score, int cutoff) {\n    if (isPassing(score, cutoff)) {\n      System.out.println(\"Review unlocked\");\n    } else {\n      System.out.println(\"Retry\");\n    }\n  }\n\n  public static void main(String[] args) {\n    displayResult(59, 60);\n    displayResult(60, 60);\n    displayResult(61, 60);\n    displayResult(61, 62);\n  }\n}",
+        "focus": "A returned boolean can control a branch in the caller."
       },
       "allowed_actions": [
-        "write_code",
-        "run_tests",
-        "reset"
+        "run_local",
+        "reset",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "The method should return the comparison itself; main decides how to display it."
+        "Treat the cutoff as an input and check what the method should return at equality.",
+        "You can return the comparison itself."
       ],
       "misconception_ids": [
         "java.method.return_type"
@@ -344,35 +275,35 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Retrieve the difference between returning a value and printing a value.",
+      "objective": "Recall where a returned value goes when it is used inside another expression.",
       "parameters": {
-        "question": "What does return do inside a non-void Java method?",
+        "question": "When doublePoints(3) returns 6, what does int total = 10 + doublePoints(3); do?",
         "options": [
           {
-            "id": "send",
-            "text": "Sends a value back to the caller and ends that method call"
+            "id": "printed",
+            "text": "Prints 6 and stores 10"
           },
           {
-            "id": "screen",
-            "text": "Always prints the value to the console"
+            "id": "added",
+            "text": "Stores 16 without printing"
           },
           {
-            "id": "loop",
-            "text": "Repeats the method until the value changes"
+            "id": "only_return",
+            "text": "Stores 6 without printing"
           }
         ],
-        "delay_label": "Recall before viewing the trace again"
+        "explanation": "The call supplies 6 as the right operand of +. main stores 16. No statement here writes to the console."
       },
       "allowed_actions": [
         "select_option",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Printing is an output side effect; returning is how a method produces a caller-visible value."
+        "Substitute the return value at the call site before evaluating the addition."
       ],
       "misconception_ids": [
-        "java.pass_by_value"
+        "java.method.return_vs_print"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}

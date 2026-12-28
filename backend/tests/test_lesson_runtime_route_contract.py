@@ -101,7 +101,7 @@ def test_canonical_java_package_is_adapted_into_backend_runtime(monkeypatch):
     assert lesson is not None
     assert lesson["canonical_skill"] == "dsa.arrays"
     assert [step["id"] for step in lesson["steps"]] == [
-        "feel", "discover", "predict", "construct", "debug", "transfer", "retrieve",
+        "feel", "discover", "predict", "construct", "debug", "debug_repair", "transfer", "retrieve",
     ]
     construct = next(step for step in lesson["steps"] if step["id"] == "construct")
     assert construct["step_type"] == "visual_lab"

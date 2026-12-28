@@ -1,19 +1,51 @@
 {
   "schema_version": 1,
   "lesson_id": "c.loops.for.01",
-  "content_version": 5,
+  "content_version": 6,
   "skill_id": "coding.for_loops",
   "title": "C for Loops",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect a C loop bound to a task that must run exactly once per slot.",
+      "parameters": {
+        "question": "Four lockers are numbered 0 through 3. A loop picks one locker per pass. Which stopping rule would you try?",
+        "options": [
+          {"id": "before_four", "text": "Keep going while the locker number is less than 4."},
+          {"id": "before_three", "text": "Keep going while the locker number is less than 3."},
+          {"id": "through_four", "text": "Keep going while the locker number is at most 4."}
+        ],
+        "explanation": "The number 4 is the count and the first unavailable index. Keep going while the index is less than 4."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The first locker is numbered 0. Find the largest number the loop should accept."
+      ],
+      "misconception_ids": [
+        "c.loops.off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "for loops repeat a block while a condition is true",
+      "objective": "Step through int sum = 0; for (int i = 1; i <= 4; i++) { sum += i; }. Track which value the body adds, when i advances, and which condition check ends the loop.",
       "parameters": {
         "program": [
           {"op": "assign", "variable": "sum", "expression": {"kind": "literal", "value": 0}},
@@ -24,6 +56,12 @@
           {"op": "jump", "target": 2},
           {"op": "print", "expression": {"kind": "variable", "name": "sum"}},
           {"op": "halt"}
+        ],
+        "prediction_prompt": "When the check first fails, which change did the previous pass make?",
+        "prediction_options": [
+          "It advanced i from 4 to 5.",
+          "It reset i to 1.",
+          "It added 5 to sum."
         ]
       },
       "allowed_actions": [
@@ -33,12 +71,47 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "for loops repeat a block while a condition is true",
-        "The loop variable changes each iteration"
+        "Read the trace in this order: test, body, update, then test again.",
+        "Rewind from the first false test to see the update that made it false."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "c.loops.update_order"
+      ],
       "completion_condition": "trace_halted",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "predict_choice",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Commit to an output before opening the zero-based loop trace.",
+      "parameters": {
+        "question": "What numbers does for (int i = 0; i < 3; i++) { printf(\"%d\\n\", i); } print?",
+        "options": [
+          {"id": "zero_through_three", "text": "0, 1, 2, 3"},
+          {"id": "one_through_three", "text": "1, 2, 3"},
+          {"id": "zero_through_two", "text": "0, 1, 2"}
+        ]
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write one row for each value that passes the condition. Keep the final failed test separate."
+      ],
+      "misconception_ids": [
+        "c.loops.off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
@@ -46,7 +119,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the outcome for C for Loops",
+      "objective": "Check your prediction by tracing for (int i = 0; i < 3; i++) { printf(\"%d\\n\", i); }. Compare the final value of i with the last printed value.",
       "parameters": {
         "program": [
           {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
@@ -55,6 +128,12 @@
           {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
           {"op": "jump", "target": 1},
           {"op": "halt"}
+        ],
+        "prediction_prompt": "At the first failed check, which value is tested?",
+        "prediction_options": [
+          "2",
+          "3",
+          "4"
         ]
       },
       "allowed_actions": [
@@ -64,30 +143,48 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "for loops repeat a block while a condition is true",
-        "The loop variable changes each iteration"
+        "A value can be tested without being printed. Check the condition before following the body."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "c.loops.off_by_one"
+      ],
       "completion_condition": "trace_halted",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
-      "id": "construct",
+      "id": "build",
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
-      "objective": "Apply C for Loops independently",
-      "parameters": {},
+      "scored": false,
+      "objective": "Write a C for loop that counts down from start to 1 and prints each number, one per line. Run with start = 4, then try start = 1 and start = 0.",
+      "parameters": {
+        "language": "c",
+        "description": "For start = 4, the output should be 4, 3, 2, 1 on separate lines. For start = 1, print one line. For start = 0, print nothing.",
+        "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int start = 4;\n    // Write the countdown for loop here.\n    return 0;\n}\n"
+      },
       "allowed_actions": [
-        "run_tests",
-        "submit"
+        "write_code",
+        "run_local",
+        "reset",
+        "continue"
       ],
-      "assessment_ref": "c.loops.for.01.construct.assess",
-      "hints": [],
-      "misconception_ids": [],
+      "assessment_ref": null,
+      "hints": [
+        "Initialize the counter to start and test i >= 1 before printing.",
+        "After printing i with printf(\"%d\\n\", i), decrement i before the next test.",
+        "With start = 0, the very first test should fail."
+      ],
+      "misconception_ids": [
+        "c.loops.update_order",
+        "c.loops.off_by_one"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "break",
@@ -95,7 +192,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Break an off-by-one loop and trace why i <= 3 reads one iteration too many.",
+      "objective": "A loop meant to print the three indexes of a tray uses for (int i = 0; i <= 3; i++). Trace the extra print and identify the one-character repair.",
       "parameters": {
         "program": [
           {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
@@ -105,38 +202,62 @@
           {"op": "jump", "target": 1},
           {"op": "halt"}
         ],
-        "question": "For i = 0; i <= 3; i++, how many iterations run?",
-        "options": [
-          {"id": "a", "text": "3"},
-          {"id": "b", "text": "4"},
-          {"id": "c", "text": "It never stops"}
+        "prediction_prompt": "Which change removes the extra pass while keeping the three intended ones?",
+        "prediction_options": [
+          "Start at 1.",
+          "Change <= 3 to < 3.",
+          "Change i++ to i += 2."
         ]
       },
-      "allowed_actions": ["select_option"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["The boundary value 3 is included by <=; count 0, 1, 2 and 3."],
-      "misconception_ids": ["c.loops.off_by_one"],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "hints": [
+        "Look at the branch when i is exactly 3. With <=, equality sends execution into the body.",
+        "An exclusive bound of 3 admits indexes 0, 1 and 2."
+      ],
+      "misconception_ids": [
+        "c.loops.off_by_one"
+      ],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "transfer",
       "intent": "transfer",
-      "widget_id": "code_sandbox",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Transfer loop boundaries to printing the indexes of a four-element array exactly once.",
+      "objective": "Apply an exclusive bound to a partial scan, including the edge case where the scan is empty.",
       "parameters": {
-        "language": "c",
-        "starter_code": "int values[4] = {2, 4, 6, 8};\nfor (int i = 0; i < 4; i++) {\n    // print i and values[i]\n}\n",
-        "test_cases": []
+        "question": "The first two readings are already checked. A function must visit exactly the remaining indexes 2 through count - 1. It must do zero work when count is 2. Which header fits?",
+        "options": [
+          {"id": "include_count", "text": "for (int i = 2; i <= count; i++)"},
+          {"id": "skip_two", "text": "for (int i = 3; i < count; i++)"},
+          {"id": "exclusive", "text": "for (int i = 2; i < count; i++)"}
+        ],
+        "explanation": "Starting at 2 skips the checked prefix. The test i < count rejects count itself, and rejects the first iteration when count is 2."
       },
-      "allowed_actions": ["write_code", "submit"],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
       "assessment_ref": null,
-      "hints": ["Start at zero and stop before four."],
-      "misconception_ids": ["c.loops.off_by_one"],
+      "hints": [
+        "Try count = 2 first: the initial test must be false. Then try count = 3: the body should visit only index 2."
+      ],
+      "misconception_ids": [
+        "c.loops.off_by_one"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "return",
@@ -144,19 +265,47 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Retrieve the loop execution order after a gap.",
+      "objective": "Recall the execution order of a C for loop from memory.",
       "parameters": {
-        "question": "What happens after a for-loop body finishes?",
+        "question": "For a C for loop with an update expression, what happens after the body finishes normally?",
         "options": [
-          {"id": "a", "text": "The update runs, then the condition is checked"},
-          {"id": "b", "text": "The body runs again without checking"},
-          {"id": "c", "text": "The initialization runs again"}
-        ]
+          {"id": "again", "text": "The body runs again immediately."},
+          {"id": "update", "text": "The update runs, then the condition is tested."},
+          {"id": "initialize", "text": "The initializer runs again, then the condition is tested."}
+        ],
+        "explanation": "The initializer runs once. After each normal body execution, the update runs before the next condition check."
       },
-      "allowed_actions": ["select_option"],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
       "assessment_ref": null,
-      "hints": ["A for loop updates its counter before the next condition check."],
-      "misconception_ids": ["c.loops.update_order"],
+      "hints": [
+        "Say the cycle from the first test onward, then compare your answer."
+      ],
+      "misconception_ids": [
+        "c.loops.update_order"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "C for-loop code assessment",
+      "parameters": {},
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "c.loops.for.01.construct.assess",
+      "hints": [],
+      "misconception_ids": [],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }

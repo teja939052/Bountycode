@@ -1,12 +1,46 @@
 {
   "schema_version": 1,
   "lesson_id": "python.conditionals.if_else.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "coding.conditionals",
-  "title": "Python if/elif/else Conditionals",
+  "title": "Python if and else",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A payment app must show one message when the balance equals the price. Which rule needs checking?",
+      "parameters": {
+        "question": "A payment app must show one message when the balance equals the price. Which rule needs checking?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Whether equality allows payment"
+          },
+          {
+            "id": "1",
+            "text": "Whether both messages should print"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Test the exact value at the boundary."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
     {
       "id": "discover",
       "intent": "discover",
@@ -115,6 +149,204 @@
       "assessment_ref": null,
       "hints": [
         "Zero belongs to the else branch of n < 0."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Balance is 50. Which message runs when payment requires balance >= 50?",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "balance",
+            "expression": {
+              "kind": "literal",
+              "value": 50
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": ">=",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 50
+              }
+            },
+            "if_true": 2,
+            "if_false": 4
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "Pay"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 5
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "Top up"
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ],
+        "language": "python",
+        "prediction_required": true,
+        "prediction_prompt": "Balance is 50. Which message runs when payment requires balance >= 50?",
+        "prediction_options": [
+          "Pay only",
+          "Top up only",
+          "Both messages"
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate >= at exactly 50."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "guided_build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Complete the payment check. Try balances 49, 50 and 51.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "balance = 50\n# Print Pay if the balance covers a price of 50.\n# Otherwise print Top up.\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write the condition using >=.",
+        "Indent each message inside its branch."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Repair the boundary bug. At exactly 50, paying should be allowed.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "balance = 50\nif balance > 50:\n    print(\"Pay\")\nelse:\n    print(\"Top up\")\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The error is in the comparison at equality.",
+        "Check 49 and 51 after repairing 50."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A bus starts boarding at minute 10. Print Wait before then or Board from minute 10. Check 9, 10 and 11.",
+      "parameters": {
+        "language": "python",
+        "starter_code": "minute = 10\n# Print one message using if and else.\n",
+        "test_cases": []
+      },
+      "allowed_actions": [
+        "write_code",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Translate 'from minute 10' into a comparison."
+      ],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "If an if condition is false, what happens to its body?",
+      "parameters": {
+        "question": "If an if condition is false, what happens to its body?",
+        "options": [
+          {
+            "id": "0",
+            "text": "It is skipped and else runs when present"
+          },
+          {
+            "id": "1",
+            "text": "It runs before else"
+          },
+          {
+            "id": "2",
+            "text": "It runs only when else is empty"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Trace one condition and follow its branch."
       ],
       "misconception_ids": [
         "ct.both_branches_executed"
