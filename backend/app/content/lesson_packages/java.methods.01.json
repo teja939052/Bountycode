@@ -16,17 +16,99 @@
       "objective": "Trace how arguments enter a method and how the returned value becomes the caller's value.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "base", "expression": {"kind": "literal", "value": 4}},
-          {"op": "assign", "variable": "extra", "expression": {"kind": "literal", "value": 3}},
-          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "base"}, "right": {"kind": "variable", "name": "extra"}}},
-          {"op": "print", "expression": {"kind": "variable", "name": "total"}}
+          {
+            "op": "assign",
+            "variable": "left",
+            "expression": {
+              "kind": "literal",
+              "value": 4
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "right",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "call",
+            "function": "add",
+            "parameters": [
+              "a",
+              "b"
+            ],
+            "args": [
+              {
+                "kind": "variable",
+                "name": "left"
+              },
+              {
+                "kind": "variable",
+                "name": "right"
+              }
+            ]
+          },
+          {
+            "op": "return",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "total",
+            "expression": {
+              "kind": "variable",
+              "name": "return_value"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
         ],
-        "call_frame": {"method": "add", "parameters": ["base", "extra"], "return_value": "total"}
+        "call_frame": {
+          "method": "add",
+          "parameters": [
+            "a",
+            "b"
+          ],
+          "return_value": "total",
+          "call_site": "add(left, right)",
+          "expected_stack": [
+            "main",
+            "add"
+          ],
+          "return_expression": "a + b"
+        }
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["A parameter receives the argument; return sends a value back to the caller."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "A parameter receives the argument; return sends a value back to the caller."
+      ],
+      "misconception_ids": [
+        "java.method.return_vs_print"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -40,16 +122,33 @@
       "parameters": {
         "question": "int result = add(4, 3); where add returns a + b. What should result hold?",
         "options": [
-          {"id": "seven", "text": "7, the value returned by add"},
-          {"id": "four", "text": "4, because parameters cannot be used in expressions"},
-          {"id": "void", "text": "Nothing, because every method call is void"}
+          {
+            "id": "seven",
+            "text": "7, the value returned by add"
+          },
+          {
+            "id": "four",
+            "text": "4, because parameters cannot be used in expressions"
+          },
+          {
+            "id": "void",
+            "text": "Nothing, because every method call is void"
+          }
         ],
         "reveal_mode": "after_student_choice"
       },
-      "allowed_actions": ["select_option", "inspect", "reset"],
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["The caller can store the expression value produced by a non-void method."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "The caller can store the expression value produced by a non-void method."
+      ],
+      "misconception_ids": [
+        "java.pass_by_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -61,10 +160,18 @@
       "scored": true,
       "objective": "Implement a Java method with parameters and a return value, then call it from main.",
       "parameters": {},
-      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "java.methods.01.construct.v2",
-      "hints": ["Write the return type and parameter list first; return the computed value instead of printing inside the method."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "Write the return type and parameter list first; return the computed value instead of printing inside the method."
+      ],
+      "misconception_ids": [
+        "java.pass_by_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -77,17 +184,71 @@
       "objective": "Locate the method-call mistake that discards a return value.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "answer", "expression": {"kind": "literal", "value": 0}},
-          {"op": "assign", "variable": "computed", "expression": {"kind": "literal", "value": 12}},
-          {"op": "print", "expression": {"kind": "variable", "name": "answer"}}
+          {
+            "op": "assign",
+            "variable": "answer",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "call",
+            "function": "add",
+            "parameters": [
+              "a",
+              "b"
+            ],
+            "args": [
+              {
+                "kind": "literal",
+                "value": 5
+              },
+              {
+                "kind": "literal",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "op": "return",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "answer"
+            }
+          }
         ],
         "buggy_line": "add(5, 7);",
-        "repair_prompt": "Trace where the return value must be assigned so the caller can print it."
+        "repair_prompt": "The method returns 12, but the caller still prints 0. Store the returned value in answer before printing."
       },
-      "allowed_actions": ["step_forward", "step_backward", "inspect", "reset"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Calling a non-void method and ignoring its result is different from assigning that result."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "Calling a non-void method and ignoring its result is different from assigning that result."
+      ],
+      "misconception_ids": [
+        "java.method.return_vs_print"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -103,10 +264,18 @@
         "task": "Replace the placeholder return with a condition that works for both passing and failing scores.",
         "focus": "return values can be booleans, not only numbers"
       },
-      "allowed_actions": ["write_code", "run_tests", "reset"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["The method should return the comparison itself; main decides how to display it."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "The method should return the comparison itself; main decides how to display it."
+      ],
+      "misconception_ids": [
+        "java.pass_by_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -120,22 +289,40 @@
       "parameters": {
         "question": "What does return do inside a non-void Java method?",
         "options": [
-          {"id": "send", "text": "Sends a value back to the caller and ends that method call"},
-          {"id": "screen", "text": "Always prints the value to the console"},
-          {"id": "loop", "text": "Repeats the method until the value changes"}
+          {
+            "id": "send",
+            "text": "Sends a value back to the caller and ends that method call"
+          },
+          {
+            "id": "screen",
+            "text": "Always prints the value to the console"
+          },
+          {
+            "id": "loop",
+            "text": "Repeats the method until the value changes"
+          }
         ],
         "delay_label": "Recall before viewing the trace again"
       },
-      "allowed_actions": ["select_option", "reset"],
+      "allowed_actions": [
+        "select_option",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Printing is an output side effect; returning is how a method produces a caller-visible value."],
-      "misconception_ids": ["java.pass_by_value"],
+      "hints": [
+        "Printing is an output side effect; returning is how a method produces a caller-visible value."
+      ],
+      "misconception_ids": [
+        "java.pass_by_value"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": ["java.pass_by_value"],
+  "misconception_ids": [
+    "java.pass_by_value"
+  ],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.classes_objects_java",
@@ -144,5 +331,7 @@
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": ["java.classes_objects_java"]
+  "prerequisites": [
+    "java.classes_objects_java"
+  ]
 }
