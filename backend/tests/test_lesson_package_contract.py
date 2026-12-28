@@ -13,6 +13,9 @@ Validation is layered:
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
@@ -26,6 +29,7 @@ from app.content.lesson_package import (
     EXPERIENCE_TEMPLATES,
     LessonPackage,
     PackageValidationError,
+    notebook_beat_coverage,
     package_to_lesson_definition,
     validate_lesson_package,
 )
@@ -160,6 +164,24 @@ def test_error_shape_is_structured():
     assert e.field_path == "skill_id"
     assert e.category == "skill"
     assert e.expected is not None
+
+
+def test_java_preview_packages_cover_all_seven_notebook_beats():
+    package_dir = Path(__file__).parents[1] / "app" / "content" / "lesson_packages"
+    lesson_ids = (
+        "java.types_objects.01",
+        "java.arrays.02",
+        "java.methods.01",
+        "java.references.dispatch.vertical.01",
+        "java.polymorphism.dispatch.01",
+    )
+    for lesson_id in lesson_ids:
+        raw = json.loads((package_dir / f"{lesson_id}.json").read_text(encoding="utf-8"))
+        package = LessonPackage.model_validate(raw)
+        coverage = notebook_beat_coverage(package.activities)
+        missing = [beat["label"] for beat in coverage if not beat["covered"]]
+        assert not missing, f"{lesson_id} is missing notebook beats: {missing}"
+        assert all(beat["interactive"] for beat in coverage)
 
 
 def test_all_registry_values_are_non_empty():
