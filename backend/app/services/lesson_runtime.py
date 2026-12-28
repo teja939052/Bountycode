@@ -766,7 +766,7 @@ class LessonRuntime:
         data = step if isinstance(step, dict) else step.model_dump()
         options = data.get("options")
         return bool(
-            data.get("step_type") == "interactive"
+            data.get("step_type") in {"interactive", "visual_lab"}
             and data.get("widget_id") == "decision_card"
             and not data.get("simulation_engine_id")
             and not data.get("assessment_ref")
