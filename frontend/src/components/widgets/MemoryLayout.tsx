@@ -9,6 +9,9 @@ type MemoryLayoutProps = {
   skillId?: string;
   stack?: StackCell[];
   heap?: HeapCell[];
+  variables?: Array<{ name: string; type?: string; value?: unknown; object_id?: string }> | Record<string, unknown>;
+  objects?: Array<{ id: string; class?: string; type?: string; fields?: Record<string, unknown>; value?: unknown; address?: string }>;
+  references?: Record<string, string | null>;
   simulationView?: MemoryView | null;
   sessionId?: string;
   onAction?: (action: string, payload?: Record<string, unknown>) => void | Promise<void>;
@@ -47,6 +50,9 @@ export default function MemoryLayout({
   skillId = "c.memory_layout",
   stack = [],
   heap = [],
+  variables,
+  objects = [],
+  references = {},
   simulationView,
   sessionId,
   onAction,
@@ -56,10 +62,41 @@ export default function MemoryLayout({
   const [selectedObject, setSelectedObject] = useState("");
   const [selectedField, setSelectedField] = useState("value");
   const [replacementValue, setReplacementValue] = useState("");
-  const sourceKey = useMemo(() => JSON.stringify([stack, heap]), [stack, heap]);
-  const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[] }>({ key: sourceKey, stack, heap });
-  const visibleStack = simulationView?.stack ?? (localSnapshot.key === sourceKey ? localSnapshot.stack : stack);
-  const visibleHeap = simulationView?.heap ?? (localSnapshot.key === sourceKey ? localSnapshot.heap : heap);
+  const normalizedObjects: HeapCell[] = objects.map((object) => ({
+    id: object.id,
+    name: object.id,
+    class: object.class || object.type || "Object",
+    fields: object.fields || (object.value === undefined ? {} : { value: object.value }),
+    value: object.value,
+    address: object.address || object.id,
+    referencedBy: Object.entries(references).filter(([, target]) => target === object.id).map(([name]) => name),
+  }));
+  const normalizedStack: StackCell[] = (() => {
+    if (Array.isArray(variables)) return variables.map((variable) => {
+      const target = references[variable.name] ?? variable.object_id;
+      const targetObject = target ? normalizedObjects.find((item) => item.id === target) : undefined;
+      return target
+        ? { name: variable.name, kind: "reference", type: variable.type || targetObject?.class, object_id: target, value: `ref → ${targetObject?.address || target}`, address: `frame:${variable.name}` }
+        : { name: variable.name, kind: "primitive", type: variable.type || "int", value: variable.value, address: `frame:${variable.name}` };
+    });
+    if (variables && typeof variables === "object") return Object.entries(variables).map(([name, value]) => {
+      const target = references[name];
+      const targetObject = target ? normalizedObjects.find((item) => item.id === target) : undefined;
+      return target
+        ? { name, kind: "reference", type: targetObject?.class, object_id: target, value: `ref → ${targetObject?.address || target}`, address: `frame:${name}` }
+        : { name, kind: "primitive", type: typeof value, value, address: `frame:${name}` };
+    });
+    return Object.entries(references).map(([name, target]) => {
+      const targetObject = target ? normalizedObjects.find((item) => item.id === target) : undefined;
+      return { name, kind: "reference", type: targetObject?.class, object_id: target || undefined, value: targetObject ? `ref → ${targetObject.address}` : "null", address: `frame:${name}` };
+    });
+  })();
+  const initialStack = stack.length ? stack : normalizedStack;
+  const initialHeap = heap.length ? heap : normalizedObjects;
+  const sourceKey = useMemo(() => JSON.stringify([initialStack, initialHeap]), [initialStack, initialHeap]);
+  const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[] }>({ key: sourceKey, stack: initialStack, heap: initialHeap });
+  const visibleStack = simulationView?.stack ?? (localSnapshot.key === sourceKey ? localSnapshot.stack : initialStack);
+  const visibleHeap = simulationView?.heap ?? (localSnapshot.key === sourceKey ? localSnapshot.heap : initialHeap);
   const references = visibleStack.filter((item) => isReference(item, visibleHeap));
   const source = references.find((item) => item.name === sourceName) || references[0];
   const chosenObject = visibleHeap.find((item) => objectId(item) === selectedObject) || visibleHeap[0];
@@ -152,7 +189,7 @@ export default function MemoryLayout({
             <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary disabled:opacity-40" disabled={!chosenObject || !replacementValue} onClick={() => submitAction("mutate_object", { object_id: objectId(chosenObject), field: selectedField, value: replacementValue }, () => ({ stack: visibleStack, heap: visibleHeap.map((item) => item === chosenObject ? { ...item, fields: { ...(item.fields || { value: item.value }), [selectedField]: replacementValue }, value: selectedField === "value" ? replacementValue : item.value } : item) }))}>
               Mutate shared object
             </button>
-            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary" onClick={() => submitAction("reset", {}, () => ({ stack, heap }))}>
+            <button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-3 text-xs font-semibold text-text-primary" onClick={() => submitAction("reset", {}, () => ({ stack: initialStack, heap: initialHeap }))}>
               <RotateCcw size={13} /> Reset
             </button>
           </div>
