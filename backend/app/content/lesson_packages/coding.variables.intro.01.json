@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "coding.variables.intro.01",
-  "content_version": 5,
+  "content_version": 6,
   "skill_id": "coding.variables",
   "title": "Variables and Assignment",
   "estimated_minutes": 15,
@@ -50,7 +50,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Step through a value changing from 10 to 18. Watch the variable, then compare both print results.",
+      "objective": "Step through saving a score, changing the original, and printing both values.",
       "parameters": {
         "program": [
           {
@@ -62,7 +62,8 @@
             }
           },
           {
-            "op": "print",
+            "op": "assign",
+            "variable": "saved",
             "expression": {
               "kind": "variable",
               "name": "score"
@@ -82,6 +83,13 @@
               "kind": "variable",
               "name": "score"
             }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "saved"
+            }
           }
         ]
       },
@@ -92,8 +100,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assignment updates the current value.",
-        "A printed result does not change retroactively."
+        "Track the value copied into saved before score changes.",
+        "The final print reads saved, which was assigned earlier."
       ],
       "misconception_ids": [
         "ct.variable_permanent_first_value"
