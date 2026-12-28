@@ -654,16 +654,18 @@ class JavaReferenceEngine(SimulationEngine):
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
         if state.get("error"):
             return ["reset"]
-        return [
+        actions = [
             "inspect",
             "assign_primitive",
             "alias_reference",
             "reassign_reference",
             "mutate_object",
             "copy_object",
-            "complete",
             "reset",
         ]
+        if state.get("interaction_count", 0) > 0:
+            actions.append("complete")
+        return actions
 
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         import copy
@@ -776,6 +778,7 @@ class JavaReferenceEngine(SimulationEngine):
             "primitives": copy.deepcopy(primitives),
             "objects": copy.deepcopy(objects),
             "completed": bool(state.get("completed")),
+            "can_complete": state.get("interaction_count", 0) > 0,
             "last_action": state.get("last_action"),
             "error": state.get("error"),
         }
