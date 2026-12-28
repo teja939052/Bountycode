@@ -1,5 +1,5 @@
 import { requestWithRetry as request } from "./request";
-import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile } from "@/components/learning/experience/contracts";
+import type { ActivityCard, ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 
 type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; status?:string; distinct_questions: number };
@@ -20,6 +20,28 @@ export function mapSkill(row: EvidenceRow): Skill {
     reason: !hasValidEvidenceCount ? "Evidence count unavailable" : mastery === null ? "Canonical mastery not measured" : "Recorded canonical mastery",
   };
 }
+export function mapAssessmentCatalogItem(row: { skill_id: string; available: unknown }): ActivityCard {
+  const hasValidCount = typeof row.available === "number" && Number.isSafeInteger(row.available) && row.available >= 0;
+  const available = hasValidCount ? row.available : 0;
+  const launchable = hasValidCount && available > 0;
+  const title = row.skill_id.replaceAll(".", " · ").replaceAll("_", " ");
+  return {
+    id: row.skill_id,
+    title,
+    domain: row.skill_id.split(".")[0],
+    kind: "Independent concept check",
+    difficulty: "mixed",
+    minutes: 0,
+    launchable,
+    destination: launchable ? "/prepare/assessment/" + encodeURIComponent(row.skill_id) : undefined,
+    reason: launchable
+      ? available + " unused or resumable released checks"
+      : hasValidCount
+        ? "No unused or resumable released checks are available."
+        : "Assessment availability could not be verified.",
+  };
+}
+
 const fresh = { cache: "no-store" as const };
 async function today(minutes?: number): Promise<Screen> {
   const query = minutes === undefined ? "" : "?budget_minutes=" + encodeURIComponent(String(minutes));
@@ -64,7 +86,8 @@ export const experienceApi: ExperiencePort = {
       case "practice": return { kind: "practice", activities: [] }; // PracticeLibrary owns the paginated released catalogue.
       case "assessments": {
         const catalog = await request<{skills:{skill_id:string;available:number}[]}>("/api/v1/questions/assessment/catalog",fresh);
-        return {kind:"assessments",activities:catalog.skills.map(s=>({id:s.skill_id,title:s.skill_id.replaceAll("."," · ").replaceAll("_"," "),domain:s.skill_id.split(".")[0],kind:"Independent concept check",difficulty:"mixed",minutes:0,launchable:true,destination:"/prepare/assessment/"+encodeURIComponent(s.skill_id),reason:s.available+" unused or resumable released checks"}))};
+        if (!Array.isArray(catalog.skills)) throw new Error("Invalid assessment catalog response");
+        return {kind:"assessments",activities:catalog.skills.map(mapAssessmentCatalogItem)};
       }
       case "interview": return unavailable("Adaptive interview");
     }
