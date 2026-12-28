@@ -1,0 +1,121 @@
+{
+  "status": "ORACLE_FIXTURES_NOT_ACTUAL_RUNTIME_TRACE",
+  "source": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++;\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}",
+  "normal_frames": [
+    {
+      "i": 0,
+      "j": 0,
+      "count": 1,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "count": 2,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "count": 3,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "count": 4,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "count": 5,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "count": 6,
+      "valid": true,
+      "source_line": 7
+    }
+  ],
+  "broken_frames": [
+    {
+      "i": 0,
+      "j": 0,
+      "count": 1,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "count": 2,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "count": 3,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "count": 4,
+      "valid": false,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "count": 5,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "count": 6,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "count": 7,
+      "valid": true,
+      "source_line": 7
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "count": 8,
+      "valid": false,
+      "source_line": 7
+    }
+  ],
+  "first_divergence": {
+    "line": 6,
+    "node_kind": "LESS_THAN_EQUAL",
+    "expected": "j < cols",
+    "actual": "j <= cols",
+    "first_invalid_state": {
+      "i": 0,
+      "j": 3
+    }
+  },
+  "syntax_diagnostic": {
+    "line": 8,
+    "kind": "ERROR",
+    "expected": "semicolon missing; use actual compiler source span and diagnostic, not this description as fabricated runtime output"
+  }
+}

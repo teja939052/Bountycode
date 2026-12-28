@@ -1,0 +1,160 @@
+{
+  "status": "SYNTHETIC_TEST_FIXTURES_ONLY_NOT_APPROVED",
+  "lesson_id": "computational_thinking.nested_loops.01",
+  "content_version": 2,
+  "skill_id": "coding.nested_loops",
+  "formative": [
+    {
+      "id": "reference:nested:guided-count",
+      "answer": 12,
+      "misconception_on_addition": "nested.add_instead_of_multiply",
+      "authority": "formative_only"
+    },
+    {
+      "id": "reference:nested:guided-code",
+      "coding_contract": "grid_pairs",
+      "authority": "formative_only"
+    },
+    {
+      "id": "reference:nested:guided-triangle",
+      "expected_count": 6,
+      "authority": "formative_only"
+    }
+  ],
+  "independent": [
+    {
+      "id": "reference:nested:independent-boundary",
+      "family": "zero_based_boundaries",
+      "prompt": "A report loop visits 5 departments. For each, it visits items with index 0 through 6 inclusive. How many visits?",
+      "answer": 35,
+      "distractors": {
+        "12": "nested.add_instead_of_multiply",
+        "30": "nested.inclusive_bound"
+      },
+      "hints_allowed": false
+    },
+    {
+      "id": "reference:nested:independent-scope",
+      "family": "inner_initializer_scope",
+      "prompt": "An outer loop visits 4 rooms. Its inner loop initializes k=2 on every room and repeats while k<5, incrementing k. How many inner iterations?",
+      "answer": 12,
+      "distractors": {
+        "3": "nested.inner_not_reset",
+        "9": "nested.inclusive_bound"
+      },
+      "hints_allowed": false
+    }
+  ],
+  "repair": [
+    {
+      "id": "reference:nested:repair-boundary",
+      "misconception": "nested.inclusive_bound",
+      "scene": "number-line",
+      "prompt": "Drag the exclusive endpoint to 4; highlight indices 0 through 3, then contrast with <=4. Predict the first invalid index before stepping.",
+      "completion": "formative_only",
+      "retest_id": "reference:nested:retest-boundary"
+    },
+    {
+      "id": "reference:nested:repair-reset",
+      "misconception": "nested.inner_not_reset",
+      "scene": "trace-grid",
+      "prompt": "Follow j when control returns to the inner initializer. Identify the first (row,column) of the second row.",
+      "completion": "formative_only",
+      "retest_id": "reference:nested:retest-reset"
+    },
+    {
+      "id": "reference:nested:repair-count",
+      "misconception": "nested.add_instead_of_multiply",
+      "scene": "grid",
+      "prompt": "Build a grid of equal rows, count one row, then sum repeated row counts.",
+      "completion": "formative_only",
+      "retest_id": "reference:nested:retest-count"
+    },
+    {
+      "id": "reference:nested:repair-variable",
+      "misconception": "nested.rectangular_assumption",
+      "scene": "triangular-grid",
+      "prompt": "Compare successive row widths and sum the cells.",
+      "completion": "formative_only",
+      "retest_id": "reference:nested:retest-variable"
+    }
+  ],
+  "retests": [
+    {
+      "id": "reference:nested:retest-boundary",
+      "family": "exclusive_range_nonzero_start",
+      "prompt": "For each of 3 batches, the inner loop starts at 2, runs while j<8 and increments by 2. How many visits?",
+      "answer": 9
+    },
+    {
+      "id": "reference:nested:retest-reset",
+      "family": "restart_while_counter",
+      "prompt": "A while loop starts p=10 afresh inside each of 5 outer turns. While p>6, p decreases by 2 each turn. Count all visits.",
+      "answer": 10
+    },
+    {
+      "id": "reference:nested:retest-count",
+      "family": "repeated_groups_non_unit_stride",
+      "prompt": "There are 7 shelves. Each shelf has labels 1,3,5,7. How many shelf-label pairs?",
+      "answer": 28
+    },
+    {
+      "id": "reference:nested:retest-variable",
+      "family": "descending_row_widths",
+      "prompt": "Four rows contain 4,3,2,1 marked cells. How many marked cells?",
+      "answer": 10
+    }
+  ],
+  "delayed": {
+    "id": "reference:nested:delayed",
+    "family": "mixed_unequal_row_widths",
+    "prompt": "A process visits 2, 4, and 6 items in three successive rounds. How many visits and why is a single fixed inner width unreliable?",
+    "answer": 12
+  },
+  "coding": {
+    "id": "grid_pairs",
+    "language": "java",
+    "stdin_contract": "two nonnegative integers rows cols",
+    "stdout_contract": "zero-based row,column pairs in row-major order followed by count=N, one line each",
+    "cases": [
+      {
+        "input": [
+          0,
+          3
+        ],
+        "expected_count": 0
+      },
+      {
+        "input": [
+          1,
+          2
+        ],
+        "expected_count": 2
+      },
+      {
+        "input": [
+          2,
+          3
+        ],
+        "expected_count": 6
+      },
+      {
+        "input": [
+          4,
+          1
+        ],
+        "expected_count": 4
+      },
+      {
+        "input": [
+          3,
+          0
+        ],
+        "expected_count": 0
+      }
+    ],
+    "reference_source": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++;\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}",
+    "logical_error_source": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j <= cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++;\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}",
+    "syntax_error_source": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}"
+  }
+}

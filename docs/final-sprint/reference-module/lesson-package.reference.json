@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "lesson_id": "computational_thinking.nested_loops.01",
+  "content_version": 2,
+  "skill_id": "coding.nested_loops",
+  "title": "Nested loops — the inner loop starts again",
+  "estimated_minutes": 25,
+  "experience": "concept_journey",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect nested repetition to rows and columns.",
+      "parameters": {
+        "prompt": "You must label every seat in a classroom. Which task repeats for every row?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Visit every column"
+          },
+          {
+            "id": "b",
+            "text": "Visit only the first column"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Picture one row at a time.",
+        "A row contains several seats."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe the inner loop reset on each outer iteration.",
+      "parameters": {
+        "language": "java",
+        "code": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j < cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++;\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}",
+        "rows": 2,
+        "cols": 3,
+        "scene": "grid_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "A nested loop runs an inner loop within each iteration of an outer loop.",
+        "prompt": "Change rows or columns, step across a row boundary; observe j reset to zero."
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Highlight i while the current row stays fixed.",
+        "Watch the inner loop condition and increment.",
+        "When j reaches cols, the next outer iteration initializes j again."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict executions without running code.",
+      "parameters": {
+        "prompt": "A 3 by 4 grid is visited with row < 3 and column < 4. How many times does the body execute?",
+        "language": "java"
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reference:nested:guided-count",
+      "hints": [
+        "Hold one row fixed.",
+        "Count the columns in that row.",
+        "Combine the counts for every row."
+      ],
+      "misconception_ids": [
+        "nested.add_instead_of_multiply"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a nested loop for dimensions supplied by the user.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "class Main {\n    public static void main(String[] args) {\n        java.util.Scanner sc = new java.util.Scanner(System.in);\n        int rows = sc.nextInt(), cols = sc.nextInt();\n        // TODO: print all zero-based (row,column) pairs, one per line.\n        // Then print count=<number of pairs>.\n    }\n}",
+        "prompt": "Implement the TODO. For input 1 2, output 0,0 then 0,1 then count=2."
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reference:nested:guided-code",
+      "hints": [
+        "Start with the outer row loop.",
+        "Initialize the column loop inside it.",
+        "Increment count only when you print a pair."
+      ],
+      "misconception_ids": [
+        "nested.inner_not_reset"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "execution_lab",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the first extra column caused by inclusive bounds.",
+      "parameters": {
+        "language": "java",
+        "code": "class Main {\n    public static void main(String[] args) {\n        int rows = 2, cols = 3;\n        int count = 0;\n        for (int i = 0; i < rows; i++) {\n            for (int j = 0; j <= cols; j++) {\n                System.out.println(i + \",\" + j);\n                count++;\n            }\n        }\n        System.out.println(\"count=\" + count);\n    }\n}",
+        "source_reference": "discover",
+        "scene": "grid_trace",
+        "prompt": "Trace until a coordinate outside the 2 by 3 grid first appears. Explain the failing condition."
+      },
+      "allowed_actions": [
+        "observe",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Valid column indices start at zero.",
+        "Check the inner comparison when j reaches cols.",
+        "The inclusive comparison accepts the first invalid column."
+      ],
+      "misconception_ids": [
+        "nested.inclusive_bound"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Transfer nested iteration to a triangular region with variable inner bounds.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "class Main {\n    public static void main(String[] args) {\n        java.util.Scanner sc = new java.util.Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO print (r,c) with 0 <= c <= r < n, then total count.\n    }\n}",
+        "prompt": "For n=3, print pairs satisfying 0<=c<=r<n. How many pairs? Explain why rows times columns no longer applies."
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "reference:nested:guided-triangle",
+      "hints": [
+        "Draw the first three rows.",
+        "The inner limit depends on r.",
+        "Sum each row's actual number of columns."
+      ],
+      "misconception_ids": [
+        "nested.rectangular_assumption"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall scope and termination before a fresh independent check.",
+      "parameters": {
+        "prompt": "What happens to a column variable declared in the inner for initializer when the outer loop advances?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The inner initializer runs again"
+          },
+          {
+            "id": "b",
+            "text": "It permanently retains the last value"
+          },
+          {
+            "id": "c",
+            "text": "The outer loop stops automatically"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Where is the declaration located?",
+        "The initializer belongs to the inner for statement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    },
+    {
+      "id": "revision",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Consolidate mental model and interview reasoning.",
+      "parameters": {
+        "prompt": "Explain rectangular versus triangular iteration; state when O(rows × cols) applies.",
+        "mind_map": [
+          "outer loop chooses row",
+          "inner initializer resets",
+          "condition guards bounds",
+          "body updates count",
+          "variable inner bounds require sum"
+        ],
+        "interview_prompt": "Why can two nested loops be O(n) instead of O(n²)? Explain using actual iteration counts.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rectangular work is rows × columns; variable bounds require summing row lengths."
+          },
+          {
+            "id": "b",
+            "text": "Every nested loop always executes n² times."
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Read loop bounds, not just loop nesting.",
+        "A constant inner bound yields a constant factor."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "mode": "reference_only"
+      }
+    }
+  ],
+  "hints": [
+    "Trace one iteration before counting all iterations.",
+    "Use the condition to identify first invalid state."
+  ],
+  "misconception_ids": [
+    "nested.add_instead_of_multiply",
+    "nested.inclusive_bound",
+    "nested.inner_not_reset",
+    "nested.rectangular_assumption"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.nested_loops",
+    "reference_only": true,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": false
+  },
+  "prerequisites": [
+    "coding.for_loops"
+  ]
+}
