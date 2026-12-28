@@ -8,6 +8,47 @@
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect zero-based indexing to a real list of student scores.",
+      "parameters": {
+        "question": "A class has four scores stored in an array. Which index names the fourth score?",
+        "options": [
+          {
+            "id": "three",
+            "text": "3, because indexes start at 0"
+          },
+          {
+            "id": "four",
+            "text": "4, because the fourth item has index 4"
+          },
+          {
+            "id": "length",
+            "text": "The array length, because it points to the last cell"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "The first cell is index 0; count forward from there."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "read one student's score from a fixed-size class array"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "array_manipulation",
