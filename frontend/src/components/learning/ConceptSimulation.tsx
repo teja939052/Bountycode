@@ -334,12 +334,16 @@ function programFrames(params: Params): SimulationFrame[] {
       return true;
     }
     if (op === "loop") {
-      if (operation.initial) execute(operation.initial, index, depth + 1);
+      if (operation.initial && !execute(operation.initial, index, depth + 1)) return false;
       let iterations = 0;
+      let conditionSatisfied = false;
       while (iterations < 40) {
         const condition = operation.condition === undefined ? { ok: true, value: iterations < Number(operation.iterations ?? 0) } : evaluateExpression(expressionInput(operation.condition), variables);
         if (!condition.ok) return unsupported(index, op, "The loop condition is not supported by the deterministic evaluator.");
-        if (!condition.value) break;
+        if (!condition.value) {
+          conditionSatisfied = true;
+          break;
+        }
         snapshot(index, op, `Loop iteration ${iterations + 1} begins while the condition is true.`);
         if (Array.isArray(operation.body) && !operation.body.every((child: any) => execute(child, index, depth + 1))) return false;
         if (operation.update) {
@@ -348,6 +352,7 @@ function programFrames(params: Params): SimulationFrame[] {
         }
         iterations += 1;
       }
+      if (!conditionSatisfied) return unsupported(index, op, "Execution tracing stopped at the 40-iteration safety limit while the loop condition remained true.");
       snapshot(index, op, `Loop exits after ${iterations} iteration${iterations === 1 ? "" : "s"}.`, "green");
       return true;
     }
