@@ -317,7 +317,8 @@
           }
         ],
         "source_evidence": "Animal.speak() and Dog.speak(String) have different parameter lists.",
-        "repair_link": "java.polymorphism.dispatch.01.construct"
+        "repair_link": "java.polymorphism.dispatch.01.construct",
+        "repair_prompt": "Compare the full method signatures. An override keeps the same parameter list; Dog.speak(String) overloads Animal.speak()."
       },
       "allowed_actions": [
         "inspect_class",
