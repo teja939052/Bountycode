@@ -20,6 +20,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.content.curriculum_manifest import (
+    CURRICULUM_MANIFEST,
     INSTRUCTIONAL_INTENT,
     SIMULATION_ENGINE_TYPES,
     WIDGET_TYPES,
@@ -185,6 +186,11 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
     for lesson_id in lesson_ids:
         raw = json.loads((package_dir / f"{lesson_id}.json").read_text(encoding="utf-8"))
         package = LessonPackage.model_validate(raw)
+        errors = validate_lesson_package(
+            package,
+            skill_ids=set(CURRICULUM_MANIFEST.all_skill_ids()),
+        )
+        assert not errors, f"{lesson_id} has package contract errors: {errors}"
         coverage = notebook_beat_coverage(package.activities)
         missing = [beat["label"] for beat in coverage if not beat["covered"]]
         assert not missing, f"{lesson_id} is missing notebook beats: {missing}"
