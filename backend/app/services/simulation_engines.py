@@ -842,13 +842,17 @@ class JavaDispatchEngine(SimulationEngine):
             "classes": class_map,
             "objects": object_map,
             "last_dispatch": None,
+            "completed": False,
             "error": None,
         }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
         if state.get("error"):
             return ["reset"]
-        return ["invoke_method", "inspect_object", "inspect_class", "reset"]
+        actions = ["invoke_method", "inspect_object", "inspect_class", "reset"]
+        if (state.get("last_dispatch") or {}).get("resolved") is True:
+            actions.append("complete")
+        return actions
 
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         new_state = dict(state)
@@ -877,10 +881,16 @@ class JavaDispatchEngine(SimulationEngine):
                     "object_class": cls_name,
                     "method": method_name,
                     "resolved_in": resolved_method.get("class") if resolved_method else None,
+                    "resolved": resolved_method is not None,
                 }
+
+        elif action == "complete":
+            if (new_state.get("last_dispatch") or {}).get("resolved") is True:
+                new_state["completed"] = True
 
         elif action == "reset":
             new_state["last_dispatch"] = None
+            new_state["completed"] = False
             new_state["error"] = None
 
         return new_state
@@ -890,11 +900,13 @@ class JavaDispatchEngine(SimulationEngine):
             "classes": {k: {"name": v["name"], "super": v.get("super"), "method_names": list(v.get("methods", {}).keys())} for k, v in state.get("classes", {}).items()},
             "objects": {k: {"id": v["id"], "class": v["class"]} for k, v in state.get("objects", {}).items()},
             "last_dispatch": state.get("last_dispatch"),
+            "completed": bool(state.get("completed")),
+            "can_complete": (state.get("last_dispatch") or {}).get("resolved") is True,
             "error": state.get("error"),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
-        return bool(state.get("error")) is False
+        return bool(state.get("completed")) and (state.get("last_dispatch") or {}).get("resolved") is True and not bool(state.get("error"))
 
     def evaluate_submission(
         self,
