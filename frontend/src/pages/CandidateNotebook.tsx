@@ -14,6 +14,7 @@ import {
 import api from "../services/api";
 import useReducedMotion from "../hooks/useReducedMotion";
 import ConceptSimulation from "../components/learning/ConceptSimulation";
+import CodeSandbox from "../components/widgets/CodeSandbox";
 
 type CandidateStep = {
   id: string;
@@ -51,6 +52,15 @@ function NotebookVisual({
   step: CandidateStep;
 }) {
   const reducedMotion = useReducedMotion();
+  if (step.widget_id === "code_sandbox") {
+    return <CodeSandbox
+      starterCode={String(params.starter_code || "")}
+      language={String(params.language || "python")}
+      description={String(params.description || step.content || "Run this code to inspect its output.")}
+      testCases={[]}
+      scored={false}
+    />;
+  }
   return <ConceptSimulation params={params} widgetId={step.widget_id} engineId={step.simulation_engine_id} reducedMotion={reducedMotion} />;
 }
 
