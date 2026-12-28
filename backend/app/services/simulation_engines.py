@@ -690,14 +690,14 @@ class JavaReferenceEngine(SimulationEngine):
         primitives = new_state["primitives"]
         if action == "assign_primitive":
             name = payload.get("variable")
-            if name not in primitives or "value" not in payload:
+            if not isinstance(name, str) or name not in primitives or "value" not in payload:
                 new_state["error"] = "Assign a value to an existing Java primitive variable."
                 return new_state
             primitives[name]["value"] = payload["value"]
         elif action == "alias_reference":
             source = payload.get("source")
             target = payload.get("target")
-            object_id = references.get(source)
+            object_id = references.get(source) if isinstance(source, str) else None
             if not isinstance(target, str) or not target.strip() or object_id is None:
                 new_state["error"] = "Choose a bound object reference and a valid target variable."
                 return new_state
@@ -710,17 +710,17 @@ class JavaReferenceEngine(SimulationEngine):
         elif action == "reassign_reference":
             name = payload.get("variable")
             object_id = payload.get("object_id")
-            if name not in references:
+            if not isinstance(name, str) or name not in references:
                 new_state["error"] = "Reassign an existing Java object reference."
                 return new_state
-            if object_id is not None and object_id not in objects:
+            if object_id is not None and (not isinstance(object_id, str) or object_id not in objects):
                 new_state["error"] = "The selected object does not exist in the heap."
                 return new_state
             references[name] = object_id
         elif action == "mutate_object":
             object_id = payload.get("object_id")
             field = payload.get("field")
-            if object_id not in objects or not isinstance(field, str) or not field.strip() or "value" not in payload:
+            if not isinstance(object_id, str) or object_id not in objects or not isinstance(field, str) or not field.strip() or "value" not in payload:
                 new_state["error"] = "Choose a heap object, field, and replacement value."
                 return new_state
             objects[object_id]["fields"][field] = payload["value"]
@@ -728,8 +728,15 @@ class JavaReferenceEngine(SimulationEngine):
             source_id = payload.get("source_id")
             new_id = payload.get("new_id")
             target = payload.get("target")
-            if source_id not in objects or not isinstance(new_id, str) or not new_id.strip() or new_id in objects:
-                new_state["error"] = "Copy requires an existing source object and a new unique object id."
+            if (
+                not isinstance(source_id, str)
+                or source_id not in objects
+                or not isinstance(new_id, str)
+                or not new_id.strip()
+                or new_id in objects
+                or target is not None and (not isinstance(target, str) or target in primitives)
+            ):
+                new_state["error"] = "Copy requires an existing source, unique object id, and valid object-reference target."
                 return new_state
             source = objects[source_id]
             objects[new_id] = {
@@ -739,9 +746,6 @@ class JavaReferenceEngine(SimulationEngine):
                 "address": payload.get("address") or f"heap:{len(objects) + 1}",
             }
             if target is not None:
-                if not isinstance(target, str) or target in primitives:
-                    new_state["error"] = "The copy target must be an object-reference variable."
-                    return new_state
                 references[target] = new_id
                 if target not in new_state["variable_order"]:
                     new_state["variable_order"].append(target)
