@@ -139,4 +139,13 @@ describe("ConceptSimulation", () => {
     expect(frames.at(-1)?.tone).toBe("rose");
     expect(frames.at(-1)?.values?.output).toEqual([]);
   });
+
+  it("refuses binary-search and two-pointer traces on unsorted arrays", () => {
+    for (const algorithm of ["binary_search", "two_pointer"]) {
+      const frames = buildSimulationFrames({ algorithm, array: [1, 8, 3, 10], target: 11 });
+      expect(frames[0].tone).toBe("rose");
+      expect(frames[0].values?.supported).toBe(false);
+      expect(frames[0].label).toBe("Sorted input required");
+    }
+  });
 });
