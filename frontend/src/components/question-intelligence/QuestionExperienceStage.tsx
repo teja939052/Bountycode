@@ -330,6 +330,7 @@ function ConceptScaffold({
   stepCount,
   questionContext,
   context,
+  storySteps,
 }: {
   kind: ExperienceKind;
   step: RecordValue;
@@ -337,8 +338,13 @@ function ConceptScaffold({
   stepCount: number;
   questionContext?: string;
   context: RecordValue;
+  storySteps: RecordValue[];
 }) {
-  const stations = SCENE_STATIONS[kind];
+  const contextualStations = storySteps
+    .map((storyStep) => text(storyStep.focus, text(storyStep.kind)))
+    .filter(Boolean)
+    .filter((station, index, values) => values.indexOf(station) === index);
+  const stations = contextualStations.length >= 2 ? contextualStations : SCENE_STATIONS[kind];
   const activeIndex = Math.min(stepIndex, stations.length - 1);
   const activeLabel = stations[activeIndex] || stations[0];
   const focus = text(step.focus, text(step.kind, activeLabel));
@@ -441,7 +447,7 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
           aria-live="polite"
         >
           <StepNarrative step={step} stepIndex={stepIndex} />
-          {isConceptual ? <ConceptScaffold kind={kind} step={step} stepIndex={stepIndex} stepCount={visualization.steps.length} questionContext={questionContext} context={asRecord(visualization.inputs)} /> : <>
+          {isConceptual ? <ConceptScaffold kind={kind} step={step} stepIndex={stepIndex} stepCount={visualization.steps.length} questionContext={questionContext} context={asRecord(visualization.inputs)} storySteps={visualization.steps.map(asRecord)} /> : <>
             {kind === "array" && <ArrayPointerView step={step} />}
             {kind === "formula" && <FormulaView step={step} />}
             {kind === "sql" && <SqlView step={step} />}

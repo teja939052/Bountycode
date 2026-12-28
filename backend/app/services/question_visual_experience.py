@@ -225,6 +225,117 @@ _CONCEPTS: dict[str, dict[str, Any]] = {
 }
 
 
+def _specialized_model(
+    experience_id: str,
+    title: str,
+    objective: str,
+    lesson: str,
+    steps: tuple[tuple[str, str, str], ...],
+    *,
+    family: str | None = None,
+) -> dict[str, Any]:
+    """Create a bounded storyboard model without copying answer state."""
+
+    return {
+        "experience_id": experience_id,
+        "title": title,
+        "objective": objective,
+        "family": family,
+        "lesson": lesson,
+        "steps": steps,
+    }
+
+
+def _specialized_concept(candidate: Mapping[str, Any], payload: Mapping[str, Any], domain: str) -> dict[str, Any] | None:
+    """Select a concept-specific storyboard from explicit tags and visible prose.
+
+    This is not an execution inference.  It only chooses the teaching grammar;
+    actual values still have to come from a visible released input and the
+    deterministic runtime lane.
+    """
+
+    pattern = " ".join(
+        _text(value)
+        for value in (
+            candidate.get("pattern"),
+            candidate.get("visualization_pattern"),
+            payload.get("pattern"),
+            payload.get("topic"),
+            payload.get("sub_topic"),
+            _question_text(candidate, payload),
+        )
+    ).lower().replace("-", " ").replace("_", " ")
+
+    def has(*terms: str) -> bool:
+        return any(term in pattern for term in terms)
+
+    if domain in {"dsa", "coding"}:
+        if has("two pointer", "two sum", "pair sum", "k sum"):
+            return _specialized_model("dsa.two_pointers_story", "Two-pointer decision path", "Make the left/right invariant visible and move only the boundary justified by the comparison.", "dsa.two_pointers", (("anchor", "Place the two boundaries on the visible sequence and state what the active interval means.", "left and right"), ("compare", "Compare the boundary values with the target relation before moving anything.", "comparison"), ("move", "Move exactly one boundary according to the invariant; the discarded region must be provably safe.", "pointer move"), ("prove", "Check termination and confirm the surviving interval still represents every possible match.", "invariant proof")))
+        if has("sliding window", "window", "longest subarray", "substring"):
+            return _specialized_model("dsa.sliding_window_story", "Sliding-window journey", "Show how the window expands, contracts, and preserves the constraint while scanning once.", "dsa.sliding_window", (("open", "Place the window at the first visible item and name the constraint it must preserve.", "window bounds"), ("expand", "Advance the right edge and update only the state that the new item changes.", "right edge"), ("repair", "When the constraint breaks, move the left edge until the window is valid again.", "left edge"), ("record", "Record the best valid window and verify that each item enters and leaves at most once.", "best window")))
+        if has("binary search", "lower bound", "search in sorted"):
+            return _specialized_model("dsa.binary_search_story", "Binary-search halving", "Make the sorted invariant, midpoint decision, and discarded half explicit.", "dsa.binary_search", (("bound", "Mark the inclusive search interval and the sorted condition that makes elimination safe.", "low and high"), ("probe", "Inspect the midpoint and compare it with the target without scanning outside the interval.", "midpoint"), ("halve", "Discard the half that cannot contain a valid answer and keep the remaining interval explicit.", "interval reduction"), ("finish", "Stop only when the interval is empty or the contract's answer position is identified.", "termination")))
+        if has("sort", "sorting", "merge sort", "quick sort", "selection sort", "bubble sort"):
+            return _specialized_model("dsa.sorting_story", "Sorting transformation", "Follow the ordering invariant as unsorted regions become fixed without inventing intermediate values.", "dsa.sorting", (("scan", "Mark the unsorted region and the ordering relation the algorithm is trying to establish.", "unsorted region"), ("compare", "Compare the next candidates using the algorithm's stated selection or partition rule.", "comparison"), ("place", "Commit the item or partition boundary only after the comparison justifies it.", "placement"), ("verify", "Shrink the unresolved region and check the final ordering invariant.", "sorted boundary")))
+        if has("linked list", "linkedlist", "list reversal", "list cycle"):
+            return _specialized_model("dsa.linked_list_story", "Linked-list pointer walk", "Keep node ownership and pointer rewiring visible so no link is lost during traversal or reversal.", "dsa.linked_list", (("inspect", "Identify the current node and the link that will be read before any pointer is reassigned.", "current node"), ("hold", "Keep a safe reference to the next node so the remaining list stays reachable.", "next reference"), ("rewire", "Change only the link required by the operation and show the new ownership direction.", "pointer rewiring"), ("advance", "Advance through the remaining nodes and check the termination link explicitly.", "list boundary")))
+        if has("stack", "queue", "monotonic"):
+            return _specialized_model("dsa.stack_queue_story", "Stack and queue state", "Show the active end of the structure and how each operation changes ordering and membership.", "dsa.stack_queue", (("seed", "Place the visible items in the structure and mark the active top or front.", "initial state"), ("operate", "Apply one push, pop, enqueue, or dequeue exactly as named by the contract.", "operation"), ("inspect", "Read the active end and preserve the stated ordering invariant after the operation.", "active end"), ("drain", "Continue until the stopping condition and check empty or overflow boundaries.", "boundary")))
+        if has("tree", "bst", "binary tree", "traversal", "heap"):
+            return _specialized_model("dsa.tree_story", "Tree traversal map", "Make parent/child relationships, traversal order, and the frontier visible.", "dsa.trees", (("root", "Place the root and identify the child relationships supplied by the visible tree representation.", "root"), ("frontier", "Select the next node according to the traversal or heap rule and keep the frontier visible.", "frontier"), ("visit", "Record the node action before adding or removing children from the active structure.", "visit order"), ("close", "Confirm every reachable node was handled and the traversal invariant held at each step.", "completion")))
+        if has("graph", "bfs", "dfs", "dijkstra", "shortest path", "topological", "union find", "disjoint"):
+            return _specialized_model("dsa.graph_story", "Graph frontier", "Follow a graph's frontier, visited set, and edge rule without implying an unobserved route.", "dsa.graphs", (("seed", "Choose the visible start node and initialize the frontier and visited set.", "start node"), ("expand", "Remove the next frontier item according to BFS, DFS, or priority order.", "frontier"), ("relax", "Inspect each visible edge and update reachability only when the algorithm's rule allows it.", "edge decision"), ("prove", "Stop when the frontier is exhausted or the target contract is met, then check coverage.", "visited proof")))
+        if has("recursion", "backtracking", "recursive", "call stack"):
+            return _specialized_model("dsa.recursion_story", "Recursive call stack", "Show the call, base case, return path, and choice restoration explicitly.", "dsa.recursion", (("call", "Place the current arguments on the call stack and identify the progress measure.", "call frame"), ("branch", "Expand one recursive choice or subproblem while preserving the parent frame.", "branch"), ("base", "Evaluate the base condition before making another call.", "base case"), ("return", "Return through the stack and restore mutable choice state before exploring the next branch.", "unwind")))
+        if has("dynamic programming", "1d dp", "2d dp", "knapsack", "fibonacci", "house robber", "coin change", "climbing stairs", "memo"):
+            return _specialized_model("dsa.dynamic_programming_story", "DP state table", "Turn overlapping subproblems into explicit states, transitions, and a dependency order.", "dsa.dynamic_programming", (("state", "Name the smallest state that captures the remaining subproblem without leaking the answer.", "state definition"), ("base", "Place base states and boundary values before filling dependent states.", "base states"), ("transition", "Draw the dependency edges and apply the recurrence one state at a time.", "transition"), ("reconstruct", "Read the final state and, when required, follow predecessor choices to validate the construction.", "dependency path")))
+        if has("greedy", "interval", "activity selection", "minimum spanning"):
+            return _specialized_model("dsa.greedy_story", "Greedy choice proof", "Separate the locally best choice from the exchange argument that makes it safe.", "dsa.greedy", (("sort", "Order candidates by the criterion named by the strategy and make ties explicit.", "candidate order"), ("choose", "Take the next feasible choice while keeping the remaining constraint visible.", "greedy choice"), ("exchange", "State why replacing a different first choice cannot improve the remaining solution.", "exchange argument"), ("finish", "Complete the feasible set and compare the resulting complexity with alternatives.", "completion")))
+        if has("hash", "frequency", "count distinct", "hash map", "anagram"):
+            return _specialized_model("dsa.hashing_story", "Hash-map ledger", "Show key creation, frequency updates, and lookup decisions as a bounded ledger.", "dsa.hashing", (("key", "Choose the key that represents the visible item or equivalence relation.", "key"), ("update", "Update only the affected bucket or count and keep its meaning explicit.", "frequency ledger"), ("lookup", "Use constant-time lookup as a decision, not as a hidden scan.", "lookup"), ("verify", "Check collisions, missing keys, and the final ledger invariant.", "ledger proof")))
+        if has("bit", "bitwise", "xor", "mask"):
+            return _specialized_model("dsa.bit_story", "Bitwise state", "Expose bit positions, masks, and the operation's truth table without hiding the binary representation.", "dsa.bit_manipulation", (("encode", "Write the visible operands as aligned bit positions and label the mask or flag.", "bit lanes"), ("operate", "Apply the named AND, OR, XOR, shift, or toggle operation per position.", "bit operation"), ("read", "Interpret only the changed positions and preserve leading-zero context where relevant.", "changed bits"), ("check", "Test the boundary mask and confirm the operation's identity or parity property.", "bit invariant")))
+        if has("string", "substring", "palindrome", "trie", "pattern matching"):
+            return _specialized_model("dsa.string_story", "String window", "Make character positions, matching constraints, and the scan invariant visible.", "dsa.strings", (("index", "Mark the active character positions and the comparison or matching rule.", "character index"), ("match", "Advance through matching characters while preserving the current candidate region.", "match state"), ("repair", "On a mismatch, apply the stated fallback or boundary movement instead of skipping evidence.", "mismatch"), ("verify", "Check the final segment or prefix against the contract and edge cases.", "string proof")))
+
+    if domain == "aptitude":
+        if has("percentage", "percent", "profit", "loss", "discount"):
+            return _specialized_model("aptitude.percent_story", "Percentage transformation", "Keep the original base, rate, and transformed quantity visible through each percentage operation.", "aptitude.percentages", (("base", "Identify the original quantity that the rate is applied to; do not silently change the base.", "original base"), ("rate", "Place the percentage as a ratio and label whether it is increase, decrease, profit, loss, or discount.", "rate"), ("transform", "Apply the rate to the correct base and preserve units through the transformation.", "transformed value"), ("check", "Reverse-check the relation and test the zero, boundary, and order-of-operations cases.", "sanity check")))
+        if has("ratio", "proportion", "partnership"):
+            return _specialized_model("aptitude.ratio_story", "Ratio balance", "Turn quantities into equal parts, preserve the common multiplier, and compare the requested shares.", "aptitude.ratios", (("parts", "Reduce the stated ratio to parts and label which quantity each part represents.", "ratio parts"), ("scale", "Find the common multiplier from the visible total or known share.", "scale factor"), ("allocate", "Map each part back to its quantity without swapping the order of the terms.", "allocation"), ("check", "Sum the shares and compare the ratio of the result with the original statement.", "ratio check")))
+        if has("time and work", "work", "pipes", "efficiency"):
+            return _specialized_model("aptitude.work_story", "Work-rate timeline", "Separate individual rates, combine them with units, and show the completion boundary.", "aptitude.time_work", (("rate", "Convert each worker or pipe into a per-unit-time rate before combining.", "individual rate"), ("combine", "Add or subtract rates only when the direction of work is stated.", "combined rate"), ("timeline", "Advance the shared work total by one time unit and keep the remaining work visible.", "work completed"), ("check", "Verify the completion time against each individual rate and the unit contract.", "completion check")))
+        if has("speed", "distance", "train", "boat", "average speed"):
+            return _specialized_model("aptitude.speed_story", "Speed-distance map", "Keep distance, speed, direction, and time on one consistent unit timeline.", "aptitude.speed_distance", (("units", "Normalize the visible speed, distance, and time units before comparing quantities.", "unit map"), ("direction", "Mark whether speeds add, subtract, or belong to separate legs of the journey.", "direction"), ("travel", "Move along the timeline using distance = speed × time for the stated leg.", "travel leg"), ("check", "Reconcile total distance and time, including rest or return boundaries.", "journey check")))
+        if has("average", "mean"):
+            return _specialized_model("aptitude.average_story", "Average balance", "Make total, count, and replacement effects visible rather than treating an average as an isolated number.", "aptitude.averages", (("total", "Convert the known average into a total using the correct count.", "total"), ("change", "Add, remove, or replace only the item named by the question.", "changed total"), ("rebalance", "Divide the new total by the new count and preserve units.", "new average"), ("check", "Compare the result with the old average and test the count boundary.", "balance check")))
+        if has("interest", "principal", "compound"):
+            return _specialized_model("aptitude.interest_story", "Interest growth ladder", "Separate principal, rate, period, and compounding so each growth step remains auditable.", "aptitude.interest", (("principal", "Place the starting principal and the unit period on the ledger.", "principal"), ("rate", "Apply the stated rate to the correct period and distinguish simple from compound growth.", "rate"), ("grow", "Advance one period at a time while keeping the accumulated amount separate from interest.", "growth"), ("check", "Reverse-check the period count and units before selecting a response.", "growth check")))
+        if has("probability", "permutation", "combination", "counting"):
+            return _specialized_model("aptitude.probability_story", "Outcome space", "Expose the sample space, favorable cases, and independence assumptions before calculating probability.", "aptitude.probability", (("space", "Define the complete outcome space from the visible constraints.", "sample space"), ("count", "Count favorable outcomes without double-counting ordered and unordered cases.", "favorable cases"), ("ratio", "Place favorable outcomes over the correct total and preserve conditioning when stated.", "probability ratio"), ("check", "Bound the result between zero and one and test mutually exclusive edge cases.", "probability check")))
+        if has("number system", "remainder", "divisibility", "hcf", "lcm", "prime"):
+            return _specialized_model("aptitude.number_story", "Number-system factor map", "Turn divisibility, factors, and remainders into a visible arithmetic structure.", "aptitude.number_system", (("decompose", "Write the relevant factors, place values, or divisor relationship from the visible statement.", "number structure"), ("reduce", "Apply the smallest divisibility or remainder rule that preserves the constraint.", "reduction"), ("combine", "Combine factors or remainders without changing the modulus or order.", "number operation"), ("verify", "Substitute the result back into the original divisibility or remainder condition.", "arithmetic check")))
+
+    if domain == "sql":
+        if has("join", "relation", "foreign key"):
+            return _specialized_model("sql.join_story", "Join cardinality map", "Follow rows through join-key matching and make one-to-many multiplication or NULL preservation explicit.", "sql.joins", (("relations", "Place each visible relation and label the candidate join keys.", "relation schema"), ("match", "Compare keys row by row and mark matches without inventing rows.", "join match"), ("cardinality", "Show whether a row is preserved, multiplied, or dropped by the join type.", "cardinality"), ("project", "Apply selection and projection after the row set is correct.", "result relation")))
+        if has("group by", "having", "aggregate", "count", "sum", "avg"):
+            return _specialized_model("sql.aggregate_story", "Aggregation pipeline", "Show row filtering, grouping, aggregate state, and HAVING in SQL semantic order.", "sql.aggregation", (("filter", "Apply the row predicate before grouping and keep surviving rows visible.", "WHERE"), ("group", "Partition rows by the grouping key and keep each group separate.", "GROUP BY"), ("aggregate", "Accumulate the named aggregate per group without mixing groups.", "aggregate state"), ("filter groups", "Apply HAVING to group-level results, then project and order the released columns.", "HAVING and SELECT")))
+        if has("window", "over(", "rank", "row number", "partition"):
+            return _specialized_model("sql.window_story", "Window frame", "Keep partition, order, and frame boundaries visible while preserving row identity.", "sql.window_functions", (("partition", "Split rows into the stated partitions without losing each row's identity.", "partition"), ("order", "Order each partition by the named columns and mark tie behavior.", "window order"), ("frame", "Place the current row's frame bounds before computing the window value.", "frame bounds"), ("project", "Attach the derived value to the original row set and verify boundary rows.", "row output")))
+
+    if domain in {"os", "dbms", "networking", "cs_fundamentals"}:
+        if domain == "os" or has("scheduler", "scheduling", "round robin", "fcfs", "page replacement", "semaphore", "process"):
+            return _specialized_model("os.state_story", "Operating-system timeline", "Trace process, memory, or synchronization state on an explicit timeline with no invented events.", "os.state_transitions", (("initial", "Place the supplied processes, pages, or resources in their initial state.", "initial state"), ("event", "Apply the next stated scheduling, page, lock, or synchronization event.", "system event"), ("transition", "Update only the state affected by that event and mark any wait or preemption.", "state transition"), ("measure", "Read waiting, faults, utilization, or safety only after the timeline is complete.", "observable metric")))
+        if domain == "dbms" or has("transaction", "isolation", "deadlock", "normalization", "index", "acid"):
+            return _specialized_model("dbms.state_story", "Database state timeline", "Keep transaction visibility, lock ownership, schema dependencies, or index traversal explicit.", "dbms.state_transitions", (("schema", "Place tables, keys, or dependencies before following the requested operation.", "schema state"), ("event", "Order each read, write, lock, or dependency edge exactly as stated.", "database event"), ("visibility", "Apply the named isolation, normalization, or index rule to the current state.", "constraint"), ("commit", "Check the final consistency property and identify which observation supports it.", "consistency check")))
+        if domain == "networking" or has("network", "packet", "tcp", "udp", "subnet", "latency", "bandwidth"):
+            return _specialized_model("network.state_story", "Network path animation", "Follow payload, protocol, route, and timing layers as separate observable events.", "networking.state_transitions", (("payload", "Start with the application payload and label protocol overhead separately.", "payload"), ("encapsulate", "Move through the named protocol layers and preserve addressing information.", "encapsulation"), ("route", "Follow only the stated hops or routing rule; do not invent an unobserved path.", "route"), ("deliver", "Separate transmission, propagation, acknowledgement, and loss/retry timing.", "delivery timing")))
+
+    return None
+
+
 def _text(value: Any) -> str:
     return value.strip() if isinstance(value, str) else ""
 
@@ -348,6 +459,9 @@ def _concept(candidate: Mapping[str, Any], payload: Mapping[str, Any], domain: s
         elif any(word in text for word in ("network", "packet", "tcp", "udp", "ipv4", "subnet", "latency", "bandwidth")):
             base = _CONCEPTS["networking"]
             domain = "networking"
+    specialized = _specialized_concept(candidate, payload, domain)
+    if specialized is not None:
+        base = specialized
     result = deepcopy(base)
     result["domain"] = domain
     mapping = _mapping(candidate.get("mapping"))

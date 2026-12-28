@@ -72,14 +72,19 @@ The full-bank test exercised all 10,000 materialized candidates and produced:
 | result | count |
 |---|---:|
 | runtime-verified question-bound traces | 4,421 |
-| conceptual explanatory models in review | 3,303 |
+| conceptual explanatory models in review | 3,279 |
 | visual input mismatch | 403 |
-| visual pattern ungrounded | 1,873 |
+| visual pattern ungrounded | 1,897 |
 | question-bound verified | 4,421 |
 | review queue | 5,579 |
 
 These counts describe this audit artifact only. They do not promote any
 question and do not imply that conceptual models have runtime evidence.
+
+The binding layer itself returned an available visual experience for all
+10,000 materialized questions, spanning 39 deterministic runtime/concept
+experience IDs. The strict verifier still distinguishes 4,421 question-bound
+runtime traces from conceptual teaching scenes and review blockers.
 
 ## Student-facing visual stage
 

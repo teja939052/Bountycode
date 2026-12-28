@@ -91,7 +91,7 @@ describe("QuestionExperienceStage", () => {
 
     expect(screen.getByLabelText("Sql concept animation")).toBeInTheDocument();
     expect(screen.getByText("Concept storyboard")).toBeInTheDocument();
-    expect(screen.getByText("Join cardinality")).toBeInTheDocument();
+    expect(screen.getAllByText("join cardinality").length).toBeGreaterThan(0);
     expect(screen.getByText("Current lens")).toBeInTheDocument();
   });
 });

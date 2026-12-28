@@ -45,7 +45,7 @@ def test_does_not_use_engine_defaults_without_visible_input():
     )
     assert result["available"] is True
     assert result["status"] == "conceptual"
-    assert result["experience_id"] == "dsa.invariant_walkthrough"
+    assert result["experience_id"] == "dsa.binary_search_story"
     assert result["execution_trace_available"] is False
     assert any(reason.startswith("no_visible_inputs") for reason in result["provenance"]["fallback_reasons"])
 
@@ -83,6 +83,27 @@ def test_real_visible_climbing_stairs_candidate_binds_to_existing_dp_engine():
     assert result["canonical_topic"] == "dsa.dp.stairs"
     assert result["request"]["input_data"] == {"stairs": 3}
     assert result["provenance"]["execution_verified"] is True
+
+
+def test_conceptual_lane_selects_pattern_specific_storyboards_without_inputs():
+    cases = [
+        ("two-pointers", "Find a pair in a sorted array.", "dsa.two_pointers_story"),
+        ("Dynamic Programming 1D", "House robber recurrence.", "dsa.dynamic_programming_story"),
+        ("Linked Lists", "Reverse a linked list.", "dsa.linked_list_story"),
+        ("Graphs", "Run BFS from the source node.", "dsa.graph_story"),
+        ("percentages", "A price increases by 20 percent.", "aptitude.percent_story"),
+        ("Time & Work", "A and B complete a job together.", "aptitude.work_story"),
+        ("SQL joins", "Join employees to departments.", "sql.join_story"),
+        ("Operating System scheduling", "Compare round robin scheduling.", "os.state_story"),
+        ("networking", "Trace a TCP packet across a route.", "network.state_story"),
+    ]
+    for pattern, question, expected in cases:
+        result = bind_question_visualization(_candidate(pattern=pattern, question=question, domain=("aptitude" if pattern == "percentages" or "Work" in pattern else "sql" if pattern == "SQL joins" else "cs_fundamentals" if "Operating" in pattern or pattern == "networking" else "dsa")))
+        assert result["available"] is True
+        assert result["status"] == "conceptual"
+        assert result["experience_id"] == expected
+        assert len(result["steps"]) == 4
+        assert all(step["state"] == "conceptual_model" for step in result["steps"])
 
 
 def test_explicit_graph_and_tree_inputs_use_existing_traversal_engines():
