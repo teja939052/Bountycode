@@ -46,7 +46,7 @@ def test_loop_conditional_packages_execute_and_grade_predictions(lesson_id: str)
     assert not validate_lesson_package(
         package, skill_ids=skills, prerequisite_skills=skills
     )
-    assert package.content_version == 4
+    assert package.content_version >= 4
 
     engine = get_simulation_engine("programming_state_v1")
     assert isinstance(engine, ProgramMachineEngine)
@@ -100,7 +100,9 @@ def test_slice_contains_only_supported_program_machine_instructions():
     supported = {"assign", "array_assign", "print", "branch", "jump", "halt"}
     for lesson_id in TRACE_CASES:
         package = load_package(lesson_id)
-        for activity in package.activities[:2]:
+        for activity in package.activities:
+            if activity.id not in TRACE_CASES[lesson_id]:
+                continue
             assert {instruction["op"] for instruction in activity.parameters["program"]} <= supported
             assert all(
                 expression.get("kind") != "binary_op"

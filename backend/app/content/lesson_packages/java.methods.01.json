@@ -206,15 +206,94 @@
     {
       "id": "debug",
       "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Step into add(5, 7) and watch the method return 12. Before the print, inspect main's answer and find where the returned value was discarded.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "answer",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "call",
+            "function": "add",
+            "target": 4,
+            "arguments": {
+              "a": {
+                "kind": "literal",
+                "value": 5
+              },
+              "b": {
+                "kind": "literal",
+                "value": 7
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "answer"
+            }
+          },
+          {
+            "op": "halt"
+          },
+          {
+            "op": "return",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
+            }
+          }
+        ],
+        "buggy_line": "add(5, 7);",
+        "repair_prompt": "In the next activity, make main keep the returned value before it prints answer.",
+        "repair_link": "java.methods.01.construct",
+        "language": "java"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "complete"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "When the add frame returns, check whether the caller has a destination for its result."
+      ],
+      "misconception_ids": [
+        "java.method.return_vs_print"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug_repair",
+      "intent": "debug",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
       "scored": false,
       "objective": "Reproduce and repair a call that discards its returned value.",
       "parameters": {
         "language": "java",
-        "description": "Run the program. It prints 5 even though boost computes 7. Change only the call in main so the dashboard prints 7, then run again.",
-        "starter_code": "public class Main {\n  static int boost(int score) {\n    score += 2;\n    return score;\n  }\n\n  public static void main(String[] args) {\n    int score = 5;\n    boost(score);\n    System.out.println(score);\n  }\n}",
-        "repair_prompt": "Keep boost as written. Assign its result to the variable that main prints.",
+        "description": "Run the program. It prints 0 even though add computes 12. Change only the call in main so it prints 12, then run again.",
+        "starter_code": "public class Main {\n  static int add(int a, int b) {\n    return a + b;\n  }\n\n  public static void main(String[] args) {\n    int answer = 0;\n    add(5, 7);\n    System.out.println(answer);\n  }\n}",
+        "repair_prompt": "Keep add as written. Assign its result to the variable that main prints.",
         "repair_link": "java.methods.01.construct"
       },
       "allowed_actions": [
@@ -225,7 +304,7 @@
       "assessment_ref": null,
       "hints": [
         "Follow where the returned int goes when the call has no assignment.",
-        "Store the returned int back into main's score."
+        "Store the returned int in main's answer."
       ],
       "misconception_ids": [
         "java.method.return_vs_print"
