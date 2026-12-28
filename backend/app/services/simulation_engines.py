@@ -672,7 +672,6 @@ class JavaReferenceEngine(SimulationEngine):
             result["error"] = "This Java reference action is not available in the current state."
             return result
         new_state = copy.deepcopy(state)
-        new_state.pop("initial_state", None)
         if action == "reset":
             restored = copy.deepcopy(state.get("initial_state") or {})
             restored["initial_state"] = copy.deepcopy(state.get("initial_state") or {})
