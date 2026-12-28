@@ -332,10 +332,11 @@ def activity_to_step(act: Activity, index: int) -> Dict[str, Any]:
     """Convert an Activity into a LessonStep-compatible dict for the existing runtime."""
     return {
         "id": act.id,
-        "step_type": "interactive" if not act.scored else "assessment",
+        "step_type": "visual_lab" if not act.scored else "assessment",
         "title": act.objective or act.id,
         "content": "",
         "instructional_intent": act.intent,
+        "language": act.parameters.get("language") or ("java" if act.id.lower().startswith("java.") else None),
         "widget_id": act.widget_id,
         "simulation_engine_id": act.simulation_engine_id,
         "simulation_parameters": act.parameters,
