@@ -737,6 +737,48 @@ _ENGINES: dict[str, _EngineSpec] = {
         engine="question_visualization", source="app.services.question_visualization._question_math_frames",
         trace_kind="deterministic_math",
     ),
+    "aptitude.percent_change": _model_spec(
+        "aptitude.percent_change", "percent_change", {"original": 100, "final": 110},
+        (("original", 1, 1_000_000), ("final", 1, 1_000_000)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.profit_loss_amount": _model_spec(
+        "aptitude.profit_loss_amount", "profit_amount", {"base": 300, "rate": 20},
+        (("base", 1, 1_000_000), ("rate", 1, 100)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_math",
+    ),
+    "dsa.bitwise_xor": _model_spec(
+        "dsa.bitwise_xor", "bitwise_xor", {"left": 3, "right": 24},
+        (("left", 0, 1_000_000), ("right", 0, 1_000_000)), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_bit_state",
+    ),
+    "dsa.power_of_two": _model_spec(
+        "dsa.power_of_two", "power_of_two", {"n": 16},
+        (("n", 0, 1_000_000),), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_bit_state",
+    ),
+    "dsa.primality": _model_spec(
+        "dsa.primality", "primality", {"n": 29},
+        (("n", 0, 1_000_000),), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_number_theory",
+    ),
+    "dsa.number_palindrome": _model_spec(
+        "dsa.number_palindrome", "number_palindrome", {"n": 1221},
+        (("n", 0, 1_000_000),), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_number_theory",
+    ),
+    "dsa.linear_search": _model_spec(
+        "dsa.linear_search", "linear_search", {"array": [2, 9, 7, 1], "target": 7},
+        (), adapter="question_math",
+        engine="question_visualization", source="app.services.question_visualization._question_math_frames",
+        trace_kind="deterministic_search",
+    ),
     "aptitude.ratio_larger_share": _model_spec(
         "aptitude.ratio_larger_share", "ratio_larger_share", {"first_ratio": 3, "second_ratio": 5, "total": 400},
         (("first_ratio", 1, 100), ("second_ratio", 1, 100), ("total", 1, 1_000_000)), adapter="question_math",
@@ -769,6 +811,96 @@ _ENGINES: dict[str, _EngineSpec] = {
         source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
     ),
 }
+
+# Additional canonical bindings for models that already exist in the learning
+# studio.  These are registrations only: execution still goes through the
+# existing domain model and its ordered frames in ``_trace_for``.
+_ENGINES.update({
+    "dsa.bitmask": _model_spec(
+        "dsa.bitmask", "dsa_bitmask", {"mask": 5, "bit_index": 2},
+        (("mask", 0, 63), ("bit_index", 0, 5)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_bit_state",
+    ),
+    "dsa.frequency": _model_spec(
+        "dsa.frequency", "dsa_frequency", {"a": 1, "b": 2, "c": 1, "d": 3},
+        (("a", 0, 3), ("b", 0, 3), ("c", 0, 3), ("d", 0, 3)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_hash_state",
+    ),
+    "dsa.distinct": _model_spec(
+        "dsa.distinct", "dsa_distinct", {"a": 1, "b": 2, "c": 1, "d": 3},
+        (("a", 0, 5), ("b", 0, 5), ("c", 0, 5), ("d", 0, 5)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_hash_state",
+    ),
+    "aptitude.discount": _model_spec(
+        "aptitude.discount", "apt_discount", {"base": 5, "rate": 20},
+        (("base", 1, 12), ("rate", 1, 80)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.reverse_percent": _model_spec(
+        "aptitude.reverse_percent", "apt_reverse_percent", {"original": 5, "increase": 20},
+        (("original", 1, 12), ("increase", 1, 80)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.remainder": _model_spec(
+        "aptitude.remainder", "apt_remainder", {"dividend": 29, "divisor": 6},
+        (("dividend", 1, 100), ("divisor", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.divisibility": _model_spec(
+        "aptitude.divisibility", "apt_divisibility", {"hundreds": 1, "tens": 2, "ones": 6},
+        (("hundreds", 0, 9), ("tens", 0, 9), ("ones", 0, 9)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.partnership": _model_spec(
+        "aptitude.partnership", "apt_partnership",
+        {"capital_a": 3, "months_a": 4, "capital_b": 2, "months_b": 6},
+        (("capital_a", 1, 12), ("months_a", 1, 12), ("capital_b", 1, 12), ("months_b", 1, 12)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "aptitude.combinations_ordered": _model_spec(
+        "aptitude.combinations_ordered", "apt_permutation", {"objects": 5, "slots": 2},
+        (("objects", 3, 10), ("slots", 1, 3)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_math",
+    ),
+    "aptitude.arithmetic_progression": _model_spec(
+        "aptitude.arithmetic_progression", "apt_ap_sum", {"first": 2, "difference": 3, "terms": 4},
+        (("first", 1, 12), ("difference", 1, 12), ("terms", 1, 12)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_math",
+    ),
+    "reasoning.clock": _model_spec(
+        "reasoning.clock", "reason_clock", {"hour": 3}, (("hour", 0, 11),),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.set_union": _model_spec(
+        "reasoning.set_union", "reason_set_union", {"only_a": 4, "only_b": 3, "both": 2},
+        (("only_a", 1, 12), ("only_b", 1, 12), ("both", 1, 12)),
+        adapter="learning_studio_domains", engine="learning_studio_domains",
+        source="app.services.learning_studio.domains.model", trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.code_shift": _model_spec(
+        "reasoning.code_shift", "reason_code_shift", {"letter": 0, "shift": 3},
+        (("letter", 0, 25), ("shift", 1, 25)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_reasoning",
+    ),
+    "reasoning.seating": _model_spec(
+        "reasoning.seating", "reason_seating", {"left": 2, "gap": 3},
+        (("left", 1, 12), ("gap", 1, 12)), adapter="learning_studio_domains",
+        engine="learning_studio_domains", source="app.services.learning_studio.domains.model",
+        trace_kind="deterministic_reasoning",
+    ),
+})
 
 _ALIASES: dict[str, str] = {
     "dsa.sliding_window": "dsa.sliding_window",
@@ -1004,12 +1136,85 @@ _ALIASES.update({
     "reasoning.manhattan": "reasoning.manhattan",
     "percent_of": "aptitude.percent_of",
     "aptitude.percent_of": "aptitude.percent_of",
+    "percent_change": "aptitude.percent_change",
+    "aptitude.percent_change": "aptitude.percent_change",
+    "aptitude.profit_loss_amount": "aptitude.profit_loss_amount",
+    "profit_and_loss": "aptitude.profit_loss",
+    "profit_&_loss": "aptitude.profit_loss",
+    "profit_loss": "aptitude.profit_loss",
+    "time_&_work": "aptitude.time_work",
+    "hashing": "dsa.hashing",
+    "hash_sets": "dsa.hashing",
+    "bits": "dsa.bit_manipulation",
+    "bit_tricks": "dsa.bit_manipulation",
+    "bitwise_xor": "dsa.bitwise_xor",
+    "dsa.bitwise_xor": "dsa.bitwise_xor",
+    "power_of_two": "dsa.power_of_two",
+    "dsa.power_of_two": "dsa.power_of_two",
+    "primality": "dsa.primality",
+    "dsa.primality": "dsa.primality",
+    "number_palindrome": "dsa.number_palindrome",
+    "palindrome_number": "dsa.number_palindrome",
+    "dsa.number_palindrome": "dsa.number_palindrome",
+    "linear_search": "dsa.linear_search",
+    "dsa.linear_search": "dsa.linear_search",
     "ratio_larger_share": "aptitude.ratio_larger_share",
     "aptitude.ratio_larger_share": "aptitude.ratio_larger_share",
     "average_of": "aptitude.average_of",
     "aptitude.average_of": "aptitude.average_of",
     "distance": "aptitude.distance",
     "aptitude.distance": "aptitude.distance",
+    "climbing_stairs": "dsa.dp.stairs",
+    "coin_change": "dsa.dp.coin_change",
+    "bitmask": "dsa.bitmask",
+    "dsa.bitmask": "dsa.bitmask",
+    "frequency": "dsa.frequency",
+    "dsa.frequency": "dsa.frequency",
+    "distinct": "dsa.distinct",
+    "dsa.distinct": "dsa.distinct",
+    "apt_discount": "aptitude.discount",
+    "discount": "aptitude.discount",
+    "aptitude.discount": "aptitude.discount",
+    "reverse_percentage": "aptitude.reverse_percent",
+    "aptitude.reverse_percent": "aptitude.reverse_percent",
+    "remainder": "aptitude.remainder",
+    "divisibility": "aptitude.divisibility",
+    "partnership": "aptitude.partnership",
+    "permutation": "aptitude.combinations_ordered",
+    "arithmetic_progression": "aptitude.arithmetic_progression",
+    "aptitude.ap_sum": "aptitude.arithmetic_progression",
+    "clock": "reasoning.clock",
+    "reasoning.clock": "reasoning.clock",
+    "set_union": "reasoning.set_union",
+    "reasoning.set_union": "reasoning.set_union",
+    "alphabet_shift": "reasoning.code_shift",
+    "reasoning.code_shift": "reasoning.code_shift",
+    "seating": "reasoning.seating",
+    "reasoning.seating": "reasoning.seating",
+    "sql.distinct": "sql.select.distinct",
+    "sql.group_by": "sql.group_by.having",
+    "sql.group_by_having": "sql.group_by.having",
+    "sql.inner_join": "sql.joins.row_match",
+    "sql.left_join": "sql.joins.row_match",
+    "sql.right_join": "sql.joins.row_match",
+    "inner_join": "sql.joins.row_match",
+    "left_join": "sql.joins.row_match",
+    "right_join": "sql.joins.row_match",
+    "sql.offset": "sql.select.offset",
+    "sql.cross_join": "sql.joins.cross",
+    "sql.union_all": "sql.set.union_all",
+    "sql.transaction_isolation": "dbms.isolation.read_committed",
+    "transaction_isolation": "dbms.isolation.read_committed",
+    "os.fcfs": "os.scheduling.fcfs",
+    "fcfs": "os.scheduling.fcfs",
+    "round_robin": "os.scheduling.round_robin",
+    "os.round_robin": "os.scheduling.round_robin",
+    "page_number": "os.memory.page_number",
+    "page_offset": "os.memory.page_offset",
+    "subnetting": "networking.subnetting",
+    "packet_segmentation": "networking.packet_segmentation",
+    "bandwidth": "networking.bandwidth",
+    "stop_wait": "networking.stop_wait",
 })
 
 # Broad canonical topics are valid context only when paired with a supported
@@ -1239,6 +1444,77 @@ def _question_math_frames(algorithm: str, values: dict[str, Any]) -> list[dict[s
             {"event": "multiply", "message": f"Multiply {base} × {percent} = {product}.", "rows": [["product", product]]},
             {"event": "divide", "message": f"Divide by 100: {product}/100 = {product / 100:g}.", "rows": [["answer", product / 100]]},
         ]
+    if algorithm == "percent_change":
+        original, final = values["original"], values["final"]
+        change = final - original
+        percent = change * 100 / original
+        direction = "increase" if change >= 0 else "decrease"
+        return [
+            {"event": "read_inputs", "message": f"Compare the original value {original} with the final value {final}.", "rows": [["original", original], ["final", final]]},
+            {"event": "difference", "message": f"Change = {final} − {original} = {change}.", "rows": [["change", change]]},
+            {"event": "normalize", "message": f"Percentage {direction} = ({change} / {original}) × 100 = {percent:g}%.", "rows": [["percentage", percent]]},
+        ]
+    if algorithm == "profit_amount":
+        base, rate = values["base"], values["rate"]
+        profit = base * rate / 100
+        selling = base + profit
+        return [
+            {"event": "read_inputs", "message": f"Use cost price {base} as the percentage base; profit rate is {rate}%.", "rows": [["cost_price", base], ["profit_percent", rate]]},
+            {"event": "compute_profit", "message": f"Profit = {base} × {rate}/100 = {profit:g}.", "rows": [["profit", profit]]},
+            {"event": "add_profit", "message": f"Selling price = {base} + {profit:g} = {selling:g}.", "rows": [["selling_price", selling]]},
+        ]
+    if algorithm == "bitwise_xor":
+        left, right = values["left"], values["right"]
+        result = left ^ right
+        width = max(left.bit_length(), right.bit_length(), 1)
+        return [
+            {"event": "read_inputs", "message": f"Write the operands as {width}-bit binary values.", "rows": [["left", left], ["right", right], ["left_binary", format(left, f"0{width}b")], ["right_binary", format(right, f"0{width}b")]]},
+            {"event": "xor_bits", "message": "XOR returns 1 only where the two bits differ.", "rows": [["result_binary", format(result, f"0{width}b")]]},
+            {"event": "decode", "message": f"The binary result is {result} in decimal.", "rows": [["result", result]]},
+        ]
+    if algorithm == "power_of_two":
+        value = values["n"]
+        is_power = value > 0 and (value & (value - 1)) == 0
+        return [
+            {"event": "read_input", "message": f"Inspect {value} in binary: {value:b}.", "rows": [["n", value], ["binary", format(value, "b")]]},
+            {"event": "clear_lowest_bit", "message": f"n & (n − 1) = {value & (value - 1)}; a power of two leaves zero.", "rows": [["n_minus_one", value - 1], ["and_result", value & (value - 1)]]},
+            {"event": "classify", "message": f"{value} is {'a' if is_power else 'not a'} power of two.", "rows": [["is_power_of_two", is_power]]},
+        ]
+    if algorithm == "primality":
+        value = values["n"]
+        divisors: list[int] = []
+        for divisor in range(2, int(value**0.5) + 1):
+            divisors.append(divisor)
+            if value % divisor == 0:
+                return [
+                    {"event": "read_input", "message": f"Check whether {value} has a divisor from 2 through √n.", "rows": [["n", value]]},
+                    {"event": "test_divisor", "message": f"{value} % {divisor} = 0, so {divisor} is a factor.", "rows": [["divisor", divisor], ["remainder", 0]]},
+                    {"event": "classify", "message": f"{value} is not prime.", "rows": [["is_prime", False]]},
+                ]
+        return [
+            {"event": "read_input", "message": f"Check divisors from 2 through √{value}.", "rows": [["n", value], ["tested_divisors", divisors]]},
+            {"event": "test_divisors", "message": "Every tested divisor leaves a non-zero remainder.", "rows": [["divisors_tested", divisors]]},
+            {"event": "classify", "message": f"{value} is prime.", "rows": [["is_prime", value >= 2]]},
+        ]
+    if algorithm == "number_palindrome":
+        value = values["n"]
+        text = str(value)
+        reverse = text[::-1]
+        return [
+            {"event": "read_input", "message": f"Read the digits of {value} from left to right.", "rows": [["digits", list(text)]]},
+            {"event": "reverse", "message": f"Reverse the digits: {text} → {reverse}.", "rows": [["reversed", reverse]]},
+            {"event": "classify", "message": f"The number {'is' if text == reverse else 'is not'} a palindrome.", "rows": [["is_palindrome", text == reverse]]},
+        ]
+    if algorithm == "linear_search":
+        array, target = values["array"], values["target"]
+        frames: list[dict[str, Any]] = []
+        for index, value in enumerate(array):
+            frames.append({"event": "compare", "message": f"Compare index {index}: {value} with target {target}.", "rows": [["index", index], ["value", value], ["target", target]]})
+            if value == target:
+                frames.append({"event": "found", "message": f"Target {target} found at index {index}.", "rows": [["index", index]]})
+                return frames
+        frames.append({"event": "not_found", "message": f"Target {target} is absent; return -1.", "rows": [["index", -1]]})
+        return frames
     if algorithm == "ratio_larger_share":
         first, second, total = values["first_ratio"], values["second_ratio"], values["total"]
         parts = first + second

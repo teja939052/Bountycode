@@ -14,7 +14,12 @@ def raw_question():
                         {"text": "20", "is_correct": False}],
             "correct_index": 0, "correct_answer": "10", "explanation": "private explanation",
             "solution": {"code": "private solution"}, "hints": ["private hint"],
-            "hidden_test_cases": [{"expected": 10}], "companies": ["TCS"]}
+            "hidden_test_cases": [{"expected": 10}], "companies": ["TCS"],
+            "examples": [{"input": "50", "output": "10", "explanation": "private example explanation"},
+                         {"input": "secret", "output": "0", "hidden": True}],
+            "constraints": ["0 <= value <= 1_000"],
+            "starter_code": "# write your answer",
+            "time_complexity": "O(1)", "space_complexity": "O(1)"}
 
 
 def metadata(q):
@@ -32,6 +37,11 @@ def test_release_and_recursive_option_projection():
     assert dto["companies"] == ["tcs"]
     assert dto["version"] == "v1"
     assert dto["hint_count"] == 1
+    assert dto["examples"] == [{"input": "50", "output": "10"}]
+    assert dto["constraints"] == ["0 <= value <= 1_000"]
+    assert dto["starter_code"] == "# write your answer"
+    assert dto["time_complexity"] == "O(1)"
+    assert dto["space_complexity"] == "O(1)"
     for key in ("correct_index", "correct_answer", "explanation", "solution", "hints", "hidden_test_cases"):
         assert key not in dto
     assert "private" not in str(dto)

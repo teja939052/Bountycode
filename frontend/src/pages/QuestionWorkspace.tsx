@@ -194,7 +194,7 @@ export default function QuestionWorkspace() {
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
 
   usePageMeta(
-    question?.question_title || "Question Workspace",
+    text(question?.title, question?.question_title || "Question Workspace"),
     "Solve a server-backed placement question with deterministic visual guidance and evidence-based repair.",
   );
 
@@ -412,7 +412,7 @@ export default function QuestionWorkspace() {
     );
   }
 
-  const title = text(question.question_title, "Untitled question");
+  const title = text(question.title, text(question.question_title, "Untitled question"));
   const isCodingQuestion = text(question.type).toLowerCase() === "coding";
   const statement = text(question.question || question.description);
   const examples = asArray(question.examples).map(asRecord);

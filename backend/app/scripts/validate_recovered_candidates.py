@@ -16,6 +16,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import shutil
+import tempfile
 import sys
 from typing import Any, Awaitable, Callable, Mapping, Sequence
 
@@ -268,7 +269,104 @@ def _runtime_pending_reason(language: str) -> str:
     tools = RUNTIME_TOOLS.get(language, ())
     if tools and any(shutil.which(tool) is None for tool in tools):
         return "native_runtime_unavailable"
-    return "native_validator_not_configured"
+    return ""
+
+
+async def _communicate_process(
+    command: Sequence[str],
+    *,
+    cwd: Path,
+    stdin: str = "",
+    timeout: int,
+) -> tuple[int, str, str, str | None]:
+    """Run one bounded native process and return stdout/stderr or a safe error."""
+
+    try:
+        process = await asyncio.create_subprocess_exec(
+            *command,
+            cwd=str(cwd),
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+    except (OSError, ValueError) as exc:
+        return -1, "", "", f"process_start_failed:{exc}"
+    try:
+        stdout, stderr = await asyncio.wait_for(
+            process.communicate(stdin.encode("utf-8")), timeout=max(1, int(timeout))
+        )
+    except asyncio.TimeoutError:
+        process.kill()
+        await process.wait()
+        return -1, "", "", "timeout"
+    return (
+        process.returncode or 0,
+        stdout.decode("utf-8", errors="replace").strip(),
+        stderr.decode("utf-8", errors="replace").strip(),
+        None,
+    )
+
+
+async def execute_native_batch(
+    source_code: str,
+    language: str,
+    inputs: Sequence[str],
+    *,
+    timeout: int = 10,
+) -> dict[str, Any]:
+    """Compile once and execute every prepared case in an isolated temp dir.
+
+    ``prepare_execution`` has already produced the contract-preserving wrapper,
+    so this runner never changes a function/class problem into stdin/stdout. It
+    returns the same small result envelope as the Python oracle and never
+    includes expected values or hidden case contents in the result.
+    """
+
+    normalized = LANGUAGE_ALIASES.get(language.strip().lower(), language.strip().lower())
+    if normalized not in {"c", "cpp", "java"}:
+        return {"success": False, "error": "native language required"}
+    extension = {"c": "c", "cpp": "cpp", "java": "java"}[normalized]
+    with tempfile.TemporaryDirectory(prefix="bountycode-question-cert-") as raw_dir:
+        directory = Path(raw_dir)
+        source_path = directory / f"Main.{extension}"
+        source_path.write_text(source_code, encoding="utf-8", newline="\n")
+        if normalized == "c":
+            artifact = directory / "question_runner"
+            compile_command = ["gcc", "-std=c11", "-O2", "-pipe", source_path.name, "-o", artifact.name]
+            run_command = [str(artifact)]
+        elif normalized == "cpp":
+            artifact = directory / "question_runner"
+            compile_command = ["g++", "-std=c++17", "-O2", "-pipe", source_path.name, "-o", artifact.name]
+            run_command = [str(artifact)]
+        else:
+            compile_command = ["javac", "-encoding", "UTF-8", source_path.name]
+            run_command = ["java", "-cp", str(directory), "Main"]
+
+        compile_code, _, compile_stderr, compile_error = await _communicate_process(
+            compile_command, cwd=directory, timeout=timeout
+        )
+        if compile_error or compile_code != 0:
+            return {
+                "success": False,
+                "compile_error": compile_error or compile_stderr or "native compilation failed",
+                "language": normalized,
+            }
+
+        results: list[list[Any]] = []
+        for case_input in inputs:
+            exit_code, stdout, stderr, error = await _communicate_process(
+                run_command, cwd=directory, stdin=case_input, timeout=timeout
+            )
+            if error or exit_code != 0:
+                results.append([False, error or stderr or f"native process exited with {exit_code}"])
+            else:
+                results.append([True, stdout])
+        return {
+            "success": all(row[0] is True for row in results),
+            "results": results,
+            "language": normalized,
+            "source": "isolated_native_toolchain",
+        }
 
 
 def _solution(payload: Mapping[str, Any]) -> str | None:
@@ -293,6 +391,62 @@ def _evidence_base(classification: CaseClassification) -> dict[str, Any]:
         "pending_reason_codes": list(classification.pending_reason_codes),
         "pending_reasons": list(classification.pending_reasons),
     }
+
+
+def _apply_execution_result(
+    evidence: dict[str, Any],
+    result: Mapping[str, Any],
+    prepared: Any,
+) -> None:
+    """Convert an executor envelope into authoritative per-case counts."""
+
+    if result.get("compile_error"):
+        error = str(result.get("compile_error"))
+        evidence.update(status="failed", failure_reason_code="compile_error", reason=_reason_message("compile_error", error=error))
+        return
+    if result.get("success") is not True:
+        error = str(result.get("error") or "unknown execution error")
+        evidence.update(status="failed", failure_reason_code="executor_error", reason=_reason_message("executor_error", error=error))
+        return
+    outputs = result.get("results")
+    if not isinstance(outputs, list):
+        evidence.update(status="failed", failure_reason_code="executor_invalid_result", reason=_reason_message("executor_invalid_result"))
+        return
+    expected_cases = prepared.test_cases
+    evidence["cases_checked"] = len(outputs)
+    case_results: list[dict[str, Any]] = []
+    passed = 0
+    failure_code: str | None = None
+    for index, (row, expected_case) in enumerate(zip(outputs, expected_cases), start=1):
+        detail = {
+            "index": index,
+            "visibility": "hidden" if expected_case.is_hidden else "visible",
+            "status": "failed",
+        }
+        if not isinstance(row, list) or len(row) != 2 or row[0] is not True:
+            detail["status"] = "error"
+            failure_code = failure_code or "case_execution_error"
+        elif str(row[1]).strip() == expected_case.expected.strip():
+            detail["status"] = "passed"
+            passed += 1
+        else:
+            failure_code = failure_code or "output_mismatch"
+        case_results.append(detail)
+    if len(outputs) != len(expected_cases):
+        failure_code = failure_code or "executor_error"
+    evidence["case_results"] = case_results
+    evidence["cases_passed"] = passed
+    if failure_code is None and len(outputs) == len(expected_cases):
+        evidence.update(
+            status="passed",
+            reason="All supplied expected outputs matched isolated execution; this remains unverified source evidence.",
+        )
+    else:
+        evidence.update(
+            status="failed",
+            failure_reason_code=failure_code or "executor_error",
+            reason=_reason_message(failure_code or "executor_error"),
+        )
 
 
 def _set_runtime_evidence(candidate: dict[str, Any], status: str) -> None:
@@ -351,13 +505,11 @@ async def _validate_candidate(
         evidence["pending_reason_codes"] = list(dict.fromkeys(pending_codes))
         evidence["pending_reasons"] = list(dict.fromkeys(pending_reasons))
         evidence["reason"] = "; ".join(evidence["pending_reasons"])
-    elif classification.language != "python":
-        runtime_reason = _runtime_pending_reason(classification.language or "")
-        evidence["pending_reason_codes"] = [runtime_reason]
-        evidence["pending_reasons"] = [_reason_message(runtime_reason)]
+    elif classification.contract is None:
+        evidence["pending_reason_codes"] = ["invalid_compiler_contract"]
+        evidence["pending_reasons"] = [_reason_message("invalid_compiler_contract")]
         evidence["reason"] = evidence["pending_reasons"][0]
     else:
-        assert classification.contract is not None
         try:
             prepared = prepare_execution(code, classification.contract, classification.normalized_cases)
         except CompilerContractError as exc:
@@ -365,73 +517,57 @@ async def _validate_candidate(
             evidence["pending_reasons"] = [_reason_message("solution_contract_mismatch", error=str(exc))]
             evidence["reason"] = evidence["pending_reasons"][0]
         else:
-            if classification.contract.is_stdio:
-                runner_source, function_name = prepared.source_code, ""
-            elif (
-                classification.contract.kind == "function"
-                and classification.contract.entrypoint is not None
-                and classification.contract.entrypoint.receiver == "free"
-            ):
-                runner_source, function_name = code, classification.contract.entrypoint.name
-            else:
-                # The canonical adapter preserves class/static semantics. An
-                # empty function name forces program mode in the batch runner.
-                runner_source, function_name = prepared.source_code, ""
-            async with semaphore:
-                result = await executor(
-                    runner_source,
-                    [case.input for case in prepared.test_cases],
-                    timeout=timeout,
-                    function_name=function_name,
-                )
-            if not isinstance(result, Mapping):
-                evidence.update(status="failed", failure_reason_code="executor_invalid_result", reason=_reason_message("executor_invalid_result"))
-            elif result.get("compile_error"):
-                error = str(result.get("compile_error"))
-                evidence.update(status="failed", failure_reason_code="compile_error", reason=_reason_message("compile_error", error=error))
-            elif result.get("success") is not True:
-                error = str(result.get("error") or "unknown execution error")
-                evidence.update(status="failed", failure_reason_code="executor_error", reason=_reason_message("executor_error", error=error))
-            else:
-                outputs = result.get("results")
-                if not isinstance(outputs, list):
-                    evidence.update(status="failed", failure_reason_code="executor_invalid_result", reason=_reason_message("executor_invalid_result"))
+            language = classification.language or ""
+            if language != "python":
+                runtime_reason = _runtime_pending_reason(language)
+                if runtime_reason:
+                    evidence["pending_reason_codes"] = [runtime_reason]
+                    evidence["pending_reasons"] = [_reason_message(runtime_reason)]
+                    evidence["reason"] = evidence["pending_reasons"][0]
                 else:
-                    expected_cases = prepared.test_cases
-                    evidence["cases_checked"] = len(outputs)
-                    case_results: list[dict[str, Any]] = []
-                    passed = 0
-                    failure_code: str | None = None
-                    for index, (row, expected_case) in enumerate(zip(outputs, expected_cases), start=1):
-                        detail = {
-                            "index": index,
-                            "visibility": "hidden" if expected_case.is_hidden else "visible",
-                            "status": "failed",
-                        }
-                        if not isinstance(row, list) or len(row) != 2 or row[0] is not True:
-                            detail["status"] = "error"
-                            failure_code = failure_code or "case_execution_error"
-                        elif str(row[1]).strip() == expected_case.expected.strip():
-                            detail["status"] = "passed"
-                            passed += 1
-                        else:
-                            failure_code = failure_code or "output_mismatch"
-                        case_results.append(detail)
-                    if len(outputs) != len(expected_cases):
-                        failure_code = failure_code or "executor_error"
-                    evidence["case_results"] = case_results
-                    evidence["cases_passed"] = passed
-                    if failure_code is None and len(outputs) == len(expected_cases):
-                        evidence.update(
-                            status="passed",
-                            reason="All supplied expected outputs matched local execution; this remains unverified source evidence.",
+                    async with semaphore:
+                        result = await execute_native_batch(
+                            prepared.source_code,
+                            language,
+                            [case.input for case in prepared.test_cases],
+                            timeout=timeout,
                         )
+                    if isinstance(result, Mapping):
+                        _apply_execution_result(evidence, result, prepared)
                     else:
                         evidence.update(
                             status="failed",
-                            failure_reason_code=failure_code or "executor_error",
-                            reason=_reason_message(failure_code or "executor_error"),
+                            failure_reason_code="executor_invalid_result",
+                            reason=_reason_message("executor_invalid_result"),
                         )
+            else:
+                if classification.contract.is_stdio:
+                    runner_source, function_name = prepared.source_code, ""
+                elif (
+                    classification.contract.kind == "function"
+                    and classification.contract.entrypoint is not None
+                    and classification.contract.entrypoint.receiver == "free"
+                ):
+                    runner_source, function_name = code, classification.contract.entrypoint.name
+                else:
+                    # The canonical adapter preserves class/static semantics. An
+                    # empty function name forces program mode in the batch runner.
+                    runner_source, function_name = prepared.source_code, ""
+                async with semaphore:
+                    result = await executor(
+                        runner_source,
+                        [case.input for case in prepared.test_cases],
+                        timeout=timeout,
+                        function_name=function_name,
+                    )
+                if isinstance(result, Mapping):
+                    _apply_execution_result(evidence, result, prepared)
+                else:
+                    evidence.update(
+                        status="failed",
+                        failure_reason_code="executor_invalid_result",
+                        reason=_reason_message("executor_invalid_result"),
+                    )
 
     candidate["execution_validation"] = evidence
     checks = candidate.setdefault("automated_validation", {}).setdefault("checks", {})

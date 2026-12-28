@@ -146,9 +146,36 @@ def public_question(q: dict) -> dict:
     result["company"] = list(result["companies"])
     result["options"] = list(q.get("options", [])) if q.get("format") == "single" else []
     result["hint_count"] = len(q["hints"]) if isinstance(q.get("hints"), list) else 0
-    for key in ("sub_topic", "role", "language", "pattern"):
+    for key in (
+        "sub_topic", "role", "language", "pattern", "starter_code",
+        "time_complexity", "space_complexity",
+    ):
         if _text(q.get(key)):
             result[key] = q[key]
+    constraints = q.get("constraints")
+    if isinstance(constraints, str) and constraints.strip():
+        result["constraints"] = [constraints.strip()]
+    elif isinstance(constraints, list):
+        result["constraints"] = [item.strip() for item in constraints if _text(item)]
+
+    # Examples are learner-visible only when explicitly published.  Keep the
+    # projection to input/output and omit authored explanations or any hidden
+    # marker so this allowlist cannot become an answer/solution side channel.
+    examples = q.get("examples")
+    if isinstance(examples, list):
+        safe_examples = []
+        for example in examples:
+            if not isinstance(example, dict) or example.get("hidden") is True:
+                continue
+            visible = {
+                key: example[key]
+                for key in ("input", "output")
+                if key in example and example[key] is not None
+            }
+            if visible:
+                safe_examples.append(visible)
+        if safe_examples:
+            result["examples"] = safe_examples
     return result
 
 
