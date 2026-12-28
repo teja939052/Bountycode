@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from functools import lru_cache
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
@@ -272,7 +273,7 @@ def _runtime_version(lesson, fallback="1.0.0"):
     return str(raw.get("content_version") or raw.get("version") or fallback)
 
 
-@__import__("functools").lru_cache(maxsize=512)
+@lru_cache(maxsize=512)
 def _canonical_package_lesson(lesson_id: str) -> Optional[Dict[str, Any]]:
     """Adapt a validated canonical LessonPackage for the existing server runtime.
 
