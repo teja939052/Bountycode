@@ -60,16 +60,26 @@ def _question(*, source="trusted_bank"):
 def _judge(*, solved):
     return {
         "success": True,
+        "execution_state": "completed",
+        "grading_valid": True,
         "all_passed": solved,
-        "passed_count": 1 if solved else 0,
-        "total_count": 1,
+        "passed_count": 2 if solved else 0,
+        "total_count": 2,
         "score": 100 if solved else 0,
-        "summary": "1/1 test cases passed" if solved else "0/1 test cases passed",
+        "summary": "2/2 test cases passed" if solved else "0/2 test cases passed",
         "results": [{
-            "test_case_index": 0,
+            "test_case_index": 1,
             "is_hidden": False,
             "passed": solved,
             "input": "",
+            "expected": "1",
+            "actual": "1" if solved else "0",
+            "execution_time": 2,
+        }, {
+            "test_case_index": 2,
+            "is_hidden": True,
+            "passed": solved,
+            "input": "hidden",
             "expected": "1",
             "actual": "1" if solved else "0",
             "execution_time": 2,
@@ -108,6 +118,7 @@ async def test_server_graded_coding_submission_records_mastery_evidence(monkeypa
     assert kwargs["user_id"] == user_id
     assert kwargs["score"] == 10
     assert kwargs["activity_data"]["server_graded"] is True
+    assert kwargs["activity_data"]["_bound_encounter"] is True
     assert kwargs["activity_data"]["question_id"] == "q-code-1"
     assert kwargs["activity_data"]["idempotency_key"] == f"coding-submission:{submission.id}"
     assert isinstance(kwargs["encounter_id"], UUID)
@@ -151,6 +162,7 @@ async def test_failed_server_graded_submission_requests_repair_evidence(monkeypa
     kwargs = writer.call_args.kwargs
     assert kwargs["score"] == 0
     assert kwargs["award_reward"] is False
+    assert kwargs["activity_data"]["_bound_encounter"] is True
     assert kwargs["activity_data"]["idempotency_key"] == "client-attempt-1"
     assert result["status"] == "wrong_answer"
     assert result["learning"]["repair_id"] == "repair-1"

@@ -431,8 +431,15 @@ export default function QuestionWorkspace() {
           submitting={submitting}
           onSubmitAnswer={() => void submit()}
           onEditorResult={(result) => {
-            setSubmission(result);
-            const returnedAttemptId = text(result.attempt_id);
+            const returnedAttemptId = text(
+              result.attempt_id,
+              text(result.learning?.event_id),
+            );
+            setSubmission(
+              returnedAttemptId && !result.attempt_id
+                ? { ...result, attempt_id: returnedAttemptId }
+                : result,
+            );
             if (returnedAttemptId) {
               setAttemptId(returnedAttemptId);
               void loadAnalysis(returnedAttemptId);

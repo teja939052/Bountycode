@@ -216,6 +216,12 @@ class CodingSubmissionService:
                 "submitted_answer": code,
                 "source": "released_coding_submission",
                 "server_graded": True,
+                # The encounter and assessment session above are created by
+                # this server-side released-question submission path.  This
+                # binding lets the canonical learning writer re-resolve the
+                # trusted question/version before accepting the attempt as
+                # independent evidence; client-supplied labels never grant it.
+                "_bound_encounter": True,
                 "verification_version": "released-coding-v1",
                 "source_bank": question.get("source") or question.get("source_bank"),
                 "time_spent_seconds": 0,

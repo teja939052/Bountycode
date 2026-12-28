@@ -18,6 +18,12 @@ export type QuestionWorkspaceQuestion = QuestionDetail & {
 
 export interface QuestionWorkspaceSubmission {
   attempt_id?: string;
+  learning?: {
+    event_id?: string;
+    repair_id?: string | null;
+    mastery_after?: string | null;
+    deduplicated?: boolean;
+  };
   passed?: boolean;
   score?: number;
   feedback?: string;
@@ -164,8 +170,26 @@ export const questionIntelligenceApi = {
 
   analyzeIncorrectAttempt(attemptId: string): Promise<QuestionIntelligenceResult> {
     return request<QuestionIntelligenceResult>(
-      `/api/v1/question-intelligence/attempts/${encodeURIComponent(attemptId)}`,
+      `/api/v1/question-learning/attempts/${encodeURIComponent(attemptId)}/diagnose`,
       { method: "POST" },
     );
+  },
+
+  getAttemptEvidence(attemptId: string) {
+    return request<Record<string, unknown>>(
+      `/api/v1/question-learning/attempts/${encodeURIComponent(attemptId)}`,
+    );
+  },
+
+  startIndependentRetest(attemptId: string) {
+    return request<Record<string, unknown>>(
+      `/api/v1/question-learning/attempts/${encodeURIComponent(attemptId)}/retest`,
+      { method: "POST" },
+    );
+  },
+
+  getNextRecommendation(skillId?: string) {
+    const query = skillId ? `?skill_id=${encodeURIComponent(skillId)}` : "";
+    return request<Record<string, unknown>>(`/api/v1/question-learning/next${query}`);
   },
 };

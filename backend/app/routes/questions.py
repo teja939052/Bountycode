@@ -10,6 +10,7 @@ from app.database import get_session
 from app.middleware.auth import get_current_user
 from app.services import question_store
 from app.services.coding_submission import CodingSubmissionService
+from app.services.postgres_learning import PostgresLearningService
 from app.services.question_visual_binding import bind_question_visualization
 
 router = APIRouter(prefix="/api/v1/questions", tags=["questions"])
@@ -456,16 +457,57 @@ async def answer_question_workspace(
         str(option_id),
         str(question["version"]),
     )
-    await session.commit()
     review = result.get("review") if isinstance(result, dict) else None
     verdict = result.get("result") if isinstance(result, dict) else None
+    passed = bool(isinstance(review, dict) and review.get("correct"))
+    # Formative MCQs use the same canonical learning writer as coding
+    # submissions.  This creates durable attempt evidence for diagnosis and
+    # repair while the server-owned practice session remains the source of
+    # truth for the answer and hint usage.  Hinted practice is recorded as
+    # assisted evidence and cannot silently update mastery.
+    released = await question_store.get_grading_question(
+        question_id, session=session, version=str(question["version"]), lock=True
+    )
+    if released is None:
+        raise HTTPException(409, "Question release changed; reopen the practice workspace")
+    learning = await PostgresLearningService(session).record_activity(
+        user_id=UUID(str(user["id"])),
+        activity_type="practice",
+        score=10 if passed else 0,
+        activity_data={
+            "skill_id": released.get("skill_id"),
+            "question_id": question_id,
+            "content_version": str(question["version"]),
+            "grading_version": "released-practice-v1",
+            "server_graded": True,
+            "_bound_encounter": True,
+            "submitted_answer": str(option_id),
+            "source": "released_practice",
+            "idempotency_key": f"released-practice:{session_id}",
+            "hints_used": len(result.get("hints", [])) if isinstance(result, dict) and isinstance(result.get("hints"), list) else 0,
+            "attempt_number": 1,
+            "time_spent_seconds": req.time_taken or 0,
+            "verification_version": "released-practice-v1",
+            "source_bank": released.get("source"),
+        },
+        award_reward=False,
+        assessment_session_id=session_id,
+    )
+    await session.commit()
     return {
-        "attempt_id": None,
-        "passed": bool(isinstance(review, dict) and review.get("correct")),
-        "score": 10 if isinstance(review, dict) and review.get("correct") else 0,
+        "attempt_id": learning.get("event_id"),
+        "passed": passed,
+        "score": 10 if passed else 0,
         "feedback": (verdict or {}).get("feedback") if isinstance(verdict, dict) else None,
         "status": "formative_practice",
         "practice_session_id": str(session_id),
+        "learning": {
+            "event_id": learning.get("event_id"),
+            "repair_id": learning.get("repair_id"),
+            "mastery_after": learning.get("mastery_after"),
+            "deduplicated": learning.get("deduplicated", False),
+            "evidence_type": "independent" if learning.get("bkt_updated") else "assisted",
+        },
     }
 
 
