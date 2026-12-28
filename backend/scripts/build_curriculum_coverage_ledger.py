@@ -41,8 +41,10 @@ from scripts.audit_curriculum_reconciliation import (
 
 SCHEMA_VERSION = 1
 LEDGER_ID = "bountycode.curriculum_coverage"
+CURSOR_VERSION = 1
 PACKAGE_DIR = BACKEND_ROOT / "app" / "content" / "lesson_packages"
 BEAT_IDS = ("feel", "discover", "predict", "build", "break", "transfer", "return")
+PRODUCTION_PHASES = ("authoring", "visualization", "assessment", "intelligence", "revision", "verification")
 VISUAL_WIDGETS = {
     "execution_stepper",
     "array_manipulation",
@@ -233,6 +235,141 @@ def _draft_evidence(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _production_state(state: str, evidence: Iterable[str] = (), *, note: str | None = None) -> dict[str, Any]:
+    """Return a phase state without upgrading weaker evidence.
+
+    The production ledger is intentionally stricter than the source audit. A
+    declared widget, a tagged SRS concept, or a draft assessment is useful
+    routing information, but none of those claims is silently converted into
+    a completed production phase.
+    """
+    return _state(state, evidence, note=note)
+
+
+def _production_phases(record: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    beats = record.get("seven_beats", {})
+    evidence = record.get("evidence", {})
+    release = record.get("release", {})
+
+    authoring_complete = bool(beats) and all(
+        beats.get(beat, {}).get("state") == "covered" for beat in BEAT_IDS
+    )
+    engine_state = evidence.get("engine", {}).get("state", "missing")
+    visual_state = evidence.get("visual", {}).get("state", "missing")
+    assessment_state = evidence.get("assessment", {}).get("state", "missing")
+    diagnostic_state = evidence.get("diagnostic", {}).get("state", "missing")
+    repair_state = evidence.get("repair", {}).get("state", "missing")
+    revision_state = evidence.get("revision", {}).get("state", "missing")
+    release_eligible = release.get("status") == "RELEASE_ELIGIBLE"
+
+    return {
+        "authoring": _production_state(
+            "complete" if authoring_complete else "incomplete",
+            [f"beat:{beat}" for beat in BEAT_IDS if beats.get(beat, {}).get("state") == "covered"],
+            note="all seven canonical beats are covered" if authoring_complete else "one or more canonical beats are missing or draft-only",
+        ),
+        "visualization": _production_state(
+            "complete" if engine_state == "complete" and visual_state == "complete" else "incomplete",
+            [*evidence.get("visual", {}).get("evidence", []), *evidence.get("engine", {}).get("evidence", [])],
+            note="explicit visual and engine completion evidence is present"
+            if engine_state == "complete" and visual_state == "complete"
+            else "widget and engine declarations are not runtime/browser completion evidence",
+        ),
+        "assessment": _production_state(
+            "complete" if assessment_state == "complete" else assessment_state,
+            evidence.get("assessment", {}).get("evidence", []),
+            note=evidence.get("assessment", {}).get("note"),
+        ),
+        "intelligence": _production_state(
+            "complete" if diagnostic_state == "complete" and repair_state == "complete" else "incomplete",
+            [*evidence.get("diagnostic", {}).get("evidence", []), *evidence.get("repair", {}).get("evidence", [])],
+            note="diagnostic and repair evidence are both complete"
+            if diagnostic_state == "complete" and repair_state == "complete"
+            else "diagnostic and repair evidence are not both complete",
+        ),
+        "revision": _production_state(
+            "complete" if revision_state == "complete" else revision_state,
+            evidence.get("revision", {}).get("evidence", []),
+            note=evidence.get("revision", {}).get("note"),
+        ),
+        "verification": _production_state(
+            "complete" if release_eligible else "blocked",
+            release.get("blockers", []),
+            note="release audit marked this package eligible"
+            if release_eligible
+            else "release eligibility and human review are not established",
+        ),
+    }
+
+
+def _attach_production_record(record: dict[str, Any]) -> dict[str, Any]:
+    phases = _production_phases(record)
+    next_phase = next((phase for phase in PRODUCTION_PHASES if phases[phase]["state"] != "complete"), None)
+    record["production"] = {
+        "phases": phases,
+        "complete": next_phase is None,
+        "status": "complete" if next_phase is None else "incomplete",
+        "next_phase": next_phase,
+        "evidence_rule": "Only explicit audit evidence can advance a phase; draft declarations remain non-complete.",
+    }
+    return record
+
+
+def _record_sort_key(record: dict[str, Any]) -> tuple[str, str, str, int]:
+    source = record.get("source", {})
+    source_index = source.get("source_index", -1)
+    return (
+        str(record.get("record_type", "")),
+        str(record.get("module_id", "")),
+        str(source.get("path", "")),
+        int(source_index) if source_index is not None else -1,
+    )
+
+
+def _record_cursor(record: dict[str, Any]) -> str:
+    """Encode the complete deterministic record key, not just a module ID."""
+    record_type, module_id, source_path, source_index = _record_sort_key(record)
+    return json.dumps(
+        {
+            "cursor_version": CURSOR_VERSION,
+            "record_type": record_type,
+            "module_id": module_id,
+            "source_path": source_path,
+            "source_index": source_index,
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+
+
+def _resume_filter(records: list[dict[str, Any]], resume_after: str | None) -> list[dict[str, Any]]:
+    if not resume_after:
+        return records
+
+    try:
+        cursor = json.loads(resume_after)
+    except json.JSONDecodeError:
+        # Accept a module ID from an older invocation, but emit only full
+        # cursors going forward.  The compatibility path is deliberately
+        # documented as weaker because module IDs are not record identities.
+        return [record for record in records if str(record.get("module_id", "")) > resume_after]
+
+    if not isinstance(cursor, dict) or cursor.get("cursor_version") != CURSOR_VERSION:
+        raise ValueError("resume_after must be a cursor emitted by this ledger schema")
+    required = {"record_type", "module_id", "source_path", "source_index"}
+    if not required <= set(cursor):
+        raise ValueError("resume_after cursor is missing its deterministic record key")
+
+    cursor_key = (
+        str(cursor["record_type"]),
+        str(cursor["module_id"]),
+        str(cursor["source_path"]),
+        int(cursor["source_index"]),
+    )
+    return [record for record in records if _record_sort_key(record) > cursor_key]
+
+
 def _draft_record(raw: dict[str, Any], source_path: str, *, record_type: str, source_commit: str | None = None, source_index: int | None = None) -> dict[str, Any]:
     module_id = str(raw.get("lesson_id") or raw.get("slug") or "")
     source: dict[str, Any] = {
@@ -270,7 +407,12 @@ def _draft_rows_by_file() -> list[tuple[str, dict[str, Any]]]:
     return rows
 
 
-def build_ledger(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
+def build_ledger(
+    repo_root: str | Path = REPO_ROOT,
+    *,
+    resume_after: str | None = None,
+    limit: int | None = None,
+) -> dict[str, Any]:
     root = Path(repo_root).resolve()
     package_dir = root / "backend" / "app" / "content" / "lesson_packages"
     # load_kinetic_intake is intentionally called even though the file mapping
@@ -322,7 +464,16 @@ def build_ledger(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
                 source_index=index,
             ))
 
-    records.sort(key=lambda row: (row["record_type"], row["module_id"], row["source"].get("path", ""), row["source"].get("source_index", -1)))
+    records.sort(key=_record_sort_key)
+    records = [_attach_production_record(record) for record in records]
+    full_record_count = len(records)
+    records = _resume_filter(records, resume_after)
+    available_record_count = len(records)
+    if limit is not None:
+        if limit < 1:
+            raise ValueError("limit must be positive when provided")
+        records = records[:limit]
+    next_after_cursor = _record_cursor(records[-1]) if records else resume_after
     beat_counts = {
         record_type: {
             beat: dict(Counter(row["seven_beats"][beat]["state"] for row in records if row["record_type"] == record_type))
@@ -343,6 +494,19 @@ def build_ledger(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
         "ledger_id": LEDGER_ID,
         "purpose": "Read-only evidence ledger for lesson packages, staged Kinetic drafts and historical recovery sources.",
         "current_commit": _git(root, "rev-parse", "HEAD"),
+        "production_cursor": {
+            "resume_after": resume_after,
+            "limit": limit,
+            "full_record_count": full_record_count,
+            "available_record_count": available_record_count,
+            "returned_record_count": len(records),
+            "next_resume_after": next_after_cursor,
+            "next_resume_module_id": records[-1]["module_id"] if records else None,
+            "has_more": available_record_count > len(records),
+            "cursor_version": CURSOR_VERSION,
+            "cursor_format": "JSON object containing the complete record sort key",
+            "ordering": "record_type,module_id,source.path,source.source_index",
+        },
         "rules": {
             "seven_beats": "Versioned packages use lesson_package.notebook_beat_coverage and canonical intents. Draft rows use only explicitly named source structures and are not treated as canonical package coverage.",
             "evidence": "Acceptance states come from audit_learning_release. Draft declarations are labeled draft_declared/specified_only/tagged_only and never become runtime evidence.",
@@ -377,8 +541,17 @@ def main(argv: Iterable[str] | None = None) -> int:
         type=Path,
         default=REPO_ROOT / "docs" / "content" / "production-rollout" / "CURRICULUM_COVERAGE_LEDGER.json",
     )
+    parser.add_argument(
+        "--resume-after",
+        help="Return records after an emitted deterministic cursor (legacy module IDs are accepted for compatibility).",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        help="Return at most this many records after --resume-after.",
+    )
     args = parser.parse_args(list(argv) if argv is not None else None)
-    ledger = build_ledger(args.root)
+    ledger = build_ledger(args.root, resume_after=args.resume_after, limit=args.limit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(ledger, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({
