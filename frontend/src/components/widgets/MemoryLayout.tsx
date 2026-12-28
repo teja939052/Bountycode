@@ -121,7 +121,7 @@ export default function MemoryLayout({
 
       {canEdit && (
         <section className="border-t border-border px-4 py-4 sm:px-6" aria-label="Java reference actions">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2" data-skill={skillId}>
             <label className="text-xs text-text-secondary">Reference to act on
               <select aria-label="Reference to act on" className="mt-1 w-full rounded-lg border border-border bg-white px-2 py-2 text-sm text-text-primary" value={source?.name || ""} onChange={(event) => setSourceName(event.target.value)}>
                 {references.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
@@ -134,6 +134,9 @@ export default function MemoryLayout({
             </label>
             <label className="text-xs text-text-secondary">New reference variable
               <input aria-label="New reference variable" className="mt-1 w-full rounded-lg border border-border px-2 py-2 text-sm text-text-primary" value={aliasName} onChange={(event) => setAliasName(event.target.value)} />
+            </label>
+            <label className="text-xs text-text-secondary">Field name
+              <input aria-label="Field name" className="mt-1 w-full rounded-lg border border-border px-2 py-2 text-sm text-text-primary" value={selectedField} onChange={(event) => setSelectedField(event.target.value)} />
             </label>
             <label className="text-xs text-text-secondary">Field value
               <input aria-label="Field value" className="mt-1 w-full rounded-lg border border-border px-2 py-2 text-sm text-text-primary" value={replacementValue} onChange={(event) => setReplacementValue(event.target.value)} placeholder="Enter a new field value" />
