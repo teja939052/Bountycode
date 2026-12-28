@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "coding.variables.intro.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "coding.variables",
   "title": "Variables and Assignment",
   "estimated_minutes": 15,
@@ -183,6 +183,46 @@
       "hints": [
         "b received a value when it was assigned; it is not an alias for a.",
         "The final print reads b, not the later value of a."
+      ],
+      "misconception_ids": ["ct.assignment_permanent_relationship"],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "repair",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Repair the stale-copy misconception by changing the correct variable and verifying that the copied value remains independent.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "score",
+            "expression": {"kind": "literal", "value": 10}
+          },
+          {
+            "op": "assign",
+            "variable": "saved",
+            "expression": {"kind": "variable", "name": "score"}
+          },
+          {
+            "op": "assign",
+            "variable": "score",
+            "expression": {"kind": "literal", "value": 18}
+          },
+          {
+            "op": "print",
+            "expression": {"kind": "variable", "name": "saved"}
+          }
+        ]
+      },
+      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "assessment_ref": null,
+      "hints": [
+        "Repair the misconception by tracing the value copied into saved before score changes.",
+        "The final print reads saved, so it should still be 10."
       ],
       "misconception_ids": ["ct.assignment_permanent_relationship"],
       "completion_condition": "student_action_required",
