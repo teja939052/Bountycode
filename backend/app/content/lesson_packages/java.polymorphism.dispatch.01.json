@@ -273,7 +273,9 @@
       "parameters": {
         "starter_code": "class Animal { String speak() { return \"animal\"; } }\nclass Dog extends Animal {\n  @Override String speak() { return \"woof\"; }\n}\npublic class Main {\n  public static void main(String[] args) {\n    Animal pet = new Dog();\n    System.out.println(pet.speak());\n  }\n}",
         "task": "Compile and run the example. Change only the runtime object to Cat, add a Cat override, and predict the output before each run.",
-        "repair_link": "java.polymorphism.dispatch.01.debug"
+        "repair_link": "java.polymorphism.dispatch.01.debug",
+        "independent_assessment_skill": "coding.classes",
+        "assessment_availability": "server_catalog_only"
       },
       "allowed_actions": [
         "write_code",
@@ -314,7 +316,8 @@
             "text": "Neither — Java rejects same-name methods"
           }
         ],
-        "source_evidence": "Animal.speak() and Dog.speak(String) have different parameter lists."
+        "source_evidence": "Animal.speak() and Dog.speak(String) have different parameter lists.",
+        "repair_link": "java.polymorphism.dispatch.01.construct"
       },
       "allowed_actions": [
         "inspect_class",
@@ -419,7 +422,7 @@
     "independent_assessment_eligible": true
   },
   "prerequisites": [
-    "coding.classes",
+    "coding.memory_model",
     "coding.functions"
   ]
 }
