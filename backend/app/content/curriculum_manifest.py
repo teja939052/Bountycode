@@ -62,6 +62,9 @@ LEARNING_DIMENSIONS = (
 # construction or a state-selection interaction.
 
 INSTRUCTIONAL_INTENT = (
+    "feel",
+    "context",
+    "story",
     "discover",      # manipulate a system and discover its rules
     "predict",       # predict an outcome before seeing it
     "construct",     # build a solution (code, query, arrangement)
