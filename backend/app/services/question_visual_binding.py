@@ -18,6 +18,7 @@ from app.services.question_visualization import (
     build_visualization,
     resolve_engine,
 )
+from app.services.question_visual_experience import build_question_visual_experience
 
 
 _ARRAY_RE = re.compile(r"(?:nums?|arr(?:ay)?|values?|coins?|items?|bursts?)\s*=\s*\[([^\]]+)\]", re.I)
@@ -618,6 +619,9 @@ def bind_question_visualization(candidate: Mapping[str, Any]) -> dict[str, Any]:
             "step_count": len(trace.steps),
             "provenance": trace.provenance,
         }
+    conceptual = build_question_visual_experience(candidate, reasons=reasons)
+    if conceptual is not None:
+        return conceptual
     return {
         "status": "unavailable",
         "available": False,

@@ -43,8 +43,11 @@ def test_does_not_use_engine_defaults_without_visible_input():
     result = bind_question_visualization(
         _candidate(pattern="binary_search", question="Explain binary search in general.", domain="dsa")
     )
-    assert result["available"] is False
-    assert "no_visible_inputs" in result["reason"]
+    assert result["available"] is True
+    assert result["status"] == "conceptual"
+    assert result["experience_id"] == "dsa.invariant_walkthrough"
+    assert result["execution_trace_available"] is False
+    assert any(reason.startswith("no_visible_inputs") for reason in result["provenance"]["fallback_reasons"])
 
 
 def test_uses_exact_variant_engine_for_percentage_average_and_distance():
