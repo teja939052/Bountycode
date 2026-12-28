@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.stl.sort.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "cpp.stl_algorithms",
   "title": "C++ std::sort \u2014 Algorithm Usage",
   "estimated_minutes": 20,
@@ -10,29 +10,245 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "sorting_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Observe std::sort comparisons and swaps",
+      "objective": "Follow one teaching sort that repeatedly compares adjacent values and swaps when the left is greater. Its final order demonstrates std::sort output, not its internal algorithm.",
       "parameters": {
-        "algorithm": "quick_sort",
-        "array": [
-          5,
-          2,
-          8,
-          1,
-          9
+        "program": [
+          {
+            "op": "assign",
+            "variable": "v",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                4,
+                -1,
+                4,
+                2
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "pass",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "pass"
+              },
+              "right": {
+                "kind": "binary",
+                "operator": "-",
+                "left": {
+                  "kind": "length",
+                  "array": "v"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            },
+            "if_true": 3,
+            "if_false": 14
+          },
+          {
+            "op": "assign",
+            "variable": "j",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "j"
+              },
+              "right": {
+                "kind": "binary",
+                "operator": "-",
+                "left": {
+                  "kind": "binary",
+                  "operator": "-",
+                  "left": {
+                    "kind": "length",
+                    "array": "v"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 1
+                  }
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "pass"
+                }
+              }
+            },
+            "if_true": 5,
+            "if_false": 12
+          },
+          {
+            "op": "assign",
+            "variable": "right",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "j"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": ">",
+              "left": {
+                "kind": "array_access",
+                "array": "v",
+                "index": {
+                  "kind": "variable",
+                  "name": "j"
+                }
+              },
+              "right": {
+                "kind": "array_access",
+                "array": "v",
+                "index": {
+                  "kind": "variable",
+                  "name": "right"
+                }
+              }
+            },
+            "if_true": 7,
+            "if_false": 10
+          },
+          {
+            "op": "assign",
+            "variable": "temp",
+            "expression": {
+              "kind": "array_access",
+              "array": "v",
+              "index": {
+                "kind": "variable",
+                "name": "j"
+              }
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "v",
+            "index": {
+              "kind": "variable",
+              "name": "j"
+            },
+            "value": {
+              "kind": "array_access",
+              "array": "v",
+              "index": {
+                "kind": "variable",
+                "name": "right"
+              }
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "v",
+            "index": {
+              "kind": "variable",
+              "name": "right"
+            },
+            "value": {
+              "kind": "variable",
+              "name": "temp"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "j",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "j"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 4
+          },
+          {
+            "op": "assign",
+            "variable": "pass",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "pass"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 2
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "v"
+            }
+          },
+          {
+            "op": "halt"
+          }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "std::sort guarantees ordered output under its comparator; it does not prescribe this adjacent-swap implementation. Equal values need not swap in this example."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
