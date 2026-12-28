@@ -8,6 +8,48 @@
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Relate variable assignment to a shared object you can observe in a Java program.",
+      "parameters": {
+        "question": "A study app keeps one Student profile and gives it to two screens. If the name is edited on one screen, what should the other screen observe?",
+        "options": [
+          {
+            "id": "shared",
+            "text": "The new field value, if both variables refer to the same object"
+          },
+          {
+            "id": "independent",
+            "text": "The old value, because assigning a reference clones the object"
+          },
+          {
+            "id": "primitive",
+            "text": "An address number, because Java object variables are integers"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Decide whether the variable holds the field value itself or a reference to the object."
+      ],
+      "misconception_ids": [
+        "java.references.assignment_copies_reference"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "two screens sharing one Student profile"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "memory_layout",
