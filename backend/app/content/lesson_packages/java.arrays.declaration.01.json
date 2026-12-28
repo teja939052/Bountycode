@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.declaration.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.arrays",
   "title": "Java Array Declaration",
   "estimated_minutes": 15,
@@ -11,52 +11,86 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand java array declaration",
+      "objective": "Model int[] scores = new int[3]. The three int elements begin at zero; write index 1 and inspect each cell.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "arr[0]",
+            "variable": "scores",
             "expression": {
+              "kind": "literal",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "scores",
+            "index": {
               "kind": "literal",
               "value": 1
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "arr[1]",
-            "expression": {
+            },
+            "value": {
               "kind": "literal",
-              "value": 2
+              "value": 8
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "arr[0]"
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "literal",
+                "value": 0
+              }
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "arr[1]"
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
             }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "literal",
+                "value": 2
+              }
+            }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "A Java int array created with new int[3] contains three zeros. Assigning an element does not change length."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -64,52 +98,71 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of java array declaration",
+      "objective": "Predict the fixed length and the value at index 2 after changing index 0 in an initialized array.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "arr[0]",
+            "variable": "scores",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": [
+                3,
+                6,
+                9
+              ]
             }
           },
           {
-            "op": "assign",
-            "variable": "arr[1]",
-            "expression": {
+            "op": "array_assign",
+            "array": "scores",
+            "index": {
               "kind": "literal",
-              "value": 2
+              "value": 0
+            },
+            "value": {
+              "kind": "literal",
+              "value": 7
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "arr[0]"
+              "kind": "length",
+              "array": "scores"
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "arr[1]"
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "literal",
+                "value": 2
+              }
             }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "Only the selected element changes. Array length stays fixed."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

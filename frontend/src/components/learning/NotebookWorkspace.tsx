@@ -25,14 +25,15 @@ const PALETTES = {
 
 export function resolveNotebookPalette(topic: string) {
   const key = topic.toLowerCase();
-  if (/\b(java|jvm)\b/.test(key)) return PALETTES.java;
-  if (/\bpython\b/.test(key)) return PALETTES.python;
-  if (/pointer|memory|reference|\bc\+\+\b|\bc language\b/.test(key)) return PALETTES.memory;
+  if (/pointer|memory|reference|aliasing|heap|stack frame/.test(key)) return PALETTES.memory;
   if (/dsa|array|graph|tree|sort|search|algorithm|dynamic programming|recursion|stack|queue/.test(key)) return PALETTES.algorithms;
   if (/sql|dbms|database|relation|query/.test(key)) return PALETTES.data;
   if (/operating system|network|dns|cpu|scheduling|concurrency|computer architecture/.test(key)) return PALETTES.systems;
   if (/aptitude|quant|probability|percentage|ratio|arithmetic|logical|reasoning/.test(key)) return PALETTES.aptitude;
   if (/verbal|english|grammar|interview|communication/.test(key)) return PALETTES.language;
+  if (/\b(java|jvm)\b/.test(key)) return PALETTES.java;
+  if (/\bpython\b/.test(key)) return PALETTES.python;
+  if (/\bcpp\b|\bc\+\+|\bc language\b/.test(key)) return PALETTES.memory;
   return PALETTES.general;
 }
 

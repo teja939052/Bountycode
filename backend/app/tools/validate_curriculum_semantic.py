@@ -196,6 +196,45 @@ WIDGET_CAPABILITY_CONTRACTS = {
 }
 
 
+def _memory_layout_contract(engine_id: str | None, params: dict) -> dict:
+    """Validate the authored state shape of the engine actually rendering this widget.
+
+    The Java reference engine derives stack and heap in its public view; it
+    also supports the older explicit stack/heap source format. A Python
+    reference scene uses named objects rather than a Java-style stack.
+    Never exempt unknown engines or incomplete reference scenes.
+    """
+    common = WIDGET_CAPABILITY_CONTRACTS["memory_layout"]
+    if engine_id == "java_reference_v1" and any(
+        field in params for field in ("variables", "objects", "references")
+    ):
+        return {
+            **common,
+            "required_params": ["variables", "objects", "references"],
+            "param_checks": {
+                "variables": lambda value: isinstance(value, (list, dict)) and bool(value),
+                "objects": lambda value: isinstance(value, list),
+                "references": lambda value: isinstance(value, dict),
+            },
+        }
+    if engine_id == "python_reference_v1":
+        return {
+            **common,
+            "required_params": ["objects", "names"],
+            "param_checks": {
+                "objects": lambda value: isinstance(value, list) and bool(value),
+                "names": lambda value: isinstance(value, dict),
+            },
+        }
+    return {
+        **common,
+        "param_checks": {
+            "stack": lambda value: isinstance(value, list),
+            "heap": lambda value: isinstance(value, list),
+        },
+    }
+
+
 def validate_semantic(lesson: LessonPackage) -> list[SemanticError]:
     """Run semantic validation on a lesson package."""
     errors: list[SemanticError] = []
@@ -215,6 +254,8 @@ def validate_semantic(lesson: LessonPackage) -> list[SemanticError]:
             continue
 
         params = act.parameters or {}
+        if widget_id == "memory_layout":
+            contract = _memory_layout_contract(act.simulation_engine_id, params)
 
         # Check required parameters
         for required in contract.get("required_params", []):

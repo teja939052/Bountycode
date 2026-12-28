@@ -949,31 +949,114 @@ class CppPolymorphismEngine(SimulationEngine):
     label = "C++ Polymorphism"
     subject = "cpp_polymorphism"
 
-    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
-        classes = parameters.get("classes", [])
-        objects = parameters.get("objects", [])
+    @staticmethod
+    def _ancestry(classes: Dict[str, Any], start: str) -> List[str]:
+        """Bounded single-inheritance chain; reject cycles and unknown classes."""
+        chain = []
+        current = start
+        while current is not None:
+            if current not in classes or current in chain:
+                raise ValueError("invalid C++ inheritance chain")
+            chain.append(current)
+            current = classes[current]["base"]
+        return chain
 
+    @staticmethod
+    def _methods(raw: Any, owner: str) -> Dict[str, Any]:
+        """Normalize authored list or legacy name->descriptor mapping."""
+        if isinstance(raw, dict):
+            values = []
+            for name, method in raw.items():
+                if not isinstance(method, dict) or method.get("name", name) != name:
+                    raise ValueError("invalid C++ method descriptor")
+                values.append({**method, "name": name})
+        elif isinstance(raw, list):
+            values = raw
+        else:
+            raise ValueError("invalid C++ method collection")
+        if len(values) > 64:
+            raise ValueError("too many C++ methods")
+        result = {}
+        for method in values:
+            if not isinstance(method, dict):
+                raise ValueError("invalid C++ method descriptor")
+            name = method.get("name")
+            if not isinstance(name, str) or not name or name in result or method.get("class", owner) != owner:
+                raise ValueError("invalid or duplicate C++ method")
+            result[name] = {**method, "class": owner}
+        return result
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        from copy import deepcopy
+
+        classes = parameters.get("classes")
+        objects = parameters.get("objects")
+        if not isinstance(classes, list) or not 1 <= len(classes) <= 32:
+            raise ValueError("C++ lab requires bounded authored classes")
+        if not isinstance(objects, list) or not 1 <= len(objects) <= 32:
+            raise ValueError("C++ lab requires bounded authored objects")
         class_map = {}
         for cls in classes:
-            class_map[cls["name"]] = {
-                "name": cls["name"],
-                "base": cls.get("base"),
-                "virtual_methods": {m["name"]: m for m in cls.get("virtual_methods", [])},
-                "non_virtual_methods": {m["name"]: m for m in cls.get("non_virtual_methods", [])},
+            if not isinstance(cls, dict):
+                raise ValueError("invalid C++ class descriptor")
+            name = cls.get("name")
+            if not isinstance(name, str) or not name or name in class_map:
+                raise ValueError("invalid or duplicate C++ class")
+            base = cls.get("base", cls.get("extends"))
+            if base is not None and not isinstance(base, str):
+                raise ValueError("invalid C++ base class")
+            if "methods" in cls:
+                if not isinstance(cls["methods"], list) or any(
+                    not isinstance(method, dict) or type(method.get("virtual")) is not bool
+                    for method in cls["methods"]
+                ):
+                    raise ValueError("legacy C++ methods require explicit virtual flags")
+                virtual_methods = [method for method in cls["methods"] if method["virtual"]]
+                non_virtual_methods = [method for method in cls["methods"] if not method["virtual"]]
+            else:
+                virtual_methods = cls.get("virtual_methods", [])
+                non_virtual_methods = cls.get("non_virtual_methods", [])
+            virtual = self._methods(virtual_methods, name)
+            non_virtual = self._methods(non_virtual_methods, name)
+            if virtual.keys() & non_virtual.keys():
+                raise ValueError("ambiguous C++ method")
+            class_map[name] = {
+                "name": name, "base": base,
+                "virtual_methods": deepcopy(virtual),
+                "non_virtual_methods": deepcopy(non_virtual),
             }
+        for name in class_map:
+            self._ancestry(class_map, name)
 
         object_map = {}
         for obj in objects:
-            object_map[obj["id"]] = {
-                "id": obj["id"],
-                "static_type": obj["static_type"],
-                "dynamic_type": obj.get("dynamic_type", obj["static_type"]),
-                "fields": obj.get("fields", {}),
+            if not isinstance(obj, dict):
+                raise ValueError("invalid C++ object descriptor")
+            object_id = obj.get("id")
+            static_type = obj.get("static_type")
+            dynamic_type = obj.get("dynamic_type", obj.get("class", static_type))
+            if not isinstance(object_id, str) or not object_id or object_id in object_map:
+                raise ValueError("invalid or duplicate C++ object")
+            if not isinstance(static_type, str) or not isinstance(dynamic_type, str):
+                raise ValueError("C++ object requires explicit static and dynamic types")
+            if static_type not in self._ancestry(class_map, dynamic_type):
+                raise ValueError("C++ reference cannot bind unrelated types")
+            object_map[object_id] = {
+                "id": object_id, "static_type": static_type,
+                "dynamic_type": dynamic_type, "fields": deepcopy(obj.get("fields", {})),
             }
-
+        references = parameters.get("references", {})
+        if not isinstance(references, dict) or len(references) > 32 or any(
+            not isinstance(name, str) or not name or not isinstance(target, str) or target not in object_map
+            for name, target in references.items()
+        ):
+            raise ValueError("invalid C++ reference bindings")
         return {
             "classes": class_map,
             "objects": object_map,
+            "references": dict(references),
+            "reference_types": {name: object_map[target]["static_type"] for name, target in references.items()},
+            "initial_references": dict(references),
             "last_call": None,
             "error": None,
         }
@@ -981,62 +1064,91 @@ class CppPolymorphismEngine(SimulationEngine):
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
         if state.get("error"):
             return ["reset"]
-        return ["call_virtual", "call_non_virtual", "slice_object", "inspect", "reset"]
+        actions = ["call_method", "call_virtual", "call_non_virtual", "inspect", "reset"]
+        if state.get("references"):
+            actions.append("bind_reference")
+        return actions
+
+    def _declaration(self, classes: Dict[str, Any], chain: List[str], method_name: str):
+        """Resolve a named method. This teaching IR does not model overloads."""
+        for name in chain:
+            cls = classes[name]
+            if method_name in cls["virtual_methods"]:
+                return cls["virtual_methods"][method_name], True
+            if method_name in cls["non_virtual_methods"]:
+                declared_virtual = any(
+                    method_name in classes[base]["virtual_methods"]
+                    for base in self._ancestry(classes, name)[1:]
+                )
+                return cls["non_virtual_methods"][method_name], declared_virtual
+        return None, False
 
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        new_state = dict(state)
+        from copy import deepcopy
 
-        if action == "call_virtual":
-            obj_id = payload.get("object_id")
-            method_name = payload.get("method_name")
-            if obj_id in new_state["objects"]:
-                obj = new_state["objects"][obj_id]
-                dynamic_cls = obj["dynamic_type"]
-                cls = new_state["classes"].get(dynamic_cls)
-                resolved = None
-                current = dynamic_cls
-                while current:
-                    if method_name in current.get("virtual_methods", {}):
-                        resolved = current["virtual_methods"][method_name]
-                        break
-                    base = current.get("base")
-                    if base:
-                        current = new_state["classes"].get(base)
-                    else:
-                        break
-                new_state["last_call"] = {
-                    "object_id": obj_id,
-                    "static_type": obj["static_type"],
-                    "dynamic_type": dynamic_cls,
-                    "method": method_name,
-                    "resolved_in": resolved.get("class") if resolved else None,
-                    "virtual": True,
-                }
-
-        elif action == "call_non_virtual":
-            obj_id = payload.get("object_id")
-            method_name = payload.get("method_name")
-            if obj_id in new_state["objects"]:
-                obj = new_state["objects"][obj_id]
-                static_cls = obj["static_type"]
-                cls = new_state["classes"].get(static_cls)
-                resolved = cls.get("non_virtual_methods", {}).get(method_name) if cls else None
-                new_state["last_call"] = {
-                    "object_id": obj_id,
-                    "static_type": static_cls,
-                    "dynamic_type": obj["dynamic_type"],
-                    "method": method_name,
-                    "resolved_in": resolved.get("class") if resolved else None,
-                    "virtual": False,
-                }
-
-        elif action == "reset":
+        new_state = deepcopy(state)
+        classes = new_state["classes"]
+        objects = new_state["objects"]
+        ref_name = payload.get("reference_name")
+        object_id = payload.get("object_id")
+        if action == "reset":
+            new_state["references"] = dict(new_state.get("initial_references", {}))
             new_state["last_call"] = None
             new_state["error"] = None
+            return new_state
+        if action == "inspect":
+            return new_state
+        if action == "bind_reference":
+            if not isinstance(ref_name, str) or ref_name not in new_state["reference_types"]:
+                raise ValueError("select an authored reference")
+            if not isinstance(object_id, str) or object_id not in objects:
+                raise ValueError("select an authored object")
+            static = new_state["reference_types"][ref_name]
+            if static not in self._ancestry(classes, objects[object_id]["dynamic_type"]):
+                raise ValueError("C++ reference cannot bind unrelated types")
+            new_state["references"][ref_name] = object_id
+            new_state["last_call"] = None
+            return new_state
 
+        if action not in {"call_method", "call_virtual", "call_non_virtual"}:
+            raise ValueError("unsupported C++ dispatch lab action")
+        if ref_name is not None:
+            if not isinstance(ref_name, str) or ref_name not in new_state["references"]:
+                raise ValueError("select an authored reference")
+            bound = new_state["references"][ref_name]
+            if object_id is not None and object_id != bound:
+                raise ValueError("reference target mismatch")
+            object_id = bound
+        if not isinstance(object_id, str) or object_id not in objects:
+            raise ValueError("select an authored object")
+        obj = objects[object_id]
+        static = new_state["reference_types"][ref_name] if ref_name is not None else obj["static_type"]
+        dynamic = obj["dynamic_type"]
+        method_name = payload.get("method_name")
+        if not isinstance(method_name, str) or not method_name:
+            raise ValueError("select an authored method")
+        declared, virtual = self._declaration(classes, self._ancestry(classes, static), method_name)
+        if declared is None:
+            raise ValueError("method is not declared on the static type")
+        if (action == "call_virtual" and not virtual) or (action == "call_non_virtual" and virtual):
+            raise ValueError("call kind does not match static method declaration")
+        resolved = declared
+        if virtual:
+            resolved, _ = self._declaration(classes, self._ancestry(classes, dynamic), method_name)
+        new_state["last_call"] = {
+            "object_id": object_id,
+            "static_type": static,
+            "dynamic_type": dynamic,
+            "method": method_name,
+            "resolved_in": resolved["class"],
+            "virtual": virtual,
+        }
+        if ref_name is not None:
+            new_state["last_call"]["reference_name"] = ref_name
         return new_state
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        from copy import deepcopy
         return {
             "classes": {
                 k: {
@@ -1051,12 +1163,15 @@ class CppPolymorphismEngine(SimulationEngine):
                 k: {"id": v["id"], "static_type": v["static_type"], "dynamic_type": v["dynamic_type"]}
                 for k, v in state.get("objects", {}).items()
             },
-            "last_call": state.get("last_call"),
+            "references": deepcopy(state.get("references", {})),
+            "reference_types": deepcopy(state.get("reference_types", {})),
+            "last_call": deepcopy(state.get("last_call")),
             "error": state.get("error"),
+            "allowed_actions": self.allowed_actions(state),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
-        return bool(state.get("error")) is False
+        return bool(state.get("last_call")) and not state.get("error")
 
     def evaluate_submission(
         self,

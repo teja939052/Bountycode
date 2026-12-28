@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "python.conditionals.if_else.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.conditionals",
   "title": "Python if/elif/else Conditionals",
   "estimated_minutes": 15,
@@ -11,61 +11,114 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Trace conditional branch execution",
+      "objective": "Trace both possibilities for a sign check using two successive inputs: -2, then 0.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "x",
+            "variable": "n",
             "expression": {
               "kind": "literal",
-              "value": 5
+              "value": -2
             }
           },
           {
-            "op": "if",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": "<",
               "left": {
                 "kind": "variable",
-                "name": "x"
+                "name": "n"
               },
-              "operator": ">",
               "right": {
                 "kind": "literal",
                 "value": 0
               }
             },
-            "then_line": 3,
-            "exit_line": 5
+            "if_true": 2,
+            "if_false": 4
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": "negative"
             }
           },
           {
+            "op": "jump",
+            "target": 5
+          },
+          {
             "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "nonnegative"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "n",
             "expression": {
               "kind": "literal",
               "value": 0
             }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "n"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0
+              }
+            },
+            "if_true": 7,
+            "if_false": 9
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "negative"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 10
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "nonnegative"
+            }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Zero belongs to the else branch of n < 0."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

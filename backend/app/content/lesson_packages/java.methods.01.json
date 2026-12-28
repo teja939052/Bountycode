@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.methods.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "coding.functions",
   "title": "Java Methods — Parameters, Returns and Calls",
   "estimated_minutes": 30,
@@ -76,35 +76,18 @@
           {
             "op": "call",
             "function": "add",
-            "parameters": [
-              "a",
-              "b"
-            ],
-            "args": [
-              {
+            "target": 6,
+            "arguments": {
+              "a": {
                 "kind": "variable",
                 "name": "left"
               },
-              {
+              "b": {
                 "kind": "variable",
                 "name": "right"
               }
-            ]
-          },
-          {
-            "op": "return",
-            "expression": {
-              "kind": "binary",
-              "operator": "+",
-              "left": {
-                "kind": "variable",
-                "name": "a"
-              },
-              "right": {
-                "kind": "variable",
-                "name": "b"
-              }
-            }
+            },
+            "return_variable": "return_value"
           },
           {
             "op": "assign",
@@ -119,6 +102,24 @@
             "expression": {
               "kind": "variable",
               "name": "total"
+            }
+          },
+          {
+            "op": "halt"
+          },
+          {
+            "op": "return",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
             }
           }
         ],
@@ -244,20 +245,27 @@
           {
             "op": "call",
             "function": "add",
-            "parameters": [
-              "a",
-              "b"
-            ],
-            "args": [
-              {
+            "target": 4,
+            "arguments": {
+              "a": {
                 "kind": "literal",
                 "value": 5
               },
-              {
+              "b": {
                 "kind": "literal",
                 "value": 7
               }
-            ]
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "answer"
+            }
+          },
+          {
+            "op": "halt"
           },
           {
             "op": "return",
@@ -272,13 +280,6 @@
                 "kind": "variable",
                 "name": "b"
               }
-            }
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "variable",
-              "name": "answer"
             }
           }
         ],

@@ -80,3 +80,42 @@ def test_foundation_slice_has_concept_specific_interactions_and_server_build_gat
         assert coverage["break"]["covered"] is True
         assert coverage["transfer"]["covered"] is True
         assert coverage["return"]["covered"] is True
+
+
+def test_memory_layout_semantics_validate_engine_authored_reference_state():
+    original = _package("java.types_objects.01")
+    discover = next(a for a in original.activities if a.id == "discover")
+    assert discover.simulation_engine_id == "java_reference_v1"
+    assert not {"stack", "heap"} & discover.parameters.keys()
+    from app.services.simulation_engines import JavaReferenceEngine
+    engine = JavaReferenceEngine()
+    state = engine.initialize(discover.parameters, seed=1)
+    view = engine.public_view(state)
+    assert view["stack"] and view["heap"]
+    assert not [e for e in validate_semantic(original) if e.activity_id == "discover" and e.severity == "error"]
+
+    broken = original.model_copy(deep=True)
+    broken_discover = next(a for a in broken.activities if a.id == "discover")
+    del broken_discover.parameters["objects"]
+    errors = [e for e in validate_semantic(broken) if e.activity_id == "discover" and e.severity == "error"]
+    assert any(e.field_path == "parameters.objects" for e in errors)
+
+
+def test_memory_layout_missing_parameters_still_fail_without_reference_engine():
+    lesson = _package("java.types_objects.01").model_copy(deep=True)
+    discover = next(a for a in lesson.activities if a.id == "discover")
+    discover.simulation_engine_id = None
+    errors = [e.field_path for e in validate_semantic(lesson) if e.activity_id == "discover" and e.severity == "error"]
+    assert "parameters.stack" in errors and "parameters.heap" in errors
+
+
+def test_memory_layout_legacy_and_python_reference_shapes_are_checked_separately():
+    lesson = _package("java.types_objects.01").model_copy(deep=True)
+    discover = next(a for a in lesson.activities if a.id == "discover")
+    discover.parameters = {"stack": [{"name": "value", "value": 2}], "heap": []}
+    assert not [e for e in validate_semantic(lesson) if e.activity_id == "discover" and e.severity == "error"]
+    discover.simulation_engine_id = "python_reference_v1"
+    discover.parameters = {"objects": [{"id": "list1", "type": "list", "value": [1]}], "names": {"a": "list1"}}
+    assert not [e for e in validate_semantic(lesson) if e.activity_id == "discover" and e.severity == "error"]
+    discover.parameters["names"] = ["a"]
+    assert any(e.field_path == "parameters.names" for e in validate_semantic(lesson) if e.activity_id == "discover")

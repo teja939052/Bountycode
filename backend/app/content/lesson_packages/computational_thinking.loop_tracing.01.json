@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.loop_tracing.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "pseudocode.tracing",
   "title": "Loop Tracing: Watch the Counter Change",
   "estimated_minutes": 25,
@@ -176,7 +176,7 @@
         "program": [
           {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 1}},
           {"op": "assign", "variable": "total", "expression": {"kind": "literal", "value": 0}},
-          {"op": "assign", "variable": "total", "expression": {"kind": "binary_op", "left": {"kind": "variable", "name": "total"}, "operator": "+", "right": {"kind": "variable", "name": "i"}}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "left": {"kind": "variable", "name": "total"}, "operator": "+", "right": {"kind": "variable", "name": "i"}}},
           {"op": "assign", "variable": "i", "expression": {"kind": "variable", "name": "i"}},
           {"op": "print", "expression": {"kind": "variable", "name": "total"}}
         ],

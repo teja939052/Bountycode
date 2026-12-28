@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "python.conditionals.if_elif_else.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "python.conditionals",
   "title": "Python if/elif/else",
   "estimated_minutes": 15,
@@ -11,9 +11,9 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand python if/elif/else",
+      "objective": "Trace an if/elif/else grade band with score 75. A failed first test leads to the next condition.",
       "parameters": {
         "program": [
           {
@@ -25,47 +25,85 @@
             }
           },
           {
-            "op": "if",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": ">=",
               "left": {
                 "kind": "variable",
                 "name": "score"
               },
+              "right": {
+                "kind": "literal",
+                "value": 90
+              }
+            },
+            "if_true": 2,
+            "if_false": 4
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "excellent"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 8
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
               "operator": ">=",
+              "left": {
+                "kind": "variable",
+                "name": "score"
+              },
               "right": {
                 "kind": "literal",
                 "value": 60
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 5,
+            "if_false": 7
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": "pass"
             }
+          },
+          {
+            "op": "jump",
+            "target": 8
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": "retry"
             }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "Tests run from top to bottom; the first true block wins."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -73,9 +111,9 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of python if/elif/else",
+      "objective": "Predict a grade of 95 when both band comparisons would be true.",
       "parameters": {
         "program": [
           {
@@ -83,51 +121,89 @@
             "variable": "score",
             "expression": {
               "kind": "literal",
-              "value": 75
+              "value": 95
             }
           },
           {
-            "op": "if",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": ">=",
               "left": {
                 "kind": "variable",
                 "name": "score"
               },
+              "right": {
+                "kind": "literal",
+                "value": 90
+              }
+            },
+            "if_true": 2,
+            "if_false": 4
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "literal",
+              "value": "excellent"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 8
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
               "operator": ">=",
+              "left": {
+                "kind": "variable",
+                "name": "score"
+              },
               "right": {
                 "kind": "literal",
                 "value": 60
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 5,
+            "if_false": 7
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": "pass"
             }
+          },
+          {
+            "op": "jump",
+            "target": 8
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": "retry"
             }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "An elif is not a second independent if. Once a branch runs the chain exits."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

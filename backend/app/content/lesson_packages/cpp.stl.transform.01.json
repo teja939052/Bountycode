@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.stl.transform.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "cpp.stl_algorithms",
   "title": "C++ std::transform \u2014 Element-wise Operations",
   "estimated_minutes": 15,
@@ -10,29 +10,145 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Observe element-wise transformation",
+      "objective": "Trace an element-wise square transform from [-3, 0, 2] to a separate output sequence, preserving the input.",
       "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          1,
-          2,
-          3,
-          4,
-          5
+        "program": [
+          {
+            "op": "assign",
+            "variable": "input",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                -3,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "output",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "input"
+              }
+            },
+            "if_true": 4,
+            "if_false": 8
+          },
+          {
+            "op": "assign",
+            "variable": "value",
+            "expression": {
+              "kind": "array_access",
+              "array": "input",
+              "index": {
+                "kind": "variable",
+                "name": "i"
+              }
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "output",
+            "index": {
+              "kind": "variable",
+              "name": "i"
+            },
+            "value": {
+              "kind": "binary",
+              "operator": "*",
+              "left": {
+                "kind": "variable",
+                "name": "value"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "value"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 3
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "input"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "output"
+            }
+          },
+          {
+            "op": "halt"
+          }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "std::transform applies one operation per element. Here the destination already has enough elements; input and output are distinct."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

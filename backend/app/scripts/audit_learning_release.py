@@ -109,6 +109,116 @@ def _not_applicable_state(reason):
     }
 
 
+# This smoke check tests the registered, bounded engine rather than inferring
+# runtime support from manifest membership. Do not run authored code or
+# assessment evaluation, and do not serialize private engine state/results.
+_SMOKE_ENGINE_REQUIRED_FIELDS = {
+    "programming_state_v1": ("program",),
+    "relational_table_v1": ("tables",),
+    "c_memory_v1": ("array_values", "base_address", "element_size"),
+    "python_reference_v1": ("objects", "names"),
+    "java_dispatch_v1": ("classes", "objects"),
+    "java_reference_v1": ("variables",),
+    "array_algorithm_v1": ("array", "algorithm"),
+    "probability_v1": ("population", "draws", "replacement", "target"),
+    "cpp_polymorphism_v1": ("classes", "objects"),
+    "bfs_v1": ("graph", "start"),
+    "round_robin_v1": ("processes", "quantum"),
+    "percentage_v1": ("base", "up", "down"),
+}
+_SMOKE_POLICY = (
+    "Read-only smoke of declared engines through the actual runtime registry. "
+    "Program IR requires bounded execution to halt; other allowlisted pure engines "
+    "require initialization and a serializable public view only. Missing declarations "
+    "do not prove backend integration. No browser, assessment, mastery, diagnostic, "
+    "repair, human-review or publication evidence is awarded."
+)
+
+
+def _engine_smoke_activity(activity):
+    engine_id = activity.simulation_engine_id
+    record = {
+        "activity_id": activity.id,
+        "widget_id": activity.widget_id,
+        "engine_id": engine_id,
+        "state": "not_declared",
+        "check": None,
+    }
+    if engine_id is None:
+        return record
+    from app.services.lesson_runtime import get_simulation_engine
+
+    engine = get_simulation_engine(engine_id)
+    if engine is None:
+        return {**record, "state": "missing_registry", "reason": "runtime_engine_not_registered"}
+    required = _SMOKE_ENGINE_REQUIRED_FIELDS.get(engine_id)
+    if required is None:
+        return {**record, "state": "not_checked", "reason": "engine_not_in_safe_smoke_allowlist"}
+    params = activity.parameters
+    missing = [key for key in required if key not in params or not _is_nonempty(params[key])]
+    if missing:
+        return {
+            **record, "state": "unconfigured", "reason": "explicit_engine_parameters_missing",
+            "missing_fields": missing,
+        }
+    check = "initialize_public_view"
+    if engine_id == "programming_state_v1":
+        check = "bounded_program_execution"
+    record["check"] = check
+    try:
+        # Fixed seed, bounded input, and only the trusted implementation.
+        # The receipt intentionally omits parameter values, views and outputs.
+        if len(json.dumps(params, allow_nan=False)) > 65536:
+            return {**record, "state": "not_checked", "reason": "smoke_input_size_limit"}
+        from copy import deepcopy
+        state = engine.initialize(deepcopy(params), seed=42)
+        view = engine.public_view(state)
+        if not isinstance(view, dict):
+            return {**record, "state": "failed", "reason": "invalid_public_view"}
+        json.dumps(view, allow_nan=False)
+        if engine_id == "programming_state_v1":
+            from app.services.program_machine import MAX_STEPS
+            for _ in range(MAX_STEPS + 1):
+                if view.get("status") != "running":
+                    break
+                state = engine.transition(state, "step_forward", {})
+                view = engine.public_view(state)
+            if view.get("status") != "halted" or not engine.completion_condition(state):
+                return {**record, "state": "failed", "reason": "program_did_not_halt_successfully"}
+            json.dumps(view, allow_nan=False)
+    except (TypeError, ValueError, KeyError, IndexError, AttributeError, ArithmeticError, RecursionError) as exc:
+        # Exception messages may contain authored inputs/answer material.
+        return {**record, "state": "failed", "reason": "engine_smoke_exception", "error_type": type(exc).__name__}
+    return {**record, "state": "passed"}
+
+
+def _package_engine_smoke(package):
+    records = [_engine_smoke_activity(activity) for activity in package.activities]
+    declared = [record for record in records if record["engine_id"] is not None]
+    return {
+        "state": (
+            "not_declared" if not declared
+            else "passed_declared" if all(record["state"] == "passed" for record in declared)
+            else "blocked"
+        ),
+        "declared_activity_count": len(declared),
+        "activity_state_counts": dict(Counter(record["state"] for record in records)),
+        "passed_check_counts": dict(Counter(record["check"] for record in records if record["state"] == "passed")),
+        "activities": records,
+    }
+
+
+def _unavailable_engine_smoke(reason):
+    return {
+        "state": "not_checked",
+        "reason": reason,
+        "declared_activity_count": 0,
+        "activity_state_counts": {},
+        "passed_check_counts": {},
+        "activities": [],
+    }
+
+
 def _module_acceptance(raw, package, item, *, assessment_keys, approvals):
     """Build fail-closed, per-module acceptance states."""
     module_id = item["lesson_id"]
@@ -244,6 +354,7 @@ def inspect_versioned_package(path: Path, *, skill_ids=None):
         "release_status": raw.get("release_status") or raw.get("publication_status") if isinstance(raw, dict) else None,
         "blockers": [],
         "findings": [],
+        "deterministic_engine_smoke": _unavailable_engine_smoke("package_not_validated"),
     }
     if not isinstance(raw, dict):
         item["blockers"].append("package_not_an_object")
@@ -265,6 +376,7 @@ def inspect_versioned_package(path: Path, *, skill_ids=None):
         return item
 
     item["schema_valid"] = True
+    item["deterministic_engine_smoke"] = _package_engine_smoke(package)
     validation_errors = validate_lesson_package(
         package,
         skill_ids=skill_ids,
@@ -341,6 +453,7 @@ def audit_versioned_packages(package_dir: Path = PACKAGE_DIR):
                 "acceptance_blockers": ["package_read_failed"],
                 "blocker_ids": ["package_read_failed"],
                 "error": str(exc),
+                "deterministic_engine_smoke": _unavailable_engine_smoke("package_read_failed"),
             }
         items.append(item)
         if item.get("lesson_id"):
@@ -382,6 +495,7 @@ def audit_versioned_packages(package_dir: Path = PACKAGE_DIR):
                 for field in ACCEPTANCE_FIELDS
             },
             "blocker_ids": list(item.get("blocker_ids", item.get("blockers", []))),
+            "deterministic_engine_smoke_state": item["deterministic_engine_smoke"]["state"],
         }
         for item in items
         if item.get("lesson_id")
@@ -399,6 +513,31 @@ def audit_versioned_packages(package_dir: Path = PACKAGE_DIR):
         "findings": dict(Counter(finding for item in items for finding in item["findings"])),
         "acceptance_counts": acceptance_counts,
         "acceptance_state_counts": acceptance_state_counts,
+        "deterministic_engine_smoke": {
+            "policy": _SMOKE_POLICY,
+            "package_state_counts": dict(Counter(item["deterministic_engine_smoke"]["state"] for item in items)),
+            "activity_state_counts": dict(Counter(
+                activity["state"] for item in items
+                for activity in item["deterministic_engine_smoke"]["activities"]
+            )),
+            "passed_check_counts": dict(Counter(
+                activity["check"] for item in items
+                for activity in item["deterministic_engine_smoke"]["activities"]
+                if activity["state"] == "passed"
+            )),
+            "declared_engine_state_counts": {
+                engine_id: dict(Counter(
+                    activity["state"] for item in items
+                    for activity in item["deterministic_engine_smoke"]["activities"]
+                    if activity["engine_id"] == engine_id
+                ))
+                for engine_id in sorted({
+                    activity["engine_id"] for item in items
+                    for activity in item["deterministic_engine_smoke"]["activities"]
+                    if activity["engine_id"] is not None
+                })
+            },
+        },
         "module_blockers": module_blockers,
         "blockers_by_module_id": blockers_by_module_id,
         "module_inventory": module_inventory,
@@ -555,6 +694,7 @@ def build_report():
         "module_scope": package_report["scope"],
         "module_acceptance_counts": package_report["acceptance_counts"],
         "module_acceptance_state_counts": package_report["acceptance_state_counts"],
+        "module_deterministic_engine_smoke": package_report["deterministic_engine_smoke"],
         "module_blocker_counts": package_report["module_blockers"],
         "module_blockers_by_id": package_report["blockers_by_module_id"],
         "versioned_lesson_packages": package_report,
@@ -573,6 +713,7 @@ def build_coverage_ledger(report, repo_root: Path):
     current["module_scope"] = report["module_scope"]
     current["module_acceptance_counts"] = report["module_acceptance_counts"]
     current["module_acceptance_state_counts"] = report["module_acceptance_state_counts"]
+    current["module_deterministic_engine_smoke"] = report["module_deterministic_engine_smoke"]
     current["module_blocker_counts"] = report["module_blocker_counts"]
     current["module_blockers_by_id"] = report["module_blockers_by_id"]
     current["module_inventory"] = package_report["module_inventory"]
@@ -590,6 +731,7 @@ def build_coverage_ledger(report, repo_root: Path):
         "scope": report["module_scope"],
         "counts": report["module_acceptance_counts"],
         "state_counts": report["module_acceptance_state_counts"],
+        "deterministic_engine_smoke": report["module_deterministic_engine_smoke"],
         "blocker_counts": report["module_blocker_counts"],
         "module_ids": [item["module_id"] for item in package_report["module_inventory"]],
     }

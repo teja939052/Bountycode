@@ -61,19 +61,19 @@ def _judge(*, solved):
     return {
         "success": True,
         "all_passed": solved,
-        "passed_count": 1 if solved else 0,
-        "total_count": 1,
+        "passed_count": 2 if solved else 0,
+        "total_count": 2,
         "score": 100 if solved else 0,
-        "summary": "1/1 test cases passed" if solved else "0/1 test cases passed",
+        "summary": "2/2 test cases passed" if solved else "0/2 test cases passed",
         "results": [{
-            "test_case_index": 0,
+            "test_case_index": 1,
             "is_hidden": False,
             "passed": solved,
             "input": "",
             "expected": "1",
             "actual": "1" if solved else "0",
             "execution_time": 2,
-        }],
+        }, {"test_case_index": 2, "is_hidden": True, "passed": solved}],
     }
 
 

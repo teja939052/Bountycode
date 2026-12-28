@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.stl.algorithms.find.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "cpp.stl_algorithms",
   "title": "C++ std::find \u2014 Linear Search Algorithm",
   "estimated_minutes": 15,
@@ -10,30 +10,235 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Observe linear search through elements",
+      "objective": "Trace std::find over [3, 7, 2, 7]. Compare the first matching position for 7 against the end position for absent 5.",
       "parameters": {
-        "algorithm": "linear_search",
-        "array": [
-          3,
-          7,
-          2,
-          9,
-          1
-        ],
-        "target": 9
+        "program": [
+          {
+            "op": "assign",
+            "variable": "v",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                3,
+                7,
+                2,
+                7
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "target",
+            "expression": {
+              "kind": "literal",
+              "value": 7
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "v"
+              }
+            },
+            "if_true": 4,
+            "if_false": 7
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "==",
+              "left": {
+                "kind": "array_access",
+                "array": "v",
+                "index": {
+                  "kind": "variable",
+                  "name": "i"
+                }
+              },
+              "right": {
+                "kind": "variable",
+                "name": "target"
+              }
+            },
+            "if_true": 7,
+            "if_false": 5
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 3
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "v"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "target",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "v"
+              }
+            },
+            "if_true": 12,
+            "if_false": 15
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "==",
+              "left": {
+                "kind": "array_access",
+                "array": "v",
+                "index": {
+                  "kind": "variable",
+                  "name": "i"
+                }
+              },
+              "right": {
+                "kind": "variable",
+                "name": "target"
+              }
+            },
+            "if_true": 15,
+            "if_false": 13
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 11
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "length",
+                "array": "v"
+              }
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The index models distance from begin(), not the iterator object itself. std::find returns the first match or end(); never dereference end()."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

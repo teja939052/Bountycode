@@ -5,6 +5,10 @@ from pydantic import BaseModel, Field
 from app.middleware.auth import get_current_user
 from app.services.question_store import get_grading_question
 from app.services.code_executor import CodeExecutionEngine
+from app.services.compiler_contracts import (
+    CompilerContractError, normalize_question_contract, normalize_test_cases,
+    safe_execution_result,
+)
 
 router = APIRouter(prefix="/api/v1/questions/solve", tags=["question-solve"])
 
@@ -30,30 +34,24 @@ async def submit_answer(payload: SubmitAnswer, question_id: Optional[str] = None
     language = question.get("language")
     if language and language != payload.language:
         raise HTTPException(422, "Language not supported by this question")
-    # This legacy route supports explicit stdin/stdout cases only.
-    if question.get("function_name"):
-        raise HTTPException(422, "Function-based grading requires an owned assessment session")
-    hidden = question.get("hidden_test_cases") or question.get("hidden_testcases")
-    visible = question.get("visible_test_cases") or []
-    if not isinstance(hidden, list) or not hidden or not isinstance(visible, list):
-        raise HTTPException(422, "Validated grading cases required")
-    cases = []
-    for case in visible + hidden:
-        if not isinstance(case, dict) or not isinstance(case.get("input"), str):
-            raise HTTPException(422, "Unsupported grading case")
-        expected = case.get("expected", case.get("expected_output"))
-        if not isinstance(expected, str):
-            raise HTTPException(422, "Unsupported expected output")
-        cases.append({"input": case["input"], "expected": expected, "is_hidden": True})
+    # Only the owned assessment route can grade function/class contracts.
+    try:
+        contract = normalize_question_contract(question, payload.language)
+        if not contract.is_stdio:
+            raise CompilerContractError("Function-based grading requires an owned assessment session")
+        cases = normalize_test_cases(question, contract)
+    except CompilerContractError as exc:
+        raise HTTPException(422, str(exc)) from exc
     if not payload.answer.strip():
         raise HTTPException(422, "Code required")
     result = await CodeExecutionEngine().execute_against_test_cases(
-        payload.answer, payload.language, cases)
-    if not result.get("success") or result.get("total_count") != len(cases):
-        raise HTTPException(503, "Grading unavailable")
-    passed = result.get("passed_count")
-    if type(passed) is not int or not 0 <= passed <= len(cases):
+        payload.answer, payload.language, [case.as_executor_case() for case in cases])
+    if not isinstance(result, dict):
         raise HTTPException(503, "Invalid grading result")
+    safe = safe_execution_result(result, contract, cases)
+    if not safe["grading_valid"] or safe["execution_state"] != "completed":
+        raise HTTPException(503, "Grading unavailable")
+    passed = safe["passed_count"]
     # Recheck live release before returning the verdict.
     if await get_grading_question(payload.question_id, version=question["version"]) is None:
         raise HTTPException(409, "Question release changed")

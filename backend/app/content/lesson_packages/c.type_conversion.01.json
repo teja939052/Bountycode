@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.type_conversion.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "c.type_casting_c",
   "title": "C: Implicit and Explicit Type Conversion",
   "estimated_minutes": 25,
@@ -36,10 +36,16 @@
             "op": "assign",
             "variable": "r",
             "expression": {
-              "kind": "arithmetic",
-              "left": "a",
-              "op": "/",
-              "right": "b"
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "variable",
+                "name": "a"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "b"
+              }
             }
           }
         ]

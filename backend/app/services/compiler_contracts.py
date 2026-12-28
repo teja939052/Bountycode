@@ -181,6 +181,7 @@ def _contract_source(question: Mapping[str, Any]) -> tuple[Any, bool]:
         "kind",
         "mode",
         "function_name",
+        "function_params",
         "method_name",
         "class_name",
         "parameters",
@@ -253,6 +254,7 @@ def normalize_contract(
             question_or_contract.get(key) is not None
             for key in (
                 "function_name",
+                "function_params",
                 "method_name",
                 "class_name",
                 "parameters",
@@ -270,6 +272,7 @@ def normalize_contract(
             for key in (
                 "name",
                 "function_name",
+                "function_params",
                 "method_name",
                 "class_name",
                 "parameters",
@@ -378,8 +381,14 @@ def _canonical_json(value: Any) -> str:
 
 
 def _case_lists(question: Mapping[str, Any]) -> tuple[list[Any], list[Any]]:
-    visible_key = "visible_test_cases" if "visible_test_cases" in question else "visible_cases"
-    hidden_key = "hidden_test_cases" if "hidden_test_cases" in question else "hidden_testcases"
+    def choose(keys: tuple[str, ...]) -> str:
+        present = [key for key in keys if key in question]
+        if present and any(question[key] != question[present[0]] for key in present[1:]):
+            raise CompilerContractError("Conflicting grading case aliases")
+        return present[0] if present else keys[0]
+
+    visible_key = choose(("visible_test_cases", "visible_testcases", "visible_cases"))
+    hidden_key = choose(("hidden_test_cases", "hidden_testcases"))
     has_split = visible_key in question or hidden_key in question
     has_combined = "test_cases" in question
     if has_split and has_combined:
@@ -409,10 +418,11 @@ def _normalize_case(
 ) -> NormalizedTestCase:
     if not isinstance(case, Mapping):
         raise CompilerContractError("Every grading case must be an object")
-    if "is_hidden" in case and type(case["is_hidden"]) is not bool:
-        raise CompilerContractError("is_hidden must be a boolean")
-    if "is_hidden" in case and case["is_hidden"] is not is_hidden:
-        raise CompilerContractError("Case visibility does not match its grading bucket")
+    for visibility_key in ("is_hidden", "hidden"):
+        if visibility_key in case and type(case[visibility_key]) is not bool:
+            raise CompilerContractError("Case visibility must be a boolean")
+        if visibility_key in case and case[visibility_key] is not is_hidden:
+            raise CompilerContractError("Case visibility does not match its grading bucket")
     if "input" not in case:
         raise CompilerContractError("Every grading case requires input")
     if not isinstance(case["input"], str):
@@ -422,6 +432,8 @@ def _normalize_case(
     expected = case.get("expected", case.get("expected_output"))
     if not isinstance(expected, str):
         raise CompilerContractError("Every grading case requires a string expected output")
+    if "output" in case and case["output"] != expected:
+        raise CompilerContractError("Conflicting expected outputs")
 
     if contract.is_stdio:
         return NormalizedTestCase(case["input"], expected, is_hidden)
@@ -451,6 +463,9 @@ def normalize_test_cases(
     normalized = [
         _normalize_case(case, is_hidden=False, contract=contract) for case in visible
     ] + [_normalize_case(case, is_hidden=True, contract=contract) for case in hidden]
+    public_inputs = {case.input for case in normalized if not case.is_hidden}
+    if any(case.input in public_inputs for case in normalized if case.is_hidden):
+        raise CompilerContractError("Public and hidden grading inputs overlap")
     return normalized
 
 
@@ -730,6 +745,9 @@ def safe_execution_result(
             if type(index) is not int or not 1 <= index <= expected_total:
                 evidence_valid = False
                 break
+            if "is_hidden" in item and item["is_hidden"] is not cases[index - 1].is_hidden:
+                evidence_valid = False
+                break
             indices.append(index)
         if evidence_valid and sorted(indices) == list(range(1, expected_total + 1)):
             trusted_passed_count = sum(item["passed"] is True for item in raw_items)
@@ -740,6 +758,8 @@ def safe_execution_result(
                 and type(raw_score) in (int, float)
                 and math.isfinite(float(raw_score))
                 and float(raw_score) == trusted_score
+                and ("all_passed" not in raw_result
+                     or raw_result["all_passed"] is (trusted_passed_count == expected_total))
             )
         else:
             evidence_valid = False
@@ -753,7 +773,7 @@ def safe_execution_result(
     if state == "completed" and not evidence_valid:
         state = "failed"
     public_results: list[dict[str, Any]] = []
-    for position, item in enumerate(raw_items):
+    for position, item in enumerate(raw_items if evidence_valid else []):
         if not isinstance(item, Mapping):
             continue
         raw_index = item.get("test_case_index")
@@ -780,13 +800,11 @@ def safe_execution_result(
                 "execution_time": item.get("execution_time", 0),
             }
         )
-    summary = raw_result.get("summary") if evidence_valid else None
-    if not isinstance(summary, str) or not summary:
-        summary = (
-            f"{passed_count}/{total_count} test cases passed"
-            if evidence_valid
-            else "Invalid grading evidence; assessment result was not accepted"
-        )
+    summary = (
+        f"{passed_count}/{total_count} test cases passed"
+        if evidence_valid
+        else "Invalid grading evidence; assessment result was not accepted"
+    )
     safe: dict[str, Any] = {
         "contract": contract.as_dict(),
         "execution_state": state,

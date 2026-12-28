@@ -43,6 +43,8 @@ _WORD_RE = re.compile(r"[a-z0-9]+")
 _SELECTION_AUDIT_VERSION = "kinetic-topic-selection-v1"
 _BLOCKED_TOPIC_KEY = "unsupported_topic"
 _BLOCKED_MISCONCEPTION = "content.misconception.topic_adapter_required"
+# Explicit lesson sequence: the global intent registry also contains aliases
+# and is not an ordered authoring recipe.
 _CANDIDATE_INTENTS = ("feel", "discover", "predict", "construct", "debug", "transfer", "retrieve")
 
 
@@ -535,15 +537,15 @@ def _activity(
         }
         allowed = []
     elif intent == "feel":
-        widget, engine = spec.widget, spec.engine
+        widget, engine = "decision_card", None
         params = {
-            **public_scenario,
-            "phase": intent,
-            "concept": title,
-            "prompt": _hints(title, spec, intent)[0],
-            "description": _text(row.get("description"), title),
+            "question": f"Where could {title} help solve a problem?",
+            "options": [
+                {"id": "explore", "text": "Explore an example"},
+                {"id": "predict", "text": "Predict what might happen"},
+            ],
         }
-        allowed = ["inspect", "step_forward", "reset"]
+        allowed = ["select_option", "continue"]
         scored = False
         ref = None
     elif intent == "discover":

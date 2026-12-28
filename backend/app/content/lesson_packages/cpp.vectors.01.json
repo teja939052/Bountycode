@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.vectors.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "cpp.stl_containers",
   "title": "std::vector Dynamic Array",
   "estimated_minutes": 10,
@@ -10,23 +10,146 @@
     {
       "id": "explore",
       "intent": "discover",
-      "widget_id": "numerical_entry",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Push elements into a vector",
+      "objective": "Build the logical vector [1, 4, 9, 16] by appending squares one at a time into an abstract storage model.",
       "parameters": {
-        "language": "cpp",
-        "code": "std::vector<int> v;"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "storage",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "size",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<=",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 4
+              }
+            },
+            "if_true": 4,
+            "if_false": 9
+          },
+          {
+            "op": "array_assign",
+            "array": "storage",
+            "index": {
+              "kind": "variable",
+              "name": "size"
+            },
+            "value": {
+              "kind": "binary",
+              "operator": "*",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "i"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "size",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "size"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "size"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 3
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "storage"
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
       },
       "allowed_actions": [
-        "push",
+        "step_forward",
+        "step_backward",
         "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The logical vector starts empty; only the prefix of length size is visible. Each push_back increases size. The teaching storage does not claim the real C++ allocation strategy."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.off_by_one_loop",
+        "ct.reset_accumulator_inside_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

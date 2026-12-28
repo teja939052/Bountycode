@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.multidimensional.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.arrays",
   "title": "Java 2D Arrays \u2014 Arrays of Arrays",
   "estimated_minutes": 20,
@@ -10,30 +10,191 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Observe nested array traversal",
+      "objective": "Follow nested traversal of a ragged Java int[][] with rows of lengths 2 and 3. The teaching machine stores rows separately.",
       "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
+        "program": [
+          {
+            "op": "assign",
+            "variable": "row0",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                10,
+                20
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "row1",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                30,
+                40,
+                50
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "row",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "row"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2
+              }
+            },
+            "if_true": 4,
+            "if_false": 15
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "==",
+              "left": {
+                "kind": "variable",
+                "name": "row"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0
+              }
+            },
+            "if_true": 5,
+            "if_false": 7
+          },
+          {
+            "op": "assign",
+            "variable": "current_row",
+            "expression": {
+              "kind": "variable",
+              "name": "row0"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 8
+          },
+          {
+            "op": "assign",
+            "variable": "current_row",
+            "expression": {
+              "kind": "variable",
+              "name": "row1"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "col",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "col"
+              },
+              "right": {
+                "kind": "length",
+                "array": "current_row"
+              }
+            },
+            "if_true": 10,
+            "if_false": 13
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "array_access",
+              "array": "current_row",
+              "index": {
+                "kind": "variable",
+                "name": "col"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "col",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "col"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 9
+          },
+          {
+            "op": "assign",
+            "variable": "row",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "row"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 3
+          },
+          {
+            "op": "halt"
+          }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Use a[row].length, not a fixed column count. Reset col for every row."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.nested_loop_iterations",
+        "dsa.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -71,5 +232,7 @@
       "java.arrays.02"
     ]
   },
-  "prerequisites": []
+  "prerequisites": [
+    "dsa.arrays"
+  ]
 }

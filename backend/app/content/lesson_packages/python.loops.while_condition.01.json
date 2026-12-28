@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "python.loops.while_condition.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "python.while",
   "title": "Python while Loops",
   "estimated_minutes": 15,
@@ -11,86 +11,81 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand python while loops",
+      "objective": "Trace while stock is at least 2, subtracting 2 each pass. Observe the final remainder.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "stock",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": 7
             }
           },
           {
-            "op": "while",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": ">=",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "stock"
               },
-              "operator": "<",
               "right": {
                 "kind": "literal",
-                "value": 3
+                "value": 2
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 2,
+            "if_false": 4
+          },
+          {
+            "op": "assign",
+            "variable": "stock",
+            "expression": {
+              "kind": "binary",
+              "operator": "-",
+              "left": {
+                "kind": "variable",
+                "name": "stock"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 1
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "i"
+              "name": "stock"
             }
           },
           {
-            "op": "assign",
-            "variable": "i",
-            "expression": {
-              "kind": "binary_op",
-              "left": {
-                "kind": "variable",
-                "name": "i"
-              },
-              "operator": "+",
-              "right": {
-                "kind": "literal",
-                "value": 1
-              }
-            }
-          },
-          {
-            "op": "while",
-            "condition": {
-              "kind": "literal",
-              "value": 0
-            },
-            "then_line": 0,
-            "exit_line": 7
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": -1
-            }
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "A while test is evaluated again after each subtraction."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.forget_loop_update",
+        "ct.loop_termination_incorrect"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -98,86 +93,81 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of python while loops",
+      "objective": "Predict the remainder when stock starts at an exact multiple of the group size.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "stock",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": 6
             }
           },
           {
-            "op": "while",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": ">=",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "stock"
               },
-              "operator": "<",
               "right": {
                 "kind": "literal",
-                "value": 3
+                "value": 2
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 2,
+            "if_false": 4
+          },
+          {
+            "op": "assign",
+            "variable": "stock",
+            "expression": {
+              "kind": "binary",
+              "operator": "-",
+              "left": {
+                "kind": "variable",
+                "name": "stock"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 1
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "i"
+              "name": "stock"
             }
           },
           {
-            "op": "assign",
-            "variable": "i",
-            "expression": {
-              "kind": "binary_op",
-              "left": {
-                "kind": "variable",
-                "name": "i"
-              },
-              "operator": "+",
-              "right": {
-                "kind": "literal",
-                "value": 1
-              }
-            }
-          },
-          {
-            "op": "while",
-            "condition": {
-              "kind": "literal",
-              "value": 0
-            },
-            "then_line": 0,
-            "exit_line": 7
-          },
-          {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": -1
-            }
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "The condition includes stock equal to 2."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.off_by_one_loop",
+        "ct.loop_termination_incorrect"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
