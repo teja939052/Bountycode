@@ -1,61 +1,223 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.algebra.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.algebra",
   "title": "Algebraic Expressions",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
-      "widget_id": "math_slider",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand algebraic expressions",
+      "objective": "Distinguish a fixed fee from a charge that depends on quantity.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "A repair shop charges ₹40 per visit plus ₹15 per item. Which expression gives the total for n items?",
+        "options": [
+          { "id": "multiply_both", "text": "(40 + 15)n" },
+          { "id": "fixed_plus_variable", "text": "40 + 15n" },
+          { "id": "swap", "text": "15 + 40n" }
+        ],
+        "explanation": "The ₹40 fee applies once. The ₹15 charge scales with the number of items."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Try n = 0 to identify the amount that still applies."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Evaluate 3x + 4 at x = -2. Step through substitution, multiplication, and addition. Rewind from the output to find the intermediate product.",
+      "parameters": {
+        "program": [
+          { "op": "assign", "variable": "x", "expression": { "kind": "literal", "value": -2 } },
+          { "op": "assign", "variable": "term", "expression": { "kind": "binary", "operator": "*", "left": { "kind": "literal", "value": 3 }, "right": { "kind": "variable", "name": "x" } } },
+          { "op": "assign", "variable": "value", "expression": { "kind": "binary", "operator": "+", "left": { "kind": "variable", "name": "term" }, "right": { "kind": "literal", "value": 4 } } },
+          { "op": "print", "expression": { "kind": "variable", "name": "value" } },
+          { "op": "halt" }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write the substitution as 3 × (-2) + 4.",
+        "Find the product before adding 4."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of algebraic expressions",
+      "objective": "Predict the value of an expression with a negative input.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "What is 7 - 2y when y = -3?",
+        "options": [
+          { "id": "double_negative", "text": "13" },
+          { "id": "lost_sign", "text": "1" },
+          { "id": "missing_product", "text": "10" }
+        ],
+        "explanation": "The product is -6, so 7 - (-6) = 13."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Rewrite the expression as 7 - [2 × (-3)] before evaluating it."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build and check a simpler expression by combining like terms.",
+      "parameters": {
+        "question": "A store has 4p + 7 blue pins and 3p + 2 red pins. Write the simplified total, then choose the matching expression.",
+        "options": [
+          { "id": "multiply_coefficients", "text": "12p + 9" },
+          { "id": "merge_units", "text": "16p" },
+          { "id": "combine_like", "text": "7p + 9" }
+        ],
+        "explanation": "The quantities add to (4 + 3)p + (7 + 2) = 7p + 9. At p = 2, the two piles have 15 and 8 pins, for a total of 23."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Collect the p terms together and keep the fixed counts together. Check your expression at p = 2."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find a counterexample to incomplete distribution and repair the expression.",
+      "parameters": {
+        "question": "A student rewrites 3(x - 2) as 3x - 2. Use x = 0 to diagnose the error. Which repair preserves the original value for every x?",
+        "options": [
+          { "id": "wrong_sign", "text": "3x + 6" },
+          { "id": "distribute_both", "text": "3x - 6" },
+          { "id": "missing_factor", "text": "x - 6" }
+        ],
+        "explanation": "At x = 0 the original gives -6 and the student's expression gives -2. Distributing 3 to x and to -2 gives 3x - 6."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Compare the two values at x = 0, then multiply each term inside the parentheses by 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Use distribution and like terms to translate a geometric situation.",
+      "parameters": {
+        "question": "A rectangle has length x + 5 cm and width x - 1 cm, where x > 1. Which expression gives its perimeter?",
+        "options": [
+          { "id": "one_pair", "text": "2x + 4 cm" },
+          { "id": "add_fixed_wrong", "text": "4x + 12 cm" },
+          { "id": "all_sides", "text": "4x + 8 cm" }
+        ],
+        "explanation": "Two lengths and two widths give 2(x + 5) + 2(x - 1) = 4x + 8. At x = 3 the sides are 8 cm and 2 cm, giving 20 cm."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write the sum of the four sides before simplifying. Check with x = 3."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall which terms can be combined after simplifying.",
+      "parameters": {
+        "question": "In 6a + 2 - a, which terms combine directly?",
+        "options": [
+          { "id": "constants_too", "text": "6a and 2" },
+          { "id": "same_variable", "text": "6a and -a" },
+          { "id": "all_terms", "text": "All three terms" }
+        ],
+        "explanation": "The coefficient of -a is -1, so 6a - a = 5a. The constant 2 stays separate, giving 5a + 2."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the terms with the same variable raised to the same power. Carry each term's sign with it."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "assess",

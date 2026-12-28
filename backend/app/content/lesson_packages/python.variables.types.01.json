@@ -1,19 +1,58 @@
 {
   "schema_version": 1,
   "lesson_id": "python.variables.types.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "python.object_references",
   "title": "Python Variables and Dynamic Typing",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Read two assignments as two moments in one kiosk session.",
+      "parameters": {
+        "question": "A kiosk starts with ticket = 12. When the queue closes, it runs ticket = \"closed\". Can that second line run in Python?",
+        "options": [
+          {
+            "id": "fixed",
+            "text": "No, ticket was first assigned an integer."
+          },
+          {
+            "id": "rebind",
+            "text": "Yes, ticket can now refer to the string \"closed\"."
+          },
+          {
+            "id": "convert",
+            "text": "Yes, Python converts the string into an integer."
+          }
+        ],
+        "explanation": "The assignments bind the same name to different objects. The integer 12 and the string \"closed\" each have their own type."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Look at the object on the right of the second assignment."
+      ],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Observe Python variables as references to objects",
+      "objective": "Step through x = 10 and x = \"hello\". After each assignment, inspect the value and identify the type of the object bound to x.",
       "parameters": {
         "program": [
           {
@@ -46,17 +85,184 @@
               "name": "x"
             }
           }
-        ]
+        ],
+        "language": "python"
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Compare the literals in the two assignments. The first object is an int, and the quoted literal creates a str."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict which name changes when one binding is replaced.",
+      "parameters": {
+        "question": "Read count = 3; saved = count; count = \"3\". What does print(saved + 1) do?",
+        "options": [
+          {
+            "id": "text_error",
+            "text": "Raises TypeError because saved now refers to text."
+          },
+          {
+            "id": "same",
+            "text": "Prints 3 because saved is frozen at assignment."
+          },
+          {
+            "id": "number",
+            "text": "Prints 4 because saved still refers to the integer 3."
+          }
+        ],
+        "explanation": "saved was bound to the same integer object as count. Rebinding count to a string leaves saved bound to the integer."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Track the target name on the left of the last assignment."
+      ],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Keep an integer binding available while reusing the original name for display text.",
+      "parameters": {
+        "language": "python",
+        "description": "Complete the TODO without hard-coding either output. The starter prints 5 and 4. After the change it should print 5 and seats: 4. Change the starting value to 0 and check for 1 and seats: 0.",
+        "starter_code": "seats = 4\nsaved = seats\n# TODO: Rebind seats to a string with the prefix \"seats: \".\nprint(saved + 1)\nprint(seats)\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep the saved binding for arithmetic.",
+        "Use an f-string with the current seats value on the right of the assignment."
+      ],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value",
+        "ct.assignment_permanent_relationship"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Reproduce a type error and repair the expression while preserving the raw text.",
+      "parameters": {
+        "language": "python",
+        "description": "Run the starter to see TypeError. Change only the second line so inputs \"07\" and \"0\" print 8 and 1. In each run the second output line should still show the original text, including any leading zero.",
+        "starter_code": "raw = \"07\"\nnext_number = raw + 1\nprint(next_number)\nprint(raw)\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A quoted digit is an object of type str.",
+        "Use int(raw) as the left operand of +."
+      ],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Format a cart update while keeping the original quantity available for comparison.",
+      "parameters": {
+        "language": "python",
+        "description": "Save the initial integer quantity, add one to quantity, then rebind quantity to display text. Print the saved value, then quantity. For an initial 2, expect 2 and items: 3. For an initial 0, expect 0 and items: 1.",
+        "starter_code": "quantity = 2\n# TODO: Save, increment and format the quantity, then print both lines.\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Store the original binding before the update.",
+        "Do the arithmetic while quantity still refers to an integer, then format the new value."
+      ],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall how to make sense of two identical-looking printed values.",
+      "parameters": {
+        "question": "Suppose code runs code = 8; backup = code; code = \"8\". What are type(code) and type(backup)?",
+        "options": [
+          {
+            "id": "integers",
+            "text": "int and int"
+          },
+          {
+            "id": "different",
+            "text": "str and int"
+          },
+          {
+            "id": "strings",
+            "text": "str and str"
+          }
+        ],
+        "explanation": "code now refers to a str. backup still refers to the int. Both print as 8, so printed digits alone do not tell you an object's type."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify which literal supplied the object bound to each name."
+      ],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

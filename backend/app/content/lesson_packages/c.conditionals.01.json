@@ -1,27 +1,57 @@
 {
   "schema_version": 1,
   "lesson_id": "c.conditionals.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "coding.conditionals",
   "title": "C if/else Conditionals",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Translate a minimum requirement into a two-way decision.",
+      "parameters": {
+        "question": "A practice round unlocks at 60 points or more. Which scores should unlock it?",
+        "options": [
+          { "id": "above", "text": "Only scores above 60" },
+          { "id": "at_or_above", "text": "Scores of 60 or more" },
+          { "id": "below", "text": "Scores below 60" }
+        ],
+        "explanation": "The minimum qualifies. A score of 60 goes down the same branch as a score of 61."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Read 'at 60' as a test case. Should 60 itself unlock the round?"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "if evaluates a condition and executes the then branch if true",
+      "objective": "Trace if (score >= 60) with score = 75. Follow the true branch and watch where execution resumes after printing Pass.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "score", "expression": {"kind": "literal", "value": 75}},
-          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 60}}, "if_true": 2, "if_false": 4},
-          {"op": "print", "expression": {"kind": "literal", "value": "Pass"}},
-          {"op": "jump", "target": 5},
-          {"op": "print", "expression": {"kind": "literal", "value": "Practice"}},
-          {"op": "halt"}
+          { "op": "assign", "variable": "score", "expression": { "kind": "literal", "value": 75 } },
+          { "op": "branch", "condition": { "kind": "binary", "operator": ">=", "left": { "kind": "variable", "name": "score" }, "right": { "kind": "literal", "value": 60 } }, "if_true": 2, "if_false": 4 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Pass" } },
+          { "op": "jump", "target": 5 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Practice" } },
+          { "op": "halt" }
         ]
       },
       "allowed_actions": [
@@ -31,12 +61,43 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "if evaluates a condition and executes the then branch if true",
-        "else executes when the condition is false"
+        "Compare 75 with 60 before stepping into either branch.",
+        "After Pass prints, the jump skips the else body."
       ],
       "misconception_ids": [],
       "completion_condition": "trace_halted",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "predict_choice",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Commit to an output before stepping through the false branch.",
+      "parameters": {
+        "question": "With score = 55, what prints from if (score >= 60) { puts(\"Pass\"); } else { puts(\"Practice\"); }?",
+        "options": [
+          { "id": "pass", "text": "Pass" },
+          { "id": "both", "text": "Pass, then Practice" },
+          { "id": "practice", "text": "Practice" }
+        ]
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate the comparison first. An if/else executes one of its two bodies."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
@@ -44,15 +105,15 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the outcome for C if/else Conditionals",
+      "objective": "Check your prediction by tracing the same condition with score = 55. Compare the next instruction with the score = 75 trace.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "score", "expression": {"kind": "literal", "value": 55}},
-          {"op": "branch", "condition": {"kind": "binary", "operator": ">=", "left": {"kind": "variable", "name": "score"}, "right": {"kind": "literal", "value": 60}}, "if_true": 2, "if_false": 4},
-          {"op": "print", "expression": {"kind": "literal", "value": "Pass"}},
-          {"op": "jump", "target": 5},
-          {"op": "print", "expression": {"kind": "literal", "value": "Practice"}},
-          {"op": "halt"}
+          { "op": "assign", "variable": "score", "expression": { "kind": "literal", "value": 55 } },
+          { "op": "branch", "condition": { "kind": "binary", "operator": ">=", "left": { "kind": "variable", "name": "score" }, "right": { "kind": "literal", "value": 60 } }, "if_true": 2, "if_false": 4 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Pass" } },
+          { "op": "jump", "target": 5 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Practice" } },
+          { "op": "halt" }
         ]
       },
       "allowed_actions": [
@@ -62,12 +123,136 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "if evaluates a condition and executes the then branch if true",
-        "else executes when the condition is false"
+        "At the branch, decide whether 55 >= 60 is true before stepping.",
+        "Compare the output after the trace halts with your prediction."
       ],
       "misconception_ids": [],
       "completion_condition": "trace_halted",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Write an if/else that prints Open when at least 5 seats are free and Full otherwise. Try seats = 4, 5, and 6.",
+      "parameters": {
+        "language": "c",
+        "description": "Print exactly one line. Expect Full for 4 seats, Open for 5, and Open for 6. Edit seats and rerun for each case.",
+        "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int seats = 5;\n    // Add your if/else here.\n    return 0;\n}\n"
+      },
+      "allowed_actions": [
+        "write_code",
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the comparison that includes exactly 5.",
+        "Put one puts call in each branch and check all three outputs."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "The rule says 60 points or more, but this version tests score > 60. Trace score = 60, repair the comparison on paper, and predict the repaired outputs for 59, 60, and 61.",
+      "parameters": {
+        "program": [
+          { "op": "assign", "variable": "score", "expression": { "kind": "literal", "value": 60 } },
+          { "op": "branch", "condition": { "kind": "binary", "operator": ">", "left": { "kind": "variable", "name": "score" }, "right": { "kind": "literal", "value": 60 } }, "if_true": 2, "if_false": 4 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Pass" } },
+          { "op": "jump", "target": 5 },
+          { "op": "print", "expression": { "kind": "literal", "value": "Practice" } },
+          { "op": "halt" }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A strict > comparison sends 60 to the false branch.",
+        "Use >= to include equality. The repaired outputs should be Practice, Pass, Pass."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply the boundary test to an upper limit and trace the common continuation.",
+      "parameters": {
+        "question": "A sensor prints OK at 30 degrees or below and Alert otherwise. It then always prints Done. Which plan satisfies both requirements?",
+        "options": [
+          { "id": "inclusive", "text": "if (temp <= 30) print OK; else print Alert; print Done after the if/else." },
+          { "id": "strict", "text": "if (temp < 30) print OK; else print Alert; print Done after the if/else." },
+          { "id": "one_branch", "text": "if (temp <= 30) print OK and Done; else print Alert." }
+        ],
+        "explanation": "At 30 the inclusive condition prints OK. At 31 the else prints Alert. Done follows both paths."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Try 30 to test equality, then 31 to check whether the Alert path still prints Done."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall how a false condition controls execution and where the paths rejoin.",
+      "parameters": {
+        "question": "In a C if/else, what runs when the condition is false and neither branch returns early?",
+        "options": [
+          { "id": "both", "text": "The if body, then the else body" },
+          { "id": "neither", "text": "Neither body, then the next statement" },
+          { "id": "else_then_next", "text": "The else body, then the statement after the if/else" }
+        ],
+        "explanation": "A false comparison selects the else body. After it finishes, execution continues after the if/else."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Picture the two arrows after the condition and where they meet."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "construct",

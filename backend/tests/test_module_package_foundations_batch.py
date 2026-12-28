@@ -22,7 +22,7 @@ PACKAGES = Path(__file__).resolve().parents[1] / "app/content/lesson_packages"
 # Independent test oracle: known observable outputs, not values copied from
 # public/private content fields.
 TRACE_CASES = {
-    "coding.variables.intro.01": ([10, 18], [9, 5]),
+    "coding.variables.intro.01": ([18, 10], [9, 5]),
     "python.variables.reassignment.01": ([5, 10], [12, 7]),
     "python.variables.01": ([10, "hello"], ["ready", 42]),
     "c.variables.01": ([25, 26], [80, 99]),

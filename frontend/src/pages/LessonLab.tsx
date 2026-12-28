@@ -87,6 +87,7 @@ export default function LessonLab() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionStudentId, setSessionStudentId] = useState<string | null>(null);
   const [simulationView, setSimulationView] = useState<Record<string, unknown> | null>(null);
+  const [reviewedTrace, setReviewedTrace] = useState<{ cursor: number; completed: boolean } | null>(null);
   const busyRef = useRef(false);
   const [saving, setSaving] = useState(false);
 
@@ -95,6 +96,7 @@ export default function LessonLab() {
     const init = async () => {
       setLoading(true);
       setSimulationView(null);
+      setReviewedTrace(null);
       setStepError("");
       try {
         // Load lesson content - try the vertical slice API first
@@ -226,10 +228,26 @@ export default function LessonLab() {
 
   const currentStep = lesson?.steps[currentStepIndex];
 
+  const openSavedStep = useCallback(async (cursor: number, completed: boolean) => {
+    setReviewedTrace(null);
+    setSimulationView(null);
+    setAnswerResult(null);
+    if (completed) {
+      setPhase("completed");
+      return;
+    }
+    setCurrentStepIndex(cursor);
+    setPhase("learn");
+    if (sessionId && sessionStudentId && lesson?.steps[cursor]?.simulation_engine_id) {
+      const next = await api.lessonRuntime.getSimulationView(sessionId, sessionStudentId, `${slug}_step_${cursor}`).catch(() => null);
+      if (next?.view) setSimulationView(next.view);
+    }
+  }, [lesson, sessionId, sessionStudentId, slug]);
+
   // Handle widget action submission
   const handleWidgetAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId || !sessionStudentId || busyRef.current || action === "run_local") return;
+      if (!sessionId || !sessionStudentId || busyRef.current || reviewedTrace || action === "run_local") return;
       busyRef.current = true;
       setSaving(true);
       setStepError("");
@@ -254,21 +272,20 @@ export default function LessonLab() {
         // The server persists "presenting" after a successful transition.
         // Use its exact cursor instead of guessing from a state label or timer.
         const cursor = result.current_step_index;
-        if (result.completed === true || result.next_state === "completed") {
-          setPhase("completed");
-          setSimulationView(null);
-        } else if (typeof cursor === "number" && Number.isInteger(cursor) &&
-            cursor >= 0 && cursor < (lesson?.steps.length || 0) && cursor !== currentStepIndex) {
-          setCurrentStepIndex(cursor);
-          setPhase("learn");
-          setAnswerResult(null);
-          setSimulationView(null);
-          if (lesson?.steps[cursor]?.simulation_engine_id) {
-            const view = await api.lessonRuntime.getSimulationView(
-              sessionId, sessionStudentId, `${slug}_step_${cursor}`
-            ).catch(() => null);
-            if (view?.view) setSimulationView(view.view);
+        const completed = result.completed === true || result.next_state === "completed";
+        const advanced = typeof cursor === "number" && Number.isInteger(cursor) &&
+          cursor > currentStepIndex && cursor < (lesson?.steps.length || 0);
+        if (completed || advanced) {
+          const nextCursor = cursor ?? currentStepIndex;
+          if (currentStep?.simulation_engine_id === "programming_state_v1" && action === "step_forward") {
+            const finalView = await api.lessonRuntime.getSimulationView(sessionId, sessionStudentId, `${slug}_step_${currentStepIndex}`).catch(() => null);
+            if (finalView?.view.status === "halted") {
+              setSimulationView({ ...finalView.view, allowed_actions: [] });
+              setReviewedTrace({ cursor: nextCursor, completed });
+              return result;
+            }
           }
+          await openSavedStep(nextCursor, completed);
         } else {
           setPhase("feedback");
           if (currentStep?.simulation_engine_id) {
@@ -286,7 +303,7 @@ export default function LessonLab() {
         setSaving(false);
       }
     },
-    [sessionId, sessionStudentId, currentStep, currentStepIndex, slug, lesson]
+    [sessionId, sessionStudentId, currentStep, currentStepIndex, slug, lesson, reviewedTrace, openSavedStep]
   );
 
   // Get the widget component for the current step
@@ -322,6 +339,7 @@ export default function LessonLab() {
         callFrames={simulationView?.call_frames as any}
         runtimeEvent={simulationView?.event as any}
         onAction={handleWidgetAction}
+        onComplete={reviewedTrace ? () => void openSavedStep(reviewedTrace.cursor, reviewedTrace.completed) : undefined}
       />
     </Suspense>
   ) : null;

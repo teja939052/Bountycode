@@ -1,12 +1,49 @@
 {
   "schema_version": 1,
   "lesson_id": "c.variables.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "coding.variables",
   "title": "C Variables and Types",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose a type for a reading whose fractional part matters.",
+      "parameters": {
+        "question": "A practice dashboard needs to store the reading 25.75 for later arithmetic. Which declaration preserves that reading?",
+        "options": [
+          {
+            "id": "integer",
+            "text": "int reading = 25.75;"
+          },
+          {
+            "id": "fraction",
+            "text": "double reading = 25.75;"
+          },
+          {
+            "id": "character",
+            "text": "char reading = 25.75;"
+          }
+        ],
+        "explanation": "double can store 25.75 exactly. Converting this value to int or char discards the fractional part."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ask which type can represent the part after the decimal point."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
     {
       "id": "discover",
       "intent": "discover",
@@ -69,7 +106,7 @@
       "widget_id": "execution_stepper",
       "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the two printed integer values when one variable copies the current value of another, then the original changes.",
+      "objective": "Predict both outputs for int price = 99; int saved_price = price; price = 80;. Then step through the copy and update to check your prediction.",
       "parameters": {
         "program": [
           {
@@ -110,7 +147,15 @@
               "name": "saved_price"
             }
           }
-        ]
+        ],
+        "language": "c",
+        "prediction_prompt": "What does the program print when it prints price first and saved_price second?",
+        "prediction_options": [
+          "80, then 80",
+          "99, then 80",
+          "80, then 99"
+        ],
+        "prediction_required": true
       },
       "allowed_actions": [
         "step_forward",
@@ -124,6 +169,125 @@
       "misconception_ids": [
         "ct.assignment_equality",
         "ct.assignment_permanent_relationship"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Store whole and fractional values in suitable C variables and print both.",
+      "parameters": {
+        "language": "c",
+        "description": "Replace the two zero initializers with 4 and 2.5. Run the program and expect 4 attendees, 2.50 hours. Then check that zero attendees and a half-hour display as 0 attendees, 0.50 hours.",
+        "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int attendees = 0;    /* TODO: store the whole count. */\n    double hours = 0;     /* TODO: store the fractional duration. */\n    printf(\"%d attendees, %.2f hours\\n\", attendees, hours);\n    return 0;\n}\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The attendee count fits in int. The duration needs double.",
+        "%d prints the int and %.2f prints the double to two decimal places."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Reproduce zero decimals caused by dividing two int values, then repair it.",
+      "parameters": {
+        "language": "c",
+        "description": "Run the starter to see 2.00 for 5 points split across 2 rounds. Change only the initializer for per_round to produce 2.50. Check 1 point across 2 rounds gives 0.50 and 6 points across 3 rounds gives 2.00.",
+        "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int points = 5;\n    int rounds = 2;\n    double per_round = points / rounds;\n    printf(\"%.2f\\n\", per_round);\n    return 0;\n}\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check the operand types at the division itself.",
+        "Convert one operand to double before dividing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Combine an int value copy with a fractional duration for a revised practice plan.",
+      "parameters": {
+        "language": "c",
+        "description": "Save planned in original before adding extra to planned. Then compute the revised total hours. The first run should print 3 -> 5 sessions, 3.75 hours. With planned = 0, extra = 1 and hours_each = 0.5, expect 0 -> 1 sessions, 0.50 hours.",
+        "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int planned = 3;\n    int extra = 2;\n    double hours_each = 0.75;\n    int original = 0;\n    double total_hours = 0.0;\n    /* TODO: Save the old count, update planned, then calculate total_hours. */\n    printf(\"%d -> %d sessions, %.2f hours\\n\", original, planned, total_hours);\n    return 0;\n}\n"
+      },
+      "allowed_actions": [
+        "run_local",
+        "reset",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Make the int copy before changing planned.",
+        "Multiply the updated count by hours_each, which is already a double."
+      ],
+      "misconception_ids": [
+        "ct.assignment_permanent_relationship"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall what assignment to an existing int does with a fractional value.",
+      "parameters": {
+        "question": "In C, int whole = 0; double reading = 6.75; whole = reading;. What are the contents of whole and reading afterward?",
+        "options": [
+          {
+            "id": "rounded",
+            "text": "whole is 7 and reading is 6.75."
+          },
+          {
+            "id": "int_copy",
+            "text": "whole is 6 and reading is 6.75."
+          },
+          {
+            "id": "retyped",
+            "text": "whole is 6.75 and reading is 6.75."
+          }
+        ],
+        "explanation": "Assignment converts the right-hand value for storage in whole. The int receives 6 by truncation toward zero, and reading keeps its double value of 6.75."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check the declared type of the assignment target."
+      ],
+      "misconception_ids": [
+        "ct.variable_permanent_first_value"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}

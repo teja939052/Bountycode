@@ -56,10 +56,17 @@ export default function ExecutionStepperLab({
   className,
 }: ExecutionStepperLabProps) {
   const [busy, setBusy] = useState(false);
+  const [prediction, setPrediction] = useState<number | null>(null);
   const pending = useRef(false);
   const program = Array.isArray(parameters?.program) ? parameters.program : [];
   const view = simulationView;
   const allowed = Array.isArray(view?.allowed_actions) ? view.allowed_actions : [];
+  const predictionOptions = Array.isArray(parameters?.prediction_options)
+    ? parameters.prediction_options.filter((option): option is string => typeof option === "string" && Boolean(option.trim()))
+    : [];
+  const predictionPrompt = typeof parameters?.prediction_prompt === "string" ? parameters.prediction_prompt : "";
+  const waitingForPrediction = parameters?.prediction_required === true && predictionPrompt &&
+    predictionOptions.length > 1 && prediction === null && view?.step === 0;
   const variables = view?.variables && typeof view.variables === "object" ? Object.entries(view.variables) : [];
   const output = Array.isArray(view?.output) ? view.output : [];
   const event = view?.event && typeof view.event === "object" ? view.event as View : null;
@@ -68,7 +75,7 @@ export default function ExecutionStepperLab({
   const frameEvent = runtimeEvent ?? (event && typeof event.kind === "string" ? event as CallFrameEvent : null);
 
   const run = async (action: string) => {
-    if (pending.current || !onAction || !allowed.includes(action)) return;
+    if (pending.current || !onAction || !allowed.includes(action) || (waitingForPrediction && action === "step_forward")) return;
     pending.current = true;
     setBusy(true);
     try { await onAction(action, {}); }
@@ -105,11 +112,22 @@ export default function ExecutionStepperLab({
       {(frames !== undefined || frameEvent?.kind === "method_entry" || frameEvent?.kind === "method_return") && (
         <CallFrameVisualizer frames={frames} event={frameEvent} className="mt-4" />
       )}
+      {waitingForPrediction && (
+        <fieldset className="mt-4 rounded-lg border border-[var(--bc-border)] p-3">
+          <legend className="px-1 text-sm font-semibold">{predictionPrompt}</legend>
+          <div className="flex flex-wrap gap-2">
+            {predictionOptions.map((option, index) => (
+              <button key={`${index}-${option}`} type="button" onClick={() => setPrediction(index)} className="min-h-11 rounded-lg border border-[var(--bc-border)] px-3 text-sm">{option}</button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {prediction !== null && <p className="mt-3 text-sm text-text-secondary">Your prediction: {predictionOptions[prediction]}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
         {[['step_backward', 'Previous'], ['step_forward', 'Next line'], ['reset', 'Reset']].map(([action, label]) => (
-          <button key={action} type="button" disabled={busy || !onAction || !allowed.includes(action)} onClick={() => void run(action)} className="min-h-11 rounded-lg border border-[var(--bc-border)] px-3 py-2 text-sm disabled:opacity-40">{label}</button>
+          <button key={action} type="button" disabled={busy || !onAction || !allowed.includes(action) || Boolean(waitingForPrediction && action === "step_forward")} onClick={() => void run(action)} className="min-h-11 rounded-lg border border-[var(--bc-border)] px-3 py-2 text-sm disabled:opacity-40">{label}</button>
         ))}
-        {view?.status === "halted" && <button type="button" onClick={() => onComplete?.(true)} className="min-h-11 rounded-lg bg-[var(--bc-brand-soft)] px-4 py-2 text-sm font-semibold">Finish trace</button>}
+        {view?.status === "halted" && onComplete && <button type="button" onClick={() => onComplete(true)} className="min-h-11 rounded-lg bg-[var(--bc-brand-soft)] px-4 py-2 text-sm font-semibold">Finish trace</button>}
       </div>
     </section>
   );

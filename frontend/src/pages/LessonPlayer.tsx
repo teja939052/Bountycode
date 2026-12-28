@@ -857,6 +857,17 @@ export default function LessonPlayer() {
 
   if (phase === "assessment") {
     const questions = lesson.assessment?.questions || [];
+    if (questions.length === 0) {
+      return (
+        <main className="mx-auto max-w-3xl px-4 py-6">
+          <h1 className="text-2xl font-bold">{lesson.title}</h1>
+          <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug} entry="teaching" />
+          <button type="button" onClick={goBack} className="mt-4 rounded-xl border border-slate-200 px-4 py-3 text-sm">
+            <ArrowLeft size={14} className="mr-1 inline" /> Back to lesson
+          </button>
+        </main>
+      );
+    }
     const allAnswered = questions.length > 0 && questions.every((_, index) => assessmentAnswers[String(index)] !== undefined);
     return (
       <div className="max-w-4xl mx-auto px-3 sm:px-6 py-6">

@@ -35,7 +35,11 @@ vi.mock("../components/widgets/widgetRegistry", () => ({
     execution_lab: {
       component: (props: Record<string, unknown>) => {
         mocks.widgetProps.current = props;
-        return null;
+        const action = props.onAction as (action: string) => void;
+        const finish = props.onComplete as (() => void) | undefined;
+        const view = props.simulationView as { output?: unknown[] } | null;
+        return finish ? <><output>{view?.output?.join(", ")}</output><button onClick={finish}>Finish trace</button></>
+          : <button onClick={() => action("step_forward")}>Next line</button>;
       },
     },
   },
@@ -86,6 +90,28 @@ describe("LessonLab learning contract", () => {
     mocks.api.lessonRuntime.submitInteraction.mockResolvedValue({ correct: true, score: 10, max_score: 10, feedback: "Correct", next_state: "completed", misconception_id: null });
     mocks.learningContext.mockResolvedValue({ skill_id: "aptitude.percentages", status: "available", assessment_available: 1, open_repair_count: 0, mastery: null });
     mocks.studyToday.mockResolvedValue({ missions: [], revision: 1, next_action_id: null });
+  });
+
+  it("keeps the last trace output visible before opening the saved next step", async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({
+      ...lesson,
+      steps: [{ id: "trace", step_type: "visual_lab", title: "Trace a copy",
+        widget_id: "execution_lab", simulation_engine_id: "programming_state_v1" }, ...lesson.steps],
+    }) }));
+    mocks.api.lessonRuntime.getSimulationView.mockResolvedValueOnce({ view: { status: "running" } })
+      .mockResolvedValueOnce({ view: { status: "halted", output: [18, 10] } });
+    mocks.api.lessonRuntime.submitInteraction.mockResolvedValueOnce({
+      correct: null, current_step_index: 1, completed: false, next_state: "presenting",
+    });
+
+    renderLesson();
+    await user.click(await screen.findByRole("button", { name: "Next line" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("18, 10");
+    expect(screen.getByRole("heading", { name: "Trace a copy" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Finish trace" }));
+    expect(await screen.findByRole("heading", { name: "Predict the change" })).toBeInTheDocument();
+    expect(mocks.api.lessonRuntime.submitInteraction).toHaveBeenCalledTimes(1);
   });
 
   it("shows independent evidence after a formative lesson completes", async () => {

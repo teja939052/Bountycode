@@ -5,6 +5,18 @@ import ExecutionStepperLab from "./ExecutionStepperLab";
 afterEach(cleanup);
 const parameters={program:[{op:"assign",variable:"x",expression:{kind:"literal",value:7}}]};
 describe("authoritative execution stepper",()=>{
+ it("requires an authored prediction before sending the first step action", () => {
+  const onAction = vi.fn();
+  render(<ExecutionStepperLab parameters={{ ...parameters, prediction_required: true,
+    prediction_prompt: "What value will x hold?", prediction_options: ["7", "0"] }}
+    simulationView={{ status: "running", step: 0, pc: 0, allowed_actions: ["step_forward"] }} onAction={onAction} />);
+  const next = screen.getByRole("button", { name: "Next line" });
+  expect(next).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "7" }));
+  expect(screen.getByText("Your prediction: 7")).toBeInTheDocument();
+  fireEvent.click(next);
+  expect(onAction).toHaveBeenCalledExactlyOnceWith("step_forward", {});
+ });
  it("does not invent a trace or run unsupported actions without server state",()=>{
   const action=vi.fn();render(<ExecutionStepperLab parameters={parameters} onAction={action}/>);
   expect(screen.getByText(/Verified trace state is unavailable/)).toBeTruthy();
