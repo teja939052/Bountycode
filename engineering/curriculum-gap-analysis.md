@@ -57,3 +57,7 @@ Batch procedure: complete one end-to-end exemplar; fix reusable infrastructure; 
 ## Continuation
 
 Read AGENTS.md and engineering/curriculum-production-checkpoint.md; compare the current branch HEAD and worktree. Preserve user changes. Resolve the variables grader first and keep the existing release architecture. Update the per-module ledger with real evidence and continue in curriculum order. Commit coherent work and record exact results. Do not deploy or merge main.
+
+## Recovered intake inventory
+
+See [recovered-lesson-inventory.md](recovered-lesson-inventory.md) for all 2,204 records from the 80 registered intake files. It flags missing source fields per module and marks existing fields for review. This is an automated presence inventory, not a deep per-module correctness, visual, assessment, accessibility or release audit; those findings must be added as modules are verified. The 2,204 candidates must be reconciled with canonical packages before selecting 2,000 distinct modules. Inventory commit: 4b768eff581bf926e35565072c96312e319ba782.
