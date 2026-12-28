@@ -70,6 +70,7 @@ type Step = {
   teaching_cases?: TeachingCase[];
   language_lenses?: LanguageLenses;
   language?: string;
+  scored?: boolean;
   answer_placeholder?: string;
   prompt?: string;
   options?: string[];
@@ -146,6 +147,9 @@ type AnswerResult = {
 const LESSON_BEATS = NOTEBOOK_BEATS;
 const LESSON_BEAT_INDEX = new Map(LESSON_BEATS.map((beat, index) => [beat.toLowerCase(), index]));
 const INTENT_TO_BEAT: Record<string, string> = {
+  feel: "feel",
+  context: "feel",
+  story: "feel",
   discover: "discover",
   predict: "predict",
   construct: "build",
@@ -193,8 +197,7 @@ type StepRequestGuard = () => boolean;
 
 function hasRegisteredVisualWidget(step: Step | undefined): boolean {
   return Boolean(
-    step?.step_type === "visual_lab"
-      && step.widget_id
+    step?.widget_id
       && WIDGET_REGISTRY[step.widget_id]?.component,
   );
 }
@@ -401,7 +404,8 @@ export default function LessonPlayer() {
     setStepError("");
     const activeStep = lesson.steps[currentStep];
     // A trace navigation action is not a completed prediction.
-    if (activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
+    if (action !== "reset" && action !== "run_local" && activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
+    if (action === "run_local") return; // Browser preview is local evidence only, never a server submission.
     if (!runtimeSession || !activeStep?.simulation_engine_id) return;
     try {
       const result = await api.lessonRuntime.submitInteraction(
@@ -620,27 +624,33 @@ export default function LessonPlayer() {
     setAnswerResult(null);
     setShowExplanation(false);
     setSelectedAnswer(null);
+    setCtInteracted(false);
+    setSimulationView(null);
     setTextAnswer("");
     setCodeLabResult(null);
     setStepError("");
     const step = lesson.steps[currentStep];
+    if (step.simulation_engine_id) void handleVisualAction("reset");
     if (step.step_type === "order_steps") {
       setSequenceOrder((step.options || []).map((_, index) => index));
     }
-  }, [lesson, currentStep, invalidatePendingStepRequests]);
+  }, [lesson, currentStep, invalidatePendingStepRequests, handleVisualAction]);
 
   const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario", "visual_lab"].includes(step.step_type);
     const visualNeedsInteraction = hasRegisteredVisualWidget(step);
-    const stepCompleted = step.step_type === "code_lab"
-      ? Boolean(codeLabResult?.passed)
-      : step.step_type === "sql_lab"
-        ? Boolean(answerResult?.correct)
-        : step.step_type === "visual_lab"
-          ? !visualNeedsInteraction || ctInteracted
-        : Boolean(answerResult?.correct);
+    const javaEngineRequiresServerCompletion = step.simulation_engine_id === "java_reference_v1" || step.simulation_engine_id === "java_dispatch_v1";
+    const stepCompleted = visualNeedsInteraction && step.scored !== true
+      ? javaEngineRequiresServerCompletion ? simulationView?.completed === true : ctInteracted
+      : step.step_type === "code_lab"
+        ? Boolean(codeLabResult?.passed)
+        : step.step_type === "sql_lab"
+          ? Boolean(answerResult?.correct)
+          : step.step_type === "visual_lab"
+            ? !visualNeedsInteraction || ctInteracted
+            : Boolean(answerResult?.correct);
     if (mustAttempt && !stepCompleted) {
       setStepError(
         step.step_type === "code_lab"
@@ -681,7 +691,7 @@ export default function LessonPlayer() {
       setPhase("assessment");
       setAssessmentError("");
     }
-  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving, ctInteracted, beginStepRequest, invalidatePendingStepRequests]);
+  }, [lesson, lessonSlug, currentStep, answerResult, codeLabResult, saving, ctInteracted, simulationView, beginStepRequest, invalidatePendingStepRequests]);
 
   const goBack = useCallback(() => {
     invalidatePendingStepRequests();
@@ -1183,7 +1193,16 @@ export default function LessonPlayer() {
                 <StepWidget
                   {...(step.simulation_parameters || {})}
                   parameters={step.simulation_parameters}
+                  starterCode={step.simulation_parameters?.starter_code ?? step.simulation_parameters?.starterCode ?? ""}
+                  testCases={step.simulation_parameters?.test_cases ?? step.simulation_parameters?.testCases ?? []}
+                  functionName={step.simulation_parameters?.function_name ?? step.simulation_parameters?.functionName}
+                  signature={step.simulation_parameters?.signature}
+                  description={step.simulation_parameters?.description ?? step.content}
+                  language={String(step.language ?? step.simulation_parameters?.language ?? lesson.language ?? (lessonSlug.toLowerCase().startsWith("java.") ? "java" : "python")).toLowerCase()}
+                  scored={step.scored !== false}
                   simulationView={simulationView}
+                  stack={simulationView?.stack}
+                  heap={simulationView?.heap}
                   sessionId={runtimeSession?.session_id}
                   sessionStudentId={runtimeSession?.student_id}
                   skillId={lesson.skill_id}
