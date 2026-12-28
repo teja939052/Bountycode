@@ -27,6 +27,23 @@ def test_assessment_projection_never_exposes_keys_or_hints(context):
     assert set(dto["question"])=={"id","version","encounter_id","prompt","format","options"}
     assert dto["result"] is None
 
+def test_reserved_assessment_validation_fails_closed_on_malformed_choice_contract(context):
+    _, _, question, _, _ = context
+    assert assessment._valid(question, "python.variables")
+
+    malformed = []
+    for options, correct_index in [
+        (["Only one answer"], 0),
+        (["", "Valid answer"], 1),
+        (["Same", "Same"], 0),
+        (["First", "Second"], True),
+        (["First", "Second"], 2),
+    ]:
+        candidate = {**question, "options": options, "correct_index": correct_index}
+        malformed.append(candidate)
+
+    assert all(not assessment._valid(candidate, "python.variables") for candidate in malformed)
+
 @pytest.mark.asyncio
 async def test_first_answer_and_exact_replay(context):
     uid,row,q,session,writer=context
