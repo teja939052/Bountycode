@@ -8,6 +8,47 @@
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect method return values to a total displayed by a placement-preparation app.",
+      "parameters": {
+        "question": "A method calculates a practice score and returns 7. What must the caller do to use that value later?",
+        "options": [
+          {
+            "id": "store",
+            "text": "Store the returned value in a variable or use it in an expression"
+          },
+          {
+            "id": "print",
+            "text": "Assume return automatically prints it"
+          },
+          {
+            "id": "ignore",
+            "text": "Ignore the return; the caller's variables change automatically"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "A returned value travels back to the call site; it is not the same as console output."
+      ],
+      "misconception_ids": [
+        "java.method.return_vs_print"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "a practice-score helper used by the caller"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
