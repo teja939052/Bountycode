@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.collections.arraylist.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "java.collections_framework",
   "title": "Java ArrayList",
   "estimated_minutes": 20,
@@ -11,52 +11,82 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand java arraylist",
+      "objective": "Observe indexed get and set on an existing three-element ArrayList. This teaching sequence models logical contents, not storage capacity.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "list[0]",
+            "variable": "items",
             "expression": {
               "kind": "literal",
-              "value": 10
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "list[1]",
-            "expression": {
-              "kind": "literal",
-              "value": 20
+              "value": [
+                12,
+                25,
+                41
+              ]
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "list[0]"
+              "kind": "array_access",
+              "array": "items",
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "items",
+            "index": {
+              "kind": "literal",
+              "value": 1
+            },
+            "value": {
+              "kind": "literal",
+              "value": 30
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "list[1]"
+              "kind": "array_access",
+              "array": "items",
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
             }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "length",
+              "array": "items"
+            }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "ArrayList.set replaces an existing value and leaves size unchanged. Its real Java API also supports add and remove."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -64,52 +94,80 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of java arraylist",
+      "objective": "Predict the original and updated first value of a one-element list, then its logical size.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "list[0]",
+            "variable": "items",
             "expression": {
               "kind": "literal",
-              "value": 10
-            }
-          },
-          {
-            "op": "assign",
-            "variable": "list[1]",
-            "expression": {
-              "kind": "literal",
-              "value": 20
+              "value": [
+                6
+              ]
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "list[0]"
+              "kind": "array_access",
+              "array": "items",
+              "index": {
+                "kind": "literal",
+                "value": 0
+              }
+            }
+          },
+          {
+            "op": "array_assign",
+            "array": "items",
+            "index": {
+              "kind": "literal",
+              "value": 0
+            },
+            "value": {
+              "kind": "literal",
+              "value": 19
             }
           },
           {
             "op": "print",
             "expression": {
-              "kind": "variable",
-              "name": "list[1]"
+              "kind": "array_access",
+              "array": "items",
+              "index": {
+                "kind": "literal",
+                "value": 0
+              }
             }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "length",
+              "array": "items"
+            }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "set(0, value) changes the first existing element. It is not add(value)."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

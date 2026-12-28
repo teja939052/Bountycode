@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.arrays.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "coding.arrays",
   "title": "Java Arrays",
   "estimated_minutes": 15,
@@ -10,60 +10,194 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Java arrays have fixed size",
+      "objective": "Trace all valid array indexes from 0 to length - 1. Notice the first false loop test.",
       "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          5,
-          10,
-          15,
-          20,
-          25
+        "program": [
+          {
+            "op": "assign",
+            "variable": "scores",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                9,
+                4,
+                15
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "index",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "index"
+              },
+              "right": {
+                "kind": "length",
+                "array": "scores"
+              }
+            },
+            "if_true": 3,
+            "if_false": 6
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "variable",
+                "name": "index"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "index",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "index"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 2
+          },
+          {
+            "op": "halt"
+          }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Java arrays have fixed size",
-        "Array elements are accessed by index"
+        "Array length is the number of elements; the largest valid index is one less."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "array_lab",
-      "simulation_engine_id": null,
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the outcome for Java Arrays",
+      "objective": "Predict the maximum number of loop passes when an array has one element.",
       "parameters": {
-        "algorithm": "traverse",
-        "array": [
-          5,
-          10,
-          15,
-          20,
-          25
+        "program": [
+          {
+            "op": "assign",
+            "variable": "scores",
+            "expression": {
+              "kind": "literal",
+              "value": [
+                42
+              ]
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "index",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "index"
+              },
+              "right": {
+                "kind": "length",
+                "array": "scores"
+              }
+            },
+            "if_true": 3,
+            "if_false": 6
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "array_access",
+              "array": "scores",
+              "index": {
+                "kind": "variable",
+                "name": "index"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "index",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "index"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 2
+          },
+          {
+            "op": "halt"
+          }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Java arrays have fixed size",
-        "Array elements are accessed by index"
+        "The initial index is 0. Test index < length before accessing the cell."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "dsa.off_by_one",
+        "ct.off_by_one_loop"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

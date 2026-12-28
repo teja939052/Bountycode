@@ -22,7 +22,7 @@ export function mapSkill(row: EvidenceRow): Skill {
 }
 export function mapAssessmentCatalogItem(row: { skill_id: string; available: unknown }): ActivityCard {
   const hasValidCount = typeof row.available === "number" && Number.isSafeInteger(row.available) && row.available >= 0;
-  const available = hasValidCount ? row.available : 0;
+  const available = hasValidCount && typeof row.available === "number" ? row.available : 0;
   const launchable = hasValidCount && available > 0;
   const title = row.skill_id.replaceAll(".", " · ").replaceAll("_", " ");
   return {

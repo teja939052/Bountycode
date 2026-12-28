@@ -101,6 +101,9 @@ class InteractRequest(BaseModel):
     # Domain-specific deterministic actions (values remain untrusted).
     join_type: Optional[str] = Field(default=None, max_length=16)
     table: Optional[str] = Field(default=None, max_length=128)
+    object_id: Optional[str] = Field(default=None, max_length=128)
+    reference_name: Optional[str] = Field(default=None, max_length=128)
+    method_name: Optional[str] = Field(default=None, max_length=128)
     condition: Optional[Dict[str, Any]] = Field(default=None, max_length=64)
     agg_column: Optional[str] = Field(default=None, max_length=128)
     rows: Optional[list[Dict[str, Any]]] = Field(default=None, max_length=256)

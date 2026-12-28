@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.conditionals.if_else.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.conditionals",
   "title": "C if/else Conditionals",
   "estimated_minutes": 15,
@@ -11,61 +11,79 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand c if/else conditionals",
+      "objective": "Follow an if/else that accepts an even integer and rejects an odd integer.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "score",
+            "variable": "n",
             "expression": {
               "kind": "literal",
-              "value": 75
+              "value": 8
             }
           },
           {
-            "op": "if",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": "==",
               "left": {
-                "kind": "variable",
-                "name": "score"
+                "kind": "binary",
+                "operator": "%",
+                "left": {
+                  "kind": "variable",
+                  "name": "n"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 2
+                }
               },
-              "operator": ">=",
               "right": {
                 "kind": "literal",
-                "value": 60
+                "value": 0
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 2,
+            "if_false": 4
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": "even"
             }
+          },
+          {
+            "op": "jump",
+            "target": 5
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": "odd"
             }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "Compute the remainder first, then test equality."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -73,61 +91,79 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of c if/else conditionals",
+      "objective": "Before stepping, predict the odd-integer case of the same if/else idea.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "score",
+            "variable": "n",
             "expression": {
               "kind": "literal",
-              "value": 75
+              "value": 7
             }
           },
           {
-            "op": "if",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": "==",
               "left": {
-                "kind": "variable",
-                "name": "score"
+                "kind": "binary",
+                "operator": "%",
+                "left": {
+                  "kind": "variable",
+                  "name": "n"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 2
+                }
               },
-              "operator": ">=",
               "right": {
                 "kind": "literal",
-                "value": 60
+                "value": 0
               }
             },
-            "then_line": 3,
-            "exit_line": 6
+            "if_true": 2,
+            "if_false": 4
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 1
+              "value": "even"
             }
+          },
+          {
+            "op": "jump",
+            "target": 5
           },
           {
             "op": "print",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": "odd"
             }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "A false test skips the true branch."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.both_branches_executed"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

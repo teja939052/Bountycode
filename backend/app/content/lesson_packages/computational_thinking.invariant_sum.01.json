@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "computational_thinking.invariant_sum.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "pseudocode.invariant_identification",
   "title": "Invariant: Running Sum Equals Sum of Seen Elements",
   "estimated_minutes": 25,
@@ -33,35 +33,60 @@
             }
           },
           {
-            "op": "while",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
-              "left": "i",
-              "op": "<",
-              "right": 3
-            },
-            "body": [
-              {
-                "op": "assign",
-                "variable": "total",
-                "expression": {
-                  "kind": "arithmetic",
-                  "left": "total",
-                  "op": "+",
-                  "right": "i"
-                }
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
               },
-              {
-                "op": "assign",
-                "variable": "i",
-                "expression": {
-                  "kind": "arithmetic",
-                  "left": "i",
-                  "op": "+",
-                  "right": 1
-                }
+              "right": {
+                "kind": "literal",
+                "value": 3
               }
-            ]
+            },
+            "if_true": 3,
+            "if_false": 6
+          },
+          {
+            "op": "assign",
+            "variable": "total",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "total"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "i"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 2
+          },
+          {
+            "op": "halt"
           }
         ]
       },

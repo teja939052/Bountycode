@@ -585,6 +585,10 @@ int main() {
                 "supported_languages": list(self.SUPPORTED_LANGUAGES.keys()),
             }
 
+        # Function/class contracts require explicit preparation in compiler_contracts.
+        if function_name:
+            return {"success": False, "all_passed": False, "error": "Function-based grading requires a prepared contract"}
+
         # ── Oracle path: batch ALL test cases into ONE local sandbox run ──
         # Zero Piston API calls for Python submissions (the default language).
         if lang == "python":

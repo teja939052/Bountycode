@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.polymorphism.virtual.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "cpp.polymorphism",
   "title": "C++ Virtual vs Non-Virtual Method Resolution",
   "estimated_minutes": 25,
@@ -61,14 +61,18 @@
             "class": "Circle",
             "fields": {
               "r": 3
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Circle"
           },
           {
             "id": "o2",
             "class": "Square",
             "fields": {
               "side": 4
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Square"
           }
         ],
         "references": {
@@ -143,14 +147,18 @@
             "class": "Circle",
             "fields": {
               "r": 3
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Circle"
           },
           {
             "id": "o2",
             "class": "Square",
             "fields": {
               "side": 4
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Square"
           }
         ],
         "references": {

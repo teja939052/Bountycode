@@ -81,9 +81,14 @@ def test_canonical_java_package_is_adapted_into_backend_runtime(monkeypatch):
     lesson = runtime._available_runtime_lesson("java.arrays.02")
 
     assert lesson is not None
-    assert lesson["canonical_skill"] == "coding.arrays"
-    assert len(lesson["steps"]) == 6
+    assert lesson["canonical_skill"] == "dsa.arrays"
+    assert [step["id"] for step in lesson["steps"]] == [
+        "feel", "discover", "predict", "construct", "debug", "transfer", "retrieve",
+    ]
     construct = next(step for step in lesson["steps"] if step["id"] == "construct")
-    assert construct["step_type"] in {"assessment", "interactive"}
-    assert "assessment_ref" in construct
-    assert "scored" in construct
+    assert construct["step_type"] == "visual_lab"
+    assert construct["widget_id"] == "code_sandbox"
+    # The current package has no released independent assessment binding.
+    # A formative code lab must not be relabeled as graded evidence.
+    assert construct["assessment_ref"] is None
+    assert construct["scored"] is False

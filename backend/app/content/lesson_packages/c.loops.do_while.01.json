@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "c.loops.do_while.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.while",
   "title": "C do-while Loops",
   "estimated_minutes": 15,
@@ -11,36 +11,36 @@
       "id": "discover",
       "intent": "discover",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Understand c do-while loops",
+      "objective": "Observe a do-while body that runs once even though the post-test is false.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "attempt",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": 3
             }
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "i"
+              "name": "attempt"
             }
           },
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "attempt",
             "expression": {
-              "kind": "binary_op",
+              "kind": "binary",
+              "operator": "+",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "attempt"
               },
-              "operator": "+",
               "right": {
                 "kind": "literal",
                 "value": 1
@@ -48,40 +48,40 @@
             }
           },
           {
-            "op": "while",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": "<",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "attempt"
               },
-              "operator": "<",
               "right": {
                 "kind": "literal",
                 "value": 3
               }
             },
-            "then_line": 2,
-            "exit_line": 7
+            "if_true": 1,
+            "if_false": 4
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": -1
-            }
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Step through the execution to observe variable changes"
+        "A do-while checks its condition after the body."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.off_by_one_loop",
+        "ct.loop_termination_incorrect"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -89,77 +89,77 @@
       "id": "predict",
       "intent": "predict",
       "widget_id": "execution_stepper",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "programming_state_v1",
       "scored": false,
-      "objective": "Predict the output of c do-while loops",
+      "objective": "Predict the countdown printed by a do-while before the final false test.",
       "parameters": {
         "program": [
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "remaining",
             "expression": {
               "kind": "literal",
-              "value": 0
+              "value": 3
             }
           },
           {
             "op": "print",
             "expression": {
               "kind": "variable",
-              "name": "i"
+              "name": "remaining"
             }
           },
           {
             "op": "assign",
-            "variable": "i",
+            "variable": "remaining",
             "expression": {
-              "kind": "binary_op",
+              "kind": "binary",
+              "operator": "+",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "remaining"
               },
-              "operator": "+",
               "right": {
                 "kind": "literal",
-                "value": 1
+                "value": -1
               }
             }
           },
           {
-            "op": "while",
+            "op": "branch",
             "condition": {
-              "kind": "comparison",
+              "kind": "binary",
+              "operator": ">",
               "left": {
                 "kind": "variable",
-                "name": "i"
+                "name": "remaining"
               },
-              "operator": "<",
               "right": {
                 "kind": "literal",
-                "value": 3
+                "value": 0
               }
             },
-            "then_line": 2,
-            "exit_line": 7
+            "if_true": 1,
+            "if_false": 4
           },
           {
-            "op": "print",
-            "expression": {
-              "kind": "literal",
-              "value": -1
-            }
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
         "step_forward",
-        "step_backward"
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Trace each line to predict the final output"
+        "The first print occurs before any condition check."
       ],
-      "misconception_ids": [],
+      "misconception_ids": [
+        "ct.off_by_one_loop",
+        "ct.loop_termination_incorrect"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },

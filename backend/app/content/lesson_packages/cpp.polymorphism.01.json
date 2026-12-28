@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "cpp.polymorphism.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "cpp.polymorphism",
   "title": "C++ Polymorphism: Virtual Functions Through a Base Reference",
   "estimated_minutes": 30,
@@ -61,14 +61,18 @@
             "class": "Circle",
             "fields": {
               "r": 3
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Circle"
           },
           {
             "id": "o2",
             "class": "Square",
             "fields": {
               "side": 4
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Square"
           }
         ],
         "references": {
@@ -144,14 +148,18 @@
             "class": "Circle",
             "fields": {
               "r": 3
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Circle"
           },
           {
             "id": "o2",
             "class": "Square",
             "fields": {
               "side": 4
-            }
+            },
+            "static_type": "Shape",
+            "dynamic_type": "Square"
           }
         ],
         "references": {

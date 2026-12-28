@@ -448,3 +448,67 @@ async def test_invalid_executor_evidence_is_committed_before_503(monkeypatch):
     assert assessments.updated[1] == "error"
     assert assessments.updated[2]["grading_valid"] is False
     assert session.commit_count == 1
+
+
+@pytest.mark.parametrize("patch", [
+    {"hidden_testcases": [{"input": "different", "expected": "3"}]},
+    {"visible_testcases": [{"input": "different", "expected": "1"}]},
+    {"hidden_test_cases": [{"input": "2", "expected": "3", "hidden": False}]},
+    {"hidden_test_cases": [{"input": "2", "expected": "3", "output": "4"}]},
+    {"visible_test_cases": [{"input": "2", "expected": "3"}]},
+])
+def test_conflicting_grading_metadata_and_overlapping_cases_fail_closed(patch):
+    question = _question(**patch)
+    with pytest.raises(CompilerContractError):
+        normalize_test_cases(question, normalize_contract(question, "python"))
+
+
+def test_contradictory_result_cannot_expose_case_details_or_award_credit():
+    question = _question()
+    contract = normalize_contract(question, "python")
+    cases = normalize_test_cases(question, contract)
+    result = {
+        "success": True, "passed_count": 2, "total_count": 2, "score": 100,
+        "all_passed": True, "results": [
+            {"test_case_index": 1, "passed": True, "is_hidden": True, "actual": "hidden detail"},
+            {"test_case_index": 2, "passed": True, "is_hidden": True},
+        ],
+    }
+    safe = safe_execution_result(result, contract, cases)
+    assert safe["grading_valid"] is False
+    assert safe["results"] == []
+    result["results"][0]["is_hidden"] = False
+    result["all_passed"] = False
+    assert safe_execution_result(result, contract, cases)["grading_valid"] is False
+
+
+@pytest.mark.asyncio
+async def test_raw_executor_refuses_function_contract_without_preparation(monkeypatch):
+    from app.services.code_executor import CodeExecutionEngine
+
+    engine = CodeExecutionEngine()
+    run = AsyncMock()
+    monkeypatch.setattr(engine, "execute_code", run)
+    result = await engine.execute_against_test_cases(
+        "print(1)", "python", [{"input": "", "expected": "1"}], "solve"
+    )
+    assert result["success"] is False
+    run.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_formative_route_rejects_conflicting_cases_before_compiler(monkeypatch):
+    from app.routes import questions_solve
+    from fastapi import HTTPException
+
+    question = _question(hidden_testcases=[{"input": "different", "expected": "3"}])
+    monkeypatch.setattr(questions_solve, "get_grading_question", AsyncMock(return_value=question))
+    engine = AsyncMock()
+    monkeypatch.setattr(questions_solve, "CodeExecutionEngine", engine)
+    with pytest.raises(HTTPException) as error:
+        await questions_solve.submit_answer(
+            questions_solve.SubmitAnswer(question_id=question["id"], answer="print(1)", language="python"),
+            user={},
+        )
+    assert error.value.status_code == 422
+    engine.assert_not_called()

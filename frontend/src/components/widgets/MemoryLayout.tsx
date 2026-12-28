@@ -97,11 +97,11 @@ export default function MemoryLayout({
   const [localSnapshot, setLocalSnapshot] = useState<{ key: string; stack: StackCell[]; heap: HeapCell[]; canComplete: boolean; completed: boolean }>({ key: sourceKey, stack: initialStack, heap: initialHeap, canComplete: false, completed: false });
   const visibleStack = simulationView?.stack ?? (localSnapshot.key === sourceKey ? localSnapshot.stack : initialStack);
   const visibleHeap = simulationView?.heap ?? (localSnapshot.key === sourceKey ? localSnapshot.heap : initialHeap);
-  const references = visibleStack.filter((item) => isReference(item, visibleHeap));
-  const source = references.find((item) => item.name === sourceName) || references[0];
+  const referenceCells = visibleStack.filter((item) => isReference(item, visibleHeap));
+  const source = referenceCells.find((item) => item.name === sourceName) || referenceCells[0];
   const chosenObject = visibleHeap.find((item) => objectId(item) === selectedObject) || visibleHeap[0];
   const serverOwned = Boolean(sessionId && onAction);
-  const canEdit = references.length > 0 && visibleHeap.length > 0;
+  const canEdit = referenceCells.length > 0 && visibleHeap.length > 0;
   const localCanComplete = localSnapshot.key === sourceKey && localSnapshot.canComplete;
   const complete = simulationView?.completed === true || (!serverOwned && localSnapshot.key === sourceKey && localSnapshot.completed);
 
@@ -168,7 +168,7 @@ export default function MemoryLayout({
           <div className="grid gap-3 sm:grid-cols-2" data-skill={skillId}>
             <label className="text-xs text-text-secondary">Reference to act on
               <select aria-label="Reference to act on" className="mt-1 w-full rounded-lg border border-border bg-white px-2 py-2 text-sm text-text-primary" value={source?.name || ""} onChange={(event) => setSourceName(event.target.value)}>
-                {references.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
+                {referenceCells.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
               </select>
             </label>
             <label className="text-xs text-text-secondary">Heap object

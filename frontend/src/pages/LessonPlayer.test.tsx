@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -233,7 +233,7 @@ describe("LessonPlayer behavioral guards", () => {
     const route = screen.getByRole("region", { name: "Seven-beat learning route" });
     expect(route).toHaveAttribute("data-route-kind", "seven-beat");
     expect(route).toHaveAttribute("data-current", "0");
-    expect(screen.getByText("Feel")).toBeInTheDocument();
-    expect(screen.getByText("Return")).toBeInTheDocument();
+    expect(within(route).getByText("Feel")).toBeInTheDocument();
+    expect(within(route).getByText("Return")).toBeInTheDocument();
   });
 });
