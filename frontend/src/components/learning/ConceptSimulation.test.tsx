@@ -123,4 +123,20 @@ describe("ConceptSimulation", () => {
     const search = buildSimulationFrames({ kind: "program", scenario: "binary_search", a: [2, 5, 8, 12, 16, 23], target: 16 });
     expect(search.some((frame) => frame.label === "Check index 4")).toBe(true);
   });
+
+  it("marks loops that hit the trace safety cap as incomplete", () => {
+    const frames = buildSimulationFrames({ program: [{ op: "loop", condition: "true", body: [] }] });
+    expect(frames.at(-1)?.tone).toBe("rose");
+    expect(frames.at(-1)?.detail).toMatch(/40-iteration safety limit/i);
+    expect(frames.at(-1)?.label).not.toMatch(/Loop exits/);
+  });
+
+  it("stops when a loop initializer cannot be evaluated", () => {
+    const frames = buildSimulationFrames({ program: [
+      { op: "loop", initial: { op: "assign", variable: "count", expression: "unknown + 1" }, condition: "count < 2", body: [] },
+      { op: "print", expression: '"continued"' },
+    ] });
+    expect(frames.at(-1)?.tone).toBe("rose");
+    expect(frames.at(-1)?.values?.output).toEqual([]);
+  });
 });
