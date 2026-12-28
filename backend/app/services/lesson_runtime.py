@@ -78,6 +78,8 @@ class InteractionResult(BaseModel):
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
     next_state: LessonState = LessonState.FEEDBACK
+    current_step_index: Optional[int] = None  # authoritative persisted cursor
+    completed: Optional[bool] = None
     private_data: Dict[str, Any] = Field(default_factory=dict)  # never sent to client
 
 
@@ -505,7 +507,11 @@ class LessonRuntime:
                             )
                         ):
                             return None, "submission_conflict"
-                        return InteractionResult.model_validate(existing["result"]).model_copy(update={"private_data": {}}), None
+                        return InteractionResult.model_validate(existing["result"]).model_copy(update={
+                            "private_data": {},
+                            "current_step_index": db_session.current_step_index,
+                            "completed": db_session.completed,
+                        }), None
 
             if db_session.completed:
                 return None, "lesson_completed"
@@ -543,12 +549,14 @@ class LessonRuntime:
 
             step = steps[target_step_index]
             engine_id = _step_value(step, "simulation_engine_id")
-            if out_of_order and not engine_id:
+            if out_of_order and (not engine_id or _step_value(step, "assessment_ref")):
                 return None, "step_not_current"
             step_id = f"{db_session.lesson_id}_step_{target_step_index}"
             is_formative_decision_card = self._is_formative_decision_card(step)
             is_formative_choice = is_formative_decision_card and action == "select_option"
-            is_submission = action in _SCORING_ACTIONS and not is_formative_choice
+            is_submission = (action in _SCORING_ACTIONS or (
+                bool(_step_value(step, "assessment_ref")) and action in {"run_tests", "submit"}
+            )) and not is_formative_choice
             scored_attempts = [
                 s
                 for s in (db_session.submissions or [])
@@ -566,7 +574,15 @@ class LessonRuntime:
                 and ("selected_index" in action_payload or "selected_option_id" in action_payload)
                 and bool(_step_value(step, "options", []))
             )
-            if is_formative_decision_card:
+            if _step_value(step, "assessment_ref"):
+                result = await self._evaluate_released_code_step(
+                    session, lesson, step, action, action_payload, db_session
+                )
+                if result is None:
+                    # Unavailable releases, invalid contracts and infrastructure failures
+                    # are not student mistakes and must not consume retries or progress.
+                    return None, "lesson_grader_unavailable"
+            elif is_formative_decision_card:
                 result = self._evaluate_formative_decision_card(
                     step, action, action_payload, db_session, step_id
                 )
@@ -597,12 +613,15 @@ class LessonRuntime:
             # Check completion using the actual lesson definition
             if not out_of_order and db_session.current_step_index >= len(steps):
                 db_session.completed = True
+                db_session.completed_at = datetime.now(timezone.utc)
                 new_state = LessonState.COMPLETED
             elif out_of_order and new_state == LessonState.TRANSITIONING:
                 new_state = LessonState.PRESENTING
 
             # Return the same authoritative state persisted for this request.
             result.next_state = new_state
+            result.current_step_index = db_session.current_step_index
+            result.completed = db_session.completed
 
             # Store the final authoritative transition for deterministic replay.
             # Record submission (single authoritative path — idempotent)
@@ -621,7 +640,7 @@ class LessonRuntime:
             submissions.append({
                 **submission.model_dump(mode="json"),
                 "action": action,
-                "is_submission": is_submission,
+                "is_submission": is_submission and (not _step_value(step, "assessment_ref") or result.correct is not None),
             })
 
             # Teaching runtime scores are formative, not independent encounters.
@@ -639,6 +658,7 @@ class LessonRuntime:
                 "current_step_index": db_session.current_step_index,
                 "state": new_state.value,
                 "completed": db_session.completed,
+                **({"completed_at": db_session.completed_at} if db_session.completed else {}),
                 "step_results": db_session.step_results,
                 "hints_used": db_session.hints_used,
                 "simulation_states": db_session.simulation_states,
@@ -766,6 +786,73 @@ class LessonRuntime:
 
     # ── Evaluation ───────────────────────────────────────────────
 
+    async def _evaluate_released_code_step(
+        self, session, lesson, step, action, payload, db_session,
+    ) -> Optional[InteractionResult]:
+        """Grade a teaching Build only against a version-pinned released question.
+
+        Independent assessments remain in released_assessment; never consume
+        reserved questions, emit independent evidence, or award mastery here.
+        """
+        from app.services.question_store import get_grading_question
+        from app.services.compiler_contracts import (
+            CompilerContractError, normalize_question_contract,
+            normalize_test_cases, safe_execution_result,
+        )
+        from app.services.code_executor import CodeExecutionEngine
+        from app.services.cognitive_evidence import record_exposure
+
+        params = _step_value(step, "simulation_parameters", {}) or {}
+        ref = _step_value(step, "assessment_ref")
+        version = params.get("assessment_version")
+        language = _step_value(step, "language") or params.get("language")
+        skill = _step_value(lesson, "skill_id") or _step_value(lesson, "canonical_skill")
+        if (_step_value(step, "widget_id") != "code_sandbox"
+                or not isinstance(version, str) or not version.strip()
+                or language not in {"c", "cpp", "python", "java"} or not skill):
+            return None
+        if action not in {"run_tests", "submit"}:
+            return InteractionResult(
+                max_score=0.0, feedback="Submit your code for the reviewed practice check.",
+                next_state=LessonState.ACTING,
+            )
+        code = payload.get("code")
+        if not isinstance(code, str) or not code.strip():
+            return InteractionResult(max_score=0.0, feedback="Enter code before submitting.",
+                                     next_state=LessonState.ACTING)
+        question = await get_grading_question(ref, session=session, version=version, lock=True)
+        if (not question or question.get("format") != "code"
+                or question.get("id") != ref or question.get("version") != version
+                or question.get("assessment_only") is True
+                or "cognitive_protocol" in question or "cognitive_check" in question
+                or question.get("skill_id") != skill
+                or question.get("language") not in (None, language)):
+            return None
+        try:
+            contract = normalize_question_contract(question, language)
+            # The existing formative compiler path supports stdin/stdout only.
+            # Never downgrade a function/class contract into a program contract.
+            if not contract.is_stdio:
+                return None
+            cases = normalize_test_cases(question, contract)
+        except CompilerContractError:
+            return None
+        raw = await CodeExecutionEngine().execute_against_test_cases(
+            code, language, [case.as_executor_case() for case in cases]
+        )
+        if not isinstance(raw, dict):
+            return None
+        verdict = safe_execution_result(raw, contract, cases)
+        if not verdict["grading_valid"] or verdict["execution_state"] != "completed":
+            return None
+        db_session.simulation_states = record_exposure(db_session.simulation_states, question)
+        passed = verdict["all_passed"]
+        return InteractionResult(
+            correct=passed, score=verdict["score"] / 100,
+            feedback=verdict["summary"] + ". Guided practice only; independent proof is separate.",
+            next_state=LessonState.TRANSITIONING if passed else LessonState.FEEDBACK,
+        )
+
     def _is_formative_decision_card(self, step: Any) -> bool:
         data = step if isinstance(step, dict) else step.model_dump()
         options = data.get("options")
@@ -844,6 +931,13 @@ class LessonRuntime:
         """Only explicitly supported teaching actions can advance the lesson."""
         data = step if isinstance(step, dict) else step.model_dump()
         kind = data.get("step_type")
+        if (kind == "visual_lab" and data.get("widget_id") == "code_sandbox"
+                and data.get("scored") is False and not data.get("assessment_ref")):
+            if action in {"continue", "advance", "acknowledge"}:
+                return InteractionResult(max_score=0.0, feedback="Guided practice acknowledged.",
+                                         next_state=LessonState.TRANSITIONING)
+            return InteractionResult(max_score=0.0, feedback="Run code locally, then continue when ready.",
+                                     next_state=LessonState.ACTING)
         if kind == "assessment" and data.get("assessment_ref"):
             return InteractionResult(
                 correct=None,

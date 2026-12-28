@@ -75,7 +75,7 @@ async def test_interact_preserves_domain_action_payload(monkeypatch, action, pay
         assert kwargs["action"] == action
         assert kwargs["action_payload"] == {"submission_id": "domain-action", **payload}
         assert kwargs["requested_step_id"] == "lesson_step_0"
-        return InteractionResult(feedback="recorded"), None
+        return InteractionResult(feedback="recorded", current_step_index=1, completed=False), None
 
     monkeypatch.setattr(lesson_runtime_route.LESSON_RUNTIME, "submit_interaction", submit_interaction)
     response = await lesson_runtime_route.interact(
@@ -84,6 +84,8 @@ async def test_interact_preserves_domain_action_payload(monkeypatch, action, pay
         user={"id": str(uuid4())},
     )
     assert response.feedback == "recorded"
+    assert response.current_step_index == 1
+    assert response.completed is False
 
 def test_canonical_java_package_is_adapted_into_backend_runtime(monkeypatch):
     import app.services.lesson_runtime as runtime
@@ -108,3 +110,18 @@ def test_canonical_java_package_is_adapted_into_backend_runtime(monkeypatch):
     # A formative code lab must not be relabeled as graded evidence.
     assert construct["assessment_ref"] is None
     assert construct["scored"] is False
+
+@pytest.mark.asyncio
+async def test_unavailable_grader_returns_retryable_service_error(monkeypatch):
+    async def unavailable(**kwargs):
+        return None, "lesson_grader_unavailable"
+
+    monkeypatch.setattr(lesson_runtime_route.LESSON_RUNTIME, "submit_interaction", unavailable)
+    with pytest.raises(lesson_runtime_route.HTTPException) as exc:
+        await lesson_runtime_route.interact(
+            session_id=uuid4(),
+            req=lesson_runtime_route.InteractRequest(action="run_tests", code="print(1)"),
+            user={"id": str(uuid4())},
+        )
+    assert exc.value.status_code == 503
+    assert "no attempt or progress" in exc.value.detail

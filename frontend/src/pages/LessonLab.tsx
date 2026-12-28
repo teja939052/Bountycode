@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, Suspense } from "react";
+import { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -39,6 +39,7 @@ type LessonStep = {
   expected_output?: string;
   simulation_engine_id?: string;
   widget_id?: string;
+  scored?: boolean;
   instructional_intent?: string;
   simulation_parameters?: Record<string, unknown>;
   misconception_feedback?: Record<string, string>;
@@ -86,6 +87,8 @@ export default function LessonLab() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [sessionStudentId, setSessionStudentId] = useState<string | null>(null);
   const [simulationView, setSimulationView] = useState<Record<string, unknown> | null>(null);
+  const busyRef = useRef(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -157,6 +160,7 @@ export default function LessonLab() {
             expected_output: s.expected_output,
             simulation_engine_id: s.simulation_engine_id,
             widget_id: s.widget_id,
+            scored: s.scored,
             instructional_intent: s.instructional_intent,
             simulation_parameters: s.simulation_parameters,
             misconception_feedback: s.misconception_feedback,
@@ -225,15 +229,17 @@ export default function LessonLab() {
   // Handle widget action submission
   const handleWidgetAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sessionId || !sessionStudentId) return;
-
+      if (!sessionId || !sessionStudentId || busyRef.current || action === "run_local") return;
+      busyRef.current = true;
+      setSaving(true);
       setStepError("");
       try {
         const result = await api.lessonRuntime.submitInteraction(
           sessionId,
           sessionStudentId,
           action,
-          { ...payload, submission_id: `lab_${Date.now()}` }
+          { ...payload, submission_id: `lab_${crypto.randomUUID()}` },
+          `${slug}_step_${currentStepIndex}`,
         );
 
         setAnswerResult({
@@ -245,37 +251,42 @@ export default function LessonLab() {
           misconception_id: result.misconception_id,
         });
 
-        // Refresh simulation view
-        if (currentStep && currentStep.simulation_engine_id) {
-          try {
+        // The server persists "presenting" after a successful transition.
+        // Use its exact cursor instead of guessing from a state label or timer.
+        const cursor = result.current_step_index;
+        if (result.completed === true || result.next_state === "completed") {
+          setPhase("completed");
+          setSimulationView(null);
+        } else if (typeof cursor === "number" && Number.isInteger(cursor) &&
+            cursor >= 0 && cursor < (lesson?.steps.length || 0) && cursor !== currentStepIndex) {
+          setCurrentStepIndex(cursor);
+          setPhase("learn");
+          setAnswerResult(null);
+          setSimulationView(null);
+          if (lesson?.steps[cursor]?.simulation_engine_id) {
             const view = await api.lessonRuntime.getSimulationView(
-              sessionId,
-              sessionStudentId,
-              `${slug}_step_${currentStepIndex}`
-            );
-            setSimulationView(view.view);
-          } catch {
-            // fail-open
+              sessionId, sessionStudentId, `${slug}_step_${cursor}`
+            ).catch(() => null);
+            if (view?.view) setSimulationView(view.view);
+          }
+        } else {
+          setPhase("feedback");
+          if (currentStep?.simulation_engine_id) {
+            const view = await api.lessonRuntime.getSimulationView(
+              sessionId, sessionStudentId, `${slug}_step_${currentStepIndex}`
+            ).catch(() => null);
+            if (view?.view) setSimulationView(view.view);
           }
         }
-
-        // Handle progression
-        if (result.next_state === "transitioning") {
-          setPhase("feedback");
-          setTimeout(() => {
-            setCurrentStepIndex((i) => i + 1);
-            setPhase("learn");
-            setAnswerResult(null);
-            setSimulationView(null);
-          }, 2000);
-        } else if (result.next_state === "completed") {
-          setPhase("completed");
-        }
+        return result;
       } catch (err: any) {
         setStepError(err?.message || "Action failed");
+      } finally {
+        busyRef.current = false;
+        setSaving(false);
       }
     },
-    [sessionId, sessionStudentId, currentStep?.id, currentStepIndex, slug]
+    [sessionId, sessionStudentId, currentStep, currentStepIndex, slug, lesson]
   );
 
   // Get the widget component for the current step
@@ -288,7 +299,15 @@ export default function LessonLab() {
       Loading widget…
     </div>}>
       <WidgetComponent
+        key={currentStep.id}
         {...(currentStep.simulation_parameters || {})}
+        scored={currentStep.scored}
+        starterCode={currentStep.simulation_parameters?.starter_code ?? currentStep.starter_code}
+        onGrade={currentStep.widget_id === "code_sandbox" ? async (code: string) => {
+          const result = await handleWidgetAction("run_tests", { code });
+          if (!result) throw new Error("Grading unavailable");
+          return result;
+        } : undefined}
         parameters={currentStep.simulation_parameters}
         simulationView={simulationView}
         sessionId={sessionId}
@@ -328,6 +347,7 @@ export default function LessonLab() {
   }
 
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
+  const isFormativeWidget = currentStep?.scored === false && ["code_sandbox", "decision_card"].includes(currentStep.widget_id || "");
   const isTeachingStep = Boolean(currentStep && [
     "explain",
     "discover",
@@ -380,7 +400,7 @@ export default function LessonLab() {
           </Card>
 
           {/* Current step content */}
-          {currentStep && (
+          {currentStep && phase !== "completed" && (
             <div className="mb-8">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-text-primary text-base">{currentStep.title}</h3>
@@ -435,16 +455,16 @@ export default function LessonLab() {
                 </div>
               )}
 
-              {isTeachingStep && phase === "learn" && (
+              {(isTeachingStep || isFormativeWidget) && (
                 <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-elevated px-4 py-3">
                   <p className="text-xs leading-5 text-text-muted">
-                    Read the explanation, then continue to the next notebook step.
+                    {isFormativeWidget ? "Finish exploring, then continue when ready." : "Read the explanation, then continue to the next notebook step."}
                   </p>
                   <Button
                     variant="primary"
                     size="sm"
                     onClick={() => void handleWidgetAction("continue")}
-                    disabled={!sessionId || !sessionStudentId}
+                    disabled={saving || !sessionId || !sessionStudentId}
                     aria-label={isLastStep ? "Finish lesson" : "Continue to next lesson step"}
                   >
                     {isLastStep ? "Finish lesson" : "Continue"}

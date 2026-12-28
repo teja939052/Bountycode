@@ -28,6 +28,7 @@ interface CodeSandboxProps {
   maxAttempts?: number;
   scored?: boolean;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
+  onGrade?: (code: string) => Promise<{ correct: boolean | null; feedback: string }>;
   misconceptionFeedback?: Record<string, string>;
 }
 
@@ -46,6 +47,7 @@ export default function CodeSandbox({
   maxAttempts = 3,
   scored = true,
   onAction,
+  onGrade,
   misconceptionFeedback,
 }: CodeSandboxProps) {
   const [code, setCode] = useState(starterCode);
@@ -58,6 +60,7 @@ export default function CodeSandbox({
   } | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [practiceRunning, setPracticeRunning] = useState(false);
+  const [grading, setGrading] = useState(false);
   const [practiceOutput, setPracticeOutput] = useState("");
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -79,8 +82,7 @@ export default function CodeSandbox({
   }, [skillId, sessionId, sessionStudentId, scored]);
 
   const handleSubmit = useCallback(async () => {
-    if (!scored) return;
-    setAttempts((a) => a + 1);
+    if (!scored || grading) return;
     setSubmitted(true);
 
     const sid = sessionId || sessionIdFromProp;
@@ -91,21 +93,30 @@ export default function CodeSandbox({
       return;
     }
     try {
-      const result = await api.lessonRuntime.submitInteraction(
+      setGrading(true);
+      const result = onGrade ? await onGrade(code) : await api.lessonRuntime.submitInteraction(
         sid, student, "run_tests",
         { submission_id: crypto.randomUUID(), code }
       );
+      if (result.correct === null) {
+        setResult(null);
+        setFeedback(result.feedback || "No verified result was recorded.");
+        return;
+      }
+      setAttempts((a) => a + 1);
       setResult({
         success: result.correct === true, passed: result.correct === true,
         stdout: result.feedback || "", stderr: "", testResults: [],
       });
       setFeedback(result.feedback || "Server returned no verified verdict.");
-      if (result.correct === true) onAction?.("complete", {});
+      if (!onGrade && result.correct === true) onAction?.("complete", {});
     } catch {
       setResult(null);
       setFeedback("Grading unavailable. No successful result was recorded.");
+    } finally {
+      setGrading(false);
     }
-  }, [code, scored, sessionId, sessionStudentId, sessionIdFromProp, localStudentId, onAction]);
+  }, [code, scored, grading, sessionId, sessionStudentId, sessionIdFromProp, localStudentId, onAction, onGrade]);
 
   const handleReset = useCallback(() => {
     setCode(starterCode);
@@ -198,7 +209,7 @@ export default function CodeSandbox({
           }}>
             <Play size={14} /> Run
           </Button>
-          {scored && <Button variant="primary" size="sm" onClick={handleSubmit} disabled={submitted && attempts >= maxAttempts}>
+          {scored && <Button variant="primary" size="sm" onClick={handleSubmit} disabled={grading || (submitted && attempts >= maxAttempts)}>
             {submitted && attempts >= maxAttempts ? "Max attempts reached" : "Submit"}
           </Button>}
           <Button variant="ghost" size="sm" onClick={() => {

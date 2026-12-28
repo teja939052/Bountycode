@@ -175,7 +175,9 @@ describe("LessonLab learning contract", () => {
       score: 0,
       max_score: 0,
       feedback: "Teaching step completed.",
-      next_state: "transitioning",
+      next_state: "presenting",
+      current_step_index: 1,
+      completed: false,
       misconception_id: null,
     });
 
@@ -194,6 +196,9 @@ describe("LessonLab learning contract", () => {
       "student-1",
       "continue",
       expect.objectContaining({ submission_id: expect.stringContaining("lab_") }),
+      "percentages-01_step_0",
     );
+    expect(await screen.findByRole("heading", { name: "Predict the change" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Why this matters" })).not.toBeInTheDocument();
   });
 });

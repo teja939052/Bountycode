@@ -133,6 +133,8 @@ class InteractResponse(BaseModel):
     next_state: str
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
+    current_step_index: Optional[int] = None
+    completed: Optional[bool] = None
 
 
 class ViewResponse(BaseModel):
@@ -190,6 +192,8 @@ async def interact(
     )
 
     if error:
+        if error == "lesson_grader_unavailable":
+            raise HTTPException(503, "Reviewed lesson grader unavailable; no attempt or progress was consumed")
         if error == "lesson_version_changed":
             raise HTTPException(409, "Lesson version changed; reload required")
         if error == "submission_conflict":
@@ -222,6 +226,8 @@ async def interact(
         next_state=result.next_state.value,
         misconception_id=result.misconception_id,
         hint=result.hint,
+        current_step_index=result.current_step_index,
+        completed=result.completed,
     )
 
 

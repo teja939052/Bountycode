@@ -18,6 +18,8 @@ export type LessonRuntimeInteractResponse = {
   next_state: string;
   misconception_id: string | null;
   hint: string | null;
+  current_step_index?: number | null;
+  completed?: boolean | null;
 };
 
 export type LessonRuntimeViewResponse = {
