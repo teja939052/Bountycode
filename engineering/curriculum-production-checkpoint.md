@@ -13,6 +13,7 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 - The canonical coverage ledger now includes module production phases and a deterministic resume cursor. It records evidence without promoting content.
 - The existing Kinetic candidate factory has auditable topic selection and explicit blocked activities for unmatched topics. Its authoring sequence is seven canonical intents; the wider intent registry contains aliases, so it is not used as the activity sequence. Private choice contracts are keyed only when public options match the source options.
 - A browser capability audit inspects engine registration and playback accessibility contracts without claiming an execution trace.
+- The lesson-session start route distinguishes an owned session pinned to older content (HTTP 409) from an unavailable lesson (HTTP 404). The learner page surfaces the preserved-progress conflict while leaving the lesson readable; it does not silently discard the session or grant completion.
 
 ## Next module sequence
 
@@ -27,7 +28,10 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 - `npx vitest run src/components/learning/production/capabilityAudit.test.tsx src/components/learning/foundation-labs/variables.test.ts`: 7 passed.
 - `npm run check:ts`: passed after merging the latest remote lesson work.
 - `python -m pytest -q backend/tests/test_student_lesson_payloads.py backend/tests/test_lesson_runtime_route_contract.py --maxfail=1`: 17 passed after adding the variables Feel activity.
-- PostgreSQL integration needs an isolated test database. The Java preview URL was inaccessible through the available web reader; inspect it in a browser before claiming visual parity.
+- `python -m pytest -q backend/tests/test_lesson_runtime_route_contract.py backend/tests/test_student_lesson_payloads.py --maxfail=1`: 18 passed for the version-conflict route change.
+- `npx vitest run src/pages/LessonLab.test.tsx`: 4 passed, including a learner-visible preserved-progress conflict.
+- `npm run check:ts`: still running at this checkpoint edit.
+- PostgreSQL integration needs an isolated test database. The Java preview was inspected in a browser: its variables page has a manipulable marks value and a "Try text instead" action that exposes a type error and repair action. Mobile behavior and visual parity with BountyCode remain unverified.
 - No human content approval, public publication, main merge, or production deployment is implied by this checkpoint.
 
 ## Resume

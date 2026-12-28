@@ -5,6 +5,7 @@ from uuid import uuid4
 import pytest
 
 import app.routes.lesson_runtime as lesson_runtime_route
+from app.services.lesson_runtime import LessonSessionVersionChanged
 
 
 @pytest.mark.asyncio
@@ -35,6 +36,21 @@ async def test_start_session_returns_persisted_resume_cursor(monkeypatch):
     assert response.current_step_index == 3
     assert response.state == "presenting"
     assert response.completed is False
+
+
+@pytest.mark.asyncio
+async def test_start_session_reports_version_conflict_without_claiming_missing_lesson(monkeypatch):
+    async def changed_version(*, student_id, lesson_id):
+        raise LessonSessionVersionChanged("Lesson version changed; session migration required")
+
+    monkeypatch.setattr(lesson_runtime_route.LESSON_RUNTIME, "start_session", changed_version)
+    with pytest.raises(lesson_runtime_route.HTTPException) as exc:
+        await lesson_runtime_route.start_session(
+            lesson_runtime_route.StartSessionRequest(lesson_id="coding.variables.intro.01"),
+            user={"id": str(uuid4())},
+        )
+    assert exc.value.status_code == 409
+    assert "no progress was discarded" in exc.value.detail
 
 
 @pytest.mark.asyncio

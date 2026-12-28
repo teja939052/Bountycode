@@ -273,6 +273,10 @@ def _runtime_version(lesson, fallback="1.0.0"):
     return str(raw.get("content_version") or raw.get("version") or fallback)
 
 
+class LessonSessionVersionChanged(ValueError):
+    """An owned, unfinished session needs an explicit content migration."""
+
+
 @lru_cache(maxsize=512)
 def _canonical_package_lesson(lesson_id: str) -> Optional[Dict[str, Any]]:
     """Adapt a validated canonical LessonPackage for the existing server runtime.
@@ -331,7 +335,7 @@ class LessonRuntime:
             )
             if existing:
                 if existing.content_version != version:
-                    raise ValueError("Lesson version changed; session migration required")
+                    raise LessonSessionVersionChanged("Lesson version changed; session migration required")
                 return {
                     "session_id": str(existing.id),
                     "lesson_id": existing.lesson_id,

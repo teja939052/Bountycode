@@ -92,6 +92,7 @@ export default function LessonLab() {
     const init = async () => {
       setLoading(true);
       setSimulationView(null);
+      setStepError("");
       try {
         // Load lesson content - try the vertical slice API first
         let lessonData: any = null;
@@ -203,8 +204,10 @@ export default function LessonLab() {
             if (started.completed || started.state === "completed") {
               setPhase("completed");
             }
-          } catch {
-            // fail-open - lesson can still run without backend session
+          } catch (error: any) {
+            // Keep the lesson readable, but show why durable progression is blocked.
+            // In particular, a version conflict must not look like a missing lesson.
+            if (!cancelled) setStepError(error?.message || "Your lesson session could not be started. Progress is not being saved.");
           }
         }
       } catch {
@@ -427,7 +430,7 @@ export default function LessonLab() {
               )}
 
               {stepError && (
-                <div className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
+                <div role="alert" className="mb-4 p-3 rounded-lg bg-rose-500/10 border border-rose-400/20">
                   <span className="text-xs text-rose-600">{stepError}</span>
                 </div>
               )}

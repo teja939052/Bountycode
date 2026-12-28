@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 from uuid import UUID
 
 from app.middleware.auth import get_current_user
-from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
+from app.services.lesson_runtime import LESSON_RUNTIME, LessonState, LessonSessionVersionChanged
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
@@ -152,6 +152,8 @@ async def start_session(
         raise HTTPException(401, "Unauthenticated")
     try:
         session = await LESSON_RUNTIME.start_session(student_id=student_id, lesson_id=req.lesson_id)
+    except LessonSessionVersionChanged:
+        raise HTTPException(409, "Existing lesson progress needs content migration; no progress was discarded")
     except ValueError:
         raise HTTPException(404, "Lesson not available")
     return StartSessionResponse(

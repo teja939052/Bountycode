@@ -143,6 +143,15 @@ describe("LessonLab learning contract", () => {
     });
   });
 
+  it("shows a preserved-progress version conflict to the learner", async () => {
+    mocks.api.lessonRuntime.startSession.mockRejectedValue(
+      new Error("Existing lesson progress needs content migration; no progress was discarded"),
+    );
+    renderLesson();
+    expect(await screen.findByRole("alert")).toHaveTextContent("no progress was discarded");
+    expect(screen.getByRole("heading", { name: "Predict the change" })).toBeInTheDocument();
+  });
+
   it("advances an explanatory notebook step through the canonical runtime", async () => {
     const user = userEvent.setup();
     const notebookLesson = {
