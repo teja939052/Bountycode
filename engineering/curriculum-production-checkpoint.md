@@ -37,3 +37,9 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 ## Resume
 
 Run `git status --short`, inspect latest remote HEAD, and read `docs/BOUNTYCODE_VISION_LOCK.md` and `docs/PRD_SERVICE_BASED_V1.md`. Then run the focused package, candidate factory, and student route tests. Continue the in-progress module before generating more candidates.
+
+## Latest continuation: variables discovery trace
+
+- Commit a6febd3f627bfaedd45ec05dc30e8df270a595d3 aligns the Discover trace with the Feel question by copying score into saved before changing score. The lesson content version was increased; existing sessions must retain their progress and remain subject to the version-conflict handling until a tested migration is available.
+- The assessment reference remains unresolved, no fresh independent retest is approved, and the PostgreSQL/browser student journey remains unverified. No additional module is counted complete.
+- GitHub connector file access works. A local clone attempt failed with a TLS certificate-chain error; do not disable certificate verification. Use a trusted CA configuration or a verified existing checkout to execute integration tests.
