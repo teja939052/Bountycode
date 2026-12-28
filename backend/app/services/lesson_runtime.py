@@ -260,7 +260,9 @@ def _available_runtime_lesson(lesson_id: str):
             return package_to_lesson_definition(candidate)
     lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
     if lesson is None:
-        return None
+        lesson = _canonical_package_lesson(lesson_id)
+        if lesson is None:
+            return None
     raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
     return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
 
@@ -268,6 +270,33 @@ def _available_runtime_lesson(lesson_id: str):
 def _runtime_version(lesson, fallback="1.0.0"):
     raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
     return str(raw.get("content_version") or raw.get("version") or fallback)
+
+
+@__import__("functools").lru_cache(maxsize=512)
+def _canonical_package_lesson(lesson_id: str) -> Optional[Dict[str, Any]]:
+    """Adapt a validated canonical LessonPackage for the existing server runtime.
+
+    Keep the package source authoritative and preserve private assessment refs
+    only on the server-side step definition. The public content route still
+    returns its own redacted projection.
+    """
+    if not isinstance(lesson_id, str) or not lesson_id or "/" in lesson_id or "\\" in lesson_id:
+        return None
+    from pathlib import Path
+    from app.content.lesson_package import LessonPackage, package_to_lesson_definition
+
+    package_dir = Path(__file__).resolve().parent.parent / "content" / "lesson_packages"
+    path = (package_dir / f"{lesson_id}.json").resolve()
+    if path.parent != package_dir.resolve():
+        return None
+    try:
+        package = LessonPackage.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+    if package.lesson_id != lesson_id:
+        return None
+    return package_to_lesson_definition(package)
+
 
 class LessonRuntime:
     """Manages lesson sessions with server-authoritative evaluation.
@@ -730,6 +759,14 @@ class LessonRuntime:
         """Only explicitly supported teaching actions can advance the lesson."""
         data = step if isinstance(step, dict) else step.model_dump()
         kind = data.get("step_type")
+        if kind == "assessment" and data.get("assessment_ref"):
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=0.0,
+                feedback="This assessment is not connected to an approved server-side grader yet.",
+                next_state=LessonState.ERROR,
+            )
         if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer"}:
             if action not in {"submit_answer", "select_option", "predict_variable", "check_answer"}:
                 return InteractionResult(feedback="Submit an answer first.", next_state=LessonState.ACTING)
