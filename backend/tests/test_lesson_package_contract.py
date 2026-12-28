@@ -175,6 +175,13 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
         "java.references.dispatch.vertical.01",
         "java.polymorphism.dispatch.01",
     )
+    required_engines = {
+        "java.types_objects.01": {"java_reference_v1"},
+        "java.arrays.02": {"array_algorithm_v1", "programming_state_v1"},
+        "java.methods.01": {"programming_state_v1"},
+        "java.references.dispatch.vertical.01": {"java_reference_v1", "java_dispatch_v1"},
+        "java.polymorphism.dispatch.01": {"java_reference_v1", "java_dispatch_v1"},
+    }
     for lesson_id in lesson_ids:
         raw = json.loads((package_dir / f"{lesson_id}.json").read_text(encoding="utf-8"))
         package = LessonPackage.model_validate(raw)
@@ -182,6 +189,10 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
         missing = [beat["label"] for beat in coverage if not beat["covered"]]
         assert not missing, f"{lesson_id} is missing notebook beats: {missing}"
         assert all(beat["interactive"] for beat in coverage)
+        registered = {activity.simulation_engine_id for activity in package.activities}
+        assert required_engines[lesson_id] <= registered, (
+            f"{lesson_id} is missing its concept-specific engine binding"
+        )
 
 
 def test_all_registry_values_are_non_empty():
