@@ -247,6 +247,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     RouteEntry("app.routes.question_execution_trace", "router", "/api/v1/questions", ["question-execution-trace"], True),
     RouteEntry("app.routes.questions_solve", "router", "/api/v1/questions", ["question-solve"], True),
     RouteEntry("app.routes.question_intelligence", "router", "/api/v1/question-intelligence", ["question-intelligence"], True),
+    RouteEntry("app.routes.question_learning_flow", "router", "/api/v1/question-learning", ["question-learning"], True),
     RouteEntry("app.routes.question_visualization", "router", "/api/v1/question-visualization", ["question-visualization"], True),
 
     # Quiz
