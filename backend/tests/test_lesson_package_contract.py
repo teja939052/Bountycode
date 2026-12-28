@@ -143,8 +143,8 @@ def test_package_to_lesson_definition_shape():
     assert ld["lesson_beats"][0]["covered"] is False
     assert ld["lesson_beats"][1]["activity_ids"] == ["explore"]
     assert ld["lesson_beats"][2]["activity_ids"] == ["predict"]
-    # Scored activity is an assessment; unscored is interactive.
-    assert ld["steps"][0]["step_type"] == "interactive"
+    # Scored activity is an assessment; formative widgets mount as visual labs.
+    assert ld["steps"][0]["step_type"] == "visual_lab"
     assert ld["steps"][1]["step_type"] == "assessment"
     # No answer leaks into the adapted lesson definition.
     for step in ld["steps"]:
@@ -207,6 +207,10 @@ def test_java_preview_packages_cover_all_seven_notebook_beats():
         build = next(activity for activity in package.activities if activity.intent == "construct")
         repair = next(activity for activity in package.activities if activity.intent == "debug")
         assert build.widget_id == "code_sandbox" and build.parameters.get("starter_code")
+        adapted = package_to_lesson_definition(package)
+        assert adapted["skill_id"] == package.skill_id
+        assert all(step["language"] == "java" for step in adapted["steps"])
+        assert all(step["step_type"] == "visual_lab" for step in adapted["steps"] if not step["scored"])
         assert repair.parameters.get("repair_prompt")
         assert build.parameters.get("repair_link") == f"{lesson_id}.debug"
         assert repair.parameters.get("repair_link") == f"{lesson_id}.construct"
