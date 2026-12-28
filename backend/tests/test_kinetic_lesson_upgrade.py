@@ -86,8 +86,9 @@ def test_dns_and_specialized_lessons_get_real_scenarios():
     assert discover["parameters"]["records"][0]["ttl_seconds"] > 0
 
     specialized = next(package for package in packages if package["personalization_metadata"]["topic_key"] == "c_pointer_memory")
-    assert specialized["activities"][0]["simulation_engine_id"] == "c_memory_v1"
-    assert specialized["activities"][0]["parameters"]["initial_values"]
+    pointer_discover = next(activity for activity in specialized["activities"] if activity["intent"] == "discover")
+    assert pointer_discover["simulation_engine_id"] == "c_memory_v1"
+    assert pointer_discover["parameters"]["initial_values"]
     ref = next(activity["assessment_ref"] for activity in specialized["activities"] if activity["intent"] == "predict")
     assert contracts[ref]["status"] == "UNVERIFIED"
     assert "answer_key" in contracts[ref]

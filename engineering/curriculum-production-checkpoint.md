@@ -23,9 +23,9 @@ Branch: `integration/bountycode-p0e`. Update the exact HEAD and remote state aft
 ## Verification and blockers
 
 - `python -m pytest -q backend/tests/test_curriculum_coverage_ledger.py backend/tests/test_curriculum_production_cursor.py`: 6 passed in this session.
-- `python -m pytest -q backend/tests/test_kinetic_lesson_upgrade.py backend/tests/test_kinetic_candidate_factory_audit.py --maxfail=1`: 12 passed.
+- `python -m pytest -q backend/tests/test_kinetic_lesson_upgrade.py backend/tests/test_kinetic_candidate_factory_audit.py backend/tests/test_curriculum_production_cursor.py --maxfail=1`: 16 passed after reconciling the latest remote lesson work.
 - `npx vitest run src/components/learning/production/capabilityAudit.test.tsx src/components/learning/foundation-labs/variables.test.ts`: 7 passed.
-- `npm run check:ts`: passed after repairing the Java memory widget reference name, lesson widget typing, assessment availability narrowing, and visual lesson step type.
+- `npm run check:ts`: passed after merging the latest remote lesson work.
 - PostgreSQL integration needs an isolated test database. The Java preview URL was inaccessible through the available web reader; inspect it in a browser before claiming visual parity.
 - No human content approval, public publication, main merge, or production deployment is implied by this checkpoint.
 
