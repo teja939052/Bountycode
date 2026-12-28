@@ -404,9 +404,10 @@ export default function LessonPlayer() {
     setStepError("");
     const activeStep = lesson.steps[currentStep];
     // A trace navigation action is not a completed prediction.
-    if (action !== "reset" && action !== "run_local" && activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
+    if (action !== "reset" && activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
     if (action === "run_local") return; // Browser preview is local evidence only, never a server submission.
-    if (!runtimeSession || !activeStep?.simulation_engine_id) return;
+    const formativeDecision = activeStep?.widget_id === "decision_card" && activeStep.scored === false;
+    if (!runtimeSession || (!activeStep?.simulation_engine_id && !(formativeDecision && action === "select_option"))) return;
     try {
       const result = await api.lessonRuntime.submitInteraction(
         runtimeSession.session_id,
@@ -666,6 +667,20 @@ export default function LessonPlayer() {
     setSaving(true);
     setStepError("");
     try {
+      if (step.widget_id === "decision_card" && step.scored === false) {
+        if (!runtimeSession) throw new Error("The formative choice could not be saved. Reconnect before continuing.");
+        const decision = await api.lessonRuntime.submitInteraction(
+          runtimeSession.session_id,
+          runtimeSession.student_id,
+          "continue",
+          { submission_id: `continue_${lessonSlug}_${currentStep}_${Date.now()}` },
+          `${lessonSlug}_step_${currentStep}`,
+        );
+        if (!isCurrentRequest()) return;
+        if (decision.next_state !== "transitioning") {
+          throw new Error(decision.feedback || "Choose an option first, then Continue.");
+        }
+      }
       const checkpoint = await api.lessons.checkpoint({
         lesson_id: lessonSlug,
         step_id: step.step_id ?? String(currentStep),
@@ -1200,6 +1215,10 @@ export default function LessonPlayer() {
                   description={step.simulation_parameters?.description ?? step.content}
                   language={String(step.language ?? step.simulation_parameters?.language ?? lesson.language ?? (lessonSlug.toLowerCase().startsWith("java.") ? "java" : "python")).toLowerCase()}
                   scored={step.scored !== false}
+                  formativeOnly={step.widget_id === "decision_card" && step.scored === false}
+                  question={String(step.simulation_parameters?.question ?? step.question ?? step.title)}
+                  correctIndex={typeof step.simulation_parameters?.correct_index === "number" ? step.simulation_parameters.correct_index : undefined}
+                  explanation={String(step.simulation_parameters?.explanation ?? step.explanation ?? "")}
                   simulationView={simulationView}
                   stack={simulationView?.stack}
                   heap={simulationView?.heap}
