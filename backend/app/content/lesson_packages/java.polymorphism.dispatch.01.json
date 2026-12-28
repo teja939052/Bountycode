@@ -165,20 +165,25 @@
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
+      "scored": false,
       "objective": "Build a small Animal hierarchy and demonstrate dynamic dispatch through a superclass reference.",
-      "parameters": {},
+      "parameters": {
+        "starter_code": "class Animal { String speak() { return \"animal\"; } }\nclass Dog extends Animal {\n  @Override String speak() { return \"woof\"; }\n}\npublic class Main {\n  public static void main(String[] args) {\n    Animal pet = new Dog();\n    System.out.println(pet.speak());\n  }\n}",
+        "task": "Compile and run the example. Change only the runtime object to Cat, add a Cat override, and predict the output before each run.",
+        "repair_link": "java.polymorphism.dispatch.01.debug"
+      },
       "allowed_actions": [
         "write_code",
         "run_tests",
-        "submit"
+        "reset"
       ],
-      "assessment_ref": "java.polymorphism.dispatch.01.construct.v2",
+      "assessment_ref": null,
       "hints": [
-        "Override the same instance method in each subclass, then store different objects in an Animal reference."
+        "The declared type controls which methods are callable at the source line.",
+        "For an overridden instance method, the runtime object's class supplies the implementation."
       ],
       "misconception_ids": [
-        "java.overloading_vs_overriding"
+        "java.dispatch.static_vs_runtime_type"
       ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
