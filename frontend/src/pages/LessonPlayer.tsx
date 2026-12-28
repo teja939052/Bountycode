@@ -49,6 +49,7 @@ import { WIDGET_REGISTRY } from "../components/widgets/widgetRegistry";
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const JavaDispatchLab = lazy(() => import("../components/widgets/JavaDispatchLab"));
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
@@ -197,8 +198,8 @@ type StepRequestGuard = () => boolean;
 
 function hasRegisteredVisualWidget(step: Step | undefined): boolean {
   return Boolean(
-    step?.widget_id
-      && WIDGET_REGISTRY[step.widget_id]?.component,
+    step?.simulation_engine_id === "java_dispatch_v1" || (step?.widget_id
+      && WIDGET_REGISTRY[step.widget_id]?.component),
   );
 }
 
@@ -965,7 +966,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const StepWidget = hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null;
+  const StepWidget = step.simulation_engine_id === "java_dispatch_v1" ? JavaDispatchLab : hasRegisteredVisualWidget(step) ? WIDGET_REGISTRY[step.widget_id!]?.component : null;
   const visualNeedsInteraction = hasRegisteredVisualWidget(step);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
@@ -1158,6 +1159,7 @@ export default function LessonPlayer() {
       <NotebookWorkspace
         enabled={notebookEnabled}
         title={step.title}
+        topicId={[lessonSlug, lesson.title, lesson.skill_id].filter(Boolean).join(" ")}
         beatIndex={beatRoute?.current ?? currentStep}
         concept={(step.content || step.question || step.title).trim()}
         progress={progress}
@@ -1203,7 +1205,7 @@ export default function LessonPlayer() {
           )}
 
           {StepWidget && (
-            <section className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3" aria-label="Interactive lesson visual">
+            <section className="mb-4 rounded-2xl border border-[var(--nb-border,#bde6dc)] bg-[var(--nb-surface,#f4fdfa)] p-3" aria-label="Interactive lesson visual">
               <Suspense fallback={<p role="status" className="p-4 text-sm text-text-secondary">Opening interactive visual…</p>}>
                 <StepWidget
                   {...(step.simulation_parameters || {})}
