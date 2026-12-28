@@ -323,6 +323,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
   const [visualPlaying, setVisualPlaying] = useState(false);
   const [visualInterval, setVisualInterval] = useState(800);
+  const [studioTheme, setStudioTheme] = useState<"ink" | "paper">("ink");
   const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
   const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
   const [runtimeTraceError, setRuntimeTraceError] = useState("");
@@ -1223,7 +1224,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
           </section>
         )}
-        <div className={`bf-split ${visualOpen ? "" : "bf-split-closed"}`}>
+        <div className={`bf-split ${visualOpen ? "" : "bf-split-closed"}`} data-studio-theme={studioTheme}>
         <section
           ref={workspaceRef}
           className={`bf-editor-pane overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-[0_24px_70px_rgba(30,79,54,0.12)] ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
@@ -1279,6 +1280,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               >
                 <Keyboard size={16} />
               </button>
+              <button type="button" onClick={() => setStudioTheme((theme) => theme === "ink" ? "paper" : "ink")} aria-label="Change editor background" className="rounded-lg border border-[#64748b] px-2 py-1 text-xs font-bold">{studioTheme === "ink" ? "Paper" : "Ink"}</button>
               <button
                 onClick={() => setFullscreen((v) => !v)}
                 className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]"
@@ -1288,9 +1290,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               </button>
             </div>
           </div>
-          <div
-            className={`bf-editor-stack grid min-h-[560px] ${fullscreen ? "flex-1" : ""}`}
-          >
+          <div className={`bf-editor-stack grid min-h-[560px] ${fullscreen ? "flex-1" : ""}`}>
             <div className="min-h-[420px] border-b border-[#e3ece5] bg-[#fbfdfb] lg:border-b-0 lg:border-r">
               {plainEditor ? (
                 <textarea
@@ -1327,7 +1327,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                     <Editor
                       height={fullscreen ? "100%" : "560px"}
                       language={language === "cpp" ? "cpp" : language}
-                      theme="vs-dark"
+                      theme={studioTheme === "paper" ? "vs" : "vs-dark"}
                       value={code}
                       onChange={(value) => updateCode(value ?? "")}
                       onMount={setEditor}
@@ -1345,15 +1345,40 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                 </EditorBoundary>
               )}
             </div>
-            <aside className="flex flex-col bg-white">
+          </div>
+        </section>
+        {visualOpen && (
+          <section className="bf-visual-pane mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm" aria-label="BountyForge visual lens">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-5 py-4">
+              <div><p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1f7a5c]"><Sparkles size={14} /> BountyForge</p><h2 className="mt-1 text-xl font-black">Understand what this draft is doing</h2></div>
+              <div className="flex items-center gap-2"><span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span><button type="button" onClick={() => setVisualOpen(false)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button></div>
+            </div>
+            <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.</div>
+            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; Full runs can expose bounded terminal evidence for C, C++, Python and Java. Variable and source-line tracing remains engine-specific.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
+            {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
+            {!visualizing && visualTrace && activeVisualFrame && (
+              <div className="bf-visual-content grid gap-5 p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Execution lens · {visualTrace.frames.length} bounded frames</p><h3 className="mt-1 text-lg font-black">{activeVisualFrame.title}</h3></div><span className={`rounded-full px-3 py-1 text-[11px] font-bold ${activeVisualFrame.kind === "error" ? "bg-[#fff0ed] text-[#a33a2b]" : "bg-[#e7f4ea] text-[#1f7a5c]"}`}>{activeVisualFrame.kind}</span></div>
+                  <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
+                  <div className="bf-event-strip" aria-label="Execution event"><div><span>LINE</span><strong>{activeVisualFrame.line ?? "—"}</strong></div><div><span>OPERATION</span><strong>{activeVisualFrame.event?.label ?? activeVisualFrame.title}</strong></div><div><span>STATE</span><strong>{Object.keys(activeVisualFrame.variables).length ? `${Object.keys(activeVisualFrame.variables).length} values tracked` : "No state emitted"}</strong></div></div>
+                  <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls"><button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2" aria-label="Previous visual frame"><ChevronLeft size={15} /></button><button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"}</button><button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.min(visualTrace.frames.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2" aria-label="Next visual frame"><ChevronRight size={15} /></button><span className="text-xs">Frame {visualFrameIndex + 1} / {visualTrace.frames.length}</span></div>
+                  <div className="bf-timeline"><input aria-label="Visual replay position" type="range" min={0} max={Math.max(0, visualTrace.frames.length - 1)} value={visualFrameIndex} onChange={e => {setVisualPlaying(false); setVisualFrameIndex(Number(e.target.value));}} /><label>Speed <select aria-label="Visual replay speed" value={visualInterval} onChange={e => setVisualInterval(Number(e.target.value))}><option value={1600}>0.5×</option><option value={800}>1×</option><option value={400}>2×</option></select></label></div>
+                  <div className="mt-5 flex flex-wrap gap-2" aria-label="Visual replay frames">{visualTrace.frames.map((item, index) => <button key={item.id} type="button" onClick={() => setVisualFrameIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${index === visualFrameIndex ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df]"}`}>{index + 1}. {item.title}</button>)}</div>
+                </div>
+                <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4"><p className="text-xs font-black uppercase tracking-[0.18em]">Memory landscape</p>{activeVisualFrame.array ? <div className="bf-memory mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={index} data-active={activeVisualFrame.array?.activeIndex === index} className="min-w-14 rounded-xl border p-2 text-center"><div className="font-mono text-xs">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 text-sm">No memory structure is supported by this lens yet.</p>}{Object.entries(activeVisualFrame.variables).length > 0 && <div className="mt-4 grid gap-2 sm:grid-cols-2">{Object.entries(activeVisualFrame.variables).map(([name,value]) => <div key={name} className="rounded-lg border border-[#456181] bg-[#253957] px-3 py-2 font-mono text-xs"><span className="text-[#9fb2d0]">{name}</span><strong className="ml-2 text-[#ffbf47]">{value}</strong></div>)}</div>}<details className="mt-5 border-t border-[#304866] pt-4"><summary className="cursor-pointer text-xs font-bold text-[#8fc8ff]">AST, error chain and deeper learning tools</summary><div className="mt-3 space-y-3">{visualTrace.diagnostics.length > 0 && <p className="text-sm">{visualTrace.diagnostics.join(" ")}</p>}{visualTrace.suggestion && <button type="button" onClick={() => updateCode(visualTrace.suggestion!.code)} className="rounded-lg bg-[#386bff] px-3 py-2 text-xs font-bold text-white">Apply: {visualTrace.suggestion.title}</button>}<div className="flex flex-wrap gap-2">{visualTrace.syntaxNodes.map(node => <button key={node.id} type="button" onClick={() => {const next=visualTrace.frames.findIndex(frame => frame.line === node.line); if(next>=0) setVisualFrameIndex(next);}} className="rounded-lg border border-[#456181] px-2 py-1 text-xs text-[#e8f0ff]">{node.kind} · L{node.line}</button>)}</div>{visualTrace.causalChain.map(cause => <p key={cause.id} className="text-xs">{cause.title}: {cause.detail}</p>)}<p className="text-xs">{visualTrace.evidence} · draft {visualTrace.codeHash}</p><Suspense fallback={<div role="status">Preparing visual layers…</div>}><ParallelUniverse trace={visualTrace} /><LearningBridge trace={visualTrace} authenticated={hasServerCompilerSession()} />{runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}<AlgorithmArena source={code} trace={visualTrace} runtimeTrace={runtimeVisualTrace} /></Suspense></div></details></div>
+              </div>
+            )}
+          </section>
+        )}
+        <aside className="bf-console flex flex-col bg-white" aria-label="Input and output chamber">
               <div className="border-b border-[#e3ece5] p-4">
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="compiler-stdin"
                     className="flex items-center gap-2 text-sm font-bold"
                   >
-                    <Terminal size={16} className="text-[#1f7a5c]" /> Standard
-                    input
+                    <Terminal size={16} className="text-[#1f7a5c]" /> Test input
                   </label>
                   <button
                     onClick={() => setStdin("")}
@@ -1366,7 +1391,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   id="compiler-stdin"
                   value={stdin}
                   onChange={(e) => setStdin(e.target.value)}
-                  placeholder="Input sent to your program…"
+                  placeholder="Enter a test case as standard input…"
                   className="mt-3 min-h-24 w-full resize-y rounded-xl border border-[#dbe9df] bg-[#fbfdfb] p-3 font-mono text-sm outline-none focus:border-[#1f7a5c]"
                 />
               </div>
@@ -1446,87 +1471,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   <RotateCcw size={16} />
                 </button>
               </div>
-            </aside>
-          </div>
-        </section>
-        {visualOpen && (
-          <section
-            className="bf-visual-pane mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm"
-            aria-label="BountyForge visual lens"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-5 py-4">
-              <div>
-                <p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-[#1f7a5c]"><Sparkles size={14} /> BountyForge</p>
-                <h2 className="mt-1 text-xl font-black">Understand what this draft is doing</h2>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span>
-                <button type="button" onClick={() => setVisualOpen(false)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button>
-              </div>
-            </div>
-            <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">
-              Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.
-            </div>
-            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3">
-              <button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button>
-              <span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; Full runs can expose bounded terminal evidence for C, C++, Python and Java. Variable and source-line tracing remains engine-specific.</span>
-              {runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}
-            </div>
-            {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
-            {!visualizing && visualTrace && activeVisualFrame && (
-              <div className="bf-visual-content grid gap-5 p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Execution lens · {visualTrace.frames.length} bounded frames</p>
-                      <h3 className="mt-1 text-lg font-black">{activeVisualFrame.title}</h3>
-                    </div>
-                    <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${activeVisualFrame.kind === "error" ? "bg-[#fff0ed] text-[#a33a2b]" : "bg-[#e7f4ea] text-[#1f7a5c]"}`}>{activeVisualFrame.kind}</span>
-                  </div>
-                  <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
-                  <div className="bf-event-strip" aria-label="Execution event">
-                    <div><span>LINE</span><strong>{activeVisualFrame.line ?? "—"}</strong></div>
-                    <div><span>OPERATION</span><strong>{activeVisualFrame.event?.label ?? activeVisualFrame.title}</strong></div>
-                    <div><span>STATE</span><strong>{Object.keys(activeVisualFrame.variables).length ? `${Object.keys(activeVisualFrame.variables).length} value${Object.keys(activeVisualFrame.variables).length === 1 ? "" : "s"} tracked` : "No state emitted"}</strong></div>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls">
-                    <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Previous visual frame"><ChevronLeft size={15} /></button>
-                    <button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"}</button>
-                    <button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.min(visualTrace.frames.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2 text-[#526158] hover:border-[#1f7a5c]" aria-label="Next visual frame"><ChevronRight size={15} /></button>
-                    <span className="text-xs text-[#718077]">Frame {visualFrameIndex + 1} / {visualTrace.frames.length}</span>
-                  </div>
-                  <div className="bf-timeline">
-                    <input aria-label="Visual replay position" type="range" min={0} max={Math.max(0, visualTrace.frames.length - 1)} value={visualFrameIndex} onChange={e => {setVisualPlaying(false); setVisualFrameIndex(Number(e.target.value));}} />
-                    <label>Speed <select aria-label="Visual replay speed" value={visualInterval} onChange={e => setVisualInterval(Number(e.target.value))}><option value={1600}>0.5×</option><option value={800}>1×</option><option value={400}>2×</option></select></label>
-                  </div>
-                  {activeVisualFrame.line && <p className="mt-2 font-mono text-xs text-[#718077]">Source line {activeVisualFrame.line}</p>}
-                  {visualTrace.diagnostics.length > 0 && <div className="mt-4 rounded-2xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-sm text-[#8a5a22]"><strong>Why this matters:</strong> {visualTrace.diagnostics.join(" ")}</div>}
-                  {visualTrace.suggestion && <div className="mt-4 rounded-2xl border border-[#cfe2d4] bg-[#f7faf7] p-3"><p className="text-sm font-bold">{visualTrace.suggestion.title}</p><p className="mt-1 text-xs leading-5 text-[#526158]">{visualTrace.suggestion.detail} Applying it changes only your local draft.</p><button type="button" onClick={() => { updateCode(visualTrace.suggestion!.code); setVisualFrameIndex(0); }} className="mt-3 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#185d46]">Apply correction and replay</button></div>}
-                  <div className="mt-5 flex flex-wrap gap-2" aria-label="Visual replay frames">
-                    {visualTrace.frames.map((item, index) => <button key={item.id} type="button" onClick={() => setVisualFrameIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${index === visualFrameIndex ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df] text-[#526158] hover:border-[#1f7a5c]"}`}>{index + 1}. {item.title}</button>)}
-                  </div>
-                  <div className="mt-5 rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
-                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">AST Explorer · source map</p>
-                    <p className="mt-1 text-xs text-[#718077]">A bounded syntax map, not a claim of full language parsing.</p>
-                    <div className="mt-3 flex flex-wrap gap-2">{visualTrace.syntaxNodes.map((node) => <button key={node.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === node.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="rounded-lg border border-[#dbe9df] bg-white px-2.5 py-1.5 text-left text-xs hover:border-[#1f7a5c]"><span className="font-bold text-[#1f7a5c]">{node.kind}</span><span className="ml-1 text-[#526158]">L{node.line}</span><span className="ml-1 text-[#718077]">{node.label}</span></button>)}</div>
-                  </div>
-                </div>
-                <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4">
-                  <p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Memory landscape</p>
-                  {activeVisualFrame.array ? <div className="bf-memory mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={index} data-active={activeVisualFrame.array?.activeIndex === index} className={`min-w-14 rounded-xl border p-2 text-center ${activeVisualFrame.array?.activeIndex === index ? "border-[#d6a553] bg-[#fff8e8]" : "border-[#dbe9df] bg-white"}`}><div className="font-mono text-xs text-[#718077]">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 rounded-xl border border-dashed border-[#dbe9df] p-5 text-sm text-[#718077]">No memory structure is supported by this lens yet.</p>}
-                  {visualTrace.causalChain.length > 0 && <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-black uppercase tracking-[0.18em] text-[#718077]">Causal error chain</p><div className="mt-3 space-y-3">{visualTrace.causalChain.map((cause, index) => <button key={cause.id} type="button" onClick={() => { const frameIndex = visualTrace.frames.findIndex((item) => item.line === cause.line); if (frameIndex >= 0) setVisualFrameIndex(frameIndex); }} className="block w-full rounded-xl border border-[#f1d5a4] bg-[#fffaf0] p-3 text-left"><span className="text-[11px] font-black text-[#8a5a22]">{index + 1}. {cause.title}</span><span className="mt-1 block text-xs leading-5 text-[#526158]">{cause.detail}</span>{cause.line && <span className="mt-1 block font-mono text-[10px] text-[#718077]">Source line {cause.line} · {cause.evidence}</span>}</button>)}</div></div>}
-                  <div className="mt-5 border-t border-[#e3ece5] pt-4"><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Evidence</p><p className="mt-1 text-sm font-bold text-[#1f7a5c]">{visualTrace.evidence}</p><p className="mt-1 text-xs text-[#718077]">Draft hash {visualTrace.codeHash} · no AI call · no grading state changed</p></div>
-                  <Suspense fallback={<div className="mt-5 border-t border-[#e3ece5] pt-4 text-xs text-[#718077]" role="status">Preparing the independent visual layers…</div>}>
-                    <ParallelUniverse trace={visualTrace} />
-                    <LearningBridge trace={visualTrace} authenticated={hasServerCompilerSession()} />
-                    {runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}
-                    <AlgorithmArena source={code} trace={visualTrace} runtimeTrace={runtimeVisualTrace} />
-                  </Suspense>
-                </div>
-              </div>
-            )}
-          </section>
-        )}
+          </aside>
         </div>
         <div className="bf-footer mt-5 grid gap-4 text-sm text-[#526158] sm:grid-cols-3">
           <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">
@@ -1600,4 +1545,3 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     </div>
   );
 }
-
