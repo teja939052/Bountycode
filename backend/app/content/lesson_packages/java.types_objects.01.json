@@ -93,7 +93,8 @@
         "reassign_reference",
         "mutate_object",
         "copy_object",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -235,7 +236,8 @@
         "reassign_reference",
         "mutate_object",
         "copy_object",
-        "reset"
+        "reset",
+        "complete"
       ],
       "assessment_ref": null,
       "hints": [
@@ -275,7 +277,14 @@
         "java.primitive_vs_reference"
       ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.memory_model",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
