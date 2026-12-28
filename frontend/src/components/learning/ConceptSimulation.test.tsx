@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import ConceptSimulation from "./ConceptSimulation";
+import ConceptSimulation, { buildSimulationFrames } from "./ConceptSimulation";
 
 describe("ConceptSimulation", () => {
   it("advances real sorting frames and exposes state inspection", async () => {
@@ -39,5 +39,81 @@ describe("ConceptSimulation", () => {
     expect(screen.getByRole("heading", { name: "Define the base case" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Next/ }));
     expect(screen.getByRole("heading", { name: "Compute amount 1" })).toBeInTheDocument();
+  });
+
+  it("uses a distinct verified state machine for every supported sorting algorithm", () => {
+    for (const algorithm of ["bubble_sort", "insertion_sort", "selection_sort", "merge_sort", "quick_sort"]) {
+      const frames = buildSimulationFrames({ algorithm, array: [5, 1, 4, 2] });
+      const last = frames[frames.length - 1];
+      expect(last.values?.array).toEqual([1, 2, 4, 5]);
+      expect(frames.some((frame) => frame.detail.toLowerCase().includes(algorithm.replace("_sort", " sort")))).toBe(true);
+    }
+    expect(buildSimulationFrames({ algorithm: "heap_sort", array: [3, 2, 1] })[0].tone).toBe("rose");
+  });
+
+  it("computes relational results instead of replaying source rows", () => {
+    const frames = buildSimulationFrames({
+      operation: "join",
+      left_table: "students",
+      right_table: "scores",
+      left_key: "id",
+      right_key: "student_id",
+      tables: [
+        { name: "students", columns: ["id", "name"], rows: [{ id: 1, name: "Asha" }, { id: 2, name: "Ravi" }] },
+        { name: "scores", columns: ["student_id", "score"], rows: [{ student_id: 2, score: 91 }, { student_id: 3, score: 70 }] },
+      ],
+    });
+    expect(frames.at(-1)?.values?.rows).toEqual([{ id: 2, name: "Ravi", student_id: 2, score: 91 }]);
+  });
+
+  it("schedules by arrival time and declared policy", () => {
+    const frames = buildSimulationFrames({ system_scenario: "cpu_scheduling", algorithm: "fcfs", processes: [{ id: "P1", arrival: 0, burst: 4 }, { id: "P2", arrival: 1, burst: 2 }, { id: "P3", arrival: 2, burst: 1 }] });
+    expect(frames.at(-1)?.values?.gantt).toEqual([{ id: "P1", start: 0, end: 4 }, { id: "P2", start: 4, end: 6 }, { id: "P3", start: 6, end: 7 }]);
+    expect((frames.at(-1)?.values?.metrics as any[]).map((metric) => metric.waiting)).toEqual([0, 3, 4]);
+    const roundRobin = buildSimulationFrames({ system_scenario: "cpu_scheduling", algorithm: "round_robin", quantum: 2, processes: [{ id: "P1", arrival: 0, burst: 4 }, { id: "P2", arrival: 0, burst: 2 }] });
+    expect(roundRobin.at(-1)?.values?.gantt).toEqual([{ id: "P1", start: 0, end: 2 }, { id: "P2", start: 2, end: 4 }, { id: "P1", start: 4, end: 6 }]);
+  });
+
+  it("evaluates assignments, branches and output with visible runtime evidence", () => {
+    const frames = buildSimulationFrames({ variables: {}, program: [
+      { op: "assign", variable: "score", expression: "60" },
+      { op: "branch", condition: "score >= 50", then: [{ op: "print", expression: '"pass"' }], else: [{ op: "print", expression: '"retry"' }] },
+    ] });
+    expect(frames.at(-1)?.values?.variables).toMatchObject({ score: 60 });
+    expect(frames.at(-1)?.values?.output).toEqual(["pass"]);
+  });
+
+  it("blocks concepts without a verified engine instead of showing a fake animation", () => {
+    const frame = buildSimulationFrames({ problem_type: "distributed_consensus" })[0];
+    expect(frame.tone).toBe("rose");
+    expect(frame.values?.supported).toBe(false);
+  });
+
+  it("evaluates canonical AST nodes and indexed branch/jump traces", () => {
+    const frames = buildSimulationFrames({ program: [
+      { op: "assign", variable: "score", expression: { kind: "literal", value: 75 } },
+      { op: "branch", condition: { kind: "binary", operator: ">=", left: { kind: "variable", name: "score" }, right: { kind: "literal", value: 60 } }, if_true: 2, if_false: 4 },
+      { op: "print", expression: { kind: "literal", value: "Pass" } },
+      { op: "jump", target: 5 },
+      { op: "print", expression: { kind: "literal", value: "Practice" } },
+      { op: "halt" },
+    ] });
+    expect(frames.at(-1)?.values?.output).toEqual(["Pass"]);
+    expect(frames.some((frame) => frame.values?.output?.toString() === "Pass")).toBe(true);
+    expect(frames.some((frame) => frame.values?.output?.toString() === "Practice")).toBe(false);
+  });
+
+  it("normalizes canonical SQL maps and infers authored join and aggregate keys", () => {
+    const join = buildSimulationFrames({ operation: "join", tables: { employees: [{ id: 1, dept_id: 10 }, { id: 2, dept_id: 20 }], departments: [{ id: 10, name: "Engineering" }] } });
+    expect(join.at(-1)?.values?.rows).toEqual([{ id: 1, dept_id: 10, "departments.id": 10, name: "Engineering" }]);
+    const aggregate = buildSimulationFrames({ operation: "aggregate", tables: { employees: [{ dept_id: 10, salary: 50000 }, { dept_id: 10, salary: 55000 }, { dept_id: 20, salary: 60000 }] } });
+    expect(aggregate.at(-1)?.values?.rows).toEqual([{ dept_id: 10, avg: 52500 }, { dept_id: 20, avg: 60000 }]);
+  });
+
+  it("normalizes canonical graph and scheduler shapes", () => {
+    const graph = buildSimulationFrames({ algorithm: "bfs", start_node: "A", nodes: [{ id: "A" }, { id: "B" }, { id: "C" }], edges: [{ from: "A", to: "B", directed: false }, { from: "B", to: "C", directed: false }] });
+    expect(graph.map((frame) => frame.label).filter((label) => label.startsWith("Visit"))).toEqual(["Visit A", "Visit B", "Visit C"]);
+    const schedule = buildSimulationFrames({ algorithm: "round_robin", time_quantum: 3, processes: [{ id: "P1", arrival: 0, burst: 5 }, { id: "P2", arrival: 0, burst: 3 }] });
+    expect(schedule.at(-1)?.values?.gantt).toEqual([{ id: "P1", start: 0, end: 3 }, { id: "P2", start: 3, end: 6 }, { id: "P1", start: 6, end: 8 }]);
   });
 });

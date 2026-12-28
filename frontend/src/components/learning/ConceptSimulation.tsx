@@ -88,18 +88,81 @@ function arrayFrames(params: Params): SimulationFrame[] {
     return frames;
   }
   if (algorithm.includes("sort")) {
-    const maxFrames = 16;
-    for (let pass = 0; pass < values.length - 1 && frames.length < maxFrames; pass += 1) {
-      let changed = false;
-      for (let index = 0; index < values.length - pass - 1 && frames.length < maxFrames; index += 1) {
-        push(`Compare ${index} and ${index + 1}`, `The ${algorithm.replaceAll("_", " ")} compares these positions before changing the order.`, [index, index + 1]);
-        if (values[index] > values[index + 1]) {
-          [values[index], values[index + 1]] = [values[index + 1], values[index]];
-          changed = true;
-          push("Swap to preserve order", `The larger value moves right; the ordered region now ends at ${values.length - pass - 1}.`, [index, index + 1], "green");
+    const kind = algorithm.replace(/[-\s]/g, "_");
+    if (!["bubble_sort", "insertion_sort", "selection_sort", "merge_sort", "quick_sort"].includes(kind)) {
+      return [{ label: "Unsupported sorting algorithm", detail: `No verified state machine is registered for ${algorithm}. This lesson must remain out of release until its engine is authored.`, values: { algorithm, array: original }, tone: "rose" }];
+    }
+    if (kind === "bubble_sort") {
+      for (let pass = 0; pass < values.length - 1; pass += 1) {
+        let changed = false;
+        for (let index = 0; index < values.length - pass - 1; index += 1) {
+          push(`Compare ${index} and ${index + 1}`, `The bubble sort compares adjacent values; the sorted suffix begins at ${values.length - pass}.`, [index, index + 1]);
+          if (values[index] > values[index + 1]) {
+            [values[index], values[index + 1]] = [values[index + 1], values[index]];
+            changed = true;
+            push("Swap adjacent values", `Move the larger value right while preserving the sorted suffix.`, [index, index + 1], "green");
+          }
         }
+        if (!changed) break;
       }
-      if (!changed) break;
+    } else if (kind === "insertion_sort") {
+      for (let index = 1; index < values.length; index += 1) {
+        const key = values[index];
+        let cursor = index - 1;
+        push(`Take key at ${index}`, `Insertion sort keeps the prefix before ${index} sorted, then inserts ${key}.`, [index]);
+        while (cursor >= 0 && values[cursor] > key) {
+          values[cursor + 1] = values[cursor];
+          push(`Shift ${cursor} right`, `${values[cursor]} is greater than the key, so shift it to make a slot.`, [cursor, cursor + 1]);
+          cursor -= 1;
+        }
+        values[cursor + 1] = key;
+        push(`Insert key at ${cursor + 1}`, `The sorted prefix now ends at ${index}.`, [cursor + 1], "green");
+      }
+    } else if (kind === "selection_sort") {
+      for (let start = 0; start < values.length - 1; start += 1) {
+        let min = start;
+        for (let index = start + 1; index < values.length; index += 1) {
+          push(`Compare candidate ${index}`, `Selection sort searches the unsorted suffix for the smallest value.`, [min, index]);
+          if (values[index] < values[min]) min = index;
+        }
+        if (min !== start) [values[start], values[min]] = [values[min], values[start]];
+        push(`Fix position ${start}`, `Place the smallest remaining value at the next sorted position.`, [start, min], "green");
+      }
+    } else if (kind === "merge_sort") {
+      const merge = (left: number, right: number): void => {
+        if (right - left <= 1) return;
+        const middle = Math.floor((left + right) / 2);
+        merge(left, middle);
+        merge(middle, right);
+        const merged: number[] = [];
+        let a = left;
+        let b = middle;
+        while (a < middle || b < right) {
+          if (b >= right || (a < middle && values[a] <= values[b])) merged.push(values[a++]);
+          else merged.push(values[b++]);
+        }
+        values.splice(left, right - left, ...merged);
+        push(`Merge ${left}–${right - 1}`, `Merge sort combines two sorted halves into [${merged.join(", ")}].`, Array.from({ length: right - left }, (_, index) => left + index), "green");
+      };
+      merge(0, values.length);
+    } else {
+      const partition = (low: number, high: number): void => {
+        if (low >= high) return;
+        const pivot = values[high];
+        let boundary = low;
+        for (let index = low; index < high; index += 1) {
+          push(`Compare ${index} with pivot`, `Quick sort partitions around pivot ${pivot}; values no greater than it move left.`, [index, high]);
+          if (values[index] <= pivot) {
+            [values[index], values[boundary]] = [values[boundary], values[index]];
+            boundary += 1;
+          }
+        }
+        [values[boundary], values[high]] = [values[high], values[boundary]];
+        push(`Place pivot at ${boundary}`, `The pivot is fixed; recursively partition both sides.`, [boundary], "green");
+        partition(low, boundary - 1);
+        partition(boundary + 1, high);
+      };
+      partition(0, values.length - 1);
     }
     return frames;
   }
@@ -107,44 +170,299 @@ function arrayFrames(params: Params): SimulationFrame[] {
   return frames;
 }
 
+type EvalResult = { ok: boolean; value?: any };
+
+function stripOuterParens(expression: string): string {
+  let value = expression.trim();
+  while (value.startsWith("(") && value.endsWith(")")) {
+    let depth = 0;
+    let closesAt = -1;
+    for (let index = 0; index < value.length; index += 1) {
+      if (value[index] === "(") depth += 1;
+      if (value[index] === ")") depth -= 1;
+      if (depth === 0) { closesAt = index; break; }
+    }
+    if (closesAt !== value.length - 1) break;
+    value = value.slice(1, -1).trim();
+  }
+  return value;
+}
+
+function splitBinary(expression: string, operators: string[]): [string, string, string] | null {
+  let depth = 0;
+  let quote = "";
+  const ordered = [...operators].sort((left, right) => right.length - left.length);
+  for (let index = expression.length - 1; index >= 0; index -= 1) {
+    const character = expression[index];
+    if (quote) {
+      if (character === quote && expression[index - 1] !== "\\") quote = "";
+      continue;
+    }
+    if (character === "'" || character === '"') { quote = character; continue; }
+    if (character === ")") { depth += 1; continue; }
+    if (character === "(") { depth -= 1; continue; }
+    if (depth !== 0) continue;
+    for (const operator of ordered) {
+      const start = index - operator.length + 1;
+      if (start < 0 || expression.slice(start, index + 1) !== operator) continue;
+      if ((operator === "+" || operator === "-") && (start === 0 || /[+\-*/%<>=!&|,]/.test(expression[start - 1]))) continue;
+      return [expression.slice(0, start).trim(), operator, expression.slice(index + 1).trim()];
+    }
+  }
+  return null;
+}
+
+function applyBinary(left: any, operator: string, right: any): EvalResult {
+  switch (operator) {
+    case "||": return { ok: true, value: Boolean(left) || Boolean(right) };
+    case "&&": return { ok: true, value: Boolean(left) && Boolean(right) };
+    case "==": return { ok: true, value: left === right };
+    case "!=": return { ok: true, value: left !== right };
+    case "<": return { ok: true, value: left < right };
+    case "<=": return { ok: true, value: left <= right };
+    case ">": return { ok: true, value: left > right };
+    case ">=": return { ok: true, value: left >= right };
+    case "+": return { ok: true, value: left + right };
+    case "-": return { ok: true, value: left - right };
+    case "*": return { ok: true, value: left * right };
+    case "/": return { ok: right !== 0, value: right === 0 ? undefined : left / right };
+    case "%": return { ok: right !== 0, value: right === 0 ? undefined : left % right };
+    default: return { ok: false };
+  }
+}
+
+function expressionInput(value: any): unknown {
+  return value && typeof value === "object" ? value : value?.value ?? value;
+}
+
+function evaluateExpression(input: unknown, variables: Record<string, any>): EvalResult {
+  if (input !== null && typeof input === "object") {
+    const node = input as any;
+    if (node.kind === "literal") return { ok: true, value: node.value };
+    if (node.kind === "variable") return Object.prototype.hasOwnProperty.call(variables, node.name) ? { ok: true, value: variables[node.name] } : { ok: false };
+    if (node.kind === "binary") {
+      const left = evaluateExpression(node.left, variables);
+      const right = evaluateExpression(node.right, variables);
+      return left.ok && right.ok ? applyBinary(left.value, String(node.operator), right.value) : { ok: false };
+    }
+    if (node.kind === "unary") {
+      const value = evaluateExpression(node.operand ?? node.value, variables);
+      if (!value.ok) return { ok: false };
+      return node.operator === "!" ? { ok: true, value: !value.value } : node.operator === "-" ? { ok: true, value: -value.value } : { ok: false };
+    }
+    return { ok: false };
+  }
+  if (typeof input !== "string") return { ok: input !== undefined, value: input };
+  let expression = stripOuterParens(input);
+  if (!expression) return { ok: false };
+  if ((expression.startsWith('"') && expression.endsWith('"')) || (expression.startsWith("'") && expression.endsWith("'"))) {
+    return { ok: true, value: expression.slice(1, -1) };
+  }
+  if (expression === "true" || expression === "false") return { ok: true, value: expression === "true" };
+  if (expression === "null") return { ok: true, value: null };
+  if (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(expression)) return { ok: true, value: Number(expression) };
+  if (expression.startsWith("[") && expression.endsWith("]")) {
+    try { return { ok: true, value: JSON.parse(expression) }; } catch { return { ok: false }; }
+  }
+  const indexMatch = expression.match(/^([A-Za-z_$][\w$]*)\[(.*)\]$/);
+  if (indexMatch) {
+    const source = variables[indexMatch[1]];
+    const index = evaluateExpression(indexMatch[2], variables);
+    if (!index.ok || source === undefined || source === null) return { ok: false };
+    return { ok: true, value: source[index.value] };
+  }
+  const lengthMatch = expression.match(/^([A-Za-z_$][\w$]*)\.length$/);
+  if (lengthMatch && variables[lengthMatch[1]] !== undefined) return { ok: true, value: variables[lengthMatch[1]]?.length ?? 0 };
+  for (const operators of [["||"], ["&&"], ["==", "!="], ["<=", ">=", "<", ">"], ["+", "-"], ["*", "/", "%"]]) {
+    const split = splitBinary(expression, operators);
+    if (!split) continue;
+    const left = evaluateExpression(split[0], variables);
+    const right = evaluateExpression(split[2], variables);
+    if (!left.ok || !right.ok) return { ok: false };
+    return applyBinary(left.value, split[1], right.value);
+  }
+  if (expression.startsWith("!") || expression.startsWith("-")) {
+    const value = evaluateExpression(expression.slice(1), variables);
+    if (!value.ok) return { ok: false };
+    return { ok: true, value: expression[0] === "!" ? !value.value : -value.value };
+  }
+  if (Object.prototype.hasOwnProperty.call(variables, expression)) return { ok: true, value: variables[expression] };
+  return { ok: false };
+}
+
 function programFrames(params: Params): SimulationFrame[] {
   const program = Array.isArray(params.program) ? params.program : [];
   if (!program.length) return [];
-  const frames: SimulationFrame[] = [{ label: "Program ready", detail: "The next action is highlighted before it executes.", values: { variables: params.variables || {} }, tone: "blue" }];
-  const variables: Record<string, Scalar | unknown> = { ...(params.variables || {}) };
+  const frames: SimulationFrame[] = [{ label: "Program ready", detail: "The next action is highlighted before it executes.", values: { variables: params.variables || {}, output: [], callStack: params.call_stack || ["main"] }, tone: "blue" }];
+  const variables: Record<string, any> = { ...(params.variables || {}) };
   const stack = Array.isArray(params.call_stack) ? [...params.call_stack] : ["main"];
-  program.slice(0, 16).forEach((operation: any, index: number) => {
-    const op = String(operation?.op || "step");
-    if (op === "assign" && operation.variable) variables[operation.variable] = operation.expression?.value ?? operation.value ?? "assigned";
-    if (op === "call" && operation.function) stack.push(operation.function);
-    if ((op === "return" || op === "halt") && stack.length > 1) stack.pop();
-    frames.push({
-      label: `Line ${index + 1} · ${op}`,
-      detail: op === "call" ? `Bind parameters, enter ${operation.function} and keep the caller frame alive.` : op === "return" ? "Resolve the return value, then unwind to the caller." : `Execute the ${op} transition and inspect the changed state.`,
-      values: { variables: { ...variables }, callStack: [...stack] },
-      tone: op === "return" ? "green" : op === "halt" ? "rose" : "orange",
-    });
-  });
+  const output: any[] = [];
+  let steps = 0;
+  const snapshot = (index: number, op: string, detail: string, tone: SimulationFrame["tone"] = "orange") => frames.push({ label: `Line ${index + 1} · ${op}`, detail, values: { variables: { ...variables }, output: [...output], callStack: [...stack] }, tone });
+  const unsupported = (index: number, op: string, detail: string) => { snapshot(index, op, detail, "rose"); return false; };
+  const execute = (operation: any, index: number, depth = 0): boolean => {
+    if (steps++ >= 80 || depth > 12) return unsupported(index, "limit", "Execution tracing stopped at the safety limit; the authored program may not terminate.");
+    const op = String(operation?.op || "step").toLowerCase();
+    if (op === "assign") {
+      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables);
+      if (!operation.variable || !evaluated.ok) return unsupported(index, op, "This assignment expression is not supported by the deterministic evaluator.");
+      variables[operation.variable] = evaluated.value;
+      snapshot(index, op, `${operation.variable} becomes ${asText(evaluated.value)} after evaluating the expression.`);
+      return true;
+    }
+    if (op === "print" || op === "output") {
+      const evaluated = evaluateExpression(expressionInput(operation.expression ?? operation.value), variables);
+      if (!evaluated.ok) return unsupported(index, op, "The output expression could not be evaluated deterministically.");
+      output.push(evaluated.value);
+      snapshot(index, op, `Append ${asText(evaluated.value)} to program output.`);
+      return true;
+    }
+    if (op === "read" || op === "index") {
+      const source = evaluateExpression(operation.array ?? operation.source, variables);
+      const indexValue = evaluateExpression(operation.index, variables);
+      if (!source.ok || !indexValue.ok || !Array.isArray(source.value)) return unsupported(index, op, "The indexed read needs an authored array and numeric index.");
+      variables[operation.variable || "readValue"] = source.value[indexValue.value];
+      snapshot(index, op, `Read index ${indexValue.value} and bind the value to ${operation.variable || "readValue"}.`);
+      return true;
+    }
+    if (op === "branch" || op === "if") {
+      const condition = evaluateExpression(expressionInput(operation.condition), variables);
+      if (!condition.ok) return unsupported(index, op, "The branch condition is not supported by the deterministic evaluator.");
+      const chosen = condition.value ? operation.then : operation.else;
+      snapshot(index, op, `Condition evaluates to ${Boolean(condition.value)}; follow the ${condition.value ? "then" : "else"} path.`);
+      if (Array.isArray(chosen)) return chosen.every((child: any) => execute(child, index, depth + 1));
+      return true;
+    }
+    if (op === "loop") {
+      if (operation.initial) execute(operation.initial, index, depth + 1);
+      let iterations = 0;
+      while (iterations < 40) {
+        const condition = operation.condition === undefined ? { ok: true, value: iterations < Number(operation.iterations ?? 0) } : evaluateExpression(expressionInput(operation.condition), variables);
+        if (!condition.ok) return unsupported(index, op, "The loop condition is not supported by the deterministic evaluator.");
+        if (!condition.value) break;
+        snapshot(index, op, `Loop iteration ${iterations + 1} begins while the condition is true.`);
+        if (Array.isArray(operation.body) && !operation.body.every((child: any) => execute(child, index, depth + 1))) return false;
+        if (operation.update) {
+          const update = typeof operation.update === "object" ? operation.update : { variable: operation.variable, expression: operation.update };
+          if (!execute({ ...update, op: "assign" }, index, depth + 1)) return false;
+        }
+        iterations += 1;
+      }
+      snapshot(index, op, `Loop exits after ${iterations} iteration${iterations === 1 ? "" : "s"}.`, "green");
+      return true;
+    }
+    if (op === "call") {
+      if (!operation.function) return unsupported(index, op, "A call needs an authored function name.");
+      stack.push(String(operation.function));
+      const args = Array.isArray(operation.args) ? operation.args.map((arg: any) => evaluateExpression(arg, variables).value) : [];
+      (operation.parameters || []).forEach((name: string, parameterIndex: number) => { variables[name] = args[parameterIndex]; });
+      snapshot(index, op, `Enter ${operation.function}; the caller remains below it on the stack.`);
+      return true;
+    }
+    if (op === "return") {
+      if (operation.expression !== undefined) {
+        const evaluated = evaluateExpression(expressionInput(operation.expression), variables);
+        if (!evaluated.ok) return unsupported(index, op, "The return expression is not supported by the deterministic evaluator.");
+        variables.return_value = evaluated.value;
+      }
+      if (stack.length > 1) stack.pop();
+      snapshot(index, op, "Resolve the return value, then unwind to the caller.", "green");
+      return true;
+    }
+    if (op === "halt") { snapshot(index, op, "Execution halted at the authored stop point.", "rose"); return false; }
+    return unsupported(index, op, `No verified evaluator is registered for the ${op} operation.`);
+  };
+  let programCounter = 0;
+  while (programCounter >= 0 && programCounter < Math.min(program.length, 80) && steps < 80) {
+    const operation = program[programCounter];
+    const op = String(operation?.op || "step").toLowerCase();
+    if ((op === "branch" || op === "if") && Number.isInteger(operation?.if_true) && Number.isInteger(operation?.if_false)) {
+      const condition = evaluateExpression(operation.condition, variables);
+      if (!condition.ok) { unsupported(programCounter, op, "The branch condition is not supported by the deterministic evaluator."); break; }
+      snapshot(programCounter, op, `Condition evaluates to ${Boolean(condition.value)}; jump to line ${(condition.value ? operation.if_true : operation.if_false) + 1}.`);
+      steps += 1;
+      programCounter = Number(condition.value ? operation.if_true : operation.if_false);
+      continue;
+    }
+    if (op === "jump" && Number.isInteger(operation?.target)) {
+      snapshot(programCounter, op, `Jump to line ${Number(operation.target) + 1} without changing the variable state.`);
+      steps += 1;
+      programCounter = Number(operation.target);
+      continue;
+    }
+    const completed = execute(operation, programCounter);
+    programCounter += 1;
+    if (!completed) break;
+  }
   return frames;
 }
 
 function graphFrames(params: Params): SimulationFrame[] {
-  const nodes = Array.isArray(params.nodes) ? params.nodes.map(String) : [];
-  const edges = Array.isArray(params.edges) ? params.edges : [];
+  const graphMap = params.graph && typeof params.graph === "object" && !Array.isArray(params.graph) ? params.graph : null;
+  const nodeObjects = Array.isArray(params.nodes) ? params.nodes : graphMap ? Object.keys(graphMap) : [];
+  const nodes = nodeObjects.map((node: any) => String(node?.id ?? node?.value ?? node));
+  const edges = Array.isArray(params.edges) ? params.edges : graphMap ? Object.entries(graphMap).flatMap(([from, neighbors]) => (Array.isArray(neighbors) ? neighbors : []).map((to) => ({ from, to }))) : [];
   if (!nodes.length) return [];
-  const start = String(params.start || nodes[0]);
-  const frames: SimulationFrame[] = [{ label: "Start traversal", detail: `Begin at ${start}; mark a node visited when it enters the frontier.`, values: { visited: [] }, tone: "blue" }];
+  const start = String(params.start || params.start_node || nodes[0]);
+  const algorithm = String(params.algorithm || params.kind || "bfs").toLowerCase().replace(/_v\d+$/, "");
+  if (!algorithm.includes("bfs") && !algorithm.includes("dfs")) return [{ label: "Unsupported graph traversal", detail: `No verified state machine is registered for ${algorithm}; this lesson must remain out of release until its engine is authored.`, values: { supported: false, algorithm }, tone: "rose" }];
+  const adjacency = new Map<string, string[]>();
+  nodes.forEach((node) => adjacency.set(node, []));
+  edges.forEach((edge: any) => {
+    if ((!Array.isArray(edge) || edge.length < 2) && (!edge || typeof edge !== "object")) return;
+    const from = String(edge.from ?? edge[0]);
+    const to = String(edge.to ?? edge[1]);
+    adjacency.get(from)?.push(to);
+    if (params.undirected || edge.directed === false) adjacency.get(to)?.push(from);
+  });
+  const frames: SimulationFrame[] = [{ label: `Start ${algorithm.toUpperCase()} traversal`, detail: `Begin at ${start}; mark a node visited when it is removed from the ${algorithm === "dfs" ? "stack" : "queue"}.`, values: { algorithm, visited: [], frontier: [start] }, tone: "blue" }];
   const visited = new Set<string>();
-  const queue = [start];
-  while (queue.length && frames.length < nodes.length + 2) {
-    const node = queue.shift()!;
+  const frontier = [start];
+  while (frontier.length && frames.length < nodes.length + 2) {
+    const node = algorithm === "dfs" ? frontier.pop()! : frontier.shift()!;
     if (visited.has(node)) continue;
     visited.add(node);
-    const neighbors = edges.filter((edge: any) => Array.isArray(edge) && edge.length >= 2 && String(edge[0]) === node).map((edge: any) => String(edge[1]));
-    neighbors.forEach((neighbor) => { if (!visited.has(neighbor)) queue.push(neighbor); });
-    frames.push({ label: `Visit ${node}`, detail: `Record ${node}, then add unvisited neighbors ${neighbors.join(", ") || "none"}.`, values: { visited: [...visited], frontier: [...queue] }, highlight: [nodes.indexOf(node)], tone: "green" });
+    const neighbors = adjacency.get(node) || [];
+    const orderedNeighbors = algorithm === "dfs" ? [...neighbors].reverse() : neighbors;
+    orderedNeighbors.forEach((neighbor) => { if (!visited.has(neighbor) && !frontier.includes(neighbor)) frontier.push(neighbor); });
+    frames.push({ label: `Visit ${node}`, detail: `Record ${node}, then add unvisited neighbors ${neighbors.join(", ") || "none"}.`, values: { algorithm, visited: [...visited], frontier: [...frontier] }, highlight: [nodes.indexOf(node)], tone: "green" });
   }
   return frames;
+}
+
+function recursionFrames(params: Params): SimulationFrame[] {
+  const input = Number(params.input_value ?? params.n ?? 0);
+  const kind = String(params.function_type || params.recursion || "factorial").toLowerCase();
+  if (!Number.isFinite(input) || input < 0 || input > 12 || (kind.includes("fibonacci") && input > 8)) return [{ label: "Unsupported recursion input", detail: "The authored recursion example must provide a bounded non-negative integer for a safe trace.", values: { input }, tone: "rose" }];
+  if (kind.includes("fibonacci")) {
+    const frames: SimulationFrame[] = [];
+    const callStack: number[] = [];
+    const trace = (value: number): number => {
+      callStack.push(value);
+      frames.push({ label: `Call fibonacci(${value})`, detail: value < 2 ? `Base case: fibonacci(${value}) returns ${value}.` : "Push both smaller subproblems before combining their results.", values: { callStack: callStack.map((item) => `fibonacci(${item})`) }, tone: value < 2 ? "blue" : "orange" });
+      const result = value < 2 ? value : trace(value - 1) + trace(value - 2);
+      callStack.pop();
+      frames.push({ label: `Return fibonacci(${value})`, detail: `Unwind this frame with result ${result}.`, values: { callStack: callStack.map((item) => `fibonacci(${item})`), result }, tone: "green" });
+      return result;
+    };
+    trace(input);
+    return frames;
+  }
+  if (kind.includes("factorial")) {
+    const frames: SimulationFrame[] = [{ label: "Enter recursive function", detail: `Push the first call with n = ${input}; each call must reach a base case.`, values: { callStack: [`${kind}(${input})`], input }, tone: "blue" }];
+    const stack: number[] = [];
+    for (let value = input; value > (kind.includes("fibonacci") ? 1 : 0); value -= 1) {
+      stack.push(value);
+      frames.push({ label: `Call ${kind}(${value})`, detail: `No base case yet; push the next smaller problem onto the call stack.`, values: { callStack: stack.map((item) => `${kind}(${item})`), input }, tone: "orange" });
+    }
+    let result = 1;
+    for (let index = stack.length - 1; index >= 0; index -= 1) {
+      result *= stack[index];
+      frames.push({ label: `Return from ${kind}(${stack[index]})`, detail: `Unwind one frame and combine its result with the caller.`, values: { callStack: stack.slice(0, index).map((item) => `${kind}(${item})`), result }, tone: "green" });
+    }
+    return frames;
+  }
+  return [{ label: "Unsupported recursion model", detail: `No verified recursion trace is registered for ${kind}; this lesson must remain blocked until its state machine is authored.`, values: { functionType: kind }, tone: "rose" }];
 }
 
 function dpFrames(params: Params): SimulationFrame[] {
@@ -206,42 +524,192 @@ function dispatchFrames(params: Params): SimulationFrame[] {
 function operatingSystemFrames(params: Params): SimulationFrame[] {
   const processes = Array.isArray(params.processes) ? params.processes : [];
   if (!processes.length || typeof processes[0] !== "object") return [];
-  const algorithm = String(params.algorithm || "fcfs");
-  const ordered = [...processes].sort((a: any, b: any) => algorithm === "sjf" ? Number(a.burst || 0) - Number(b.burst || 0) : Number(a.arrival || 0) - Number(b.arrival || 0));
-  return [
-    { label: "Ready queue", detail: `The ${algorithm.replaceAll("_", " ")} rule determines which process may run next.`, values: { queue: processes.map((process: any) => process.id) }, tone: "blue" },
-    ...ordered.map((process: any, index) => ({ label: `Run ${process.id || `P${index + 1}`}`, detail: `Execute for burst ${process.burst ?? "—"}; record waiting and completion evidence before moving on.`, values: { process, slot: index, algorithm }, highlight: [index], tone: "orange" as const })),
-    { label: "Compare schedule", detail: "The schedule is judged against the declared algorithm, not only the final order.", values: { algorithm, complete: true }, tone: "green" },
-  ];
+  const algorithm = String(params.algorithm || "fcfs").toLowerCase().replaceAll("-", "_");
+  const jobs = processes.map((process: any, order: number) => {
+    const source = Array.isArray(process) ? { id: process[0], arrival: process[1], burst: process[2] } : process;
+    const arrivalValue = Number(source.arrival ?? source.arrival_time ?? 0);
+    const burstValue = Number(source.burst ?? source.duration ?? 1);
+    return {
+    id: String(source.id || `P${order + 1}`),
+    arrival: Number.isFinite(arrivalValue) ? Math.max(0, arrivalValue) : 0,
+    burst: Number.isFinite(burstValue) ? Math.max(1, burstValue) : 1,
+    order,
+    };
+  });
+  const remaining = new Map(jobs.map((job) => [job.id, job.burst]));
+  const completion = new Map<string, number>();
+  const slices: Array<{ id: string; start: number; end: number }> = [];
+  const frames: SimulationFrame[] = [{ label: "Ready queue", detail: `The ${algorithm.replaceAll("_", " ")} rule is evaluated against arrival time, remaining work and tie order.`, values: { algorithm, queue: jobs.slice().sort((a, b) => a.arrival - b.arrival || a.order - b.order).map((job) => job.id) }, tone: "blue" }];
+  const addSlice = (job: typeof jobs[number], start: number, end: number) => {
+    const previous = slices[slices.length - 1];
+    if (previous?.id === job.id && previous.end === start) previous.end = end;
+    else slices.push({ id: job.id, start, end });
+    frames.push({ label: `Run ${job.id} · ${start}–${end}`, detail: `Execute ${job.id} from time ${start} to ${end}; arrival time is respected before the next choice.`, values: { process: job, start, end, remaining: remaining.get(job.id), algorithm }, highlight: [job.order], tone: "orange" });
+  };
+  let clock = Math.min(...jobs.map((job) => job.arrival));
+  const unfinished = () => jobs.filter((job) => !completion.has(job.id));
+  if (algorithm.includes("round")) {
+    const quantum = Math.max(1, Number(params.quantum ?? params.time_quantum ?? 2));
+    const queue: typeof jobs = [];
+    const arrivals = jobs.slice().sort((a, b) => a.arrival - b.arrival || a.order - b.order);
+    let arrivalIndex = 0;
+    const enqueue = () => { while (arrivalIndex < arrivals.length && arrivals[arrivalIndex].arrival <= clock) queue.push(arrivals[arrivalIndex++]); };
+    enqueue();
+    while (unfinished().length) {
+      if (!queue.length) { clock = arrivals[arrivalIndex].arrival; enqueue(); }
+      const job = queue.shift()!;
+      const start = clock;
+      const duration = Math.min(quantum, remaining.get(job.id)!);
+      clock += duration;
+      remaining.set(job.id, remaining.get(job.id)! - duration);
+      addSlice(job, start, clock);
+      enqueue();
+      if (remaining.get(job.id)! > 0) queue.push(job);
+      else completion.set(job.id, clock);
+    }
+  } else if (algorithm.includes("srtf") || algorithm.includes("preempt")) {
+    while (unfinished().length) {
+      const available = jobs.filter((job) => !completion.has(job.id) && job.arrival <= clock && remaining.get(job.id)! > 0).sort((a, b) => remaining.get(a.id)! - remaining.get(b.id)! || a.arrival - b.arrival || a.order - b.order);
+      if (!available.length) { clock += 1; continue; }
+      const job = available[0];
+      const start = clock;
+      clock += 1;
+      remaining.set(job.id, remaining.get(job.id)! - 1);
+      addSlice(job, start, clock);
+      if (remaining.get(job.id) === 0) completion.set(job.id, clock);
+    }
+  } else {
+    while (unfinished().length) {
+      const available = jobs.filter((job) => !completion.has(job.id) && job.arrival <= clock).sort((a, b) => algorithm.includes("sjf") ? (a.burst - b.burst || a.arrival - b.arrival || a.order - b.order) : (a.arrival - b.arrival || a.order - b.order));
+      if (!available.length) { clock = Math.min(...unfinished().map((job) => job.arrival)); continue; }
+      const job = available[0];
+      const start = clock;
+      clock += remaining.get(job.id)!;
+      remaining.set(job.id, 0);
+      completion.set(job.id, clock);
+      addSlice(job, start, clock);
+    }
+  }
+  const metrics = jobs.map((job) => ({ id: job.id, arrival: job.arrival, burst: job.burst, completion: completion.get(job.id), waiting: (completion.get(job.id)! - job.arrival - job.burst) }));
+  frames.push({ label: "Compare schedule", detail: `The ${algorithm.replaceAll("_", " ")} schedule completes with arrival-aware waiting times.`, values: { algorithm, quantum: params.quantum, gantt: slices, metrics, complete: true }, tone: "green" });
+  return frames;
+}
+
+function rowObject(table: any, row: any): Record<string, any> {
+  if (row && typeof row === "object" && !Array.isArray(row)) return { ...row };
+  const columns = Array.isArray(table?.columns) ? table.columns : [];
+  return columns.reduce((result: Record<string, any>, column: string, index: number) => ({ ...result, [column]: row?.[index] }), {});
+}
+
+function tableRows(table: any): Record<string, any>[] {
+  return (Array.isArray(table?.rows) ? table.rows : []).map((row: any) => rowObject(table, row));
+}
+
+function compareValue(left: any, operator: string, right: any): boolean {
+  if (operator === "=") return left === right;
+  if (operator === "!=") return left !== right;
+  if (operator === ">") return left > right;
+  if (operator === ">=") return left >= right;
+  if (operator === "<") return left < right;
+  if (operator === "<=") return left <= right;
+  return false;
 }
 
 function sqlFrames(params: Params): SimulationFrame[] {
-  const tables = Array.isArray(params.tables) ? params.tables : [];
+  const sourceTables = params.tables || (params.left || params.right ? { left: params.left || [], right: params.right || [] } : null);
+  const tables = Array.isArray(sourceTables) ? sourceTables : sourceTables && typeof sourceTables === "object" ? Object.entries(sourceTables).map(([name, rows]) => ({ name, rows, columns: Array.isArray(rows) && rows[0] && typeof rows[0] === "object" ? Object.keys(rows[0] as object) : [] })) : [];
   const frames: SimulationFrame[] = [{ label: "Inspect relation", detail: `Start with ${tables.length} authored table${tables.length === 1 ? "" : "s"}; transform rows only after choosing the operation.`, values: { operation: params.operation }, tone: "blue" }];
-  tables.forEach((table: any, index) => frames.push({ label: `Read ${table?.name || `table ${index + 1}`}`, detail: `Project the declared columns before applying ${params.operation || "the query"}.`, values: { columns: table?.columns, rows: table?.rows }, highlight: [index], tone: "orange" }));
-  frames.push({ label: "Result boundary", detail: "The result is produced from the visible tables and operation; private grading remains on the server.", values: { operation: params.operation, left: params.left_table, right: params.right_table }, tone: "green" });
+  tables.forEach((table: any, index) => frames.push({ label: `Read ${table?.name || `table ${index + 1}`}`, detail: `Read ${tableRows(table).length} row${tableRows(table).length === 1 ? "" : "s"} before applying ${params.operation || "the query"}.`, values: { columns: table?.columns, rows: tableRows(table) }, highlight: [index], tone: "orange" }));
+  const requestedOperation = String(params.operation || params.kind || "").toLowerCase().replace(/_v\d+$/, "");
+  const operation = requestedOperation === "join" && String(params.join_kind || "").toLowerCase() === "left" ? "left_join" : requestedOperation;
+  const findTable = (name: unknown, fallback = 0) => tables.find((table: any) => String(table?.name) === String(name)) || tables[fallback];
+  let columns: string[] = [];
+  let rows: Record<string, any>[] = [];
+  if (operation === "join" || operation === "inner_join" || operation === "left_join") {
+    const left = findTable(params.left_table || (params.left ? "left" : undefined), 0);
+    const right = findTable(params.right_table || (params.right ? "right" : undefined), 1);
+    const leftRows = tableRows(left);
+    const rightRows = tableRows(right);
+    const leftColumnsForJoin = Array.isArray(left?.columns) ? left.columns : Object.keys(leftRows[0] || {});
+    const rightColumnsForJoin = Array.isArray(right?.columns) ? right.columns : Object.keys(rightRows[0] || {});
+    const inferredLeftKey = leftColumnsForJoin.find((column) => column.endsWith("_id") && rightColumnsForJoin.includes("id"));
+    const leftKey = String(params.left_key || params.join_on?.left || inferredLeftKey || "id");
+    const rightKey = String(params.right_key || params.join_on?.right || (inferredLeftKey ? "id" : leftKey));
+    const leftColumns = leftColumnsForJoin;
+    const rightColumns = rightColumnsForJoin;
+    columns = [...leftColumns, ...rightColumns.map((column) => leftColumns.includes(column) ? `${right?.name || "right"}.${column}` : column)];
+    leftRows.forEach((leftRow) => {
+      const matches = rightRows.filter((rightRow) => leftRow[leftKey] !== null && leftRow[leftKey] !== undefined && rightRow[rightKey] !== null && rightRow[rightKey] !== undefined && leftRow[leftKey] === rightRow[rightKey]);
+      if (matches.length) matches.forEach((rightRow) => {
+        const joined: Record<string, any> = { ...leftRow };
+        rightColumns.forEach((column) => { joined[leftColumns.includes(column) ? `${right?.name || "right"}.${column}` : column] = rightRow[column]; });
+        rows.push(joined);
+      });
+      if (!matches.length && operation === "left_join") {
+        const joined: Record<string, any> = { ...leftRow };
+        rightColumns.forEach((column) => { joined[leftColumns.includes(column) ? `${right?.name || "right"}.${column}` : column] = null; });
+        rows.push(joined);
+      }
+    });
+    frames.push({ label: "Match join keys", detail: `Compare ${leftKey} with ${rightKey}; emit one row for each matching pair.`, values: { leftKey, rightKey, matches: rows }, tone: "orange" });
+  } else if (operation === "filter" || operation === "where") {
+    const table = findTable(params.table || params.source_table);
+    const sourceRows = tableRows(table);
+    const condition = params.condition || params.predicate;
+    if (!condition?.column || !condition?.operator) return [{ ...frames[0], label: "Unsupported SQL filter", detail: "A filter visual needs an authored column, operator and value; no result was fabricated.", values: { supported: false, operation }, tone: "rose" }];
+    columns = Array.isArray(table?.columns) ? table.columns : Object.keys(sourceRows[0] || {});
+    rows = sourceRows.filter((row) => compareValue(row[condition.column], String(condition.operator), condition.value));
+    frames.push({ label: "Apply predicate", detail: `Keep rows where ${condition.column} ${condition.operator} ${asText(condition.value)}.`, values: { condition, before: sourceRows, after: rows }, tone: "orange" });
+  } else if (operation === "project" || operation === "select") {
+    const table = findTable(params.table || params.source_table);
+    const sourceRows = tableRows(table);
+    columns = Array.isArray(params.columns) ? params.columns.map(String) : (Array.isArray(table?.columns) ? table.columns : Object.keys(sourceRows[0] || {}));
+    rows = sourceRows.map((row) => columns.reduce((result, column) => ({ ...result, [column]: row[column] }), {}));
+    frames.push({ label: "Project columns", detail: `Keep only the selected columns: ${columns.join(", ") || "none"}.`, values: { columns, rows }, tone: "orange" });
+  } else if (operation === "aggregate" || operation === "group_by") {
+    const table = findTable(params.table || params.source_table);
+    const sourceRows = tableRows(table);
+    const sourceColumns = Array.isArray(table?.columns) ? table.columns : Object.keys(sourceRows[0] || {});
+    const inferredGroup = sourceColumns.find((column) => column.endsWith("_id")) || sourceColumns[0] || "";
+    const inferredValue = sourceColumns.find((column) => column !== inferredGroup && sourceRows.some((row) => typeof row[column] === "number")) || "";
+    const groupColumn = String(params.group_by || params.group_column || inferredGroup);
+    const valueColumn = String(params.value_column || params.agg_column || inferredValue);
+    const aggregate = String(params.aggregate || (valueColumn ? "avg" : "count")).toLowerCase();
+    const groups = new Map<any, Record<string, any>[]>();
+    sourceRows.forEach((row) => { const key = row[groupColumn]; groups.set(key, [...(groups.get(key) || []), row]); });
+    columns = [groupColumn, aggregate];
+    rows = [...groups.entries()].map(([key, group]) => {
+      const values = group.map((row) => Number(row[valueColumn])).filter(Number.isFinite);
+      const result = aggregate === "sum" ? values.reduce((sum, value) => sum + value, 0) : aggregate === "avg" ? (values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1)) : aggregate === "min" ? Math.min(...values) : aggregate === "max" ? Math.max(...values) : group.length;
+      return { [groupColumn]: key, [aggregate]: result };
+    });
+    frames.push({ label: "Aggregate groups", detail: `Group by ${groupColumn} and compute ${aggregate}${valueColumn ? ` of ${valueColumn}` : ""}.`, values: { groupColumn, aggregate, rows }, tone: "orange" });
+  } else {
+    return [{ ...frames[0], label: "Unsupported SQL operation", detail: `No verified relational operation is registered for ${operation || "this query"}; the lesson is blocked from release.`, values: { supported: false, operation }, tone: "rose" }];
+  }
+  frames.push({ label: "Result boundary", detail: `The ${operation} result contains ${rows.length} computed row${rows.length === 1 ? "" : "s"}; private grading remains on the server.`, values: { operation, columns, rows, rowCount: rows.length }, tone: "green" });
   return frames;
 }
 
 function genericFrames(params: Params, widgetId?: string): SimulationFrame[] {
   const label = String(params.problem_type || params.system_scenario || params.network_scenario || params.algorithm || widgetId || "concept");
   return [
-    { label: "Observe", detail: `The ${label.replaceAll("_", " ")} model starts from the authored initial state.`, values: { ...params }, tone: "blue" },
-    { label: "Manipulate", detail: "Change one input, then inspect which state transition changed and which invariant stayed fixed.", values: { focus: "one input at a time" }, tone: "orange" },
-    { label: "Explain", detail: "State evidence is visible before the learner commits to a prediction.", values: { evidence: "visible state transition" }, tone: "green" },
+    { label: "Unsupported visual", detail: `No verified state machine is registered for ${label.replaceAll("_", " ")}; this lesson must remain out of release until its engine is authored.`, values: { supported: false, concept: label }, tone: "rose" },
   ];
 }
 
-function makeFrames(params: Params, widgetId?: string): SimulationFrame[] {
+export function buildSimulationFrames(params: Params, widgetId?: string, engineId?: string | null): SimulationFrame[] {
   if (params.network_scenario === "dns_ttl_cache") return dnsFrames(params);
   if (params.array_size && params.initial_values) return memoryFrames(params);
   if (params.stack && params.heap) return referenceFrames(params);
   if (params.objects && params.classes) return dispatchFrames(params);
+  if (params.array && ["sort", "binary", "window", "pointer"].some((token) => String(params.algorithm || "").toLowerCase().includes(token))) return arrayFrames(params);
   if (params.program) return programFrames(params);
-  if (params.nodes && params.edges) return graphFrames(params);
+  if (params.recursion || params.function_type) return recursionFrames(params);
+  if ((params.nodes && params.edges) || params.graph || String(engineId || params.kind || "").toLowerCase().startsWith("bfs")) return graphFrames({ ...params, algorithm: params.algorithm || params.kind || engineId });
   if (params.coins && params.target) return dpFrames(params);
-  if (params.tables) return sqlFrames(params);
-  if (params.system_scenario === "cpu_scheduling" && params.processes) return operatingSystemFrames(params);
+  if (params.tables || params.left || params.right || ["join", "aggregate", "group_by", "filter", "select", "project"].some((token) => String(params.kind || "").toLowerCase().includes(token))) return sqlFrames(params);
+  if (params.processes && (params.system_scenario === "cpu_scheduling" || String(params.algorithm || params.kind || engineId || "").toLowerCase().includes("sched") || String(params.algorithm || params.kind || engineId || "").toLowerCase().includes("round_robin"))) return operatingSystemFrames({ ...params, algorithm: params.algorithm || params.kind || engineId });
   if (params.array) return arrayFrames(params);
   return genericFrames(params, widgetId);
 }
@@ -264,7 +732,7 @@ export default function ConceptSimulation({ params, widgetId, engineId, reducedM
     if (typeof params.target === "number") return { ...params, target: inputValue };
     return params;
   }, [inputValue, params]);
-  const frames = useMemo(() => makeFrames(interactiveParams, widgetId), [interactiveParams, widgetId]);
+  const frames = useMemo(() => buildSimulationFrames(interactiveParams, widgetId, engineId), [interactiveParams, widgetId, engineId]);
   const challenge = useMemo(() => challengeFor(params), [params]);
   const [frameIndex, setFrameIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
