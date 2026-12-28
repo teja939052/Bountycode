@@ -17,6 +17,9 @@ export const EXPERIENCE_TEMPLATES = [
 export type ExperienceTemplate = (typeof EXPERIENCE_TEMPLATES)[number];
 
 export const INSTRUCTIONAL_INTENTS = [
+  "feel",
+  "context",
+  "story",
   "discover",
   "predict",
   "construct",
@@ -505,12 +508,14 @@ export function safeValidateLessonPackage(
  *  existing runtime renderer. Scored activities expose no answers. */
 export type LessonPackageStep = {
   id: string;
-  step_type: "interactive" | "assessment";
+  step_type: "interactive" | "assessment" | "visual_lab";
   title: string;
   content: string;
   instructional_intent: InstructionalIntent;
   widget_id: WidgetId;
   simulation_engine_id?: SimulationEngineId | null;
+  language?: string;
+  scored: boolean;
   simulation_parameters: Record<string, unknown>;
   misconception_feedback: Record<string, string>;
   expected_assignment: Record<string, unknown>;
@@ -523,12 +528,14 @@ export function packageToLessonSteps(
 ): LessonPackageStep[] {
   return package_.activities.map((act) => ({
     id: act.id,
-    step_type: act.scored ? "assessment" : "interactive",
+    step_type: act.scored ? "assessment" : "visual_lab",
     title: act.objective || act.id,
     content: "",
     instructional_intent: act.intent,
     widget_id: act.widget_id,
     simulation_engine_id: act.simulation_engine_id ?? undefined,
+    language: typeof act.parameters.language === "string" ? act.parameters.language : (act.id.toLowerCase().startsWith("java.") ? "java" : undefined),
+    scored: act.scored,
     simulation_parameters: act.parameters,
     misconception_feedback: {},
     expected_assignment: {},

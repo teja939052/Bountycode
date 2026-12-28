@@ -2,33 +2,191 @@
   "schema_version": 1,
   "lesson_id": "java.polymorphism.dispatch.01",
   "content_version": 3,
-  "skill_id": "java.method_overriding",
+  "skill_id": "coding.classes",
   "title": "Java Dynamic Dispatch: The Object Chooses the Override",
   "estimated_minutes": 35,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Notice why one Java call can produce behavior specific to each object.",
+      "parameters": {
+        "question": "A dashboard stores Circle and Rectangle objects as Shape references, then calls area() on each. Why can one loop work for both?",
+        "options": [
+          {
+            "id": "override",
+            "text": "Each runtime object supplies its own area() override"
+          },
+          {
+            "id": "variable",
+            "text": "The variable name changes the method body"
+          },
+          {
+            "id": "copy",
+            "text": "Each Shape reference copies every subclass method"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "Look at the actual object behind each Shape reference and its override."
+      ],
+      "misconception_ids": [
+        "java.dispatch.static_vs_runtime_type"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "rendering multiple Shape implementations"
+      }
+    },
+    {
       "id": "discover",
       "intent": "discover",
       "widget_id": "memory_layout",
-      "simulation_engine_id": null,
+      "simulation_engine_id": "java_dispatch_v1",
       "scored": false,
       "objective": "Bind a superclass reference to a subclass object and inspect the two types separately.",
       "parameters": {
         "stack": [
-          {"name": "pet", "value": "Animal ref → 0x2000", "address": "frame:pet"}
+          {
+            "name": "pet",
+            "value": "Animal ref → 0x2000",
+            "address": "frame:pet"
+          }
         ],
         "heap": [
-          {"name": "dog1 : Dog", "value": "speak() → Dog.speak", "address": "0x2000", "referencedBy": ["pet"]}
+          {
+            "name": "dog1 : Dog",
+            "value": "speak() → Dog.speak",
+            "address": "0x2000",
+            "referencedBy": [
+              "pet"
+            ]
+          }
         ],
-        "class_model": "Animal pet = new Dog(); — the reference exposes Animal methods; the object supplies the override."
+        "class_model": "Animal pet = new Dog(); — the reference exposes Animal methods; the object supplies the override.",
+        "classes": [
+          {
+            "name": "Animal",
+            "super": null,
+            "methods": [
+              {
+                "name": "speak",
+                "class": "Animal"
+              }
+            ]
+          },
+          {
+            "name": "Dog",
+            "super": "Animal",
+            "methods": [
+              {
+                "name": "speak",
+                "class": "Dog"
+              }
+            ]
+          }
+        ],
+        "objects": [
+          {
+            "id": "dog1",
+            "class": "Dog",
+            "fields": {}
+          }
+        ],
+        "reference_bindings": {
+          "pet": {
+            "static_type": "Animal",
+            "object_id": "dog1"
+          }
+        },
+        "question": "Before calling pet.speak(), identify the declared reference type and the actual object type."
       },
-      "allowed_actions": ["inspect_class", "inspect_object", "invoke_method", "reset"],
+      "allowed_actions": [
+        "inspect_class",
+        "inspect_object",
+        "invoke_method",
+        "reset",
+        "complete"
+      ],
       "assessment_ref": null,
-      "hints": ["The reference type limits what can be called; the object's runtime type selects an override."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "hints": [
+        "The reference type limits what can be called; the object's runtime type selects an override."
+      ],
+      "misconception_ids": [
+        "java.dispatch.static_vs_runtime_type"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
+    },
+    {
+      "id": "compare_references",
+      "intent": "compare",
+      "widget_id": "memory_layout",
+      "simulation_engine_id": "java_reference_v1",
+      "scored": false,
+      "objective": "Rebind one Shape reference to different objects and inspect what changed and what stayed the same.",
+      "parameters": {
+        "variables": [
+          {
+            "name": "shape",
+            "type": "Shape"
+          }
+        ],
+        "objects": [
+          {
+            "id": "circle1",
+            "class": "Circle",
+            "fields": {
+              "radius": 2,
+              "area": 12.56
+            },
+            "address": "0x4000"
+          },
+          {
+            "id": "rectangle1",
+            "class": "Rectangle",
+            "fields": {
+              "width": 3,
+              "height": 4,
+              "area": 12
+            },
+            "address": "0x4004"
+          }
+        ],
+        "references": {
+          "shape": "circle1"
+        },
+        "task": "Inspect shape, then reassign it to rectangle1. The reference changes target; neither object is copied or mutated."
+      },
+      "allowed_actions": [
+        "inspect",
+        "reassign_reference",
+        "copy_object",
+        "reset",
+        "complete"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A reference stores which object it points to.",
+        "Reassignment changes the target; it does not copy fields between objects."
+      ],
+      "misconception_ids": [
+        "java.references.assignment_copies_reference"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "repair_link": "java.polymorphism.dispatch.01.debug"
+      }
     },
     {
       "id": "predict",
@@ -39,22 +197,69 @@
       "objective": "Predict which implementation runs through an Animal reference.",
       "parameters": {
         "classes": [
-          {"name": "Animal", "super": null, "methods": [{"name": "speak", "class": "Animal"}]},
-          {"name": "Dog", "super": "Animal", "methods": [{"name": "speak", "class": "Dog"}]}
+          {
+            "name": "Animal",
+            "super": null,
+            "methods": [
+              {
+                "name": "speak",
+                "class": "Animal"
+              }
+            ]
+          },
+          {
+            "name": "Dog",
+            "super": "Animal",
+            "methods": [
+              {
+                "name": "speak",
+                "class": "Dog"
+              }
+            ]
+          }
         ],
-        "objects": [{"id": "dog1", "class": "Dog", "fields": {}}],
-        "reference_bindings": {"pet": {"static_type": "Animal", "object_id": "dog1"}},
+        "objects": [
+          {
+            "id": "dog1",
+            "class": "Dog",
+            "fields": {}
+          }
+        ],
+        "reference_bindings": {
+          "pet": {
+            "static_type": "Animal",
+            "object_id": "dog1"
+          }
+        },
         "question": "Animal pet = new Dog(); pet.speak(); Which class supplies speak()?",
         "options": [
-          {"id": "animal", "text": "Animal"},
-          {"id": "dog", "text": "Dog"},
-          {"id": "both", "text": "Both implementations"}
+          {
+            "id": "animal",
+            "text": "Animal"
+          },
+          {
+            "id": "dog",
+            "text": "Dog"
+          },
+          {
+            "id": "both",
+            "text": "Both implementations"
+          }
         ]
       },
-      "allowed_actions": ["invoke_method", "inspect", "reset"],
+      "allowed_actions": [
+        "invoke_method",
+        "inspect",
+        "reset",
+        "complete"
+      ],
       "assessment_ref": null,
-      "hints": ["For an overridden instance method, dispatch follows the actual object at runtime."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "hints": [
+        "For an overridden instance method, dispatch follows the actual object at runtime."
+      ],
+      "misconception_ids": [
+        "java.overloading_vs_overriding"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -63,13 +268,28 @@
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
+      "scored": false,
       "objective": "Build a small Animal hierarchy and demonstrate dynamic dispatch through a superclass reference.",
-      "parameters": {},
-      "allowed_actions": ["write_code", "run_tests", "submit"],
-      "assessment_ref": "java.polymorphism.dispatch.01.construct.v2",
-      "hints": ["Override the same instance method in each subclass, then store different objects in an Animal reference."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "parameters": {
+        "starter_code": "class Animal { String speak() { return \"animal\"; } }\nclass Dog extends Animal {\n  @Override String speak() { return \"woof\"; }\n}\npublic class Main {\n  public static void main(String[] args) {\n    Animal pet = new Dog();\n    System.out.println(pet.speak());\n  }\n}",
+        "task": "Compile and run the example. Change only the runtime object to Cat, add a Cat override, and predict the output before each run.",
+        "repair_link": "java.polymorphism.dispatch.01.debug",
+        "independent_assessment_skill": "coding.classes",
+        "assessment_availability": "server_catalog_only"
+      },
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The declared type controls which methods are callable at the source line.",
+        "For an overridden instance method, the runtime object's class supplies the implementation."
+      ],
+      "misconception_ids": [
+        "java.dispatch.static_vs_runtime_type"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -83,16 +303,35 @@
       "parameters": {
         "question": "A Dog declares speak(String) while Animal declares speak(). Is the Dog method an override or an overload?",
         "options": [
-          {"id": "override", "text": "Override — the signature is unchanged"},
-          {"id": "overload", "text": "Overload — the parameter list is different"},
-          {"id": "error", "text": "Neither — Java rejects same-name methods"}
+          {
+            "id": "override",
+            "text": "Override — the signature is unchanged"
+          },
+          {
+            "id": "overload",
+            "text": "Overload — the parameter list is different"
+          },
+          {
+            "id": "error",
+            "text": "Neither — Java rejects same-name methods"
+          }
         ],
-        "source_evidence": "Animal.speak() and Dog.speak(String) have different parameter lists."
+        "source_evidence": "Animal.speak() and Dog.speak(String) have different parameter lists.",
+        "repair_link": "java.polymorphism.dispatch.01.construct",
+        "repair_prompt": "Compare the full method signatures. An override keeps the same parameter list; Dog.speak(String) overloads Animal.speak()."
       },
-      "allowed_actions": ["inspect_class", "invoke_method", "reset"],
+      "allowed_actions": [
+        "inspect_class",
+        "invoke_method",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Same name plus a different parameter list is overloading; an override keeps the method signature."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "hints": [
+        "Same name plus a different parameter list is overloading; an override keeps the method signature."
+      ],
+      "misconception_ids": [
+        "java.overloading_vs_overriding"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -108,12 +347,28 @@
         "task": "Add the override and explain why the Shape reference still reaches Circle.area().",
         "focus": "same call site, different runtime object"
       },
-      "allowed_actions": ["write_code", "run_tests", "write_explanation", "reset"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "write_explanation",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["The reference exposes area(); the Circle object supplies the overridden implementation."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "hints": [
+        "The reference exposes area(); the Circle object supplies the overridden implementation."
+      ],
+      "misconception_ids": [
+        "java.overloading_vs_overriding"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.polymorphism",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
@@ -125,22 +380,40 @@
       "parameters": {
         "question": "For an overridden instance method, which type chooses the implementation?",
         "options": [
-          {"id": "runtime", "text": "The actual object's runtime type"},
-          {"id": "static", "text": "Only the reference's declared type"},
-          {"id": "name", "text": "The variable name"}
+          {
+            "id": "runtime",
+            "text": "The actual object's runtime type"
+          },
+          {
+            "id": "static",
+            "text": "Only the reference's declared type"
+          },
+          {
+            "id": "name",
+            "text": "The variable name"
+          }
         ],
         "delay_label": "Recall before reopening the class diagram"
       },
-      "allowed_actions": ["select_option", "reset"],
+      "allowed_actions": [
+        "select_option",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Separate what the compiler lets you call from what the runtime chooses to execute."],
-      "misconception_ids": ["java.overloading_vs_overriding"],
+      "hints": [
+        "Separate what the compiler lets you call from what the runtime chooses to execute."
+      ],
+      "misconception_ids": [
+        "java.overloading_vs_overriding"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": ["java.overloading_vs_overriding"],
+  "misconception_ids": [
+    "java.overloading_vs_overriding"
+  ],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "java.method_overriding",
@@ -149,5 +422,8 @@
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": ["java.classes_objects_java", "java.inheritance_java"]
+  "prerequisites": [
+    "coding.memory_model",
+    "coding.functions"
+  ]
 }

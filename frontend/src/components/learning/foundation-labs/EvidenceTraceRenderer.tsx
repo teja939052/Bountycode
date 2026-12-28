@@ -140,6 +140,11 @@ export default function EvidenceTraceRenderer({ trace, className = "" }: Props) 
   const sourceEnd = sourceLine ? Math.min(sourceLines.length, sourceLine + 2) : 0;
 
   useLayoutEffect(() => {
+    setIndex(0);
+    setPlaying(false);
+  }, [trace.id]);
+
+  useLayoutEffect(() => {
     if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReducedMotion(query.matches);

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from functools import lru_cache
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
@@ -260,7 +261,9 @@ def _available_runtime_lesson(lesson_id: str):
             return package_to_lesson_definition(candidate)
     lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
     if lesson is None:
-        return None
+        lesson = _canonical_package_lesson(lesson_id)
+        if lesson is None:
+            return None
     raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
     return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
 
@@ -268,6 +271,33 @@ def _available_runtime_lesson(lesson_id: str):
 def _runtime_version(lesson, fallback="1.0.0"):
     raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
     return str(raw.get("content_version") or raw.get("version") or fallback)
+
+
+@lru_cache(maxsize=512)
+def _canonical_package_lesson(lesson_id: str) -> Optional[Dict[str, Any]]:
+    """Adapt a validated canonical LessonPackage for the existing server runtime.
+
+    Keep the package source authoritative and preserve private assessment refs
+    only on the server-side step definition. The public content route still
+    returns its own redacted projection.
+    """
+    if not isinstance(lesson_id, str) or not lesson_id or "/" in lesson_id or "\\" in lesson_id:
+        return None
+    from pathlib import Path
+    from app.content.lesson_package import LessonPackage, package_to_lesson_definition
+
+    package_dir = Path(__file__).resolve().parent.parent / "content" / "lesson_packages"
+    path = (package_dir / f"{lesson_id}.json").resolve()
+    if path.parent != package_dir.resolve():
+        return None
+    try:
+        package = LessonPackage.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+    if package.lesson_id != lesson_id:
+        return None
+    return package_to_lesson_definition(package)
+
 
 class LessonRuntime:
     """Manages lesson sessions with server-authoritative evaluation.
@@ -512,7 +542,9 @@ class LessonRuntime:
             if out_of_order and not engine_id:
                 return None, "step_not_current"
             step_id = f"{db_session.lesson_id}_step_{target_step_index}"
-            is_submission = action in _SCORING_ACTIONS
+            is_formative_decision_card = self._is_formative_decision_card(step)
+            is_formative_choice = is_formative_decision_card and action == "select_option"
+            is_submission = action in _SCORING_ACTIONS and not is_formative_choice
             scored_attempts = [
                 s
                 for s in (db_session.submissions or [])
@@ -530,7 +562,11 @@ class LessonRuntime:
                 and ("selected_index" in action_payload or "selected_option_id" in action_payload)
                 and bool(_step_value(step, "options", []))
             )
-            if engine_id and not is_authored_choice:
+            if is_formative_decision_card:
+                result = self._evaluate_formative_decision_card(
+                    step, action, action_payload, db_session, step_id
+                )
+            elif engine_id and not is_authored_choice:
                 result = self._evaluate_simulation_step(
                     step, action, action_payload, db_session, step_id, engine_id
                 )
@@ -726,10 +762,92 @@ class LessonRuntime:
 
     # ── Evaluation ───────────────────────────────────────────────
 
+    def _is_formative_decision_card(self, step: Any) -> bool:
+        data = step if isinstance(step, dict) else step.model_dump()
+        options = data.get("options")
+        return bool(
+            data.get("step_type") == "interactive"
+            and data.get("widget_id") == "decision_card"
+            and not data.get("simulation_engine_id")
+            and not data.get("assessment_ref")
+            and type(data.get("correct_index")) is not int
+            and isinstance(options, list)
+            and len(options) >= 2
+        )
+
+    def _evaluate_formative_decision_card(
+        self,
+        step: Any,
+        action: str,
+        action_payload: Dict[str, Any],
+        db_session: Any,
+        step_id: str,
+    ) -> InteractionResult:
+        """Record an ungraded prediction and require an explicit Continue."""
+        data = step if isinstance(step, dict) else step.model_dump()
+        options = data.get("options") or []
+        if action == "select_option":
+            selected_id = action_payload.get("selected_option_id")
+            selected_index = action_payload.get("selected_index")
+            if selected_id is not None:
+                matches = [
+                    index for index, option in enumerate(options)
+                    if isinstance(option, dict) and option.get("id") == selected_id
+                ]
+                if len(matches) != 1 or (
+                    selected_index is not None
+                    and (type(selected_index) is not int or selected_index != matches[0])
+                ):
+                    return InteractionResult(
+                        correct=None, score=0.0, max_score=0.0,
+                        feedback="Choose one of the available options.",
+                        next_state=LessonState.ACTING,
+                    )
+            elif type(selected_index) is int and 0 <= selected_index < len(options):
+                pass
+            else:
+                return InteractionResult(
+                    correct=None, score=0.0, max_score=0.0,
+                    feedback="Choose one of the available options.",
+                    next_state=LessonState.ACTING,
+                )
+            return InteractionResult(
+                correct=None, score=0.0, max_score=0.0,
+                feedback="Prediction saved. Continue when you are ready to compare it with the explanation.",
+                next_state=LessonState.ACTING,
+            )
+        if action in {"continue", "advance", "acknowledge"}:
+            has_saved_choice = any(
+                item.get("step_id") == step_id
+                and item.get("action") == "select_option"
+                and not _is_scored_submission(item)
+                for item in (db_session.submissions or [])
+            )
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=0.0,
+                feedback="Prediction step completed." if has_saved_choice else "Make a prediction before continuing.",
+                next_state=LessonState.TRANSITIONING if has_saved_choice else LessonState.ACTING,
+            )
+        return InteractionResult(
+            correct=None, score=0.0, max_score=0.0,
+            feedback="Choose an option, then use Continue.",
+            next_state=LessonState.ACTING,
+        )
+
     def _evaluate_default_step(self, step: Any, action: str, action_payload: Dict[str, Any]) -> InteractionResult:
         """Only explicitly supported teaching actions can advance the lesson."""
         data = step if isinstance(step, dict) else step.model_dump()
         kind = data.get("step_type")
+        if kind == "assessment" and data.get("assessment_ref"):
+            return InteractionResult(
+                correct=None,
+                score=0.0,
+                max_score=0.0,
+                feedback="This assessment is not connected to an approved server-side grader yet.",
+                next_state=LessonState.ERROR,
+            )
         if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer"}:
             if action not in {"submit_answer", "select_option", "predict_variable", "check_answer"}:
                 return InteractionResult(feedback="Submit an answer first.", next_state=LessonState.ACTING)
@@ -901,12 +1019,13 @@ class LessonRuntime:
 
             # Return public view — no private data leaks to client
             public_view = engine.public_view(new_state)
+            completed = bool(engine.completion_condition(new_state))
             return InteractionResult(
                 correct=None,
                 score=0.0,
                 max_score=0.0,
-                feedback="State updated.",
-                next_state=LessonState.ACTING,
+                feedback="Simulation completed." if completed else "State updated.",
+                next_state=LessonState.TRANSITIONING if completed else LessonState.ACTING,
                 private_data={"simulation_public_view": public_view},
             )
 

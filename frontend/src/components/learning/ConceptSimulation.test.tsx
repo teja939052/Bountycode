@@ -151,4 +151,29 @@ describe("ConceptSimulation", () => {
     const mutation = buildSimulationFrames({ stack: [{ name: "a", value: "ref → 0x1" }, { name: "b", value: "ref → 0x1" }], heap: [{ id: "obj", value: "old", address: "0x1", referencedBy: ["a", "b"] }], mutation: { object_id: "obj", value: "new" } });
     expect(mutation.at(-2)?.values).toMatchObject({ after: { value: "new" }, observers: ["a", "b"] });
   });
+
+  it("marks loops that hit the trace safety cap as incomplete", () => {
+    const frames = buildSimulationFrames({ program: [{ op: "loop", condition: "true", body: [] }] });
+    expect(frames.at(-1)?.tone).toBe("rose");
+    expect(frames.at(-1)?.detail).toMatch(/40-iteration safety limit/i);
+    expect(frames.at(-1)?.label).not.toMatch(/Loop exits/);
+  });
+
+  it("stops when a loop initializer cannot be evaluated", () => {
+    const frames = buildSimulationFrames({ program: [
+      { op: "loop", initial: { op: "assign", variable: "count", expression: "unknown + 1" }, condition: "count < 2", body: [] },
+      { op: "print", expression: '"continued"' },
+    ] });
+    expect(frames.at(-1)?.tone).toBe("rose");
+    expect(frames.at(-1)?.values?.output).toEqual([]);
+  });
+
+  it("refuses binary-search and two-pointer traces on unsorted arrays", () => {
+    for (const algorithm of ["binary_search", "two_pointer"]) {
+      const frames = buildSimulationFrames({ algorithm, array: [1, 8, 3, 10], target: 11 });
+      expect(frames[0].tone).toBe("rose");
+      expect(frames[0].values?.supported).toBe(false);
+      expect(frames[0].label).toBe("Sorted input required");
+    }
+  });
 });

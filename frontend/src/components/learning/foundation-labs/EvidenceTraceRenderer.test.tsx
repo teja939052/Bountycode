@@ -43,6 +43,23 @@ describe("EvidenceTraceRenderer", () => {
     expect(screen.getByText("Step 1 of 2")).toBeInTheDocument();
   });
 
+  it("resets playback when a different trace is loaded", () => {
+    const { rerender } = render(<EvidenceTraceRenderer trace={trace} />);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Step 2 of 2")).toBeInTheDocument();
+
+    const nextTrace: EvidenceTrace = {
+      ...trace,
+      id: "different-trace",
+      title: "A new trace",
+      frames: [{ title: "First new step", narration: "New program state.", cells: [] }],
+    };
+    rerender(<EvidenceTraceRenderer trace={nextTrace} />);
+
+    expect(screen.getByText("Step 1 of 1")).toBeInTheDocument();
+    expect(screen.getByText("First new step")).toBeInTheDocument();
+  });
+
   it("renders reduced-motion status without relying on animation", () => {
     const matchMedia = window.matchMedia;
     window.matchMedia = vi.fn().mockImplementation((query: string) => ({

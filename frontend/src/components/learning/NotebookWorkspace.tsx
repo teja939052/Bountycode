@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, CSSProperties } from "react";
 import useReducedMotion from "../../hooks/useReducedMotion";
 
 export const NOTEBOOK_BEATS = [
@@ -11,11 +11,47 @@ export const NOTEBOOK_BEATS = [
   "Return",
 ] as const;
 
+const PALETTES = {
+  java: { ink: "#7c2d12", accent: "#c2410c", tint: "#fff1e8", border: "#f1c9b2", surface: "#fff8f2" },
+  python: { ink: "#1e3a8a", accent: "#2563eb", tint: "#eaf1ff", border: "#c7d9f8", surface: "#f7faff" },
+  memory: { ink: "#4338ca", accent: "#4f46e5", tint: "#eeecff", border: "#d8d3fc", surface: "#faf9ff" },
+  algorithms: { ink: "#115e59", accent: "#0f766e", tint: "#e6f7f3", border: "#bde6dc", surface: "#f4fdfa" },
+  data: { ink: "#6b21a8", accent: "#9333ea", tint: "#f5eaff", border: "#e4cff6", surface: "#fcf8ff" },
+  systems: { ink: "#334155", accent: "#475569", tint: "#edf2f7", border: "#cbd5e1", surface: "#f8fafc" },
+  aptitude: { ink: "#854d0e", accent: "#a16207", tint: "#fff5d8", border: "#eedfa9", surface: "#fffcf3" },
+  language: { ink: "#9d174d", accent: "#be185d", tint: "#fce7f3", border: "#f4c7dd", surface: "#fff7fb" },
+  general: { ink: "#17613d", accent: "#41825d", tint: "#eaf5ec", border: "#c9dbce", surface: "#f8fbf7" },
+} as const;
+
+export function resolveNotebookPalette(topic: string) {
+  const key = topic.toLowerCase();
+  if (/\b(java|jvm)\b/.test(key)) return PALETTES.java;
+  if (/\bpython\b/.test(key)) return PALETTES.python;
+  if (/pointer|memory|reference|\bc\+\+\b|\bc language\b/.test(key)) return PALETTES.memory;
+  if (/dsa|array|graph|tree|sort|search|algorithm|dynamic programming|recursion|stack|queue/.test(key)) return PALETTES.algorithms;
+  if (/sql|dbms|database|relation|query/.test(key)) return PALETTES.data;
+  if (/operating system|network|dns|cpu|scheduling|concurrency|computer architecture/.test(key)) return PALETTES.systems;
+  if (/aptitude|quant|probability|percentage|ratio|arithmetic|logical|reasoning/.test(key)) return PALETTES.aptitude;
+  if (/verbal|english|grammar|interview|communication/.test(key)) return PALETTES.language;
+  return PALETTES.general;
+}
+
+const BEAT_TASKS = [
+  "Connect to a familiar situation",
+  "Explore the underlying state",
+  "Commit to a prediction",
+  "Construct a working solution",
+  "Find and repair a misconception",
+  "Apply the idea to a new case",
+  "Retrieve the idea independently",
+] as const;
+
 type NotebookWorkspaceProps = {
   enabled?: boolean;
   title: string;
   beatIndex: number;
   concept: string;
+  topicId?: string;
   progress: number;
   authoredVisual?: boolean;
   authoredTrace?: boolean;
@@ -34,6 +70,7 @@ export default function NotebookWorkspace({
   title,
   beatIndex,
   concept,
+  topicId,
   progress,
   authoredVisual = false,
   authoredTrace = false,
@@ -46,6 +83,8 @@ export default function NotebookWorkspace({
   if (!enabled) return <>{children}</>;
   const safeBeatIndex = Math.max(0, Math.min(NOTEBOOK_BEATS.length - 1, beatIndex));
   const safeProgress = clampProgress(progress);
+  const palette = resolveNotebookPalette([topicId, title, concept].filter(Boolean).join(" "));
+  const theme = { "--nb-ink": palette.ink, "--nb-accent": palette.accent, "--nb-tint": palette.tint, "--nb-border": palette.border, "--nb-surface": palette.surface } as CSSProperties;
   const evidence = [
     authoredVisual ? "Interactive visual authored" : null,
     authoredTrace ? "Runtime trace authored" : null,
@@ -54,29 +93,28 @@ export default function NotebookWorkspace({
   return (
     <section
       aria-label="Notebook learning workspace"
+      style={theme}
       data-reduced-motion={reducedMotion ? "true" : "false"}
-      className="mb-6 overflow-hidden rounded-[1.75rem] border border-[#d9e5dc] bg-[#fffdf9] shadow-[0_12px_40px_rgba(35,59,45,0.08)]"
+      className="mb-6 overflow-hidden rounded-[1.75rem] border border-[var(--nb-border)] bg-[#fffdf9] shadow-[0_12px_40px_rgba(35,59,45,0.08)]"
     >
-      <header className="border-b border-[#e5ece6] bg-[#f8fbf7] px-4 py-4 sm:px-6">
+      <header className="border-b border-[var(--nb-border)] bg-[var(--nb-surface)] px-4 py-4 sm:px-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#17613d]">
+            <p className="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[var(--nb-ink)]">
               BountyForge notebook
             </p>
-            <p className="mt-1 text-lg font-semibold text-[#21382b]">{title}</p>
-            <p className="mt-1 max-w-2xl text-sm leading-6 text-[#52695a]">{concept}</p>
+            <p className="mt-1 text-lg font-semibold text-[var(--nb-ink)]">{title}</p>
+            <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-700">{concept}</p>
+            <p className="mt-1 text-xs font-medium text-[var(--nb-ink)]">{BEAT_TASKS[safeBeatIndex]}</p>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-[#52695a]" aria-live="polite">
-            <span className="rounded-full border border-[#c9dbce] bg-white px-2.5 py-1">
-              {reducedMotion ? "Reduced motion" : "Motion supported"}
-            </span>
+          <div className="flex items-center gap-2 text-[11px] text-slate-700" aria-live="polite">
             <span>{safeProgress}% complete</span>
           </div>
         </div>
 
         <div className="mt-4" role="progressbar" aria-label="Notebook progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={safeProgress}>
-          <div className="h-1.5 overflow-hidden rounded-full bg-[#e0ebe2]">
-            <div className="h-full rounded-full bg-[#41825d] motion-reduce:transition-none" style={{ width: `${safeProgress}%`, transition: reducedMotion ? "none" : "width 280ms ease" }} />
+          <div className="h-1.5 overflow-hidden rounded-full bg-[var(--nb-tint)]">
+            <div className="h-full rounded-full bg-[var(--nb-accent)] motion-reduce:transition-none" style={{ width: `${safeProgress}%`, transition: reducedMotion ? "none" : "width 280ms ease" }} />
           </div>
         </div>
 
@@ -94,12 +132,11 @@ export default function NotebookWorkspace({
                     onClick={() => onBeatSelect?.(index)}
                     className={`min-h-10 w-full rounded-xl border px-2 py-2 text-left text-xs font-semibold transition-colors motion-reduce:transition-none ${
                       current
-                        ? "border-[#41825d] bg-[#eaf5ec] text-[#17613d]"
-                        : "border-[#d9e5dc] bg-white text-[#52695a] hover:border-[#9ab6a4] hover:bg-[#f3f8f4]"
+                        ? "border-[var(--nb-accent)] bg-[var(--nb-tint)] text-[var(--nb-ink)]"
+                        : "border-[var(--nb-border)] bg-white text-slate-700 hover:border-[var(--nb-accent)] hover:bg-[var(--nb-tint)]"
                     }`}
                   >
-                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#7a9080]">0{index + 1}</span>
-                    {beat} stage
+                    {beat}
                   </button>
                 </li>
               );
@@ -110,7 +147,7 @@ export default function NotebookWorkspace({
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-2" aria-label="Authored evidence">
             {evidence.length > 0 ? evidence.map((item) => (
-              <span key={item} className="rounded-full border border-[#c9dbce] bg-white px-2.5 py-1 text-[11px] text-[#205039]">{item}</span>
+              <span key={item} className="rounded-full border border-[var(--nb-border)] bg-white px-2.5 py-1 text-[11px] text-[var(--nb-ink)]">{item}</span>
             )) : (
               <span className="rounded-full border border-[#eadfca] bg-[#fffaf0] px-2.5 py-1 text-[11px] text-[#7a5b22]">Written model only</span>
             )}
@@ -119,14 +156,14 @@ export default function NotebookWorkspace({
             <button
               type="button"
               onClick={onReplay}
-              className="min-h-10 rounded-lg border border-[#9ab6a4] bg-white px-3 text-xs font-semibold text-[#205039] hover:bg-[#f3f8f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17613d]"
+              className="min-h-10 rounded-lg border border-[var(--nb-border)] bg-white px-3 text-xs font-semibold text-[var(--nb-ink)] hover:bg-[var(--nb-tint)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--nb-ink)]"
             >
               Replay
             </button>
             <button
               type="button"
               onClick={onReset}
-              className="min-h-10 rounded-lg border border-[#d9e5dc] bg-transparent px-3 text-xs font-semibold text-[#52695a] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17613d]"
+              className="min-h-10 rounded-lg border border-[var(--nb-border)] bg-transparent px-3 text-xs font-semibold text-slate-700 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--nb-ink)]"
             >
               Reset
             </button>

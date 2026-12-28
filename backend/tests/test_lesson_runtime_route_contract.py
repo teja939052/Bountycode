@@ -68,3 +68,22 @@ async def test_interact_preserves_domain_action_payload(monkeypatch, action, pay
         user={"id": str(uuid4())},
     )
     assert response.feedback == "recorded"
+
+def test_canonical_java_package_is_adapted_into_backend_runtime(monkeypatch):
+    import app.services.lesson_runtime as runtime
+
+    monkeypatch.setattr(runtime, "get_lesson_by_id", lambda _: None)
+    monkeypatch.setattr(runtime, "get_lesson_dict", lambda _: None)
+    monkeypatch.setattr(runtime, "EXAMPLE_BY_ID", {})
+    monkeypatch.setattr(runtime, "lesson_available", lambda raw, lesson_id, preview: True)
+    runtime._canonical_package_lesson.cache_clear()
+
+    lesson = runtime._available_runtime_lesson("java.arrays.02")
+
+    assert lesson is not None
+    assert lesson["canonical_skill"] == "coding.arrays"
+    assert len(lesson["steps"]) == 6
+    construct = next(step for step in lesson["steps"] if step["id"] == "construct")
+    assert construct["step_type"] in {"assessment", "interactive"}
+    assert "assessment_ref" in construct
+    assert "scored" in construct

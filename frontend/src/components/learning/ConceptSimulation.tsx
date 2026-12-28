@@ -51,6 +51,11 @@ function arrayFrames(params: Params): SimulationFrame[] {
   const algorithm = String(params.algorithm || "traverse").toLowerCase();
   const frames: SimulationFrame[] = [{ label: "Initial state", detail: `The sequence starts as [${original.join(", ")}].`, values: { algorithm }, tone: "blue" }];
   const values = [...original];
+  const requiresSortedInput = algorithm.includes("binary") || algorithm.includes("pointer");
+  if (requiresSortedInput && values.some((value, index) => index > 0 && values[index - 1] > value)) {
+    const concept = algorithm.includes("binary") ? "Binary search" : "The two-pointer sum trace";
+    return [{ label: "Sorted input required", detail: `${concept} can discard or move ranges safely only when the sequence is sorted. Sort the values or author a different verified trace.`, values: { algorithm, array: original, supported: false }, tone: "rose" }];
+  }
   const push = (label: string, detail: string, highlight: number[], tone: SimulationFrame["tone"] = "orange") => frames.push({ label, detail, values: { array: [...values], algorithm }, highlight, tone });
 
   if (algorithm.includes("binary")) {
@@ -344,10 +349,14 @@ function programFrames(params: Params): SimulationFrame[] {
     if (op === "loop") {
       if (operation.initial && !execute(operation.initial, index, depth + 1)) return false;
       let iterations = 0;
+      let conditionSatisfied = false;
       while (iterations < 40) {
         const condition = operation.condition === undefined ? { ok: true, value: iterations < Number(operation.iterations ?? 0) } : evaluateExpression(expressionInput(operation.condition), variables, language);
         if (!condition.ok) return unsupported(index, op, "The loop condition is not supported by the deterministic evaluator.");
-        if (!condition.value) break;
+        if (!condition.value) {
+          conditionSatisfied = true;
+          break;
+        }
         snapshot(index, op, `Loop iteration ${iterations + 1} begins while the condition is true.`);
         if (Array.isArray(operation.body) && !operation.body.every((child: any) => execute(child, index, depth + 1))) return false;
         if (operation.update) {
@@ -356,7 +365,7 @@ function programFrames(params: Params): SimulationFrame[] {
         }
         iterations += 1;
       }
-      if (iterations >= 40) return unsupported(index, op, "Execution trace truncated after 40 loop iterations; no normal exit is being claimed.");
+      if (!conditionSatisfied) return unsupported(index, op, "Trace truncated: execution tracing stopped at the 40-iteration safety limit while the loop condition remained true.");
       snapshot(index, op, `Loop exits after ${iterations} iteration${iterations === 1 ? "" : "s"}.`, "green");
       return true;
     }

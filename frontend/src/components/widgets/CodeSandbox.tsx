@@ -26,6 +26,7 @@ interface CodeSandboxProps {
   hiddenTests?: number;
   passingScore?: number;
   maxAttempts?: number;
+  scored?: boolean;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
   misconceptionFeedback?: Record<string, string>;
 }
@@ -43,6 +44,7 @@ export default function CodeSandbox({
   hiddenTests = 0,
   passingScore = 70,
   maxAttempts = 3,
+  scored = true,
   onAction,
   misconceptionFeedback,
 }: CodeSandboxProps) {
@@ -65,7 +67,7 @@ export default function CodeSandbox({
   useEffect(() => {
     const init = async () => {
       try {
-        if (sessionId && sessionStudentId) return; // Use parent session
+        if (!scored || (sessionId && sessionStudentId)) return; // Unscored preview never opens a grading session
         const started = await api.lessonRuntime.startSession(skillId);
         setSessionId(started.session_id);
         setLocalStudentId(started.student_id);
@@ -74,9 +76,10 @@ export default function CodeSandbox({
       }
     };
     init();
-  }, [skillId, sessionId, sessionStudentId]);
+  }, [skillId, sessionId, sessionStudentId, scored]);
 
   const handleSubmit = useCallback(async () => {
+    if (!scored) return;
     setAttempts((a) => a + 1);
     setSubmitted(true);
 
@@ -102,7 +105,7 @@ export default function CodeSandbox({
       setResult(null);
       setFeedback("Grading unavailable. No successful result was recorded.");
     }
-  }, [code, sessionId, sessionStudentId, sessionIdFromProp, localStudentId, onAction]);
+  }, [code, scored, sessionId, sessionStudentId, sessionIdFromProp, localStudentId, onAction]);
 
   const handleReset = useCallback(() => {
     setCode(starterCode);
@@ -119,7 +122,7 @@ export default function CodeSandbox({
           <div>
             <h3 className="font-bold text-text-primary text-sm">Code Laboratory</h3>
             <p className="text-xs text-text-muted">
-              Write code that passes server-graded tests
+              {scored ? "Write code that passes server-graded tests" : "Local preview · ungraded · progress is not persisted"}
             </p>
           </div>
           <span className="text-xs font-mono text-text-muted bg-white px-2 py-1 rounded">
@@ -186,17 +189,18 @@ export default function CodeSandbox({
             setPracticeRunning(true);
             setPracticeOutput("");
             try {
-              if (!browserCompilerEnabled(language)) throw new Error("Local practice runtime is not enabled. Submit to grade on the server.");
+              if (!browserCompilerEnabled(language)) throw new Error("Local practice runtime is not enabled for this language.");
               const run = await runBrowserCode(language, code);
               setPracticeOutput((run.stdout + "\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
+              onAction?.("run_local", { language, success: run.success });
             } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); }
             finally { setPracticeRunning(false); }
           }}>
             <Play size={14} /> Run
           </Button>
-          <Button variant="primary" size="sm" onClick={handleSubmit} disabled={submitted && attempts >= maxAttempts}>
+          {scored && <Button variant="primary" size="sm" onClick={handleSubmit} disabled={submitted && attempts >= maxAttempts}>
             {submitted && attempts >= maxAttempts ? "Max attempts reached" : "Submit"}
-          </Button>
+          </Button>}
           <Button variant="ghost" size="sm" onClick={() => {
             setCode(starterCode);
             setResult(null);

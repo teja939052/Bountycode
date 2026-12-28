@@ -328,21 +328,31 @@ def validate_lesson_package(
 # ─── Compatibility adapter ──────────────────────────────────────────────────
 
 
-def activity_to_step(act: Activity, index: int) -> Dict[str, Any]:
+def activity_to_step(act: Activity, index: int, lesson_id: str = "") -> Dict[str, Any]:
     """Convert an Activity into a LessonStep-compatible dict for the existing runtime."""
+    parameters = dict(act.parameters or {})
+    language = parameters.get("language") or parameters.get("target_language")
+    if not language and lesson_id.split(".", 1)[0] in {"java", "python", "c", "cpp"}:
+        language = lesson_id.split(".", 1)[0]
     return {
         "id": act.id,
-        "step_type": "interactive" if not act.scored else "assessment",
+        "step_id": act.id,
+        "step_type": "visual_lab" if not act.scored else "assessment",
         "title": act.objective or act.id,
-        "content": "",
+        "content": act.objective or "",
         "instructional_intent": act.intent,
+        "language": language,
+        "options": parameters.get("options", []) if not act.scored else [],
         "widget_id": act.widget_id,
         "simulation_engine_id": act.simulation_engine_id,
-        "simulation_parameters": act.parameters,
+        "simulation_parameters": parameters,
         "misconception_feedback": {},
         "expected_assignment": {},
         "hints": act.hints,
         "correct_index": None,
+        "assessment_ref": act.assessment_ref,
+        "scored": act.scored,
+        "allowed_actions": act.allowed_actions,
     }
 
 
@@ -359,12 +369,13 @@ def package_to_lesson_definition(package: LessonPackage) -> Dict[str, Any]:
         "concept": package.title,
         "mental_model": "",
         "canonical_skill": package.skill_id,
+        "skill_id": package.skill_id,
         "estimated_minutes": package.estimated_minutes,
         "diamonds": 50,
         "mastery_evidence": [],
         "why_this_matters": "",
         "builds_toward": package.skill_id,
-        "steps": [activity_to_step(a, i) for i, a in enumerate(package.activities)],
+        "steps": [activity_to_step(a, i, package.lesson_id) for i, a in enumerate(package.activities)],
         "lesson_beats": notebook_beat_coverage(package.activities),
         "unlocks": "",
         "experience": package.experience,

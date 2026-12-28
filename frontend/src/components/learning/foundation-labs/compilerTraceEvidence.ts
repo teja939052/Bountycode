@@ -13,6 +13,20 @@ function subjectFor(trace: NormalizedTrace): EvidenceSubject {
   return trace.steps.some((step) => step.cells.length > 0) ? "variables" : "control-flow";
 }
 
+function traceFingerprint(trace: NormalizedTrace, sourceCode?: string): string {
+  const identity = JSON.stringify([
+    sourceCode ?? "",
+    trace.steps.map((step) => [step.line, step.action, step.explanation, step.cells]),
+    trace.output,
+  ]);
+  let hash = 2166136261;
+  for (let index = 0; index < identity.length; index += 1) {
+    hash ^= identity.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16);
+}
+
 /**
  * Converts the canonical compiler response into the existing evidence renderer's
  * contract. Unsupported or illustrative responses return null so they cannot be
@@ -35,7 +49,7 @@ export function compilerTraceToEvidenceTrace(
   }));
 
   return {
-    id: `compiler:${language}:${trace.source}:${trace.steps.length}`,
+    id: `compiler:${language}:${trace.source}:${traceFingerprint(trace, sourceCode)}`,
     title: `${language.toUpperCase()} execution evidence`,
     subject: subjectFor(trace),
     frames,

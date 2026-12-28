@@ -2,11 +2,52 @@
   "schema_version": 1,
   "lesson_id": "java.arrays.02",
   "content_version": 2,
-  "skill_id": "coding.arrays",
+  "skill_id": "dsa.arrays",
   "title": "Java Arrays — Indexes, Loops and Boundaries",
   "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect zero-based indexing to a real list of student scores.",
+      "parameters": {
+        "question": "A class has four scores stored in an array. Which index names the fourth score?",
+        "options": [
+          {
+            "id": "three",
+            "text": "3, because indexes start at 0"
+          },
+          {
+            "id": "four",
+            "text": "4, because the fourth item has index 4"
+          },
+          {
+            "id": "length",
+            "text": "The array length, because it points to the last cell"
+          }
+        ],
+        "reveal_mode": "after_student_choice"
+      },
+      "allowed_actions": [
+        "select_option",
+        "inspect",
+        "reset"
+      ],
+      "hints": [
+        "The first cell is index 0; count forward from there."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "scenario": "read one student's score from a fixed-size class array"
+      }
+    },
     {
       "id": "discover",
       "intent": "discover",
@@ -14,11 +55,31 @@
       "simulation_engine_id": "array_algorithm_v1",
       "scored": false,
       "objective": "Observe how an index selects one array cell and how a traversal moves through the array.",
-      "parameters": {"array": [12, 7, 19, 4], "algorithm": "traverse", "pointers": {"index": 0}},
-      "allowed_actions": ["move_pointer", "inspect", "reset"],
+      "parameters": {
+        "array": [
+          12,
+          7,
+          19,
+          4
+        ],
+        "algorithm": "traverse",
+        "pointers": {
+          "index": 0
+        }
+      },
+      "allowed_actions": [
+        "move_pointer",
+        "inspect",
+        "reset",
+        "complete"
+      ],
       "assessment_ref": null,
-      "hints": ["The first cell is index 0; each move changes the index, not the array length."],
-      "misconception_ids": ["prog.off_by_one"],
+      "hints": [
+        "The first cell is index 0; each move changes the index, not the array length."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -31,19 +92,69 @@
       "objective": "Predict which branch a Java loop takes before it reaches the array boundary.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
-          {"op": "assign", "variable": "limit", "expression": {"kind": "literal", "value": 3}},
-          {"op": "branch", "condition": {"kind": "binary", "operator": "<", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "variable", "name": "limit"}}, "if_true": 3, "if_false": 5},
-          {"op": "print", "expression": {"kind": "variable", "name": "i"}},
-          {"op": "jump", "target": 5},
-          {"op": "halt"}
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "limit",
+            "expression": {
+              "kind": "literal",
+              "value": 3
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "limit"
+              }
+            },
+            "if_true": 3,
+            "if_false": 5
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "jump",
+            "target": 5
+          },
+          {
+            "op": "halt"
+          }
         ],
         "language_note": "Java uses i < values.length for a safe zero-based traversal."
       },
-      "allowed_actions": ["step_forward", "step_backward", "reset"],
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "complete"
+      ],
       "assessment_ref": null,
-      "hints": ["With length 3, valid indexes are 0, 1 and 2; index 3 is outside the array."],
-      "misconception_ids": ["prog.off_by_one"],
+      "hints": [
+        "With length 3, valid indexes are 0, 1 and 2; index 3 is outside the array."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -52,13 +163,27 @@
       "intent": "construct",
       "widget_id": "code_sandbox",
       "simulation_engine_id": null,
-      "scored": true,
+      "scored": false,
       "objective": "Write a Java loop that visits every array element exactly once and computes an aggregate.",
-      "parameters": {},
-      "allowed_actions": ["write_code", "run_tests", "submit"],
-      "assessment_ref": "java.arrays.02.construct.v2",
-      "hints": ["Start at index 0 and stop before values.length. Do not use <= for the upper bound."],
-      "misconception_ids": ["prog.off_by_one"],
+      "parameters": {
+        "starter_code": "public class Main {\n  public static void main(String[] args) {\n    int[] values = {12, 7, 19, 4};\n    int total = 0;\n    // Visit every valid index exactly once and add its value.\n  }\n}",
+        "task": "Implement a boundary-safe loop that visits indexes 0 through values.length - 1, computes the total, and prints it.",
+        "repair_link": "java.arrays.02.debug",
+        "independent_assessment_skill": "dsa.arrays",
+        "assessment_availability": "server_catalog_only"
+      },
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Start at index 0 and stop before values.length. Do not use <= for the upper bound."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -71,23 +196,95 @@
       "objective": "Find the boundary mistake that reads one cell past the end of a Java array.",
       "parameters": {
         "program": [
-          {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 0}},
-          {"op": "assign", "variable": "length", "expression": {"kind": "literal", "value": 4}},
-          {"op": "branch", "condition": {"kind": "binary", "operator": "<=", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "variable", "name": "length"}}, "if_true": 3, "if_false": 6},
-          {"op": "print", "expression": {"kind": "variable", "name": "i"}},
-          {"op": "assign", "variable": "i", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "i"}, "right": {"kind": "literal", "value": 1}}},
-          {"op": "jump", "target": 2},
-          {"op": "halt"}
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "length",
+            "expression": {
+              "kind": "literal",
+              "value": 4
+            }
+          },
+          {
+            "op": "branch",
+            "condition": {
+              "kind": "binary",
+              "operator": "<=",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "length"
+              }
+            },
+            "if_true": 3,
+            "if_false": 6
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "i"
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "i",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "op": "jump",
+            "target": 2
+          },
+          {
+            "op": "halt"
+          }
         ],
-        "array": [12, 7, 19, 4],
+        "array": [
+          12,
+          7,
+          19,
+          4
+        ],
         "buggy_code": "int[] values = {12, 7, 19, 4};\nfor (int i = 0; i <= values.length; i++) {\n  System.out.println(values[i]);\n}",
         "symptom": "The traversal eventually requests an index that the array does not contain.",
-        "repair_prompt": "Change only the loop condition and trace the final valid index."
+        "repair_prompt": "Change only the loop condition and trace the final valid index.",
+        "repair_link": "java.arrays.02.construct"
       },
-      "allowed_actions": ["inspect", "select_range", "trace", "reset"],
+      "allowed_actions": [
+        "inspect",
+        "select_range",
+        "trace",
+        "reset",
+        "complete"
+      ],
       "assessment_ref": null,
-      "hints": ["length is a count; the last index is length - 1. Stop before length."],
-      "misconception_ids": ["prog.off_by_one"],
+      "hints": [
+        "length is a count; the last index is length - 1. Stop before length."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -103,12 +300,28 @@
         "task": "Add the loop and the boundary-safe condition. Explain why a break is safe after a match.",
         "focus": "array traversal plus conditional exit"
       },
-      "allowed_actions": ["write_code", "run_tests", "write_explanation", "reset"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "write_explanation",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Use i < scores.length, then compare scores[i] with 71 before deciding whether to stop."],
-      "misconception_ids": ["prog.off_by_one"],
+      "hints": [
+        "Use i < scores.length, then compare scores[i] with 71 before deciding whether to stop."
+      ],
+      "misconception_ids": [
+        "prog.off_by_one"
+      ],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "independent_assessment": {
+          "source": "server_released_assessment_catalog",
+          "skill_id": "coding.arrays",
+          "gate": "available_released_check_required",
+          "require_fresh_attempt": true
+        }
+      }
     },
     {
       "id": "retrieve",
@@ -120,22 +333,40 @@
       "parameters": {
         "question": "Which condition visits every valid index of an array called values?",
         "options": [
-          {"id": "safe", "text": "i >= 0 && i < values.length"},
-          {"id": "too_far", "text": "i <= values.length"},
-          {"id": "one_based", "text": "i > 0 && i <= values.length"}
+          {
+            "id": "safe",
+            "text": "i >= 0 && i < values.length"
+          },
+          {
+            "id": "too_far",
+            "text": "i <= values.length"
+          },
+          {
+            "id": "one_based",
+            "text": "i > 0 && i <= values.length"
+          }
         ],
         "delay_label": "Recall after a short break"
       },
-      "allowed_actions": ["select_option", "reset"],
+      "allowed_actions": [
+        "select_option",
+        "reset"
+      ],
       "assessment_ref": null,
-      "hints": ["Zero is a valid first index; length itself is not a valid index."],
-      "misconception_ids": ["java.misconception.off_by_one"],
+      "hints": [
+        "Zero is a valid first index; length itself is not a valid index."
+      ],
+      "misconception_ids": [
+        "java.misconception.off_by_one"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     }
   ],
   "hints": [],
-  "misconception_ids": ["prog.off_by_one"],
+  "misconception_ids": [
+    "prog.off_by_one"
+  ],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
     "canonical_skill": "coding.arrays",
@@ -144,5 +375,7 @@
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-  "prerequisites": []
+  "prerequisites": [
+    "coding.variables"
+  ]
 }

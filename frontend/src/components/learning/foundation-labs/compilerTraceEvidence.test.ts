@@ -38,6 +38,15 @@ describe("compilerTraceToEvidenceTrace", () => {
     expect(trace?.evidence.note).toContain("Not tamper-proof");
   });
 
+  it("assigns different identities to different programs with the same step count", () => {
+    const normalized = normalizeTrace(response, 2);
+    const first = compilerTraceToEvidenceTrace(normalized, "python", "x = 7\nprint(x)");
+    const second = compilerTraceToEvidenceTrace(normalized, "python", "x = 9\nprint(x)");
+
+    expect(first?.frames).toHaveLength(second?.frames.length);
+    expect(first?.id).not.toBe(second?.id);
+  });
+
   it("does not adapt illustrative or unavailable responses", () => {
     expect(compilerTraceToEvidenceTrace(normalizeTrace({ ...response, source: "ai_trace", execution_verified: false }, 2), "python")).toBeNull();
     expect(compilerTraceToEvidenceTrace(normalizeTrace({ success: false, error: "offline" }, 2), "python")).toBeNull();

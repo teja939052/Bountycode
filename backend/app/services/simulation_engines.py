@@ -17,6 +17,7 @@ so the Lesson Runtime can route steps to the correct engine.
 from __future__ import annotations
 
 import random
+import copy
 from typing import Any, Dict, List, Optional
 
 from app.services.lesson_runtime import (
@@ -516,7 +517,297 @@ class PythonReferenceEngine(SimulationEngine):
 register_simulation_engine(PythonReferenceEngine())
 
 # ═════════════════════════════════════════════════════════════════════════════
-# 4. java_dispatch_v1 — Java method dispatch simulation engine
+# ═════════════════════════════════════════════════════════════════════════════
+# 4. java_reference_v1 — Java primitive values and object references
+# ═════════════════════════════════════════════════════════════════════════════
+# Models Java assignment semantics explicitly: primitive assignment copies a
+# value, object assignment copies a reference, and field mutation changes the
+# shared heap object. It accepts the older stack/heap package shape as well as
+# the normalized variables/objects/references shape.
+
+class JavaReferenceEngine(SimulationEngine):
+    engine_id = "java_reference_v1"
+    label = "Java Object References"
+    subject = "java_object_references"
+
+    _PRIMITIVES = {"boolean", "byte", "short", "char", "int", "long", "float", "double"}
+
+    def _initial_state(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
+        objects: Dict[str, Dict[str, Any]] = {}
+        references: Dict[str, Optional[str]] = {}
+        primitives: Dict[str, Dict[str, Any]] = {}
+        order: List[str] = []
+
+        for item in parameters.get("objects", []):
+            if not isinstance(item, dict):
+                continue
+            object_id = item.get("id")
+            if not isinstance(object_id, str) or not object_id.strip():
+                continue
+            objects[object_id] = {
+                "id": object_id,
+                "class": item.get("class") or item.get("type") or "Object",
+                "fields": dict(item.get("fields") or {}),
+                "address": item.get("address") or object_id,
+            }
+
+        # Older lesson packages encode heap objects by display name/address and
+        # stack references as "ref → address". Preserve this authoring format.
+        address_to_id: Dict[str, str] = {}
+        for index, item in enumerate(parameters.get("heap", [])):
+            if not isinstance(item, dict):
+                continue
+            address = str(item.get("address") or f"heap:{index + 1}")
+            object_id = item.get("id") or item.get("name") or address
+            object_id = str(object_id)
+            if object_id not in objects:
+                objects[object_id] = {
+                    "id": object_id,
+                    "class": item.get("class") or item.get("type") or str(item.get("name") or "Object").split("#", 1)[0],
+                    "fields": dict(item.get("fields") or ({"value": item["value"]} if "value" in item else {})),
+                    "address": address,
+                }
+            address_to_id[address] = object_id
+            address_to_id[object_id] = object_id
+
+        raw_variables = parameters.get("variables", [])
+        if isinstance(raw_variables, dict):
+            raw_variables = [{"name": name, **(value if isinstance(value, dict) else {"value": value})} for name, value in raw_variables.items()]
+        if isinstance(raw_variables, list):
+            for item in raw_variables:
+                if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+                    continue
+                name = item["name"]
+                if name not in order:
+                    order.append(name)
+                kind = str(item.get("kind") or "").lower()
+                type_name = str(item.get("type") or "")
+                value = item.get("value")
+                object_id = item.get("object_id")
+                if object_id is None and kind == "reference":
+                    object_id = value
+                if object_id is not None:
+                    references[name] = str(object_id) if str(object_id) in objects else None
+                elif type_name.lower() in self._PRIMITIVES or kind == "primitive":
+                    primitives[name] = {"type": type_name or "int", "value": value}
+                else:
+                    # Unknown Java type is an object reference, never a copied
+                    # primitive; malformed targets remain visibly unbound.
+                    references[name] = str(value) if value is not None and str(value) in objects else None
+
+        raw_references = parameters.get("references", {})
+        if isinstance(raw_references, dict):
+            for name, target in raw_references.items():
+                if not isinstance(name, str):
+                    continue
+                if name not in order:
+                    order.append(name)
+                references[name] = str(target) if target is not None and str(target) in objects else None
+
+        for item in parameters.get("stack", []):
+            if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+                continue
+            name = item["name"]
+            if name not in order:
+                order.append(name)
+            value = item.get("value")
+            kind = str(item.get("kind") or "").lower()
+            type_name = str(item.get("type") or "")
+            object_id = item.get("object_id") or item.get("reference")
+            if object_id is None and isinstance(value, str) and value.startswith("ref → "):
+                address = value.removeprefix("ref → ").split(" ", 1)[0].strip()
+                object_id = address_to_id.get(address)
+            if object_id is not None or kind == "reference" or value is None and type_name not in self._PRIMITIVES:
+                references[name] = str(object_id) if object_id is not None and str(object_id) in objects else None
+                primitives.pop(name, None)
+            else:
+                if isinstance(value, str) and value.endswith(" (primitive)"):
+                    value = value.removesuffix(" (primitive)")
+                    try:
+                        value = int(value)
+                    except ValueError:
+                        pass
+                primitives[name] = {"type": type_name or "int", "value": value}
+                references.pop(name, None)
+
+        for name, target in references.items():
+            if target is not None and target not in objects:
+                references[name] = None
+
+        return {
+            "objects": objects,
+            "references": references,
+            "primitives": primitives,
+            "variable_order": order,
+            "completed": False,
+            "interaction_count": 0,
+            "last_action": None,
+            "error": None,
+        }
+
+    def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
+        import copy
+        state = self._initial_state(parameters)
+        state["initial_state"] = copy.deepcopy(state)
+        return state
+
+    def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
+        if state.get("error"):
+            return ["reset"]
+        actions = [
+            "inspect",
+            "assign_primitive",
+            "alias_reference",
+            "reassign_reference",
+            "mutate_object",
+            "copy_object",
+            "reset",
+        ]
+        if state.get("interaction_count", 0) > 0:
+            actions.append("complete")
+        return actions
+
+    def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+        import copy
+        if action not in self.allowed_actions(state):
+            result = copy.deepcopy(state)
+            result["error"] = "This Java reference action is not available in the current state."
+            return result
+        new_state = copy.deepcopy(state)
+        if action == "reset":
+            restored = copy.deepcopy(state.get("initial_state") or {})
+            restored["initial_state"] = copy.deepcopy(state.get("initial_state") or {})
+            return restored
+        if action == "inspect":
+            new_state["last_action"] = "inspect"
+            return new_state
+        if action == "complete":
+            new_state["completed"] = True
+            new_state["last_action"] = "complete"
+            return new_state
+
+        objects = new_state["objects"]
+        references = new_state["references"]
+        primitives = new_state["primitives"]
+        if action == "assign_primitive":
+            name = payload.get("variable")
+            if not isinstance(name, str) or name not in primitives or "value" not in payload:
+                new_state["error"] = "Assign a value to an existing Java primitive variable."
+                return new_state
+            primitives[name]["value"] = payload["value"]
+        elif action == "alias_reference":
+            source = payload.get("source")
+            target = payload.get("target")
+            object_id = references.get(source) if isinstance(source, str) else None
+            if not isinstance(target, str) or not target.strip() or object_id is None:
+                new_state["error"] = "Choose a bound object reference and a valid target variable."
+                return new_state
+            if target in primitives:
+                new_state["error"] = "A primitive variable cannot be overwritten by an object reference."
+                return new_state
+            references[target] = object_id
+            if target not in new_state["variable_order"]:
+                new_state["variable_order"].append(target)
+        elif action == "reassign_reference":
+            name = payload.get("variable")
+            object_id = payload.get("object_id")
+            if not isinstance(name, str) or name not in references:
+                new_state["error"] = "Reassign an existing Java object reference."
+                return new_state
+            if object_id is not None and (not isinstance(object_id, str) or object_id not in objects):
+                new_state["error"] = "The selected object does not exist in the heap."
+                return new_state
+            references[name] = object_id
+        elif action == "mutate_object":
+            object_id = payload.get("object_id")
+            field = payload.get("field")
+            if not isinstance(object_id, str) or object_id not in objects or not isinstance(field, str) or not field.strip() or "value" not in payload:
+                new_state["error"] = "Choose a heap object, field, and replacement value."
+                return new_state
+            objects[object_id]["fields"][field] = payload["value"]
+        elif action == "copy_object":
+            source_id = payload.get("source_id")
+            new_id = payload.get("new_id")
+            target = payload.get("target")
+            if (
+                not isinstance(source_id, str)
+                or source_id not in objects
+                or not isinstance(new_id, str)
+                or not new_id.strip()
+                or new_id in objects
+                or target is not None and (not isinstance(target, str) or target in primitives)
+            ):
+                new_state["error"] = "Copy requires an existing source, unique object id, and valid object-reference target."
+                return new_state
+            source = objects[source_id]
+            objects[new_id] = {
+                "id": new_id,
+                "class": source["class"],
+                "fields": copy.deepcopy(source["fields"]),
+                "address": payload.get("address") or f"heap:{len(objects) + 1}",
+            }
+            if target is not None:
+                references[target] = new_id
+                if target not in new_state["variable_order"]:
+                    new_state["variable_order"].append(target)
+        new_state["interaction_count"] += 1
+        new_state["last_action"] = action
+        return new_state
+
+    def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        objects = state.get("objects", {})
+        references = state.get("references", {})
+        primitives = state.get("primitives", {})
+        stack = []
+        for name in state.get("variable_order", []):
+            if name in primitives:
+                item = primitives[name]
+                stack.append({"name": name, "kind": "primitive", "type": item.get("type"), "value": item.get("value"), "address": f"frame:{name}"})
+            elif name in references:
+                object_id = references[name]
+                target = objects.get(object_id) if object_id else None
+                stack.append({"name": name, "kind": "reference", "type": target.get("class") if target else "Object", "value": f"ref → {target.get('address')}" if target else "null", "object_id": object_id, "address": f"frame:{name}"})
+        heap = []
+        for object_id, obj in objects.items():
+            referenced_by = [name for name, target in references.items() if target == object_id]
+            heap.append({"id": object_id, "name": object_id, "class": obj.get("class"), "fields": copy.deepcopy(obj.get("fields", {})), "value": obj.get("fields", {}).get("value"), "address": obj.get("address"), "referencedBy": referenced_by})
+        return {
+            "stack": stack,
+            "heap": heap,
+            "references": dict(references),
+            "primitives": copy.deepcopy(primitives),
+            "objects": copy.deepcopy(objects),
+            "completed": bool(state.get("completed")),
+            "can_complete": state.get("interaction_count", 0) > 0,
+            "last_action": state.get("last_action"),
+            "error": state.get("error"),
+        }
+
+    def completion_condition(self, state: Dict[str, Any]) -> bool:
+        return bool(state.get("completed")) and not bool(state.get("error"))
+
+    def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
+        predicted = submission.get("predicted_references")
+        expected = private_context.get("expected_references")
+        if not isinstance(predicted, dict) or not isinstance(expected, dict):
+            return InteractionResult(correct=None, score=0.0, max_score=1.0, feedback="No reference prediction to evaluate.", next_state=LessonState.FEEDBACK)
+        normalized_predicted = {str(name): value for name, value in predicted.items()}
+        normalized_expected = {str(name): value for name, value in expected.items()}
+        correct = normalized_predicted == normalized_expected
+        return InteractionResult(
+            correct=correct,
+            score=1.0 if correct else 0.0,
+            max_score=1.0,
+            feedback="Correct reference graph." if correct else "Compare each variable's target object; reference assignment does not clone the object.",
+            misconception_id=None if correct else str(private_context.get("misconception_id") or "java_reference_aliasing"),
+            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
+        )
+
+
+register_simulation_engine(JavaReferenceEngine())
+
+
+# 5. java_dispatch_v1 — Java method dispatch simulation engine
 # ═════════════════════════════════════════════════════════════════════════════
 # Supports: method overloading, overriding, dynamic dispatch, constructor chaining.
 
@@ -551,13 +842,17 @@ class JavaDispatchEngine(SimulationEngine):
             "classes": class_map,
             "objects": object_map,
             "last_dispatch": None,
+            "completed": False,
             "error": None,
         }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
         if state.get("error"):
             return ["reset"]
-        return ["invoke_method", "inspect_object", "inspect_class", "reset"]
+        actions = ["invoke_method", "inspect_object", "inspect_class", "reset"]
+        if (state.get("last_dispatch") or {}).get("resolved") is True:
+            actions.append("complete")
+        return actions
 
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         new_state = dict(state)
@@ -586,10 +881,16 @@ class JavaDispatchEngine(SimulationEngine):
                     "object_class": cls_name,
                     "method": method_name,
                     "resolved_in": resolved_method.get("class") if resolved_method else None,
+                    "resolved": resolved_method is not None,
                 }
+
+        elif action == "complete":
+            if (new_state.get("last_dispatch") or {}).get("resolved") is True:
+                new_state["completed"] = True
 
         elif action == "reset":
             new_state["last_dispatch"] = None
+            new_state["completed"] = False
             new_state["error"] = None
 
         return new_state
@@ -599,11 +900,13 @@ class JavaDispatchEngine(SimulationEngine):
             "classes": {k: {"name": v["name"], "super": v.get("super"), "method_names": list(v.get("methods", {}).keys())} for k, v in state.get("classes", {}).items()},
             "objects": {k: {"id": v["id"], "class": v["class"]} for k, v in state.get("objects", {}).items()},
             "last_dispatch": state.get("last_dispatch"),
+            "completed": bool(state.get("completed")),
+            "can_complete": (state.get("last_dispatch") or {}).get("resolved") is True,
             "error": state.get("error"),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
-        return bool(state.get("error")) is False
+        return bool(state.get("completed")) and (state.get("last_dispatch") or {}).get("resolved") is True and not bool(state.get("error"))
 
     def evaluate_submission(
         self,
@@ -792,6 +1095,7 @@ REGISTERED_ENGINES = [
     "programming_state_v1",
     "c_memory_v1",
     "python_reference_v1",
+    "java_reference_v1",
     "java_dispatch_v1",
     "cpp_polymorphism_v1",
 ]

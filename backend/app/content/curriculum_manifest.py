@@ -62,6 +62,9 @@ LEARNING_DIMENSIONS = (
 # construction or a state-selection interaction.
 
 INSTRUCTIONAL_INTENT = (
+    "feel",
+    "context",
+    "story",
     "discover",      # manipulate a system and discover its rules
     "predict",       # predict an outcome before seeing it
     "construct",     # build a solution (code, query, arrangement)
@@ -151,6 +154,7 @@ SIMULATION_ENGINE_TYPES = (
     "constraint_v1",          # ordering, placement, relationship constraints
     "c_memory_v1",            # C memory addresses, pointers, dereferencing
     "python_reference_v1",    # Python object references, aliasing, mutation
+    "java_reference_v1",      # Java primitive values, references, aliasing, mutation
     "java_dispatch_v1",       # Java method dispatch, overloading vs overriding
     "cpp_polymorphism_v1",    # C++ virtual methods, dynamic dispatch
     "probability_v1",         # sampling with/without replacement
