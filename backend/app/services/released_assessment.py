@@ -86,8 +86,32 @@ async def catalog(session, uid, skill_id=None):
     return sorted(groups.values(), key=lambda x:x["skill_id"])
 
 def _valid(q, skill):
-    return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill
-        and ("cognitive_check" not in q or check_mapping(q) is not None))
+    if not (
+        isinstance(q, dict)
+        and q.get("assessment_only") is True
+        and q.get("format") == "single"
+        and q.get("skill_id") == skill
+        and isinstance(q.get("id"), str)
+        and bool(q["id"].strip())
+        and isinstance(q.get("version"), str)
+        and bool(q["version"].strip())
+        and isinstance(q.get("question"), str)
+        and bool(q["question"].strip())
+    ):
+        return False
+    options = q.get("options")
+    correct_index = q.get("correct_index")
+    if (
+        not isinstance(options, list)
+        or len(options) < 2
+        or any(not isinstance(option, str) or not option.strip() for option in options)
+        or len({option.strip() for option in options}) != len(options)
+        or isinstance(correct_index, bool)
+        or not isinstance(correct_index, int)
+        or not 0 <= correct_index < len(options)
+    ):
+        return False
+    return "cognitive_check" not in q or check_mapping(q) is not None
 
 def _repair_context(row):
     state = row.simulation_states or {}
