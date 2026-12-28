@@ -407,7 +407,7 @@ export default function LessonPlayer() {
     // A trace navigation action is not a completed prediction.
     if (action !== "reset" && activeStep?.widget_id !== "execution_stepper" && activeStep?.widget_id !== "execution_lab") setCtInteracted(true);
     if (action === "run_local") return; // Browser preview is local evidence only, never a server submission.
-    const formativeDecision = activeStep?.widget_id === "decision_card" && activeStep.scored === false;
+    const formativeDecision = activeStep?.widget_id === "decision_card" && activeStep.scored === false && !activeStep.simulation_engine_id;
     if (!runtimeSession || (!activeStep?.simulation_engine_id && !(formativeDecision && action === "select_option"))) return;
     try {
       const result = await api.lessonRuntime.submitInteraction(
@@ -668,7 +668,7 @@ export default function LessonPlayer() {
     setSaving(true);
     setStepError("");
     try {
-      if (step.widget_id === "decision_card" && step.scored === false) {
+      if ((step.widget_id === "decision_card" || step.widget_id === "code_sandbox") && step.scored === false && !step.simulation_engine_id) {
         if (!runtimeSession) throw new Error("The formative choice could not be saved. Reconnect before continuing.");
         const decision = await api.lessonRuntime.submitInteraction(
           runtimeSession.session_id,
@@ -678,8 +678,8 @@ export default function LessonPlayer() {
           `${lessonSlug}_step_${currentStep}`,
         );
         if (!isCurrentRequest()) return;
-        if (decision.next_state !== "transitioning") {
-          throw new Error(decision.feedback || "Choose an option first, then Continue.");
+        if (!["transitioning", "presenting", "completed"].includes(String(decision.next_state))) {
+          throw new Error(decision.feedback || "Complete the activity before continuing.");
         }
       }
       const checkpoint = await api.lessons.checkpoint({
@@ -997,6 +997,7 @@ export default function LessonPlayer() {
   const selectNotebookBeat = (beatIndex: number) => {
     const targetStep = beatStepIndexes[beatIndex];
     if (targetStep === undefined || targetStep < 0 || targetStep === currentStep) return;
+    if (lesson.steps[currentStep]?.scored !== undefined && targetStep > currentStep) return; // Complete the current authored activity before unlocking later beats.
     invalidatePendingStepRequests();
     setCurrentStep(targetStep);
     setSelectedAnswer(null);
