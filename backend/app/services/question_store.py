@@ -16,7 +16,7 @@ from sqlalchemy import select
 from app.database import get_session_factory
 from app.models.content import QuestionMetadata
 from app.services.question_governance import BANK_OWNERSHIP
-from app.services.question_release import normalize_tag, public_question, resolve_release
+from app.services.question_release import normalize_tag, public_question, resolve_release, matches_skill_domain
 from app.services.skill_taxonomy import is_canonical
 
 logger = logging.getLogger(__name__)
@@ -128,6 +128,10 @@ async def get_student_question(question_id: str, *, session=None, version=None):
 
 def _matches(q, query):
     for key, wanted in query.items():
+        if key == "domain":
+            if not matches_skill_domain(q.get("skill_id"), wanted):
+                return False
+            continue
         if key == "company":
             key = "companies"
         if key == "question_type":
@@ -158,6 +162,8 @@ async def find(query=None, *, session=None):
     stmt = _release_query().order_by(QuestionMetadata.question_id)
     if isinstance(query.get("id"), str):
         stmt = stmt.where(QuestionMetadata.question_id == query["id"])
+    if isinstance(query.get("domain"), str):
+        stmt = stmt.where(QuestionMetadata.canonical_skill_id.startswith(query["domain"] + ".", autoescape=True))
     rows = (await session.execute(stmt)).scalars().all()
     result = []
     for row in rows:

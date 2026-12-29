@@ -1,5 +1,5 @@
 """Authenticated public question catalog. Grading keys stay server-side."""
-from typing import Optional
+from typing import Optional, Literal
 from pydantic import BaseModel, Field
 from app.services import released_practice, released_assessment
 from uuid import UUID
@@ -22,11 +22,12 @@ async def browse_questions(
     format: Optional[str] = Query(None),
     pattern: Optional[str] = Query(None),
     skill_id: Optional[str] = Query(None),
+    domain: Optional[Literal["aptitude", "reasoning", "verbal"]] = None,
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
-                              "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
+                              "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id, "domain": domain}.items() if v is not None}
     questions = await question_store.find(query)
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
@@ -111,12 +112,18 @@ async def get_question_topics(user=Depends(get_current_user)):
     return {"topics": summarize_topics(await question_store.load_all_trusted())}
 
 @router.get("/filters")
-async def get_question_filters(user=Depends(get_current_user)):
-    items = await question_store.load_all_trusted()
+async def get_question_filters(user=Depends(get_current_user), domain: Optional[Literal["aptitude", "reasoning", "verbal"]] = None):
+    items = await question_store.find({"domain": domain, "format": "single"}) if domain else await question_store.load_all_trusted()
     return {"companies": sorted({c for q in items for c in q["companies"]}),
             "topics": sorted({q["topic"] for q in items}),
             "difficulties": sorted({q["difficulty"] for q in items}),
             "types": sorted({q["type"] for q in items})}
+
+
+@router.get("/subject/{domain}")
+async def get_subject_catalog(domain: Literal["aptitude", "reasoning", "verbal"], user=Depends(get_current_user)):
+    from app.services.subject_catalog import summarize_subject
+    return summarize_subject(domain, await question_store.find({"domain": domain, "format": "single"}))
 
 
 @router.get("/{question_id}")

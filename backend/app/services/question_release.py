@@ -142,3 +142,8 @@ def resolve_release(raw: dict, metadata: dict) -> dict | None:
     q.update(version=version, skill_id=skill, estimated_minutes=minutes,
              trust_status="TRUSTED", serving_status="PUBLISHED")
     return q
+
+
+def matches_skill_domain(skill_id, domain):
+    """A catalog subject is the exact canonical skill namespace, not a loose tag."""
+    return isinstance(skill_id, str) and isinstance(domain, str) and skill_id.partition(".")[0] == domain and "." in skill_id
