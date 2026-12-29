@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import QuestionExperienceStage from "./QuestionExperienceStage";
 import type { QuestionVisualizationResponse } from "../../services/api/questionVisualization";
@@ -124,7 +124,62 @@ describe("QuestionExperienceStage", () => {
 
     expect(screen.getByText("Predict before advancing")).toBeInTheDocument();
     expect(screen.getByText("Which rows survive the stated predicate?")).toBeInTheDocument();
-    expect(screen.getByText(/not an answer check or runtime execution/)).toBeInTheDocument();
+    expect(screen.getByText(/not answer validation, not sent to the server, and does not change mastery/)).toBeInTheDocument();
+  });
+
+  it("saves and clears a private prediction without validating or persisting mastery", () => {
+    const view = visualization("sql.relational_operation", "Relational operation map", { kind: "select", message: "Keep the row set visible." });
+    view.provenance.execution_verified = false;
+    view.provenance.trace_kind = "conceptual_model" as typeof view.provenance.trace_kind;
+    view.interaction = {
+      family: "sql.relational",
+      checkpoint_prompts: [
+        { step: 1, prompt: "Which rows survive the stated predicate?", choices: ["Only matching rows", "Every row"] },
+      ],
+      evidence_boundary: "conceptual_only",
+    };
+
+    render(<QuestionExperienceStage visualization={view} step={view.steps[0]} stepIndex={0} />);
+
+    const input = screen.getByRole("textbox", { name: "Or write your own prediction" });
+    fireEvent.click(screen.getByRole("radio", { name: "Only matching rows" }));
+    expect(input).toHaveValue("Only matching rows");
+    fireEvent.change(input, { target: { value: "Only rows that satisfy the predicate." } });
+    fireEvent.click(screen.getByRole("button", { name: "Save prediction" }));
+
+    expect(screen.getByRole("status")).toHaveTextContent("Saved privately");
+    expect(screen.getByText(/not answer validation, not sent to the server, and does not change mastery/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(input).toHaveValue("");
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("resets the local prediction when the conceptual step changes", () => {
+    const view = visualization("dsa.two_pointers", "two_pointers", { kind: "compare", message: "Compare the active pointers." });
+    view.provenance.execution_verified = false;
+    view.provenance.trace_kind = "conceptual_model" as typeof view.provenance.trace_kind;
+    view.steps = [
+      { kind: "compare", focus: "Compare the active pointers." },
+      { kind: "move", focus: "Move the pointer that preserves the invariant." },
+    ];
+    view.playback.step_count = view.steps.length;
+    view.interaction = {
+      family: "dsa.pointer",
+      checkpoint_prompts: [
+        { step: 1, prompt: "What should you compare first?" },
+        { step: 2, prompt: "Which pointer can move safely?" },
+      ],
+      evidence_boundary: "conceptual_only",
+    };
+
+    const { rerender } = render(<QuestionExperienceStage visualization={view} step={view.steps[0]} stepIndex={0} />);
+    const input = screen.getByRole("textbox", { name: "Write your prediction" });
+    fireEvent.change(input, { target: { value: "Compare both ends." } });
+
+    rerender(<QuestionExperienceStage visualization={view} step={view.steps[1]} stepIndex={1} />);
+
+    expect(screen.getByText("Which pointer can move safely?")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Write your prediction" })).toHaveValue("");
   });
 });
 

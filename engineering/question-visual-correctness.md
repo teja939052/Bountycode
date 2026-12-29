@@ -137,3 +137,35 @@ The new engine aliases reuse canonical models for power cycles, ratio/weighted
 average/series, scheduler timelines, transaction visibility, and packet
 segmentation. This extends the served experience without creating a second
 engine registry or a second question bank.
+
+## Batch 37 — grounded story aliases and private prediction
+
+The resolver now recognizes 30 additional placement-facing story IDs through
+the existing deterministic engines for DSA, aptitude, SQL, reasoning, DBMS and
+pseudocode. These aliases are not defaults: every declared input must be
+present in the released visible payload or the request fails closed. Malformed
+inputs are rejected, provenance remains tied to the canonical engine, and
+verbal-story records remain unsupported rather than receiving a fabricated
+runtime trace.
+
+The conceptual visual stage now includes an optional local prediction note and
+choice prompt at each conceptual checkpoint. It is explicitly private to the
+current component, is not sent to the server, is not answer validation, and
+cannot change mastery. Runtime evidence boundaries remain unchanged.
+
+The full-bank verifier was rerun after the alias changes:
+
+| result | count |
+|---|---:|
+| processed questions | 10,000 |
+| exact-count check | true |
+| question-bound runtime-verified traces | 4,547 |
+| conceptual explanatory models in review | 5,453 |
+| visual input mismatch | 0 |
+| visual pattern ungrounded | 0 |
+| visible visual steps | 35,967 |
+
+The count did not increase because the selected story records did not provide
+all required safe inputs for the new canonical engines. They remain useful
+conceptual experiences and are not converted to runtime traces by guessing
+inputs. Release eligibility remains 0.

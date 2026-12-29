@@ -1347,6 +1347,48 @@ _ALIASES.update({
     "reasoning.clocks_calendars": "reasoning.calendar",
 })
 
+_ALIASES.update({
+    # Concept-specific story IDs reuse only an existing deterministic engine.
+    # The build boundary below requires every declared input for these IDs so
+    # a story cannot silently execute against an engine default.
+    "dsa.tree_story": "dsa.trees.traversal",
+    "dsa.graph_story": "dsa.graphs.bfs",
+    "dsa.stack_queue_story": "dsa.monotonic_stack",
+    "dsa.recursion_story": "dsa.recursion.call_stack",
+    "dsa.dynamic_programming_story": "dsa.dp.fibonacci",
+    "dsa.greedy_story": "dsa.greedy.intervals",
+    "dsa.binary_search_story": "dsa.binary_search",
+    "dsa.sorting_story": "dsa.bubble_sort",
+    "dsa.string_story": "dsa.trees.trie",
+    "dsa.bit_story": "dsa.bit_manipulation",
+    "dsa.hashing_story": "dsa.hashing",
+    "aptitude.percent_story": "aptitude.percentages",
+    "aptitude.interest_story": "aptitude.interest",
+    "aptitude.work_story": "aptitude.time_work",
+    "aptitude.speed_story": "aptitude.speed_distance",
+    "aptitude.probability_story": "aptitude.probability",
+    "aptitude.number_story": "aptitude.number_system.hcf",
+    "sql.join_story": "sql.joins.inner_or_left",
+    "sql.aggregate_story": "sql.group_by.having",
+    "sql.window_story": "sql.window.row_number",
+    "reasoning.syllogism_story": "reasoning.syllogisms",
+    "reasoning.pattern_story": "reasoning.series",
+    "reasoning.direction_story": "reasoning.direction_sense",
+    "reasoning.ranking_story": "reasoning.ranking",
+    "reasoning.set_story": "reasoning.set_union",
+    "reasoning.seating_story": "reasoning.seating",
+    "dbms.state_story": "dbms.isolation.read_committed",
+    "pseudocode.output_story": "programming.loops",
+    "pseudocode.loop_story": "pseudocode.loops",
+    "pseudocode.branch_story": "pseudocode.conditions",
+})
+
+_INPUT_GROUNDED_STORY_ALIASES = frozenset(
+    alias
+    for alias in _ALIASES
+    if alias.endswith("_story")
+)
+
 # Broad canonical topics are valid context only when paired with a supported
 # pattern.  They must never select an engine by themselves.
 _CONTEXT_TOPICS = frozenset({
@@ -2019,6 +2061,24 @@ def build_visualization(request: VisualizationRequest | dict[str, Any]) -> Quest
         request_data = _mapping(request, "request")
 
     spec = resolve_engine(request_data.get("topic"), request_data.get("pattern"))
+    requested_story_ids = {
+        key
+        for key in (_key(request_data.get("topic")), _key(request_data.get("pattern")))
+        if key in _INPUT_GROUNDED_STORY_ALIASES
+    }
+    if requested_story_ids:
+        supplied = request_data.get("input_data", {})
+        supplied_keys = set(supplied) if isinstance(supplied, dict) else set()
+        manipulation = request_data.get("manipulation")
+        if isinstance(manipulation, BaseModel):
+            manipulation = manipulation.model_dump(exclude_none=True)
+        manipulation_keys = set(manipulation) if isinstance(manipulation, dict) else set()
+        missing = spec.allowed_inputs - supplied_keys - manipulation_keys
+        if missing:
+            names = ", ".join(sorted(missing))
+            raise InvalidVisualizationInput(
+                f"Story visualization requires visible input parameter(s): {names}."
+            )
     values, manipulation = _validated_inputs(
         spec, request_data.get("input_data", {}), request_data.get("manipulation")
     )

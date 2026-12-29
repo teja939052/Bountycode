@@ -8,6 +8,7 @@ import {
   Table2,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import type { QuestionVisualizationResponse } from "../../services/api/questionVisualization";
 
@@ -318,6 +319,101 @@ function StructuredData({ value, title }: { value: unknown; title: string }) {
   return entries.length > 0 ? <KeyValueGrid entries={entries} title={title} /> : <div className="rounded-xl border border-dashed border-border bg-surface p-4 text-sm text-text-muted">No additional state was released for this step.</div>;
 }
 
+function ConceptualCheckpoint({
+  checkpoint,
+  checkpointKey,
+}: {
+  checkpoint: RecordValue;
+  checkpointKey: string;
+}) {
+  const prompt = text(checkpoint.prompt);
+  const choices = asArray(checkpoint.choices)
+    .map((choice) => text(choice))
+    .filter(Boolean)
+    .slice(0, 6);
+  const [draft, setDraft] = useState("");
+  const [saved, setSaved] = useState("");
+
+  if (!prompt) return null;
+
+  const savePrediction = () => {
+    const prediction = draft.trim();
+    if (prediction) setSaved(prediction);
+  };
+
+  const clearPrediction = () => {
+    setDraft("");
+    setSaved("");
+  };
+
+  return (
+    <div className="relative z-10 mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-3" role="group" aria-labelledby={`${checkpointKey}-title`}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div id={`${checkpointKey}-title`} className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Predict before advancing</div>
+          <p className="mt-1 text-sm leading-5 text-text">{prompt}</p>
+        </div>
+        <span className="rounded-full border border-primary/20 bg-surface/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">Private learning prompt</span>
+      </div>
+      {choices.length > 0 && (
+        <div className="mt-3" role="radiogroup" aria-label="Prediction choices">
+          <div className="mb-2 text-[11px] font-medium text-text-muted">Choose a direction, then save it privately.</div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {choices.map((choice) => (
+              <label key={choice} className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${draft === choice ? "border-primary bg-primary/10 text-text" : "border-border bg-surface text-text-muted hover:border-primary/40"}`}>
+                <input
+                  type="radio"
+                  name={`${checkpointKey}-choice`}
+                  value={choice}
+                  checked={draft === choice}
+                  onChange={() => setDraft(choice)}
+                  className="mt-0.5 accent-primary"
+                />
+                <span>{choice}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+      <label className="mt-3 block text-[11px] font-medium text-text-muted" htmlFor={`${checkpointKey}-input`}>
+        {choices.length > 0 ? "Or write your own prediction" : "Write your prediction"}
+      </label>
+      <textarea
+        id={`${checkpointKey}-input`}
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        rows={2}
+        maxLength={500}
+        placeholder="What do you expect to happen, and why?"
+        className="mt-1 w-full resize-y rounded-lg border border-border bg-surface px-3 py-2 text-sm leading-5 text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        aria-describedby={`${checkpointKey}-boundary`}
+      />
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={savePrediction}
+          disabled={!draft.trim()}
+          className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-text transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          Save prediction
+        </button>
+        <button
+          type="button"
+          onClick={clearPrediction}
+          disabled={!draft && !saved}
+          className="rounded-lg border border-border bg-surface px-3 py-2 text-xs font-semibold text-text-muted transition hover:border-primary/40 hover:text-text disabled:cursor-not-allowed disabled:opacity-45"
+        >
+          Clear
+        </button>
+        {saved && <span className="text-xs font-medium text-primary" role="status">Saved privately in this visual step.</span>}
+      </div>
+      <p id={`${checkpointKey}-boundary`} className="mt-2 text-[11px] leading-4 text-text-muted">
+        This checkpoint is a learning prompt, not an answer check or runtime execution. Your note stays in this component only: it is not answer validation, not sent to the server, and does not change mastery.
+      </p>
+    </div>
+  );
+}
+
 type ExperienceKind = "array" | "formula" | "sql" | "os" | "network" | "graph" | "reasoning";
 
 const SCENE_STATIONS: Record<ExperienceKind, string[]> = {
@@ -484,11 +580,11 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
       </AnimatePresence>
       <EvidenceBoundary visualization={visualization} />
       {evidenceMode === "conceptual" && text(checkpoint.prompt) && (
-        <div className="relative z-10 mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-3" role="note">
-          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Predict before advancing</div>
-          <p className="mt-1 text-sm leading-5 text-text">{text(checkpoint.prompt)}</p>
-          <p className="mt-1 text-[11px] leading-4 text-text-muted">This checkpoint is a learning prompt, not an answer check or runtime execution.</p>
-        </div>
+        <ConceptualCheckpoint
+          key={`${visualization.canonical_topic}-${visualization.algorithm}-${stepIndex}-${text(checkpoint.prompt)}-${questionContext || ""}`}
+          checkpoint={checkpoint}
+          checkpointKey={`conceptual-${visualization.canonical_topic}-${stepIndex}`}
+        />
       )}
     </section>
   );
