@@ -13,6 +13,7 @@ from math import isfinite
 from typing import Callable, Mapping, Any, Iterable
 
 POLICY_VERSION = "daily-schedule-v4-retention"
+PARALLEL_POLICY_VERSION = "daily-schedule-v5-parallel-preview"
 KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
 LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 
@@ -131,8 +132,11 @@ class PlanningContext:
     practiced_skills: frozenset[str] = frozenset()
     completed_content: frozenset[tuple[str, str]] = frozenset()
     general_deadline: date | None = None
+    parallel_curriculum: bool = False  # explicitly opted-in placement policy
 
     def __post_init__(self):
+        if type(self.parallel_curriculum) is not bool:
+            raise ValueError("invalid parallel curriculum switch")
         minutes(self.budget_minutes, "budget_minutes", allow_zero=True)
         if self.budget_minutes > 720:
             raise ValueError("budget exceeds reference policy maximum (720 study minutes)")
@@ -307,6 +311,33 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
     return pool, excluded
 
 
+def curriculum_lane(domain: str) -> str:
+    """Presentation/ranking groups only; never a new skill taxonomy."""
+    root = domain.split(".", 1)[0]
+    if root in {"aptitude", "quant", "quantitative", "reasoning", "logical_reasoning", "verbal", "verbal_ability", "data_interpretation"}:
+        return "cognitive"
+    if root in {"sql", "dbms", "cs", "cs_fundamentals", "os", "networking", "cn", "git", "software_engineering", "system_design", "projects", "interview", "behavioral"}:
+        return "support"
+    if root in {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa", "debugging", "oop"}:
+        return "technical"
+    return "other"
+
+
+def _parallel_multiplier(c: Candidate, lane_minutes: Counter, learning_minutes: int) -> float:
+    # Soft breadth preference, not a quota: only eligible activities are ranked.
+    # No pressure to split a coherent task, fabricate an item, or delay due repair.
+    if c.kind in {"review", "repair", "retest", "diagnostic", "assessment", "mock_oa", "transfer"}:
+        return 1.0
+    lane = curriculum_lane(c.domain)
+    share = {"technical": .55, "cognitive": .30, "support": .15}.get(lane)
+    if share is None:
+        return 1.0
+    if learning_minutes < 15:
+        return 1.10 if lane == "technical" else 1.0
+    coverage = lane_minutes[lane] / learning_minutes
+    return 1.30 if coverage < share / 2 else .75 if coverage > share + .15 else 1.0
+
+
 def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
                  score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
     """Select concrete missions within remaining budget, reusing canonical scorer.
@@ -327,6 +358,12 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
     new_teaching_skills = set()
     focus_skill = context.existing[-1].skill_id if context.existing else None
     focus_run = 0
+    parallel = context.parallel_curriculum and context.budget_minutes >= 45
+    lane_minutes = Counter()
+    for mission in context.existing:
+        if mission.kind in {"lesson", "practice", "interview"}:
+            lane_minutes[curriculum_lane(mission.domain)] += mission.accounted_minutes
+    learning_minutes = sum(lane_minutes.values())
     while pool and remaining > 0:
         eligible = []
         for c, utility, reasons, obligation in pool:
@@ -342,6 +379,11 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
                 # Urgent obligations retain priority; repeated drills still have diminishing returns.
                 continuation = c.skill_id == focus_skill and c.kind in {"practice", "assessment", "transfer"} and focus_run < 2
                 marginal = utility * (1.35 if continuation else 1.0) / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                if parallel and not continuation and obligation == 0:
+                    factor = _parallel_multiplier(c, lane_minutes, learning_minutes)
+                    marginal *= factor
+                    if factor > 1 and learning_minutes >= 15:
+                        reasons = (*reasons, "Balance today's preparation across eligible skill areas.")
                 if continuation:
                     reasons = (*reasons, "Continue the same skill while the context is fresh.")
                 eligible.append((c, utility, reasons, obligation, marginal))
@@ -364,6 +406,9 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         focus_skill = c.skill_id
         if c.kind == "lesson":
             new_teaching_skills.add(c.skill_id)
+        if c.kind in {"lesson", "practice", "interview"}:
+            lane_minutes[curriculum_lane(c.domain)] += c.estimated_minutes
+            learning_minutes += c.estimated_minutes
         domain_counts[c.domain] += 1
         skill_counts[c.skill_id] += 1
         used_content.add(c.content_key)
@@ -373,4 +418,5 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
     active = next((m.action_id for m in context.existing if m.status == "in_progress"), None)
     return Schedule(context.budget_minutes, accounted, sum(m.estimated_minutes for m in missions),
                     remaining, max(0, accounted - context.budget_minutes), context.existing,
-                    tuple(missions), active or (missions[0].action_id if missions else None), excluded)
+                    tuple(missions), active or (missions[0].action_id if missions else None), excluded,
+                    PARALLEL_POLICY_VERSION if parallel else POLICY_VERSION)

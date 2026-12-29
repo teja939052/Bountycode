@@ -21,6 +21,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
+import os
 import asyncio
 import time
 
@@ -151,6 +152,7 @@ class DailyPlan:
     excluded: Dict[str, str] = field(default_factory=dict)
     eligible_catalog_count: int = 0
     revision: int = 0
+    policy_version: str = "daily-schedule-v4-retention"
 
 
 class _Signal:
@@ -354,6 +356,7 @@ class DailyPlanner:
             practiced_skills=history["practiced_skills"],
             completed_content=history["completed_content"],
             general_deadline=general_deadline,
+            parallel_curriculum=(preferences.get("preparation_goal") == "placements" and os.getenv("BOUNTYCODE_PARALLEL_CURRICULUM") == "1"),
             **({"shadow_result": shadow_result} if shadow_result is not None else {}),
         )
 
@@ -415,6 +418,7 @@ class DailyPlanner:
             excluded=dict(schedule.excluded),
             eligible_catalog_count=len(records),
             revision=revision,
+            policy_version=schedule.policy_version,
         )
 
     async def load_snapshot(self, user_id: str) -> dict:
@@ -711,6 +715,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         status = "no_eligible_activity"
     return {
         "status": status,
+        "policy_version": plan.policy_version,
         "catalog_count": plan.eligible_catalog_count,
         "excluded_counts": dict(Counter(plan.excluded.values())),
         "revision": plan.revision,

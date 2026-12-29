@@ -98,6 +98,37 @@ class PlannerTests(unittest.TestCase):
     def test_domain_diversity(self):
         p=plan(ctx(45),[item(1),item(2),item(3),item(4,skill='sql',domain='sql'),item(5,skill='ratios',domain='aptitude')])
         self.assertEqual({m.domain for m in p.missions},{'programming','sql','aptitude'})
+    def test_parallel_policy_is_opt_in_and_preserves_urgency(self):
+        pool = [item(1), item(2, skill="sql", domain="sql"),
+                item(3, skill="ratios", domain="aptitude"),
+                item(4, kind="repair", obligation_id="r", repair_urgency=.95),
+                item(5, domain="aptitude", trust_status="UNVERIFIED"),
+                item(6, domain="sql", prerequisites_met=False)]
+        base = plan(ctx(60), pool)
+        parallel = plan(ctx(60, parallel_curriculum=True), pool)
+        self.assertEqual(base.policy_version, POLICY_VERSION)
+        self.assertEqual(parallel.policy_version, PARALLEL_POLICY_VERSION)
+        self.assertEqual(parallel.next_action_id, "4")
+        self.assertEqual({m.action_id for m in parallel.missions}, {"1", "2", "3", "4"})
+        self.assertEqual(parallel.scheduled_minutes, 60)
+        self.assertEqual(plan(ctx(30, parallel_curriculum=True), pool), plan(ctx(30), pool))
+
+    def test_parallel_preview_comparison_prefers_breadth_without_forcing(self):
+        # Same synthetic learner and candidate snapshot; opt-in policy changes
+        # ranking only, not eligibility or budget. No efficacy claim.
+        pool = [item("a", skill="a", domain="java"),
+                item("b", skill="b", domain="coding"),
+                item("c", skill="c", domain="dsa"),
+                item("z", skill="z", domain="aptitude")]
+        base = plan(ctx(45, evidence={}), pool)
+        preview = plan(ctx(45, evidence={}, parallel_curriculum=True), pool)
+        self.assertNotIn("z", {m.action_id for m in base.missions})
+        self.assertIn("z", {m.action_id for m in preview.missions})
+        self.assertEqual(preview.scheduled_minutes, 45)
+        self.assertEqual(preview, plan(ctx(45, evidence={}, parallel_curriculum=True), list(reversed(pool))))
+        only_technical = plan(ctx(60, evidence={}, parallel_curriculum=True), pool[:3])
+        self.assertEqual(only_technical.unallocated_minutes, 15)
+
     def test_validation(self):
         for value in (-1,True,1.5,721):
             with self.subTest(value=value),self.assertRaises(ValueError): ctx(value)
