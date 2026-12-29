@@ -2,7 +2,7 @@
 
 ## Source of Truth (binding)
 
-Read `docs/BOUNTYCODE_VISION_LOCK.md` and `docs/PRD_SERVICE_BASED_V1.md` before making product or architecture decisions.
+Read `docs/BOUNTYCODE_FINAL_PRD.md`, `docs/final-sprint/references/java-foundations-notebook.html` (exact pinned reference; do not overwrite), and `AGENTS.md` before making product or architecture decisions. The Final PRD is the only active product scope/target authority; legacy plans are historical or supporting technical references. No BountyOps or production mutation.
 
 Do not contradict them silently.
 Do not create alternative launch dates, product names, positioning, or competing strategic priorities.
