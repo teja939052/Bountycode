@@ -137,3 +137,56 @@ def scope_skills(preferences):
                 selected.add(prerequisite)
                 pending.append(prerequisite)
     return selected
+
+
+def curriculum_tracker(*, language, required, records, completed, mastery_levels,
+                       skills, taught, practiced, prerequisites, due_skills, repair_skills):
+    """Project the same scoped evidence and versioned inventory as the horizon.
+
+    Status describes evidence; release availability and obligations are orthogonal.
+    This projection cannot award mastery, unlock activities, or persist progress.
+    """
+    evidence = {s["skill_id"]: s for s in skills}
+    inventory = defaultdict(dict)
+    for record in records:
+        if (record.skill_id in required and record.language in (None, language)
+                and record.available and record.trust == "TRUSTED"
+                and record.publication == "PUBLISHED"):
+            inventory[record.skill_id][(record.kind, record.content_id, record.version)] = record
+    groups = defaultdict(list)
+    for skill in sorted(required):
+        row = evidence.get(skill, {})
+        count = int(row.get("distinct_questions", 0))
+        level = mastery_levels.get(skill, 0)
+        # The planner requires six distinct observations before trusting a level.
+        measured = count >= 6 and skill in mastery_levels
+        status = ("mastered" if measured and level == 5 else "developing" if measured else
+                  "learning" if skill in taught or skill in practiced or count > 0 else "unmeasured")
+        available = list(inventory[skill].values())
+        remaining = [r for r in available if (r.content_id, r.version) not in completed]
+        blockers = sorted({p for p in prerequisites.get(skill, {}).get("prerequisites", [])
+                           if mastery_levels.get(p, 0) < 3})
+        eligible = [r for r in remaining if all(mastery_levels.get(p, 0) >= 3 for p in r.prerequisites)]
+        activity_status = ("no_release" if not available else "completed_inventory" if not remaining
+                           else "available" if eligible else "prerequisite_blocked")
+        groups[skill.split(".", 1)[0]].append({
+            "skill_id": skill, "status": status,
+            "mastery_level": level if measured else None,
+            "independent_count": count,
+            "formative_completed": skill in taught or skill in practiced,
+            "released_activities": len(available), "remaining_activities": len(remaining),
+            "inventory_status": activity_status,
+            "prerequisites": sorted(set(prerequisites.get(skill, {}).get("prerequisites", []))),
+            "unmet_prerequisites": blockers,
+            "review_due": skill in due_skills, "repair_open": skill in repair_skills,
+        })
+    def summarize(rows):
+        return {"required": len(rows), **{s: sum(r["status"] == s for r in rows)
+                for s in ("mastered", "developing", "learning", "unmeasured")},
+                "review_due": sum(r["review_due"] for r in rows),
+                "repair_open": sum(r["repair_open"] for r in rows),
+                "content_gap": sum(r["inventory_status"] == "no_release" and r["status"] != "mastered" for r in rows)}
+    rows = [r for group in groups.values() for r in group]
+    return {"version": 1, "summary": summarize(rows), "domains": [
+        {"domain": domain, **summarize(group), "skills": group}
+        for domain, group in sorted(groups.items())]}

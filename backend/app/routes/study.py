@@ -296,7 +296,7 @@ async def get_activity_summary(user=Depends(get_current_user)):
 @router.get("/horizon")
 async def get_study_horizon(user=Depends(get_current_user)):
     from app.services.daily_planner import daily_planner
-    from app.services.study_horizon import curriculum_horizon, scope_skills
+    from app.services.study_horizon import curriculum_horizon, curriculum_tracker, scope_skills
     from app.services.formative_progress import project_history
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     snapshot = await daily_planner.load_snapshot(str(user["id"]))
@@ -304,11 +304,25 @@ async def get_study_horizon(user=Depends(get_current_user)):
     history = project_history(snapshot.get("history", ()), snapshot["records"], day=today)
     raw = prefs.get("preparation_deadline")
     deadline = date.fromisoformat(raw) if raw else None
-    return curriculum_horizon(today=today, deadline=deadline,
+    from app.services.prerequisite_graph import SKILL_PREREQUISITES
+    from app.services.learning_continuity import retention_priority
+    language = prefs.get("language", "python")
+    required = scope_skills(prefs)
+    levels = daily_planner._mastery_levels(snapshot["skills"])
+    horizon = curriculum_horizon(today=today, deadline=deadline,
         weekly=prefs.get("weekday_minutes", [30,30,30,30,30,0,0]),
-        language=prefs.get("language", "python"), required=scope_skills(prefs),
-        records=snapshot["records"], completed=history["completed_content"],
-        mastery_levels=daily_planner._mastery_levels(snapshot["skills"]))
+        language=language, required=required, records=snapshot["records"],
+        completed=history["completed_content"], mastery_levels=levels)
+    horizon["tracker"] = curriculum_tracker(
+        language=language, required=required, records=snapshot["records"],
+        completed=history["completed_content"], mastery_levels=levels,
+        skills=snapshot["skills"], taught=history["taught_skills"],
+        practiced=history["practiced_skills"], prerequisites=SKILL_PREREQUISITES,
+        due_skills={s for s, due in snapshot.get("due_by_skill", {}).items()
+                    if retention_priority(due, today) > 0},
+        repair_skills=snapshot.get("repair_skills", set()))
+    horizon["as_of"] = today.isoformat()
+    return horizon
 
 
 @router.get("/evidence-coverage")
