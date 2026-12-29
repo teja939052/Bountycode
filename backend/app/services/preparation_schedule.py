@@ -133,6 +133,7 @@ class PlanningContext:
     completed_content: frozenset[tuple[str, str]] = frozenset()
     general_deadline: date | None = None
     parallel_curriculum: bool = False  # explicitly opted-in placement policy
+    additional_languages: tuple[str, ...] = ()
 
     def __post_init__(self):
         if type(self.parallel_curriculum) is not bool:
@@ -142,6 +143,8 @@ class PlanningContext:
             raise ValueError("budget exceeds reference policy maximum (720 study minutes)")
         if self.language is not None and self.language not in LANGUAGES:
             raise ValueError("unsupported language")
+        if len(set(self.additional_languages)) != len(self.additional_languages) or self.language in self.additional_languages or any(l not in LANGUAGES for l in self.additional_languages):
+            raise ValueError("invalid additional languages")
         ids = [m.action_id for m in self.existing]
         if len(ids) != len(set(ids)):
             raise ValueError("duplicate existing mission identity")
@@ -264,7 +267,7 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
             reason = "unavailable"
         elif not c.prerequisites_met and c.kind != "diagnostic":
             reason = "prerequisites_not_met"
-        elif c.language is not None and c.language != context.language:
+        elif c.language is not None and c.language not in (context.language, *context.additional_languages):
             reason = "language_mismatch"
         elif c.kind in {"lesson", "practice"} and (c.content_id, c.content_version) in context.completed_content:
             reason = "formative_activity_finished"

@@ -43,8 +43,8 @@ async function releasedLessons():Promise<ActivityCard[]> {
   const [catalog, preferences] = await Promise.all([
     request<{lessons:ReleasedLesson[]}>("/api/v1/lessons",fresh), profile()
   ]);
-  return catalog.lessons.filter(l=>!l.language || l.language===preferences.language).map(l=>({
-    id:l.id,title:l.title||l.id,domain:l.domain||l.skill_id?.split(".")[0]||"foundations",
+  return catalog.lessons.filter(l=>!l.language || [preferences.language,...(preferences.additional_languages??[])].includes(l.language)).map(l=>({
+    id:l.id,title:l.title||l.id,domain:l.skill_id?.split(".")[0]||l.domain||"foundations",
     kind:"Interactive lesson",minutes:l.duration_min??l.est_minutes??0,difficulty:l.difficulty||"mixed",
     launchable:true,destination:"/lessons/"+encodeURIComponent(l.id),
     reason:"Released formative teaching · independent checks establish mastery separately."
@@ -99,7 +99,7 @@ export const experienceApi: ExperiencePort = {
       case "update_profile": {
         const saved = await request<StudyProfile>("/api/v1/study/preferences", {
           method: "PUT", cache: "no-store",
-          body: JSON.stringify({ revision: command.revision, language: command.language,
+          body: JSON.stringify({ revision: command.revision, language: command.language, additional_languages: command.additional_languages,
             targets: command.targets, weekday_minutes: command.weekday_minutes,
             preparation_deadline: command.preparation_deadline, preparation_goal: command.preparation_goal,
             academic_year: command.academic_year, experience_level: command.experience_level }),

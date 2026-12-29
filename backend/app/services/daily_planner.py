@@ -306,9 +306,8 @@ class DailyPlanner:
         # Due reviews and repair steps use the current owned snapshot.
 
         # ── Language ───────────────────────────────────────────────────
-        language = preferences.get("language", "python")
-        if language not in {"c", "cpp", "python", "java"}:
-            language = "python"
+        from app.services.study_horizon import selected_languages
+        language, *additional_languages = selected_languages(preferences)
 
         # ── Catalog records: real versioned content ────────────────────
         raw_deadline = preferences.get("preparation_deadline")
@@ -356,6 +355,7 @@ class DailyPlanner:
             practiced_skills=history["practiced_skills"],
             completed_content=history["completed_content"],
             general_deadline=general_deadline,
+            additional_languages=additional_languages,
             parallel_curriculum=(preferences.get("preparation_goal") == "placements" and os.getenv("BOUNTYCODE_PARALLEL_CURRICULUM") == "1"),
             **({"shadow_result": shadow_result} if shadow_result is not None else {}),
         )

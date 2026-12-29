@@ -5,6 +5,17 @@ from datetime import timedelta
 LANGUAGES = {"c", "cpp", "python", "java"}
 
 
+def selected_languages(preferences):
+    primary = preferences.get("language", "python")
+    if primary not in LANGUAGES:
+        primary = "python"
+    return (primary, *dict.fromkeys(l for l in (preferences.get("additional_languages") or ()) if l in LANGUAGES and l != primary))
+
+
+def language_matches(record_language, language, additional_languages=()):
+    return record_language is None or record_language in (language, *additional_languages)
+
+
 def capacity_between(start, end, weekday_minutes):
     if end < start:
         return 0, 0
@@ -50,7 +61,7 @@ def weekly_pace(start, deadline, weekly, allocation):
     return weeks
 
 
-def curriculum_horizon(*, today, deadline, weekly, language, required, records, completed, mastery_levels):
+def curriculum_horizon(*, today, deadline, weekly, language, required, records, completed, mastery_levels, additional_languages=()):
     """Inventory estimate, not a promised completion date or readiness score."""
     groups = defaultdict(lambda: {"required_skills": 0, "mastered_skills": 0,
         "released_skills": 0, "missing_skills": 0, "remaining_activities": 0,
@@ -58,7 +69,7 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
     seen = set()
     covered = set()
     for record in records:
-        if record.skill_id not in required or record.language not in (None, language):
+        if record.skill_id not in required or not language_matches(record.language, language, additional_languages):
             continue
         if not record.available or record.trust != "TRUSTED" or record.publication != "PUBLISHED":
             continue
@@ -114,33 +125,26 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
 def scope_skills(preferences):
     from app.services.skill_taxonomy import all_canonical_ids
     from app.services.prerequisite_graph import SKILL_PREREQUISITES
-    from app.data.company_blueprints import get_blueprint
-    from app.services.company_lens import role_weights
-    language = preferences.get("language", "python")
-    selected = set()
+    languages = set(selected_languages(preferences))
     goal = preferences.get("preparation_goal", "placements")
-    for target in ((preferences.get("targets") or []) if goal == "placements" else []):
-        bp = get_blueprint(target["company_id"])
-        if bp:
-            selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
     canonical = set(all_canonical_ids())
-    if not selected:
-        domains = {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa"}
-        if goal == "internships":
-            domains |= {"sql", "dbms", "cs_fundamentals", "os", "networking", "projects", "git", "software_engineering", "interview"}
-        selected = canonical if goal == "placements" else {sid for sid in canonical if sid.split(".", 1)[0] in domains}
-    selected = {s for s in selected & canonical if s.split(".", 1)[0] not in LANGUAGES - {language}}
+    domains = {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa"}
+    if goal == "internships":
+        domains |= {"sql", "dbms", "cs_fundamentals", "os", "networking", "projects", "git", "software_engineering", "interview", "technical_interview", "architecture", "sdlc", "internet"}
+    # Company targets rank the shared curriculum, rather than hiding placement subjects.
+    selected = canonical if goal == "placements" else {sid for sid in canonical if sid.split(".", 1)[0] in domains}
+    selected = {s for s in selected if s.split(".", 1)[0] not in LANGUAGES - languages}
     pending = list(selected)
     while pending:
         for prerequisite in SKILL_PREREQUISITES.get(pending.pop(), {}).get("prerequisites", []):
-            if prerequisite in canonical and prerequisite not in selected and prerequisite.split(".", 1)[0] not in LANGUAGES - {language}:
+            if prerequisite in canonical and prerequisite not in selected and prerequisite.split(".", 1)[0] not in LANGUAGES - languages:
                 selected.add(prerequisite)
                 pending.append(prerequisite)
     return selected
 
 
 def curriculum_tracker(*, language, required, records, completed, mastery_levels,
-                       skills, taught, practiced, prerequisites, due_skills, repair_skills):
+                       skills, taught, practiced, prerequisites, due_skills, repair_skills, additional_languages=()):
     """Project the same scoped evidence and versioned inventory as the horizon.
 
     Status describes evidence; release availability and obligations are orthogonal.
@@ -149,7 +153,7 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
     evidence = {s["skill_id"]: s for s in skills}
     inventory = defaultdict(dict)
     for record in records:
-        if (record.skill_id in required and record.language in (None, language)
+        if (record.skill_id in required and language_matches(record.language, language, additional_languages)
                 and record.available and record.trust == "TRUSTED"
                 and record.publication == "PUBLISHED"):
             inventory[record.skill_id][(record.kind, record.content_id, record.version)] = record

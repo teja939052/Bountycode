@@ -159,6 +159,7 @@ class StudyTarget(BaseModel):
 class StudyPreferencesUpdate(BaseModel):
     revision: StrictInt = Field(ge=0)
     language: str
+    additional_languages: Optional[list[str]] = Field(default=None, max_length=3)
     targets: list[StudyTarget] = Field(max_length=20)
     weekday_minutes: list[StrictInt] = Field(min_length=7, max_length=7)
     preparation_deadline: Optional[date] = None
@@ -169,6 +170,7 @@ class StudyPreferencesUpdate(BaseModel):
 
 def _preferences_view(account, legacy_profile=None):
     saved = (account.onboarding or {}).get(PREFERENCE_KEY) or {}
+    from app.services.study_horizon import selected_languages
     options = _company_options()
     targets = saved.get("targets", [])
     if not saved and legacy_profile and legacy_profile.target_company:
@@ -177,6 +179,7 @@ def _preferences_view(account, legacy_profile=None):
             targets = [{"company_id": company["id"], "role_id": legacy_profile.target_role, "deadline": None}]
     return {"revision": saved.get("revision", 0),
             "language": saved.get("language", "python"),
+            "additional_languages": list(selected_languages(saved)[1:]),
             "academic_year": saved.get("academic_year"),
             "preparation_deadline": saved.get("preparation_deadline"),
             "preparation_goal": saved.get("preparation_goal", "placements"),
@@ -201,6 +204,9 @@ async def get_study_preferences(user=Depends(get_current_user)):
 async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_current_user)):
     if req.language not in STUDY_LANGUAGES or any(not 0 <= m <= 720 for m in req.weekday_minutes):
         raise HTTPException(422, "Invalid language or study minutes")
+    extra = req.additional_languages
+    if extra is not None and (len(extra) != len(set(extra)) or req.language in extra or any(l not in STUDY_LANGUAGES for l in extra)):
+        raise HTTPException(422, "Choose distinct supported additional languages")
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     if req.preparation_deadline and not today <= req.preparation_deadline <= today + timedelta(days=3650):
         raise HTTPException(422, "Choose a preparation deadline within the next ten years")
@@ -217,6 +223,8 @@ async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_c
         payload = req.model_dump(mode="json", exclude={"revision"}, exclude_none=True)
         if "preparation_deadline" in req.model_fields_set:
             payload["preparation_deadline"] = req.preparation_deadline.isoformat() if req.preparation_deadline else None
+        if extra is None and "additional_languages" in current:
+            payload["additional_languages"] = [l for l in (current["additional_languages"] or []) if l != req.language]
         revision = current.get("revision", 0)
         # A replay of the same saved payload is safe even if the response was lost.
         if revision == req.revision + 1 and all(current.get(k) == v for k, v in payload.items()):
@@ -296,7 +304,7 @@ async def get_activity_summary(user=Depends(get_current_user)):
 @router.get("/horizon")
 async def get_study_horizon(user=Depends(get_current_user)):
     from app.services.daily_planner import daily_planner
-    from app.services.study_horizon import curriculum_horizon, curriculum_tracker, scope_skills
+    from app.services.study_horizon import curriculum_horizon, curriculum_tracker, scope_skills, selected_languages
     from app.services.formative_progress import project_history
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     snapshot = await daily_planner.load_snapshot(str(user["id"]))
@@ -306,13 +314,13 @@ async def get_study_horizon(user=Depends(get_current_user)):
     deadline = date.fromisoformat(raw) if raw else None
     from app.services.prerequisite_graph import SKILL_PREREQUISITES
     from app.services.learning_continuity import retention_priority
-    language = prefs.get("language", "python")
+    language, *additional_languages = selected_languages(prefs)
     required = scope_skills(prefs)
     levels = daily_planner._mastery_levels(snapshot["skills"])
     horizon = curriculum_horizon(today=today, deadline=deadline,
         weekly=prefs.get("weekday_minutes", [30,30,30,30,30,0,0]),
         language=language, required=required, records=snapshot["records"],
-        completed=history["completed_content"], mastery_levels=levels)
+        completed=history["completed_content"], mastery_levels=levels, additional_languages=additional_languages)
     horizon["tracker"] = curriculum_tracker(
         language=language, required=required, records=snapshot["records"],
         completed=history["completed_content"], mastery_levels=levels,
@@ -320,8 +328,9 @@ async def get_study_horizon(user=Depends(get_current_user)):
         practiced=history["practiced_skills"], prerequisites=SKILL_PREREQUISITES,
         due_skills={s for s, due in snapshot.get("due_by_skill", {}).items()
                     if retention_priority(due, today) > 0},
-        repair_skills=snapshot.get("repair_skills", set()))
+        repair_skills=snapshot.get("repair_skills", set()), additional_languages=additional_languages)
     horizon["as_of"] = today.isoformat()
+    horizon["pathway"] = {"goal": prefs.get("preparation_goal", "placements"), "languages": [language, *additional_languages], "weekly_minutes": sum(prefs.get("weekday_minutes", [30,30,30,30,30,0,0])), "target_count": len(prefs.get("targets") or [])}
     return horizon
 
 
