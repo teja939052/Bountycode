@@ -40,6 +40,7 @@ type LessonStep = {
   simulation_engine_id?: string;
   widget_id?: string;
   scored?: boolean;
+  assessment_ref?: string;
   instructional_intent?: string;
   simulation_parameters?: Record<string, unknown>;
   misconception_feedback?: Record<string, string>;
@@ -163,6 +164,7 @@ export default function LessonLab() {
             simulation_engine_id: s.simulation_engine_id,
             widget_id: s.widget_id,
             scored: s.scored,
+            assessment_ref: s.assessment_ref,
             instructional_intent: s.instructional_intent,
             simulation_parameters: s.simulation_parameters,
             misconception_feedback: s.misconception_feedback,
@@ -365,6 +367,9 @@ export default function LessonLab() {
   }
 
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
+  const assessmentVersion = currentStep?.simulation_parameters?.assessment_version;
+  const assessmentUnavailable = Boolean(currentStep?.scored && currentStep.assessment_ref &&
+    (typeof assessmentVersion !== "string" || !assessmentVersion.trim()));
   const isFormativeWidget = currentStep?.scored === false && ["code_sandbox", "decision_card"].includes(currentStep.widget_id || "");
   const isTeachingStep = Boolean(currentStep && [
     "explain",
@@ -434,10 +439,15 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {WidgetComponentWithFallback}
+              {assessmentUnavailable ? (
+                <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                  This check is awaiting a reviewed assessment. Your lesson progress is saved, but no score or mastery can be recorded here yet.
+                  <Link to="/today" className="ml-2 font-semibold underline">Return to Today</Link>
+                </div>
+              ) : WidgetComponentWithFallback}
 
               {/* Fallback: decision card for steps with options but no widget */}
-              {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
+              {!assessmentUnavailable && !WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
                   sessionId={sessionId}

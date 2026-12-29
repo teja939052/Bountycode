@@ -32,6 +32,7 @@ vi.mock("../components/design-system/Card", () => ({
 }));
 vi.mock("../components/widgets/widgetRegistry", () => ({
   WIDGET_REGISTRY: {
+    code_sandbox: { component: () => <button type="button">Submit code</button> },
     execution_lab: {
       component: (props: Record<string, unknown>) => {
         mocks.widgetProps.current = props;
@@ -122,6 +123,21 @@ describe("LessonLab learning contract", () => {
     expect(screen.queryByText(/You've mastered/)).not.toBeInTheDocument();
     expect(await screen.findByRole("link", { name: /Start or resume independent check/ })).toHaveAttribute("href", "/prepare/assessment/aptitude.percentages");
     expect(mocks.learningContext).toHaveBeenCalledWith("percentages-01");
+  });
+
+  it("does not offer an unbound scored Java check as a working assessment", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({
+      ...lesson,
+      id: "java.boilerplate.01",
+      steps: [{ id: "construct", step_type: "assessment", title: "Build Java code",
+        widget_id: "code_sandbox", scored: true,
+        assessment_ref: "java.boilerplate.01.construct.assess",
+        simulation_parameters: { language: "java", starter_code: "public class Main {}" } }],
+    }) }));
+    renderLesson();
+    expect(await screen.findByRole("status")).toHaveTextContent("awaiting a reviewed assessment");
+    expect(screen.queryByRole("button", { name: "Submit code" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Return to Today" })).toHaveAttribute("href", "/today");
   });
 
   it("starts by module ID and resumes the server-owned step", async () => {
