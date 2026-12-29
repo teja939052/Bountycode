@@ -201,7 +201,11 @@ class CodingSubmissionService:
         )
         self.session.add(encounter)
         await self.session.flush()
-        learning_key = idempotency_key or f"coding-submission:{submission.id}"
+        # The compiler request key deduplicates the submission request, but it
+        # is client-controlled and must not become the identity of durable
+        # learning evidence. The persisted submission UUID is server-owned and
+        # stable across retries of this exact submission.
+        learning_key = f"question-learning:submission:{submission.id}"
         learning = await PostgresLearningService(self.session).record_activity(
             user_id=UUID(str(user_id)),
             activity_type="practice",

@@ -58,6 +58,7 @@ authorize database writes to live systems or promotion of unverified content.
 | 35 | Full-bank visual engine grounding and placement | COMPLETE WITH TRUST GATE | Re-ran the strict verifier after concept-specific inference and canonical engine expansion. Exactly 10,000/10,000 questions have visual bindings; 4,547 are question-bound runtime-verified and 5,453 are explicit conceptual explanation models awaiting review. The artifact contains 83 experience IDs and 35,967 visible visual steps, exceeding the 12,000 visual-state target without inventing extra questions. Final run recorded 0 visible-input mismatches and 0 ungrounded visual patterns. Added deterministic tree, DP, probability, SQL window, OS scheduling, networking, recursion and reasoning placements plus bounded real SQL window traces. No question was promoted and release eligibility remains 0. |
 | 36 | Interactive visual learning contract | COMPLETE WITH TRUST GATE | Added safe visible-input replay for runtime traces (array, target, and window-size controls) through the existing server-owned visualization endpoint. Conceptual experiences now expose stable family-specific interaction metadata and prediction checkpoints while remaining explicitly non-executing and answer-safe. Added deterministic power-cycle, ratio/average/series, scheduler, transaction and packet-flow aliases over canonical engines. Backend visual tests: 49 focused and 24 coverage/placement checks passed; frontend visual workspace: 15 tests passed; production Vite/prerender build passed. Full-bank verifier remains exactly 10,000 processed, 4,547 runtime-verified, 5,453 conceptual-review, 0 input mismatches, 0 ungrounded patterns, and 0 release-eligible. |
 | 37 | Grounded story aliases and private conceptual prediction | COMPLETE WITH TRUST GATE | Added 30 input-complete story aliases over existing deterministic DSA, aptitude, SQL, reasoning, DBMS and pseudocode engines. Story aliases fail closed when visible inputs are incomplete or malformed; verbal stories remain unsupported rather than receiving fabricated execution. Added private, non-grading prediction input with choice support and step reset to the shared conceptual visual stage. Alias tests: 36 passed; combined backend visual suites: 84 + 35 passed; frontend visual workspace: 17 passed. Full-bank verifier remains exactly 10,000 processed, 4,547 runtime-verified, 5,453 conceptual-review, 0 input mismatches, 0 ungrounded patterns, and 0 release-eligible because the selected records did not expose additional complete safe inputs. |
+| 38 | Production persistence and question workspace hardening | COMPLETE WITH TRUST GATE | Added a repeatable Alembic baseline for clean and partially initialized databases, including idempotent index/table/column creation. Disposable PostgreSQL validation passed twice on both schemas. Strict learning lifecycle tests passed with real PostgreSQL: persisted attempt → evidence → diagnosis/repair → independent retest → recommendation, including derived compiler case counts/scores and server-submission idempotency. The student workspace now persists coding attempts before intelligence calls, never treats event IDs as attempt IDs, skips diagnosis for accepted attempts, and guards stale responses with retryable failure states. Focused backend: 13 tests passed; focused frontend workspace/intelligence suite: 21 tests passed. Content remains quarantined and release-eligible count remains 0. |
 
 ## Baseline observations
 
@@ -70,9 +71,11 @@ authorize database writes to live systems or promotion of unverified content.
 
 ## Current environment blocker
 
-- Local PostgreSQL, Docker Desktop, and native `gcc`, `g++`, `javac`, and `java`
-  runtimes were unavailable during this batch. PostgreSQL/compiler E2E remains
-  pending; no live database or BountyOps system was touched.
+- A disposable local PostgreSQL instance is now available through Docker and was
+  used for migration and learning-lifecycle verification. Native `gcc`, `g++`,
+  `javac`, and `java` runtimes remain unavailable locally, so native compiler
+  certification and browser E2E remain pending; no live database or BountyOps
+  system was touched.
 
 - The opt-in source inventory found 85,526 question-shaped records across 164
   unregistered files. These are recovery evidence only: every source remains

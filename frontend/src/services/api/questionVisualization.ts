@@ -49,7 +49,7 @@ export interface QuestionVisualizationResponse {
     engine: string;
     engine_version: string;
     source: string;
-    trace_kind: "deterministic_algorithm";
+    trace_kind: "deterministic_algorithm" | "conceptual_model" | "static_explanation" | "illustrative";
     execution_verified: boolean;
     runtime_state_inferred: boolean;
   };
@@ -72,7 +72,7 @@ export interface QuestionVisualizationResponse {
     safe_controls?: string[];
     manipulable?: string[];
     playback?: Record<string, unknown>;
-    checkpoint_prompts?: Array<{ step: number; prompt: string }>;
+    checkpoint_prompts?: Array<{ step: number; prompt: string; choices?: string[] }>;
     evidence_boundary?: string;
     controls?: Array<{
       key: string;
