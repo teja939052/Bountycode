@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.control_flow.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.conditions",
   "title": "Java Control Flow: if-else",
   "estimated_minutes": 12,
@@ -42,27 +42,19 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Observe how if-else branches execute based on boolean conditions.",
       "parameters": {
         "language": "java",
-        "code": "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        if (score >= 60) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Fail\");\n        }\n    }\n}",
-        "scene": "source_trace",
-        "controls": {
-          "speed": 1.5,
-          "step": true,
-          "seek": true,
-          "reset": true
-        },
         "definition": "An if statement evaluates a boolean condition. If true, the if-block runs. If false and an else exists, the else-block runs. Only one branch executes.",
-        "prompt": "Step through. Notice score 85 satisfies score >= 60, so \"Pass\" prints and the else block is skipped."
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        if (score >= 60) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Fail\");\n        }\n    }\n}",
+        "description": "Run to see score 85 take the Pass branch. Change score to test the else branch.",
+        "stdin": ""
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
@@ -130,21 +122,19 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Locate the boundary error where n == 0 is misclassified.",
       "parameters": {
         "language": "java",
-        "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 0;\n        if (n > 0) {\n            System.out.println(\"positive\");\n        } else if (n < 0) {\n            System.out.println(\"negative\");\n        } else {\n            System.out.println(\"zero\");\n        }\n    }\n}",
         "source_reference": "discover",
-        "scene": "source_trace",
-        "prompt": "Trace with n = 0. Neither n > 0 nor n < 0 is true, so the else block prints \"zero\". This is correct — but if you used n >= 0 in the first condition, zero would be misclassified as positive."
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int n = 0;\n        if (n >= 0) {\n            System.out.println(\"positive\");\n        } else if (n < 0) {\n            System.out.println(\"negative\");\n        } else {\n            System.out.println(\"zero\");\n        }\n    }\n}",
+        "description": "Run with n = 0. The incorrect first condition classifies zero as positive. Change >= to > and run again.",
+        "stdin": ""
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [

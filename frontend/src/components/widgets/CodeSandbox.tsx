@@ -19,6 +19,7 @@ interface CodeSandboxProps {
   sessionStudentId?: string;
   starterCode: string;
   language: string;
+  stdin?: string;
   functionName?: string;
   signature?: string;
   description?: string;
@@ -38,6 +39,7 @@ export default function CodeSandbox({
   sessionStudentId,
   starterCode,
   language = "python",
+  stdin = "",
   functionName,
   signature,
   description,
@@ -51,6 +53,7 @@ export default function CodeSandbox({
   misconceptionFeedback,
 }: CodeSandboxProps) {
   const [code, setCode] = useState(starterCode);
+  const [practiceStdin, setPracticeStdin] = useState(stdin);
   const [result, setResult] = useState<{
     success: boolean;
     passed: boolean;
@@ -120,11 +123,12 @@ export default function CodeSandbox({
 
   const handleReset = useCallback(() => {
     setCode(starterCode);
+    setPracticeStdin(stdin);
     setResult(null);
     setSubmitted(false);
     setAttempts(0);
     setFeedback("");
-  }, [starterCode]);
+  }, [starterCode, stdin]);
 
   return (
     <Card tone="coding" interactive={false} className="max-w-2xl mx-auto">
@@ -162,6 +166,19 @@ export default function CodeSandbox({
             spellCheck={false}
           ></textarea>
         </div>
+
+        {!scored && (
+          <label className="mb-4 block text-xs font-semibold text-text-secondary">
+            Program input (stdin)
+            <textarea
+              aria-label="Program input (stdin)"
+              value={practiceStdin}
+              onChange={(event) => setPracticeStdin(event.target.value)}
+              rows={2}
+              className="mt-2 w-full rounded-lg border border-border bg-white p-3 font-mono text-sm text-text-primary"
+            />
+          </label>
+        )}
 
         {result && (
           <div className="mb-4 p-3 rounded-lg">
@@ -201,7 +218,7 @@ export default function CodeSandbox({
             setPracticeOutput("");
             try {
               if (!browserCompilerEnabled(language)) throw new Error("Local practice runtime is not enabled for this language.");
-              const run = await runBrowserCode(language, code);
+              const run = await runBrowserCode(language, code, practiceStdin);
               setPracticeOutput((run.stdout + "\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
               onAction?.("run_local", { language, success: run.success });
             } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); }
@@ -214,6 +231,7 @@ export default function CodeSandbox({
           </Button>}
           <Button variant="ghost" size="sm" onClick={() => {
             setCode(starterCode);
+            setPracticeStdin(stdin);
             setResult(null);
             setSubmitted(false);
             setAttempts(0);

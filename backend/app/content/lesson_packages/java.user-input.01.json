@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.user-input.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.input_output",
   "title": "User Input with Scanner",
   "estimated_minutes": 12,
@@ -42,27 +42,19 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Observe how Scanner reads a line of text and echoes it back.",
       "parameters": {
         "language": "java",
-        "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter your name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
-        "scene": "source_trace",
-        "controls": {
-          "speed": 1.5,
-          "step": true,
-          "seek": true,
-          "reset": true
-        },
         "definition": "Reading input in Java requires importing java.util.Scanner, creating Scanner sc = new Scanner(System.in), then calling sc.nextLine() to read one full line of text.",
-        "prompt": "Step through. Notice import brings Scanner into scope, System.in connects to console input, and nextLine reads the full line."
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter your name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+        "description": "Run with the sample name in stdin, then change that input. Scanner.nextLine reads the complete line.",
+        "stdin": "Asha\n"
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
@@ -134,21 +126,19 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Locate the nextInt + nextLine trap where the second input is skipped.",
       "parameters": {
         "language": "java",
-        "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter age: \");\n        int age = sc.nextInt();\n        System.out.print(\"Enter name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Name: \" + name);\n    }\n}",
         "source_reference": "discover",
-        "scene": "source_trace",
-        "prompt": "Trace after nextInt reads the number. The leftover newline stays in the buffer, so the next nextLine reads an empty string. Add an extra nextLine after nextInt to consume it."
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Enter age: \");\n        int age = sc.nextInt();\n        System.out.print(\"Enter name: \");\n        String name = sc.nextLine();\n        System.out.println(\"Name: \" + name);\n    }\n}",
+        "description": "Run with age and name on separate lines. After nextInt, nextLine consumes the remaining newline and reads an empty name. Add sc.nextLine() between the reads, then run again.",
+        "stdin": "21\nMira\n"
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
@@ -236,7 +226,7 @@
     "transfer_suitable": true,
     "independent_assessment_eligible": true
   },
-"prerequisites": [
+  "prerequisites": [
     "java.classes_objects_java"
-]
+  ]
 }

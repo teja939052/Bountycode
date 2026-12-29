@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "java.type_casting.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "coding.types",
   "title": "Java Type Casting",
   "estimated_minutes": 12,
@@ -42,27 +42,19 @@
     {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Observe widening and narrowing conversions in Java.",
       "parameters": {
         "language": "java",
-        "code": "public class Main {\n    public static void main(String[] args) {\n        int small = 42;\n        long wide = small;\n        double decimal = wide;\n        System.out.println(decimal);\n    }\n}",
-        "scene": "source_trace",
-        "controls": {
-          "speed": 1.5,
-          "step": true,
-          "seek": true,
-          "reset": true
-        },
         "definition": "Widening conversion (int → long → double) happens automatically and is safe. Narrowing conversion (double → long → int) requires an explicit cast and can lose data.",
-        "prompt": "Step through. Notice int 42 widens to long without a cast, then long widens to double. Only narrowing needs an explicit cast like (int) value."
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n        int small = 42;\n        long wide = small;\n        double decimal = wide;\n        System.out.println(decimal);\n    }\n}",
+        "description": "Run and inspect the widening conversion from int to long to double.",
+        "stdin": ""
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
@@ -131,21 +123,19 @@
     {
       "id": "debug",
       "intent": "debug",
-      "widget_id": "execution_stepper",
-      "simulation_engine_id": "programming_state_v1",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
       "scored": false,
       "objective": "Locate the missing cast in a narrowing assignment.",
       "parameters": {
         "language": "java",
-        "code": "public class Main {\n    public static void main(String[] args) {\n        double pi = 3.14159;\n        int whole = pi;\n        System.out.println(whole);\n    }\n}",
         "source_reference": "discover",
-        "scene": "source_trace",
-        "prompt": "Trace this program. The compiler rejects double → int without an explicit cast. Add (int) before pi to fix it."
+        "starter_code": "public class Main {\n    public static void main(String[] args) {\n        double pi = 3.14159;\n        int whole = pi;\n        System.out.println(whole);\n    }\n}",
+        "description": "Run to see the compiler reject a double-to-int assignment. Add (int) before pi and run again.",
+        "stdin": ""
       },
       "allowed_actions": [
-        "step_forward",
-        "step_backward",
-        "reset"
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
