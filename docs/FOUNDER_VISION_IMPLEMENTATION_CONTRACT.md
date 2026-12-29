@@ -1,7 +1,7 @@
 # BountyCode — Founder vision and implementation contract (December 16, 2026)
 
 ## Authority and scope
-This is the active product authority. The October vision lock, PRD, fixed pirate UI and legacy MongoDB/PayPal architecture are historical, not active requirements. Preserve service-company focus, shared skill graph, trusted content and deterministic evidence. This contract and its current linked specifications supersede earlier plans where they conflict; no launch date is implied. It is a product contract, not a claim that the platform satisfies it.
+**Technical/vision supplement.** The [Final BountyCode PRD](BOUNTYCODE_FINAL_PRD.md) is the sole current product scope and target authority. The [original Java notebook](final-sprint/references/java-foundations-notebook.html) is the pinned visual reference. Preserve the compatible engineering and safety constraints below; resolve scope/target conflicts in favor of the Final PRD. The October vision lock, PRD, fixed pirate UI and legacy MongoDB/PayPal architecture are historical, not active requirements. Preserve service-company focus, shared skill graph, trusted content and deterministic evidence. The Final PRD supersedes earlier plans where they conflict; no launch date is implied. It is a product contract, not a claim that the platform satisfies it.
 
 ## North star
 Transform a beginner into a student who independently understands, solves and transfers unfamiliar problems and demonstrates placement competence. One curriculum. Two preparation lenses. One intelligent learning engine. Student learning outcomes outrank lesson counts, commits, animations, or deployment status.
