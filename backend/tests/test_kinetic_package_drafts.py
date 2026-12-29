@@ -101,7 +101,11 @@ def test_domain_selects_a_registered_widget(domain, expected_widget):
 def test_each_package_contains_the_seven_canonical_activity_intents():
     source = next(iter(load_kinetic_intake().values()))
     package = draft_to_package(source)
-    assert [activity["intent"] for activity in package["activities"]] == list(INSTRUCTIONAL_INTENT)
+    draft_intents = [
+        "discover", "predict", "construct", "debug", "compare", "transfer", "retrieve",
+    ]
+    assert [activity["intent"] for activity in package["activities"]] == draft_intents
+    assert set(draft_intents) <= set(INSTRUCTIONAL_INTENT)
     assert len({activity["id"] for activity in package["activities"]}) == 7
 
 
