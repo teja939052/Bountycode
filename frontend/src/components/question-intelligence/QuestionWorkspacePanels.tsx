@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Activity,
   AlertCircle,
@@ -32,7 +32,7 @@ import type {
   QuestionWorkspaceQuestion,
   QuestionWorkspaceSubmission,
 } from "../../services/api/questionIntelligence";
-import type { QuestionVisualizationResponse } from "../../services/api/questionVisualization";
+import type { QuestionVisualizationManipulation, QuestionVisualizationResponse } from "../../services/api/questionVisualization";
 
 type RecordValue = Record<string, unknown>;
 type WorkspaceTab = "solve" | "visualize" | "ast" | "debug" | "submit";
@@ -63,6 +63,8 @@ export interface QuestionWorkspacePanelsProps {
   setIsPlaying: (playing: boolean) => void;
   playbackSpeed: number;
   setPlaybackSpeed: (speed: number) => void;
+  onManipulateVisualization?: (manipulation: QuestionVisualizationManipulation) => void;
+  visualizationManipulationLoading?: boolean;
   traceQuestionId: string;
   traceVersion: string;
   analysis: QuestionIntelligenceResult | null;
@@ -214,7 +216,9 @@ function VisualizePanel({
   statement,
   constraints,
   examples,
-}: Pick<QuestionWorkspacePanelsProps, "visualization" | "visualizationLoading" | "visualizationError" | "visualStep" | "setVisualStep" | "isPlaying" | "setIsPlaying" | "playbackSpeed" | "setPlaybackSpeed" | "traceQuestionId" | "traceVersion" | "statement" | "constraints" | "examples">) {
+  onManipulateVisualization,
+  visualizationManipulationLoading,
+}: Pick<QuestionWorkspacePanelsProps, "visualization" | "visualizationLoading" | "visualizationError" | "visualStep" | "setVisualStep" | "isPlaying" | "setIsPlaying" | "playbackSpeed" | "setPlaybackSpeed" | "traceQuestionId" | "traceVersion" | "statement" | "constraints" | "examples" | "onManipulateVisualization" | "visualizationManipulationLoading">) {
   const currentStep = visualization?.steps[visualStep] || null;
   const stepCount = visualization?.steps.length || 0;
 
@@ -226,6 +230,7 @@ function VisualizePanel({
         <div className="space-y-4">
           <VisualQuestionContext statement={statement} constraints={constraints} examples={examples} />
           <EvidenceBoundary visualization={visualization} />
+          <VisualManipulationTray visualization={visualization} onApply={onManipulateVisualization} loading={visualizationManipulationLoading === true} />
           <div className="rounded-2xl border border-border bg-surface-hover p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div><div className="text-xs font-mono uppercase tracking-[0.16em] text-text-muted">{text(currentStep.action, text(currentStep.event, "Trace step"))}</div><p className="mt-1 text-sm text-text">Question {traceQuestionId} · {traceVersion}</p></div>
@@ -276,6 +281,78 @@ function VisualizePanel({
       )}
       {!visualizationLoading && !visualization && <EmptyEvidence title="Visual evidence is unavailable" message={visualizationError || "The server did not bind a released question to an evidence source. Nothing was invented for display."} icon={<Eye size={17} />} />}
     </Card>
+  );
+}
+
+function VisualManipulationTray({
+  visualization,
+  onApply,
+  loading,
+}: {
+  visualization: QuestionVisualizationResponse;
+  onApply?: (manipulation: QuestionVisualizationManipulation) => void;
+  loading: boolean;
+}) {
+  const runtime = getVisualizationEvidenceMode(visualization) === "runtime";
+  const inputs = asRecord(visualization.inputs);
+  const supportsArray = Array.isArray(inputs.array) && inputs.array.every((value) => Number.isInteger(value));
+  const supportsTarget = typeof inputs.target === "number" && Number.isInteger(inputs.target);
+  const supportsK = typeof inputs.k === "number" && Number.isInteger(inputs.k);
+  const [arrayText, setArrayText] = useState(() => supportsArray ? (inputs.array as number[]).join(", ") : "");
+  const [target, setTarget] = useState(() => supportsTarget ? String(inputs.target) : "");
+  const [k, setK] = useState(() => supportsK ? String(inputs.k) : "");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setArrayText(supportsArray ? (inputs.array as number[]).join(", ") : "");
+    setTarget(supportsTarget ? String(inputs.target) : "");
+    setK(supportsK ? String(inputs.k) : "");
+    setError("");
+  }, [visualization.canonical_topic, visualization.inputs, supportsArray, supportsTarget, supportsK]);
+
+  if (!runtime || !onApply || (!supportsArray && !supportsTarget && !supportsK)) return null;
+
+  const apply = () => {
+    const manipulation: QuestionVisualizationManipulation = {};
+    if (supportsArray) {
+      const values = arrayText.split(/[\s,]+/).filter(Boolean).map(Number);
+      if (values.length < 1 || values.length > 32 || values.some((value) => !Number.isInteger(value))) {
+        setError("Use 1–32 comma-separated integers.");
+        return;
+      }
+      manipulation.array = values;
+    }
+    if (supportsTarget) {
+      const value = Number(target);
+      if (!Number.isInteger(value)) { setError("Target must be an integer."); return; }
+      manipulation.target = value;
+    }
+    if (supportsK) {
+      const value = Number(k);
+      if (!Number.isInteger(value) || value < 1 || value > 32) { setError("Window size must be an integer from 1 to 32."); return; }
+      manipulation.k = value;
+    }
+    setError("");
+    onApply(manipulation);
+  };
+
+  return (
+    <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4" aria-label="Visible input manipulation">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">Explore the visible input</div>
+          <p className="mt-1 text-sm leading-5 text-text-muted">Change released inputs and replay the same deterministic engine. Grading and hidden tests are untouched.</p>
+        </div>
+        <span className="rounded-full border border-primary/20 bg-surface px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-primary">Safe replay</span>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_8rem_8rem_auto] sm:items-end">
+        {supportsArray && <label className="text-xs font-semibold text-text-muted sm:col-span-1">Array<input value={arrayText} onChange={(event) => setArrayText(event.target.value)} className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" aria-label="Visible array values" /></label>}
+        {supportsTarget && <label className="text-xs font-semibold text-text-muted">Target<input value={target} onChange={(event) => setTarget(event.target.value)} inputMode="numeric" className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" aria-label="Visible target" /></label>}
+        {supportsK && <label className="text-xs font-semibold text-text-muted">Window k<input value={k} onChange={(event) => setK(event.target.value)} inputMode="numeric" className="mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" aria-label="Visible window size" /></label>}
+        <Button size="sm" loading={loading} onClick={apply}>Replay input</Button>
+      </div>
+      {error && <p className="mt-2 text-xs font-semibold text-subject-boss" role="alert">{error}</p>}
+    </div>
   );
 }
 

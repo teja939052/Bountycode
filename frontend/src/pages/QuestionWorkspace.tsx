@@ -20,6 +20,7 @@ import {
 import type {
   QuestionVisualizationRequest,
   QuestionVisualizationResponse,
+  QuestionVisualizationManipulation,
 } from "../services/api/questionVisualization";
 
 type RecordValue = Record<string, unknown>;
@@ -81,6 +82,7 @@ function conceptualVisualization(binding: RecordValue): QuestionVisualizationRes
     manipulation: { applied: false, parameters: {} },
     initial: {},
     steps,
+    interaction: asRecord(binding.interaction) as QuestionVisualizationResponse["interaction"],
     playback: {
       mode: playback.mode === "autoplay" ? "autoplay" : "manual",
       loop: playback.loop === true,
@@ -155,6 +157,7 @@ export default function QuestionWorkspace() {
   const [analysisLoading, setAnalysisLoading] = useState(Boolean(initialAttemptId));
   const [analysisError, setAnalysisError] = useState("");
   const [visualization, setVisualization] = useState<QuestionVisualizationResponse | null>(null);
+  const [visualizationRequest, setVisualizationRequest] = useState<QuestionVisualizationRequest | null>(null);
   const [visualizationLoading, setVisualizationLoading] = useState(false);
   const [visualizationError, setVisualizationError] = useState("");
   const [visualStep, setVisualStep] = useState(0);
@@ -171,6 +174,7 @@ export default function QuestionWorkspace() {
     setQuestionLoading(true);
     setQuestionError("");
       setQuestion(null);
+    setVisualizationRequest(null);
     setSubmission(null);
     setAnswer("");
     setHints([]);
@@ -198,6 +202,7 @@ export default function QuestionWorkspace() {
           setVisualStep(0);
           setPlaybackSpeed(conceptual.playback.speed || 1);
         } else if (binding.available === true && Object.keys(asRecord(request.input_data)).length > 0) {
+          setVisualizationRequest(request as QuestionVisualizationRequest);
           setVisualizationLoading(true);
           try {
             const trace = await questionIntelligenceApi.generateVisualization(
@@ -234,6 +239,7 @@ export default function QuestionWorkspace() {
     setAnalysisLoading(true);
     setAnalysisError("");
     setVisualization(null);
+    setVisualizationRequest(null);
     setVisualizationError("");
     setVisualStep(0);
     setIsPlaying(false);
@@ -260,6 +266,7 @@ export default function QuestionWorkspace() {
       } else if (Object.keys(inputData).length === 0) {
         setVisualizationError("The server did not provide bound input data for this trace.");
       } else {
+        setVisualizationRequest(request as QuestionVisualizationRequest);
         setVisualizationLoading(true);
         try {
           const trace = await questionIntelligenceApi.generateVisualization(
@@ -285,10 +292,33 @@ export default function QuestionWorkspace() {
     }
   }, [questionId]);
 
+  const replayVisualization = useCallback(async (manipulation: QuestionVisualizationManipulation) => {
+    if (!visualizationRequest) return;
+    setVisualizationLoading(true);
+    setVisualizationError("");
+    setIsPlaying(false);
+    try {
+      const trace = await questionIntelligenceApi.generateVisualization({
+        ...visualizationRequest,
+        manipulation,
+        playback: { mode: "manual", start_step: 0, loop: false },
+      });
+      if (trace.steps.length === 0) throw new Error("The server returned no trace steps; nothing was invented for display.");
+      setVisualization(trace);
+      setVisualStep(0);
+      setPlaybackSpeed(trace.playback.speed || 1);
+    } catch (error) {
+      setVisualizationError(error instanceof Error ? error.message : "Visible input replay failed.");
+    } finally {
+      setVisualizationLoading(false);
+    }
+  }, [visualizationRequest]);
+
   useEffect(() => {
     setAnalysis(null);
     setAnalysisError("");
     setVisualization(null);
+    setVisualizationRequest(null);
     setVisualizationError("");
     if (initialAttemptId) void loadAnalysis(initialAttemptId);
   }, [initialAttemptId, loadAnalysis, questionId]);
@@ -458,6 +488,8 @@ export default function QuestionWorkspace() {
           setIsPlaying={setIsPlaying}
           playbackSpeed={playbackSpeed}
           setPlaybackSpeed={setPlaybackSpeed}
+          onManipulateVisualization={(manipulation) => void replayVisualization(manipulation)}
+          visualizationManipulationLoading={visualizationLoading}
           traceQuestionId={traceQuestionId}
           traceVersion={traceVersion}
           analysis={analysis}

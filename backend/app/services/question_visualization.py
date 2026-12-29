@@ -50,6 +50,15 @@ class InputManipulation(_StrictModel):
     first_ratio: StrictInt | None = Field(default=None, ge=1, le=12)
     second_ratio: StrictInt | None = Field(default=None, ge=1, le=12)
     value_per_part: StrictInt | None = Field(default=None, ge=1, le=100)
+    exponent: StrictInt | None = Field(default=None, ge=0, le=12)
+    modulus: StrictInt | None = Field(default=None, ge=2, le=20)
+    group_a: StrictInt | None = Field(default=None, ge=1, le=10)
+    group_b: StrictInt | None = Field(default=None, ge=1, le=10)
+    mean_a: StrictInt | None = Field(default=None, ge=1, le=30)
+    mean_b: StrictInt | None = Field(default=None, ge=1, le=30)
+    first: StrictInt | None = Field(default=None, ge=-20, le=20)
+    difference: StrictInt | None = Field(default=None, ge=-10, le=10)
+    terms: StrictInt | None = Field(default=None, ge=3, le=8)
     outer: StrictInt | None = Field(default=None, ge=1, le=8)
     inner: StrictInt | None = Field(default=None, ge=1, le=8)
     increment: StrictInt | None = Field(default=None, ge=1, le=5)
@@ -906,6 +915,16 @@ _ENGINES.update({
 # missing a question-visualization registration. These stay on the canonical
 # domain adapter; the registry only supplies the DTO contract and aliases.
 _ENGINES.update({
+    # Power-cycle questions reuse the bounded modular-exponentiation model.
+    # Modulus 10 is the usual last-digit cycle, while retaining an explicit
+    # modulus keeps the trace useful for other safely bounded residue cycles.
+    "aptitude.power_cycle": _model_spec(
+        "aptitude.power_cycle", "deep_modpow", {"base": 2, "exponent": 5, "modulus": 10},
+        (("base", 1, 20), ("exponent", 0, 12), ("modulus", 2, 20)),
+        adapter="learning_studio_deep", engine="learning_studio_deep_experiments",
+        source="app.services.learning_studio.deep_experiments.model",
+        trace_kind="deterministic_power_cycle",
+    ),
     "dsa.trees.heap_parent": _model_spec(
         "dsa.trees.heap_parent", "dsa_heap_parent", {"child_index": 8},
         (("child_index", 1, 31),), adapter="learning_studio_domains",
@@ -1275,6 +1294,20 @@ _ALIASES.update({
 })
 
 _ALIASES.update({
+    # Specialized placement story IDs can execute only when their visible
+    # inputs are supplied; otherwise the binding layer remains fail-closed.
+    "power_cycle": "aptitude.power_cycle",
+    "aptitude.power_cycle": "aptitude.power_cycle",
+    "aptitude.power_story": "aptitude.power_cycle",
+    "aptitude.ratio_proportion": "aptitude.ratio",
+    "aptitude.ratio_story": "aptitude.ratio",
+    "aptitude.weighted_average": "aptitude.average",
+    "aptitude.average_story": "aptitude.average",
+    "aptitude.series_story": "reasoning.series",
+    "reasoning.arithmetic_series": "reasoning.series",
+    # These placement concepts already have executable canonical models.
+    "os.scheduler_timeline": "os.scheduling.arrivals_round_robin",
+    "dbms.transaction_timeline": "dbms.isolation.read_committed",
     # Placement naming variants for the already-backed DSA models.
     "tree_traversal": "dsa.trees.traversal",
     "binary_tree_traversal": "dsa.trees.traversal",

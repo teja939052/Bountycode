@@ -6,15 +6,30 @@ export type VisualizationPattern =
   | "dsa.binary_search"
   | "dsa.bubble_sort";
 
+export type QuestionVisualizationManipulation = {
+  array?: number[];
+  target?: number;
+  k?: number;
+  left?: number;
+  right?: number;
+  limit?: number;
+  base?: number;
+  up?: number;
+  down?: number;
+  first_ratio?: number;
+  second_ratio?: number;
+  value_per_part?: number;
+  outer?: number;
+  inner?: number;
+  increment?: number;
+  start?: string;
+};
+
 export interface QuestionVisualizationRequest {
   topic?: string;
   pattern?: VisualizationPattern | string;
   input_data?: Record<string, unknown>;
-  manipulation?: {
-    array?: number[];
-    target?: number;
-    k?: number;
-  };
+  manipulation?: QuestionVisualizationManipulation;
   speed?: number;
   playback?: {
     mode?: "manual" | "autoplay";
@@ -50,6 +65,24 @@ export interface QuestionVisualizationResponse {
     speed_bounds: { min: number; max: number };
     step_count: number;
     controls: string[];
+  };
+  interaction?: {
+    mode?: "runtime" | "conceptual" | "static";
+    family?: string;
+    safe_controls?: string[];
+    manipulable?: string[];
+    playback?: Record<string, unknown>;
+    checkpoint_prompts?: Array<{ step: number; prompt: string }>;
+    evidence_boundary?: string;
+    controls?: Array<{
+      key: string;
+      label: string;
+      type: "array" | "integer" | "text";
+      min?: number;
+      max?: number;
+      step?: number;
+    }>;
+    checkpoint?: string;
   };
 }
 

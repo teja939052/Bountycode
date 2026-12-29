@@ -447,6 +447,8 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
   const Icon = { array: GitBranch, formula: Calculator, sql: Table2, os: Clock3, network: Network, graph: GitBranch, reasoning: Database }[kind];
 
   const evidenceMode = getVisualizationEvidenceMode(visualization);
+  const checkpointPrompts = asArray(visualization.interaction?.checkpoint_prompts);
+  const checkpoint = asRecord(checkpointPrompts[Math.min(stepIndex, Math.max(0, checkpointPrompts.length - 1))]);
 
   return (
     <section className="question-visual-stage rounded-2xl border border-border bg-surface p-4 sm:p-5" aria-label={`${title}, step ${stepIndex + 1}`}>
@@ -481,6 +483,13 @@ export default function QuestionExperienceStage({ visualization, step, stepIndex
         </motion.div>
       </AnimatePresence>
       <EvidenceBoundary visualization={visualization} />
+      {evidenceMode === "conceptual" && text(checkpoint.prompt) && (
+        <div className="relative z-10 mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-3" role="note">
+          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">Predict before advancing</div>
+          <p className="mt-1 text-sm leading-5 text-text">{text(checkpoint.prompt)}</p>
+          <p className="mt-1 text-[11px] leading-4 text-text-muted">This checkpoint is a learning prompt, not an answer check or runtime execution.</p>
+        </div>
+      )}
     </section>
   );
 }

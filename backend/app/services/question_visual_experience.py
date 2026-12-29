@@ -22,21 +22,455 @@ from typing import Any, Mapping
 _SECRET_KEYS = frozenset(
     {
         "answer",
+        "answer_key",
         "answers",
         "correct_answer",
         "correct_index",
+        "correct_option",
         "expected",
+        "expected_answer",
         "expected_output",
         "output",
         "solution",
         "reference_solution",
         "hidden",
+        "hidden_input",
+        "hidden_inputs",
         "hidden_tests",
         "hidden_test_cases",
+        "private",
+        "private_tests",
+        "private_test_cases",
         "test_cases",
         "testcases",
     }
 )
+
+
+_SECRET_KEY_PARTS = (
+    "answer",
+    "correct",
+    "expected",
+    "hidden",
+    "private",
+    "solution",
+    "test_case",
+    "testcase",
+    "output",
+)
+
+
+def _interaction_spec(
+    family: str,
+    controls: tuple[str, ...],
+    manipulable: tuple[str, ...],
+    semantics: str,
+    prompts: tuple[str, ...],
+) -> dict[str, Any]:
+    """Build immutable-in-practice metadata for one conceptual family.
+
+    These controls describe safe teaching affordances only.  They do not
+    authorize code execution, answer checking, test-case access, or mutation
+    of the released question.
+    """
+
+    return {
+        "family": family,
+        "safe_controls": list(controls),
+        "manipulable": list(manipulable),
+        "playback": {
+            "mode": "manual",
+            "step_unit": "conceptual_state",
+            "semantics": semantics,
+            "loop": False,
+            "reversible": True,
+            "runtime_execution": False,
+        },
+        "checkpoint_prompts": [
+            {"step": index, "prompt": prompt}
+            for index, prompt in enumerate(prompts, start=1)
+        ],
+        "evidence_boundary": "conceptual_only",
+    }
+
+
+# The registry is keyed by the interaction family, not by question data.  A
+# family can therefore be reused by many questions without becoming a second
+# question bank or a second runtime engine.
+_INTERACTION_METADATA: dict[str, dict[str, Any]] = {
+    "dsa.invariant": _interaction_spec(
+        "dsa.invariant",
+        ("previous", "next", "replay", "reset", "focus_invariant"),
+        ("candidate_region", "loop_invariant", "algorithm_move", "complexity_note"),
+        "Advance one authored conceptual state at a time; changing a focus item changes the explanation only and never executes an algorithm.",
+        (
+            "What must remain true before this algorithmic move is safe?",
+            "Which part of the state changed, and which part must remain unchanged?",
+            "What progress and boundary condition would you check next?",
+        ),
+    ),
+    "dsa.two_pointers": _interaction_spec(
+        "dsa.two_pointers",
+        ("previous", "next", "replay", "reset", "move_left_boundary", "move_right_boundary"),
+        ("left_boundary", "right_boundary", "active_interval", "comparison_relation"),
+        "Step through one boundary decision at a time; moving a conceptual boundary updates the invariant explanation, not a runtime array or answer.",
+        (
+            "What does the interval between the two boundaries still represent?",
+            "Which boundary can move without discarding a possible match, and why?",
+            "How do you know the remaining interval is complete when the pointers meet?",
+        ),
+    ),
+    "dsa.sequence": _interaction_spec(
+        "dsa.sequence",
+        ("previous", "next", "replay", "reset", "adjust_boundary"),
+        ("scan_boundary", "candidate_segment", "ordering_relation", "progress_measure"),
+        "Replay and inspect the authored scan states; boundary adjustments are conceptual what-if controls and do not recalculate hidden data.",
+        (
+            "What region has already been proved or ruled out?",
+            "What invariant justifies the next boundary or candidate change?",
+            "What edge case would falsify this scan strategy?",
+        ),
+    ),
+    "aptitude.formula": _interaction_spec(
+        "aptitude.formula",
+        ("previous", "next", "replay", "reset", "toggle_units", "focus_relation"),
+        ("known_quantity", "unknown_quantity", "unit_label", "governing_relation"),
+        "Move through the authored quantity map and relation choices; controls expose reasoning structure without calculating or revealing a response.",
+        (
+            "Which quantities are known, unknown, and measured in which units?",
+            "Why is this relation the smallest one that fits the stated quantities?",
+            "What scale or boundary check would catch a mistaken base or unit?",
+        ),
+    ),
+    "aptitude.percentages": _interaction_spec(
+        "aptitude.percentages",
+        ("previous", "next", "replay", "reset", "adjust_base", "adjust_rate", "toggle_order"),
+        ("original_base", "percentage_rate", "operation_order", "unit_label"),
+        "Step through base, rate, and transformation states; changing a displayed parameter is a conceptual prompt and never computes a hidden result.",
+        (
+            "What is the original base for this percentage?",
+            "Did the rate change the intended quantity, direction, and unit?",
+            "How would reversing the operations change the sanity check?",
+        ),
+    ),
+    "aptitude.ratio": _interaction_spec(
+        "aptitude.ratio",
+        ("previous", "next", "replay", "reset", "adjust_scale", "swap_terms"),
+        ("ratio_parts", "common_multiplier", "allocation_order", "total_check"),
+        "Replay each ratio-part state and inspect the common multiplier; swapping terms is a conceptual comparison, not a solved variant.",
+        (
+            "What does one part represent in the stated ratio?",
+            "Which visible quantity determines the common multiplier?",
+            "Do the allocated parts preserve both the total and the original ratio?",
+        ),
+    ),
+    "aptitude.work": _interaction_spec(
+        "aptitude.work",
+        ("previous", "next", "replay", "reset", "toggle_rate_direction"),
+        ("individual_rate", "combined_rate", "remaining_work", "time_unit"),
+        "Advance one rate or timeline state at a time; rate-direction toggles only compare authored cases and do not solve the question.",
+        (
+            "What is each worker or pipe's rate per unit time?",
+            "Which rates may be combined under the stated direction of work?",
+            "What remaining-work boundary proves the timeline is complete?",
+        ),
+    ),
+    "aptitude.speed": _interaction_spec(
+        "aptitude.speed",
+        ("previous", "next", "replay", "reset", "toggle_direction", "toggle_units"),
+        ("distance", "speed", "time", "travel_direction", "unit_map"),
+        "Replay the visible travel legs and inspect units or direction; no route or numeric output is inferred for an unseen case.",
+        (
+            "Are distance, speed, and time expressed in compatible units?",
+            "Should this leg add or subtract speed, or remain separate?",
+            "Does the total distance-time relation still hold at the journey boundary?",
+        ),
+    ),
+    "aptitude.probability": _interaction_spec(
+        "aptitude.probability",
+        ("previous", "next", "replay", "reset", "toggle_case_type"),
+        ("sample_space", "favorable_cases", "conditioning", "independence_assumption"),
+        "Step through the authored outcome-space model; case-type controls compare reasoning frames without exposing a favorable count or answer.",
+        (
+            "What outcomes belong to the complete sample space?",
+            "Are favorable cases ordered, unordered, conditional, or independent?",
+            "Is the resulting probability bounded by zero and one?",
+        ),
+    ),
+    "aptitude.sequence": _interaction_spec(
+        "aptitude.sequence",
+        ("previous", "next", "replay", "reset", "toggle_difference_view"),
+        ("term_index", "adjacent_change", "candidate_rule", "boundary_term"),
+        "Replay authored term comparisons and switch between difference or ratio views without generating a next term.",
+        (
+            "What index and relation are visible for each adjacent term?",
+            "Does one simple rule explain every visible transition?",
+            "Which boundary term would expose an overfit pattern?",
+        ),
+    ),
+    "sql.relational": _interaction_spec(
+        "sql.relational",
+        ("previous", "next", "replay", "reset", "inspect_schema", "focus_row_set"),
+        ("relation_schema", "row_set", "predicate", "projected_columns"),
+        "Step through authored relational states in semantic order; row-set focus changes the explanation only and never runs a query.",
+        (
+            "Which relations, keys, and columns are visible before the operation?",
+            "Which rows survive the stated predicate without inventing values?",
+            "Does the projected relation preserve the requested columns and boundaries?",
+        ),
+    ),
+    "sql.join": _interaction_spec(
+        "sql.join",
+        ("previous", "next", "replay", "reset", "inspect_match", "toggle_unmatched_rows"),
+        ("join_type", "join_key", "visible_row_pair", "cardinality_effect"),
+        "Advance through authored join matches and cardinality states; join toggles are safe comparisons and never execute SQL or reveal result rows.",
+        (
+            "Which columns are the stated join keys?",
+            "Is this row preserved, multiplied, or dropped under the join type?",
+            "What cardinality check should be made before projection?",
+        ),
+    ),
+    "sql.aggregate": _interaction_spec(
+        "sql.aggregate",
+        ("previous", "next", "replay", "reset", "inspect_group", "toggle_having"),
+        ("row_predicate", "group_key", "aggregate_state", "group_filter"),
+        "Replay filtering, grouping, aggregation, and group-filter states in authored SQL order; controls do not evaluate the query.",
+        (
+            "Which row predicate applies before grouping?",
+            "Which rows belong to each group without mixing groups?",
+            "Does the group-level filter apply before projection and ordering?",
+        ),
+    ),
+    "sql.window": _interaction_spec(
+        "sql.window",
+        ("previous", "next", "replay", "reset", "inspect_partition", "toggle_frame"),
+        ("partition_key", "window_order", "frame_bounds", "row_identity"),
+        "Move one authored partition or frame state at a time; frame controls are explanatory and never materialize a result value.",
+        (
+            "Which rows share this partition while keeping their identities?",
+            "What order and tie behavior define the current frame?",
+            "Does the frame stay within the intended boundary for the current row?",
+        ),
+    ),
+    "sql.query": _interaction_spec(
+        "sql.query",
+        ("previous", "next", "replay", "reset", "inspect_clause_order"),
+        ("schema", "row_predicate", "query_operation", "projected_columns"),
+        "Replay the authored clause-order storyboard; inspecting a clause does not execute SQL or expose a returned relation.",
+        (
+            "What schema and requested columns are visible?",
+            "Which operation applies to the surviving row set next?",
+            "What tie, empty-set, or projection boundary must be checked?",
+        ),
+    ),
+    "os.timeline": _interaction_spec(
+        "os.timeline",
+        ("previous", "next", "replay", "reset", "advance_clock", "select_policy"),
+        ("ready_queue", "active_process", "time_quantum", "system_event"),
+        "Advance one authored scheduler or system event at a time; policy and clock controls compare conceptual states and never run a scheduler.",
+        (
+            "What processes, pages, or resources are ready at this time?",
+            "Which policy rule selects the next event or process?",
+            "Which waiting, fault, or utilization measure is valid only after the timeline ends?",
+        ),
+    ),
+    "networking.packet_flow": _interaction_spec(
+        "networking.packet_flow",
+        ("previous", "next", "replay", "reset", "inspect_layer", "advance_hop", "toggle_acknowledgement"),
+        ("payload_boundary", "protocol_layer", "route_hop", "transmission_timing"),
+        "Advance one authored layer, hop, or timing state at a time; hop and acknowledgement controls do not perform network I/O or infer an unobserved route.",
+        (
+            "Which bytes are payload and which are protocol overhead at this layer?",
+            "What addressing or sequencing information is preserved across this hop?",
+            "Which delay belongs to transmission, propagation, acknowledgement, or retry?",
+        ),
+    ),
+    "verbal.evidence": _interaction_spec(
+        "verbal.evidence",
+        ("previous", "next", "replay", "reset", "focus_evidence", "toggle_qualifier"),
+        ("claim", "sentence_evidence", "qualifier", "option_filter"),
+        "Replay the authored evidence ladder and toggle visible qualifiers; controls change attention, not the selected answer or rubric outcome.",
+        (
+            "What exactly is the claim asking: agreement, meaning, inference, or support?",
+            "Which explicit word, clause, or qualifier controls the interpretation?",
+            "What information would an option add, reverse, or ignore?",
+        ),
+    ),
+    "verbal.vocabulary": _interaction_spec(
+        "verbal.vocabulary",
+        ("previous", "next", "replay", "reset", "focus_context", "toggle_tone"),
+        ("sentence_context", "grammatical_role", "semantic_direction", "register"),
+        "Step through context and meaning evidence; tone or context toggles are safe prompts and do not reveal the correct word.",
+        (
+            "What grammatical role and tone does the sentence give the target word?",
+            "Can the target meaning be restated without using an option?",
+            "Which option changes polarity, register, or context?",
+        ),
+    ),
+    "verbal.grammar": _interaction_spec(
+        "verbal.grammar",
+        ("previous", "next", "replay", "reset", "focus_dependency", "toggle_clause"),
+        ("subject", "verb", "modifier", "clause_dependency"),
+        "Replay the authored grammar dependency path and focus one clause at a time; no correction is revealed or applied automatically.",
+        (
+            "Which subject, verb, modifier, and clause boundary control the sentence?",
+            "What dependency carries agreement or tense across the clause?",
+            "Can the complete sentence be read precisely after the proposed change?",
+        ),
+    ),
+    "verbal.comprehension": _interaction_spec(
+        "verbal.comprehension",
+        ("previous", "next", "replay", "reset", "focus_passage", "toggle_inference"),
+        ("evidence_location", "supported_claim", "inference_link", "outside_knowledge_check"),
+        "Move through passage evidence and inference states; toggling a claim never adds text or discloses a correct option.",
+        (
+            "Where in the visible passage is the claim addressed?",
+            "What is directly supported, and what would require an unstated assumption?",
+            "Which option overstates, reverses, or imports information?",
+        ),
+    ),
+    "reasoning.constraints": _interaction_spec(
+        "reasoning.constraints",
+        ("previous", "next", "replay", "reset", "branch_case", "focus_constraint"),
+        ("constraint", "position_or_set", "candidate_branch", "contradiction_marker"),
+        "Replay authored constraint propagation and branch states; branching is a learner what-if and never asserts which option is correct.",
+        (
+            "Which statement becomes a constraint rather than an intuition?",
+            "What is forced, impossible, or still unresolved after propagation?",
+            "What recorded clue would eliminate this branch?",
+        ),
+    ),
+    "dbms.transactions": _interaction_spec(
+        "dbms.transactions",
+        ("previous", "next", "replay", "reset", "inspect_visibility", "toggle_lock"),
+        ("transaction_boundary", "operation_order", "isolation_rule", "lock_or_version"),
+        "Advance the authored transaction timeline one operation at a time; visibility and lock toggles explain rules without reading a database.",
+        (
+            "Where does each transaction begin its visible read or write boundary?",
+            "Which operation order and isolation rule determine visibility here?",
+            "What commit, rollback, or consistency property must be checked last?",
+        ),
+    ),
+    "pseudocode.state": _interaction_spec(
+        "pseudocode.state",
+        ("previous", "next", "replay", "reset", "inspect_guard", "focus_variable"),
+        ("variable_state", "guard", "loop_progress", "termination_condition"),
+        "Step through authored state transitions and guards; focusing a variable never runs the pseudocode or predicts its output.",
+        (
+            "Which variables can this statement change?",
+            "What is the guard value before this branch or iteration?",
+            "What progress proves termination instead of a repeated state?",
+        ),
+    ),
+    "computational_thinking.logic": _interaction_spec(
+        "computational_thinking.logic",
+        ("previous", "next", "replay", "reset", "toggle_operator", "inspect_predicate"),
+        ("atomic_predicate", "logical_operator", "branch", "boundary_fact"),
+        "Replay authored predicate and branch states; operator toggles compare logic frames without evaluating a hidden case.",
+        (
+            "Which visible fact supports each atomic predicate?",
+            "What precedence and operator combine those predicates?",
+            "Which smallest boundary change could flip the decision?",
+        ),
+    ),
+    "behavioral.star": _interaction_spec(
+        "behavioral.star",
+        ("previous", "next", "replay", "reset", "focus_evidence", "toggle_tradeoff"),
+        ("situation", "task", "action", "observable_result"),
+        "Replay the authored response arc and focus one evidence component at a time; controls do not score, rewrite, or reveal a response.",
+        (
+            "What concrete situation and stakes establish the context?",
+            "Which responsibility and action belonged to the speaker?",
+            "What observable result or learning closes the evidence arc?",
+        ),
+    ),
+    "interview.rubric": _interaction_spec(
+        "interview.rubric",
+        ("previous", "next", "replay", "reset", "focus_competency", "toggle_tradeoff"),
+        ("competency", "assumption", "decision", "validation_check"),
+        "Move through authored rubric lenses and validation prompts; controls organize reflection and never produce an interview score.",
+        (
+            "What competency and task should be framed before the approach?",
+            "Which assumption, decision, or trade-off needs evidence?",
+            "What limitation or next check would validate the approach?",
+        ),
+    ),
+    "coding.decomposition": _interaction_spec(
+        "coding.decomposition",
+        ("previous", "next", "replay", "reset", "focus_contract", "toggle_edge_case"),
+        ("input_contract", "state_model", "edge_case", "verification_plan"),
+        "Replay the authored problem-decomposition states; edge-case toggles are planning prompts and never compile or judge code.",
+        (
+            "What input, output, constraints, and interface form the contract?",
+            "Which smallest state preserves the information needed next?",
+            "Which independent check covers output shape, complexity, and boundaries?",
+        ),
+    ),
+    "cs_fundamentals.systems": _interaction_spec(
+        "cs_fundamentals.systems",
+        ("previous", "next", "replay", "reset", "focus_component", "toggle_constraint"),
+        ("component_state", "system_transition", "governing_constraint", "observable_evidence"),
+        "Advance authored system transitions and constraints; component focus is explanatory and never observes a live system or private state.",
+        (
+            "Which component owns each piece of state before the interaction?",
+            "What operation, schedule, or message changes the system state?",
+            "Which observable behavior would distinguish the competing explanations?",
+        ),
+    ),
+}
+
+
+_DOMAIN_INTERACTION_FAMILIES = {
+    "aptitude": "aptitude.formula",
+    "reasoning": "reasoning.constraints",
+    "sql": "sql.relational",
+    "dbms": "dbms.transactions",
+    "os": "os.timeline",
+    "networking": "networking.packet_flow",
+    "verbal": "verbal.evidence",
+    "behavioral": "behavioral.star",
+    "interview": "interview.rubric",
+    "pseudocode": "pseudocode.state",
+    "computational_thinking": "computational_thinking.logic",
+    "dsa": "dsa.invariant",
+    "coding": "coding.decomposition",
+    "cs_fundamentals": "cs_fundamentals.systems",
+}
+
+
+def _interaction_family(concept: Mapping[str, Any]) -> str:
+    """Resolve a stable interaction family from the existing concept model."""
+
+    lesson = _text(concept.get("lesson"))
+    direct = {
+        "dsa.two_pointers": "dsa.two_pointers",
+        "dsa.sliding_window": "dsa.sequence",
+        "dsa.binary_search": "dsa.sequence",
+        "aptitude.percentages": "aptitude.percentages",
+        "aptitude.ratios": "aptitude.ratio",
+        "aptitude.time_work": "aptitude.work",
+        "aptitude.speed_distance": "aptitude.speed",
+        "aptitude.probability": "aptitude.probability",
+        "aptitude.series": "aptitude.sequence",
+        "sql.joins": "sql.join",
+        "sql.aggregation": "sql.aggregate",
+        "sql.window_functions": "sql.window",
+        "sql.query_semantics": "sql.query",
+        "os.state_transitions": "os.timeline",
+        "networking.state_transitions": "networking.packet_flow",
+        "verbal.vocabulary": "verbal.vocabulary",
+        "verbal.grammar": "verbal.grammar",
+        "verbal.comprehension": "verbal.comprehension",
+    }
+    if lesson in direct:
+        return direct[lesson]
+    domain = _text(concept.get("domain"))
+    return _DOMAIN_INTERACTION_FAMILIES.get(domain, "dsa.invariant")
+
+
+def _interaction_metadata(concept: Mapping[str, Any]) -> dict[str, Any]:
+    family = _interaction_family(concept)
+    return deepcopy(_INTERACTION_METADATA[family])
 
 
 _CONCEPTS: dict[str, dict[str, Any]] = {
@@ -399,6 +833,11 @@ def _normal_key(value: Any) -> str:
     return _text(value).lower().replace("-", "_").replace(" ", "_")
 
 
+def _is_secret_key(value: Any) -> bool:
+    key = _normal_key(value)
+    return key in _SECRET_KEYS or any(part in key for part in _SECRET_KEY_PARTS)
+
+
 def _safe_value(value: Any, *, depth: int = 0) -> Any:
     """Copy only small, visible JSON values into the conceptual context."""
 
@@ -414,13 +853,21 @@ def _safe_value(value: Any, *, depth: int = 0) -> Any:
         result: dict[str, Any] = {}
         for raw_key, raw_value in list(value.items())[:24]:
             key = _text(raw_key) or str(raw_key)
-            if _normal_key(key) in _SECRET_KEYS:
+            if _is_secret_key(key):
                 continue
             safe = _safe_value(raw_value, depth=depth + 1)
             if safe is not None:
                 result[key] = safe
         return result
     return None
+
+
+def _is_private_row(row: Mapping[str, Any]) -> bool:
+    for field in ("hidden", "is_hidden", "private", "is_private"):
+        if row.get(field) is True:
+            return True
+    visibility = _normal_key(row.get("visibility"))
+    return visibility in {"hidden", "private", "secret"}
 
 
 def _visible_context(payload: Mapping[str, Any]) -> dict[str, Any]:
@@ -439,7 +886,7 @@ def _visible_context(payload: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(rows, list):
             continue
         for index, row in enumerate(rows[:12]):
-            if not isinstance(row, Mapping) or row.get("hidden") is True:
+            if not isinstance(row, Mapping) or _is_private_row(row):
                 continue
             if "input" in row and "input" not in context:
                 safe = _safe_value(row.get("input"))
@@ -617,6 +1064,7 @@ def build_question_visual_experience(candidate: Mapping[str, Any], *, reasons: l
     experience_id, concept = resolved
     context = _visible_context(payload)
     studio = _studio_reference(concept.get("family"))
+    interaction = _interaction_metadata(concept)
     steps = [
         {
             "step": index,
@@ -646,6 +1094,7 @@ def build_question_visual_experience(candidate: Mapping[str, Any], *, reasons: l
         "execution_trace_available": False,
         "input_source": input_source,
         "context": context,
+        "interaction": interaction,
         "steps": steps,
         "playback": {
             "mode": "manual",

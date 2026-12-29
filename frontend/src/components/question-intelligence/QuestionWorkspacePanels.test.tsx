@@ -11,7 +11,7 @@ vi.mock("../leetcode/LeetCodeEditorPanel", () => ({
 
 vi.mock("./QuestionExperienceStage", () => ({
   default: ({ step }: { step: Record<string, unknown> }) => <div aria-label="shared question visual">{String(step.event || "server step")}</div>,
-  getVisualizationEvidenceMode: () => "static",
+  getVisualizationEvidenceMode: (view: QuestionVisualizationResponse) => view.provenance.execution_verified ? "runtime" : "static",
 }));
 
 const visualization: QuestionVisualizationResponse = {
@@ -37,6 +37,12 @@ const visualization: QuestionVisualizationResponse = {
     { event: "compare", values: [2, 4, 7], left: 1, right: 2 },
   ],
   playback: { mode: "manual", loop: false, start_step: 0, speed: 1, speed_bounds: { min: 0.5, max: 2 }, step_count: 1, controls: ["next"] },
+};
+
+const runtimeVisualization: QuestionVisualizationResponse = {
+  ...visualization,
+  inputs: { array: [2, 4, 7], target: 9 },
+  provenance: { ...visualization.provenance, execution_verified: true },
 };
 
 function makeProps(overrides: Partial<QuestionWorkspacePanelsProps> = {}): QuestionWorkspacePanelsProps {
@@ -66,6 +72,8 @@ function makeProps(overrides: Partial<QuestionWorkspacePanelsProps> = {}): Quest
     setIsPlaying: vi.fn(),
     playbackSpeed: 1,
     setPlaybackSpeed: vi.fn(),
+    onManipulateVisualization: vi.fn(),
+    visualizationManipulationLoading: false,
     traceQuestionId: "q-1",
     traceVersion: "release-v1",
     analysis: null,
@@ -128,6 +136,17 @@ describe("QuestionWorkspacePanels", () => {
     expect(screen.getByRole("link", { name: /Start independent retest/i })).toHaveAttribute("href", "/repair/dsa.two_pointers?mission=mission-1");
     expect(screen.getByText("scheduled")).toBeInTheDocument();
     expect(screen.getByText("developing")).toBeInTheDocument();
+  });
+
+  it("replays only visible runtime inputs through the server-owned engine", async () => {
+    const onManipulateVisualization = vi.fn();
+    renderPanels(makeProps({ visualization: runtimeVisualization, onManipulateVisualization }));
+
+    await screen.getByRole("tab", { name: "Visualize" }).click();
+    expect(screen.getByLabelText("Visible input manipulation")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Visible array values"), { target: { value: "1, 3, 5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Replay input" }));
+    expect(onManipulateVisualization).toHaveBeenCalledWith({ array: [1, 3, 5], target: 9 });
   });
 
   it("keeps diagnostics source-linked and never renders answer-shaped fields", async () => {

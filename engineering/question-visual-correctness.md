@@ -122,3 +122,18 @@ that conceptual models have runtime evidence. The runtime lane uses returned
 deterministic state; the conceptual lane remains clearly labeled and requires
 content review before publication. No question was promoted and release
 eligibility remains 0.
+
+## Batch 36 — interactive learning contract
+
+The shared question workspace now sends only user-edited visible inputs back
+through the existing question-visualization endpoint for a fresh deterministic
+trace. Array, target, and window-size controls are bounded client-side and the
+server remains authoritative; the controls never alter grading or expose hidden
+tests. Conceptual storyboards carry family-specific safe controls and
+prediction checkpoints, but retain `runtime_execution: false` and
+`evidence_boundary: conceptual_only`.
+
+The new engine aliases reuse canonical models for power cycles, ratio/weighted
+average/series, scheduler timelines, transaction visibility, and packet
+segmentation. This extends the served experience without creating a second
+engine registry or a second question bank.

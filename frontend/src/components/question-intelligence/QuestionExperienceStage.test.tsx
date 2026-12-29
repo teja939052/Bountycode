@@ -107,5 +107,24 @@ describe("QuestionExperienceStage", () => {
     expect(screen.getByText(/Conceptual teaching model/)).toBeInTheDocument();
     expect(screen.getByText(/not execution of your code/)).toBeInTheDocument();
   });
+
+  it("renders the conceptual checkpoint without turning it into an answer check", () => {
+    const view = visualization("sql.relational_operation", "Relational operation map", { kind: "select", message: "Keep the row set visible." });
+    view.provenance.execution_verified = false;
+    view.provenance.trace_kind = "conceptual_model" as typeof view.provenance.trace_kind;
+    view.interaction = {
+      family: "sql.relational",
+      checkpoint_prompts: [
+        { step: 1, prompt: "Which rows survive the stated predicate?" },
+      ],
+      evidence_boundary: "conceptual_only",
+    };
+
+    render(<QuestionExperienceStage visualization={view} step={view.steps[0]} stepIndex={0} />);
+
+    expect(screen.getByText("Predict before advancing")).toBeInTheDocument();
+    expect(screen.getByText("Which rows survive the stated predicate?")).toBeInTheDocument();
+    expect(screen.getByText(/not an answer check or runtime execution/)).toBeInTheDocument();
+  });
 });
 
