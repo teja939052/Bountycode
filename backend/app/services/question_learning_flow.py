@@ -13,6 +13,7 @@ misconception answer material cannot leak through this flow.
 """
 from __future__ import annotations
 
+import inspect
 from typing import Any, Awaitable, Callable, Optional
 from uuid import UUID, uuid4
 
@@ -638,7 +639,8 @@ class QuestionLearningFlowService:
             finder = find
         else:
             finder = self.question_finder
-        candidates = await finder({"skill_id": skill_name}, session=self.session)
+        found = finder({"skill_id": skill_name}, session=self.session)
+        candidates = await found if inspect.isawaitable(found) else found
         prior = await self.attempt_repo.get_by_user(uid, limit=500)
         seen = {_text(_attr(row, "question_id")) for row in prior}
         current_id = _text(_attr(current, "question_id")) if current is not None else None
