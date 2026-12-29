@@ -1,35 +1,282 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.clocks.01",
-  "content_version": 1,
-  "skill_id": "aptitude.foundations",
+  "content_version": 2,
+  "skill_id": "reasoning.clocks_calendars",
   "title": "Clocks: Angle Between Hands",
   "estimated_minutes": 9,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "At 3:30, both hands have moved for thirty minutes. Which hand moves farther?",
+      "parameters": {
+        "question": "At 3:30, both hands have moved for thirty minutes. Which hand moves farther?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Minute hand"
+          },
+          {
+            "id": "1",
+            "text": "Hour hand"
+          },
+          {
+            "id": "2",
+            "text": "Both move equally"
+          }
+        ]
+      },
+      "hints": [
+        "One full hour moves the minute hand around the dial."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
       "id": "explore",
       "intent": "discover",
-      "widget_id": "numerical_entry",
-      "simulation_engine_id": null,
-      "scored": false,
-      "objective": "Compute clock angle",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "objective": "At 3:30, trace the two angles measured clockwise from 12. The minute hand moves 6° per minute and the hour hand moves half a degree per minute.",
       "parameters": {
-        "hour": 3,
-        "minute": 15,
-        "mode": "clock_angle"
+        "program": [
+          {
+            "op": "assign",
+            "variable": "hour_hand",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "literal",
+                "value": 90
+              },
+              "operator": "+",
+              "right": {
+                "kind": "literal",
+                "value": 15
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "minute_hand",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "literal",
+                "value": 30
+              },
+              "operator": "*",
+              "right": {
+                "kind": "literal",
+                "value": 6
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "gap",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "variable",
+                "name": "minute_hand"
+              },
+              "operator": "-",
+              "right": {
+                "kind": "variable",
+                "name": "hour_hand"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "gap"
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
       },
+      "scored": false,
       "allowed_actions": [
-        "change_time",
+        "step_forward",
+        "step_backward",
         "reset"
       ],
-      "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The hour hand has already moved 15° beyond the 3 mark."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "completion_condition": "trace_halted"
+    },
+    {
+      "id": "estimate",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "At 2:30, which angle from 12 should you predict for the hour hand?",
+      "parameters": {
+        "question": "At 2:30, which angle from 12 should you predict for the hour hand?",
+        "options": [
+          {
+            "id": "0",
+            "text": "75°"
+          },
+          {
+            "id": "1",
+            "text": "60°"
+          },
+          {
+            "id": "2",
+            "text": "90°"
+          }
+        ]
+      },
+      "hints": [
+        "It starts at 60° and moves for half an hour."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "Build the smaller angle at 2:30 from 75° and 180°.",
+      "parameters": {
+        "question": "Build the smaller angle at 2:30 from 75° and 180°.",
+        "options": [
+          {
+            "id": "0",
+            "text": "180° − 75°"
+          },
+          {
+            "id": "1",
+            "text": "180° − 60°"
+          },
+          {
+            "id": "2",
+            "text": "180° + 75°"
+          }
+        ]
+      },
+      "hints": [
+        "Measure both angles from the same origin, then subtract."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "A solution says 120° at 2:30. Which repair addresses the mistake?",
+      "parameters": {
+        "question": "A solution says 120° at 2:30. Which repair addresses the mistake?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Advance the hour hand by 15°"
+          },
+          {
+            "id": "1",
+            "text": "Move the minute hand back 15°"
+          },
+          {
+            "id": "2",
+            "text": "Double the hour-hand speed"
+          }
+        ]
+      },
+      "hints": [
+        "Freezing the hour hand at 2 misses its movement during the thirty minutes."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "At 1:50, the hour and minute angles are 55° and 300°. Which smaller angle would you use?",
+      "parameters": {
+        "question": "At 1:50, the hour and minute angles are 55° and 300°. Which smaller angle would you use?",
+        "options": [
+          {
+            "id": "0",
+            "text": "115°"
+          },
+          {
+            "id": "1",
+            "text": "245°"
+          },
+          {
+            "id": "2",
+            "text": "355°"
+          }
+        ]
+      },
+      "hints": [
+        "If the difference exceeds 180°, subtract it from 360°."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "What movement must you include after the hour starts?",
+      "parameters": {
+        "question": "What movement must you include after the hour starts?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Half a degree per minute for the hour hand"
+          },
+          {
+            "id": "1",
+            "text": "Six degrees per minute for the hour hand"
+          },
+          {
+            "id": "2",
+            "text": "No movement until the next hour"
+          }
+        ]
+      },
+      "hints": [
+        "The hour hand travels 30° in sixty minutes."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
     },
     {
       "id": "predict",
@@ -55,7 +302,7 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "aptitude.foundations",
+    "canonical_skill": "reasoning.clocks_calendars",
     "objective_hint": "Clocks: Angle Between Hands",
     "repair_suitable": false,
     "transfer_suitable": true,

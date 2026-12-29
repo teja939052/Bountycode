@@ -1,61 +1,226 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.calendars.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "reasoning.clocks_calendars",
   "title": "Calendar Problems",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
-      "widget_id": "math_slider",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand calendar problems",
+      "objective": "Spot why a leap day matters to the weekday cycle.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "Two years start on the same weekday. One has 365 days and the other has 366. Compared with the common year's next 1 January, how many weekdays farther forward does the leap year's next 1 January fall?",
+        "options": [
+          {"id": "same_weekday", "text": "Zero weekdays later"},
+          {"id": "extra_day", "text": "One weekday later"},
+          {"id": "leap_shift", "text": "Two weekdays later"}
+        ],
+        "explanation": "Both years contain 52 complete weeks. A common year has one extra day and a leap year has two, so the leap year's next 1 January is one weekday farther along."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Compare the two year lengths after removing the same 52 complete weeks."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Start on Sunday, 1 January 2023. Step across common year 2023 and leap year 2024. Match each printed index to the following 1 January. Use Mon = 0, Tue = 1, Wed = 2, Thu = 3, Fri = 4, Sat = 5, Sun = 6.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "jan_2023", "expression": {"kind": "literal", "value": 6}},
+          {"op": "assign", "variable": "common_shift", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "literal", "value": 365}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "assign", "variable": "jan_2024", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "jan_2023"}, "right": {"kind": "variable", "name": "common_shift"}}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "jan_2024"}},
+          {"op": "assign", "variable": "leap_shift", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "literal", "value": 366}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "assign", "variable": "jan_2025", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "jan_2024"}, "right": {"kind": "variable", "name": "leap_shift"}}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "jan_2025"}},
+          {"op": "halt"}
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the length of the year you are crossing to reach the next 1 January.",
+        "Rewind from each output and compare the one-day and two-day shifts."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of calendar problems",
+      "objective": "Apply the Gregorian century exception before shifting weekdays.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "The Gregorian rule is that years divisible by 4 are leap years, except centuries must also be divisible by 400. From 1 January to the following 1 January, what are the forward weekday shifts for 1900 and 2000, respectively?",
+        "options": [
+          {"id": "century_exception", "text": "1 day, then 2 days"},
+          {"id": "four_only", "text": "2 days, then 2 days"},
+          {"id": "all_centuries_common", "text": "1 day, then 1 day"}
+        ],
+        "explanation": "1900 is divisible by 100 but not by 400, so its 365 days leave one extra day. 2000 is divisible by 400, so its 366 days leave two."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Check the 400 rule separately for each century year, then remove 52 complete weeks."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build a three-year weekday shift from the years actually crossed.",
+      "parameters": {
+        "question": "1 January 2027 is Friday. Which year-by-year shift gets you to the weekday of 1 January 2030?",
+        "options": [
+          {"id": "assume_all_common", "text": "1 + 1 + 1, so Monday"},
+          {"id": "count_leap_year", "text": "1 + 2 + 1, so Tuesday"},
+          {"id": "overcount_leap_years", "text": "2 + 1 + 2, so Wednesday"}
+        ],
+        "explanation": "Cross 2027, 2028 and 2029 in order. Only 2028 has 29 February. Their shifts total four days, taking Friday to Tuesday."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write the three years whose full lengths are in the interval, then flag the one containing 29 February."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Repair a leap-day count that places the extra day in the wrong year.",
+      "parameters": {
+        "question": "A learner says that 1 January 2024 must be two weekdays after 1 January 2023 because 2024 is a leap year. What should change?",
+        "options": [
+          {"id": "apply_destination", "text": "Keep two days. The year at the endpoint determines the shift."},
+          {"id": "skip_year_boundary", "text": "Use zero days. The leap day comes after the endpoint."},
+          {"id": "count_crossed_year", "text": "Use one day. The elapsed days come from common year 2023."}
+        ],
+        "explanation": "From 1 January 2023 to 1 January 2024 there are 365 elapsed days. February 2024 comes later and affects the shift to 1 January 2025."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Locate 29 February 2024 relative to the two January anchors. Is that date inside the interval?"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Decide whether the leap day lies between same-date appointments in consecutive years.",
+      "parameters": {
+        "question": "Two annual appointments repeat on the same dates. From 2024 to 2025, how many weekdays forward do the 20 February and 10 March appointments move, respectively?",
+        "options": [
+          {"id": "apply_leap_to_both", "text": "2 days and 2 days"},
+          {"id": "locate_leap_day", "text": "2 days and 1 day"},
+          {"id": "apply_common_to_both", "text": "1 day and 1 day"}
+        ],
+        "explanation": "The February-to-February interval crosses 29 February 2024, so it has 366 days. The March-to-March interval starts after that leap day, so it has 365 days."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Draw both intervals and mark 29 February 2024. Identify which interval contains it."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall the leap-year rule at a new century boundary.",
+      "parameters": {
+        "question": "Which pair of Gregorian years both contain 29 February?",
+        "options": [
+          {"id": "all_multiples_of_four", "text": "2096 and 2100"},
+          {"id": "all_centuries", "text": "2100 and 2400"},
+          {"id": "ordinary_and_century_leap", "text": "2096 and 2400"}
+        ],
+        "explanation": "2096 is divisible by 4 and is not a century. 2400 is divisible by 400. The century year 2100 is not divisible by 400, so it is common."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check for a century before deciding whether divisibility by 4 is enough."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "assess",

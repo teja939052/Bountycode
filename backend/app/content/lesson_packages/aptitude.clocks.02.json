@@ -1,61 +1,290 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.clocks.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "reasoning.clocks_calendars",
   "title": "Clocks Problems",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "At 4:00, the minute hand is behind the hour hand. Which hand closes the gap?",
+      "parameters": {
+        "question": "At 4:00, the minute hand is behind the hour hand. Which hand closes the gap?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Minute hand"
+          },
+          {
+            "id": "1",
+            "text": "Hour hand"
+          },
+          {
+            "id": "2",
+            "text": "Neither"
+          }
+        ]
+      },
+      "hints": [
+        "Compare the two speeds around the same dial."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
       "id": "discover",
       "intent": "discover",
-      "widget_id": "math_slider",
-      "simulation_engine_id": null,
-      "scored": false,
-      "objective": "Understand clocks problems",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "objective": "Track the gap at 4:00 and again ten minutes later. Both hands move, so the gap closes by 55°.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "program": [
+          {
+            "op": "assign",
+            "variable": "start_gap",
+            "expression": {
+              "kind": "literal",
+              "value": 120
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "minute_travel",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "literal",
+                "value": 6
+              },
+              "operator": "*",
+              "right": {
+                "kind": "literal",
+                "value": 10
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "hour_travel",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "closed",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "variable",
+                "name": "minute_travel"
+              },
+              "operator": "-",
+              "right": {
+                "kind": "variable",
+                "name": "hour_travel"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "binary",
+              "left": {
+                "kind": "variable",
+                "name": "start_gap"
+              },
+              "operator": "-",
+              "right": {
+                "kind": "variable",
+                "name": "closed"
+              }
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
       },
+      "scored": false,
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "step_forward",
+        "step_backward",
+        "reset"
       ],
-      "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Subtract the hour hand's travel from the minute hand's travel."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "completion_condition": "trace_halted"
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
-      "simulation_engine_id": null,
+      "widget_id": "decision_card",
       "scored": false,
-      "objective": "Predict outcome of clocks problems",
+      "objective": "After ten minutes from 4:00, what gap do you predict?",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "After ten minutes from 4:00, what gap do you predict?",
+        "options": [
+          {
+            "id": "0",
+            "text": "65°"
+          },
+          {
+            "id": "1",
+            "text": "60°"
+          },
+          {
+            "id": "2",
+            "text": "55°"
+          }
+        ]
       },
-      "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
-      ],
-      "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Start at 120°. The minute hand travels 60°, while the hour hand travels 5°."
       ],
-      "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "Build the equation for the first overlap after 4:00, t minutes later.",
+      "parameters": {
+        "question": "Build the equation for the first overlap after 4:00, t minutes later.",
+        "options": [
+          {
+            "id": "0",
+            "text": "5.5t = 120"
+          },
+          {
+            "id": "1",
+            "text": "6t = 120"
+          },
+          {
+            "id": "2",
+            "text": "6.5t = 120"
+          }
+        ]
+      },
+      "hints": [
+        "Overlap occurs when the relative movement closes the full gap."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "A student predicts overlap at 4:20. At that moment, the minute hand is at 120°. What did the student miss?",
+      "parameters": {
+        "question": "A student predicts overlap at 4:20. At that moment, the minute hand is at 120°. What did the student miss?",
+        "options": [
+          {
+            "id": "0",
+            "text": "The hour hand moved to 130°"
+          },
+          {
+            "id": "1",
+            "text": "The minute hand moved to 130°"
+          },
+          {
+            "id": "2",
+            "text": "The initial gap was 130°"
+          }
+        ]
+      },
+      "hints": [
+        "Twenty minutes move the hour hand another 10°."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "At 2:00, use the same method to find the time to the first overlap.",
+      "parameters": {
+        "question": "At 2:00, use the same method to find the time to the first overlap.",
+        "options": [
+          {
+            "id": "0",
+            "text": "120/11 minutes"
+          },
+          {
+            "id": "1",
+            "text": "10 minutes"
+          },
+          {
+            "id": "2",
+            "text": "120/13 minutes"
+          }
+        ]
+      },
+      "hints": [
+        "The initial gap is 60°. Divide it by 5.5° per minute."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "scored": false,
+      "objective": "What speed closes the gap when both clock hands move clockwise?",
+      "parameters": {
+        "question": "What speed closes the gap when both clock hands move clockwise?",
+        "options": [
+          {
+            "id": "0",
+            "text": "5.5° per minute"
+          },
+          {
+            "id": "1",
+            "text": "6° per minute"
+          },
+          {
+            "id": "2",
+            "text": "6.5° per minute"
+          }
+        ]
+      },
+      "hints": [
+        "Subtract speeds when one hand catches another in the same direction."
+      ],
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "completion_condition": "student_action_required"
     },
     {
       "id": "assess",

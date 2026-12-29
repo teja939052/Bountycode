@@ -1,34 +1,233 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.calendars.01",
-  "content_version": 1,
-  "skill_id": "aptitude.foundations",
+  "content_version": 2,
+  "skill_id": "reasoning.clocks_calendars",
   "title": "Calendar: Day of the Week",
   "estimated_minutes": 9,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
-      "intent": "discover",
-      "widget_id": "numerical_entry",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Find the weekday",
+      "objective": "Recognize when a weekday repeats.",
       "parameters": {
-        "date": "2026-12-01",
-        "mode": "weekday"
+        "question": "The placement office posts its first notice on a Friday. It posts the next notice exactly 14 days later. Which weekday is the next notice?",
+        "options": [
+          {"id": "one_day_later", "text": "Saturday"},
+          {"id": "same_weekday", "text": "Friday"},
+          {"id": "one_day_earlier", "text": "Thursday"}
+        ],
+        "explanation": "Fourteen days is two complete weeks. Each seven-day jump lands on Friday again."
       },
       "allowed_actions": [
-        "change_date",
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Mark the weekday after the first seven-day jump, then make one more such jump."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Find the weekday 17 days after Tuesday, 1 December 2026. Step to the remainder, then use the printed index to name the weekday. Use Mon = 0, Tue = 1, Wed = 2, Thu = 3, Fri = 4, Sat = 5, Sun = 6.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "elapsed_days", "expression": {"kind": "literal", "value": 17}},
+          {"op": "assign", "variable": "weekday_shift", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "variable", "name": "elapsed_days"}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "assign", "variable": "start_weekday", "expression": {"kind": "literal", "value": 1}},
+          {"op": "assign", "variable": "target_weekday", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "start_weekday"}, "right": {"kind": "variable", "name": "weekday_shift"}}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "target_weekday"}},
+          {"op": "halt"}
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
         "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The % operator gives the remainder. Subtract two full weeks from 17 days.",
+        "Advance by the remainder. Take the remainder again after adding it to the starting weekday index."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "predict_shift",
+      "intent": "predict",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Predict the weekday 10 days after Wednesday, 30 December 2026. Run the trace to check your prediction. Use Mon = 0 through Sun = 6.",
+      "parameters": {
+        "program": [
+          {"op": "assign", "variable": "elapsed_days", "expression": {"kind": "literal", "value": 10}},
+          {"op": "assign", "variable": "weekday_shift", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "variable", "name": "elapsed_days"}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "assign", "variable": "start_weekday", "expression": {"kind": "literal", "value": 2}},
+          {"op": "assign", "variable": "target_weekday", "expression": {"kind": "binary", "operator": "%", "left": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "start_weekday"}, "right": {"kind": "variable", "name": "weekday_shift"}}, "right": {"kind": "literal", "value": 7}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "target_weekday"}},
+          {"op": "halt"}
+        ],
+        "prediction_required": true,
+        "prediction_prompt": "Which weekday will the trace print? Read the options as weekday indices.",
+        "prediction_options": [
+          "2 (Wednesday)",
+          "5 (Saturday)",
+          "6 (Sunday)"
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Leave the anchor date at day zero. A change of month or year does not interrupt the weekday cycle."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Construct an elapsed-day count across a month boundary.",
+      "parameters": {
+        "question": "Monday, 27 April 2026 is day zero. Which count and weekday correctly reach 6 May 2026?",
+        "options": [
+          {"id": "count_anchor", "text": "4 April days + 6 May days = 10 days, Thursday"},
+          {"id": "skip_first_may", "text": "3 April days + 5 May days = 8 days, Tuesday"},
+          {"id": "count_elapsed", "text": "3 April days + 6 May days = 9 days, Wednesday"}
+        ],
+        "explanation": "The first three steps land on 28, 29 and 30 April. The next six land on 1 through 6 May. Nine days is one week and two extra days, so Monday advances to Wednesday."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List the dates you land on after the anchor. Include 1 May and the target date."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Diagnose an inclusive count that adds a fictitious day.",
+      "parameters": {
+        "question": "A learner counts 14 through 21 July 2026 as eight dates and says 21 July is Wednesday because 14 July was Tuesday. Which repair fixes the reasoning?",
+        "options": [
+          {"id": "count_gaps", "text": "Count seven day-to-day moves. The weekday stays Tuesday."},
+          {"id": "drop_both_ends", "text": "Count six interior dates. The weekday moves to Monday."},
+          {"id": "change_direction", "text": "Keep eight moves and count backward. The weekday moves to Monday."}
+        ],
+        "explanation": "Eight date labels have seven gaps between them. Starting at 14 July takes zero moves. After seven moves the weekday is Tuesday again."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Try the same counting rule for 14 to 15 July. How many moves have actually happened?"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply the cycle backward to calculate a deadline.",
+      "parameters": {
+        "question": "An interview is on Monday, 2 November 2026. A document is due exactly nine calendar days before it. Which date and weekday are correct?",
+        "options": [
+          {"id": "reverse_date_only", "text": "Wednesday, 24 October"},
+          {"id": "reverse_both", "text": "Saturday, 24 October"},
+          {"id": "include_anchor", "text": "Sunday, 25 October"}
+        ],
+        "explanation": "Seven days back reaches Monday, 26 October. Two more days back reaches Saturday, 24 October."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Take one whole week backward first. Then move in the same direction for the remaining two days."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Retrieve the weekday-cycle rule without relying on a date grid.",
+      "parameters": {
+        "question": "Which pair of forward offsets always lands on the same weekday from any shared start date?",
+        "options": [
+          {"id": "same_tens", "text": "20 days and 29 days"},
+          {"id": "both_odd", "text": "15 days and 23 days"},
+          {"id": "same_remainder", "text": "16 days and 30 days"}
+        ],
+        "explanation": "Two offsets land on the same weekday if their difference is a multiple of seven. The difference between 30 and 16 is 14."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Compare the gaps between the paired offsets with the length of a week."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
@@ -54,7 +253,7 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "aptitude.foundations",
+    "canonical_skill": "reasoning.clocks_calendars",
     "objective_hint": "Calendar: Day of the Week",
     "repair_suitable": false,
     "transfer_suitable": true,
