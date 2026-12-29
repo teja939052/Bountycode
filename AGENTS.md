@@ -1,15 +1,10 @@
 # BountyCode — repository engineering instructions
 
-## Current source of truth
-Read [Founder vision and implementation contract](docs/FOUNDER_VISION_IMPLEMENTATION_CONTRACT.md) first. It governs the current direction together with:
-- [Unified learning blueprint](docs/BOUNTYCODE_UNIFIED_LEARNING_BLUEPRINT_V1.md)
-- [Placement mastery integration](docs/PLACEMENT_MASTERY_INTEGRATION_V1.md)
-- [Modular monolith and visual engine](docs/MODULAR_MONOLITH_VISUAL_ENGINE_V1.md)
-- [Experience architecture](docs/EXPERIENCE_ARCHITECTURE_V1.md)
-- [Cresnel authoring baseline](docs/CRESNEL_V1_DESIGN_LOCK.md)
-- [Learning engine constitution](docs/LEARNING_ENGINE_CONSTITUTION.md)
+## Current source of truth — PINNED
 
-The newest specific approved requirements govern conflicts. Historical reports, ADRs, intake, old code and earlier launch plans are evidence, not instructions to revive superseded designs. Do not invent launch dates or silently change product scope. Specifications and targets are not proof of completed implementation.
+**Read [BountyCode Final PRD](docs/BOUNTYCODE_FINAL_PRD.md) first for every task.** It is the sole current product scope, target, curriculum and engineering design authority. The exact [Java Foundations Notebook 01–05](docs/final-sprint/references/java-foundations-notebook.html) (Git blob `f979bf996579f291968d8d9cf2b37ead097a6415`) is the pinned design/interaction reference; reuse its behavior through existing rendering, not a separate app. Do not overwrite either pinned artifact without explicit founder approval. Existing detailed architecture, learning and release specifications are supporting contracts; this file's safety, engineering, evidence and Gamification Law remain binding. Older scopes, quotas, world/pirate themes and dates are historical. Never infer implementation or release status from these docs.
+
+Current design: 2,000 initial lesson references, 504 canonical skills in 27 domains, 36 units, 400 existing checkpoint groups, 10,000+ unique questions with a proposed 5,500 formative / 4,500 independent allocation, 20 company lenses. Verify actual reviewed inventory and real learner flows. No BountyOps work. The PRD includes all development owners, DB contracts, rate limits, founder analytics and rollout gates.
 
 ## Architecture and product
 One React/Vite application, one FastAPI modular monolith, PostgreSQL/Supabase learner state and auth, Cloudflare delivery/eligible edge endpoints, browser-first BountyForge for C/C++/Python/Java. Untrusted code and official judges stay isolated. Keep existing provider integrations unless an authorized migration is validated; no direct student writes to official scores, rewards or payments. Do not introduce duplicate routers, skill registries, question banks, planners, diagnostic writers or visual runtimes. Reuse canonical services before adding abstractions.
