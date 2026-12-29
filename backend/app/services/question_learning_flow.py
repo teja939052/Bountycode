@@ -49,6 +49,55 @@ def _str_id(value: Any) -> Optional[str]:
     return _text(value)
 
 
+def _learning_idempotency_key(submission_id: UUID) -> str:
+    """Return the adapter's idempotency identity for one persisted submission.
+
+    The compiler's client key identifies a client request and is not a safe
+    identity for a learning event: a client can accidentally reuse it on a
+    different persisted submission.  The submission UUID is server-owned and
+    immutable, so retries of the same submission deduplicate while a different
+    submission can never inherit the first submission's attempt/evidence.
+    """
+
+    return f"question-learning:submission:{submission_id}"
+
+
+def _validated_case_outcomes(execution: dict[str, Any]) -> tuple[int, int, bool]:
+    """Validate and derive the aggregate result from individual case outcomes.
+
+    ``passed_count`` and ``all_passed`` are compiler summaries, not evidence.
+    A valid learning projection requires every case outcome and derives the
+    aggregate from those outcomes.  This prevents an empty/partial result list
+    from being accepted merely because its reported counters look plausible.
+    """
+
+    passed_count = execution.get("passed_count")
+    total_count = execution.get("total_count")
+    all_passed = execution.get("all_passed")
+    results = execution.get("results")
+    if (
+        type(passed_count) is not int
+        or type(total_count) is not int
+        or total_count <= 0
+        or not 0 <= passed_count <= total_count
+        or type(all_passed) is not bool
+        or not isinstance(results, list)
+        or len(results) != total_count
+    ):
+        raise HTTPException(503, "Compiler returned an invalid grading contract")
+
+    derived_passed = 0
+    for result in results:
+        if not isinstance(result, dict) or type(result.get("passed")) is not bool:
+            raise HTTPException(503, "Compiler case outcomes are incomplete or invalid")
+        derived_passed += int(result["passed"])
+
+    derived_all_passed = derived_passed == total_count
+    if derived_passed != passed_count or derived_all_passed is not all_passed:
+        raise HTTPException(503, "Compiler aggregate outcome does not match case outcomes")
+    return derived_passed, total_count, derived_all_passed
+
+
 def _attr(row: Any, key: str, default: Any = None) -> Any:
     if isinstance(row, dict):
         return row.get(key, default)
@@ -375,21 +424,13 @@ class QuestionLearningFlowService:
         if question is None:
             raise HTTPException(409, "Question release is not currently trusted and published")
 
-        passed_count = execution.get("passed_count")
-        total_count = execution.get("total_count")
-        all_passed = execution.get("all_passed")
-        if type(passed_count) is not int or type(total_count) is not int or total_count <= 0 or not 0 <= passed_count <= total_count or type(all_passed) is not bool:
-            raise HTTPException(503, "Compiler returned an invalid grading contract")
-        results = execution.get("results")
-        if isinstance(results, list) and results:
-            if len(results) != total_count or sum(1 for row in results if isinstance(row, dict) and row.get("passed") is True) != passed_count:
-                raise HTTPException(503, "Compiler case outcomes do not match the reported score")
-        if all_passed is not (passed_count == total_count):
-            raise HTTPException(503, "Compiler aggregate outcome does not match case outcomes")
+        passed_count, total_count, all_passed = _validated_case_outcomes(execution)
         if (status == "accepted") is not all_passed:
             raise HTTPException(503, "Compiler status does not match case outcomes")
 
-        learning_key = _text(_attr(submission, "idempotency_key")) or f"coding-submission:{sid}"
+        # Never use the client request key as the learning identity.  It may
+        # legally be reused by a client for another persisted submission.
+        learning_key = _learning_idempotency_key(sid)
         existing = await self.attempt_repo.get_by_idempotency_key(uid, learning_key)
         if existing is not None:
             projection = await self.project_attempt(uid, _attr(existing, "id"))
