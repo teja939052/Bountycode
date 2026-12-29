@@ -1,61 +1,337 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.combinations.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.permutations_combinations",
   "title": "Combinations",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
-      "widget_id": "math_slider",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand combinations",
+      "objective": "Distinguish selecting a team from arranging a line.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "A club needs a 2-person interview team from Ana, Bala and Chen. Is Ana-Bala a different team from Bala-Ana?",
+        "options": [
+          {
+            "id": "different",
+            "text": "Yes, reversing the names makes another team"
+          },
+          {
+            "id": "same",
+            "text": "No, the membership is unchanged"
+          },
+          {
+            "id": "depends",
+            "text": "Only if the interview is timed"
+          }
+        ],
+        "explanation": "A team is a set of people, so Ana-Bala and Bala-Ana are the same selection. Order matters only if roles or positions differ."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Ask whether changing the order changes who is on the team."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Step through the number of unordered 2-person teams from six applicants. The trace first counts ordered pairs, then removes the two orders of each team.",
+      "parameters": {
+        "program": [
+          {
+            "op": "assign",
+            "variable": "first_choices",
+            "expression": {
+              "kind": "literal",
+              "value": 6
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "second_choices",
+            "expression": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "ordered_pairs",
+            "expression": {
+              "kind": "binary",
+              "operator": "*",
+              "left": {
+                "kind": "variable",
+                "name": "first_choices"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "second_choices"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "orders_per_team",
+            "expression": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "teams",
+            "expression": {
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "variable",
+                "name": "ordered_pairs"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "orders_per_team"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "teams"
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "After choosing the first person, five remain. Each unordered pair appears in two orders."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of combinations",
+      "objective": "Predict how a third team member changes the count.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "From five applicants, you can choose 2-person teams in 10 ways. Before checking, how many 3-person teams are possible?",
+        "options": [
+          {
+            "id": "twenty",
+            "text": "20"
+          },
+          {
+            "id": "ten",
+            "text": "10"
+          },
+          {
+            "id": "sixty",
+            "text": "60"
+          }
+        ],
+        "explanation": "Choosing three leaves out two, so each 3-person team corresponds to exactly one omitted 2-person group. There are 10 of each."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "List the two people left out of each three-person team."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Count a selection without treating rearrangements as new outcomes.",
+      "parameters": {
+        "question": "A panel selects 2 of 7 candidates with no distinct roles. How many panels are possible?",
+        "options": [
+          {
+            "id": "forty_two",
+            "text": "42"
+          },
+          {
+            "id": "twenty_one",
+            "text": "21"
+          },
+          {
+            "id": "fourteen",
+            "text": "14"
+          }
+        ],
+        "explanation": "There are 7 × 6 = 42 ordered pairs. Each panel was counted twice, so 42 ÷ 2 = 21."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count ordered pairs, then divide by the number of orders of two selected people."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Identify the overcount in a faulty combinations calculation.",
+      "parameters": {
+        "question": "A learner says that choosing 3 of 4 applicants gives 4 × 3 × 2 = 24 teams. What is the error?",
+        "options": [
+          {
+            "id": "no_error",
+            "text": "There is no error"
+          },
+          {
+            "id": "divide_three",
+            "text": "Divide by 3 because three people are selected"
+          },
+          {
+            "id": "divide_six",
+            "text": "Each 3-person team appears in 3 × 2 × 1 orders; divide by 6"
+          }
+        ],
+        "explanation": "The 24 ordered triples repeat every team six times. There are 24 ÷ 6 = 4 teams."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write the orders of one chosen three-person team."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply unordered selection to a new context with a restriction.",
+      "parameters": {
+        "question": "A five-person review committee must include Priya. There are six other eligible people. How many committees can be formed?",
+        "options": [
+          {
+            "id": "fifteen",
+            "text": "15"
+          },
+          {
+            "id": "thirty",
+            "text": "30"
+          },
+          {
+            "id": "six",
+            "text": "6"
+          }
+        ],
+        "explanation": "Priya's seat is fixed. Choose four of the remaining six: the same as choosing which two are excluded, giving 6 × 5 ÷ 2 = 15."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Fix Priya first. Count the choices for the other four seats."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall when to divide by rearrangements.",
+      "parameters": {
+        "question": "When does selecting 2 of 5 people produce 10 outcomes rather than 20?",
+        "options": [
+          {
+            "id": "different_roles",
+            "text": "When one is captain and the other is deputy"
+          },
+          {
+            "id": "no_roles",
+            "text": "When both selected people have the same role"
+          },
+          {
+            "id": "alphabetical",
+            "text": "Only when names are listed alphabetically"
+          }
+        ],
+        "explanation": "With identical roles, reversing the two names does not make a new outcome: 5 × 4 ÷ 2 = 10."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ask whether swapping the selected people changes the outcome."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "assess",

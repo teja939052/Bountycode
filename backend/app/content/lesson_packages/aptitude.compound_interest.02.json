@@ -1,61 +1,382 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.compound_interest.02",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.compound_interest",
-  "title": "Compound Interest",
+  "title": "Compound Interest: Compounding Frequency",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
-      "widget_id": "math_slider",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand compound interest",
+      "objective": "Identify the rate for each compounding period.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "A bank advertises 10% per year, compounded every six months. Which rate applies at each six-month update?",
+        "options": [
+          {
+            "id": "annual",
+            "text": "10%"
+          },
+          {
+            "id": "half",
+            "text": "5%"
+          },
+          {
+            "id": "double",
+            "text": "20%"
+          }
+        ],
+        "explanation": "There are two six-month periods in a year, so each update uses 10% ÷ 2 = 5%."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Split the annual rate across the two compounding periods."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Step through two six-month updates of 5% on ₹2,000. Rewind to see why the second ₹105 exceeds the first ₹100; compare the printed interest with the final balance.",
+      "parameters": {
+        "variables": {
+          "principal": 2000,
+          "balance": 2000,
+          "period_rate": 5
+        },
+        "program": [
+          {
+            "op": "assign",
+            "variable": "interest_1",
+            "expression": {
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "binary",
+                "operator": "*",
+                "left": {
+                  "kind": "variable",
+                  "name": "balance"
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "period_rate"
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 100
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "balance",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "interest_1"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "interest_2",
+            "expression": {
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "binary",
+                "operator": "*",
+                "left": {
+                  "kind": "variable",
+                  "name": "balance"
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "period_rate"
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 100
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "balance",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "interest_2"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "compound_interest",
+            "expression": {
+              "kind": "binary",
+              "operator": "-",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "principal"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "compound_interest"
+            }
+          },
+          {
+            "op": "halt"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ten percent per year compounded half-yearly means two updates at 5% each."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of compound interest",
+      "objective": "Predict the second half-year amount from the updated base.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "₹2,000 earns 5% in the first half-year and becomes ₹2,100. What is the balance after the second 5% update?",
+        "options": [
+          {
+            "id": "simple",
+            "text": "₹2,200"
+          },
+          {
+            "id": "compound",
+            "text": "₹2,205"
+          },
+          {
+            "id": "annual_twice",
+            "text": "₹2,420"
+          }
+        ],
+        "explanation": "The second update adds 5% of ₹2,100 = ₹105, giving ₹2,205."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The second 5% applies to ₹2,100, not ₹2,000."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Construct the interest calculation for two compounding periods.",
+      "parameters": {
+        "question": "At a nominal 10% annual rate compounded half-yearly, which expression gives one-year interest on ₹2,000?",
+        "options": [
+          {
+            "id": "one_update",
+            "text": "₹2,000 × 10% = ₹200"
+          },
+          {
+            "id": "two_updates",
+            "text": "₹2,000 × (1.05)² − ₹2,000 = ₹205"
+          },
+          {
+            "id": "two_full_rates",
+            "text": "₹2,000 × (1.10)² − ₹2,000 = ₹420"
+          }
+        ],
+        "explanation": "Two periods at 5% make ₹2,000 → ₹2,100 → ₹2,205, so interest is ₹205."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use two factors of 1.05, then subtract the principal."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Diagnose the error of applying the annual rate at every half-year.",
+      "parameters": {
+        "question": "A student applies 10% twice to ₹2,000 because there are two half-years and reports ₹420 interest. What fixes the method?",
+        "options": [
+          {
+            "id": "correct",
+            "text": "Use 5% each half-year; ₹2,000 → ₹2,100 → ₹2,205, so interest is ₹205"
+          },
+          {
+            "id": "once",
+            "text": "Use 10% only once; ₹200 is the half-yearly compound interest"
+          },
+          {
+            "id": "keep",
+            "text": "Keep 10% twice because compounding doubles the annual rate"
+          }
+        ],
+        "explanation": "The quoted 10% is for the whole year. Each half-year takes 5%, while the second 5% uses the updated balance."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Separate the number of periods from the rate per period."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply period splitting in a different annual-rate setting.",
+      "parameters": {
+        "question": "₹1,600 earns a nominal 20% per year compounded half-yearly. What are the year-end amount and interest?",
+        "options": [
+          {
+            "id": "annual",
+            "text": "Amount ₹1,920; interest ₹320"
+          },
+          {
+            "id": "half_year",
+            "text": "Amount ₹1,936; interest ₹336"
+          },
+          {
+            "id": "double_annual",
+            "text": "Amount ₹2,304; interest ₹704"
+          }
+        ],
+        "explanation": "Each half-year uses 10%: ₹1,600 → ₹1,760 → ₹1,936. Interest is ₹1,936 − ₹1,600 = ₹336."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Halve the 20% rate and update the balance twice."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall how rate and period count change together.",
+      "parameters": {
+        "question": "For one year at a nominal annual rate r, compounded twice per year, which pattern is correct?",
+        "options": [
+          {
+            "id": "once",
+            "text": "One update at r"
+          },
+          {
+            "id": "split",
+            "text": "Two updates at r/2, each on the current balance"
+          },
+          {
+            "id": "twice",
+            "text": "Two updates at r, each on the original principal"
+          }
+        ],
+        "explanation": "Half-yearly compounding divides the annual rate by two and applies it twice to the growing balance."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count the periods first, then divide the stated annual rate."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "assess",

@@ -1,65 +1,382 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.compound_interest.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.compound_interest",
   "title": "Compound Interest: Interest on Interest",
   "estimated_minutes": 30,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
+      "id": "feel",
+      "intent": "feel",
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Compound interest adds interest to principal each period, so it grows faster than SI.",
+      "objective": "Notice what earns interest in year two.",
       "parameters": {
-        "question": "CI is generally ___ SI for same P,R,T (T>1).",
+        "question": "A ₹1,000 deposit earns 10% each year. At the start of year two, which balance earns interest?",
         "options": [
           {
-            "id": "a",
-            "text": "greater than"
+            "id": "original",
+            "text": "₹1,000"
           },
           {
-            "id": "b",
-            "text": "equal to"
+            "id": "updated",
+            "text": "₹1,100"
+          },
+          {
+            "id": "interest_only",
+            "text": "₹100"
+          }
+        ],
+        "explanation": "Year one adds ₹100 to the deposit. Year two's 10% applies to the new ₹1,100 balance."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "First add year one's interest to the original deposit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Step through two annual 10% updates on ₹1,000. Rewind after year two to compare the interest bases; the printed result is interest, not the final amount.",
+      "parameters": {
+        "variables": {
+          "principal": 1000,
+          "balance": 1000,
+          "period_rate": 10
+        },
+        "program": [
+          {
+            "op": "assign",
+            "variable": "interest_1",
+            "expression": {
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "binary",
+                "operator": "*",
+                "left": {
+                  "kind": "variable",
+                  "name": "balance"
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "period_rate"
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 100
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "balance",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "interest_1"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "interest_2",
+            "expression": {
+              "kind": "binary",
+              "operator": "//",
+              "left": {
+                "kind": "binary",
+                "operator": "*",
+                "left": {
+                  "kind": "variable",
+                  "name": "balance"
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "period_rate"
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 100
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "balance",
+            "expression": {
+              "kind": "binary",
+              "operator": "+",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "interest_2"
+              }
+            }
+          },
+          {
+            "op": "assign",
+            "variable": "compound_interest",
+            "expression": {
+              "kind": "binary",
+              "operator": "-",
+              "left": {
+                "kind": "variable",
+                "name": "balance"
+              },
+              "right": {
+                "kind": "variable",
+                "name": "principal"
+              }
+            }
+          },
+          {
+            "op": "print",
+            "expression": {
+              "kind": "variable",
+              "name": "compound_interest"
+            }
+          },
+          {
+            "op": "halt"
           }
         ]
       },
       "allowed_actions": [
-        "select_option"
+        "step_forward",
+        "step_backward",
+        "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Interest earns interest in compound."
+        "Each period computes interest from the current balance, then adds it to that balance."
       ],
       "misconception_ids": [],
-      "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "numerical_entry",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Amount on ₹1000 at 10% compounded annually for 2 years.",
+      "objective": "Predict the second year's interest before using the trace.",
       "parameters": {
-        "question": "Amount =",
-        "expected": 1210
+        "question": "After one year, ₹1,000 at 10% becomes ₹1,100. How much interest is earned in year two?",
+        "options": [
+          {
+            "id": "repeat",
+            "text": "₹100"
+          },
+          {
+            "id": "on_new_balance",
+            "text": "₹110"
+          },
+          {
+            "id": "whole_balance",
+            "text": "₹1,210"
+          }
+        ],
+        "explanation": "Ten percent of ₹1,100 is ₹110. The two-year amount is ₹1,210, so compound interest is ₹210."
       },
       "allowed_actions": [
-        "enter_value",
-        "submit"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "1000×1.1² = 1210."
+        "Apply 10% to ₹1,100 rather than to the starting principal."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Construct the two-year compound interest from the period balances.",
+      "parameters": {
+        "question": "A ₹2,000 deposit compounds annually at 5%. It becomes ₹2,100 after year one. Choose the correct year-two update and total interest.",
+        "options": [
+          {
+            "id": "reuse_principal",
+            "text": "₹2,100 + ₹100 = ₹2,200; interest ₹200"
+          },
+          {
+            "id": "compound_balance",
+            "text": "₹2,100 + ₹105 = ₹2,205; interest ₹205"
+          },
+          {
+            "id": "amount_as_interest",
+            "text": "₹2,100 + ₹105 = ₹2,205; interest ₹2,205"
+          }
+        ],
+        "explanation": "Year-two interest is 5% of ₹2,100 = ₹105. Final amount ₹2,205 minus principal ₹2,000 gives ₹205 interest."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Compute 5% of the new balance, then subtract the original principal from the amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find the error in a simple-interest shortcut applied to compounding.",
+      "parameters": {
+        "question": "A student computes two-year compound interest on ₹1,000 at 10% as ₹100 + ₹100 = ₹200. Which correction repairs the second year?",
+        "options": [
+          {
+            "id": "keep",
+            "text": "Keep ₹100 because the principal never changes"
+          },
+          {
+            "id": "repair",
+            "text": "Use 10% of ₹1,100 = ₹110 in year two, so total interest is ₹210"
+          },
+          {
+            "id": "double",
+            "text": "Use ₹200 in year two, so total interest is ₹300"
+          }
+        ],
+        "explanation": "The first ₹100 joins the balance. Year two earns ₹110, making total interest ₹100 + ₹110 = ₹210."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ask which balance the bank applies the second 10% to."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Transfer the balance-update rule to a new rate and principal.",
+      "parameters": {
+        "question": "₹500 grows at 20% compounded annually for two years. What are the final amount and total compound interest?",
+        "options": [
+          {
+            "id": "simple",
+            "text": "Amount ₹700; interest ₹200"
+          },
+          {
+            "id": "compound",
+            "text": "Amount ₹720; interest ₹220"
+          },
+          {
+            "id": "wrong_base",
+            "text": "Amount ₹740; interest ₹240"
+          }
+        ],
+        "explanation": "₹500 becomes ₹600, then ₹600 gains ₹120 to become ₹720. Interest is ₹720 − ₹500 = ₹220."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Compute the second 20% on ₹600."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall the rule for moving from one period to the next.",
+      "parameters": {
+        "question": "Without replaying the trace, which balance should be used to calculate the next period's compound interest?",
+        "options": [
+          {
+            "id": "initial",
+            "text": "Always the original principal"
+          },
+          {
+            "id": "current",
+            "text": "The current balance, including earlier interest"
+          },
+          {
+            "id": "previous_interest",
+            "text": "Only the previous period's interest"
+          }
+        ],
+        "explanation": "Each period's interest is calculated on the balance already accumulated, then added to that balance."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Compound means earlier interest can itself earn interest."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "apply",

@@ -21,6 +21,10 @@ TRACE_CASES = {
     "aptitude.calendars.02": {"discover": [0, 2]},
     "aptitude.clocks.01": {"explore": [75]},
     "aptitude.clocks.02": {"discover": [65]},
+    "aptitude.combinations.01": {"discover": [15]},
+    "aptitude.combined_work.01": {"discover": [3]},
+    "aptitude.compound_interest.01": {"discover": [210]},
+    "aptitude.compound_interest.02": {"discover": [205]},
 }
 
 
