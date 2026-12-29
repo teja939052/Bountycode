@@ -19,6 +19,8 @@ interface BrowseParams {
   source?: string;
   difficulty?: string;
   type?: string;
+  skill_id?: string;
+  sort?: "recommended" | "difficulty_asc" | "difficulty_desc" | "time_asc" | "time_desc" | "title";
   search?: string;
   page?: number;
   limit?: number;
@@ -46,6 +48,8 @@ export const questionsApi = {
     if (params.source) qs.set("source", params.source);
     if (params.difficulty) qs.set("difficulty", params.difficulty);
     if (params.type) qs.set("type", params.type);
+    if (params.skill_id) qs.set("skill_id", params.skill_id);
+    if (params.sort) qs.set("sort", params.sort);
     if (params.search) qs.set("search", params.search);
     if (params.page) qs.set("page", String(params.page));
     if (params.limit) qs.set("limit", String(params.limit));

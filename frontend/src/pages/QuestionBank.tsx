@@ -27,7 +27,8 @@ import {
 
 const PAGE_SIZE = 50;
 
-type SelectFilter = "company" | "topic" | "difficulty" | "type" | "pattern";
+type SelectFilter = "company" | "topic" | "difficulty" | "type" | "pattern" | "skill";
+type SortOrder = "recommended" | "difficulty_asc" | "difficulty_desc" | "time_asc" | "time_desc" | "title";
 
 type BrowseQuestion = QuestionItem & {
   title?: string;
@@ -44,6 +45,12 @@ type BrowseQuestion = QuestionItem & {
   visual_status?: string;
   visualization_status?: string;
   visualization?: { available?: boolean; status?: string } | null;
+  skill_id?: string;
+  repair_priority?: string | number;
+  readiness_priority?: string | number;
+  repair?: { priority?: string | number; available?: boolean } | null;
+  readiness?: { priority?: string | number; available?: boolean } | null;
+  release?: { trust_status?: string; serving_status?: string } | null;
 };
 
 type FilterState = Record<SelectFilter, string>;
@@ -54,7 +61,17 @@ const EMPTY_FILTERS: FilterState = {
   difficulty: "",
   type: "",
   pattern: "",
+  skill: "",
 };
+
+const SORT_OPTIONS: Array<{ value: SortOrder; label: string }> = [
+  { value: "recommended", label: "Recommended catalog order" },
+  { value: "difficulty_asc", label: "Difficulty · easier first" },
+  { value: "difficulty_desc", label: "Difficulty · harder first" },
+  { value: "time_asc", label: "Shortest session" },
+  { value: "time_desc", label: "Longest session" },
+  { value: "title", label: "Title A–Z" },
+];
 
 const humanize = (value: string) =>
   value
@@ -79,17 +96,18 @@ const companyValues = (question: BrowseQuestion) => {
 const normalized = (value: unknown) => textValue(value).toLocaleLowerCase();
 
 function statusLabel(value: string) {
-  return value.toUpperCase() === value ? humanize(value.toLowerCase()) : value;
+  return humanize(value.toLowerCase());
 }
 
 function publicationBadges(question: BrowseQuestion) {
-  const trust = textValue(question.trust_status);
-  const serving = textValue(question.serving_status);
-  return [trust, serving].filter(Boolean).map((value) => ({
+  const trust = textValue(question.trust_status) || textValue(question.release?.trust_status);
+  const serving = textValue(question.serving_status) || textValue(question.release?.serving_status);
+  const values = [trust || "trust status unavailable", serving || "serving status unavailable"];
+  return values.map((value) => ({
     label: statusLabel(value),
     tone: normalized(value) === "trusted" || normalized(value) === "published"
       ? "positive"
-      : "neutral",
+      : "warning",
   }));
 }
 
@@ -104,7 +122,20 @@ function visualBadge(question: BrowseQuestion) {
   if (explicitAvailable === false || ["unavailable", "unsupported"].includes(normalized(explicitStatus))) {
     return { label: "Visual unavailable", tone: "warning" as const };
   }
-  return null;
+  return { label: "Visual status unavailable", tone: "warning" as const };
+}
+
+function priorityBadges(question: BrowseQuestion) {
+  const repair = question.repair_priority ?? question.repair?.priority;
+  const readiness = question.readiness_priority ?? question.readiness?.priority;
+  return [
+    typeof repair === "number" || textValue(repair)
+      ? { label: `Repair ${statusLabel(String(repair))}`, tone: "warning" as const }
+      : null,
+    typeof readiness === "number" || textValue(readiness)
+      ? { label: `Readiness ${statusLabel(String(readiness))}`, tone: "positive" as const }
+      : null,
+  ].filter((value): value is { label: string; tone: "warning" | "positive" } => Boolean(value));
 }
 
 function progressLabel(question: BrowseQuestion) {
@@ -153,10 +184,27 @@ function FilterSelect({
   );
 }
 
+function SortSelect({ value, onChange }: { value: SortOrder; onChange: (value: SortOrder) => void }) {
+  return (
+    <label className="grid min-w-52 gap-2 text-xs font-semibold text-text-secondary">
+      Sort catalog
+      <select
+        aria-label="Sort catalog"
+        value={value}
+        onChange={(event) => onChange(event.target.value as SortOrder)}
+        className="min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-sm font-normal text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+      >
+        {SORT_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+      </select>
+    </label>
+  );
+}
+
 function QuestionRow({ question, index, page }: { question: BrowseQuestion; index: number; page: number }) {
   const title = questionTitle(question);
   const companies = companyValues(question);
   const visual = visualBadge(question);
+  const priorities = priorityBadges(question);
   const progress = progressLabel(question);
   const publication = publicationBadges(question);
   const difficulty = textValue(question.difficulty);
@@ -164,6 +212,7 @@ function QuestionRow({ question, index, page }: { question: BrowseQuestion; inde
   const subTopic = textValue(question.sub_topic);
   const pattern = textValue(question.pattern);
   const type = textValue(question.type);
+  const skill = textValue(question.skill_id);
   const language = textValue(question.language);
   const estimatedMinutes = typeof question.estimated_minutes === "number" ? question.estimated_minutes : null;
 
@@ -185,6 +234,7 @@ function QuestionRow({ question, index, page }: { question: BrowseQuestion; inde
               {topic && <span>{humanize(topic)}</span>}
               {subTopic && <><span aria-hidden="true">·</span><span>{humanize(subTopic)}</span></>}
               {pattern && <><span aria-hidden="true">·</span><span>{humanize(pattern)}</span></>}
+              {skill && <><span aria-hidden="true">·</span><span>{humanize(skill)}</span></>}
               {language && <><span aria-hidden="true">·</span><span>{language}</span></>}
               {estimatedMinutes !== null && <><span aria-hidden="true">·</span><span className="inline-flex items-center gap-1"><Clock3 size={12} />{estimatedMinutes} min</span></>}
             </div>
@@ -192,6 +242,7 @@ function QuestionRow({ question, index, page }: { question: BrowseQuestion; inde
               {companies.map((company) => <Badge key={company} label={company} />)}
               {publication.map((badge) => <Badge key={`${badge.label}-${question.id}`} label={badge.label} tone={badge.tone as "neutral" | "positive"} />)}
               {visual && <Badge label={visual.label} tone={visual.tone} />}
+              {priorities.map((badge) => <Badge key={`${badge.label}-${question.id}`} label={badge.label} tone={badge.tone} />)}
             </div>
           </div>
         </div>
@@ -244,6 +295,7 @@ export default function QuestionBank() {
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
   const [searchDraft, setSearchDraft] = useState("");
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<SortOrder>("recommended");
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(true);
 
@@ -255,8 +307,10 @@ export default function QuestionBank() {
       difficulty: filters.difficulty || undefined,
       type: filters.type || undefined,
       pattern: filters.pattern || undefined,
+      skill_id: filters.skill || undefined,
+      sort,
       search: search || undefined,
-    }), [filters, search]),
+    }), [filters, search, sort]),
     page,
     PAGE_SIZE,
   );
@@ -272,25 +326,11 @@ export default function QuestionBank() {
     difficulty: availableFilters?.difficulties ?? [],
     type: availableFilters?.types ?? [],
     pattern: availableFilters?.patterns ?? [],
+    skill: availableFilters?.skills ?? [],
   }), [availableFilters]);
 
-  const visibleQuestions = useMemo(() => {
-    const query = normalized(search);
-    if (!query) return questions;
-    return questions.filter((question) => {
-      const haystack = [
-        questionTitle(question),
-        question.topic,
-        question.sub_topic,
-        question.pattern,
-        question.type,
-        ...companyValues(question),
-      ].map(normalized).join(" ");
-      return haystack.includes(query);
-    });
-  }, [questions, search]);
-
   const activeFilterCount = Object.values(filters).filter(Boolean).length + (search ? 1 : 0);
+  const sortIsActive = sort !== "recommended";
   const hasError = Boolean(browseQuery.error || filtersQuery.error);
 
   const updateFilter = (key: SelectFilter, value: string) => {
@@ -308,6 +348,7 @@ export default function QuestionBank() {
     setFilters(EMPTY_FILTERS);
     setSearchDraft("");
     setSearch("");
+    setSort("recommended");
     setPage(1);
   };
 
@@ -326,6 +367,11 @@ export default function QuestionBank() {
             </div>
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-text sm:text-4xl">Pick a problem. Build the skill.</h1>
             <p className="mt-3 text-sm leading-6 text-text-muted">Every published problem opens in the shared solving workspace with its returned metadata, progress, and visual learning surface.</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="Catalog release state">
+              {browseQuery.data?.catalog?.trust_status && <Badge label={`Trust · ${statusLabel(browseQuery.data.catalog.trust_status)}`} tone={normalized(browseQuery.data.catalog.trust_status) === "trusted" ? "positive" : "warning"} />}
+              {browseQuery.data?.catalog?.serving_status && <Badge label={`Serving · ${statusLabel(browseQuery.data.catalog.serving_status)}`} tone={normalized(browseQuery.data.catalog.serving_status) === "published" ? "positive" : "warning"} />}
+              {!browseQuery.data?.catalog && <span className="text-xs text-text-muted">Release status is supplied per question.</span>}
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-surface-hover px-4 py-3 text-xs text-text-muted">
             <Layers3 size={17} className="text-primary" aria-hidden="true" />
@@ -346,6 +392,7 @@ export default function QuestionBank() {
                 <FilterSelect label="Difficulty" value={filters.difficulty} values={filterOptions.difficulty} onChange={(value) => updateFilter("difficulty", value)} />
                 <FilterSelect label="Question type" value={filters.type} values={filterOptions.type} onChange={(value) => updateFilter("type", value)} />
                 <FilterSelect label="Pattern" value={filters.pattern} values={filterOptions.pattern} onChange={(value) => updateFilter("pattern", value)} />
+                <FilterSelect label="Skill" value={filters.skill} values={filterOptions.skill} onChange={(value) => updateFilter("skill", value)} />
               </div>
               {filtersQuery.isLoading && <p className="mt-4 text-xs text-text-muted">Loading available filters…</p>}
               {filtersQuery.error && <p className="mt-4 text-xs text-subject-boss">Filter metadata could not be loaded.</p>}
@@ -368,14 +415,16 @@ export default function QuestionBank() {
                 </label>
                 <Button type="submit" size="md" leftIcon={<Search size={15} />}>Search</Button>
               </form>
+              <SortSelect value={sort} onChange={(value) => { setSort(value); setPage(1); }} />
               <Button type="button" variant="outline" size="md" className="lg:hidden" onClick={() => setFiltersOpen((open) => !open)} leftIcon={<Filter size={15} />}>{filtersOpen ? "Hide filters" : "Filters"}</Button>
             </div>
 
-            {activeFilterCount > 0 && (
+            {(activeFilterCount > 0 || sortIsActive) && (
               <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Active filters">
                 <span className="text-xs font-semibold text-text-muted">Active:</span>
                 {Object.entries(filters).filter(([, value]) => value).map(([key, value]) => <Badge key={key} label={`${humanize(key)}: ${humanize(value)}`} />)}
                 {search && <Badge label={`Search: ${search}`} />}
+                {sortIsActive && <Badge label={`Sort: ${SORT_OPTIONS.find((option) => option.value === sort)?.label ?? sort}`} />}
                 <button type="button" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline" onClick={clearAll}>Reset <X size={12} /></button>
               </div>
             )}
@@ -391,7 +440,7 @@ export default function QuestionBank() {
               <div className="grid gap-3" role="status" aria-label="Loading questions">
                 {Array.from({ length: 5 }, (_, index) => <Card key={index} className="h-32 animate-pulse bg-surface-hover" />)}
               </div>
-            ) : visibleQuestions.length === 0 ? (
+            ) : questions.length === 0 ? (
               <Card className="py-14 text-center">
                 <Target size={32} className="mx-auto text-text-muted" aria-hidden="true" />
                 <h2 className="mt-4 text-lg font-bold text-text">No questions match these filters</h2>
@@ -401,11 +450,11 @@ export default function QuestionBank() {
             ) : (
               <>
                 <div className="mb-3 flex items-center justify-between text-xs text-text-muted">
-                  <span>{search ? `${visibleQuestions.length} matching questions on this page` : `${questions.length} questions on this page`}</span>
-                  <span className="inline-flex items-center gap-1"><ShieldCheck size={13} className="text-subject-verbal" /> Published catalog</span>
+                  <span>{search ? `${questions.length} matching questions on this page` : `${questions.length} questions on this page`}</span>
+                  <span className="inline-flex items-center gap-1"><ShieldCheck size={13} className="text-subject-verbal" /> Server catalog</span>
                 </div>
                 <div className="grid gap-3">
-                  {visibleQuestions.map((question, index) => <QuestionRow key={question.id} question={question} index={index} page={page} />)}
+                  {questions.map((question, index) => <QuestionRow key={question.id} question={question} index={index} page={page} />)}
                 </div>
                 <Pagination page={page} pages={pages} total={total} onChange={setPage} />
               </>

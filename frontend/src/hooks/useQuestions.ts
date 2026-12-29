@@ -10,6 +10,8 @@ export interface QuestionFilters {
   difficulties: string[];
   patterns: string[];
   sources: string[];
+  skills?: string[];
+  languages?: string[];
 }
 
 export interface QuestionItem {
@@ -30,6 +32,14 @@ export interface BrowseResult {
   questions: QuestionItem[];
   total: number;
   pages: number;
+  catalog?: {
+    authority?: string;
+    trust_status?: string;
+    serving_status?: string;
+    status?: "ready" | "empty" | string;
+    total?: number;
+    message?: string;
+  };
 }
 
 export interface QuestionStats {

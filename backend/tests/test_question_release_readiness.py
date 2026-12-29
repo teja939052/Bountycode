@@ -41,10 +41,11 @@ def _candidate() -> dict:
             "domain": "aptitude",
             "concept_id": "speed_distance",
             "pattern": "speed_distance",
-            "lesson_slug": "aptitude-speed-distance",
+            "lesson_slug": "number_systems",
             "assessment_family": "aptitude-speed-distance-independent",
+            "assessment_id": "sde_intern_mock_oa",
         },
-        "lesson_slug": "aptitude-speed-distance",
+        "lesson_slug": "number_systems",
         "record_sha256": "fixture-record-sha256",
         "source_payload_sha256": "fixture-source-payload-sha256",
         "source_evidence": {

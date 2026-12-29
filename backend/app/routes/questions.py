@@ -168,6 +168,11 @@ async def browse_questions(
     format: Optional[str] = Query(None),
     pattern: Optional[str] = Query(None),
     skill_id: Optional[str] = Query(None),
+    search: Optional[str] = Query(None, max_length=120),
+    sort: Optional[str] = Query(
+        None,
+        pattern="^(recommended|difficulty_asc|difficulty_desc|time_asc|time_desc|title)$",
+    ),
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
@@ -178,9 +183,11 @@ async def browse_questions(
         _resolved, (type, format, pattern, skill_id)
     )
     page, limit = _resolved(page), _resolved(limit)
+    search, sort = _resolved(search), _resolved(sort)
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
                               "company": company, "language": language, "type": type,
-                              "format": format, "pattern": pattern, "skill_id": skill_id}.items() if v is not None}
+                              "format": format, "pattern": pattern, "skill_id": skill_id,
+                              "search": search, "sort": sort}.items() if v is not None}
     questions = [_student_question(item) for item in await question_store.find(query)]
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,

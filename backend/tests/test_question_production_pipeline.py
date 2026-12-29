@@ -47,7 +47,11 @@ def test_missing_contract_and_visual_engine_become_repair_actions():
     row = result["records"][0]
     assert "progressive_hints_incomplete" in row["review_reasons"]
     assert "explanation_missing" in row["review_reasons"]
-    assert "visual_engine_pending" in row["review_reasons"]
+    # The shared resolver now supplies a bounded conceptual model even when a
+    # runtime trace cannot be grounded from visible inputs. That model is not
+    # execution evidence, but it is a usable visual learning surface.
+    assert row["visual"]["available"] is True
+    assert row["visual"]["visualization_kind"] == "conceptual_model"
     assert row["release_eligible"] is False
 
 

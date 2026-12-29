@@ -94,6 +94,20 @@ _LESSON_DOMAIN_BY_CANONICAL_DOMAIN = {
 }
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
+_ASSESSMENT_FAMILY_BY_QUESTION_TYPE = {
+    "coding": "coding_hidden_tests",
+    "sql": "sql_hidden_tests",
+    "interview": "rubric_interview",
+    "behavioral": "rubric_interview",
+    "hr": "rubric_interview",
+    "mcq": "deterministic_single_choice",
+    "aptitude": "deterministic_single_choice",
+    "logical": "deterministic_single_choice",
+    "reasoning": "deterministic_single_choice",
+    "verbal": "deterministic_single_choice",
+    "pseudocode": "deterministic_single_choice",
+}
+
 
 def _default_backend_root() -> Path:
     return Path(__file__).resolve().parents[2]
@@ -111,6 +125,18 @@ def _present(value: Any) -> bool:
 
 def _text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def assessment_family_for_question_type(question_type: Any) -> str:
+    """Return the existing deterministic assessment-family policy.
+
+    This classifies the assessment contract only.  It does not assert that a
+    question has an independent assessment reference, correct answer, or
+    publication approval.
+    """
+
+    kind = str(question_type or "").strip().lower()
+    return _ASSESSMENT_FAMILY_BY_QUESTION_TYPE.get(kind, "manual_review")
 
 
 def _slug(value: Any) -> str:
@@ -331,16 +357,15 @@ def _resolve_mapping(record: Mapping[str, Any]) -> dict[str, Any]:
         _slug(record.get("lesson_slug")) if _text(record.get("lesson_slug"))
         else lesson_for_domain(lesson_domain) if lesson_domain else None
     )
-    if kind == "coding":
-        repair_family, assessment_family = "coding_correctness", "coding_hidden_tests"
-    elif kind == "sql":
-        repair_family, assessment_family = "sql_correctness", "sql_hidden_tests"
+    if kind in {"coding", "sql"}:
+        repair_family = f"{kind}_correctness"
     elif kind in {"interview", "behavioral", "hr"}:
-        repair_family, assessment_family = "rubric_repair", "rubric_interview"
+        repair_family = "rubric_repair"
     elif kind in {"mcq", "aptitude", "logical", "reasoning", "verbal", "pseudocode"}:
-        repair_family, assessment_family = "concept_accuracy", "deterministic_single_choice"
+        repair_family = "concept_accuracy"
     else:
-        repair_family, assessment_family = "content_repair", "manual_review"
+        repair_family = "content_repair"
+    assessment_family = assessment_family_for_question_type(kind)
 
     visualization: dict[str, Any] | None = None
     if canonical:

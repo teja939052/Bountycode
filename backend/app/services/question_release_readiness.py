@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
 from app.services.question_candidate_quality import validate_candidate
+from app.services.question_mapping_registry import derive_canonical_mappings
 from app.services.question_visual_binding import bind_question_visualization
 
 
@@ -297,8 +298,15 @@ def _structural_gate(validation: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _mapping_gate(candidate: Mapping[str, Any], validation: Mapping[str, Any]) -> dict[str, Any]:
-    mapping = _mapping(validation.get("mapping"))
+def _mapping_gate(
+    candidate: Mapping[str, Any],
+    validation: Mapping[str, Any],
+    canonical_mapping: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    # ``validate_candidate`` remains the structural review signal.  Release
+    # readiness uses the shared registry adapter so source identity mappings
+    # are not lost merely because they are outside the payload wrapper.
+    mapping = canonical_mapping or derive_canonical_mappings(candidate)
     domain = _text(candidate.get("domain"))
     mapped_domain = _text(mapping.get("canonical_domain"))
     required = (
@@ -307,16 +315,44 @@ def _mapping_gate(candidate: Mapping[str, Any], validation: Mapping[str, Any]) -
         "pattern_present",
         "lesson_present",
         "assessment_family_present",
+        "assessment_reference_present",
     )
-    missing = [key for key in required if not mapping.get(key)]
+    presence = {
+        "canonical_skill_id": bool(_text(mapping.get("canonical_skill_id"))),
+        "concept_id_present": bool(_text(mapping.get("concept_id"))),
+        "pattern_present": bool(_text(mapping.get("pattern"))),
+        "lesson_present": bool(mapping.get("lesson_registry_match") is True),
+        "assessment_family_present": bool(_text(mapping.get("assessment_family"))),
+        "assessment_reference_present": bool(mapping.get("assessment_reference_valid") is True),
+    }
+    missing = [key for key in required if not presence[key]]
+    missing.extend(
+        issue for issue in mapping.get("issues", [])
+        if issue in {
+            "canonical_domain_conflicts_with_candidate_domain",
+            "assessment_reference_not_in_canonical_registry",
+            "lesson_slug_not_in_canonical_registry",
+        }
+    )
     if mapped_domain and domain and mapped_domain != domain:
         missing.append("canonical_domain_matches_candidate_domain")
-    passed = not missing and bool(_text(mapping.get("canonical_skill_id")))
+    missing = sorted(set(missing))
+    passed = not missing and presence["canonical_skill_id"]
     return {
         "passed": passed,
         "canonical_skill_id": mapping.get("canonical_skill_id"),
         "canonical_domain": mapped_domain or None,
-        "missing": sorted(set(missing)),
+        "concept_id": mapping.get("concept_id"),
+        "pattern": mapping.get("pattern"),
+        "lesson_slug": mapping.get("lesson_slug"),
+        "lesson_registry_match": mapping.get("lesson_registry_match") is True,
+        "assessment_family": mapping.get("assessment_family"),
+        "assessment_family_source": mapping.get("assessment_family_source"),
+        "assessment_reference": mapping.get("assessment_reference"),
+        "assessment_reference_valid": mapping.get("assessment_reference_valid") is True,
+        "mapping_sources": deepcopy(_mapping(mapping.get("sources"))),
+        "mapping_issues": list(mapping.get("issues", [])),
+        "missing": missing,
     }
 
 
@@ -428,7 +464,8 @@ def evaluate_candidate(
     current_digest = _content_digest(payload)
     validation = validate_candidate(candidate)
     structural = _structural_gate(validation)
-    mapping = _mapping_gate(candidate, validation)
+    canonical_mapping = derive_canonical_mappings(candidate)
+    mapping = _mapping_gate(candidate, validation, canonical_mapping)
     visual, visual_binding = _visual_gate(candidate)
     evidence_rows = _evidence_candidates(candidate, external_evidence)
     execution, selected_execution = _execution_gate(candidate, evidence_rows, current_digest)

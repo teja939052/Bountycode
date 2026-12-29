@@ -15,12 +15,26 @@ import json
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from app.services.question_mapping_registry import derive_canonical_mappings
 from app.services.question_release_readiness import load_materialized_candidates
 
 
 SERVICE_VERSION = "question-publication-queue.v1"
 ARTIFACT_VERSION = "question-publication-queue-artifact.v1"
 EXPECTED_COUNT = 10_000
+
+_DOMAIN_ORDER = {
+    "coding": 0,
+    "dsa": 1,
+    "sql": 2,
+    "cs_fundamentals": 3,
+    "computational_thinking": 4,
+    "aptitude": 5,
+    "reasoning": 6,
+    "verbal": 7,
+    "behavioral": 8,
+    "interview": 9,
+}
 
 
 def _text(value: Any) -> str:
@@ -75,7 +89,44 @@ def _compiler_required(candidate: Mapping[str, Any]) -> bool:
     return question_type in {"coding", "sql"} or domain in {"coding", "sql"}
 
 
-def _safe_status(content: Mapping[str, Any] | None, visual: Mapping[str, Any] | None, compiler: Mapping[str, Any] | None, compiler_required: bool) -> tuple[str, list[str]]:
+def _review_priority(blockers: list[str], evidence: Mapping[str, Any], domain: str) -> dict[str, Any]:
+    """Return a stable review order without changing trust or publication state.
+
+    Reviewers should see the closest-to-release records first, then the records
+    with the fewest deterministic blockers. This is an operational ordering
+    signal only; it never converts a candidate into a servable question.
+    """
+    evidence_score = sum(
+        1
+        for key, value in evidence.items()
+        if key == "content" and value == "present"
+        or key == "visual" and value in {"QUESTION_BOUND_VERIFIED", "QUESTION_BOUND_REVIEW"}
+        or key == "compiler" and value == "passed"
+    )
+    blocker_count = len(set(blockers))
+    band = "review_now" if blocker_count == 1 and blockers == ["human_quality_review_required"] else (
+        "near_release" if blocker_count <= 2 else "repair_required"
+    )
+    return {
+        "band": band,
+        "evidence_score": evidence_score,
+        "blocker_count": blocker_count,
+        "sort_key": [
+            0 if band == "review_now" else 1 if band == "near_release" else 2,
+            blocker_count,
+            -evidence_score,
+            _DOMAIN_ORDER.get(domain, 99),
+        ],
+    }
+
+
+def _safe_status(
+    content: Mapping[str, Any] | None,
+    visual: Mapping[str, Any] | None,
+    compiler: Mapping[str, Any] | None,
+    compiler_required: bool,
+    canonical_mapping: Mapping[str, Any],
+) -> tuple[str, list[str]]:
     blockers: list[str] = []
     content_state = _text(_mapping(content).get("record_state"))
     if not content:
@@ -97,6 +148,9 @@ def _safe_status(content: Mapping[str, Any] | None, visual: Mapping[str, Any] | 
             blockers.append("compiler_artifact_missing")
         elif compiler_status != "passed":
             blockers.append(f"compiler_{compiler_status or 'unverified'}")
+
+    for issue in canonical_mapping.get("issues", []):
+        blockers.append(f"mapping_{_text(issue) or 'incomplete'}")
 
     # All records remain non-servable until content review and release metadata
     # are independently completed, even when automated checks are green.
@@ -128,7 +182,14 @@ def build_publication_queue(
         content = content_rows.get(candidate_id)
         visual = visual_rows.get(candidate_id)
         compiler = compiler_rows.get(candidate_id)
-        status, blockers = _safe_status(content, visual, compiler, _compiler_required(candidate))
+        canonical_mapping = derive_canonical_mappings(candidate)
+        status, blockers = _safe_status(
+            content,
+            visual,
+            compiler,
+            _compiler_required(candidate),
+            canonical_mapping,
+        )
         row = {
             "candidate_id": candidate_id,
             "question_id": _text(payload.get("id")),
@@ -146,15 +207,38 @@ def build_publication_queue(
                 "visual": _text(_mapping(visual).get("status")) or "missing",
                 "compiler": _text(_mapping(compiler).get("status")) or ("not_applicable" if not _compiler_required(candidate) else "missing"),
             },
+            "mapping": {
+                "canonical_skill_id": canonical_mapping.get("canonical_skill_id"),
+                "canonical_domain": canonical_mapping.get("canonical_domain"),
+                "concept_id": canonical_mapping.get("concept_id"),
+                "pattern": canonical_mapping.get("pattern"),
+                "lesson_slug": canonical_mapping.get("lesson_slug"),
+                "lesson_registry_match": canonical_mapping.get("lesson_registry_match") is True,
+                "assessment_family": canonical_mapping.get("assessment_family"),
+                "assessment_reference": canonical_mapping.get("assessment_reference"),
+                "assessment_reference_valid": canonical_mapping.get("assessment_reference_valid") is True,
+                "status": "complete" if canonical_mapping.get("mapping_complete") is True else "needs_review",
+                "issues": list(canonical_mapping.get("issues", [])),
+            },
         }
+        row["review_priority"] = _review_priority(
+            row["blocker_codes"], row["evidence"], row["domain"]
+        )
         queue.append(row)
         status_counts[status] += 1
         blocker_counts.update(row["blocker_codes"])
         trust_counts[row["trust_status"]] += 1
         serving_counts[row["serving_status"]] += 1
 
+    queue.sort(
+        key=lambda row: (
+            *row["review_priority"]["sort_key"],
+            row["candidate_id"],
+        )
+    )
     if len(queue) != expected_count:
         raise ValueError(f"publication queue count mismatch: {len(queue)} != {expected_count}")
+    priority_counts = Counter(row["review_priority"]["band"] for row in queue)
     return {
         "service_version": SERVICE_VERSION,
         "artifact_version": ARTIFACT_VERSION,
@@ -170,6 +254,8 @@ def build_publication_queue(
             "release_eligible": 0,
             "promotion_allowed": 0,
             "human_review_queue": len(queue),
+            "ordered_for_review": True,
+            "priority_band_counts": dict(sorted(priority_counts.items())),
         },
         "policy": {
             "payloads_emitted": False,

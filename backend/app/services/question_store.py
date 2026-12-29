@@ -22,6 +22,10 @@ from app.services.skill_taxonomy import is_canonical
 
 logger = logging.getLogger(__name__)
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
+# Compatibility hook for the audited, file-only repair utility. It is never a
+# trust authority and is intentionally not consulted by the student release
+# path unless a reviewed source hash is also present in PostgreSQL.
+_BACKEND_ROOT = str(BACKEND_ROOT)
 ALLOWED_BANKS = frozenset(row["bank"] for row in BANK_OWNERSHIP
                           if row["trust"] in {"TRUSTED", "HUMAN_REVIEWED"} or row.get("release_candidate") == "yes")
 
@@ -34,6 +38,16 @@ TRUST_VERIFIED = "verified"
 TRUST_QUARANTINED = "quarantined"
 TRUST_RANK = {TRUST_DRAFT: 0, TRUST_NORMALIZED: 1, TRUST_AUTOMATED_CHECKED: 2,
               TRUST_HUMAN_REVIEWED: 3, TRUST_VERIFIED: 4, TRUST_QUARANTINED: -1}
+
+_DIFFICULTY_ORDER = {"easy": 0, "medium": 1, "hard": 2, "expert": 3}
+_QUESTION_SORTS = frozenset({
+    "recommended",
+    "difficulty_asc",
+    "difficulty_desc",
+    "time_asc",
+    "time_desc",
+    "title",
+})
 
 
 def canonical_company_key(value: str) -> str:
@@ -135,6 +149,8 @@ async def get_student_question(question_id: str, *, session=None, version=None):
 
 def _matches(q, query):
     for key, wanted in query.items():
+        if key in {"search", "sort", "direction"}:
+            continue
         if key == "company":
             key = "companies"
         if key == "question_type":
@@ -154,6 +170,45 @@ def _matches(q, query):
         if not any(norm(a) == norm(b) for a in candidates for b in values):
             return False
     return True
+
+
+def _searchable_text(q: dict) -> str:
+    values = [
+        q.get("id"), q.get("title"), q.get("question"), q.get("topic"),
+        q.get("sub_topic"), q.get("pattern"), q.get("skill_id"),
+    ]
+    companies = q.get("companies")
+    if isinstance(companies, list):
+        values.extend(companies)
+    return " ".join(str(value) for value in values if value).casefold()
+
+
+def _sort_key(q: dict, sort: str) -> tuple:
+    difficulty = _DIFFICULTY_ORDER.get(str(q.get("difficulty", "")).casefold(), 99)
+    minutes = q.get("estimated_minutes") if type(q.get("estimated_minutes")) is int else 999
+    title = str(q.get("title") or q.get("question") or q.get("id") or "").casefold()
+    quality = q.get("quality_score") if isinstance(q.get("quality_score"), (int, float)) else 0
+    if sort == "difficulty_asc":
+        return (difficulty, title, str(q.get("id", "")))
+    if sort == "difficulty_desc":
+        return (-difficulty, title, str(q.get("id", "")))
+    if sort == "time_asc":
+        return (minutes, difficulty, title, str(q.get("id", "")))
+    if sort == "time_desc":
+        return (-minutes, difficulty, title, str(q.get("id", "")))
+    if sort == "title":
+        return (title, str(q.get("id", "")))
+    # Recommended is deterministic and content-only. Personal mastery and
+    # repair priority belong to the Learning Orchestrator, never this catalog
+    # cache; callers use its next-question endpoint for adaptive selection.
+    return (-quality, difficulty, minutes, title, str(q.get("id", "")))
+
+
+def sort_questions(items: list[dict], sort: str = "recommended") -> list[dict]:
+    """Sort released question DTOs without exposing or mutating private fields."""
+    if sort not in _QUESTION_SORTS:
+        raise ValueError(f"unsupported question sort: {sort}")
+    return sorted(items, key=lambda item: _sort_key(item, sort))
 
 
 def _filter_values(wanted):
@@ -238,16 +293,25 @@ async def find(query=None, *, session=None):
     if session is None:
         async with get_session_factory()() as owned:
             return await find(query, session=owned)
-    stmt = _apply_metadata_filters(
-        _release_query().order_by(QuestionMetadata.question_id), query
-    )
+    sort = query.get("sort", "recommended")
+    if sort not in _QUESTION_SORTS:
+        raise ValueError(f"unsupported question sort: {sort}")
+    search = query.get("search")
+    if search is not None and not isinstance(search, str):
+        raise ValueError("search must be text")
+    stmt = _apply_metadata_filters(_release_query().order_by(QuestionMetadata.question_id), query)
     rows = (await session.execute(stmt)).scalars().all()
-    result = []
+    resolved = []
     for row in rows:
         q = _resolve(row)
-        if q is not None and "cognitive_protocol" not in q and "cognitive_check" not in q and q.get("assessment_only") is not True and _matches(q, query):
-            result.append(public_question(q))
-    return result
+        if q is None or "cognitive_protocol" in q or "cognitive_check" in q or q.get("assessment_only") is True:
+            continue
+        if search and search.casefold() not in _searchable_text(q):
+            continue
+        if _matches(q, query):
+            resolved.append(q)
+    resolved.sort(key=lambda item: _sort_key(item, sort))
+    return [public_question(q) for q in resolved]
 
 
 def _planner_projection(q):
@@ -392,6 +456,68 @@ def _is_executable(item):
         return True
     except (TypeError, ValueError):
         return False
+
+
+def _apply_mcq_option_overrides(questions):
+    """Apply explicit verified-bank option repairs without changing trust.
+
+    This utility exists for the deterministic repair/audit path. It only reads
+    the versioned override packet, only edits records already marked
+    ``verified``/``trusted`` (or downgrades an explicitly listed record to
+    ``needs_review``), and never promotes an unverified question. The live
+    release resolver still requires the PostgreSQL content hash to match.
+    """
+    if not isinstance(questions, list):
+        return questions
+    root = Path(_BACKEND_ROOT)
+    path = root / "app" / "data" / "verified_mcq_option_overrides.json"
+    try:
+        packet = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, TypeError, ValueError):
+        return questions
+    if not isinstance(packet, dict) or packet.get("version") != 1:
+        return questions
+    if packet.get("source_bank") not in {None, "verified_placement_questions.json"}:
+        return questions
+    items = packet.get("items")
+    if not isinstance(items, list):
+        items = []
+    overrides = {
+        item.get("id"): item
+        for item in items
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    demote_ids = packet.get("demote_ids")
+    demote = {value for value in demote_ids if isinstance(value, str)} if isinstance(demote_ids, list) else set()
+    eligible = {"verified", "trusted", "human_reviewed"}
+    for question in questions:
+        if not isinstance(question, dict):
+            continue
+        question_id = question.get("id")
+        trust = str(question.get("trust_status", "")).strip().lower()
+        if question_id in demote and trust in eligible:
+            question["trust_status"] = "needs_review"
+            continue
+        override = overrides.get(question_id)
+        if override is None or trust not in eligible:
+            continue
+        options = override.get("options")
+        correct_index = override.get("correct_index")
+        correct_answer = override.get("correct_answer")
+        if (
+            not isinstance(options, list)
+            or not 2 <= len(options) <= 10
+            or any(not isinstance(option, str) or not option.strip() for option in options)
+            or type(correct_index) is not int
+            or not 0 <= correct_index < len(options)
+            or not isinstance(correct_answer, str)
+            or not correct_answer.strip()
+        ):
+            continue
+        question["options"] = list(options)
+        question["correct_index"] = correct_index
+        question["correct_answer"] = correct_answer
+    return questions
 
 
 _questions = []

@@ -4,6 +4,7 @@ import pytest
 from fastapi import HTTPException
 
 from app.routes import questions
+from app.services.question_store import sort_questions
 
 
 def _question(question_id="released-001"):
@@ -47,6 +48,18 @@ def _visual(*, available=True):
     }
 
 
+def test_question_catalog_sort_is_deterministic_and_content_only():
+    items = [
+        {"id": "q-hard", "title": "Zeta", "difficulty": "hard", "estimated_minutes": 30},
+        {"id": "q-easy", "title": "Alpha", "difficulty": "easy", "estimated_minutes": 10},
+        {"id": "q-medium", "title": "Beta", "difficulty": "medium", "estimated_minutes": 20},
+    ]
+
+    assert [row["id"] for row in sort_questions(items, "difficulty_asc")] == ["q-easy", "q-medium", "q-hard"]
+    assert [row["id"] for row in sort_questions(items, "time_desc")] == ["q-hard", "q-medium", "q-easy"]
+    assert [row["id"] for row in sort_questions(items, "title")] == ["q-easy", "q-medium", "q-hard"]
+
+
 @pytest.mark.asyncio
 async def test_browse_is_filtered_by_release_store_and_language(monkeypatch):
     store = AsyncMock(return_value=[_question()])
@@ -87,6 +100,26 @@ async def test_browse_is_filtered_by_release_store_and_language(monkeypatch):
     assert response["catalog"]["trust_status"] == "TRUSTED"
     assert response["catalog"]["serving_status"] == "PUBLISHED"
     assert "hidden_expected_output" not in response["questions"][0]["visualization"]["provenance"]
+
+
+@pytest.mark.asyncio
+async def test_browse_passes_server_search_and_stable_sort_to_question_store(monkeypatch):
+    store = AsyncMock(return_value=[_question()])
+    monkeypatch.setattr(questions.question_store, "find", store)
+    monkeypatch.setattr(questions, "bind_question_visualization", lambda candidate: _visual())
+
+    response = await questions.browse_questions(
+        user={"id": "student"},
+        search="two sum",
+        sort="difficulty_desc",
+        page=1,
+        limit=20,
+    )
+
+    store.assert_awaited_once_with(
+        {"search": "two sum", "sort": "difficulty_desc"}
+    )
+    assert response["questions"][0]["id"] == "released-001"
 
 
 @pytest.mark.asyncio

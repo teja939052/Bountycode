@@ -23,6 +23,8 @@ const filters = {
   difficulties: ["easy", "hard"],
   patterns: ["two_pointers"],
   sources: [],
+  skills: ["dsa.arrays.two_sum"],
+  languages: ["python"],
 };
 
 const question = {
@@ -34,6 +36,7 @@ const question = {
   sub_topic: "hashing",
   pattern: "two_pointers",
   type: "coding",
+  skill_id: "dsa.arrays.two_sum",
   companies: ["Google"],
   trust_status: "TRUSTED",
   serving_status: "PUBLISHED",
@@ -83,6 +86,40 @@ describe("QuestionBank", () => {
     await user.click(screen.getByRole("button", { name: "Search" }));
     const afterSearch = useBrowseQuestionsMock.mock.calls[useBrowseQuestionsMock.mock.calls.length - 1];
     expect(afterSearch[0]).toMatchObject({ topic: "graphs", search: "heap" });
+  });
+
+  it("sends skill and supported sort controls to the server catalog query", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.selectOptions(screen.getByRole("combobox", { name: "Skill" }), "dsa.arrays.two_sum");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Sort catalog" }), "difficulty_desc");
+
+    const lastCall = useBrowseQuestionsMock.mock.calls[useBrowseQuestionsMock.mock.calls.length - 1];
+    expect(lastCall[0]).toMatchObject({
+      skill_id: "dsa.arrays.two_sum",
+      sort: "difficulty_desc",
+    });
+    expect(lastCall[1]).toBe(1);
+  });
+
+  it("shows explicit trust and visual availability states without treating missing evidence as ready", () => {
+    useBrowseQuestionsMock.mockReturnValue({
+      data: {
+        questions: [{ ...question, trust_status: "AUTOMATED_CHECKED", serving_status: "QUARANTINED", visual_available: false }],
+        total: 1,
+        pages: 1,
+      },
+      isLoading: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+    renderPage();
+
+    expect(screen.getByText("Automated Checked")).toBeInTheDocument();
+    expect(screen.getByText("Quarantined")).toBeInTheDocument();
+    expect(screen.getByText("Visual unavailable")).toBeInTheDocument();
+    expect(screen.queryByText("Visual ready")).not.toBeInTheDocument();
   });
 
   it("renders pagination from the server response", async () => {
