@@ -1,6 +1,6 @@
 # Bountycode Learning Experience Standard
 
-**Status:** Product and content standard  
+**Status:** Supporting content-quality standard. [Final BountyCode PRD](../BOUNTYCODE_FINAL_PRD.md) is the sole active product scope and target authority; older Academy/world naming is historical. Keep compatible pedagogical requirements; do not revive a second engine.  
 **Audience:** Product, curriculum authors, frontend, backend and QA  
 **Primary learner:** A beginner preparing for service-company and entry-level software roles
 
