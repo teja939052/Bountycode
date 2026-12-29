@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.control_flow.01",
+  "content_version": 1,
+  "skill_id": "coding.conditions",
+  "title": "Java Control Flow: if-else",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect conditional decisions to everyday yes/no choices.",
+      "parameters": {
+        "prompt": "You can borrow a book only if you have a library card. This is a condition that gates an action. Which keyword introduces a condition in Java?",
+        "options": [
+          {
+            "id": "a",
+            "text": "if"
+          },
+          {
+            "id": "b",
+            "text": "for"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "if checks a boolean condition and runs code only when true.",
+        "for repeats code; it does not gate a single decision."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe how if-else branches execute based on boolean conditions.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        if (score >= 60) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Fail\");\n        }\n    }\n}",
+        "scene": "source_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "An if statement evaluates a boolean condition. If true, the if-block runs. If false and an else exists, the else-block runs. Only one branch executes.",
+        "prompt": "Step through. Notice score 85 satisfies score >= 60, so \"Pass\" prints and the else block is skipped."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The condition score >= 60 evaluates to true.",
+        "Only the if-block runs; the else-block is skipped.",
+        "Changing score to 45 would make the condition false and run else."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict which branch executes for a given input value.",
+      "parameters": {
+        "language": "java",
+        "prompt": "If age = 17, what does this program print?",
+        "code": "int age = 17;\nif (age >= 18) {\n    System.out.println(\"Adult\");\n} else {\n    System.out.println(\"Minor\");\n}"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": "java.control_flow.01.predict.assess",
+      "hints": [
+        "17 >= 18 is false.",
+        "When the condition is false, the else block runs."
+      ],
+      "misconception_ids": [
+        "java.if_else_both_branches"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a program that classifies a number as positive, negative, or zero.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print \"positive\" if n > 0, \"negative\" if n < 0, \"zero\" if n == 0\n    }\n}",
+        "prompt": "Read an integer n. Use if-else-if to print \"positive\" when n > 0, \"negative\" when n < 0, and \"zero\" when n == 0."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.control_flow.01.construct.assess",
+      "hints": [
+        "Use if (n > 0) for the first case.",
+        "Use else if (n < 0) for the second case.",
+        "Use else for the zero case.",
+        "Only one branch prints."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the boundary error where n == 0 is misclassified.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 0;\n        if (n > 0) {\n            System.out.println(\"positive\");\n        } else if (n < 0) {\n            System.out.println(\"negative\");\n        } else {\n            System.out.println(\"zero\");\n        }\n    }\n}",
+        "source_reference": "discover",
+        "scene": "source_trace",
+        "prompt": "Trace with n = 0. Neither n > 0 nor n < 0 is true, so the else block prints \"zero\". This is correct — but if you used n >= 0 in the first condition, zero would be misclassified as positive."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "n > 0 is false when n is 0.",
+        "n < 0 is false when n is 0.",
+        "The else block catches n == 0.",
+        "Using n >= 0 would wrongly catch zero in the first branch."
+      ],
+      "misconception_ids": [
+        "java.if_else_boundary"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply if-else to determine leap year from a year input.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int year = sc.nextInt();\n        // TODO: leap year if divisible by 4 and not by 100, or divisible by 400\n    }\n}",
+        "prompt": "Read a year. A leap year is divisible by 4 AND not divisible by 100, OR divisible by 400. Print \"Leap year\" or \"Not a leap year\"."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.control_flow.01.transfer.assess",
+      "hints": [
+        "Use % to check divisibility: year % 4 == 0.",
+        "Combine conditions with && (AND) and || (OR).",
+        "(year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)"
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall if-else rules before independent assessment.",
+      "parameters": {
+        "prompt": "Which statement about if-else is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only one branch executes — either if or else, never both."
+          },
+          {
+            "id": "b",
+            "text": "Both if and else blocks always execute."
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The condition decides which branch runs.",
+        "When the condition is true, if-block runs; when false, else-block runs.",
+        "They are mutually exclusive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "revision",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Consolidate conditional logic mental model.",
+      "parameters": {
+        "prompt": "Explain when to use if-else-if versus separate if statements.",
+        "mind_map": [
+          "if-else-if: only one branch executes, conditions are mutually exclusive",
+          "separate if statements: each condition is checked independently",
+          "use if-else-if when categories don't overlap",
+          "use separate if statements when multiple conditions can be true"
+        ],
+        "interview_prompt": "What happens if you forget the else in an if-else-if chain?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multiple branches can execute if their conditions are independently true."
+          },
+          {
+            "id": "b",
+            "text": "The program skips all branches."
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Without else, each if is independent and all can execute.",
+        "With else-if, only the first true condition's block runs."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [
+    "if checks a boolean condition; only one branch executes.",
+    "Use else-if for mutually exclusive categories.",
+    "Boundary values like zero belong in the else or final condition."
+  ],
+  "misconception_ids": [
+    "java.if_else_both_branches",
+    "java.if_else_boundary"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.conditions",
+    "objective_hint": "Java Control Flow: if-else",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.types"
+  ]
+}

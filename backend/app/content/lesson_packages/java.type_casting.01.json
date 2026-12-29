@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.type_casting.01",
+  "content_version": 1,
+  "skill_id": "coding.types",
+  "title": "Java Type Casting",
+  "estimated_minutes": 12,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect type conversion to familiar unit conversion.",
+      "parameters": {
+        "prompt": "You have a whole number of rupees but need to express it in paise. Which operation converts rupees to paise?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multiply by 100 (wider unit → smaller unit)"
+          },
+          {
+            "id": "b",
+            "text": "Divide by 100 (smaller unit → wider unit)"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One rupee equals 100 paise, so rupees → paise needs multiplication.",
+        "Widening a type (int → long) is like rupees → paise: more room, no data loss."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe widening and narrowing conversions in Java.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        int small = 42;\n        long wide = small;\n        double decimal = wide;\n        System.out.println(decimal);\n    }\n}",
+        "scene": "source_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "Widening conversion (int → long → double) happens automatically and is safe. Narrowing conversion (double → long → int) requires an explicit cast and can lose data.",
+        "prompt": "Step through. Notice int 42 widens to long without a cast, then long widens to double. Only narrowing needs an explicit cast like (int) value."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "int → long is automatic (widening).",
+        "long → double is automatic (widening).",
+        "double → int needs (int) cast (narrowing, may truncate)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict the result of a narrowing cast that truncates a decimal value.",
+      "parameters": {
+        "language": "java",
+        "prompt": "What value does x hold after this narrowing cast?",
+        "code": "int x = (int) 9.8;"
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "java.type_casting.01.predict.assess",
+      "hints": [
+        "Narrowing double → int truncates toward zero.",
+        "9.8 becomes 9, not 10."
+      ],
+      "misconception_ids": [
+        "java.casting_rounds"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a program that reads a double and casts it to int.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double price = sc.nextDouble();\n        // TODO: cast price to int and print the whole-rupee part\n    }\n}",
+        "prompt": "Read a double price. Cast it to int to get the whole rupee part. Print: \"Whole rupees: \" followed by the int value."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.type_casting.01.construct.assess",
+      "hints": [
+        "Use (int) price to cast double to int.",
+        "System.out.println(\"Whole rupees: \" + (int) price);",
+        "The cast truncates the decimal part."
+      ],
+      "misconception_ids": [
+        "java.casting_rounds"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the missing cast in a narrowing assignment.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        double pi = 3.14159;\n        int whole = pi;\n        System.out.println(whole);\n    }\n}",
+        "source_reference": "discover",
+        "scene": "source_trace",
+        "prompt": "Trace this program. The compiler rejects double → int without an explicit cast. Add (int) before pi to fix it."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Java does not implicitly narrow double to int.",
+        "Add (int) before pi: int whole = (int) pi;",
+        "The cast truncates 3.14159 to 3."
+      ],
+      "misconception_ids": [
+        "java.casting_implicit_narrow"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply type casting to convert centimeters to meters and centimeters.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int cm = sc.nextInt();\n        // TODO: convert cm to meters (int division) and remaining centimeters (modulus)\n    }\n}",
+        "prompt": "Read centimeters as an int. Convert to whole meters using int division (cm / 100). Get remaining centimeters using modulus (cm % 100). Print both values."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.type_casting.01.transfer.assess",
+      "hints": [
+        "int / int performs integer division (truncates).",
+        "int % int gives the remainder.",
+        "cm / 100 = whole meters, cm % 100 = remaining centimeters."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall when casts are required before independent assessment.",
+      "parameters": {
+        "prompt": "Which conversion requires an explicit cast in Java?",
+        "options": [
+          {
+            "id": "a",
+            "text": "int x = 5; double d = x;"
+          },
+          {
+            "id": "b",
+            "text": "double d = 5.9; int x = (int) d;"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "int → double is widening and automatic.",
+        "double → int is narrowing and requires (int) cast."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "revision",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Consolidate widening vs narrowing mental model.",
+      "parameters": {
+        "prompt": "Explain the difference between widening and narrowing conversion, and when data can be lost.",
+        "mind_map": [
+          "widening: smaller type → larger type, automatic, safe",
+          "narrowing: larger type → smaller type, explicit cast required",
+          "truncation: fractional part discarded in double → int",
+          "overflow: value too large for target type"
+        ],
+        "interview_prompt": "Can a narrowing cast change the sign of a value? Give an example.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, casting a large positive int to byte can produce a negative value due to overflow."
+          },
+          {
+            "id": "b",
+            "text": "No, narrowing never changes sign."
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A byte holds -128 to 127. Casting 128 to byte overflows to -128.",
+        "Sign changes are possible with overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [
+    "Widening (int → long → double) is automatic and safe.",
+    "Narrowing (double → int) requires (int) cast and truncates decimals."
+  ],
+  "misconception_ids": [
+    "java.casting_rounds",
+    "java.casting_implicit_narrow"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.types",
+    "objective_hint": "Java Type Casting",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "java.classes_objects_java"
+  ]
+}

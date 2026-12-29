@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "lesson_id": "java.loops.01",
+  "content_version": 1,
+  "skill_id": "coding.loops",
+  "title": "Java Loops: for Loop",
+  "estimated_minutes": 14,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Connect repetition to familiar daily routines.",
+      "parameters": {
+        "prompt": "Brushing your teeth every morning is a repeated action. In programming, which construct repeats a block of code?",
+        "options": [
+          {
+            "id": "a",
+            "text": "for loop"
+          },
+          {
+            "id": "b",
+            "text": "if statement"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "A for loop repeats code a set number of times.",
+        "An if statement runs code once only when a condition is true."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Observe how a for loop initializes, checks condition, executes body, and increments.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 3; i++) {\n            sum = sum + i;\n        }\n        System.out.println(sum);\n    }\n}",
+        "scene": "source_trace",
+        "controls": {
+          "speed": 1.5,
+          "step": true,
+          "seek": true,
+          "reset": true
+        },
+        "definition": "A for loop has four parts: initialization (int i = 1), condition (i <= 3), body (sum = sum + i), and increment (i++). The condition is checked before each iteration.",
+        "prompt": "Step through. Watch i go 1, 2, 3 and sum grow 1, 3, 6. When i becomes 4, the condition i <= 3 is false and the loop stops."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Initialization runs once before the loop starts.",
+        "Condition is checked before every iteration.",
+        "Increment runs after each body execution.",
+        "Loop stops when condition is false."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Predict how many times a loop body executes.",
+      "parameters": {
+        "language": "java",
+        "prompt": "How many times does the loop body execute?",
+        "code": "for (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}"
+      },
+      "allowed_actions": [
+        "submit"
+      ],
+      "assessment_ref": "java.loops.01.predict.assess",
+      "hints": [
+        "i starts at 0 and goes while i < 5.",
+        "Values: 0, 1, 2, 3, 4 — that's 5 iterations."
+      ],
+      "misconception_ids": [
+        "java.loops_off_by_one"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Write a for loop that prints numbers from 1 to n.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO: print numbers 1 through n, one per line\n    }\n}",
+        "prompt": "Read an integer n. Use a for loop to print numbers 1 through n, each on its own line."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.loops.01.construct.assess",
+      "hints": [
+        "for (int i = 1; i <= n; i++)",
+        "System.out.println(i); inside the loop body.",
+        "Condition i <= n includes n in the output."
+      ],
+      "misconception_ids": [
+        "java.loops_off_by_one"
+      ],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "debug",
+      "intent": "debug",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Locate the off-by-one error where the loop runs one iteration too many.",
+      "parameters": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+        "source_reference": "discover",
+        "scene": "source_trace",
+        "prompt": "This loop prints 1 through 5. If the intent was to print 1 through 4 only, change the condition from i <= 5 to i < 5 (or i <= 4). The off-by-one happens at the boundary."
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "i <= 5 prints 1, 2, 3, 4, 5 — five numbers.",
+        "To print 1 through 4, use i < 5 or i <= 4.",
+        "The boundary is where i equals 5."
+      ],
+      "misconception_ids": [
+        "java.loops_off_by_one"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "code_sandbox",
+      "simulation_engine_id": null,
+      "scored": true,
+      "objective": "Apply for loop to compute factorial of a number.",
+      "parameters": {
+        "language": "java",
+        "starter_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long fact = 1;\n        // TODO: multiply fact by i for i from 2 to n\n    }\n}",
+        "prompt": "Read an integer n. Compute n! (factorial) by multiplying fact by each i from 2 to n. Print the result."
+      },
+      "allowed_actions": [
+        "run_tests",
+        "submit"
+      ],
+      "assessment_ref": "java.loops.01.transfer.assess",
+      "hints": [
+        "Start fact at 1.",
+        "for (int i = 2; i <= n; i++) { fact = fact * i; }",
+        "Use long for fact to handle larger results."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "server_evidence",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall for loop structure before independent assessment.",
+      "parameters": {
+        "prompt": "Which part of a for loop runs before the first iteration?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Initialization"
+          },
+          {
+            "id": "b",
+            "text": "Increment"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Initialization runs once before the loop starts.",
+        "Increment runs after each iteration, not before the first."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    },
+    {
+      "id": "revision",
+      "intent": "compare",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Consolidate loop boundary mental model.",
+      "parameters": {
+        "prompt": "Explain the difference between i < n and i <= n in a for loop starting at i = 1.",
+        "mind_map": [
+          "i < n: runs n-1 times (1 through n-1)",
+          "i <= n: runs n times (1 through n)",
+          "Off-by-one errors happen at the boundary",
+          "Use < when counting from 0 to n-1, use <= when counting from 1 to n"
+        ],
+        "interview_prompt": "What happens if the loop condition is never true initially?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The loop body never executes (zero iterations)."
+          },
+          {
+            "id": "b",
+            "text": "The loop runs once anyway."
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Condition is checked before the first iteration.",
+        "If false initially, the body never runs."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {}
+    }
+  ],
+  "hints": [
+    "for loop: initialization → condition → body → increment → repeat.",
+    "i < n runs n times from 0; i <= n runs n times from 1.",
+    "Off-by-one errors happen at the loop boundary."
+  ],
+  "misconception_ids": [
+    "java.loops_off_by_one"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "coding.loops",
+    "objective_hint": "Java Loops: for Loop",
+    "repair_suitable": true,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": true
+  },
+  "prerequisites": [
+    "coding.conditions"
+  ]
+}
