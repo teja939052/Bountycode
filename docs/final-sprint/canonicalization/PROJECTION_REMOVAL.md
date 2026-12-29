@@ -1,0 +1,9 @@
+# Kinetic generated projection removal
+
+The 2,204 tracked files formerly under `backend/app/data/drafts/lesson_packages/kinetic/` were public authoring projections of the 2,204 registered source records, not additional lessons. The adjacent generated manifest contained an obsolete absolute worktree path. The original source records remain under `backend/app/data/intake/experience_v1/consolidated/` and their exact ID to source mapping remains in `source-to-lesson.csv`.
+
+Before removal, `python backend/scripts/audit_canonical_lesson_sources.py --verify-generated --output <temporary-report>` reported 2,204 source records, 2,204 generated files, 2,204 structural regeneration matches, zero differences, zero missing or orphan files, and zero audit errors. Code search found no serving reader of the generated directory. `backend/tests/test_kinetic_package_drafts.py` and `backend/tests/test_kinetic_lesson_upgrade.py` passed after the converter test was corrected to assert its seven-stage projection contract. No lesson was promoted or merged by title similarity.
+
+To regenerate the drafts for authoring review from the authoritative source, run `python -m app.content.curriculum.kinetic_package_drafts` from `backend/`. The converter writes only to its guarded draft directory, copies no private answers into public projections, and marks the result UNVERIFIED and UNPUBLISHED. To restore the exact prior tracked artifacts, restore the removed paths from commit `77207bf6` with `git restore --source=77207bf6 -- backend/app/data/drafts/lesson_packages/kinetic backend/app/data/drafts/lesson_packages/kinetic.manifest.json`.
+
+Removal changes repository storage only. It does not change canonical IDs, student history, assessment references, runtime packages, or content trust status. No source-to-canonical aliases were inferred by this deletion.
