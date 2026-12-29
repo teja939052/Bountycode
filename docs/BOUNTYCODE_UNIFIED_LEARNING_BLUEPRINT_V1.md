@@ -19,22 +19,9 @@ Use cognitive_diagnosis, misconception_intelligence, cognitive_evidence, cogniti
 ## Hybrid reliability
 Browser: eligible shell, public released lessons, formative practice/compiler, cached scoped summaries, pending low-risk practice events. CDN: immutable public content and runtime assets. Supabase Auth direct session; RLS-scoped reads and narrowly authorized low-risk writes; secret/service_role keys server only. No direct client mastery/score/payment writes. Edge: lightweight authenticated routing/cache, optional quota-bounded AI proxy, signed/idempotent payment handling via canonical server processing. FastAPI/authorized server: evidence transactions, official assessments/judge, planning/advanced diagnosis. No duplicate writers. Cached offline practice clearly marked pending sync; reconcile version conflicts and clear private cache on logout. Trusted assessments may be unavailable during outage; never pretend accepted. AI answers advisory, reviewed/cache-first, minimized context and budget limits; no arbitrary tool/code execution. Preserve backend before launch. No guaranteed zero cold starts, zero cost or 5,000 concurrent students on free tier. Provider references: https://developers.cloudflare.com/workers/platform/limits/ ; https://render.com/docs/free ; https://supabase.com/docs/guides/database/postgres/row-level-security .
 
-## Curriculum planning target (not a verified inventory)
-- Computational thinking and foundations: 160
-- C: 100
-- C++: 110
-- Python: 120
-- Java: 130
-- DSA and complexity: 400
-- Pseudocode: 130
-- SQL and DBMS: 150
-- OS and networking: 120
-- OOP, software engineering and Git: 80
-- Quantitative aptitude: 200
-- Logical reasoning: 160
-- Verbal: 100
-- Interview and OA integration: 40
-Total 2,000 lesson targets, subject to canonical audit. Existing 548 package files are not 548 certified lessons. Count lessons separately from scenes and questions. Company tracks are projections, not duplicate curriculum.
+## Curriculum planning target — superseded by Final PRD
+
+See [Final PRD, sections 1, 3 and 5](BOUNTYCODE_FINAL_PRD.md). Prior numerical allocations have been removed to avoid conflicting targets. This blueprint retains compatible technical contracts, not independent product scope or release authority.
 
 ## Release order
 - P0: Canonical inventory and contracts
