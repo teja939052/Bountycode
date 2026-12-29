@@ -1,38 +1,230 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.averages.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.averages",
   "title": "Averages",
   "estimated_minutes": 8,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "explore",
-      "intent": "discover",
-      "widget_id": "numerical_entry",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Compute the mean",
+      "objective": "Recognize the mean as an equal share of a fixed total.",
       "parameters": {
-        "values": [
-          10,
-          20,
-          30
+        "question": "Three teammates collected 6, 9 and 15 tokens. They pool the tokens and split them equally. What does each teammate receive?",
+        "options": [
+          { "id": "middle_value", "text": "9 tokens" },
+          { "id": "equal_share", "text": "10 tokens" },
+          { "id": "total", "text": "30 tokens" }
         ],
-        "mode": "average"
+        "explanation": "There are 30 tokens altogether. Sharing them among three teammates gives 10 each, with the total still 30."
       },
       "allowed_actions": [
-        "change_values",
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count the whole pool first, then count the people sharing it."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Step through an equal-share calculation for 12, 18, 20 and 22. Watch the running total, then rewind from the division to see what the divisor counts.",
+      "parameters": {
+        "variables": {
+          "first": 12,
+          "second": 18,
+          "third": 20,
+          "fourth": 22
+        },
+        "program": [
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "first"}, "right": {"kind": "variable", "name": "second"}}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "third"}}},
+          {"op": "assign", "variable": "total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "fourth"}}},
+          {"op": "assign", "variable": "count", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "literal", "value": 2}, "right": {"kind": "literal", "value": 2}}},
+          {"op": "assign", "variable": "mean", "expression": {"kind": "binary", "operator": "//", "left": {"kind": "variable", "name": "total"}, "right": {"kind": "variable", "name": "count"}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "mean"}},
+          {"op": "halt"}
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
         "reset"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "The divisor counts all four observations. This total divides evenly, so the integer trace gives the exact mean."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "predict-change",
+      "intent": "predict",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the effect of changing one observation while keeping the count fixed.",
+      "parameters": {
+        "question": "Five quiz scores have a mean of 14. One score is corrected upward by 10 points and the other scores stay the same. Predict the new mean.",
+        "options": [
+          { "id": "add_full_change", "text": "24" },
+          { "id": "unchanged", "text": "14" },
+          { "id": "share_change", "text": "16" }
+        ],
+        "explanation": "The total rises by 10 across the same five scores. The mean rises by 10 ÷ 5 = 2, from 14 to 16."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The correction changes the total by 10. How much of that change falls to each of five scores?"
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Reconstruct a missing observation from the target total.",
+      "parameters": {
+        "question": "Four deliveries averaged 18 minutes. Three took 12, 17 and 19 minutes. Work out the fourth delivery time, then choose it.",
+        "options": [
+          { "id": "missing_value", "text": "24 minutes" },
+          { "id": "target_mean", "text": "18 minutes" },
+          { "id": "known_total", "text": "48 minutes" }
+        ],
+        "explanation": "The four times must sum to 4 × 18 = 72 minutes. The three known times sum to 48, leaving 24. The check is (48 + 24) ÷ 4 = 18."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Convert the average of four deliveries into their total time before subtracting the known times."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Diagnose and repair the denominator after removing an observation.",
+      "parameters": {
+        "question": "Six lap times total 90 seconds. One 10-second lap is discarded. A teammate reports the new mean as 80 ÷ 6. Which repair is correct?",
+        "options": [
+          { "id": "keep_old_sum", "text": "90 ÷ 5 = 18 seconds" },
+          { "id": "update_both", "text": "80 ÷ 5 = 16 seconds" },
+          { "id": "keep_old_mean", "text": "90 ÷ 6 = 15 seconds" }
+        ],
+        "explanation": "The remaining five laps total 80 seconds, so their mean is 16 seconds. Removing a lap changes both the sum and the count."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Write down what remains after discarding the lap before choosing the divisor."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recover the mean of a remaining group using two totals.",
+      "parameters": {
+        "question": "A help desk logs an average of 18 tickets per day over seven days. Its first five days average 20 tickets per day. What is the average for the last two days?",
+        "options": [
+          { "id": "remaining_total", "text": "26 tickets per day" },
+          { "id": "subtract_averages", "text": "2 tickets per day" },
+          { "id": "remaining_average", "text": "13 tickets per day" }
+        ],
+        "explanation": "Seven days account for 126 tickets and the first five account for 100. The last two account for 26 tickets, or 13 per day."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Convert both averages to totals. Subtract the first five days, then share what remains across two days."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall the relationship between the mean, count and total.",
+      "parameters": {
+        "question": "Without replaying the trace, choose the expression that gives the total for n readings with mean m.",
+        "options": [
+          { "id": "mean_times_count", "text": "m × n" },
+          { "id": "mean_over_count", "text": "m ÷ n" },
+          { "id": "mean_plus_count", "text": "m + n" }
+        ],
+        "explanation": "If each of the n readings were replaced with the equal share m, their total would still be n × m."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Imagine all n readings have the same value m."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",

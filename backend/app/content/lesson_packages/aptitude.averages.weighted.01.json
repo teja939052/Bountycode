@@ -1,61 +1,230 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.averages.weighted.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.quantitative",
   "title": "Weighted Averages",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
     {
-      "id": "discover",
-      "intent": "discover",
-      "widget_id": "math_slider",
+      "id": "feel",
+      "intent": "feel",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Understand weighted averages",
+      "objective": "Recognize why the larger group pulls a combined mean closer to its own mean.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 100,
-        "percentage": 10
+        "question": "Two trainees average 90 marks and eight trainees average 60 marks. Where should the combined mean for all ten trainees lie?",
+        "options": [
+          { "id": "halfway", "text": "Exactly halfway between 60 and 90" },
+          { "id": "closer_to_sixty", "text": "Between 60 and 90, closer to 60" },
+          { "id": "closer_to_ninety", "text": "Between 60 and 90, closer to 90" }
+        ],
+        "explanation": "Eight of the ten marks contribute at an average of 60, so the pooled mean is pulled toward 60. The total is 660 marks, giving 66 per trainee."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Each trainee contributes one mark. Compare the number of marks behind each group average."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "execution_stepper",
+      "simulation_engine_id": "programming_state_v1",
+      "scored": false,
+      "objective": "Combine two readings that average 12 with four readings that average 21. Step through the two group totals, the pooled count and the final division.",
+      "parameters": {
+        "variables": {
+          "small_count": 2,
+          "small_mean": 12,
+          "large_count": 4,
+          "large_mean": 21
+        },
+        "program": [
+          {"op": "assign", "variable": "small_total", "expression": {"kind": "binary", "operator": "*", "left": {"kind": "variable", "name": "small_count"}, "right": {"kind": "variable", "name": "small_mean"}}},
+          {"op": "assign", "variable": "large_total", "expression": {"kind": "binary", "operator": "*", "left": {"kind": "variable", "name": "large_count"}, "right": {"kind": "variable", "name": "large_mean"}}},
+          {"op": "assign", "variable": "pooled_total", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "small_total"}, "right": {"kind": "variable", "name": "large_total"}}},
+          {"op": "assign", "variable": "pooled_count", "expression": {"kind": "binary", "operator": "+", "left": {"kind": "variable", "name": "small_count"}, "right": {"kind": "variable", "name": "large_count"}}},
+          {"op": "assign", "variable": "mean", "expression": {"kind": "binary", "operator": "//", "left": {"kind": "variable", "name": "pooled_total"}, "right": {"kind": "variable", "name": "pooled_count"}}},
+          {"op": "print", "expression": {"kind": "variable", "name": "mean"}},
+          {"op": "halt"}
+        ]
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Each group total is its mean times its own count. The pooled total divides evenly by the pooled count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "trace_halted",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "predict",
       "intent": "predict",
-      "widget_id": "math_slider",
+      "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Predict outcome of weighted averages",
+      "objective": "Predict how changing the group sizes moves the pooled mean.",
       "parameters": {
-        "problem_type": "percentage",
-        "base_value": 200,
-        "percentage": 15
+        "question": "One group has a mean of 40 and the other has a mean of 70. They start with equal counts. The second group doubles its count and retains its mean. What happens to the pooled mean?",
+        "options": [
+          { "id": "toward_seventy", "text": "It rises from 55 to 60" },
+          { "id": "same_midpoint", "text": "It stays at 55" },
+          { "id": "toward_forty", "text": "It falls from 55 to 50" }
+        ],
+        "explanation": "The relative counts move from 1:1 to 1:2, so the new mean is (40 + 2 × 70) ÷ 3 = 60."
       },
       "allowed_actions": [
-        "apply",
-        "reset",
-        "undo"
+        "select_option",
+        "continue"
       ],
       "assessment_ref": null,
       "hints": [
-        "Follow the simulation step by step to understand the concept."
+        "Use one unit of weight for the first group and two for the second."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
-      "personalization_metadata": {}
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "build",
+      "intent": "construct",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build the pooled mean of groups with unequal sizes.",
+      "parameters": {
+        "question": "Three machines in one batch average 14 units per machine. Five machines in a second batch average 22. Compute the average per machine across both batches, then select it.",
+        "options": [
+          { "id": "equal_group_mean", "text": "18 units" },
+          { "id": "reversed_counts", "text": "17 units" },
+          { "id": "pooled_mean", "text": "19 units" }
+        ],
+        "explanation": "The batches produce 3 × 14 = 42 and 5 × 22 = 110 units. The combined 152 units across eight machines give 19 units per machine."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Multiply each mean by its matching count. Add the two totals and divide by the number of machines."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "break",
+      "intent": "debug",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find when the equal-weight shortcut fails and repair the calculation.",
+      "parameters": {
+        "question": "Four trainees average 70 points and twelve average 90. A teammate averages the two group means and gets 80. Which setup repairs the calculation?",
+        "options": [
+          { "id": "divide_by_group_count", "text": "(4 × 70 + 12 × 90) ÷ 2" },
+          { "id": "pool_totals_and_counts", "text": "(4 × 70 + 12 × 90) ÷ 16" },
+          { "id": "swap_weights", "text": "(12 × 70 + 4 × 90) ÷ 16" }
+        ],
+        "explanation": "The two means get different weights because they summarize different numbers of trainees. The 1,360 points across 16 trainees give 85, closer to 90."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Match each total to its own group count and divide by the number of trainees."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recover a missing unit price from a combined weighted mean.",
+      "parameters": {
+        "question": "A shop buys 10 kg of rice at ₹40 per kg and 15 kg at another price. The average purchase cost across all 25 kg is ₹46 per kg. What did the second batch cost per kg?",
+        "options": [
+          { "id": "equal_batch_assumption", "text": "₹52 per kg" },
+          { "id": "subtract_then_divide", "text": "₹50 per kg" },
+          { "id": "combined_price", "text": "₹46 per kg" }
+        ],
+        "explanation": "The total cost was 25 × ₹46 = ₹1,150. The first batch cost ₹400, leaving ₹750 for the second batch. ₹750 ÷ 15 = ₹50 per kg."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the combined price per kg to recover the whole bill. Subtract the first batch cost before dividing by 15."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall when two group means can receive equal weight.",
+      "parameters": {
+        "question": "Two groups have different means. When will the simple average of those means equal their combined mean?",
+        "options": [
+          { "id": "any_positive_counts", "text": "Whenever both groups have at least one observation" },
+          { "id": "even_pooled_count", "text": "Whenever the pooled count is even" },
+          { "id": "equal_counts", "text": "When both groups have the same count" }
+        ],
+        "explanation": "Equal counts give the two distinct means equal weight. Unequal counts pull the pooled mean closer to the larger group's mean."
+      },
+      "allowed_actions": [
+        "select_option",
+        "continue"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Ask when each group represents exactly half the observations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "formative_only": true
+      }
     },
     {
       "id": "assess",
