@@ -29,6 +29,7 @@ class CatalogRecord:
     repair_urgency: float=0.
     novelty: float=1.
     dependency_importance: float=.5
+    curriculum_priority: float=0.
 
 
 def build_candidates(records, mastery_levels, *, minimum_prerequisite_level=3):
@@ -38,7 +39,7 @@ def build_candidates(records, mastery_levels, *, minimum_prerequisite_level=3):
     """
     if type(minimum_prerequisite_level) is not int or not 1<=minimum_prerequisite_level<=5: raise ValueError('invalid prerequisite threshold')
     if any(type(v) is not int or not 0<=v<=5 for v in mastery_levels.values()): raise ValueError('invalid mastery level')
-    return [Candidate(action_id=r.action_id,skill_id=r.skill_id,domain=r.domain,kind=r.kind,content_id=r.content_id,content_version=r.version,estimated_minutes=r.minutes,trust_status=r.trust,serving_status=r.publication,prerequisites_met=all(mastery_levels.get(s,0)>=minimum_prerequisite_level for s in r.prerequisites),available=r.available,quality=r.quality,difficulty_fit=r.difficulty_fit,novelty=r.novelty,dependency_importance=r.dependency_importance,retention_urgency=r.retention_urgency,repair_urgency=r.repair_urgency,language=r.language,obligation_id=r.obligation_id) for r in records]
+    return [Candidate(action_id=r.action_id,skill_id=r.skill_id,domain=r.domain,kind=r.kind,content_id=r.content_id,content_version=r.version,estimated_minutes=r.minutes,trust_status=r.trust,serving_status=r.publication,prerequisites_met=all(mastery_levels.get(s,0)>=minimum_prerequisite_level for s in r.prerequisites),available=r.available,quality=r.quality,difficulty_fit=r.difficulty_fit,novelty=r.novelty,dependency_importance=r.dependency_importance,retention_urgency=r.retention_urgency,repair_urgency=r.repair_urgency,language=r.language,obligation_id=r.obligation_id,curriculum_priority=r.curriculum_priority) for r in records]
 
 
 def plan_from_snapshot(*, day,budget_minutes,language,signals,targets,existing,records,mastery_levels,score_action,taught_skills=(),practiced_skills=(),completed_content=(),general_deadline=None,shadow_result=None,parallel_curriculum=False,additional_languages=()):

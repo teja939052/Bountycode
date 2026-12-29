@@ -321,6 +321,9 @@ async def get_study_horizon(user=Depends(get_current_user)):
         weekly=prefs.get("weekday_minutes", [30,30,30,30,30,0,0]),
         language=language, required=required, records=snapshot["records"],
         completed=history["completed_content"], mastery_levels=levels, additional_languages=additional_languages)
+    from app.services.curriculum_sequence import BASIS, VERSION, sequence_for_inventory
+    sequence = snapshot.get("curriculum_sequence") or sequence_for_inventory(snapshot.get("reference_inventory", {}))
+    horizon["curriculum"] = {"version": VERSION, "basis": BASIS}
     horizon["tracker"] = curriculum_tracker(
         language=language, required=required, records=snapshot["records"],
         completed=history["completed_content"], mastery_levels=levels,
@@ -328,7 +331,7 @@ async def get_study_horizon(user=Depends(get_current_user)):
         practiced=history["practiced_skills"], prerequisites=SKILL_PREREQUISITES,
         due_skills={s for s, due in snapshot.get("due_by_skill", {}).items()
                     if retention_priority(due, today) > 0},
-        repair_skills=snapshot.get("repair_skills", set()), additional_languages=additional_languages)
+        repair_skills=snapshot.get("repair_skills", set()), additional_languages=additional_languages, curriculum=sequence)
     horizon["as_of"] = today.isoformat()
     horizon["pathway"] = {"goal": prefs.get("preparation_goal", "placements"), "languages": [language, *additional_languages], "weekly_minutes": sum(prefs.get("weekday_minutes", [30,30,30,30,30,0,0])), "target_count": len(prefs.get("targets") or [])}
     return horizon

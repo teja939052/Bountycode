@@ -23,12 +23,17 @@ async def browse_questions(
     pattern: Optional[str] = Query(None),
     skill_id: Optional[str] = Query(None),
     domain: Optional[Literal["aptitude", "reasoning", "verbal"]] = None,
+    order: Literal["catalog", "curriculum"] = "catalog",
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
 ):
     query = {k: v for k, v in {"topic": topic, "difficulty": difficulty,
                               "company": company, "type": type, "format": format, "pattern": pattern, "skill_id": skill_id, "domain": domain}.items() if v is not None}
     questions = await question_store.find(query)
+    if order == "curriculum":
+        from app.services.curriculum_sequence import load_curriculum_sequence
+        sequence = await load_curriculum_sequence()
+        questions = sorted(questions, key=lambda q: (sequence.get(q.get("skill_id"), {}).get("rank", 999999), q["id"]))
     total = len(questions)
     return {"questions": questions[(page-1)*limit:page*limit], "total": total,
             "page": page, "pages": (total+limit-1)//limit}
@@ -123,7 +128,8 @@ async def get_question_filters(user=Depends(get_current_user), domain: Optional[
 @router.get("/subject/{domain}")
 async def get_subject_catalog(domain: Literal["aptitude", "reasoning", "verbal"], user=Depends(get_current_user)):
     from app.services.subject_catalog import summarize_subject
-    return summarize_subject(domain, await question_store.find({"domain": domain, "format": "single"}))
+    from app.services.curriculum_sequence import load_curriculum_sequence
+    return summarize_subject(domain, await question_store.find({"domain": domain, "format": "single"}), await load_curriculum_sequence())
 
 
 @router.get("/{question_id}")

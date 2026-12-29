@@ -83,12 +83,13 @@ class Candidate:
     language: str | None = None
     # Actual server-owned due review / repair / retest identity, not a label.
     obligation_id: str | None = None
+    curriculum_priority: float = 0.0
 
     def __post_init__(self):
         if not all((self.action_id, self.skill_id, self.domain, self.content_id, self.content_version)) or self.kind not in KINDS:
             raise ValueError("candidate requires a concrete versioned activity and valid kind")
         minutes(self.estimated_minutes, "estimated_minutes")
-        for key in ("quality", "difficulty_fit", "novelty", "dependency_importance", "retention_urgency", "repair_urgency"):
+        for key in ("quality", "difficulty_fit", "novelty", "dependency_importance", "retention_urgency", "repair_urgency", "curriculum_priority"):
             unit(getattr(self, key), key)
         if type(self.prerequisites_met) is not bool or type(self.available) is not bool:
             raise ValueError("eligibility flags must be bool")
@@ -286,6 +287,9 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
             excluded[c.action_id] = f"scorer_rejected:{exc}"
             continue
         base = result["score"]
+        if c.kind in {"lesson", "practice"} and c.curriculum_priority:
+            base *= 1 + 0.18 * c.curriculum_priority
+            reasons = (*reasons, "Canonical curriculum sequence preference.")
         if isinstance(base, bool) or not isinstance(base, (int, float)) or not isfinite(base) or base < 0:
             raise ValueError("canonical scorer returned invalid score")
         # Deadline/obligation urgency is explicit policy, not an AI prediction.

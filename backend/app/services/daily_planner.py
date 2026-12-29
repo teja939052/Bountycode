@@ -202,7 +202,7 @@ def reference_history_tasks(rows, inventory, day):
     return reviewed, completed
 
 
-def reference_fallback(inventory, reviewed, *, scope, language, companies, excluded, remaining):
+def reference_fallback(inventory, reviewed, *, scope, language, companies, excluded, remaining, curriculum=None):
     """Separate non-graded reference activity; no release or prerequisite override."""
     from app.services.curated_revision import answer, revision_version
     if remaining < REFERENCE_MINUTES:
@@ -219,7 +219,8 @@ def reference_fallback(inventory, reviewed, *, scope, language, companies, exclu
         if item["difficulty"] not in {"easy", "beginner", "basic"} or len(item["id"]) > 220 or "/" in item["id"]:
             continue
         pool.append(item)
-    pool.sort(key=lambda item: (not bool(set(item["companies"]) & companies),
+    pool.sort(key=lambda item: ((curriculum or {}).get(item["canonical_skill"], {}).get("rank", 999999),
+                               not bool(set(item["companies"]) & companies),
                                item["domain"], item["topic"], item["id"]))
     selected, domains, used = [], set(), set()
     limit = min(MAX_DAILY_TASKS, remaining // REFERENCE_MINUTES)
@@ -315,6 +316,8 @@ class DailyPlanner:
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
         from app.services.study_horizon import scope_skills
         scope = scope_skills(preferences) if general_deadline is not None or preferences.get("preparation_goal") else None
+        from app.services.curriculum_sequence import sequence_for_inventory
+        curriculum = snapshot.get("curriculum_sequence") or sequence_for_inventory(reference_inventory)
         records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
                    and (scope is None or r.skill_id in scope)]
         # Repairs are live obligations, not speculative future curriculum.
@@ -334,6 +337,8 @@ class DailyPlanner:
             if r.kind == "assessment":
                 due, repair = check_priority(r.skill_id, snapshot.get("due_by_skill", {}), snapshot.get("repair_skills", set()), target_date)
                 r = replace(r, retention_urgency=max(due,r.retention_urgency), repair_urgency=repair)
+            if scope is not None and r.kind in {"lesson", "practice"}:
+                r = replace(r, curriculum_priority=curriculum.get(r.skill_id, {}).get("priority", 0.))
             prioritized.append(r)
         records = prioritized
 
@@ -397,7 +402,7 @@ class DailyPlanner:
         if next_action is None:
             fallback = reference_fallback(reference_inventory, reviewed, scope=scope,
                 language=language, companies={item["company_id"] for item in selected},
-                excluded=forecast_excluded,
+                excluded=forecast_excluded, curriculum=curriculum if scope is not None else None,
                 remaining=max(0, budget-reference_minutes-schedule.accounted_minutes-schedule.scheduled_minutes))
             if fallback:
                 tasks.extend(fallback)
@@ -491,7 +496,8 @@ class DailyPlanner:
             logger.exception("Authorized reference inventory unavailable")
             reference_inventory = {}
         logger.info("planner.snapshot duration_ms=%.2f records=%d reference_records=%d", (time.perf_counter()-started)*1000, len(records), len(reference_inventory))
-        return {"reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
+        from app.services.curriculum_sequence import sequence_for_inventory
+        return {"curriculum_sequence": sequence_for_inventory(reference_inventory), "reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────
 

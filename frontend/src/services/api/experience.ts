@@ -30,7 +30,7 @@ async function profile(): Promise<StudyProfile> {
 }
 type ReleasedQuestion = { id: string; title: string; skill_id: string; type: string; format?: string; difficulty: string; estimated_minutes: number; companies: string[] };
 async function releasedActivities(company?: string): Promise<ActivityCard[]> {
-  const query = new URLSearchParams({ limit: "100" });
+  const query = new URLSearchParams({ limit: "100", order: "curriculum" });
   if (company) query.set("company", company);
   const first = await request<{ questions: ReleasedQuestion[]; pages: number; total: number }>("/api/v1/questions/browse?" + query, fresh);
   // Bound the initial workspace payload. The catalog route supports pagination.
@@ -38,16 +38,17 @@ async function releasedActivities(company?: string): Promise<ActivityCard[]> {
     kind: q.type, minutes: q.estimated_minutes, difficulty: q.difficulty, launchable: q.format === "single",
     reason: q.format === "single" ? "Released question · server-owned formative practice" : "This question format requires a separate grading integration." }));
 }
-type ReleasedLesson = {id:string;title?:string;domain?:string;skill_id?:string;difficulty?:string;duration_min?:number;est_minutes?:number;language?:string|null};
+import {curriculumStageLabels,type CurriculumSequence} from '@/components/learning/experience/curriculumSequence';
+type ReleasedLesson = {released?:boolean;curriculum?:CurriculumSequence;id:string;title?:string;domain?:string;skill_id?:string;difficulty?:string;duration_min?:number;est_minutes?:number;language?:string|null};
 async function releasedLessons():Promise<ActivityCard[]> {
   const [catalog, preferences] = await Promise.all([
-    request<{lessons:ReleasedLesson[]}>("/api/v1/lessons",fresh), profile()
+    request<{lessons:ReleasedLesson[]}>("/api/v1/lessons/journey?preparation_scope=true",fresh), profile()
   ]);
-  return catalog.lessons.filter(l=>!l.language || [preferences.language,...(preferences.additional_languages??[])].includes(l.language)).map(l=>({
+  return catalog.lessons.filter(l=>l.released===true && (!l.language || [preferences.language,...(preferences.additional_languages??[])].includes(l.language))).map(l=>({
     id:l.id,title:l.title||l.id,domain:l.skill_id?.split(".")[0]||l.domain||"foundations",
     kind:"Interactive lesson",minutes:l.duration_min??l.est_minutes??0,difficulty:l.difficulty||"mixed",
     launchable:true,destination:"/lessons/"+encodeURIComponent(l.id),
-    reason:"Released formative teaching · independent checks establish mastery separately."
+    reason:(l.curriculum?curriculumStageLabels[l.curriculum.stage]+" · ":"")+"Released formative teaching · independent checks establish mastery separately."
   }));
 }
 function unavailable(feature: string): never {

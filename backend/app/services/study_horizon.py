@@ -144,7 +144,7 @@ def scope_skills(preferences):
 
 
 def curriculum_tracker(*, language, required, records, completed, mastery_levels,
-                       skills, taught, practiced, prerequisites, due_skills, repair_skills, additional_languages=()):
+                       skills, taught, practiced, prerequisites, due_skills, repair_skills, additional_languages=(), curriculum=None):
     """Project the same scoped evidence and versioned inventory as the horizon.
 
     Status describes evidence; release availability and obligations are orthogonal.
@@ -158,7 +158,7 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
                 and record.publication == "PUBLISHED"):
             inventory[record.skill_id][(record.kind, record.content_id, record.version)] = record
     groups = defaultdict(list)
-    for skill in sorted(required):
+    for skill in sorted(required, key=lambda s: ((curriculum or {}).get(s, {}).get("rank", 999999), s)):
         row = evidence.get(skill, {})
         count = int(row.get("distinct_questions", 0))
         level = mastery_levels.get(skill, 0)
@@ -183,6 +183,7 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
             "prerequisites": sorted(set(prerequisites.get(skill, {}).get("prerequisites", []))),
             "unmet_prerequisites": blockers,
             "review_due": skill in due_skills, "repair_open": skill in repair_skills,
+            **({"curriculum": curriculum[skill]} if curriculum and skill in curriculum else {}),
         })
     def summarize(rows):
         return {"required": len(rows), **{s: sum(r["status"] == s for r in rows)

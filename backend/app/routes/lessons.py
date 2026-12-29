@@ -55,7 +55,7 @@ async def list_all_lessons(track: Optional[str] = None, user=Depends(get_current
 
 
 @router.get("/journey")
-async def released_journey(user=Depends(get_current_user), session=Depends(get_session)):
+async def released_journey(user=Depends(get_current_user), session=Depends(get_session), preparation_scope: bool = False):
     """Released lessons with the learner's current-version formative passes.
 
     One owned session query, no answer keys, no client-generated completion.
@@ -80,6 +80,14 @@ async def released_journey(user=Depends(get_current_user), session=Depends(get_s
         if row.lesson_id.startswith(PREFIX)
         and (row.step_results or {}).get("formative_pass") is True
     }
+    scope, curriculum = None, None
+    if preparation_scope:
+        from app.models.identity import User
+        from app.services.study_horizon import scope_skills
+        from app.services.curriculum_sequence import load_curriculum_sequence
+        account = await session.get(User, UUID(str(user["id"])))
+        scope = scope_skills(((account.onboarding or {}).get("preparation_preferences_v1") or {}) if account else {})
+        curriculum = await load_curriculum_sequence()
     lessons = []
     seen = set()
     for raw in await list_lessons():
@@ -88,10 +96,15 @@ async def released_journey(user=Depends(get_current_user), session=Depends(get_s
             continue
         authored = get_lesson_dict(item["id"])
         skill = lesson_skill_id(authored)
+        if scope is not None and skill not in scope:
+            continue
         version = str(authored.get("content_version", authored.get("version")))
         lessons.append({**item, "skill_id": skill,
-                        "formative_passed": (item["id"], version, skill) in passed})
+                        "formative_passed": (item["id"], version, skill) in passed,
+                        **({"curriculum": curriculum[skill]} if curriculum and skill in curriculum else {})})
         seen.add(item["id"])
+    if curriculum is not None:
+        lessons.sort(key=lambda l: (curriculum.get(l["skill_id"], {}).get("rank", 999999), l["id"]))
     return {"lessons": lessons}
 
 
