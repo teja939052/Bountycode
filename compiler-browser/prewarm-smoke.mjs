@@ -23,7 +23,7 @@ const cases = {
   ],
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:process.env.BOUNTYFORGE_EXECUTABLE_PATH});
 try {
   for (const [language, [source, displayName]] of Object.entries(cases)) {
     const page = await browser.newPage({
@@ -38,25 +38,32 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.name));
     page.on("request", request => {
-      if (/\/api\//.test(new URL(request.url()).pathname)) errors.push("unexpected-api");
+      const path = new URL(request.url()).pathname;
+      if (/\/api\/.*(compiler|execute|submission)/.test(path)) errors.push("unexpected-api");
+      if (path.startsWith("/bountyforge/quick/")) errors.push("unexpected-quick-runtime");
     });
     const navigationStart = Date.now();
     await page.goto(app + "/compiler/" + language + "/", {
       waitUntil: "domcontentloaded",
       timeout: 60000,
     });
+    assert.equal(await page.getByRole("checkbox",{name:"Always use full compiler"}).count(),0);
+    const light = page.getByRole("button",{name:"Light editor",exact:true});
+    if (await light.isVisible()) await light.click();
     await page.getByLabel("Source code", { exact: true }).fill(source);
     await page.locator("#compiler-stdin").fill("10");
-    await page.locator(".sr-only").filter({
-      hasText: new RegExp(displayName + " runtime ready"),
-    }).first().waitFor({ timeout: 240000 });
-    const readyMs = Date.now() - navigationStart;
+    // Python preparation acknowledges an empty interpreter prime, not
+    // completed startup. For Python, the first run includes any remaining
+    // preparation. For the native/JVM compiler, wait for real readiness.
+    if(language !== "python") await page.getByText("Ready to run.",{exact:true}).waitFor({timeout:245000});
+    const beforeRunMs = Date.now() - navigationStart;
     const runStart = Date.now();
     await page.getByRole("button", { name: "Run code", exact: true }).click();
-    await page.getByText("Last run · Full compiler", { exact: true }).waitFor({ timeout: 120000 });
+    await page.getByRole("button", { name: "Run code", exact: true }).waitFor({timeout:245000});
+    await page.getByLabel("Run response time").waitFor({timeout:245000});
     const output = (await page.locator("pre[aria-live='polite']").innerText()).trim();
     const fullRunMs = Date.now() - runStart;
-    console.log(JSON.stringify({ language, readyMs, fullRunMs, output, errors }));
+    console.log(JSON.stringify({ language, beforeRunMs, fullRunMs, responseTime:await page.getByLabel("Run response time").innerText(), output, errors }));
     assert.equal(output, "55");
     assert.deepEqual(errors, []);
     await page.close();

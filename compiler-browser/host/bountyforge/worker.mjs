@@ -9,7 +9,7 @@ let chunkRuntimePromise;
 let runtimeCachePromise;
 let runtimeProgress;
 let pyodidePromise;
-let pythonRuns = 0;
+let pythonConsumed = false;
 let browserCcPromise;
 let wasiPromise;
 const preparedNative = new Set();
@@ -288,6 +288,7 @@ async function readNativeChunk(url, size, signal) {
 }
 self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
   if (type === "prefetch" && language === "python") {
+    if (pythonConsumed) { send({type:"prefetch-failed",language,error:"Python worker already consumed"}); return; }
     try { await initializePython(); send({type:"prefetch-ready", language}); }
     catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
     return;
@@ -306,6 +307,10 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
     return;
   }
   if (active) return;
+  if (language === "python") {
+    if (pythonConsumed) { send({type:"unavailable"}); return; }
+    pythonConsumed = true;
+  }
   active = true;
   const start = performance.now();
   const profile = {language, phases:{}};
@@ -334,7 +339,7 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       const primed = Boolean(pyodidePromise);
       const py = await initializePython();
       profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
-      const reused = primed || pythonRuns > 0;
+      const reused = primed;
       send({type:"runtime-metrics", language, primed, reused, initializationCount:reused ? 0 : 1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
@@ -354,8 +359,8 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       if (trace === true) enablePythonTrace(py);
       try {
         // Compile explicitly, then execute in a fresh Python globals mapping.
-        // The Pyodide instance is retained, but student names are not stored
-        // in py.globals. A timeout or worker fault still destroys the worker.
+        // Only this request can consume the Python worker. The frame
+        // terminates it on every terminal outcome, including failures.
         py.globals.set("__bf_source", code);
         const compiled = py.runPython("compile(__bf_source, '<student>', 'exec')");
         py.globals.set("__bf_compiled", compiled);
@@ -364,7 +369,6 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
           compiled.destroy();
           try { py.globals.delete("__bf_compiled"); py.globals.delete("__bf_source"); } catch { /* best effort */ }
         }
-        pythonRuns += 1;
         append("stdout",out.decode()); append("stderr",err.decode());
         result(0, undefined, trace === true ? readPythonTrace(py, start, stdout) : null);
       } catch(error) {

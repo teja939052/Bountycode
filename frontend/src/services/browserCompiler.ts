@@ -74,6 +74,11 @@ type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discar
 type FrameWaiter = { background: boolean; grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
+let legacyPythonPreparation: AbortController | undefined;
+function cancelLegacyPythonPreparation() {
+  legacyPythonPreparation?.abort();
+  legacyPythonPreparation = undefined;
+}
 const preconnectedOrigins = new Set<string>();
 function preconnectCompiler(origin: string) {
   if (preconnectedOrigins.has(origin) || typeof document === "undefined") return;
@@ -121,6 +126,7 @@ function evictIdleFrames(except?: string) {
 function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal, background = true): Promise<FrameLease> {
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const key = compilerPoolKey(origin, language);
+  if (language !== "python") cancelLegacyPythonPreparation();
   evictIdleFrames(reusable ? key : undefined);
   if (!reusable) {
     const frame = newFrame(origin, language);
@@ -260,6 +266,25 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     signal?.addEventListener("abort", cancel, {once: true});
     void current.promise.then(() => finish(), finish);
     if (signal?.aborted) cancel();
+  });
+}
+// The deployed legacy bridge advertises a persistent interpreter. Never
+// reuse a consumed interpreter; instead prime a fresh isolated frame after a
+// normal result on capable devices. This is source-free and never delays
+// delivery of stdout. A queued explicit Run takes priority.
+function replenishLegacyPython(origin: string) {
+  if (!canBackgroundCompile() || legacyPythonPreparation) return;
+  const entry = framePool.get(compilerPoolKey(origin, "python"));
+  if (entry?.busy || entry?.waiters.length) return;
+  const controller = new AbortController();
+  legacyPythonPreparation = controller;
+  const onHidden = () => {
+    if (document.visibilityState === "hidden") controller.abort();
+  };
+  document.addEventListener("visibilitychange", onHidden);
+  void prepareBrowserRuntime("python", controller.signal).catch(() => {}).finally(() => {
+    document.removeEventListener("visibilitychange", onHidden);
+    if (legacyPythonPreparation === controller) legacyPythonPreparation = undefined;
   });
 }
 function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, signal: AbortSignal, onProgress: (progress: RuntimeProgress) => void, force = false): Promise<void> {
@@ -449,6 +474,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let executionPhaseStarted = false;
     let ccSplitWorkers = false;
     let singleUsePython = false;
+    let legacyPythonPrime = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (helloRetry !== undefined) clearInterval(helloRetry);
@@ -462,7 +488,10 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (settled) return;
       settled = true;
       cleanup(Boolean(error) || result?.exit_code === 124);
-      if (error) reject(error); else resolve(result!);
+      if (error) reject(error); else {
+        resolve(result!);
+        if (legacyPythonPrime && !trace && result?.exit_code !== 124 && !signal?.aborted) replenishLegacyPython(origin);
+      }
     };
     const cancel = () => finish(new Error("Run cancelled."));
     const receive = (event: MessageEvent) => {
@@ -473,6 +502,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         sent = true;
         ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
         singleUsePython = language === "python" && message.pythonSingleUse === true;
+        legacyPythonPrime = language === "python" && !singleUsePython && message.pythonPersistent === true && message.pythonPrime === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);

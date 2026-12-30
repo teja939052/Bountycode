@@ -34,7 +34,10 @@ try {
     page.on('request', request => {
       const url = new URL(request.url());
       if (url.origin === app && url.pathname === entry) entrySeen = true;
-      if (url.origin === runtime) assets++;
+      if (url.origin === runtime) {
+        assets++;
+        if (url.pathname.startsWith("/bountyforge/quick/")) violations.push("quick-runtime-request");
+      }
       if (url.hostname.endsWith('.bountyforge-runtime.pages.dev') && url.origin !== runtime ||
           /\/api\/.*(compiler|execute|submission)/.test(url.pathname)) violations.push(url.pathname);
     });
@@ -52,16 +55,15 @@ try {
       const signals = await page.evaluate(() => ({network:navigator.connection?.effectiveType,
         saveData:navigator.connection?.saveData, memory:navigator.deviceMemory,
         cores:navigator.hardwareConcurrency, visibility:document.visibilityState}));
+      assert.equal(await page.getByRole('checkbox',{name:'Always use full compiler'}).count(),0,"Quick-mode selector must not exist");
       const status = page.getByRole('status');
       console.log({lang,signals,status:await status.allTextContents()});
       if (lang !== 'python' && process.env.BOUNTYFORGE_IMMEDIATE_RUN !== 'true') {
         try {
-          const outcome = status.filter({hasText:lang === 'java'
-            ? /Java runtime ready|deferred|failed/i : /draft ready|deferred|failed/i}).first();
+          const outcome = status.filter({hasText:/Ready to run|Preparation interrupted/i}).first();
           await outcome.waitFor({timeout:245000});
           const message = await outcome.innerText();
-          assert.doesNotMatch(message,/failed/i);
-          if (/deferred/i.test(message)) console.log({lang,preparation:"deferred",message});
+          assert.doesNotMatch(message,/interrupted|failed/i);
         } catch (error) {
           console.error({lang,assets,violations,status:await status.allTextContents(),events:await page.evaluate(()=>window.runtimeEvidence.slice(-8))});
           throw error;
@@ -84,7 +86,9 @@ try {
         const bodies = await Promise.all(transfers.slice(from));
         timings.push(runMs);
         const profile = await page.evaluate(()=>window.runtimeEvidence.filter(x=>x.phases).at(-1)?.phases);
-        console.log(JSON.stringify({lang,input,beforeRunMs,runMs,result,assets,bodies,violations,profile}));
+        const responseTime = await page.getByLabel("Run response time").innerText();
+        assert.match(responseTime,/^\d+ ms$/);
+        console.log(JSON.stringify({lang,input,beforeRunMs,runMs,responseTime,result,assets,bodies,violations,profile}));
       }
       const warm = timings.slice(1).sort((a,b)=>a-b);
       const percentile = p => warm[Math.ceil(p*warm.length)-1];

@@ -236,6 +236,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       : "",
   );
   const [output, setOutput] = useState("");
+  const [lastRunMs, setLastRunMs] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
@@ -533,6 +534,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     );
     setPreparing(false);
     setRunning(true);
+    setLastRunMs(null);
     setOutput("");
     setError("");
     setProgress(null);
@@ -631,6 +633,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       }
       if (controller.signal.aborted || executionId !== executionRef.current)
         return;
+      const elapsedMs = Math.round(performance.now() - runStarted);
+      setLastRunMs(elapsedMs);
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0)
         setError(
@@ -642,7 +646,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         .recordTelemetry({
           language,
           engine: result.engine === "server" ? "server" : "full",
-          duration_ms: performance.now() - runStarted,
+          duration_ms: elapsedMs,
           lesson_path: location.pathname,
           success: result.success,
           quick_candidate: false,
@@ -683,6 +687,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     runtimePrepareRef.current?.abort();
     runtimePrepareRef.current = null;
     setRunning(false);
+    setLastRunMs(null);
     setPreparing(false);
     setPrepareMessage("");
     setProgress(null);
@@ -750,7 +755,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           : ""}
         {runtimeProfile
           ? `; profile ${Object.entries(runtimeProfile.phases)
-              .map(([name, ms]) => `${name} ${ms}ms`)
+              .map(([name, value]) => `${name} ${value}${name.endsWith("Ms") ? "ms" : name.endsWith("Bytes") ? " bytes" : ""}`)
               .join(", ")}`
           : ""}
       </div>
@@ -1046,6 +1051,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               </div>
               <div className="flex items-center justify-between border-b border-[#e3ece5] p-4">
                 <span className="text-sm font-bold">Output</span>
+                {!running && lastRunMs !== null && <span className="text-xs font-semibold tabular-nums text-[#526158]" aria-label="Run response time">{lastRunMs} ms</span>}
                 {progress && (
                   <span className="text-xs font-semibold text-[#1f7a5c]">
                     Loading{" "}

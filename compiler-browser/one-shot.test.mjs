@@ -30,18 +30,23 @@ function pythonFrame() {
   const done = worker => worker.onmessage({data:{type:"result",result:{success:true}}});
   return {workers,outputs,send,run,done,document,listeners,timers};
 }
-test("Python worker stays hot between isolated runs and is destroyed on disposal", () => {
+test("Python uses a distinct worker for each run and only primes unused workers", () => {
   const {workers,outputs,send,run,done}=pythonFrame();
   run("one",true);
   done(workers[0]);
-  assert.equal(workers[0].dead,undefined);
-  assert.equal(workers.length,2); // worker 1 is the optional spare
+  assert.equal(workers[0].dead,true);
+  assert.equal(workers.length,2);
+  assert.deepEqual(JSON.parse(JSON.stringify(workers[1].messages)),[{type:"prefetch",language:"python"}]);
   run("two",false);
   assert.equal(workers.length,2);
-  done(workers[0]);
-  assert.equal(workers[0].dead,undefined);
+  assert.equal(workers[1].messages[1].code,"print(1)");
+  done(workers[1]);
+  assert.equal(workers[1].dead,true);
   run("three",true);
-  done(workers[0]);
+  assert.equal(workers.length,3);
+  done(workers[2]);
+  assert.equal(workers[2].dead,true);
+  assert.equal(workers.length,4);
   send({type:"dispose"});
   assert.ok(workers.every(worker=>worker.dead));
   assert.deepEqual(outputs.filter(m=>m.type==="result").map(m=>m.id),["one","two","three"]);
@@ -49,7 +54,7 @@ test("Python worker stays hot between isolated runs and is destroyed on disposal
 test("Python preparation accepts only the allowed parent and never forwards source or input",()=>{
   const {workers,send,outputs,run}=pythonFrame();
   send({type:"hello"});
-  assert.ok(outputs[0].pythonPrime && outputs[0].pythonSingleUse === false && outputs[0].pythonPersistent);
+  assert.ok(outputs[0].pythonPrime && outputs[0].pythonSingleUse === true && outputs[0].pythonPersistent === false);
   const prime={type:"prime-python",id:"warm",language:"python",code:"unexpected",stdin:"private"};
   send(prime,{origin:"https://other.example"});
   send(prime,{source:{}});
@@ -65,11 +70,11 @@ test("Python preparation accepts only the allowed parent and never forwards sour
   assert.equal(workers.length,1);
   assert.equal(workers[0].messages[1].code,"print(1)");
   workers[0].onmessage({data:{type:"result",result:{success:false,exit_code:1}}});
-  assert.equal(workers[0].dead,undefined);
+  assert.equal(workers[0].dead,true);
   assert.equal(workers.length,2);
   run("two",true);
-  workers[0].onmessage({data:{type:"result",result:{success:false,exit_code:124}}});
-  assert.equal(workers[0].dead,undefined);
+  workers[1].onmessage({data:{type:"result",result:{success:false,exit_code:124}}});
+  assert.equal(workers[1].dead,true);
   assert.equal(workers.length,2);
 });
 test("editing renews a single idle expiry and never expires a consumed Python worker",()=>{

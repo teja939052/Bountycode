@@ -232,9 +232,10 @@ describe("public compiler execution lifecycle", () => {
     const [, , , signal, , , metrics, profile] = runMock.mock.calls[0];
     act(() => {
       metrics?.({ language: "python", reused: true, initializationCount: 1 });
-      profile?.({ language: "python", phases: { execution: 12 } });
+      profile?.({ language: "python", phases: { executionMs: 12, classCacheHit: 1, classCacheBytes: 607 } });
     });
     expect(screen.getByText(/runtime initialization reused/)).toBeInTheDocument();
+    expect(screen.getByText(/executionMs 12ms, classCacheHit 1, classCacheBytes 607 bytes/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Stop execution" }));
     expect(signal?.aborted).toBe(true);
     expect(screen.queryByText(/runtime initialization reused/)).not.toBeInTheDocument();

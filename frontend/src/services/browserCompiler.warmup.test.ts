@@ -213,7 +213,7 @@ it("keeps a prepared native frame warm for native runs but evicts it on language
   expect(bridge.frame.isConnected).toBe(false);
 });
 
-it("can prime the deployed persistent Python bridge but never reuses its used interpreter", async () => {
+it("primes a fresh legacy Python frame after a run without reusing its used interpreter", async () => {
   const warm=prepareBrowserRuntime("python");
   const {frame,post,emit}=await frameBridge();
   const flags={pythonPrime:true,pythonPersistent:true,pythonSingleUse:false};
@@ -228,6 +228,17 @@ it("can prime the deployed persistent Python bridge but never reuses its used in
   emit("result",{id:request.id,result:{success:true,stdout:"42",stderr:"",exit_code:0,execution_time:0.01}});
   await expect(run).resolves.toMatchObject({stdout:"42",verified:false});
   expect(frame.isConnected).toBe(false);
+  const fresh = await frameBridge();
+  expect(fresh.frame).not.toBe(frame);
+  fresh.emit("ready",flags);
+  expect(fresh.post.mock.calls.some(([message])=>message.type==="prime-python" && !("code" in message) && !("stdin" in message))).toBe(true);
+  expect(document.querySelectorAll("iframe")).toHaveLength(1);
+  // Switching languages releases the unused Python interpreter.
+  const native=prepareBrowserRuntime("c");
+  const cc=await runtime();
+  expect(fresh.frame.isConnected).toBe(false);
+  cc.emit("prefetch-ready");
+  await native;
 });
 
 it("adopts the full runtime frame seeded in the initial HTML instead of creating a duplicate", async () => {
@@ -243,4 +254,16 @@ it("adopts the full runtime frame seeded in the initial HTML instead of creating
   const request=post.mock.calls.find(([message])=>message.type==="prefetch")![0];
   emit("prefetch-ready",{id:request.id});
   await warm;
+});
+
+it("does not replenish the legacy Python interpreter on a constrained device", async () => {
+  vi.spyOn(navigator,"hardwareConcurrency","get").mockReturnValue(2);
+  const run=runBrowserCode("python","print(42)");
+  const {frame,post,emit}=await frameBridge();
+  emit("ready",{pythonPrime:true,pythonPersistent:true,pythonSingleUse:false});
+  const request=post.mock.calls.find(([message])=>message.type==="run")![0];
+  emit("result",{id:request.id,result:{success:true,stdout:"42",stderr:"",exit_code:0,execution_time:0.01}});
+  await expect(run).resolves.toMatchObject({stdout:"42",verified:false});
+  expect(frame.isConnected).toBe(false);
+  expect(document.querySelectorAll("iframe")).toHaveLength(0);
 });

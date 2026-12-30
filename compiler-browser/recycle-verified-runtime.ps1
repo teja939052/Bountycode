@@ -3,13 +3,17 @@
 Audit or recycle explicitly selected Windows runtime-package copies.
 .DESCRIPTION
 Only exact package snapshots whose published Cloudflare assets were audited
-are eligible. No drive-wide search, recursive wildcard, source deletion, or
-permanent deletion. Without -Recycle, this reports eligibility only.
+are eligible. Only explicit package paths or bounded discovery under explicit roots are
+accepted. Without -Recycle, this reports eligibility only.
 #>
-[CmdletBinding(SupportsShouldProcess=$true, ConfirmImpact='High')]
+[CmdletBinding(SupportsShouldProcess=$true, ConfirmImpact='High', DefaultParameterSetName='Explicit')]
 param(
-    [Parameter(Mandatory=$true, Position=0)]
+    [Parameter(Mandatory=$true, Position=0, ParameterSetName='Explicit')]
     [string[]] $PackageDirectory,
+    [Parameter(Mandatory=$true, ParameterSetName='Discover')]
+    [string[]] $SearchRoot,
+    [Parameter(ParameterSetName='Discover')]
+    [ValidateRange(0,12)] [int] $Depth = 4,
     [switch] $Recycle
 )
 
@@ -26,6 +30,27 @@ $verifier = Join-Path $PSScriptRoot 'verify-package.mjs'
 $node = (Get-Command node -CommandType Application).Source
 if ($Recycle) { Add-Type -AssemblyName Microsoft.VisualBasic }
 $receiptRoot = Join-Path $env:LOCALAPPDATA 'BountyCode\verified-runtime-receipts'
+
+# Bounded read-only discovery. Do not follow reparse points or scan dependency,
+# OS or recycle-bin trees. Never use a search root as a deletion target.
+function Find-RuntimePackage([string] $Root, [int] $Remaining) {
+    $entry = Get-Item -LiteralPath $Root -ErrorAction SilentlyContinue
+    if (-not $entry -or -not $entry.PSIsContainer -or
+        ($entry.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return }
+    if (Test-Path -LiteralPath (Join-Path $entry.FullName 'runtime-inventory.json') -PathType Leaf) {
+        $entry.FullName
+        return
+    }
+    if ($Remaining -le 0) { return }
+    $skip = @('.git','node_modules','Windows','Program Files','Program Files (x86)','$Recycle.Bin','System Volume Information')
+    foreach ($child in (Get-ChildItem -LiteralPath $entry.FullName -Directory -ErrorAction SilentlyContinue)) {
+        if ($child.Name -notin $skip) { Find-RuntimePackage $child.FullName ($Remaining - 1) }
+    }
+}
+if ($PSCmdlet.ParameterSetName -eq 'Discover') {
+    $PackageDirectory = @(foreach ($root in $SearchRoot) { Find-RuntimePackage $root $Depth }) | Sort-Object -Unique
+    if (-not $PackageDirectory) { Write-Host 'No runtime inventories found within the bounded search.'; return }
+}
 
 foreach ($requested in $PackageDirectory) {
     $temp = $null
@@ -47,6 +72,9 @@ foreach ($requested in $PackageDirectory) {
         & $node $verifier $path
         if ($LASTEXITCODE -ne 0) { throw 'Package verification failed, possibly due to extra or changed files.' }
         Write-Host "VERIFIED DUPLICATE: $path"
+        if ($Recycle -and ([IO.DriveInfo]::new($folder.PSDrive.Root).DriveType -ne [IO.DriveType]::Fixed)) {
+            throw 'Recycling is allowed only on a fixed local Windows disk.'
+        }
         if ($Recycle -and $PSCmdlet.ShouldProcess($path, 'Move verified generated package to Windows Recycle Bin')) {
             # Keep the deployment manifest and header policy for reconstruction.
             $receipt = Join-Path $receiptRoot $hash
