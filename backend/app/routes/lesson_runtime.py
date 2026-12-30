@@ -76,6 +76,10 @@ class InteractRequest(BaseModel):
     submission_id: Optional[str] = Field(default=None, max_length=200)
     prism_step_id: Optional[str] = Field(default=None, max_length=280)
     prism_response: Optional[str] = Field(default=None, max_length=1000)
+    prism_numeric: Optional[str] = Field(default=None, max_length=80)
+    prism_evidence_start: Optional[int] = Field(default=None, ge=0, le=20000)
+    prism_evidence_end: Optional[int] = Field(default=None, ge=0, le=20000)
+    prism_evidence_quote: Optional[str] = Field(default=None, max_length=20000)
     seed: Optional[int] = None
     # Simulation exploration actions
     pointer: Optional[str] = None
@@ -158,6 +162,10 @@ async def interact(
         action_payload["prism_step_id"] = req.prism_step_id
     if req.prism_response is not None:
         action_payload["prism_response"] = req.prism_response
+    for field in ("prism_evidence_start","prism_evidence_end","prism_evidence_quote","prism_numeric"):
+        value = getattr(req, field)
+        if value is not None:
+            action_payload[field] = value
     if req.seed is not None:
         action_payload["seed"] = req.seed
     if req.pointer is not None:

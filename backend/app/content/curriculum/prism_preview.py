@@ -6,7 +6,9 @@ from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum.prism_models import (
     quantitative_model, valid_arrangements, arithmetic_series_next,
 )
-from app.services.percentage_engine import scenario, scene, number
+from app.services.percentage_engine import scenario, scene, number, diagnose, probe, evaluate_probe, hint, trace, display
+from app.content.curriculum.prism_evidence import evidence_frames, evidence_source
+from app.content.curriculum.prism_models import evidence_span
 
 PREFIX = "prism-preview."
 ROOT = Path(__file__).resolve().parents[1] / "lesson_candidates" / "prism"
@@ -74,7 +76,48 @@ def teaching_view(parameters):
         return {"kind": "quantitative", "states": [{"label": "Original quantity", "value": str(original)}]}
     if recipe == "reasoning_evidence" and "terms" in model:
         return {"kind": "quantitative", "states": [{"label": "Next term under constant-difference rule", "value": str(arithmetic_series_next(model["terms"]))}]}
-    return {"kind": "reflection", "message": "Compare your reasoning with the authored hint. This response is not automatically graded."}
+    return {"kind": "evidence", "evidence_frames": evidence_frames(p), "message": "Compare your reasoning with the authored hint. This response is not automatically graded."}
+
+def _percentage_prediction(step):
+    p=step["simulation_parameters"]
+    return step.get("title")=="Predict" and p.get("problem_type")=="successive_percentage"
+
+def _percentage_commit(step, payload):
+    p=step["simulation_parameters"]
+    s=scenario(p["base_value"],p["first_change"],-p["second_change"])
+    try:
+        answer=number(payload.get("prism_numeric"))
+        if not isinstance(payload.get("prism_numeric"),str):
+            raise ValueError("numeric response required")
+        result=diagnose(s,payload["prism_numeric"])
+    except (ValueError,TypeError):
+        return None,"prism_numeric_required"
+    if result["correct"]:
+        return {"committed":True,"view":{**teaching_view(p),"message":"Your numerical prediction matches the model. This is formative only."}},None
+    return {"committed":True,"phase":"probe","scenario":s,"answer":str(answer),"candidates":result["candidates"],
+            "view":{"kind":"diagnostic","diagnostic":probe(s),"message":"The prediction differs. A short probe can help distinguish the changing-base misconception from other errors."}},None
+
+def _percentage_followup(state, action, payload):
+    s=state["scenario"]
+    try:
+        numeric=number(payload.get("prism_numeric"))
+        if not isinstance(payload.get("prism_numeric"),str):
+            raise ValueError("numeric response required")
+    except (ValueError,TypeError):
+        return None,"prism_numeric_required"
+    if action=="prism_probe" and state["phase"]=="probe":
+        if display(numeric) not in probe(s)["options"]:
+            return None,"prism_probe_option_required"
+        outcome=evaluate_probe(s,payload["prism_numeric"],state["candidates"])
+        fresh=scenario(240,25,10)
+        return {**state,"phase":"retest","probe_outcome":outcome,"retest":fresh,
+                "view":{"kind":"repair","message":hint(s,2),"probe_outcome":outcome,
+                        "retest":{"base":fresh["base"],"rates":fresh["rates"]}}},None
+    if action=="prism_retest" and state["phase"]=="retest":
+        fresh=state["retest"]; matched=numeric==trace(fresh)[-1]
+        return {**state,"phase":"reviewed","view":{"kind":"percentage",**scene(fresh,2),
+                "message":("Fresh formative practice matches the model." if matched else "Compare the fresh practice answer with the worked trace.")+" This is not independent evidence or a resolved repair mission."}},None
+    return None,"prism_action_not_allowed"
 
 def check_action(step, state, action, payload):
     """Two explicit checkpoints; invalid calls do not consume an attempt."""
@@ -84,10 +127,27 @@ def check_action(step, state, action, payload):
         response = payload.get("prism_response")
         if not isinstance(response, str) or not response.strip() or len(response) > 1000:
             return None, "prism_response_required"
+        parameters=step["simulation_parameters"]
+        source=evidence_source(parameters) if parameters.get("presentation_recipe")=="language_evidence" else None
+        present=any(key in payload for key in ("prism_evidence_start","prism_evidence_end","prism_evidence_quote"))
+        required=bool(source and step.get("title")=="Discover")
+        if present or required:
+            if not source:
+                return None, "prism_evidence_invalid"
+            try:
+                valid=evidence_span(source,payload.get("prism_evidence_start"),payload.get("prism_evidence_end"),payload.get("prism_evidence_quote"))
+            except ValueError:
+                valid=False
+            if not valid:
+                return None, "prism_evidence_invalid"
         options = step.get("options")
         if options and payload.get("selected_option_id") not in {o["id"] for o in options}:
             return None, "prism_choice_required"
+        if _percentage_prediction(step):
+            return _percentage_commit(step,payload)
         return {"committed": True, "view": teaching_view(step["simulation_parameters"])}, None
+    if state and state.get("phase") in {"probe","retest"}:
+        return _percentage_followup(state,action,payload) if action in {"prism_probe","prism_retest"} else (None,"prism_followup_required")
     if action == "prism_continue" and state and state.get("committed"):
         return state, None
     return None, "prism_action_not_allowed"

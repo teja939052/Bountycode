@@ -11,6 +11,7 @@ from uuid import UUID
 from app.database import get_session
 from app.content.curriculum.registry import get_lesson_dict
 from app.content.lesson_access import lesson_available
+from app.content.curriculum.prism_preview import PREFIX as PRISM_PREFIX, resolve_preview
 from app.services.lesson_learning_context import read_context
 from app.middleware.auth import get_current_user
 from app.content.curriculum_quarantine import is_servable
@@ -137,6 +138,11 @@ async def get_next_lesson(user=Depends(get_current_user)):
 @router.get("/{lesson_id}/learning-context")
 async def lesson_learning_context(lesson_id: str, user=Depends(get_current_user), session=Depends(get_session)):
     """Actual learner state and currently eligible independent checks; no writes."""
+    if lesson_id.startswith(PRISM_PREFIX):
+        preview = resolve_preview(lesson_id)
+        if preview is None:
+            raise HTTPException(404, "Lesson not available")
+        return await read_context(session, UUID(str(user["id"])), preview["canonical_skill"], released=False)
     lesson = await get_public_lesson(lesson_id) if is_servable(lesson_id) else None
     if not lesson:
         raise HTTPException(404, "Lesson not available")

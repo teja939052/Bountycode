@@ -11,6 +11,8 @@ import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
 import DecisionCard from "@/components/widgets/DecisionCard";
 import PrismActivity from "@/components/widgets/PrismActivity";
+import LessonLearningHandoff from "@/components/learning/LessonLearningHandoff";
+import "@/components/learning/prismNotebook.css";
 
 
 type LessonStep = {
@@ -296,6 +298,22 @@ export default function LessonLab() {
     );
   }
 
+  if (prism) return <div className="prism-notebook">
+    <header className="prism-top"><Link to="/today">← BountyCode</Link><span>Formative notebook · {lesson.estimated_minutes} min</span></header>
+    <div className="prism-layout">
+      <aside className="prism-rail" aria-label="Learning stages"><p className="prism-kicker">Your learning path</p>
+        <ol>{lesson.steps.map((step,i)=><li key={step.id} aria-current={i===currentStepIndex?"step":undefined}><span>{i<currentStepIndex?"✓":i+1}</span><span>{step.title}</span></li>)}</ol>
+      </aside>
+      <main className="prism-main">
+        <div role="progressbar" aria-label="Completed stages" aria-valuemin={0} aria-valuemax={lesson.steps.length} aria-valuenow={Math.min(currentStepIndex,lesson.steps.length)} className="prism-progress"><div style={{width:(100*Math.min(currentStepIndex,lesson.steps.length)/Math.max(1,lesson.steps.length))+"%"}}/></div>
+        <p className="prism-kicker">{phase==="completed"?"Notebook complete":currentStep?.title}</p><h1>{lesson.title}</h1>
+        {phase==="completed"?<div className="prism-paper"><h2 className="font-semibold text-lg">All teaching stages completed</h2><p>Formative responses were saved. Mastery requires separate independent evidence.</p><LessonLearningHandoff lessonSlug={lesson.id} saved={true}/></div>:
+        currentStep&&sessionId&&sessionStudentId?<PrismActivity key={currentStep.id} step={currentStep} sessionId={sessionId} studentId={sessionStudentId} onAdvance={()=>{setCurrentStepIndex(i=>i+1);if(currentStepIndex+1>=lesson.steps.length)setPhase("completed");}}/>:
+        <p className="prism-paper" role="alert">{stepError||"A saved preview session is required. Reload to retry."}</p>}
+      </main>
+    </div>
+  </div>;
+
   const isLastStep = currentStepIndex >= lesson.steps.length - 1;
 
   return (
@@ -358,7 +376,6 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {prism && sessionId && sessionStudentId && <PrismActivity key={currentStep.id} step={currentStep} sessionId={sessionId} studentId={sessionStudentId} onAdvance={()=>{setCurrentStepIndex(i=>i+1); if(currentStepIndex+1>=lesson.steps.length)setPhase("completed");}}/>}
               {!prism && WidgetComponent && (
                 <WidgetComponent
                   skillId={lesson.canonical_skill}

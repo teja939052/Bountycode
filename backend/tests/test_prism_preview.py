@@ -2,6 +2,7 @@
 import unittest
 from app.content.curriculum.prism_preview import ROOT, _load, teaching_view, check_action
 from app.content.curriculum.prism_models import quantitative_model
+from app.content.curriculum.prism_evidence import evidence_source
 
 PACKAGES = sorted(ROOT.glob("*.json"))
 
@@ -14,8 +15,15 @@ def verify_stage_checkpoints(file):
     for i, a in enumerate(package.activities):
         assert not a.scored and not a.assessment_ref
         p = a.parameters
-        step = {"id": f"prism-preview.{file.stem}_step_{i}", "simulation_parameters": p, "options": p.get("options")}
+        step = {"id": f"prism-preview.{file.stem}_step_{i}", "simulation_parameters": p, "options": p.get("options"), "title":a.personalization_metadata.get("golden_stage")}
         payload = {"prism_step_id":step["id"], "prism_response":"My reasoning"}
+        if step["title"]=="Predict" and p.get("problem_type")=="successive_percentage":
+            payload["prism_numeric"]="96"
+        source=evidence_source(p) if p.get("presentation_recipe")=="language_evidence" else None
+        if source and step["title"]=="Discover":
+            assert check_action(step,None,"prism_commit",payload)[1]=="prism_evidence_invalid"
+            payload.update(prism_evidence_start=0,prism_evidence_end=len(source),prism_evidence_quote=source)
+            assert check_action(step,None,"prism_commit",{**payload,"prism_evidence_quote":"incorrect span"})[1]=="prism_evidence_invalid"
         if step["options"]:
             payload["selected_option_id"] = step["options"][0]["id"]
         assert check_action(step, None, "prism_continue", payload)[1] == "prism_action_not_allowed"
@@ -25,7 +33,9 @@ def verify_stage_checkpoints(file):
             assert check_action(step, None, "prism_commit", {**payload, "selected_option_id":"invalid"})[1] == "prism_choice_required"
         state, error = check_action(step, None, "prism_commit", payload)
         assert not error and state["committed"] is True
-        assert state["view"] == teaching_view(p)
+        assert state["view"]["kind"] == teaching_view(p)["kind"]
+        if state["view"]["kind"]=="evidence":
+            assert state["view"]["evidence_frames"]
         assert check_action(step, state, "prism_commit", payload)[1] == "prism_action_not_allowed"
         assert check_action(step, state, "prism_continue", payload) == (state, None)
 
@@ -59,3 +69,20 @@ class TestPrismPreview(unittest.TestCase):
     def test_percentage(self): test_percentage_existing_scene()
     def test_reverse(self): test_reverse_percentage()
     def test_transfers(self): test_constraint_transfers()
+
+    def test_percentage_wrong_probe_repair_and_fresh_practice(self):
+        p={"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20}
+        step={"id":"prism-preview.test_step_2","title":"Predict","simulation_parameters":p}
+        payload={"prism_step_id":step["id"],"prism_response":"Apply both rates on the original amount","prism_numeric":"100"}
+        state,error=check_action(step,None,"prism_commit",payload)
+        assert error is None and state["view"]["kind"]=="diagnostic"
+        assert "nodes" not in state["view"]
+        assert check_action(step,state,"prism_continue",payload)[1]=="prism_followup_required"
+        state,error=check_action(step,state,"prism_probe",payload)
+        assert error is None and state["view"]["kind"]=="repair"
+        assert state["view"]["probe_outcome"]=="supported_original_base"
+        assert state["view"]["retest"]["base"]=="240"
+        state,error=check_action(step,state,"prism_retest",{**payload,"prism_numeric":"270"})
+        assert error is None and state["view"]["kind"]=="percentage"
+        assert "not independent evidence" in state["view"]["message"]
+        assert check_action(step,state,"prism_continue",payload)==(state,None)

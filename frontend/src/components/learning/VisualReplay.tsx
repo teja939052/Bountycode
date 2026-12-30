@@ -41,11 +41,11 @@ function Graphic({visual}: {visual: VisualGraphic}) {
   </svg>;
 }
 
-type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[]};
-export default function VisualReplay({frames,title,source,extra=[]}:Props) {
+type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[];extraLabels?:string[]};
+export default function VisualReplay({frames,title,source,extra=[],extraLabels=[]}:Props) {
   const [group,setGroup]=useState(0),[step,setStep]=useState(0);
   const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
-  const groups=[{label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{label:"Hint "+(i+1),frames:f}]:[])];
+  const groups=[{label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{label:extraLabels[i]??("Hint "+(i+1)),frames:f}]:[])];
   const safeGroup=Math.min(group,groups.length-1), active=groups[safeGroup]?.frames??[];
   const index=Math.min(step,Math.max(0,active.length-1)), frame=active[index], previous=active[index-1];
   const changed=previous ? frame?.cells.flatMap(cell=>{

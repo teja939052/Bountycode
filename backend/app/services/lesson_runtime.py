@@ -437,7 +437,8 @@ class LessonRuntime:
                 [s for s in db_session.submissions if s.get("step_id") == step_id]
             ) + 1
 
-            if attempt_number > db_session.max_retries_per_step:
+            allowed_attempts = max(4, db_session.max_retries_per_step) if db_session.lesson_id.startswith(PRISM_PREFIX) else db_session.max_retries_per_step
+            if attempt_number > allowed_attempts:
                 return None, "max_retries_exceeded"
 
             # Evaluate using simulation engine if attached, else default evaluator
