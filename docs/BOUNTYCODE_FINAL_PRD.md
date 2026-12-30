@@ -1,5 +1,5 @@
 # BountyCode — FINAL PRODUCT REQUIREMENTS & ENGINEERING CONTRACT
-**Version:** 1.3 · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
+**Version:** 1.4 (final curriculum scope freeze) · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
 
 ## 0. Authority, pinned vision and reference
 
@@ -7,7 +7,7 @@ Read this PRD first for every BountyCode product/engineering task. It supersedes
 
 **Immutable design reference:** [Java Foundations Notebook 01–05](final-sprint/references/java-foundations-notebook.html), original Git blob `f979bf996579f291968d8d9cf2b37ead097a6415`, recovered byte-identically from `feature/final-sprint-teja` at `f5379f8ad1cfc0542e52cd5474178c4ba04e7d2d` and identical copy on `feature/final-sprint-jayesh`. This is the pinned authoring/interaction reference, NOT a second production app. Verify hash when replacing. Do not overwrite it; intentionally changed creative reference gets a new version and explicit approval. Reference lesson UI uses light paper/ink, botanical accents, real concept-specific visualizations, synchronized code + flow + state + output and Cresnel guidance. It does not require the same layout or initial color for all subjects. Retain the original examples and physics of the interactions; no generic animation placeholders. The [Cresnel V1 lock](CRESNEL_V1_DESIGN_LOCK.md) remains a supporting artifact. No remote untrusted executable UI in content. Serve previews only with appropriate access and isolation.
 
-**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts. [Appendix G — quantitative aptitude: 338 priority-ordered model outcomes, drive evidence and formulas](#appendix-g--quantitative-aptitude-depth-drive-evidence-and-importance-ordered-authoring-plan-2026-12-30-ist) expands E3 and the original quantitative allocation. [Appendix H — remaining 512 placement-aligned learning models, round mapping, question blueprints and test contracts](#appendix-h--placement-round-curriculum-granular-modelquestion-blueprint-and-shared-learning-intelligence-2026-12-30-ist) expands E4–E8; G + H contain 850 named coverage outcomes. All appendices are part of this same PRD.
+**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts. [Appendix G — quantitative aptitude: 338 priority-ordered model outcomes, drive evidence and formulas](#appendix-g--quantitative-aptitude-depth-drive-evidence-and-importance-ordered-authoring-plan-2026-12-30-ist) expands E3 and the original quantitative allocation. [Appendix H — remaining 512 placement-aligned learning models, round mapping, question blueprints and test contracts](#appendix-h--placement-round-curriculum-granular-modelquestion-blueprint-and-shared-learning-intelligence-2026-12-30-ist) expands E4–E8; G + H contain the original 850 named coverage outcomes. [Appendix I — FINAL placement-first coverage, practical transfer catalog, and release gates](#appendix-i--final-placement-first-coverage-freeze-practical-transfer-catalog-and-production-acceptance-2026-12-30-ist) adds 461 practical outcome variants, final 1,311 named targets, final 15,000 item planning budget and scope freeze. Appendix I governs current expanded targets; earlier totals are historical. All appendices are part of this same PRD.
 
 **Product promise:** BountyCode transforms an engineering student from a beginner into someone who independently understands, solves, debugs and transfers unfamiliar problems, retains knowledge and can demonstrate job-relevant placement competencies. We compete through the teaching and correction loop, not accumulated past-paper dumps, AI-generated answers, generic dashboards or hollow game progress.
 
@@ -21,7 +21,7 @@ Read this PRD first for every BountyCode product/engineering task. It supersedes
 | Teaching modules | 2,000 original rollout references; expanded planning envelope 2,158 (338 quantitative, other 1,820 unchanged) | Unique useful source-bound instructional objectives with verified interactions; actual inventory and release reviewed separately; see Appendix G |
 | Major instructional units | 36 | Presentation grouping, not another curriculum service or IDs |
 | Existing checkpoints | 400 | Five-module authoring groups; actual independent evidence objectives must resolve |
-| Unique question target | 11,214 expanded planning budget (10,000 original) | 5,900 formative + 5,314 private independent; 2,400 quant (1,200 + 1,200); expand only to meet real reviewed coverage, no duplicates |
+| Unique question target | 15,000 final planning budget (10,000 original; 11,214 intermediate) | 7,700 formative + 7,300 private independent (subject to real eligible family supply); see Appendix I2; no duplicates or fabricated supply |
 | Company lenses | 20 | One shared catalogue/skill graph, source-based role relevance, not twenty copies |
 | Language support | C, C++, Python, Java | Real local browser runtime for eligible practice; trusted isolated judge for official assessments |
 | Depth | D1 understand, D2 apply, D3 combine, D4 debug/optimize, D5 unfamiliar transfer | Higher-order complexity, not five mandatory new modules per skill |
@@ -119,7 +119,7 @@ One versioned canonical question store, existing source-bank ownership, reviewed
 | Interview/resume/behavioral | interview, technical_interview, behavioral, behavioral_interview, resume | 44 | 150 | 284 | 434 |
 | **Total** | 27 namespaces | **504** | **5,900** | **5,314** | **11,214** |
 
-These are expanded planning allocations (Appendix G revises original 800/386 quant split; other subjects unchanged), not current bank supply. Key correctness and true family independence outrank quotas; add more unique released supply only for measured uncovered skills, retest and retention. Private review pool never exported in CDN, public lesson hints or reference solution collection.
+These are the previous intermediate 11,214 planning allocations (Appendix G revised original quant); **Appendix I2 supersedes this table for the final 15,000 overall planning budget.** Keep this table as historical trace, not live bank supply or a second current allocation. Key correctness and true family independence outrank quotas; add more unique released supply only for measured uncovered skills, retest and retention. Private review pool never exported in CDN, public lesson hints or reference solution collection.
 
 **Assessment scales:**
 - A0 each beat: formative prediction/manipulation, record exposure/help; no mastery reward.
@@ -904,7 +904,7 @@ The concrete tables are **coverage requirements**, not a new quota. Source selec
 3. Construct a coverage matrix by domain → concrete family → named submodel → prerequisite(s) → existing candidate(s) → actual released lesson/independent item availability. Review gaps in CORE first; don't create new skill keys just to fit every explanatory phrase. Empty coverage stays explicit. Tabulate canonical-model coverage, overlapping goals, submodel coverage, diagnostic/repair/retest/retention supply and learner-path availability—not bulk file count.
 4. Each module targets one coherent demonstrable outcome (or tightly coupled operations where separating harms comprehension). At minimum declare prerequisite(s), model condition(s), misconception(s), source references, semantic visual with manipulation, examples, prediction, build/solve, contrast/break, novel formative transfer, retrieval note, independently reserved check mapping, repair/probe mapping and versioned release/review evidence. Across a family require **intro/basic → variations → choose model from unlabeled problem → mixed case → delayed independent transfer**. For simple outcomes this can be one or two modules with multiple encounters; for complex families several distinct modules are justified. No padding with nearly identical modules; no reducing substantive models to a single definition card.
 5. The original 2,000 module reference target was an **initial capacity planning constraint**, not a completeness proof. Appendix G expands the planned quantitative allocation to 338 slots (2,158 overall planning envelope), subject to actual reuse, review and further coverage gaps. Existing audit numbers in Appendix C/D are draft inventory, not live release health. If meaningful missing objectives remain after dedupe, add them even if this changes the final count; if duplicates shrink count without reducing genuine coverage, do not recreate surplus. Change quota transparently with founder approval. Count bundled module vs actual lesson/objective consistently. Launch only proved subset if deadline misses broader content, visibly label unserved areas.
-6. Initial 10,000+ question-bank target is likewise inventory, not automatic sufficiency; the quantitative expansion raises the planning envelope to 11,214 before any further gap-driven additions. Practice, independent assessment, diagnostic, repair, retest, spaced retention and mock purposes are role-bound. Reserve family-disjoint unseen independent/retest pools and prevent leakage across numerical variants with identical structure/solution, copied code patterns, near-identical passages, clue sets or same source. Independent checks have no hints, answer reveal, solution trace, guided scaffolding or live external LLM feedback. Post-submit formative analysis may explain errors but that family is then ineligible for new independent proof under policy. A separate authored family may be generated offline deterministically only if reviewed, versioned and complexity/ambiguity tested; no on-request answer generation. If no eligible fresh family exists, show insufficient evidence; do not recycle to fake mastery.
+6. Initial 10,000+ question-bank target is likewise inventory, not automatic sufficiency; the quantitative expansion previously raised the planning envelope to 11,214; Appendix I2 supersedes this historical value with 15,000. Practice, independent assessment, diagnostic, repair, retest, spaced retention and mock purposes are role-bound. Reserve family-disjoint unseen independent/retest pools and prevent leakage across numerical variants with identical structure/solution, copied code patterns, near-identical passages, clue sets or same source. Independent checks have no hints, answer reveal, solution trace, guided scaffolding or live external LLM feedback. Post-submit formative analysis may explain errors but that family is then ineligible for new independent proof under policy. A separate authored family may be generated offline deterministically only if reviewed, versioned and complexity/ambiguity tested; no on-request answer generation. If no eligible fresh family exists, show insufficient evidence; do not recycle to fake mastery.
 7. Minimum target for each **released assessable objective**: one reviewed worked example and at least two distinct formative attempts with contrast; eligible independent families for initial check and fresh retest, and future retention evidence (all disjoint where role exposure rules require), plus discriminating diagnostic probe like denominator/base confusion vs arithmetic error and targeted repair scenario. Multiple relevant outcomes may share a valid mixed item with explicit rubric attribution; never double count an item as two independent observations. Review supply against actual ability and family overlap, not a fabricated minimum paper count. For factual/exact keys independently verify solution (different derivation, constraint solver, reference program or other reviewer), case validity and distractors; for subjective tasks human-reviewed rubric/formative only unless authoritative scorer validated.
 8. Coverage sequencing: parallel tracks for placement (selected language+DSA, quant, logical, verbal, SQL/CS according to target, revision/short independent checks); coding fundamentals focuses on programming+DSA while other areas remain optional. No fixed all-subject prerequisite chain. Every day is a bounded plan with learned prerequisites, scheduled practice, fresh assessment when eligible and due retrieval; missing prerequisites cause prerequisite micro-mission not infinite waiting. An optional first small diagnostic may shorten unknown pathways; never require all onboarding learners to sit a long test. 3-day learner target is triage with tradeoffs and known omissions, not “A–Z guaranteed mastery in three days.”
 9. Formula sheets, mental model cards, interview lines and revision mind-map derive from actual reviewed outcomes and learner observed gaps. Render no answer key or hidden testcase. Group same method in study sheet, include valid conditions, unit, counterexample and link to lesson/independent practice. Formula retrieval can be separately assessed. Mark “method known”, “applied independently”, “retained”, or “needs refresh” from observed evidence only, not visited count or color. Prioritization of most useful models may use source supported scope, prerequisite centrality and learner goal; never invent employer frequency.
@@ -1604,7 +1604,7 @@ Quant question planning allocation: 1,200 formative and 1,200 private independen
 
 # Appendix H — Placement-round curriculum, granular model/question blueprint and shared learning intelligence (2026-12-30 IST)
 
-**Normative continuation of Appendix G.** E4–E8 describe broad families; this appendix defines 512 separately named teaching/assessment outcomes across programming/CT/pseudocode + language semantics, DSA, logical reasoning, verbal and workplace communication, SQL/DBMS, CS/OOP/software/projects/technical and HR interviews. Combined with G's 338 quant outcomes, the **850 named coverage outcomes** (some deliberately cross-linked across modalities) define the granularity of the syllabus, not new skill IDs, 850 proof-of-completion modules or a requirement to learn every model sequentially. Retain 2,158 provisional teaching slots and 11,214+ question planning envelope from Appendix G, not hard ceilings; preserve existing actual 2,000 reference audit and canonical 504 taxonomy. Review and reuse existing registries, question bank, 10k visual models and labs before filling gaps. Common foundations plus four optional language tracks share an objective where valid and separately prove language-specific behavior. Course depth depends on the learner's target: foundational screening, standard technical placement, specialist coding, or additional role-specific preparation. Do not inflate quotas with superficial variants. Priorities here are evidence-informed recommendations and prerequisite judgments, not measured employer question frequencies. G quant models remain intact.
+**Normative continuation of Appendix G.** E4–E8 describe broad families; this appendix defines 512 separately named teaching/assessment outcomes across programming/CT/pseudocode + language semantics, DSA, logical reasoning, verbal and workplace communication, SQL/DBMS, CS/OOP/software/projects/technical and HR interviews. Combined with G's 338 quant outcomes, the **850 named coverage outcomes** (some deliberately cross-linked across modalities) define the granularity of the syllabus, not new skill IDs, 850 proof-of-completion modules or a requirement to learn every model sequentially. Retain 2,158 provisional teaching slots; Appendix I2 supersedes G's historical 11,214 question planning envelope with 15,000, not an implementation count or hard ceiling; preserve existing actual 2,000 reference audit and canonical 504 taxonomy. Review and reuse existing registries, question bank, 10k visual models and labs before filling gaps. Common foundations plus four optional language tracks share an objective where valid and separately prove language-specific behavior. Course depth depends on the learner's target: foundational screening, standard technical placement, specialist coding, or additional role-specific preparation. Do not inflate quotas with superficial variants. Priorities here are evidence-informed recommendations and prerequisite judgments, not measured employer question frequencies. G quant models remain intact.
 
 ## H1. Research evidence and placement-round mapping
 
@@ -2388,7 +2388,653 @@ Placement readiness is a set of **independent stage results**, not a generic cou
 - Web/project scenario: original task with bounded local fixture/test harness for applicable role. Not duplicate proprietary assessment UI; if server grading not real mark formative. Explain architecture, request path, tests and deployment from actual project experience.
 - Technical live interview: generated-from-reviewed-pool fresh conceptual prompt, code trace or unseen programming task, ask constraints/invariant/complexity, follow-up, review factual and rubric criteria. No fabricated automatic interview certification. HR/writing/listening/communication: original material, transparent rubric and human/validated scorer where possible; formative otherwise. No enforced mock voice or accent scoring.
 - Combine role mocks only on actual eligible families. Distinct model/family mapping, independent error and successful evidence trace, reviewed scope per role. Keep private keys/tests out of docs and bundles. Every individual module must pass its own independent release gate **and** stage integration verifies that grade affects next action, repair, retest, retention and dashboard; no shortcut with click completion.
-- Production authoring sequence: inventory existing models, map named outcomes and round relevance to exact canonical source/module/question families; preserve approved content, quarantine gaps; verify golden representative for each modality/language, then bounded batches, real DB and browser flows through all stages. Audit actual independent item families versus 11,214+ planning envelope: if insufficient expand bank only with genuine unique reviewed originals. Report tested/reviewed/released/verified counts separately; no fabricated approvals and no claim if blocker. A doc change does not alter frozen live allocation/code, migrations, backend, assessment assets, or deployment. Reconcile new PRD planning targets with existing implementation after review and avoid deleting other agents' work. BountyOps excluded.
+- Production authoring sequence: inventory existing models, map named outcomes and round relevance to exact canonical source/module/question families; preserve approved content, quarantine gaps; verify golden representative for each modality/language, then bounded batches, real DB and browser flows through all stages. Audit actual independent item families versus the final Appendix I2 planning envelope: if insufficient expand bank only with genuine unique reviewed originals. Report tested/reviewed/released/verified counts separately; no fabricated approvals and no claim if blocker. A doc change does not alter frozen live allocation/code, migrations, backend, assessment assets, or deployment. Reconcile new PRD planning targets with existing implementation after review and avoid deleting other agents' work. BountyOps excluded.
 
 **H8. Acceptance gate:** for each model row and G quant row, record actual learner-facing name, primary canonical outcome and dependencies, role/round evidence class, teach/practice assets, independent question supply and tests, diagnostic probe, repair, retest/retention, UI primitive, version, provenance/review approval and actual e2e test path. Check a real authenticated learner through grading/repair/next recommendation with external AI disabled; old content remains compatible; verify compiler hidden privacy, no answer in CDN, idempotent evidence and Gamification Law, mobile and reduced motion. Explicitly flag uncovered company role/format, missing language runtime and unvalidated subjective grading. Student goal is transferable competence and realistic placement preparedness; this curriculum does not claim to cover every possible employer question or assure a job.
+
+# Appendix I — FINAL placement-first coverage freeze, practical transfer catalog and production acceptance (2026-12-30 IST)
+
+**Final product scope decision, not release certification.** Founder requests one ultimate curriculum pass, then implementation and verification rather than repeated redesign. Keep G's 338 quantitative models, H's 512 non-quantitative named outcomes and the 461 practical model variations in this appendix. **1,311 named curriculum and transfer targets** in the design, not 1,311 distinct skill IDs or newly released modules. Some are intentionally variants and cross-domain applications of existing objectives; a reviewer may consolidate equivalent teaching without losing distinct tests or use shared assessment evidence only where truly attributable. This last expansion emphasizes interview questions/problems, actual input/code execution, realistic model selection, language-specific pitfalls, scenario-based reasoning and communication. No new architecture, skill registry, engine, app or arbitrary file generation. Do not reopen scope simply to add another quota: add a necessary missing objective only when demonstrated by current reviewed role scope, independent assessment failure, curriculum gap audit or release blocker, with owner approval. Freeze product breadth while allowing correctness, accessibility, quality, security and reliability fixes. No guarantee that any curriculum covers every private question or future hiring process.
+
+**Targets:** 2,158 planned teaching slots (the original 2,000 source references + 158 quantitative planning increase, not actual published count). New final bank design budget of **15,000 unique question/task items** across all domains (estimated allocation below; families and questions are not interchangeable count metrics—report both, and do not call variants separate independent families). The earlier 10,000/11,214 numbers remain historical planning or actual source inventory as stated; no code/database/release allocation changed by this doc. Prioritize content reuse and validation of actual owned questions over producing new quantities; if review reveals inadequate independent supply or genuine gaps, disclose blocked scope and repair after founder review. Do not sacrifice verified content quality to hit a target. Author original tasks from model blueprints under AGENTS, not copied live placement statements or invented source claims. Subjective interview practice may have reviewed rubrics but is not a trusted automatic grade without evidence.
+
+## I1. Final evidence enrichment and remaining company coverage
+
+Appendix G/H contain official and candidate sources for broad cognitive and technical roles. This focused final review extends the remaining company lenses. **All candidate experiences are self-reported, role-/campus-/vendor-/year-specific, not official question frequencies or verified question papers.** Avoid repeated cross-posts as separate corroboration. College notices support advertised stages, not actual private questions. Confirm currently applicable exam configuration against employer/provider/college before publishing exact-format mock. Use source-supported family associations; recommended prerequisite/transfer models can be broader but must be labeled general preparation. Preserve prior evidence rather than overwrite; the following rows supersede H2's "unconfirmed" status only for reported scopes, never turn reports into official patterns.
+
+| Company / role evidence | Observed/report-supported categories and suggested path |
+|---|---|
+| Tech Mahindra campus reports ([updated July 2025](https://www.geeksforgeeks.org/interview-experiences/tech-mahindra-interview-experience-on-campus-3/), [2024–25 account](https://www.geeksforgeeks.org/interview-experiences/tech-mahindra-interview-experience-on-campus-2024-25/), [2024 account](https://www.geeksforgeeks.org/interview-experiences/tech-mahindra-interview-experience-full-time-2024/)) | Reported aptitude/grammar/writing, programming/pseudocode, foundational DB/OOP/OS, simple number/base-conversion and code tasks, conversation and project interview. Prepare these with original prompts; non-scored personality practice only. |
+| Hexaware GET/PGET/SPGET ([2025 GET account](https://www.geeksforgeeks.org/interview-experiences/hexaware-interview-experience-get-intern-full-time-2025/), [2025 PGET account](https://www.geeksforgeeks.org/interview-experiences/hexaware-technologies-interview-experience-for-pget-on-campus-2025/), [historical SPGET account](https://www.geeksforgeeks.org/interview-experiences/hexaware-interview-experience-on-campus-spget2023-2024/)) | Aptitude/logic, pseudocode/computer fundamentals, language and group/interview; role-specific coding/SQL/DSA follow-on in certain accounts. Practice code-trace and bit operations with defined semantics, selected-language implementation and communication. |
+| Persistent Systems ([updated 2025 on-campus report](https://www.geeksforgeeks.org/interview-experiences/persistent-systems-interview-experience-on-campus-drive/), [separate 2025-updated technical interview](https://www.geeksforgeeks.org/interview-experiences/persistent-systems-interview-experience-on-campus-5/)) | Reported logical/CS/English, array selection/sort/frequency tasks, stacks and role-dependent advanced coding, OS/DB/OOP/SQL/project explanations. Core plus experienced DSA path. |
+| Mphasis ([trainee Dec 2025 account](https://www.jointaro.com/interviews/companies/mphasis/experiences/associate-software-trainee-bengaluru-karnataka-december-1-2025-accepted-offer-neutral-af47723a/), [software engineer Jan 2025](https://www.jointaro.com/interviews/companies/mphasis/experiences/software-engineer-bengaluru-karnataka-january-1-2025-accepted-offer-neutral-f5e5d4ff/), [2025 campus report](https://www.naukri.com/code360/interview-experiences/mphasis-pvt-limited/mphasis-interview-experience-on-campus-jun-2025)) | General aptitude/logic, DSA from simple to some sequence optimization, Java/DB/OOP, practical queries and schema design, project/API/SDLC/web discussion and HR. Keep role-specific depth separate. |
+| Virtusa ([2025-updated campus account](https://www.geeksforgeeks.org/interview-experiences/virtusa-interview-experience-on-campus-4/), [Jul 2025 software engineer account](https://www.jointaro.com/interviews/companies/virtusa/experiences/software-developer-india-july-7-2025-accepted-offer-positive-20e89acd/), [Sep 2025 fresher reviews](https://www.glassdoor.co.in/Interview/Virtusa-Fresher-Software-Engineer-Interview-Questions-EI_IE29396.0%2C7_KO8%2C33.htm)) | Reported aptitude, technical/web/communication, standard and power coding, strings and parsing, Java OOP/comparators, SQL and project defense. Distinguish standard from advanced route. |
+| Coforge GET ([college July 2025 notice for batch 2026](https://gnindia.dronacharya.info/Downloads/Placements/On-Campus-Notice-Coforge-20-July-2025.pdf), [Jun 2025 candidate narrative](https://www.interviewquery.com/guides/coforge-tech-software-engineer/experiences/16180), [public campus account](https://www.linkedin.com/posts/vivekraj0916_my-coforge-limited-on-campus-placement-experience-activity-7369191585793601537-XtXC)) | College notice evidences advertised aptitude/technical stages; candidate accounts add quantitative/spatial/CS, array/string code, ranked SQL and projects/communication. Use reviewed scope not precise unverified questions. |
+| DXC Associate Software Engineer ([2025 account](https://www.jointaro.com/interviews/companies/dxc-technology/experiences/software-engineer-hyderabad-telangana-may-11-2025-declined-offer-neutral-d7cde140/), [2022 drive account updated 2025](https://www.geeksforgeeks.org/interview-experiences/dxc-technology-interview-experience-for-associate-software-developer/)) | Reported cognitive/programming MCQs, OOP/DB/projects/debugging; one account describes string/window code, older account no separate coding. Do not assume one universal exam. |
+| NTT DATA GET ([Mumbai Dec 2025 brief account](https://www.jointaro.com/interviews/companies/ntt-data/experiences/graduate-engineer-trainee-mumbai-maharashtra-december-20-2025-accepted-offer-neutral-ae092e37/)) | Single brief report of aptitude, networking and code, résumé/OS/net/storage discussion. Low-confidence model granularity; general preparation recommended. |
+| CGI Associate Software Engineer ([Bengaluru Sept 2024 review](https://static-pc.glassdoor.fr/Interview/CGi-Associate-Software-Engineer-Interview-Questions-EI_IE1748137.0%2C3_KO4%2C31.htm)) | Sparse reported simple coding and project/technical/personal discussion. Do not infer exact cognitive sections or technical topic frequency; verify entity/employer and current role before exact label. |
+| Genpact data-oriented intern ([Oct 2025 candidate account](https://www.naukri.com/code360/interview-experiences/genpact-india-private-limited/interview-experience-on-campus-oct-2025)) | Reported aptitude and data-science fundamentals for a specific data-oriented software role, Python/cloud project and technical/HR. Optional data-oriented extension and role-verified project practice, not a generic Genpact format. |
+
+All 20 intended-company lenses have at least a reported or official scope signal in G/H/I, but role-specific evidence sufficiency varies, especially CGI/NTT DATA/Genpact. Do not expose a 'verified actual company paper' badge from a blog or anecdote. Exact role/current format still requires verified evidence. No future cohort question predictions; company preparation means prioritized skills and original practice by reported categories, not copying protected questions.
+
+## I2. Definitive named coverage and question budget
+
+The following totals are planning targets, not release counts or guaranteed family distinctness. A separate coverage row is a useful outcome or transfer check; merge redundant teaching components after content review, retain meaningful variants and verified tests. Compare question budget to real source, actual independent family eligibility and adjudication cost; no duplication. Conserve 2,158 planned slots; Appendix F performance targets and gates remain. The additional 461 outcomes below are C=96 (Core), A=353 (Applied), E=12 (role-specific Extension). With G/H, final priorities are 462 Core, 803 Applied, 46 Extension; not a sequence of 1,311 mandatory lessons.
+
+| Domain | G/H outcome baseline | I added variations | Final named targets | Formative task budget | Independent reserved task budget | Total item budget |
+|---|---:|---:|---:|---:|---:|---:|
+| Quantitative aptitude | 338 | 0 | 338 | 1200 | 1200 | 2400 |
+| Coding fundamentals/CT/pseudocode/selected language | 126 | 89 | 215 | 1800 | 1700 | 3500 |
+| DSA | 137 | 95 | 232 | 1600 | 1500 | 3100 |
+| Logical reasoning/cognitive | 67 | 64 | 131 | 750 | 650 | 1400 |
+| Verbal/communication | 63 | 60 | 123 | 700 | 600 | 1300 |
+| SQL/DBMS | 48 | 44 | 92 | 600 | 600 | 1200 |
+| CS/OOP/SE/project/interview | 71 | 109 | 180 | 1050 | 1050 | 2100 |
+| **Total** | **850** | **461** | **1311** | **7700** | **7300** | **15000** |
+
+Budget includes original reviewed assessment items; open-ended project/interview may remain formative if authoritative scoring not supported, do not count as independently trustworthy merely to fill budget. Numbers are design allocation, not a change to existing code's inventory/allocations or a mandate to produce every question anew. Each released assessable model requires meaningful formative examples + distinct initial, retest, and delayed retention families under H4 and F, even if aggregate budget reached. Treat genuinely mixed problems with objective-specific rubric/evidence, never count one attempt multiple times as independent proof. Similar tasks can share a primitive/model but must not reuse exposed independent family. Real supply audit decides if 15k is adequate; don't endlessly add arbitrary inventory. For actual learner experience, goal and role choose eligible subsets; specialist tracks do not block ordinary placement.
+
+## I3. Final practical transfer supplement
+
+These model rows complement G/H. Some intentionally exercise a variant or different language/round of an existing family, not automatically new canonical skill IDs. Each prompt describes an original question blueprint/solving condition to implement as an independently reviewed task, not a copied proprietary question or an approved key. Apply H4: exactly one designated visible test sample plus at least two protected hidden cases for executable released tasks, additional protected regressions when required. Non-executable questions use independently verified key/rubric and fresh parallel families, not fake compiler case labels. Every row requires its own coverage/evidence binding and ability to remediate through shared engines. C/A/E use H3 priority definition. Actual new question authors/reviewers must complete the constraints, inputs, outputs, test references, private keys, ambiguity check and source hash before release; this document is not a release manifest.
+
+### I3.1 Coding fundamentals and language execution
+
+#### Input, output and executable problem patterns (50 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Read until EOF | Process independent records until actual stream exhaustion, not an invented sentinel; distinguish blank line policy. |
+| C | Validate record count | Given count and tokens, handle malformed/short input exactly as specified; no silent fabrication. |
+| C | Parse signed integer text | Accept stated sign and digit rules, reject invalid tokens and overflow under declared bounds. |
+| C | Leading zero identifier | Retain a numeric-looking code as text, distinguish count and identifier. |
+| C | Mixed record fields | Read ID, amount, then full description; correctly consume token/line boundary. |
+| C | Delimited data | Parse simple comma-separated fields under explicitly no-escaping or defined escape policy. |
+| C | Output sequence delimiters | Join values with exact spacing without extra separators, test singleton. |
+| C | Multi-line output grid | Render required row lengths and newlines including last row. |
+| C | Function-only judge | Return function result with no I/O; distinguish runner-owned input from program-owned input. |
+| C | Repeated invocation | Call helper twice with different values; reset local accumulators and avoid global leakage. |
+| C | Exact decimal rounding | Compute scaled money units with stated rounding rule, compare boundary values. |
+| C | Safe multiplication order | Choose wider type before multiplying bounded dimensions, not cast overflowed result. |
+| A | Compute modular result without overflowing | Use declared modulus/width and safe arithmetic, compare exact small cases. |
+| C | Conditional bounds validation | Accept if lower≤x≤upper and specified status, check endpoints and empty interval. |
+| C | Three-way classification | Return unique category based on ordered thresholds and equality policy. |
+| C | Multiple tariff tiers | Compute amount across piecewise bands, not apply highest rate to entire total unless stated. |
+| C | Count overlapping predicates | Count items satisfying both/exactly one/at least one of two conditions. |
+| C | Boolean guard inversion | Use negation to reject any invalid required condition; demonstrate De Morgan correctness. |
+| C | Nested loop dependent bound | Compute number of triangular iterations, trace first and last pair. |
+| C | Nested loop early exit | Find first matching cell in scan order; escape both loops correctly. |
+| C | Skip vs terminate | Distinguish skipping corrupt record from terminating whole batch. |
+| C | Track longest run | Count consecutive repeated symbol and reset on change; flush final run. |
+| C | Running streak reset | Track consecutive valid measurements; reset at rejected boundary and count max. |
+| C | Periodic rule | Apply action every kth event using correct one/zero-based index. |
+| A | Simulated state machine | Update balance/state across operations; reject invalid transition without mutating. |
+| C | Count digits satisfying predicate | Count even digits, zero case depends specified representation. |
+| C | Sum digits in given base | Decompose nonnegative value in base b, validate b. |
+| C | Repeated digit reduction | Iterate digit sum until one digit; test zero and termination. |
+| C | Reverse words in place order | Reverse characters of each token while preserving token order under delimiter policy. |
+| C | Swap using temporary variable | Prove value preservation; avoid undefined/overflow arithmetic tricks. |
+| C | Leap-year/calendar calculation | Implement Gregorian predicate and validate century boundaries. |
+| C | Compute elapsed time | Normalize hours/minutes crossing midnight using declared same/next-day condition. |
+| C | Count divisors efficiently | Enumerate factors through sqrt without duplicate square root. |
+| A | Prime-factor decomposition | Return ordered prime multiplicities and handle n=1. |
+| A | Primes under repeated queries | Precompute within bounded maximum; distinguish per-query repeated sqrt work. |
+| C | Decimal to binary string | Output zero and leading-zero policy correctly without assuming fixed width. |
+| A | Binary string to integer | Validate digits and convert with overflow policy; test long input. |
+| C | Check power of two | Handle positive integers only; treat zero separately. |
+| A | Fast integer exponent | Repeated squaring with stated overflow/modulus bounds; verify n=0 semantics. |
+| C | Read and compute matrix border | Count perimeter cells once in single row/column. |
+| C | Check matrix symmetry | Require square shape, compare mirrored entries. |
+| A | Matrix multiplication | Validate compatible dimensions and accumulated type; rectangular result. |
+| C | Count vowels/consonants | Use stated ASCII classification, case and other-char policy. |
+| C | First unique character | Return first occurrence with count one, explicit absent value. |
+| C | Remove repeated characters | Preserve first occurrence and order, distinguish case. |
+| A | Run-length decode | Parse counts and symbols, reject malformed input and cap expansion. |
+| A | Bracket count with nonbracket text | Ignore or reject specified characters, detect wrong nested order. |
+| A | Text normalization | Define case and whitespace transformations, compare exact normalized output. |
+| A | Compare version-like codes | Compare numeric segments with defined missing-segment and leading-zero rules. |
+| A | Sequential command parser | Handle add/remove/search requests under declared invalid-command behavior. |
+
+#### C, C++, Java and Python useful interview variations (39 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | C character input after numeric input | Handle whitespace deliberately; don't accidentally consume newline as choice. |
+| C | C pointer-to-pointer or output parameter | Set result through valid output pointer, validate ownership contract. |
+| A | C allocation resize | Use temporary realloc result, retain old allocation on failure. |
+| C | C function prototypes and return type | Diagnose mismatched declaration instead of assuming implicit type. |
+| A | C string buffer length | Distinguish allocated size, termination and strlen; repair safe bounded copy. |
+| A | C const placement | Differentiate pointer-to-const and const pointer using compile-valid example. |
+| A | C integer promotions and shifts | Predict only defined operations with explicit width; identify unsafe shift. |
+| C | C struct array record sort | Order by key with safe comparator; preserve required ties. |
+| C | C++ pass-by-value versus reference | Compare caller's state after helper and explain cost. |
+| A | C++ move and copy concepts | Trace valid moved-from state and lifetime without assuming its content. |
+| A | C++ object slicing | Compare base by-value and reference dynamic dispatch. |
+| C | C++ lower_bound/upper_bound | Use correct sorted comparator and return absent/end handling. |
+| A | C++ map operator[] side effects | Avoid inserting when checking existence. |
+| A | C++ vector erase loop | Update iterator correctly after removal. |
+| A | C++ unordered hashing and worst case | Compare expected vs worst-case complexity and order contract. |
+| C | Java constructor chaining | Predict initialization order and constraints on this/super. |
+| C | Java equals/hashCode contract | Correct equality protocol for keys; avoid mutating hashed fields. |
+| C | Java primitive and boxed equality | Compare values safely, never rely on caching ranges. |
+| C | Java final, finally, finalize discussion | Interpret actual final/finally behavior; legacy finalization not recommended workflow. |
+| A | Java checked exception propagation | Write supported method handling declared failures with correct return. |
+| A | Java collections sorting records | Implement comparator with deterministic secondary field, no subtract-overflow. |
+| A | Java inheritance visibility and static hiding | Differentiate compile-time static lookup from virtual method dispatch. |
+| A | Java List remove overload | Remove intended index versus value using typed calls. |
+| A | Java thread runnable lifecycle | Explain start vs run and test no deterministic race output. |
+| A | Java synchronized and atomicity | Repair shared increment model; distinguish visibility and atomicity. |
+| A | Java generics invariance | Choose compatible generic argument and read/write constraints. |
+| A | Java resource handling | Use try-with-resources for allowed bounded fixture; confirm close path. |
+| C | Python unpacking and token parsing | Handle exact cardinality; explain unpack mismatch and clean validation. |
+| C | Python equality vs identity | Use equality on values, identity for None, no implementation intern tricks. |
+| A | Python dictionary missing-key handling | Use get/default with clear mutation semantics. |
+| A | Python args and kwargs | Bind positional and keyword arguments to specified signature. |
+| A | Python lambda and closures | Trace captured values accurately; fix late-binding loop example. |
+| A | Python decorator basics | Wrap a function preserving behavior; distinguish definition vs invocation. |
+| A | Python generator exhaustion | Observe one-pass iteration and create fresh iterator for second pass. |
+| A | Python exception raising and chaining | Raise meaningful custom exception for invalid domain and handle appropriately. |
+| A | Python class inheritance and super | Explain method resolution in simple single inheritance and test override. |
+| A | Python context manager and finally | Verify resource cleanup on normal and exceptional path. |
+| A | Python comprehensions versus loop | Compare semantics and choose readable bounded solution. |
+| A | Cross-language parity | Solve same defined I/O task in selected two languages and contrast negative division/equality/overflow without awarding cross-language proof automatically. |
+
+### I3.2 Data structures and algorithms
+
+#### Array, hashing and sequence transfer (25 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Frequency sort with tie rule | Sort values by count then declared secondary order; compare key sort and repeated counting. |
+| C | Find majority under existence contract | Use candidate cancellation then verify if not guaranteed. |
+| A | All values above n/k frequency | Track bounded candidates and validate true counts. |
+| C | Count target pairs | Return pair count rather than one pair; duplicates and distinct indices matter. |
+| A | Two-sum with index tie policy | Return lexicographically earliest pair under contract; prove scan and lookup behavior. |
+| A | Count zero-sum subarrays | Use prefix multiplicity and initial zero; test repeated prefix. |
+| A | Equal number of binary classes | Translate counts to signed balance and find longest valid segment. |
+| A | Subarray divisible by k | Normalize remainders for signed values and count matching prefixes. |
+| A | Longest subarray with target sum | Keep earliest matching prefix, distinguish negative values. |
+| A | Range min/max with preprocessing | Choose static sparse/range structure or brute by workload; verify identical bounds. |
+| A | Prefix XOR queries | Use XOR cancellation and inclusive endpoints. |
+| A | Count inversions | Merge-based counting, verify duplicate ordering and large result type. |
+| A | Merge sorted arrays in place | Merge from back if extra capacity, preserve contract. |
+| A | Next permutation | Find pivot/successor/reverse suffix; wrap at final arrangement. |
+| A | Sort three categories | Three-way partition, verify invariant and unknown value rejection. |
+| A | Partition around pivot | Convert arbitrary boundaries into three-way partition; no misclassified equal values. |
+| A | Minimum swaps for distinct values | Track cycle decomposition; don't assume distinct if duplicates allowed. |
+| A | Find duplicate under constrained mapping | Use cycle reasoning only for valid index mapping, not arbitrary input. |
+| A | Missing and repeated value | Use counted or algebraic approach with safe overflow and exact domain. |
+| A | Median of two sorted sequences | Partition or merge by size; handle empty one/odd-even and limits. |
+| A | Kth smallest unsorted | Use bounded heap or selection; duplicate and k validity. |
+| A | Top-k frequent values | Frequency map and heap/bucket with specified tie policy. |
+| A | Partial sort and stable grouping | Sort two separate ranges under different comparator and validate boundary. |
+| A | Reorder by constraints | Maintain relative order for designated group, specify stable vs arbitrary. |
+| A | Weighted interval coverage | Use sweep with weights and endpoint semantics. |
+
+#### Window and strings (19 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Maximum average fixed window | Compare sums instead of repeated floating rounding. |
+| A | Subarray count with at most k distinct | Count valid endings and handle k=0. |
+| A | Exactly k distinct subarrays | Difference of at-most counts where correct. |
+| A | Longest window with bounded difference | Use monotonic min/max deques, expire indices. |
+| A | Longest repeated-character replacement | Maintain counts and justify condition when shrinking. |
+| A | Smallest window subsequence | Differentiate ordered subsequence vs frequency cover. |
+| A | Find all anagram starts | Maintain incoming/outgoing frequency, report overlaps. |
+| A | Minimum swaps grouping binary labels | Fixed-size window; circular extension only when specified. |
+| A | Longest harmonious subsequence | Use counts of adjacent values, not contiguous window. |
+| A | Valid palindrome after one deletion | Check either conflicting endpoint once, not arbitrary deletions. |
+| A | Longest palindromic subsequence | DP objective differs from substring; verify small brute. |
+| A | Count palindromic substrings | Expand centers and handle repeated chars. |
+| A | Group shifted strings | Canonical difference key under stated alphabet/wrap rules. |
+| A | Decode nested repetition | Use stack/recursion, validate multi-digit counts and output bound. |
+| A | String multiplication digits | Compute exact product under bounded length, strip leading zero. |
+| A | Compare backspace-edited text | Use stack or backward scan with empty handling. |
+| A | Roman-like numeral parsing | Use precisely specified symbol grammar; reject invalid representation. |
+| E | Z-function pattern search | Compute longest prefix match, compare naive and overlaps. |
+| E | Trie wildcard search | Backtrack per-character match without conflating end-of-word. |
+
+#### Stack, linked structures, tree and heap (21 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| A | Stack with maximum | Maintain auxiliary extrema with duplicate-safe pop. |
+| A | Remove adjacent duplicate groups | Use stack counts and cascading removal; define k=1. |
+| A | Asteroid-like signed collision | Resolve opposing events with ordered rule and equal magnitude case. |
+| A | Water trapped among heights | Two pointers or stack based on side maxima; test monotonic/no water. |
+| A | Car fleet or merging moving groups | Sort positions and compare arrival times, exact rational comparator. |
+| A | Reorder linked list alternate ends | Find middle/reverse second half/merge avoiding cycles. |
+| A | Reverse linked list in k groups | Preserve final partial group according to contract. |
+| A | Add represented integers as nodes | Process carries with declared list order; zero and overflow-safe. |
+| A | Copy linked list with cross links | Preserve relative identity and null links, no alias to original. |
+| A | LRU cache | Combine map and doubly-linked recency, capacity zero and repeated access. |
+| A | Heap replace and streaming top-k | Use bounded space, repeated insert/remove and tie comparator. |
+| A | Minimum merge cost | Greedy min-heap, prove pair-selection property in valid model. |
+| A | Schedule with cooldown | Count repeated task spacing and idle slots under explicit timing. |
+| A | Tree right-side view | Select last relevant node per level under defined traversal. |
+| A | Zigzag tree traversal | Alternate level direction without reversing unrelated state. |
+| A | Construct tree from traversals | Require unique labels or declared ambiguity resolution. |
+| A | Flatten tree order | In-place link preservation and preorder result. |
+| A | Maximum width of sparse tree | Use conceptual position indexing with overflow-safe normalization. |
+| A | Tree distance between nodes | Use ancestor and depth, handle missing node contract. |
+| A | Kth common tree relation query | Use preprocessing optional; compare direct search and identity. |
+| E | Balanced BST rotations | Show AVL local rotation preserves sorted order and height. |
+
+#### Graph, DP and exact selection advanced transfer (30 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| A | Grid distance with obstacle budget | State includes residual budget, not location alone. |
+| A | Shortest path with state constraints | BFS on node+state, avoid incorrect visited collapse. |
+| A | Count shortest path ways | Combine distance and count with declared modulus and graph condition. |
+| A | Detect course prerequisite cycle | Use topological feasibility and isolate cycle evidence. |
+| A | Lexicographic topological order | Use priority frontier and define tie order. |
+| A | Shortest weighted grid path | Use Dijkstra for nonnegative cost, clarify starting cost. |
+| A | Cheapest path with limited hops | Track hop dimension, don't finalize by distance only. |
+| E | 0-1 BFS | Deque relaxation for only 0/1 weights, not all weighted graphs. |
+| A | Union islands after additions | Update components incrementally with repeated additions. |
+| E | Minimize network connection cost | Choose MST/forest and prove connectivity vs shortest path distinction. |
+| A | Bipartite grouping conflict | Verify partition or exhibit odd cycle. |
+| E | Euler trail condition | Check degree/connectivity and directed distinction under specified graph. |
+| A | Word break feasibility | DP over prefixes, define dictionary and empty string. |
+| A | Decode count of symbolic digits | Handle zero and valid pair range explicitly. |
+| A | Min jumps | Choose greedy/DP under nonnegative reach model, detect unreachable. |
+| A | Longest arithmetic subsequence | State by ending difference; avoid contiguous assumption. |
+| A | Max profit with bounded operations | Define day/holding/transaction state, fee/cooldown as separate variants. |
+| A | Two-constraint knapsack | State includes both capacities, avoid reuse in update. |
+| A | Count partitions with target difference | Derive transformed sum under validated nonnegative constraints. |
+| A | Minimum partition difference | Compute reachable sums and nearest midpoint. |
+| A | Reconstruct LIS | Recover actual valid subsequence, not length alone. |
+| A | Weighted job scheduling | Use predecessor binary search + DP; compare greedy failure. |
+| A | Burst/merge interval cost | State interval endpoints, split, safe arithmetic. |
+| E | Digit DP counting constrained numbers | Track tight/start/state, compare brute small bounds. |
+| E | Subset-mask assignment optimization | Choose bounded n with defined assignment costs, validate state. |
+| E | Segment tree range min with updates | Define identity, inclusive bounds and update; stress. |
+| E | Fenwick inversion/count rank | Coordinate compress values and preserve rank ties. |
+| E | Offline query processing | Sort events under stated monotonic condition and validate response order. |
+| E | Binary search on real answer | Use convergence/tolerance and monotonic feasibility, not integer termination. |
+| A | Mixed unfamiliar OA case | Select applicable pattern and implementation from constraints without model label, hidden edge/scale checks. |
+
+### I3.3 Logical reasoning and cognitive ability
+
+#### Pattern interpretation and deductive variants (19 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Mixed arithmetic operations series | Infer alternating operations from sufficient evidence; reject alternate plausible rules. |
+| C | Digit-based number analogy | Explain mapping by digits not surface value; unique stated rule. |
+| A | Row/column numerical matrix | Derive row or column operation and verify all complete examples. |
+| A | Missing pair in paired pattern | Check relation across all pairs and identify unique answer. |
+| C | Letter-pair symmetry | Map complementary alphabet positions and test wrap convention. |
+| A | Position/value letter pattern | Infer independent positions and letter mapping; don't invent unstated rule. |
+| A | Symbolic arithmetic substitution | Use one-to-one operator mapping, standard precedence specified. |
+| A | Codes with variable assignments | Solve mapping constrained by multiple encoded phrases. |
+| A | Code encoding by pattern position | Derive stable transformation and verify unseen token. |
+| C | Classify relation type | Choose part-whole, function, category, sequence or opposite with unique criterion. |
+| A | Syllogism possibility | Construct valid model satisfying possible conclusion without claiming necessity. |
+| A | Syllogism negative premise | Track exclusions and quantified existence carefully. |
+| A | Only and only-if language | Map direction of implication in natural statement. |
+| A | Unless and exception interpretation | Translate into logically equivalent condition with explicit inclusive meaning. |
+| A | Necessary not sufficient | Identify evidence required versus evidence that guarantees outcome. |
+| A | Must/could/cannot be true | Evaluate possible worlds with exact question type. |
+| A | Counterexample to general statement | Find one valid case negating universal claim. |
+| A | Truth-teller/liar simple | Enumerate assignments and reject self-inconsistent clues. |
+| A | Conditional chained deduction | Apply valid transitive implications, avoid reversing implication. |
+
+#### Seating, ordering and constraint reasoning (16 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Position from rank and overlap | Determine shared person's rank and total, account one shared member. |
+| A | Relative ranking with uncertainty | Find min/max possible positions from partial order. |
+| A | Two attributes linear arrangement | Place people and items jointly under adjacency and order. |
+| A | Alternating seat categories | Apply restrictions on neighbors with valid capacity. |
+| A | Circular arrangement with opposite seats | Use even number of seats and orientation constraints. |
+| A | Circular mixed inward/outward | Reason relative left/right for each person separately. |
+| A | Rectangular seating sides and corners | Use explicit seat geometry and facing direction. |
+| A | Building floors and multiple attributes | Eliminate candidate slots by exact distance and categories. |
+| A | Box stacking constraints | Infer above/below and exact intervening counts. |
+| A | Day-time scheduling multi-slot | Allocate events with nonoverlap and precedence. |
+| A | Project ordering dependency | Find feasible or forced sequence, detect cycle. |
+| A | Grouping at-least/at-most | Translate exact capacities and bounds. |
+| A | Selection with either/or policy | Distinguish inclusive and exclusive rule, verify alternatives. |
+| A | Team composition conditional | Test if a member chosen then another required or prohibited. |
+| A | Multi-attribute allocation with missing clue | Determine query answer or mark underdetermined using exhaustive fixture. |
+| A | Constraint change repair | Identify which clue makes prior arrangement invalid, repair with new evidence. |
+
+#### Spatial, visual and worklike cognitive models (20 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Left/right relative direction in narrative | Track position and facing separately. |
+| A | Map route shortest distance | Use grid displacement vs allowed path restrictions. |
+| A | Compass and bearings | Interpret degrees from declared north convention; actual turn sign correct. |
+| A | Family coded relations | Decode symbols into graph without assuming gender not stated. |
+| A | Generation counting | Count relation links with explicit sibling/partner/parent semantics. |
+| A | Calendar repeating date patterns | Compare years with leap rule; no mistaken universal cycles. |
+| A | Calendar odd-day arithmetic | Remainder after stated intervals; inclusivity convention explicit. |
+| A | Clock coincidence/opposition | Use relative hand speeds and time interval. |
+| A | Clock mirror interpretation | Map reflected time under analog face model, validate 12 boundary. |
+| A | Figure group classification | Select unique shape attribute changing across group. |
+| A | Composite rotation/reflection order | Apply transforms sequentially; generally noncommutative. |
+| A | Overlaid figure subtraction | Compute visible region/set under declared overlay rule. |
+| A | Paper fold multiple axes | Undo folds sequentially and count valid holes. |
+| A | 3D net adjacency inference | Check whether rotation can align labeled faces, not mirror. |
+| A | Painted rectangular solids | Count faces/edges/corners under cuboid dimensions including thin cases. |
+| A | Block arrangement missing cube | Compute hidden/exposed counts with specified projection. |
+| A | Attention and table comparison | Identify mismatched field in realistic records on independent speed test. |
+| A | Resource navigation puzzle | Plan shortest legal move sequence on original board; validate small BFS. |
+| A | Memory/cognitive practice | Recall only disclosed original short sequence under permitted accessibility conditions; no employer scoring inference. |
+| A | Rule-switch cognitive practice | Follow changing explicitly stated sorting rule, capture accuracy/speed separately; original interaction only. |
+
+#### Argument and decision transfer (9 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| A | Identify unsupported extrapolation | Compare conclusion with small-sample qualifier. |
+| A | Evaluate causal confounder | Choose alternate explanation that weakens causal claim. |
+| A | Best supported explanation | Select hypothesis using given evidence and explicit criteria; uncertain if multiple. |
+| A | Evidence reliability | Compare source relevance/facts under disclosed conditions, no invented authority. |
+| A | Numeric statement sufficiency | Construct two valid quantity assignments when not determined. |
+| A | Logical statement sufficiency | Test each clue alone and combined against requested binary/unique answer. |
+| A | Rule eligibility appeal | Apply correction to given record, show which decision rule changes. |
+| A | Priority decision under constraints | Select feasible option under explicit scoring objective and tie policy. |
+| A | Mixed timed reasoning set | Interleave number, arrangement, argument and spatial models; track independent skips and error classes. |
+
+### I3.4 Verbal ability, reading and workplace communication
+
+#### High-transfer grammatical errors and corrections (30 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Singular subject after of phrase | Find actual head noun and agreement; distract with nearer plural noun. |
+| C | Indefinite pronoun agreement | Use explicit standard for each/every/everyone; avoid disputed variants. |
+| A | There is/are and inverted sentence | Identify real postverbal subject under declared convention. |
+| A | Agreement with collective noun | Specify dialect and intended individual/group meaning; avoid ambiguous key. |
+| C | Do/does/did auxiliary | Select base form after auxiliary in context. |
+| C | Regular and irregular past tense | Choose correct form in original sentence and timeline. |
+| A | Present perfect versus simple past | Determine finished time vs current relevance from clear context. |
+| A | Past perfect ordering | Identify earlier event relative to past reference, no unnecessary past perfect. |
+| A | Future in time clause | Use appropriate tense after time conjunction with unambiguous sentence. |
+| C | Gerund versus infinitive | Select complement form for provided verb usage. |
+| A | Infinitive/gerund meaning shift | Differentiate stop/remember/try type meanings using context. |
+| C | a/an before sound | Choose based on initial sound including vowel-letter exceptions. |
+| A | Definite and zero article | Distinguish general category and specific known referent. |
+| C | Much/many and little/few | Match countability and positive/negative quantity nuance. |
+| C | Since and for | Distinguish starting point and period. |
+| C | During versus while | Select phrase/clause with correct structure. |
+| C | Between and among | Use contextual relationship and conventional usage, not simplistic absolute rule. |
+| A | Verb-preposition selection | Choose natural collocation from sentence context. |
+| C | Adjective order and adverb placement | Identify natural unambiguous phrasing without subjective distractors. |
+| A | Modifier scope with only | Place scope marker according to stated intended meaning. |
+| A | Pronoun reference across sentences | Identify antecedent or ambiguity across passage. |
+| A | Relative restrictive vs nonrestrictive | Use punctuation and preserve difference in group scope. |
+| A | Comparative construction | Correct parallel comparison and avoid redundant more/er. |
+| A | Correlative conjunction pairs | Align either-or, neither-nor, not only-but also correctly. |
+| C | Cause/contrast sentence linker | Identify relationship from evidence rather than memorized word. |
+| A | Mixed conditional interpretation | Choose temporal relation across cause and consequence. |
+| A | Reported questions and speech | Maintain reference and indirect question order. |
+| A | Passives and object focus | Choose appropriate voice without losing tense or meaning. |
+| A | Punctuation colon/semicolon | Connect complete ideas under convention and meaning. |
+| A | Apostrophe for possessive or contraction | Distinguish plural, possessive and omitted letters. |
+
+#### Vocabulary, comprehension and placement communication (30 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Context clue definition | Infer precise word sense from surrounding explanation. |
+| C | Context clue contrast | Use contrast marker to infer opposite meaning. |
+| A | Near-synonym connotation | Choose term fitting stated professional tone. |
+| C | Homophone choice | Select meaning-correct spelling in contextual sentence. |
+| A | Prefix and suffix semantic shift | Recognize negation, person, process or quality from word formation. |
+| A | Formal and informal register | Rewrite message for audience without changing facts. |
+| A | Common multiword expressions | Explain contextual phrase rather than rote definition. |
+| A | Sentence completion with contrast | Fill gap using whole sentence reasoning. |
+| A | Sentence completion with causal clue | Choose logically coherent cause/effect connector. |
+| A | Cloze with referent chain | Select blank based on prior pronoun/argument scope. |
+| A | Para-jumble opening and conclusion | Determine independent topic sentence and final claim. |
+| A | Para-jumble antecedent and transitions | Reorder via pronoun references and discourse links. |
+| A | Paragraph summary with qualifiers | Preserve scope and uncertainty, reject overgeneralization. |
+| C | Fact versus opinion in passage | Choose direct textual fact vs evaluative view. |
+| A | Distinguish inference from speculation | Select claim logically supported but not verbatim. |
+| A | Identify tone from evidence | Use stated wording, avoid guessing author's private mental state. |
+| A | Argument evidence relevance | Choose evidence addressing actual claim and not merely topic. |
+| A | Compare two accounts with conflict | Identify agreement/difference and unknowns without mixing attribution. |
+| A | Read technical instructions | Extract exact action sequence and constraints from original document. |
+| A | Read a workplace chart and memo | Combine directly supported quantities and prose. |
+| A | Short email correction | Fix grammar, recipient purpose, request and deadline; rubric. |
+| A | Information request reply | Answer stated questions, acknowledge missing information, propose action. |
+| A | Summarize a meeting | Extract decisions/owners/next steps from original notes; reviewed rubric. |
+| A | Picture description | Describe observable original scene, not invented intent; optional practice. |
+| A | Extempore prompt | Plan claim/example/conclusion for original topic; formative or human rubric. |
+| A | Listen for specific information | Identify numbers/action from original recording under accommodations. |
+| A | Listen for gist and paraphrase | Choose accurate summary, avoid verbatim repetition requirement unless target. |
+| A | Read-and-repeat practice | Optional speech scaffold, no unvalidated accent or hiring score. |
+| A | Group discussion contribution | Practice concise evidence-based point, respectful response and summary. |
+| A | Mixed communication rehearsal | Grammar/comprehension/writing/speaking on one topic with independent modality scores. |
+
+### I3.5 SQL and database management
+
+#### Practical query variants with isolated fixtures (32 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Between inclusive and date interval | Filter date/time with explicit closed or half-open bounds. |
+| C | IN list and exclusion | Select categories and handle NULL in predicates. |
+| C | CASE mapped labels | Derive category under ordered conditions and default. |
+| C | COALESCE/default value | Fallback on null only, preserve valid zero and empty string. |
+| C | Null-safe arithmetic | Compute invoice aggregate with explicit absent amount policy. |
+| A | String split and cleanup | Normalize values using supported dialect; retain original identifier case where required. |
+| A | Date truncation and extraction | Group by month/year with specified timezone and dialect. |
+| A | Compute elapsed interval | Compare timestamps/dates with actual unit and boundary. |
+| A | Find duplicate groups | Aggregate by composite key and HAVING count threshold. |
+| A | Remove duplicate rows safely | In isolated fixture identify canonical row by explicit tie rule, no live mutation. |
+| A | Top row per department | Use window rank with explicit tie semantics. |
+| A | Nth highest distinct by group | Handle missing nth value and null. |
+| A | Rank percentile concepts | Use supported ranking function and explain ties/denominator. |
+| A | Latest record per entity | Order by timestamp plus unique tie breaker. |
+| A | First/last event per user | Extract correct associated row, not arbitrary MIN on independent fields. |
+| A | Running balance | Use ordered ROWS frame and signed changes. |
+| A | Moving average window | Specify window size/partition and initial partial window. |
+| A | Cumulative count of categories | Use conditional aggregate/window, test ties. |
+| A | Join lookup missing value | Preserve all left entities and count only actual matches. |
+| A | Anti-join with NULL trap | Compare NOT EXISTS and NOT IN on new fixture. |
+| A | Find entities fulfilling all categories | Use counts/distinct or NOT EXISTS formulation, clarify empty required set. |
+| A | Many-to-many preaggregation | Preaggregate before join to avoid multiplication. |
+| A | Multi-level grouped report | Aggregate per entity then department; weighted measures correct. |
+| A | Percentage of total using window | Prevent zero division and choose precision. |
+| A | Union disjoint and overlapping datasets | Distinguish UNION ALL and dedup with identical schema. |
+| A | Compare snapshots | Find added/removed/changed rows by explicit key and null semantics. |
+| A | Gap detection in ordered data | Use lag/difference under explicit contiguous dates or indices. |
+| A | Consecutive streak groups | Find islands using row sequence, handle ties and missing days. |
+| A | Cohort retention toy table | Group by first event and later periods; distinguish repeated users from events. |
+| A | Relational division style query | All required options satisfied, no arbitrary assumptions. |
+| A | Transaction integrity fixture | Apply bounded updates, prove rollback on violated constraint. |
+| A | Unique conflict upsert | Compare do-nothing and update behavior under actual supported dialect. |
+
+#### DBMS implementation and interview transfer (12 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Composite versus single key | Choose key for enrollment and test duplicate combination. |
+| C | Foreign key delete rules | Predict restrict/cascade/set-null only under declared schema. |
+| A | Natural versus surrogate key | Explain update risk and uniqueness in concrete records. |
+| A | Partial dependency example | Identify violation using candidate key and nonprime attribute. |
+| A | Transitive dependency example | Decompose office contact data and show join reconstruction. |
+| A | Index selection for filter+order | Choose leading columns based on real query patterns and verify plan. |
+| A | Index versus write overhead | Compare read improvement and update cost under workload. |
+| A | Transaction lost update repair | Compare atomic update, appropriate lock/optimistic version. |
+| A | Serializable conflict and retry | Explain rollback/retry without duplicate side effect. |
+| A | Optimistic vs pessimistic concurrency | Select strategy for expected conflict rate and workload. |
+| A | View permissions vs base table | Grant only intended data access; no assumption view always secures underlying access. |
+| A | Backup and restore scenario | Design nonprod recovery verification and explain RPO/RTO as goals. |
+
+### I3.6 CS fundamentals, system engineering and interviews
+
+#### OS and architecture scenario practice (29 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | System call vs library routine | Trace app request to OS; distinguish user/kernel mode. |
+| C | Program vs process lifecycle | Explain running instance, states and resource ownership. |
+| C | Thread context and process isolation | Predict private vs shared variables and output uncertainty. |
+| A | Context switch overhead | Compare CPU-bound and I/O-bound workloads with actual assumptions. |
+| A | Preemptive vs nonpreemptive scheduler | Trace arrival before running process ends, compute metrics. |
+| A | SRTF scheduling | Update remaining burst on arrivals and preserve tie policy. |
+| A | Multilevel queue concepts | Explain distinct queues and starvation mitigation under policy. |
+| A | CPU scheduling throughput/utilization | Calculate from supplied timeline; distinguish responsiveness. |
+| C | Virtual vs physical address | Map page number and offset based on given page size. |
+| A | TLB hit and miss | Compute effective lookup under stated access costs and hit probability. |
+| A | Page table and multi-level concept | Explain address bits and memory overhead under supplied structure. |
+| A | Optimal page replacement | Compare theoretical lookahead against practical LRU/FIFO. |
+| A | Belady anomaly scenario | Trace FIFO counts for two frame sizes. |
+| A | Thrashing and working set | Reason high faults and limited memory without magical fix. |
+| A | Paging vs segmentation | Compare units, fragmentation and allocation in scenario. |
+| A | Semaphore counting capacity | Trace acquire/release with bounded resource and waiting queue. |
+| A | Lock ordering | Analyze two-thread deadlock and safe order. |
+| A | Starvation vs deadlock vs livelock | Classify observed progress pattern and propose appropriate change. |
+| A | Read-write lock choice | Compare concurrency and writer starvation policy. |
+| A | Atomic operations vs compound state | Identify race across multiple individually safe operations. |
+| A | File permissions toy | Determine read/write/execute outcomes under explicitly stated identity/mode. |
+| A | Buffered I/O and flush | Trace observable output and crash persistence caveat. |
+| A | Interrupt vs polling | Choose mechanism based on event rate and latency budget. |
+| A | Process IPC options | Compare shared memory/message pipe under isolation and ownership. |
+| C | Binary signed representation | Decode two's complement with stated width. |
+| A | Bit overflow and carry | Explain modular wrap vs undefined signed overflow by language. |
+| A | Endian representation | Decode bytes in given byte order, independent of host assumption. |
+| A | Cache locality | Compare row-major traversal under stated layout. |
+| A | Memory alignment/padding | Explain conceptual layout; exact size only with stated ABI or actual compiler. |
+
+#### Networks, HTTP, cloud and security practical scenarios (36 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | LAN, WAN and switching/routing | Trace local versus routed packet using scenario. |
+| C | IPv4 addressing and masks | Calculate network/broadcast under stated subnet policy. |
+| A | Subnet host count and CIDR | Calculate with explicit /31,/32 exclusion or convention. |
+| A | IPv6 basics | Recognize version/address format, no inaccurate broadcast analogy. |
+| C | DNS records A/AAAA/CNAME | Identify record role and caching behavior. |
+| A | DNS cache TTL and propagation | Explain stale record versus immediate authoritative update. |
+| A | DHCP lease concepts | Explain automatic configuration and lease expiry. |
+| A | ARP and neighbor resolution | Describe local link address resolution, avoid remote address confusion. |
+| C | Port/protocol selection | Identify server service endpoint versus ephemeral client port. |
+| A | TCP handshake and reliable transfer conceptual | Trace setup/ack/retry and application-level success distinction. |
+| A | TCP flow vs congestion control | Explain receiver capacity versus network congestion. |
+| A | UDP application reliability | Select suitable use and explain app-level retry where needed. |
+| A | HTTP GET/POST/PUT/PATCH/DELETE | Choose method and idempotency based on actual operation contract. |
+| A | HTTP 2xx/4xx/5xx error handling | Choose status for success/validation/auth/not found/temporary failure. |
+| A | Headers, body and content type | Read example request and identify content format/auth metadata boundaries. |
+| A | Cookies/session/token distinctions | Trace session identity and expiration/revocation. |
+| A | CORS and same-origin policy | Explain browser access policy without equating it with authentication. |
+| A | CSRF protection concept | Identify state-changing session risk and correct boundary. |
+| A | XSS escaped output | Select safe rendering for user string; no active exploitation practice. |
+| A | SQL parameterization | Bind data instead of composing query text; test safe toy fixture. |
+| A | Password hash and salting | Explain one-way verification and why fast general hash not password scheme. |
+| A | TLS trust validation concept | Explain encrypted channel and wrong certificate rejection. |
+| A | Least-privilege service role | Choose scoped access to endpoint and database. |
+| A | API pagination | Design cursor with stable ordering and no duplicate page results. |
+| A | API idempotency | Replay request and ensure single effect using operation identity. |
+| A | REST vs SOAP concepts | Compare contract/message style in role-specific discussion without claiming one always better. |
+| A | Client retry/backoff | Interpret Retry-After and avoid duplicate non-idempotent write. |
+| A | CDN cache keys and privacy | Separate immutable public assets from personalized responses. |
+| A | Reverse proxy and load balancer | Trace request routing and upstream failure. |
+| A | Queues and background tasks | Choose asynchronous processing and document retry/duplicate handling. |
+| A | Container image vs running container | Explain build/run and immutable package versus mutable state. |
+| A | Cloud public/private service boundaries | Choose deployment path with least exposure. |
+| A | Serverless cold/warm behavior | Compare actual measured latency and resource constraints. |
+| A | Object storage versus DB | Select based on transactional lookup vs immutable asset access. |
+| A | Data-science screening basics | Interpret train/test separation, leakage and basic accuracy without claiming unsupported ML expertise. |
+| A | Basic data cleaning in code | Handle null/category/duplicate CSV records under declared rules; role-specific. |
+
+#### OOP, software engineering, Git and product interview scenarios (44 transfer targets)
+
+| Priority | Named model variation | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Object state isolation | Create two objects and alter one without unexpected shared field. |
+| C | Constructor overload | Choose legal overload and initialize invariants under language rules. |
+| A | Interface segregation | Avoid requiring unrelated methods in toy interface. |
+| A | Substitution contract | Test subtype preserving pre/postconditions, not just syntax inheritance. |
+| A | Open-closed concept | Add new supported strategy without changing unrelated client logic. |
+| A | Dependency direction | Choose dependency on interface vs concrete service for tests. |
+| A | Singleton tradeoff | Describe state/initialization and why hidden globals impede tests; no forced pattern. |
+| A | Factory strategy selection | Choose implementation from validated config and reject unsupported choice. |
+| A | Observer event ordering | Explain subscribe/unsubscribe, duplicate delivery and cleanup. |
+| A | Exception vs return result design | Choose explicit failure contract and preserve meaningful context. |
+| C | Requirement acceptance criteria | Convert a vague feature into observable behavior and edge cases. |
+| A | Functional vs nonfunctional requirement | Separate operation correctness from latency/security/capacity. |
+| A | Test equivalence partition | Choose valid/invalid partitions for bounded input. |
+| A | Boundary-value test design | Select min/max and just-outside values; distinguish contract and invalid. |
+| A | Mock versus real integration | Explain which failure a mocked test cannot detect. |
+| A | Property-based testing | Describe invariant and independent oracle for small inputs. |
+| A | Regression bug report | Give reproduction, expected/actual and isolated regression proof. |
+| A | Git staging and partial commit | Inspect diff and stage only intended changes. |
+| A | Branch and worktree isolation | Explain safe parallel development with clear ownership. |
+| A | Git merge vs rebase | Choose appropriate shared-history policy and conflict handling. |
+| A | Restore vs revert | Recover change without deleting teammates' commits. |
+| A | CI deployment failure rollback | Identify failed gate, stop rollout, restore known artifact and preserve evidence. |
+| A | Schema migration and backfill | Design additive change with rollback/compatibility and isolated tests. |
+| A | Logging and metrics | Correlate request/error without exposing secrets or private code. |
+| A | Latency budget reasoning | Separate network, backend, DB and runtime, use observed measurements. |
+| A | System design requirement sizing | Estimate request and data rates from stated assumptions, communicate uncertainty. |
+| A | Database model project interview | Show schema constraints and one query from actual project. |
+| A | API contract project interview | Explain endpoints, token scopes, validation and rollback. |
+| A | Frontend state project interview | Explain loading/error/retry/durable progress with demo from actual project. |
+| A | Security project interview | Explain actual auth boundary and known limitations, not unsupported certification. |
+| A | Performance project interview | Present real benchmark sample and environment; compare before/after or state unknown. |
+| A | Trade-off follow-up | Respond to new requirement that changes architectural choice and justify. |
+| A | Project debugging live task | Reproduce failing toy feature, isolate root cause and fix under tests. |
+| A | Code review live task | Explain potential failure and propose minimal reproducible test, no need to rewrite all. |
+| A | Project résumé cross-question | Clarify individual responsibility and avoid attributing team work as personal. |
+| C | Introduce yourself for technical role | Short truthful profile, specific skill and project evidence. |
+| A | Explain why this role | Link genuine interest/skills to verified role requirements. |
+| A | Explain academic or project setback | State real situation, actions and learning without fabricating. |
+| A | Conflict under deadline | Explain prioritization, communication and tradeoff from genuine example. |
+| A | Relocation or working-condition preference | Give honest preference and ask clarification rather than memorized agreeable answer. |
+| A | Salary and service-agreement discussion | Ask factual terms and clarify expectations, no unsupported legal advice or scripted promises. |
+| A | Group discussion disagreement | Make constructive evidence-based response and summarize common ground. |
+| A | Case-study business reasoning | Identify constraints, feasible options, risks and validation metric with human rubric. |
+| A | Mock technical panel follow-up | Respond to new scenario after first answer; distinguish unknown, attempt and verified result. |
+
+
+## I4. Final student experience, curriculum-to-round linkage and operational readiness
+
+**North star:** independently solve an unfamiliar role-relevant problem, explain why solution works, demonstrate retained competence later, and know what to learn next. Not a completion percentage, decorative XP, scraped past-question memorization, or hiring probability. Keep user-facing language concrete. 1,311 curriculum targets and 15,000 planned items stay behind the catalog, not a dashboard wall. Progressive disclosure: home shows single next action with reason and expected time, a few meaningful alternatives, actual stage progress, and due revisions. Explore shows optional groups, model families, labs, formula book and problem search. Company prep shows date/role/round, evidence source and confidence, verified format where available, required/recommended topic gaps and eligible mocks. General coding track has just CT/selected language/DSA by default; selected second language shares concepts but proves language implementations separately. Placement plan balances short quant/reasoning/verbal practice with longer selected-language/DSA, CS/SQL and communication sessions according to constraints. Clear adaptive triage for 3-day or 7-day learner timelines: honest remaining coverage, non-guaranteed readiness, no impossible forced breadth. Avoid showing unavailable modules as completed, or unresolved route as blank/loop.
+
+**Shared implementation invariant:** every independently assessable teaching module has validated source, named outcomes, meaningful seven-beat (or compact equivalent) learning, deterministic visual state, visible worked example and independently solved formative practice, original fresh independent item, observed error/uncertainty, discriminating diagnostic probe, targeted repair, fresh independent retest, retrieval/retention and next plan action after authoritative evidence. H5 governs independent behavior through shared learning, grading, diagnostic, repair and orchestration interfaces—not independently rewritten engines. For oral/written/behavioral performance, provide actual independent human/validated rubric review where supported or label formative only and do not silently inflate readiness. No mandatory long diagnostic before learning. Downstream links derived from existing actual prerequisites/graph, not every model connected to all others. Mappings in coverage ledger must be versioned, testable and actual. Formula/concept sheet states conditions, units, common error and valid shortcut derivation; during closed assessment disable answer assistance.
+
+**Visual identity and workflow:** reference notebook remains immutable, light mature identity with distinct semantic accent palettes. Code/trace/output/variables synchronized with actual computation or explicitly labeled simulation; quant formula derives with changing denominator/rate timelines; reasoning constraint board and orientation, visual elimination and probe; verbal evidence/clauses and natural readable passage; SQL rows and multiplicity, OS/locks/resource/request timelines; interview and mock neutral workspace. Purposeful GSAP transition, seekable/reversible steps, reduced motion, keyboard, mobile, accessible alternatives and pause/cancel; no full-bank import, no hundreds of components, no raw animated frame writes. Actual runtime selected language warm/cold paths, no silent simulation masquerading as compilation. H/F compiler gate and one visible/two hidden min cases plus private correctness/scale regressions. Assets published/versioned only after verified manifest and exact runtime compatibility.
+
+**Seven student stage rehearsals across company lenses:** (1) cognitive and verbal screening, (2) pseudocode/programming MCQs, (3) basic coding execution, (4) standard/advanced DSA according to actual target, (5) SQL and technical CS/OOP, (6) communication/case study/project discussion, (7) mock technical and HR follow-up. This is a platform coverage design, not every company's stage sequence. Each role version selects supported rounds, declared settings and eligible item pools; time, scoring/attempt policy and allowed resources are explicit, with actual source evidence. Assess section accuracy, independent application, retention and pace separately. Independent test rounds do not offer live hints or answer reveal. Report facts and uncertainty after submission, no assessed hiring odds. Use real grader for code and supported SQL, no protected answers or private tests in browser. User feedback from preparation/mock and optional anonymized real experience categories informs future gap corrections, not collection of confidential exam contents.
+
+## I5. Freeze execution plan — reuse first and prove real production readiness
+
+**Do not authorize launch from this PRD, a demo, screenshot, bulk schema passing, payment interest, 10k waiting-list claim, or successful build.** Owner says approximately 10k users are waiting; that is a founder-reported opportunity, not independently verified concurrent usage, confirmed revenue, or tested capacity. Launch workload and revenue forecasts must use measured registrations/activation/usage and actual verified paid entitlements/payment reconciliations; don't substitute projected sales. Full curriculum is target; gate public availability to real verified coverage with honest missing/coming-soon labels, and avoid selling functionality not supported. Founder has final go/no-go decision based on current evidence.
+
+**Required execution order (timebox and parallelize disjoint owners without rewriting):**
+
+1. **Freeze / reconcile day 0:** inspect actual main and active worktrees before modifying; map existing 2,000 reference manifests, source drafts, branch content, existing DSA/SQL/compiler labs and canonical bank to named G/H/I models. Preserve unique work, retire duplicates only after exact references/tests, track missing, source found, mapped, content reviewed, approved, E2E verified, blocked separately. No deletion of BountyOps or live runtime packages without verified separate procedure. Build source-bound gap ledger with actual module and question roles, release version, provenance, family and owner; no mass rewrite, no invented approvals. Current code may have frozen allocation different from new design plan; map accepted rollout target intentionally, do not mutate allocation constants or live data behind teammates.
+2. **Golden vertical slices, first priority:** use one representative actual released learner path each for code/Java, C/C++/Python where claimed, DSA, quant, constraint reasoning, verbal, SQL, CS and mock/interview support. Validate recorded outcome, direct independent pass/fail, cause uncertain/probe, formative repair, fresh retest, delayed due review and updated recommendation, real authenticated DB, cross-device resume and privacy boundary. Include runtime failure and missing family, no AI provider, network outage, unsupported item, reduced motion and mobile. If broken, fix canonical engine/adapter once and regress all shared consumers; verify no duplicate router, bank, renderer, grade/evidence/orchestrator. Don't bulk author 500+ before golden proof.
+3. **Content path:** run deterministic source/schema/manifest validation at full inventory, actual answer/key/hidden case verification, independent family separation and human/content review; preserve provenance and quarantine. Prioritize C outcomes and company-role-required applied variations. Only original reviewed/authorized tasks; no LLM canonical key/approval. Every coding/SQL claimed language/dialect case verified on actual authoritative version and representative reference/wrong candidate; sample-visible output parity. Independent grading and family exposure gates, exact source hash. Record content counts separately for physical files, unique lesson references, named outcomes, actual reviewed and approved release, verified e2e and distinct initial/retest/retention supply. Missing model doesn't become magically completed. Work in small bounded batches, stable source manifests, coordinator verifies and merges reviewed PRs.
+4. **Integration and scalability:** validate real login/logout/authorization, onboarding, planning, dashboard, lessons/practice, assessment, repair/retention, company mock, subscription/payment events, quotas, founder access. Actual PostgreSQL integration migration, RLS/role tests, idempotent authoritative grade/evidence/reward, no race duplicates or hidden keys. Benchmark actual frontend device/network, API, DB, compiler package delivery, queue and judge under target load. Use H/F gates, stable API/DTO and preserve cache policy. No production mutation authorized by document.
+5. **Staged rollout / release:** capture exact tested commit, content release and runtime hashes; staging with representative users and actual flows; explicit go/no-go. Start controlled pilot with reviewed available content, monitor errors, queue, DB pool, latency, signup/grade and paid entitlement reconciliation, pause capacity if measured thresholds violated. Expand only after representative load/soak and real metrics under bounded cohorts (e.g. 100 → 500 → 2,000 → broader up to declared demand; illustrative cohorts not actual enrollment or a promise). Record rollback/change migration and payment incident plan; allow feedback and transparently mark unavailable topics. No fake "complete A–Z" marketing when missing.
+6. **Scope change control:** curriculum v1.4 now frozen as design. Fix real correctness/education/availability defects; new model only with documented reason/placement role and explicit owner approval. Prioritize launch-blocking defects over cosmetic enhancements. Each reporting agent sends exact branch/commit, paths intentionally changed, tests executed including real results, what is verified, blockers, revert path and cross-owner contract changes. No broad redesign, no rewriting shared files or competing PRDs. No claim of completed work from agent summary alone; verify actual artifacts, tests and live/staging state. Security/privacy, accessibility, assessment integrity and protected tests are non-negotiable.
+
+### I6. Final measurable go/no-go gates
+
+Use existing repo gates and F6 budgets with actual environment and observed evidence. The following are required decision groups, not outputs of this doc. If a target fails, explain and block affected feature/rollout, or scope down safely with explicit founder review; no bypass of grade/security/payment correctness. Current actual status must be gathered from repo, CI, staging, content manifests and deployed service, not historical reports.
+
+| Gate | What must be demonstrated before declaring readiness |
+|---|---|
+| Content and curriculum | G/H/I named coverage audit, real canonical module/question mapping, independently reviewed items and source-hash approval, published eligible counts and exact available scope. For any released model, initial independent/retest/retention supply distinct from exposed families, reviewed precision/ambiguity, correct tests; no release from unapproved drafts, no empty stub or fabricated model. |
+| Student journey | Actual authenticated browser journeys on representative constrained mobile and desktop for all enabled streams; resume across sessions, current plan/ribbons, compiler visual clarity, real correct/incorrect outcomes, missing pool/blocked state, repair/retest and due review, access controls, reduced motion, no keyboard dead ends. |
+| Judge and compiler | All claimed language/runtime versions independently executed for selected reference corpus and counterexamples, visible sample + at least two distinct private tests and scale coverage, private tests never transmitted, stdout/error/cancel/parity, unsupported cases blocked, immutable package hash/CDN integrity, measured cold/warm latency/bytes. No local cleanup on unverified delivery or active worktree path. |
+| Database and evidence | Real PostgreSQL integration tests with test accounts and least privilege, reversible migrations, atomic write/retry/version semantics, duplicate/out-of-order grade attempts, canonical evidence/plan/retention projection and one reward effect. Cross-device progress, owner boundaries and no secret material in logs/analytics. Appropriate query plans and pool/lock behavior under workload. |
+| Auth, payments and Pro | Auth ownership and session behavior, test-mode or approved safe payment flow + verified signature/replay/idempotency, retry/refund/failed/pending handling under actual provider policy, no client privilege escalation, verified entitlement expiry/quota/rate limit and accurate user feedback. Finance/founder view uses reconciled actual provider data only; no claim of paid revenue without evidence. |
+| Capacity / operational readiness | Use actual staged load ramp with synthetic non-sensitive test accounts and realistic task mix. Separate 10k registered/waiting users from simultaneous sessions/requests per second; model cohort sizes, burst logins, lesson/CDN reads, API/DB traffic, compiler downloads/run versus judge submissions. Record users, request rates, p50/p95/p99, error %, queue age/depth, saturation, DB/CPU/memory/connections, cold/warm and cache behavior. Set safe rollout ceiling from measured system, backpressure, rate limit and rollback results. No claim of 10k concurrent capacity without an actual matching test. |
+| Error and privacy operations | Actionable sanitized error and performance telemetry, incident owner/on-call/rollback steps, backups with restore verification, admin RBAC and audit, minimal collection, no raw private answer/question/code logs, consent/retention policy and deletion/export boundary. No hidden provider/model dependence for deterministic core. |
+| UX / content clarity | Real visual walkthroughs of lesson, independent assessment, repair and dashboard, clear semantic motion and task focus, accessibility and responsive constraints; original Java example behavior intact. Test loading/error/offline/empty/slow/limit settings and prevent layout shift; no decorative fake progress, generic duplicate screens or overwhelming syllabus. |
+| Revenue and user trust | Clearly define paid versus free features that actually work, correct access/payment receipt/entitlement and failure messaging, no unavailable advertised feature accepted as complete, real analytics with denominators and freshness. Acquisition/waitlist interest and stated expected revenue not booked revenue or guaranteed payment. |
+
+**Final coordinator report:** one short canonical status per batch with tested commit/content/runtime versions, model-level coverage + independent supply per domain, real E2E flows (pass/fail/blocked), load/performance evidence, risk/owner/next action, exact release scope and explicit deployment decision. No agent may promote unverified content, fabricate test evidence, claim the curriculum/runtime is fully ready or deploy because time is short. Preserve current branch work and BountyOps. The user requested the ultimate placement product—not unlimited scope churn. This final PRD version is the implementation contract for subsequent work; additions require documented evidence and founder approval.
 
