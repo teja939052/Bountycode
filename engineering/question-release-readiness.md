@@ -11,7 +11,18 @@ From `backend/`:
 ```powershell
 python -m app.scripts.build_question_release_readiness `
   --backend-root . `
+  --compiler-evidence docs/research/question_execution_certification_v2.json `
+  --independent-evidence docs/research/question_independent_verification_v1.json `
   --output docs/research/question_release_readiness_v1.json
+```
+
+Build deterministic non-compiler evidence first when the versioned artifact is
+not already present:
+
+```powershell
+python -m app.scripts.run_question_independent_verification `
+  --backend-root . `
+  --output docs/research/question_independent_verification_v1.json
 ```
 
 The command refuses to run a partial bank. It verifies the correction-bank
@@ -64,9 +75,9 @@ with `processed`, `status_counts`, `gate_counts`, and the queue lengths.
 
 ## Latest bounded run
 
-The full-bank command was run against the committed correction bank and emitted
-the temporary artifact with SHA-256
-`093be4f04fc02b416edcbecdba66e73fad687f8648f0821fb676bc05c3bb2fae`.
+The full-bank command was rerun against the committed correction bank with
+current compiler and bounded deterministic non-compiler evidence. The evidence
+artifacts are content-digest bound and contain no answer keys or private tests.
 
 | Measure | Count |
 |---|---:|
@@ -75,15 +86,15 @@ the temporary artifact with SHA-256
 | `UNVERIFIED` | 10,000 |
 | Visual gate passed | 10,000 |
 | Structural gate passed | 0 |
-| Execution gate passed | 0 |
+| Execution gate passed | 1,116 |
 | Mapping gate passed | 0 |
 | Compiler gate | 6,407 not applicable; 3,593 failed; 0 passed |
 | Provenance records preserved | 10,000 |
 | Quarantined / release eligible / promoted | 10,000 / 0 / 0 |
 
-This is the expected safe result for the current bank: the visual requirement
-is complete, while current content-bound execution evidence and explicit
-canonical mappings are not present in the materialized records. The existing
-legacy compiler artifact was loaded only as evidence inventory; its rows lack a
-current payload digest and were therefore rejected as stale rather than used
-for readiness.
+This is the expected safe result for the current bank: 1,116 records now have
+real bounded deterministic answer evidence, while 8,884 remain blocked and all
+10,000 still lack the complete structural/mapping/trust chain. The compiler
+artifact currently certifies only the executable Python records available in
+the bank; missing C/C++/Java implementations and failed/pending contracts stay
+blocked. No record was promoted.

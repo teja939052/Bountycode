@@ -95,6 +95,13 @@ authorize database writes to live systems or promotion of unverified content.
   native compiler evidence, PostgreSQL release metadata, and human review
   remain required.
 
+- The frozen A-to-Z allocation is now represented by a deterministic alignment
+  service: 5,500 formative and 4,500 private-independent targets across ten
+  groups, D1–D5 depth labels, and six-family retest checks. A bounded
+  non-compiler verifier produced content-bound evidence for 1,116 of the
+  materialized records; 8,884 remain blocked. This evidence improves the
+  execution gate only and does not promote or serve content.
+
 ## Batch 1 evidence
 
 The governed-bank audit is intentionally an audit-only operation. It accessed no

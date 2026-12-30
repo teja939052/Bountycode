@@ -43,6 +43,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--backend-root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--compiler-evidence", type=Path, default=None)
+    parser.add_argument("--independent-evidence", type=Path, default=None)
     return parser
 
 
@@ -52,6 +53,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     artifact = process_materialized_bank(
         backend_root,
         compiler_evidence_path=args.compiler_evidence,
+        independent_evidence_path=args.independent_evidence,
     )
     output = args.output.resolve() if args.output.is_absolute() else (backend_root / args.output).resolve()
     artifact_sha256 = _write_atomic(output, artifact)

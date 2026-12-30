@@ -115,6 +115,39 @@ def test_digest_mismatch_is_quarantined_even_when_execution_says_passed(monkeypa
     assert "content_digest_mismatch" in record["remediation"]["reason_codes"]
 
 
+def test_independent_verifier_envelope_is_accepted_when_content_bound(monkeypatch):
+    monkeypatch.setattr(
+        readiness,
+        "bind_question_visualization",
+        lambda candidate: {
+            "available": True,
+            "engine": "question_math",
+            "steps": [{"step": 1}],
+            "provenance": {"execution_verified": True},
+        },
+    )
+    candidate = _candidate()
+    candidate.pop("execution_validation")
+    candidate["payload"]["question"] = "What is 50% of 600?"
+    candidate["payload"]["options"] = ["250", "300", "350", "400"]
+    candidate["payload"]["correct_index"] = 1
+    candidate["payload"]["correct_answer"] = "300"
+    external = {
+        "candidate_id": candidate["candidate_id"],
+        "payload_sha256": _payload_digest(candidate["payload"]),
+        "status": "passed",
+        "independent_correctness_verified": True,
+        "cases_checked": 1,
+        "cases_passed": 1,
+        "case_results": [{"status": "passed"}],
+    }
+
+    record = readiness.evaluate_candidate(candidate, bank_path="fixture.json", external_evidence=external)
+
+    assert record["gates"]["execution"]["passed"] is True
+    assert record["evidence"]["selected_execution"] is True
+
+
 def test_full_materialized_bank_is_processed_without_promotion():
     artifact = readiness.process_materialized_bank()
     summary = artifact["summary"]

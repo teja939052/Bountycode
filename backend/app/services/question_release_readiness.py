@@ -35,7 +35,8 @@ from app.services.question_visual_binding import bind_question_visualization
 SERVICE_VERSION = "question-release-readiness.v1"
 ARTIFACT_VERSION = "question-release-readiness-artifact.v1"
 DEFAULT_BANK_DIR = Path("app/data/candidates/question_corrections_v1")
-DEFAULT_COMPILER_EVIDENCE = Path("docs/research/question_execution_certification_v1.json")
+DEFAULT_COMPILER_EVIDENCE = Path("docs/research/question_execution_certification_v2.json")
+DEFAULT_INDEPENDENT_EVIDENCE = Path("docs/research/question_independent_verification_v1.json")
 EXPECTED_MATERIALIZED_COUNT = 10_000
 
 _MAPPING_ISSUES = frozenset({"invalid_skill_mapping", "missing_mapping"})
@@ -190,6 +191,36 @@ def load_compiler_evidence(path: str | Path | None, root: str | Path | None = No
     return result
 
 
+def load_independent_evidence(path: str | Path | None, root: str | Path | None = None) -> dict[str, dict[str, Any]]:
+    """Load deterministic non-compiler evidence without trusting its presence.
+
+    The independent verifier emits the same content-bound case envelope used
+    by the execution gate.  This loader deliberately keeps blocked records in
+    the map so the evaluator can report their reason rather than silently
+    treating an absent row as a pass.
+    """
+
+    if path is None:
+        path = DEFAULT_INDEPENDENT_EVIDENCE
+    evidence_path = Path(path)
+    if not evidence_path.is_absolute():
+        evidence_path = (_backend_root(root) / evidence_path).resolve()
+    if not evidence_path.is_file():
+        return {}
+    packet = json.loads(evidence_path.read_text(encoding="utf-8"))
+    records = packet.get("records") if isinstance(packet, Mapping) else None
+    if not isinstance(records, list):
+        return {}
+    result: dict[str, dict[str, Any]] = {}
+    for row in records:
+        if not isinstance(row, Mapping):
+            continue
+        candidate_id = _text(row.get("candidate_id"))
+        if candidate_id:
+            result[candidate_id] = dict(row)
+    return result
+
+
 def _evidence_candidates(candidate: Mapping[str, Any], external: Mapping[str, Any] | None) -> list[dict[str, Any]]:
     values: list[dict[str, Any]] = []
     for key in ("compiler_evidence", "execution_validation", "answer_verification"):
@@ -202,7 +233,11 @@ def _evidence_candidates(candidate: Mapping[str, Any], external: Mapping[str, An
         if isinstance(value, Mapping):
             values.append(dict(value))
     if isinstance(external, Mapping):
-        values.append(dict(external))
+        rows = external.get("evidence_rows")
+        if isinstance(rows, list):
+            values.extend(dict(row) for row in rows if isinstance(row, Mapping))
+        else:
+            values.append(dict(external))
     return values
 
 
@@ -619,6 +654,7 @@ def process_materialized_bank(
     root: str | Path | None = None,
     *,
     compiler_evidence_path: str | Path | None = None,
+    independent_evidence_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run the readiness gates across the complete committed 10,000 bank."""
 
@@ -627,7 +663,16 @@ def process_materialized_bank(
         raise ValueError(
             f"release-readiness requires exactly {EXPECTED_MATERIALIZED_COUNT} materialized candidates; got {len(candidates)}"
         )
-    evidence = load_compiler_evidence(compiler_evidence_path, root)
+    compiler_evidence = load_compiler_evidence(compiler_evidence_path, root)
+    independent_evidence = load_independent_evidence(independent_evidence_path, root)
+    evidence: dict[str, dict[str, Any]] = {}
+    for candidate_id in sorted(set(compiler_evidence) | set(independent_evidence)):
+        rows: list[dict[str, Any]] = []
+        if candidate_id in compiler_evidence:
+            rows.append(compiler_evidence[candidate_id])
+        if candidate_id in independent_evidence:
+            rows.append(independent_evidence[candidate_id])
+        evidence[candidate_id] = {"evidence_rows": rows}
     bank_paths = {domain: data["path"] for domain, data in bank["file_evidence"].items()}
     artifact = process_candidates(candidates, bank_paths=bank_paths, external_evidence=evidence)
     artifact["content"] = {
@@ -637,7 +682,9 @@ def process_materialized_bank(
         "materialized_count": len(candidates),
         "file_evidence": bank["file_evidence"],
         "compiler_evidence_path": str(compiler_evidence_path or DEFAULT_COMPILER_EVIDENCE),
-        "compiler_evidence_rows_loaded": len(evidence),
+        "compiler_evidence_rows_loaded": len(compiler_evidence),
+        "independent_evidence_path": str(independent_evidence_path or DEFAULT_INDEPENDENT_EVIDENCE),
+        "independent_evidence_rows_loaded": len(independent_evidence),
     }
     return artifact
 
@@ -648,6 +695,7 @@ __all__ = [
     "SERVICE_VERSION",
     "evaluate_candidate",
     "load_compiler_evidence",
+    "load_independent_evidence",
     "load_materialized_candidates",
     "process_candidates",
     "process_materialized_bank",

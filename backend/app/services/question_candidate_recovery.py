@@ -54,6 +54,18 @@ _QUESTION_TYPES = frozenset(
     }
 )
 _PROMPT_ALIASES = ("prompt", "text", "question_text")
+_CASE_ALIAS_GROUPS = (
+    ("test_cases", ("testcases", "visible_test_cases")),
+    ("hidden_test_cases", ("hidden_testcases", "hidden_tests")),
+)
+_HINT_ALIASES = ("hints", "progressive_hints", "hint_steps")
+_ESTIMATED_TIME_ALIASES = (
+    "estimated_time",
+    "time_minutes",
+    "duration_minutes",
+    "duration_min",
+    "est_minutes",
+)
 _SOURCE_CLAIM_FIELDS = (
     "source_url",
     "source",
@@ -154,6 +166,14 @@ def _json_equal(left: Any, right: Any) -> bool:
         return left == right
 
 
+def _payload_hash(value: Mapping[str, Any]) -> str:
+    """Hash the complete candidate payload, including mechanical metadata fixes."""
+
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    ).hexdigest()
+
+
 def _alias_compare(field: str, value: Any) -> Any:
     if field == "companies":
         values = [value] if isinstance(value, str) else value if isinstance(value, list) else []
@@ -165,6 +185,203 @@ def _alias_compare(field: str, value: Any) -> Any:
     if isinstance(value, str):
         return value.strip()
     return value
+
+
+def _repair_case_aliases(
+    raw: Mapping[str, Any],
+    repaired: dict[str, Any],
+    corrections: list[dict[str, str]],
+    conflicts: list[str],
+) -> None:
+    """Collapse only equivalent visible/hidden case aliases.
+
+    An empty alias carries no grading evidence and may be replaced by a
+    populated sibling.  Two populated aliases are collapsed only when their
+    JSON values are identical.  A disagreement is left untouched and marks the
+    canonical field as conflicting so the candidate remains quarantined.
+    """
+
+    for canonical, aliases in _CASE_ALIAS_GROUPS:
+        names = (canonical,) + aliases
+        present = [(name, raw.get(name)) for name in names if name in raw]
+        populated = [(name, value) for name, value in present if _present(value)]
+        if not populated:
+            continue
+
+        baseline = populated[0][1]
+        if any(not _json_equal(baseline, value) for _, value in populated[1:]):
+            conflicts.append(canonical)
+            continue
+
+        if canonical not in raw or not _present(raw.get(canonical)):
+            source_name, source_value = populated[0]
+            repaired[canonical] = deepcopy(source_value)
+            corrections.append({
+                "field": canonical,
+                "from": source_name,
+                "reason": "equivalent_case_alias_copied",
+            })
+
+        # Keep exactly one canonical alias after equivalence has been proven.
+        for alias in aliases:
+            if alias in repaired:
+                repaired.pop(alias, None)
+                corrections.append({
+                    "field": canonical,
+                    "from": alias,
+                    "reason": "equivalent_case_alias_collapsed",
+                })
+
+
+def _numeric_minutes(value: Any) -> int | None:
+    """Return a valid integer minute value, never parsing prose or booleans."""
+
+    if type(value) is int and 1 <= value <= 120:
+        return value
+    if type(value) is float and value.is_integer() and 1 <= int(value) <= 120:
+        return int(value)
+    return None
+
+
+def _repair_estimated_minutes(
+    raw: Mapping[str, Any],
+    repaired: dict[str, Any],
+    corrections: list[dict[str, str]],
+    conflicts: list[str],
+) -> None:
+    """Copy a missing estimate only from an unambiguous numeric time field."""
+
+    if _present(raw.get("estimated_minutes")):
+        return
+
+    sources = [(name, raw.get(name)) for name in _ESTIMATED_TIME_ALIASES if name in raw and _present(raw.get(name))]
+    numeric = [(name, minutes) for name, value in sources if (minutes := _numeric_minutes(value)) is not None]
+    if not numeric:
+        return
+
+    # A prose range or another non-numeric alias cannot be reconciled safely
+    # with a numeric value.  Leave the record blocked instead of choosing one.
+    if any(_numeric_minutes(value) is None for _, value in sources):
+        conflicts.append("estimated_minutes")
+        return
+    if len({minutes for _, minutes in numeric}) != 1:
+        conflicts.append("estimated_minutes")
+        return
+
+    source_name, minutes = numeric[0]
+    repaired["estimated_minutes"] = minutes
+    corrections.append({
+        "field": "estimated_minutes",
+        "from": source_name,
+        "reason": "explicit_numeric_time_alias",
+    })
+
+
+def _hint_texts(value: Any) -> list[str] | None:
+    """Extract existing hint text without resolving ambiguous shapes."""
+
+    values = [value] if isinstance(value, str) else value if isinstance(value, list) else None
+    if values is None:
+        return None
+    result: list[str] = []
+    for item in values:
+        if isinstance(item, str):
+            text = item.strip()
+        elif isinstance(item, Mapping):
+            candidates = [item.get(key) for key in ("text", "hint", "content", "explanation") if _present(item.get(key))]
+            if not candidates or any(str(candidate).strip() != str(candidates[0]).strip() for candidate in candidates[1:]):
+                return None
+            text = str(candidates[0]).strip()
+        else:
+            return None
+        if not text:
+            return None
+        result.append(text)
+    return result
+
+
+def _hint_reveals_answer(hints: list[str], record: Mapping[str, Any]) -> bool:
+    """Reject normalization when an existing hint directly states the answer."""
+
+    answer_fragments: list[str] = []
+    answer = record.get("correct_answer")
+    if _text(answer):
+        answer_fragments.append(str(answer).strip())
+    index = record.get("correct_index")
+    options = record.get("options")
+    if type(index) is int and isinstance(options, list) and 0 <= index < len(options):
+        option = options[index]
+        if isinstance(option, Mapping):
+            option = option.get("text")
+        if _text(option):
+            answer_fragments.append(str(option).strip())
+
+    solution = record.get("solution")
+    code = solution.get("code") if isinstance(solution, Mapping) else solution if isinstance(solution, str) else None
+    folded_hints = [hint.casefold() for hint in hints]
+    for fragment in answer_fragments:
+        folded = fragment.casefold()
+        if len(folded) < 3:
+            if any(hint.strip() == folded for hint in folded_hints):
+                return True
+        elif any(folded in hint for hint in folded_hints):
+            return True
+    return isinstance(code, str) and len(code.strip()) >= 16 and any(code.strip() in hint for hint in hints)
+
+
+def _dedupe_hints(hints: list[str]) -> list[str]:
+    result: list[str] = []
+    seen: set[str] = set()
+    for hint in hints:
+        key = hint.casefold()
+        if key not in seen:
+            seen.add(key)
+            result.append(hint)
+    return result
+
+
+def _repair_progressive_hints(
+    raw: Mapping[str, Any],
+    repaired: dict[str, Any],
+    corrections: list[dict[str, str]],
+    conflicts: list[str],
+) -> None:
+    """Normalize only an existing, distinct, non-answer hint scaffold."""
+
+    present = [(name, raw.get(name)) for name in _HINT_ALIASES if name in raw and _present(raw.get(name))]
+    if not present:
+        return
+    extracted = [(name, _hint_texts(value)) for name, value in present]
+    if any(value is None for _, value in extracted):
+        return
+    normalized_values = [_dedupe_hints(value) for _, value in extracted if value is not None]
+    if any(not _json_equal(normalized_values[0], value) for value in normalized_values[1:]):
+        conflicts.append("hints")
+        return
+
+    source_name, hints = extracted[0]
+    assert hints is not None
+    hints = _dedupe_hints(hints)
+    distinct = {hint.casefold() for hint in hints}
+    if len(distinct) < 2 or _hint_reveals_answer(hints, repaired):
+        return
+
+    deduped = hints
+    if repaired.get("hints") != deduped:
+        repaired["hints"] = deduped
+        corrections.append({
+            "field": "hints",
+            "from": source_name,
+            "reason": "existing_progressive_non_answer_steps",
+        })
+    for alias in _HINT_ALIASES[1:]:
+        if alias in repaired:
+            repaired.pop(alias, None)
+            corrections.append({
+                "field": "hints",
+                "from": alias,
+                "reason": "equivalent_hint_alias_collapsed",
+            })
 
 
 def _repair_schema_aliases(raw: Mapping[str, Any]) -> tuple[dict[str, Any], list[dict[str, str]], list[str]]:
@@ -202,7 +419,6 @@ def _repair_schema_aliases(raw: Mapping[str, Any]) -> tuple[dict[str, Any], list
     coalesce("options", ("choices",))
     coalesce("correct_index", ("answer_index",))
     coalesce("companies", ("company", "company_tags"))
-    coalesce("hidden_test_cases", ("hidden_testcases", "hidden_tests"))
     coalesce("rubric", ("evaluation_rubric",))
 
     # Some historical MCQ rows use an A/B/C/D object instead of the canonical
@@ -215,6 +431,10 @@ def _repair_schema_aliases(raw: Mapping[str, Any]) -> tuple[dict[str, Any], list
         if 2 <= len(ordered) <= 10 and all(_text(value) for value in ordered):
             repaired["options"] = ordered
             corrections.append({"field": "options", "from": "mapping", "reason": "ordered_explicit_option_labels"})
+
+    _repair_case_aliases(raw, repaired, corrections, conflicts)
+    _repair_estimated_minutes(raw, repaired, corrections, conflicts)
+    _repair_progressive_hints(raw, repaired, corrections, conflicts)
     return repaired, corrections, sorted(set(conflicts))
 
 
@@ -498,6 +718,9 @@ def _build_candidate(
     source_row: Mapping[str, Any],
     index: int,
     fingerprint: str | None,
+    source_fingerprint: str | None,
+    payload_hash: str | None,
+    source_payload_hash: str | None,
 ) -> dict[str, Any]:
     payload_for_checks = normalized or repaired
     source_score = _source_completeness(payload_for_checks)
@@ -523,6 +746,7 @@ def _build_candidate(
         normalization_passed
         and not content_score["missing_fields"]
         and hidden_contract
+        and _present(payload_for_checks.get("estimated_minutes"))
         and not mapping.get("mapping_conflicts")
     )
     identity = fingerprint or hashlib.sha256(f"{source_path}:{index}".encode("utf-8")).hexdigest()
@@ -535,7 +759,19 @@ def _build_candidate(
     }
     safe_payload = _safe_payload(payload_for_checks, status)
     safe_payload["content_fingerprint"] = fingerprint
+    safe_payload["source_content_fingerprint"] = source_fingerprint
+    safe_payload["payload_hash"] = payload_hash
+    safe_payload["source_payload_hash"] = source_payload_hash
     occurrence = _occurrence(source_path, {**source_row, "id": raw.get("id")}, index, fingerprint)
+    occurrence["source_content_fingerprint"] = source_fingerprint
+    provenance = _source_claims(raw)
+    provenance.update({
+        "mechanical_corrections": deepcopy(corrections),
+        "source_content_fingerprint": source_fingerprint,
+        "normalized_content_fingerprint": fingerprint,
+        "source_payload_hash": source_payload_hash,
+        "normalized_payload_hash": payload_hash,
+    })
     candidate = {
         "candidate_id": f"question-candidate:{identity}",
         "fingerprint": fingerprint,
@@ -550,6 +786,13 @@ def _build_candidate(
             "corrections": corrections,
             "conflicts": conflicts,
             "error": None if normalized is not None else "release_normalizer_rejected_payload",
+            "mechanical_correction": bool(corrections),
+            "source_content_fingerprint": source_fingerprint,
+            "normalized_content_fingerprint": fingerprint,
+            "fingerprint_changed": bool(source_fingerprint and fingerprint and source_fingerprint != fingerprint),
+            "source_payload_hash": source_payload_hash,
+            "normalized_payload_hash": payload_hash,
+            "payload_hash_changed": bool(source_payload_hash and payload_hash and source_payload_hash != payload_hash),
         },
         "automated_validation": {
             "passed": automated_passed,
@@ -567,10 +810,14 @@ def _build_candidate(
             "inventory_decision": QUARANTINED,
             "inventory_quarantine_reason": source_row.get("quarantine_reason", "discovered_source"),
             "source_file_sha256": source_row.get("file_sha256") or source_row.get("sha256"),
+            "source_content_fingerprint": source_fingerprint,
+            "normalized_content_fingerprint": fingerprint,
+            "source_payload_hash": source_payload_hash,
+            "normalized_payload_hash": payload_hash,
             "record": occurrence,
             "occurrences": [occurrence],
             "duplicate_count": 0,
-            "provenance": _source_claims(raw),
+            "provenance": provenance,
         },
         # Runtime availability is evidence-only and is filled for the bounded
         # selected set after global recovery.  No candidate code is executed.
@@ -681,14 +928,27 @@ def recover_candidate_bank(*, backend_root: str | Path | None = None, limit: int
                     recovered += 1
                 corrected += int(bool(corrections))
                 try:
+                    source_fingerprint = content_fingerprint(raw)
+                except (TypeError, ValueError):
+                    source_fingerprint = None
+                try:
+                    source_payload_hash = _payload_hash(raw)
+                except (TypeError, ValueError):
+                    source_payload_hash = None
+                try:
                     fingerprint = content_fingerprint(repaired, normalized)
                 except (TypeError, ValueError):
                     fingerprint = None
                     fingerprint_failures += 1
+                try:
+                    payload_hash = _payload_hash(normalized or repaired)
+                except (TypeError, ValueError):
+                    payload_hash = None
                 if fingerprint:
                     fingerprint_counts[fingerprint] += 1
                 candidate = _build_candidate(raw, repaired, normalized, corrections, conflicts,
-                                             display_path, source, index, fingerprint)
+                                             display_path, source, index, fingerprint, source_fingerprint,
+                                             payload_hash, source_payload_hash)
                 if candidate["automated_validation"]["passed"]:
                     auto_validated += 1
                 if fingerprint and fingerprint in unique_by_fingerprint:
