@@ -1,5 +1,5 @@
 # BountyCode — FINAL PRODUCT REQUIREMENTS & ENGINEERING CONTRACT
-**Version:** 1.1 · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
+**Version:** 1.2 · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
 
 ## 0. Authority, pinned vision and reference
 
@@ -7,7 +7,7 @@ Read this PRD first for every BountyCode product/engineering task. It supersedes
 
 **Immutable design reference:** [Java Foundations Notebook 01–05](final-sprint/references/java-foundations-notebook.html), original Git blob `f979bf996579f291968d8d9cf2b37ead097a6415`, recovered byte-identically from `feature/final-sprint-teja` at `f5379f8ad1cfc0542e52cd5474178c4ba04e7d2d` and identical copy on `feature/final-sprint-jayesh`. This is the pinned authoring/interaction reference, NOT a second production app. Verify hash when replacing. Do not overwrite it; intentionally changed creative reference gets a new version and explicit approval. Reference lesson UI uses light paper/ink, botanical accents, real concept-specific visualizations, synchronized code + flow + state + output and Cresnel guidance. It does not require the same layout or initial color for all subjects. Retain the original examples and physics of the interactions; no generic animation placeholders. The [Cresnel V1 lock](CRESNEL_V1_DESIGN_LOCK.md) remains a supporting artifact. No remote untrusted executable UI in content. Serve previews only with appropriate access and isolation.
 
-**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts; all appendices are part of this same PRD.
+**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts. [Appendix G — quantitative aptitude: 338 priority-ordered model outcomes, drive evidence and formulas](#appendix-g--quantitative-aptitude-depth-drive-evidence-and-importance-ordered-authoring-plan-2026-12-30-ist) expands E3 and the original quantitative allocation; all appendices are part of this same PRD.
 
 **Product promise:** BountyCode transforms an engineering student from a beginner into someone who independently understands, solves, debugs and transfers unfamiliar problems, retains knowledge and can demonstrate job-relevant placement competencies. We compete through the teaching and correction loop, not accumulated past-paper dumps, AI-generated answers, generic dashboards or hollow game progress.
 
@@ -18,10 +18,10 @@ Read this PRD first for every BountyCode product/engineering task. It supersedes
 | Target | Decision | What counts |
 |---|---:|---|
 | Canonical skills | 504 across 27 domains | Current taxonomy; one ID per canonical concept, reviewed aliases |
-| Teaching modules | 2,000 initial rollout references | Unique useful source-bound instructional objectives with verified interactions; not just drafts |
+| Teaching modules | 2,000 original rollout references; expanded planning envelope 2,158 (338 quantitative, other 1,820 unchanged) | Unique useful source-bound instructional objectives with verified interactions; actual inventory and release reviewed separately; see Appendix G |
 | Major instructional units | 36 | Presentation grouping, not another curriculum service or IDs |
 | Existing checkpoints | 400 | Five-module authoring groups; actual independent evidence objectives must resolve |
-| Unique question target | 10,000 minimum design budget | 5,500 formative + 4,500 private independent; expand only to meet real reviewed coverage, no duplicates |
+| Unique question target | 11,214 expanded planning budget (10,000 original) | 5,900 formative + 5,314 private independent; 2,400 quant (1,200 + 1,200); expand only to meet real reviewed coverage, no duplicates |
 | Company lenses | 20 | One shared catalogue/skill graph, source-based role relevance, not twenty copies |
 | Language support | C, C++, Python, Java | Real local browser runtime for eligible practice; trusted isolated judge for official assessments |
 | Depth | D1 understand, D2 apply, D3 combine, D4 debug/optimize, D5 unfamiliar transfer | Higher-order complexity, not five mandatory new modules per skill |
@@ -60,26 +60,28 @@ There are 2,000 unique lesson references in five 400-record manifests: all marke
 
 Placement follows parallel programming/CT, DSA as eligible, aptitude, reasoning, verbal, SQL/CS and professional/interview lanes. Coding foundation narrows scope to programming, CT/pseudocode and DSA; internship adds SQL, CS, engineering, projects and technical interview per existing scope. Extra language reuses shared concepts; no duplicated DSA or evidence credit. Foundations → high-value/recurring models → mixed/advanced → full breadth. Rank using reviewed scope, existing curated authorized source record counts and distinct company associations, prerequisites, learner need and role weights. Tags are catalog associations, not verified frequency. User sees topic coverage honestly; deadline forecasts shortfalls instead of giving fake progress.
 
-| Existing rollout subject | Unique references |
-|---|---:|
-| Computational thinking | 150 |
-| Pseudocode | 120 |
-| C | 100 |
-| C++ | 120 |
-| Python | 110 |
-| Java | 130 |
-| DSA | 400 |
-| Quantitative aptitude | 180 |
-| Reasoning | 140 |
-| Verbal | 90 |
-| SQL | 75 |
-| DBMS | 55 |
-| OS | 60 |
-| Networking | 60 |
-| OOP | 60 |
-| Git/SE | 60 |
-| Interview | 90 |
-| **Total** | **2,000** |
+| Existing rollout subject | Original source reference allocation | Expanded teaching slot planning target |
+|---|---:|---:|
+| Computational thinking | 150 | 150 |
+| Pseudocode | 120 | 120 |
+| C | 100 | 100 |
+| C++ | 120 | 120 |
+| Python | 110 | 110 |
+| Java | 130 | 130 |
+| DSA | 400 | 400 |
+| Quantitative aptitude | 180 | 338 |
+| Reasoning | 140 | 140 |
+| Verbal | 90 | 90 |
+| SQL | 75 | 75 |
+| DBMS | 55 | 55 |
+| OS | 60 | 60 |
+| Networking | 60 | 60 |
+| OOP | 60 | 60 |
+| Git/SE | 60 | 60 |
+| Interview | 90 | 90 |
+| **Total** | **2,000** | **2,158** |
+
+**Current aptitude expansion:** Appendix G specifies 338 concrete named model outcomes and their priorities; historical 180 references are audited against the new coverage. Neither 2,158 slots nor 338 model outcomes imply that the additional assets exist, have been reviewed, or must be authored from scratch.
 
 Remaining affected domains (architecture, internet, communication, resume, projects, system design, behavioral, technical/HR, SDLC, shared coding/CS) cross these cohorts. Coverage must be proven by source skill mapping; missing independent objectives are gaps, not labels to add. Required placement core + strong/advanced extension, full canonical breadth retained. Specialist topics (advanced range structures/DP, string algorithms, SQL windows, advanced system design) assigned only after review existing skill mapping and prerequisites. No arbitrary new skill IDs. Appendix A includes all 36 instructional units; Appendix B is the complete advanced-model/assessment matrix; Appendix C contains all 504 existing canonical skills. Runtime ordering remains in `backend/app/services/curriculum_sequence.py` and existing graph; appendix is a pinned readable design snapshot, never parsed as a second registry.
 
@@ -104,16 +106,16 @@ One versioned canonical question store, existing source-bank ownership, reviewed
 | Programming | coding, c, cpp, python, java | 139 | 1050 | 1034 | 2084 |
 | Computational thinking and pseudocode | computational_thinking, pseudocode | 64 | 350 | 534 | 884 |
 | DSA | dsa | 53 | 1500 | 768 | 2268 |
-| Quantitative aptitude | aptitude | 31 | 800 | 386 | 1186 |
+| Quantitative aptitude | aptitude | 31 | 1200 | 1200 | 2400 |
 | Logical reasoning | reasoning | 22 | 650 | 307 | 957 |
 | Verbal & communication | verbal, communication | 20 | 400 | 245 | 645 |
 | SQL/DBMS | sql | 23 | 250 | 238 | 488 |
 | CS core & internet | cs_fundamentals, architecture, os, networking, internet | 65 | 250 | 430 | 680 |
 | Engineering/projects/design | software_engineering, sdlc, system_design, projects | 43 | 100 | 274 | 374 |
 | Interview/resume/behavioral | interview, technical_interview, behavioral, behavioral_interview, resume | 44 | 150 | 284 | 434 |
-| **Total** | 27 namespaces | **504** | **5,500** | **4,500** | **10,000** |
+| **Total** | 27 namespaces | **504** | **5,900** | **5,314** | **11,214** |
 
-These counts are planning allocation and not current bank supply. Key correctness and true family independence outrank quotas; add more unique released supply only for measured uncovered skills, retest and retention. Private review pool never exported in CDN, public lesson hints or reference solution collection.
+These are expanded planning allocations (Appendix G revises original 800/386 quant split; other subjects unchanged), not current bank supply. Key correctness and true family independence outrank quotas; add more unique released supply only for measured uncovered skills, retest and retention. Private review pool never exported in CDN, public lesson hints or reference solution collection.
 
 **Assessment scales:**
 - A0 each beat: formative prediction/manipulation, record exposure/help; no mastery reward.
@@ -897,8 +899,8 @@ The concrete tables are **coverage requirements**, not a new quota. Source selec
 2. Map each existing module to named family/submodel and primary objective(s) with reviewer evidence; distinguish meaningful new transfer from duplicates that only change constants/renaming. Different languages or assumptions are meaningful only if they introduce a real semantic/implementation objective. Keep original source history, reuse shared engine/labs, retire redundant entry routes/adapters after reference and tests.
 3. Construct a coverage matrix by domain → concrete family → named submodel → prerequisite(s) → existing candidate(s) → actual released lesson/independent item availability. Review gaps in CORE first; don't create new skill keys just to fit every explanatory phrase. Empty coverage stays explicit. Tabulate canonical-model coverage, overlapping goals, submodel coverage, diagnostic/repair/retest/retention supply and learner-path availability—not bulk file count.
 4. Each module targets one coherent demonstrable outcome (or tightly coupled operations where separating harms comprehension). At minimum declare prerequisite(s), model condition(s), misconception(s), source references, semantic visual with manipulation, examples, prediction, build/solve, contrast/break, novel formative transfer, retrieval note, independently reserved check mapping, repair/probe mapping and versioned release/review evidence. Across a family require **intro/basic → variations → choose model from unlabeled problem → mixed case → delayed independent transfer**. For simple outcomes this can be one or two modules with multiple encounters; for complex families several distinct modules are justified. No padding with nearly identical modules; no reducing substantive models to a single definition card.
-5. The 2,000 module target is enough as an **initial capacity planning constraint** only if real submodels and independent supply are covered; not a completeness proof. Existing audit numbers in Appendix C/D are draft inventory, not live release health. If meaningful missing objectives remain after dedupe, add them even if this changes the final count; if duplicates shrink count without reducing genuine coverage, do not recreate surplus. Change quota transparently with founder approval. Count bundled module vs actual lesson/objective consistently. Launch only proved subset if deadline misses broader content, visibly label unserved areas.
-6. Initial 10,000+ question-bank target is likewise inventory, not automatic sufficiency. Practice, independent assessment, diagnostic, repair, retest, spaced retention and mock purposes are role-bound. Reserve family-disjoint unseen independent/retest pools and prevent leakage across numerical variants with identical structure/solution, copied code patterns, near-identical passages, clue sets or same source. Independent checks have no hints, answer reveal, solution trace, guided scaffolding or live external LLM feedback. Post-submit formative analysis may explain errors but that family is then ineligible for new independent proof under policy. A separate authored family may be generated offline deterministically only if reviewed, versioned and complexity/ambiguity tested; no on-request answer generation. If no eligible fresh family exists, show insufficient evidence; do not recycle to fake mastery.
+5. The original 2,000 module reference target was an **initial capacity planning constraint**, not a completeness proof. Appendix G expands the planned quantitative allocation to 338 slots (2,158 overall planning envelope), subject to actual reuse, review and further coverage gaps. Existing audit numbers in Appendix C/D are draft inventory, not live release health. If meaningful missing objectives remain after dedupe, add them even if this changes the final count; if duplicates shrink count without reducing genuine coverage, do not recreate surplus. Change quota transparently with founder approval. Count bundled module vs actual lesson/objective consistently. Launch only proved subset if deadline misses broader content, visibly label unserved areas.
+6. Initial 10,000+ question-bank target is likewise inventory, not automatic sufficiency; the quantitative expansion raises the planning envelope to 11,214 before any further gap-driven additions. Practice, independent assessment, diagnostic, repair, retest, spaced retention and mock purposes are role-bound. Reserve family-disjoint unseen independent/retest pools and prevent leakage across numerical variants with identical structure/solution, copied code patterns, near-identical passages, clue sets or same source. Independent checks have no hints, answer reveal, solution trace, guided scaffolding or live external LLM feedback. Post-submit formative analysis may explain errors but that family is then ineligible for new independent proof under policy. A separate authored family may be generated offline deterministically only if reviewed, versioned and complexity/ambiguity tested; no on-request answer generation. If no eligible fresh family exists, show insufficient evidence; do not recycle to fake mastery.
 7. Minimum target for each **released assessable objective**: one reviewed worked example and at least two distinct formative attempts with contrast; eligible independent families for initial check and fresh retest, and future retention evidence (all disjoint where role exposure rules require), plus discriminating diagnostic probe like denominator/base confusion vs arithmetic error and targeted repair scenario. Multiple relevant outcomes may share a valid mixed item with explicit rubric attribution; never double count an item as two independent observations. Review supply against actual ability and family overlap, not a fabricated minimum paper count. For factual/exact keys independently verify solution (different derivation, constraint solver, reference program or other reviewer), case validity and distractors; for subjective tasks human-reviewed rubric/formative only unless authoritative scorer validated.
 8. Coverage sequencing: parallel tracks for placement (selected language+DSA, quant, logical, verbal, SQL/CS according to target, revision/short independent checks); coding fundamentals focuses on programming+DSA while other areas remain optional. No fixed all-subject prerequisite chain. Every day is a bounded plan with learned prerequisites, scheduled practice, fresh assessment when eligible and due retrieval; missing prerequisites cause prerequisite micro-mission not infinite waiting. An optional first small diagnostic may shorten unknown pathways; never require all onboarding learners to sit a long test. 3-day learner target is triage with tradeoffs and known omissions, not “A–Z guaranteed mastery in three days.”
 9. Formula sheets, mental model cards, interview lines and revision mind-map derive from actual reviewed outcomes and learner observed gaps. Render no answer key or hidden testcase. Group same method in study sheet, include valid conditions, unit, counterexample and link to lesson/independent practice. Formula retrieval can be separately assessed. Mark “method known”, “applied independently”, “retained”, or “needs refresh” from observed evidence only, not visited count or color. Prioritization of most useful models may use source supported scope, prerequisite centrality and learner goal; never invent employer frequency.
@@ -1021,5 +1023,578 @@ Targets below are **proposed engineering acceptance budgets**, not reported benc
 5. **Engineering gate:** typecheck, lint new/changed code, tests/build, content/release validator, actual critical browser journeys, DB integration/security and compiler parity, performance and bundle baseline. Measure and compare; do not report production ready when CI or independent review is missing. Record exact command, environment, sample, result, commit and screenshot/trace where useful; preserve failures. Confirm no unrelated files deleted, no hardcoded credentials, no destructive DB change, no BountyOps changes, no unauthorized live mutation. Rollback via known releases/migrations/code path with retained content provenance; no force push/overwrite.
 6. **Release dashboard:** each family/stream reports actual covered vs planned concrete submodels, reviewed lesson counts, independent/retest/retention supply and e2e support, not just IDs. States: UNINVENTORIED / SOURCE_FOUND / RECONCILED / LINKED / VERIFIED_CONTENT / APPROVED_RELEASE / E2E_VERIFIED / BLOCKED with reason and real evidence; adapt existing canonical lifecycle rather than adding another truth. Product scope remains full, initial launch scope is only verified releasable subset. No date overrides correctness. Gate launch on exact applicable earlier PRD requirements, explicit known unavailable features and real deploy authorization.
 
-**Founder decision:** 2,000 modules is a target for depth and breadth, not a fixed ceiling or proof of coverage. Model-level coverage above, effective independent evidence, durable tracking, accessible UI and measured runtime/code quality determine adequacy. This appendix does not create new objective IDs, approve content, deploy code, change live learner state or claim verified performance. All agents must use the actual named models and variants to guide reuse and repair, then report evidence of real functionality. Preserve the pinned original Java preview and one PRD as design authority.
+**Founder direction:** original 2,000 references are a starting inventory, not a fixed ceiling or proof of coverage. Appendix G makes the quantitative expansion explicit (2,158 proposed teaching slots overall after expanding quant). Model-level coverage above, effective independent evidence, durable tracking, accessible UI and measured runtime/code quality determine adequacy. This appendix does not create new objective IDs, approve content, deploy code, change live learner state or claim verified performance. All agents must use the actual named models and variants to guide reuse and repair, then report evidence of real functionality. Preserve the pinned original Java preview and one PRD as design authority.
+
+# Appendix G — Quantitative aptitude depth, drive evidence and importance-ordered authoring plan (2026-12-30 IST)
+
+**Binding expansion of E3 (the 33 family-level rows were a taxonomy, never three lessons or 33 complete teaching modules).** The concrete plan below contains **338 separately identifiable quantitative teaching outcomes across 24 topic groups: 126 Core, 193 Applied, 19 Extension**. Each row requires actual teaching, model applicability, an independently checked fresh problem and a repair path. The rows are human-facing named content, not new canonical skill IDs. Prefer one coherent micro-module per independent objective, combine only when the reviewer proves both outcomes have distinct meaningful interactions/evidence, and split if needed. Never count a navigation heading, flashcard, formula line or renamed exercise as a module.
+
+**Capacity decision:** preserve the historical 2,000 source-reference inventory and its 180 quant reference allocation as a baseline, not proof of completeness. Plan **338 quantitative teaching slots**, an expansion of 158 over 180; keep the other 1,820 subject allocations intact for an expanded planning envelope of **2,158 lesson slots** (subject to dedup and actual inventory coverage, not 158 blindly generated new files). Reuse existing Kinetic, aptitude drafts, questions, labs and reviewed engines first. Do not reduce other subject coverage to artificially remain within 2,000. The existing 1,186 quantitative item allocation (800 formative, 386 independent) is insufficient as a reliable target for 338 outcomes with disjoint checks/retests/retention: revised planning target **2,400 unique quantitative items (1,200 formative + 1,200 private independent)**, expanding the platform planned bank from 10,000 to **11,214** before further gap-driven additions. Retain other domain allocations. These totals are proposed capacity targets from founder demand, never existing supply; one genuinely distinct mixed item can cover more than one outcome only with reviewed attribution, never count it twice as independent evidence. Count independently eligible families rather than superficial parameter variations. Prioritize initial release by verified CORE coverage and practical transfer, not by hitting a number.
+
+## G1. Evidence review: actual scope and candidate experiences
+
+Research review date: 2026-12-30 IST. Public candidate narratives describe reported experiences, not independently authenticated question papers; some articles were updated after their test dates, and repetitive/cross-posted narratives are not independent observations. Company role, campus, batch, hiring stage, vendor and format matter. No leaked/private assessment questions, no copies of sample question stems/answers or provider UI. Scope below is paraphrased, and all new tasks must be original or licensed, independently reviewed and hash-bound before publication. No claim of statistically established company frequencies. General product priorities come from cross-source convergence + prerequisite leverage + realistic transfer burden, not guessed percentages. Maintain this evidence register under existing content provenance rather than invent another DB bank.
+
+| Source class | Checked public evidence | Implication / limitation |
+|---|---|---|
+| Official employer hiring page | [TCS 2026 All India NQT hiring](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring) | Confirms actual hiring cohort and assessment context. Distinguish hiring drive from standalone score product; do not infer precise topic distribution or use stale exam settings. |
+| Official assessment scope | [TCS iON NQT Cognitive](https://www.tcsion.com/hub/national-qualifier-test/cognitive-ability/) | Broad numerical scope: numbers, arithmetic, elementary statistics, data interpretation. No model-level frequency information. |
+| Official assessment provider and public samples | [AMCAT quantitative module](https://www.myamcat.com/aspiration/featured_module/Featured_Module_Quantitative_Ability.php), [tech syllabus discussion](https://www.myamcat.com/blog/cracking-the-amcat-revisiting-quantitative-ability-module-for-tech-students/), [public sample](https://www.myamcat.com/samplePapers/Quant.pdf), [technical sample](https://www.myamcat.com/samplePapers/SP_Quantitative%20Ability_Tech.pdf) | Basic numerical operations, factors, algebra and applied/engineering maths; powers/logs, counting/probability, quantitative word problems and compound rate/geometry interpretation. Public sample demonstrates types, not actual employer frequency. Never reproduce protected stems. |
+| Official provider | [Mercer Mettl quantitative assessment](https://mettl.com/test/quantitative-aptitude-assessment/), [cognitive skills scope](https://support.mettl.com/portal/en/kb/articles/know-how-of-cognitive-skills) | Basic arithmetic, speed/accuracy, averaging, percentages, data and deeper counting/sets/probability; useful for scope and transfer, not a particular employer's confirmed format. |
+| Official provider | [SHL numerical ability fact sheet](https://service.shl.com/docs/Verify_Numerical_Ability_Fact_Sheet.pdf) | Practical numerical interpretation and quantitative data, fractions, percentages, proportions and basic probability; certain advanced math is outside this specific product. Use targeted lenses, not a universal exam. |
+| College training context | [Pavai TCS readiness training, Aug 2026](https://pas.paavai.edu.in/tcs-placement-readiness-training-programme/), [BBSBEC placement notice board](https://bbsbec.edu.in/training-placement/tp-notice-board/), [Saraswati engineering college TCS drive prep PDF](https://engineering.saraswatikharghar.edu.in/wp-content/uploads/2023/05/Aptitude_Test_TCS_Drives.pdf), [AGPIT TPO company preparation](https://www.agpit.edu.in/TPO/download/13.5%20Company%20Specific%20Preparation.pdf) | Repeated fundamentals and applied models, including work, ratios, number system, mensuration, series and probability. Training recommendations are not exam logs; historical notices are not current exam policies. |
+| Candidate narrative, specific TCS campus drive | [On-campus experience (updated July 2025)](https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-on-campus-2/), [Ninja priority 2025 experience, Nov 2024 assessment](https://www.geeksforgeeks.org/interview-experiences/tcs-nqt-complete-interview-experience-2025-batch-ninja-3-3lpa-full-time/) | One report describes simplification, percentage/interest/statistics/number-factor/mensuration models; another reports work and profit-loss. Separate breadth from any claimed question count. |
+| Candidate narrative, TCS | [NQT 2025 experience](https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-tcs-nqt-2025/), [Digital profile experience](https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-digital-profile-1/), [2026 NQT user discussion](https://www.reddit.com/r/PlacementsPrep/comments/1sy1u3g), [2026 campus user report](https://www.reddit.com/r/PlacementsPrep/comments/1v79f34/need_help_regarding_tcs_nqt_selection/) | Foundational/advanced sections and variable reported challenge; time management, difficult calculations and choosing when to move on. Self-reported difficulty/selection is not a verified score or cutoff. |
+| Candidate narrative, Wipro Elite/Project Engineer | [On-campus report (updated 2025)](https://www.geeksforgeeks.org/interview-experiences/wipro-elite-interview-experience-on-campus/), [similar Elite report](https://www.geeksforgeeks.org/interview-experiences/wipro-elite-interview-experience/) | Ratio, percent, factors, speed and profit/loss matter for this reported format. Similar descriptions may be recycled: treat as a single corroboration cluster, not two independent votes. |
+| Candidate narrative, Cognizant | [GenC Next 2025–26, Nov 2025 drive](https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-hiring-experience-2025-26-batch-on-campus/), [GenC Pro report](https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-gen-c-pro-cybersecurity-1/) | Arithmetic rate, percentage and pricing in reported GenC Next; reported logic/gamified tasks in addition. A role-specific snapshot, not all Cognizant hiring. |
+| Candidate narrative, Infosys | [System Engineer 2026 batch, Oct 2025 drive](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-10/), [historical on-campus mathematics report](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-on-campus/), [Specialist Programmer OA report](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-specialist-programmer-6/) | Role variation: arithmetic/logic in System Engineer report; older mathematical topics include counting, probability, motion; specialist route emphasizes coding. Do not impose historical numerical blueprint on specialist coding. |
+| Candidate narrative, Capgemini and Accenture | [Capgemini Exceller 2025 on-campus](https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-2025-on-campus/), [Capgemini engineer report](https://www.geeksforgeeks.org/interview-experiences/capegemini-interview-experience-software-engineer/), [Accenture AASE 2026 batch](https://www.geeksforgeeks.org/interview-experiences/accenture-interview-experience-for-aase-advanced-associate-software-engineer-2026-batch-on-campus/) | Reported mixed technical/language/cognitive or game-based formats. Train quantitative reasoning where useful; do not claim classic arithmetic-only format. Original adaptive cognitive drills, not reproductions of games or provider UI. |
+| Candidate narrative, LTIMindtree | [Pool campus Feb 2025 report](https://www.naukri.com/code360/interview-experiences/ltimindtree/interview-experience-by-om-dhyawarneniwar-on-campus-feb-2025), [GET 2025 batch assessment](https://www.geeksforgeeks.org/interview-experiences/lti-mindtree-on-campus-interview-experience-2025-batch/) | Basic quantitative / interest and technical mix in these reports. Verify current format independently. |
+| Candidate narrative, Deloitte | [FAS campus report](https://www.geeksforgeeks.org/interview-experiences/interview-experience-with-deloitte-ttl-us-india-fas-hyderabad-set-1-on-campus/), [ADMM analyst report](https://www.geeksforgeeks.org/interview-experiences/deloitte-india-interview-experience-admm-analyst-full-time/) | Numerical fundamentals, factors, work/motion and multi-section aptitude in reported roles; FAS report date is uncertain despite an update, no current blueprint. |
+| User pain-point evidence | [March 2026 student discussion on placement aptitude](https://www.reddit.com/r/PlacementsPrep/comments/1s1c96o), [2026 NQT discussion](https://www.reddit.com/r/PlacementsPrep/comments/1sy1u3g) | Anecdotes of long questions, difficulty translating wording, time pressure, basic resources not matching transfer challenge, and guessing; build realistic varied wording, model selection, accuracy-first timing, skip/revisit and mixed transfer. Not a representative survey. |
+
+### G2. Priority and company mapping policy
+
+**C (Core/P0):** teach first when missing prerequisite; foundational calculation or broad high-transfer operations supported by public scope and/or repeated drive themes. **A (Applied/P1):** significant variants, deeper arithmetic, geometry/statistics, combined and applied models, supported by scope or educational value; use once prerequisites are met or target lens warrants. **E (Extension/P2):** less universal specialist or advanced material; preserve as optional for specific objectives, explicitly not a low-frequency claim. Core can be diagnostic-skipped after real evidence; optional extension can become priority for an appropriate role. Priority is a pedagogical recommendation, not a measured probability of a topic appearing.
+
+For each topic family maintain flags (1) official numerical scope evidence, (2) reported direct model occurrence or broader drive domain, (3) prerequisite/transfer rationale, and (4) date/role/confidence. Direct model evidence applies only where a source names it; do not inherit frequency across all submodels. When actual campus outcomes are collected with consent, deduplicate by drive cohort/source, label unknown configuration, and distinguish reported exposure from actual attempted items/answers. Recompute priority with reviewed data using transparent rules; missing data never equals zero demand. Company lenses share one model bank and use only reviewed references. Use first-party anonymous post-mock feedback on ambiguity, unexpected difficulty, transfer and pacing to improve curriculum; not solicitation of live/protected exam questions. Review source quality/recency periodically. No external scraping/personalized API required for learner runtime.
+
+| Topic group | Evidence and priority rationale (not rankings) |
+|---|---|
+| Numerical fluency, integers/HCF/LCM, ratios, percentages | TCS official broad number/arithmetic scope, AMCAT math, Mettl scope, TCS/Wipro narrative themes and Pavai training. Most important prerequisite for multiple other domains; begin early. |
+| Powers, roots, surds, logs | AMCAT technical and sample scope, college syllabus; fundamental exponents before specialized logs or radicals. Some parts optional by role. |
+| Profit/loss, work, motion, rates | TCS/Wipro/Cognizant reported arithmetic models; applied word-problem scope of AMCAT; Deloitte reported fundamentals. Prioritize practical rate/denominator reasoning and mixed transfer. |
+| Interest, averages/statistics, age, mixtures, partnership | Interest/statistics source signal from TCS reports and LTIMindtree account; broad arithmetic/word-problem scope supports age/mixture/share. Do not claim reports specifically confirm every age or partnership variant. |
+| Pipes, trains, boats and other applications | AMCAT public rate/flow example category, speed/work portfolio from reports. Teach primitive rates first; applications after transfer. |
+| Sequences, algebra, geometry and mensuration | AMCAT public sample/math and TCS report/multi-domain training signal. Fundamentals/core geometry first; specialized coordinate/trig/function models optional. |
+| Counting and probability | Official AMCAT/Mettl scope, historical Infosys candidate report and college training reference; core counting foundation, applied combinatorics/probability afterward. |
+| Data interpretation | Official TCS, SHL and Mettl scope; real workplace tables/charts and mixed caselets essential; advanced plot inference optional. |
+| Mixed and timed model selection | User time-pressure and unfamiliar wording reports plus timed assessment scope. Begin only after basic accuracy is established and independent fresh supply exists; teach tactics without claiming employer cutoffs. |
+
+**Company lenses:** TCS: number simplification/ratios/percentages, pricing, interest, work, basic statistics, data and geometry as recommended breadth; official source confirms broad scope not exact frequency. Wipro: core number/ratio/price/speed; add broader AMCAT scope if confirmed for that specific drive. Cognizant GenC: core arithmetic/percent/rate + reasoning/cognitive variants reported; verify current role. Infosys System Engineer: arithmetic and logical preparation, progress to counting/probability/motion where historical evidence supports general breadth; specialist coding lane differs. LTIMindtree GET: broad foundational quant and reported interest model; Deloitte Analyst/FAS: basic arithmetic, work, rate and data interpretation as general-role practice; Capgemini/Accenture: targeted cognitive and technical preparations where reported, classic quant only as recommended general practice unless current drive establishes it. Remaining company lenses (HCLTech, Tech Mahindra, IBM, CGI, Mphasis, Hexaware, Persistent, Virtusa, NTT DATA, DXC, Coforge, Genpact): shared quant preparation available; no topic-frequency or exact-format authority established by this focused review. Complete these with dated verified public employer/provider/college evidence and independent candidate corroboration before any “most asked for X” label. Distinguish actual drive format from recommended preparation and permit company configurations to change without new content copies.
+
+## G3. Full model sequence and formula-by-formula coverage
+
+Use the tables as a required coverage ledger: every model has priority, explicit formula/condition or exact solving mechanism and discriminating unseen check. Group order is not mandatory for every learner; use actual prerequisite gates and existing planner. Formulas are educational mathematical models; establish their assumptions, units and derivation, and state if a task has no closed form. Independent assessments disable the formula sheet while measuring recall/model selection unless the blueprint explicitly permits a reference sheet; accessibility accommodations do not count as answer assistance. Store full reviewed keys privately. For each model use at least one fresh unseen check, distinct retest and later retrieval family under existing policy; supply may be shared across objectives only if independently valid and purpose/family separation is preserved. No official claim until actual evidence and eligible family supply exist.
+
+| Quantitative topic group | Core | Applied | Extension | Total |
+|---|---:|---:|---:|---:|
+| Numerical fluency, calculation and estimation | 17 | 1 | 0 | 18 |
+| Integers, divisibility, factors and remainders | 9 | 14 | 2 | 25 |
+| Powers, roots, surds and logarithms | 4 | 10 | 1 | 15 |
+| Ratio, proportion and variation | 8 | 5 | 0 | 13 |
+| Percentages and changing bases | 11 | 9 | 0 | 20 |
+| Profit, loss, pricing, discount and money arithmetic | 7 | 9 | 0 | 16 |
+| Interest, growth and installments | 4 | 6 | 1 | 11 |
+| Averages, weighted means and statistics foundations | 8 | 7 | 3 | 18 |
+| Age, number word problems and linear equations | 7 | 8 | 0 | 15 |
+| Mixtures, alligation and replacement | 3 | 7 | 0 | 10 |
+| Partnership, sharing and allocations | 2 | 4 | 0 | 6 |
+| Time and work, efficiency, wages | 6 | 9 | 0 | 15 |
+| Pipes, tanks and flow | 3 | 6 | 0 | 9 |
+| Speed, time, distance and races | 8 | 7 | 0 | 15 |
+| Trains, boats, escalators and motion applications | 3 | 6 | 0 | 9 |
+| Sequences, progressions and numeric patterns | 3 | 6 | 2 | 11 |
+| Algebra, inequalities, functions and sets | 2 | 11 | 1 | 14 |
+| Plane geometry | 4 | 9 | 0 | 13 |
+| Circle, perimeter, area and mensuration | 2 | 14 | 0 | 16 |
+| Coordinate geometry and optional trig | 0 | 5 | 3 | 8 |
+| Permutations, combinations and counting | 1 | 11 | 2 | 14 |
+| Probability and applied uncertainty | 2 | 10 | 3 | 15 |
+| Data interpretation and workplace numeracy | 8 | 11 | 1 | 20 |
+| Quantitative exam transfer and strategic calculation | 4 | 8 | 0 | 12 |
+| **Total** | **126** | **193** | **19** | **338** |
+
+### G3.1 Numerical fluency, calculation and estimation — 18 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Place value and signed number comparison | Read digit × 10^position, use ordered number line | Compare decimals with different precision and negative values, not digit count. |
+| C | Integer addition and subtraction | Decompose signed changes and regroup | Compute a net change across zero. |
+| C | Integer multiplication and division | Distributivity | Divide with remainder and check dividend = divisor × quotient + remainder. |
+| C | BODMAS and nested brackets | Evaluate grouped expressions, exponents, multiplicative then additive left-to-right | Contrast two expressions with same tokens but different grouping. |
+| C | Fraction addition and subtraction | Common denominator, equivalent numerator | Combine unlike fractions without adding denominators. |
+| C | Fraction multiplication and cancellation | Multiply numerators and denominators, cancel common nonzero factors | Work with nested products and verify result magnitude. |
+| C | Fraction division and reciprocal | Divide by nonzero fraction = multiply reciprocal | Choose reciprocal of divisor, not dividend. |
+| C | Mixed numbers and improper fractions | Whole × denominator + numerator | Translate between representations and compute remaining amount. |
+| C | Decimal operations and unit scaling | Align place values, multiply/divide powers of ten | Find decimal arithmetic error and check decimal placement. |
+| C | Fractions to decimals and recurring fractions | Long division and place-value equation for repeating block | Distinguish terminating and repeating, recover rational fraction. |
+| C | Fraction-decimal-percentage equivalence | Fraction × 100% | Recognition and exact conversion of benchmark fractions without rounding. |
+| C | Fast multiplication using distributivity | Near-base product (a+b)(a−b)=a²−b² | Choose decomposition only if easier, verify exact answer. |
+| C | Mental addition/subtraction compensation | Add and subtract same offset | Correct compensation direction on price totals. |
+| C | Mental squares and square roots | Square identity, integer bounding | Estimate root between consecutive squares, no unjustified shortcut. |
+| C | Division estimation and approximation | Bound quotient by rounded values | Choose safe option when nearby values risk ambiguity. |
+| C | Rounding, significant digits and error | Round at final step unless asked | Use nearest unit and quantify error, don't round intermediate values blindly. |
+| C | Order of magnitude and dimensional check | Compare powers of ten and units | Reject implausible large result, derive bound. |
+| A | Compound rational expressions | Simplify numerator/denominator respecting order/nonzero | Identify zero denominator and valid simplification. |
+
+### G3.2 Integers, divisibility, factors and remainders — 25 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Odd/even and sign rules | Parity under addition and multiplication | Determine parity without computing large values. |
+| C | Prime/composite and prime factorization | Factor into primes | Reject treating 1 as prime. |
+| C | Divisibility by 2, 5, 10 | Inspect last digit | Infer permissible missing digits. |
+| C | Divisibility by 3 and 9 | Digit sum modulo 3/9 | Find digit satisfying both stated conditions. |
+| C | Divisibility by 4 and 8 | Check last two/three digits | Use correct positions not whole digit sum. |
+| A | Divisibility by 6, 12, 15 | Combine coprime divisibility rules | Avoid testing only one factor. |
+| A | Divisibility by 11 | Alternating digit sum divisible by 11 | Recover missing digit. |
+| A | Divisibility with unknown digit or constraints | Combine residues and candidate enumeration | Report all valid digits if multiple. |
+| C | HCF via prime exponents or Euclidean algorithm | Minimum shared exponent, gcd(a,b) | Choose largest equal grouping. |
+| C | LCM via prime exponents | Maximum exponent, least common multiple | Synchronize cycles at first common time. |
+| C | HCF-LCM relationship | gcd(a,b) × lcm(a,b) = absolute product for positive integers | Find missing value with consistency check. |
+| A | HCF/LCM of fractions | For reduced positive rationals under integer-quotient divisibility: HCF=gcd(numerators)/lcm(denominators), LCM=lcm(numerators)/gcd(denominators) | Do not apply to unreduced terms or a different divisibility convention. |
+| A | Number of divisors | If n=product p^e then product(e+1) | Count positive factors, distinguish odd/even factors. |
+| A | Sum of divisors | Product of geometric sums for factorization | Exclude or include n according to stem. |
+| A | Perfect squares and cubes from factors | All prime exponents multiples of 2 or 3 | Find smallest multiply/divide factor. |
+| A | Trailing zero count in factorials | Sum floor(n/5^k) for base ten | Avoid counting only multiples of five. |
+| A | Highest power of prime in factorial | Sum floor(n/p^k) | Compute valuation and compare requested factors. |
+| C | Remainder after arithmetic | Reduce modulo m > 0 | Combine addition/multiplication with nonnegative remainder. |
+| A | Unit digits of powers | Residue cycle mod 10 | Handle exponent multiple of period and zero exponent. |
+| A | Last two digits and periodicity | Work modulo 100, verify cycle | Avoid using unit-digit cycle for two digits. |
+| A | Remainder when divisor changes | Express n=dq+r | Recognize missing quotient information. |
+| A | Same remainder / different remainder constraints | Use gcd of differences or shifted integers | Reject candidates violating remainder < divisor. |
+| A | Consecutive numbers and divisibility | Express n,n+1,... | Show divisibility by product-factor pattern where justified. |
+| E | Chinese remainder style small systems | Enumerate or combine congruences using compatible moduli | Check solution existence, not assumed coprime. |
+| E | Number base conversions | Positional expansion and repeated division | Convert and check digit validity. |
+
+### G3.3 Powers, roots, surds and logarithms — 15 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Exponent basics and repeated multiplication | For integer powers, a^m means repeated product | Distinguish a^2 from 2a. |
+| C | Product and quotient of like bases | a^m × a^n = a^(m+n);  a^m/a^n = a^(m−n) for a≠0 | Reject applying to addition or different bases. |
+| C | Power of a power and products | (a^m)^n=a^(mn), (ab)^n=a^n b^n where defined | Distinguish nested power and multiplication. |
+| C | Zero and negative exponents | a^0=1 and a^−n=1/a^n for nonzero a | Handle sign, zero base restrictions. |
+| A | Fractional exponents and radical conversion | a^(1/n)=nth root on valid real domain | Respect nonnegative base for even root. |
+| A | Compare exponentials | For base >1 increasing, 0<base<1 decreasing | Compare without gigantic computation. |
+| A | Scientific notation products and ratios | (a×10^m)(b×10^n)=(ab)×10^(m+n) | Normalize coefficient and exponent. |
+| A | Square root and cube root simplification | Extract perfect square/cube factors from valid radicals | Distinguish √(a+b) from √a+√b. |
+| A | Surd arithmetic and conjugate | Like radicals combine, (a+b√c)(a−b√c)=a²−b² | Simplify safely, handle denominator nonzero. |
+| A | Rationalizing denominators | Multiply valid conjugate factor / itself | Recover equivalent expression without rounding. |
+| A | Logarithm meaning and domain | log_b x=y iff b^y=x, x>0,b>0,b≠1 | Identify invalid argument/base. |
+| A | Log product, quotient and power | log_b(xy)=log_b x+log_b y, log_b(x/y)=difference, log_b(x^k)=k log_b x valid individually | Reject log(x+y) splitting. |
+| A | Log change of base | log_b x=log_c x/log_c b with valid bases | Choose easier equivalent expression. |
+| A | Simple exponential and log equations | Match bases or apply valid log/inverse | Check original domain and candidate roots. |
+| E | Exponential growth versus linear growth | a×r^t versus a+dt; Identify trend and model limits |  not all growth is exponential. |
+
+### G3.4 Ratio, proportion and variation — 13 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Simplest ratio and common units | Divide both terms by shared factor | Convert different units before ratio. |
+| C | Equivalent ratios and missing term | a/b=c/d with nonzero denominators | Find missing value with cross-product. |
+| C | Part-to-part versus part-to-whole | a:b means a/(a+b) share of first of two | Choose correct denominator. |
+| C | Divide a total in ratio | Share = total × part weight/sum weights | Reconcile whole and shares. |
+| C | Three-part ratio with common term | Scale to same shared component | Merge two ratios without adding ratio terms. |
+| C | Direct proportion | y=kx | Predict scaling while fixed factor held. |
+| C | Inverse proportion | y=k/x for x nonzero | Distinguish inverse from direct. |
+| C | Unitary method and unit rates | Total/unit count, then desired count×unit rate | Do not invert units. |
+| A | Compound ratios | Multiply individual comparable ratios | State which quantities remain constant. |
+| A | Joint variation | y=kxz or kx/z | Find missing output with dimensions and calibration. |
+| A | Changing ratio after additions/removals | Translate original shares to k weights then update | Avoid ratio addition. |
+| A | Ratio from differences or totals | k=known difference/(weight difference) or total/sum | Check feasible positivity. |
+| A | Proportional distribution with constraints | Use weights plus upper/lower restrictions | Do not allocate fractional persons unless permitted. |
+
+### G3.5 Percentages and changing bases — 20 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Percentage of quantity | Part=(p/100)base | Calculate amount and distinguish percent from absolute value. |
+| C | What percent one quantity is of another | p=100 part/base with positive base | Use referenced comparison base, not larger value. |
+| C | Recover original from percentage | Base=part/(p/100) for nonzero rate | Reject multiplying when inverse required. |
+| C | Percentage increase and decrease | Change=100(new−old)/old for old>0 | Identify sign and original base. |
+| C | Reverse a percent increase | Old=new/(1+r) | Avoid subtracting r% of final. |
+| C | Reverse a percent decrease | Old=new/(1−r), r<1 | Avoid adding r% to final. |
+| C | Successive percentage changes | Final=old product(1+signed rates) | Reject direct addition. |
+| C | Equal increase and decrease | r then −r gives factor 1−r² | Explain loss: two different bases. |
+| C | Percentage points versus relative change | Subtract percentage values for points, divide by original for relative | Contrast two reported proportions. |
+| C | Fractions and percentage comparisons | Convert or cross-multiply positive denominators | Rank different bases fairly. |
+| C | Percent equivalence x% of a=y% of b | a/b=y/x for nonzero proper quantities | Translate relation and apply to fresh comparison. |
+| A | More-than/less-than reciprocal comparison | If A=(1+r)B then B/A=1/(1+r) | Derive reverse percent relative to A. |
+| A | Fixed expenditure price/consumption | Quantity ratio = inverse price ratio when budget fixed | Use consumption change with correct base. |
+| A | Population with constant or varying growth | P_t=P_0 product factors | Distinguish annual rate and multi-year total. |
+| A | Salary and allowances/deductions | Apply each explicitly stated base | Avoid treating all allowances as same base. |
+| A | Marks: aggregate, pass threshold, percentage gap | Marks = fraction × maximum | Use different subject weights and threshold. |
+| A | Election vote share and margin | Valid votes × share, margin difference between candidates | Include invalid/nonvoters only with stated base. |
+| A | Category shares after total changes | New share=new count/new total | Share may rise while count falls, or vice versa. |
+| A | Product of changing factors | Area/revenue etc. = product of constituent factors | Compute exact total effect under simultaneous changes. |
+| A | Multi-stage expenditure and balance | Remaining = initial product(1−r_i) for successive shares of remainder | Distinguish original-base spending from remainder-base. |
+
+### G3.6 Profit, loss, pricing, discount and money arithmetic — 16 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Cost, sale price and profit/loss | Profit=SP−CP, loss=CP−SP | Identify true cost including stated expenses. |
+| C | Profit/loss percentage on cost | 100(SP−CP)/CP | Never use SP unless margin asked. |
+| C | Selling price from profit or loss | SP=CP(1+r) | Use signed r. |
+| C | Cost price from target selling price | CP=SP/(1+r) | Recover cost, not subtract percent. |
+| C | Marked price and single discount | SP=MP(1−d) | Differentiate marked and cost prices. |
+| C | Marked price from discount and final price | MP=SP/(1−d) | Check discount below 100%. |
+| C | Successive discounts | SP=MP(1−d1)(1−d2) | Calculate equivalent discount not sum. |
+| A | Markup vs margin | Markup=profit/CP, margin=profit/SP | Translate target margin to required markup. |
+| A | Discount and desired profit combined | MP=CP(1+r)/(1−d) | Recover label price under a profit target. |
+| A | Tax/service charges after or before discount | Apply each explicitly specified taxable base | Distinguish tax on listed vs reduced price (abstract problem, not tax law). |
+| A | Two sales with equal cost | Combined profit% = mean of equal-cost rates | Show when simple average valid. |
+| A | Two sales with equal selling price | Total profit via recovered respective costs | Reject averaging percentages on unequal costs. |
+| A | Mixed purchases/sale rates | Sum costs and revenue across batches | Compute weighted profit, account unsold stock only if specified. |
+| A | False weight/quantity and unit price | Compare stated and delivered amount via actual unit cost in an abstract exam scenario | Solve discrepancy and identify denominator. |
+| A | Break-even and contribution | Units= fixed cost/(price−variable cost) if positive | Round up for minimum integer units, detect impossible. |
+| A | Multi-item package/deal comparison | Effective price/unit and eligibility conditions | Compare actual quantity rather than advertising percentage. |
+
+### G3.7 Interest, growth and installments — 11 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Simple interest amount | SI=Prt with r per time period | Convert percent and years/months. |
+| C | Recover principal/rate/time in SI | Rearrange SI=Prt | Check zero rate/time and given amount vs interest. |
+| C | Compound interest annual | A=P(1+r)^n, CI=A−P | Separate interest from total. |
+| C | Compound interest with fractional periodic rates | A=P(1+r/m)^(mt) when nominal r and m periods/year | State compounding assumptions, convert periods. |
+| A | Find original principal from future amount | P=A/(1+r)^n | Discount using inverse growth. |
+| A | Changing interest rates | A=P product(1+r_i) | Don't average rates as substitute. |
+| A | Difference SI and CI for two periods | CI−SI=Pr² for equal r and two full periods | Derive, not apply blindly to other durations. |
+| A | Depreciation or decaying balance | A=P(1−d)^n | Use decreasing base and valid rates. |
+| A | Compare two offers on common horizon | Normalize compounding and terms | Compare amounts, not nominal rates alone. |
+| A | Installments and cash-flow timeline | Sum discounted payments under stated equal periods | Avoid treating repayment as compound growth with no cash-out. |
+| E | Effective annual rate and inverse horizon | Effective=(1+r/m)^m−1; Solve n=log(A/P)/log(1+r) with domain | Validate feasibility. |
+
+### G3.8 Averages, weighted means and statistics foundations — 18 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Simple mean and total | Mean=sum/n | Infer total when count given. |
+| C | Find missing value from average | Unknown=n mean−known sum | Check count includes unknown. |
+| C | Combine groups | Mean=(n1m1+n2m2)/(n1+n2) | Reject averaging group means with unequal sizes. |
+| C | Add an item and updated mean | New sum=old sum+x | Update denominator. |
+| C | Remove an item and updated mean | New sum=old sum−x | Avoid retaining old count. |
+| C | Replace an item | Change in mean=(new−old)/n | Find replaced value. |
+| A | Weighted mean for scores/prices | Sum(w x)/sum w | Use actual weights not equal subjects. |
+| A | Consecutive values average | Arithmetic progression midpoint | Check equal spacing before using. |
+| A | Average of rates | Total quantity/total time or cost/quantity | Distinguish from average of rates. |
+| A | Group mean constraints and ratios | Translate totals before comparing | Identify insufficient information. |
+| C | Median in ordered data | Middle or average two central values | Sort first. |
+| C | Mode and range | Most frequent, max−min | Handle multiple/no unique mode. |
+| A | Median and mean under outlier change | Recompute from data | Choose measure appropriate to scenario. |
+| A | Frequency distribution and mean | Sum(f×x)/sum f | Handle grouped midpoint as approximation only. |
+| A | Weighted group statistics and missing frequency | Solve sum and count equations | Use nonnegative integer feasibility. |
+| E | Quartiles, IQR and boxplots | Declare quartile convention, IQR=Q3−Q1 | Interpret dispersion without assuming exact individual values. |
+| E | Variance and standard deviation | Population average squared deviation, sample n−1 where intended | Use correct denominator and units. |
+| E | Linear transform of mean and spread | Mean(aX+b)=a mean+b, SD scales abs(a) | Show shifting vs scaling. |
+
+### G3.9 Age, number word problems and linear equations — 15 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Present and future ages | Age at t years from now = current+t | Both people age equally. |
+| C | Past age and differences | Difference constant through time | Avoid applying current ratio to past. |
+| C | Present ages in ratio | q_i=k×weight | Use totals/differences to find k. |
+| C | Age ratio at a past or future date | Write equations with same time offset | Check no negative ages. |
+| A | Two time conditions on two ages | Solve simultaneous linear system | Check every stated condition. |
+| A | Family combined age and new member | Sum ages with explicit membership counts | Distinguish time passage from membership change. |
+| A | Age after/before repeated interval | Timeline translation, solve offset | Avoid reversing "years ago" condition. |
+| A | Age feasibility/underdetermination | Check ages nonnegative and equations independent | Give range/insufficient info rather than guessed age. |
+| C | Consecutive number word problems | Represent n,n+1,... or even/odd step 2 | Verify integer and parity. |
+| C | Convert word relationships to equation | Define unknown with unit, equation from condition | Check answer refers to requested quantity. |
+| C | Linear equation one variable | Equivalent operations both sides | Avoid dropping sign when transposing. |
+| A | Two unknowns via substitution/elimination | Reconcile independent equations | Detect impossible or multiple solutions. |
+| A | Digits and reversed number | Two-digit number=10a+b with valid digits | Solve sum/difference constraints and no leading zero. |
+| A | Coin and denomination totals | Count and value equations | Enforce nonnegative integer counts. |
+| A | Ticket/pricing/count mixed word problems | Revenue=sum price×count | Separate quantity and currency units. |
+
+### G3.10 Mixtures, alligation and replacement — 10 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Weighted blend with two quantities | Concentration=(q1c1+q2c2)/(q1+q2) | Conserve amount of solute/ingredient. |
+| C | Target concentration/alligation ratio | q1:q2=(c2−target):(target−c1) for c1≤target≤c2 | Check feasibility and ordering. |
+| C | Dilution by pure solvent | Solute unchanged, total increases | Find required addition. |
+| A | Concentration by adding pure material | Increase numerator and total together | Use mass balance not simple percentage change. |
+| A | Replace a portion once | Remaining original=q(1−removed/total) after perfect mixing | Use constant total only when justified. |
+| A | Repeated equal replacement | Original fraction left=(1−d/V)^n | Account changed concentration each step. |
+| A | Repeated unequal replacement | Multiply remaining factors for each step | Handle volume changes explicitly. |
+| A | Evaporation or loss of solvent | Solute unchanged if specified | Check what evaporates and concentration bounds. |
+| A | Mixture with three components | Weighted totals plus constraints | Recognize underdetermined blend. |
+| A | Mixing prices and profit | Weighted cost per unit then SP relation | No average of rates with different amounts. |
+
+### G3.11 Partnership, sharing and allocations — 6 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Equal duration unequal capital | Share proportional to invested capital | Reconcile total profit. |
+| C | Equal capital unequal duration | Weight capital×time | Use consistent units. |
+| A | Capital changes mid-period | Exposure=sum capital×duration segments | Do not use only final capital. |
+| A | Late entry/early exit | Weight active period only | Interpret dates with specified convention. |
+| A | Fixed management fee plus profit share | Deduct/allocate fee as specified then divide | Don't split total twice. |
+| A | Work-based wage sharing | Share proportional to completed work under agreed condition | Distinguish people counts and actual contribution. |
+
+### G3.12 Time and work, efficiency, wages — 15 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | One worker rate and time | Rate=1/T full jobs per time | Find fraction done in partial time. |
+| C | Two workers together | Rates add, T=1/(1/T1+1/T2) | Do not average times. |
+| C | Recover unknown worker time | Subtract known rate from combined | Check positive feasible rate. |
+| C | Efficiency ratio and time ratio | For equal fixed task, times inverse to rates | Compare more efficient worker. |
+| C | Work completed and remaining | Remaining=1−sum rate×time | Handle incomplete job and stop condition. |
+| C | Workers-day-hours scaling | Work proportional to workers×hours×days×equal productivity | State equal independent productivity assumption. |
+| A | Different worker groups/productivity | Total rate=sum count×individual rate | Don't swap people categories. |
+| A | Joining or leaving partway | Piecewise work then remaining/rate | Change rate at actual event. |
+| A | Alternate day work | Cycle work and leftover partial day | Don't assume final cycle complete. |
+| A | Work schedules and shifts | Sum active intervals, overlapping rates | Avoid double count and capacity exceeding job. |
+| A | Efficiency changes after learning/breakdown | Piecewise rates | Calculate time with altered rate and remaining work. |
+| A | Complete by deadline with added workers | Required rate=remaining/time | Ceiling for integer workers and feasibility. |
+| A | Wages based on contribution | Worker share=total wage×work fraction under agreed terms | Do not use attendance alone. |
+| A | Work with reverse/undo process | Net progress=positive rate−negative rate | Detect nonpositive rate and impossibility. |
+| A | Constrained productivity or setup time | Remove setup/idle time before rate product | Find minimum feasible completion. |
+
+### G3.13 Pipes, tanks and flow — 9 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Single filling/draining rate | Rate=capacity/time | Use same volume units. |
+| C | Multiple inlet pipes | Net inflow=sum positive rates | Find time capacity/net rate. |
+| C | Inlet and outlet | Net rate=sum inlet−sum outlet | Detect no fill for nonpositive net rate. |
+| A | Leak inferred from filling time | Leak=ideal inlet rate−actual net fill | Check compatible capacities. |
+| A | Delayed pipe start or stop | Piecewise volume with bounds | Finish before scheduled change if valid. |
+| A | Tank partial fill or drain | Remaining capacity/current volume divided by rate | Don't fill full capacity twice. |
+| A | Alternating pipe schedules | Cycle volume then leftover | Check intermediate tank level. |
+| A | Different capacities and rates | Use actual volume, not equal fractions of different tanks | Convert capacity and time consistently. |
+| A | Area-based flow-rate assumptions | Flow rate=area×speed or given per-area rate | Do not infer flow from circumference linearly unless stated. |
+
+### G3.14 Speed, time, distance and races — 15 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Distance-speed-time relationship | d=vt for constant speed | Choose correct unknown and units. |
+| C | Convert km/h and m/s | 1 km/h=5/18 m/s | Use reciprocal conversion correctly. |
+| C | Travel time with stops | Elapsed total=movement durations+stops | Distinguish moving vs overall average. |
+| C | Average speed equal time | (u+v)/2 for equal positive durations | Verify equal-time condition. |
+| C | Average speed equal distance | 2uv/(u+v) for equal distances, positive speeds | Reject ordinary average. |
+| C | Unequal segments and average speed | Total distance/total elapsed time | Include stated halts. |
+| C | Relative speed opposite direction | Sum speeds for approaching along line | Use separation and start positions. |
+| C | Relative speed same direction | Difference of speeds under alignment | Check catch-up requires faster rear object. |
+| A | Delayed departure and head start | Compute head-start distance then relative motion | No negative meeting time. |
+| A | Meet then continue/onward travel | Segment timeline and remaining distances | Use time/distance conservation. |
+| A | Trip with speed needed to meet deadline | Required speed=remaining distance/remaining time | Detect no feasible time. |
+| A | Speed change and time saved | For fixed d, time reciprocal of speed | Compare bases, not direct %. |
+| A | Race head starts or lead lengths | Compare finish times/winner gap with common distance | Distinguish time advantage from distance. |
+| A | Circular track same/opposite direction | Meet when relative distance=integer track length | First meeting depends initial gap. |
+| A | Multi-lap/round trip | Track total laps, direction changes and elapsed time | Avoid assuming all legs equal distance. |
+
+### G3.15 Trains, boats, escalators and motion applications — 9 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Train passing stationary pole/person | Time=train length/speed | Use distance in correct units. |
+| C | Train crossing platform/bridge | Distance=train length+platform length | Do not omit train length. |
+| A | Two trains opposite direction | Total lengths/sum speeds | Check signs. |
+| A | Two trains same direction | Total lengths/relative speed | Confirm overtaking condition. |
+| A | Train lengths from different crossing times | Use equations with consistent speed | Recover both unknowns if sufficient. |
+| C | Downstream/upstream speed | v_down=b+c, v_up=b−c, b>c for upstream progress | Distinguish water vs bank reference. |
+| A | Find still-water and current speed | b=(down+up)/2, c=(down−up)/2 | Check units and nonnegative current. |
+| A | Boat round trip | Add downstream/upstream travel times | Don't average speeds for equal distances. |
+| A | Moving walkway/escalator steps | Net speed relative ground from component rates and step count assumptions | Avoid mixing physical steps with elapsed walking steps. |
+
+### G3.16 Sequences, progressions and numeric patterns — 11 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Arithmetic progression nth term | a_n=a+(n−1)d | Handle n indexing and negative difference. |
+| C | Arithmetic progression sum | S_n=n(a+l)/2 | Use correct number of terms. |
+| C | Sum first natural/even/odd numbers | n(n+1)/2, n(n+1), n² respectively | Check whether n counts terms or endpoint. |
+| A | Sum of squares and cubes | n(n+1)(2n+1)/6 and [n(n+1)/2]² | Set correct range. |
+| A | Geometric progression nth term | a_n=a r^(n−1) | Distinguish difference and ratio. |
+| A | Finite GP sum | S_n=a(1−r^n)/(1−r) for r≠1 | Use n a when r=1. |
+| E | Infinite GP sum | a/(1−r) for abs(r)<1 | Reject divergent series. |
+| A | Insert arithmetic/geometric means | Use equal differences/ratios on allowed domain | Check signs and zero cases. |
+| A | Missing term or wrong term with explicit unique rule | Test arithmetic, alternating, powers, difference layers | Avoid ambiguous sequence questions. |
+| A | Interleaved numeric sequences | Separate odd/even positions | Verify enough evidence. |
+| E | Telescoping summation | Rewrite terms as differences and cancel adjacent terms | Verify endpoints. |
+
+### G3.17 Algebra, inequalities, functions and sets — 14 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Simplify expressions by like terms | Apply distributivity and combine comparable terms | Do not combine x and x². |
+| C | Algebraic identities and expansions | (a±b)²=a²±2ab+b² | Distinguish square of sum from sum of squares. |
+| A | Difference of squares and factorization | a²−b²=(a−b)(a+b) | Apply to efficient evaluation, retain sign. |
+| A | Factor quadratic and solve | ab=0 implies factor zero | Check all roots. |
+| A | Quadratic formula and discriminant | x=(−b±√(b²−4ac))/(2a), a≠0 | Interpret number of real roots and feasibility. |
+| A | Sum/product of roots | For ax²+bx+c, sum=−b/a, product=c/a | Use equation coefficients with correct signs. |
+| A | Inequality one variable | Reverse sign when multiplying/dividing by negative | Represent endpoints/open interval. |
+| A | Absolute value and distance | abs(x−a) represents nonnegative distance | Solve two branches with bounds. |
+| A | Rational equation and domain | Clear denominators after excluding zero | Check extraneous roots. |
+| A | Function evaluation and composition | f(g(x)) evaluate inner first | Distinguish f(g(x)) vs g(f(x)). |
+| E | Inverse function basics | Swap input/output only if one-to-one on chosen domain | Check domain/range. |
+| A | Set union/intersection and inclusion-exclusion | For two sets n(A∪B)=n(A)+n(B)−n(A∩B) | Avoid double count. |
+| A | Three-set inclusion-exclusion | Sum singles−sum pairs+triple | Distinguish exactly one, at least one, neither. |
+| A | Numerical data sufficiency for equations | Compare solutions consistent with each statement | Two counterexamples prove insufficiency. |
+
+### G3.18 Plane geometry — 13 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Angle pairs and line relationships | Straight line=180°, around point=360°, vertical angles equal | Don't infer parallelism from picture. |
+| C | Transversal parallel lines | Alternate/corresponding angles under parallel condition | Use given relations only. |
+| C | Triangle angles and external angle | Sum interior=180°, external equals sum remote interior | Check geometric feasibility. |
+| C | Pythagorean theorem and triples | a²+b²=c² for right triangle | Identify hypotenuse opposite right angle. |
+| A | Triangle inequality | Sum of any two sides greater than third | Reject degenerate triangles unless specified. |
+| A | Similar triangles and scale | Corresponding sides proportional, areas scale k² | Use matched sides not any pair. |
+| A | Congruence and properties | SSS/SAS/ASA etc. under appropriate conditions | Distinguish similarity and congruence. |
+| A | Isosceles/equilateral properties | Equal sides imply equal opposite angles | Use symmetry conditions. |
+| A | Area of triangle | A=bh/2 | Height perpendicular to base, not sloping side. |
+| A | Heron formula | s=(a+b+c)/2, A=sqrt[s(s−a)(s−b)(s−c)] | Check valid triangle. |
+| A | Triangle area ratio and medians | Same height areas proportional bases; Median splits area equally | Verify shared height. |
+| A | Polygon interior/exterior angles | Sum interior=(n−2)180°, exterior total 360° convex | Divide by n only regular. |
+| A | Quadrilateral properties | Rectangle/parallelogram/trapezoid/rhombus definitions | Apply correct diagonal, parallel and angle constraints. |
+
+### G3.19 Circle, perimeter, area and mensuration — 16 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Rectangle and square perimeter/area | P=2(l+w), A=lw; Square A=s² | Separate linear and square units. |
+| C | Circle circumference and area | C=2πr, A=πr² | Diameter=2r. |
+| A | Parallelogram, trapezoid, rhombus areas | bh, (a+b)h/2, d1d2/2 for rhombus | Use correct perpendicular height or diagonals. |
+| A | Arc and sector area | Fraction θ/360 of circumference/area for degrees | For radians use rθ and r²θ/2. |
+| A | Chord, tangent and inscribed angle | Radius perpendicular to tangent at point of contact, inscribed angle half central angle subtending the same arc, perpendicular center-to-chord bisects chord | Check endpoints/arc. |
+| A | Semicircle and composite perimeter | Sum exposed boundaries including diameter where applicable | Do not count shared/internal edges. |
+| A | Composite area and shaded regions | Add/remove nonoverlapping pieces | Track overlap and exact units. |
+| A | Scale area and percentage changes | Length scale k gives area k² | Distinguish length vs area change. |
+| A | Cost of flooring, fencing and tiling | Rate×measured area or length | Use ceilings/waste only if requested. |
+| A | Cube and cuboid surface/volume | Cube 6a²,a³;  cuboid 2(lw+lh+wh),lwh | Select area vs capacity. |
+| A | Cylinder curved/total surface and volume | 2πrh,2πr(r+h),πr²h | Include end caps only if specified. |
+| A | Cone and frustum basics | Cone V=πr²h/3, lateral πrl, l²=r²+h² for right cone; Right circular frustum extension V=πh(R²+Rr+r²)/3, lateral area π(R+r)s, s²=h²+(R−r)² | Distinguish slant and vertical height. |
+| A | Sphere and hemisphere | Sphere 4πr²,4πr³/3; Hemisphere curved 2πr², total 3πr², half volume | Choose open vs closed. |
+| A | Scale volumes and surface area | k³ and k² for similar solids | Not percentage changes directly. |
+| A | Displacement, density, capacity and conversion | Mass=density×volume, 1 L=1000 cm³ | Apply conservation only when stated. |
+| A | Painting/wrapping/cutting and material use | Compute exposed area and pieces | Account hidden faces and loss only as given. |
+
+### G3.20 Coordinate geometry and optional trig — 8 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| A | Cartesian points and quadrants | Use signed x,y and axes | Identify boundary points. |
+| A | Distance and midpoint | sqrt[(x2−x1)²+(y2−y1)²], coordinate average | Avoid Manhattan unless requested. |
+| A | Slope and line equation | m=Δy/Δx;  y−y1=m(x−x1) | Vertical slope undefined. |
+| A | Parallel/perpendicular lines | Equal finite slopes for parallel, product −1 for nonvertical/nonhorizontal perpendicular | Handle axis lines separately. |
+| A | Intersection and collinearity | Solve line equations or determinants | Check coincident/parallel cases. |
+| E | Triangle area from coordinates | Half absolute determinant | Check collinear zero. |
+| E | Right triangle trig and heights/distances | sin=opposite/hypotenuse, cos=adjacent/hypotenuse, tan=opposite/adjacent | Declare angle and right triangle. |
+| E | Basic trigonometric identities and standard angles | sin²θ+cos²θ=1, tan=sin/cos where defined | Avoid memorizing unsupported inverse signs. |
+
+### G3.21 Permutations, combinations and counting — 14 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Fundamental counting product/sum rule | Multiply independent sequential choice counts, add disjoint alternatives | Check overlap. |
+| A | Factorial and arrangement of distinct objects | n! | Handle 0!=1 and allowed count. |
+| A | Permutations nPr | n!/(n−r)! for distinct items and order matters | Check valid 0≤r≤n. |
+| A | Combinations nCr | n!/[r!(n−r)!]; Order irrelevance |  test against permutation count. |
+| A | Combination symmetry and simple identities | nCr=nC(n−r) | Use for complementary selection. |
+| A | Arrangements with repeated identical objects | n!/(n1!n2!...) | Avoid treating identical labels as distinct. |
+| A | Digit numbers with repetition allowed/not allowed | Position count with leading zero exclusion | Respect length and repetition conditions. |
+| A | Restrictions: objects together/block method | Treat required consecutive group as block and internal arrangements | Do not assume specified exact order unless given. |
+| A | Restrictions: objects not together/complement | Total−forbidden, with overlap if multiple constraints | Verify complement. |
+| A | Circular permutations | (n−1)! for distinct rotation-equivalent positions, reflections distinct unless stated | Do not confuse labeled seats with free rotations. |
+| A | Selections with minimum/maximum category counts | Sum disjoint valid combinations | Avoid double count for at least. |
+| A | Distribute distinct objects to labeled groups | Multinomial counts or product choices | State capacities and identities. |
+| E | Distribute identical objects to labeled groups | Stars-bars with appropriate nonnegative/positive constraints | Subtract lower bounds, check capacity conditions. |
+| E | Inclusion-exclusion in counting | Alternating overlap corrections | Check small exhaustive case. |
+
+### G3.22 Probability and applied uncertainty — 15 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Sample space and equally likely outcomes | P=favorable/total only if equal likelihood | Define outcomes and weights. |
+| C | Complement | P(not A)=1−P(A) | Choose useful complement. |
+| A | Union/intersection | P(A∪B)=P(A)+P(B)−P(A∩B) | Avoid adding overlaps. |
+| A | Mutually exclusive vs independent | Disjoint intersection zero;  independence product | Distinguish concepts. |
+| A | Independent trials | P(A∩B)=P(A)P(B) when independent | Check assumptions. |
+| A | Dependent draws without replacement | Conditional product and changing denominator | Do not reuse same probability. |
+| A | With replacement | Restore composition each draw | Distinguish ordered event and count. |
+| A | At least/at most/exactly | Enumerate disjoint counts or complement | Avoid off-by-one bounds. |
+| A | Conditional probability | P(A given B)=P(A∩B)/P(B) if P(B)>0 | Select new conditioned denominator. |
+| A | Coins/dice and events | Enumerate ordered outcomes with declared equal fairness | Avoid treating sums equally probable. |
+| A | Card/urn events | Count valid combinations/ordered draws under contract | Use stated deck/composition not hidden facts. |
+| A | Probability with counting restrictions | Suitable nCr or permutation | Cross-check sample space matches favorable method. |
+| E | Binomial distribution basics | nCk p^k(1−p)^(n−k) for iid Bernoulli trials | Reject when probability varies. |
+| E | Total probability and Bayes | Partition weighted likelihood; posterior=prior×likelihood/evidence | Avoid inverse-probability confusion. |
+| E | Expected value | Sum value×probability | Distinguish expected value from guaranteed outcome using finite reviewed scenarios. |
+
+### G3.23 Data interpretation and workplace numeracy — 20 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Read tabular values and units | Match row, column, unit | Check header multipliers and missing values. |
+| C | Find totals, subtotals and missing cells | Add valid disjoint categories | Avoid totals double-counted with components. |
+| C | Row vs column percentages | Cell divided by stated row/column total | Use correct comparison population. |
+| C | Compare ranks and differences | Sort values with tie policy, difference vs ratio | Handle ties without arbitrary key. |
+| C | Grouped bar chart | Read category/year and axis values | Avoid swapping series and truncated axis bias. |
+| C | Stacked bars | Read segment thickness/differences, not cumulative top alone | Separate share and overall total. |
+| C | Line graph change and slope | Change in level vs time rate | Compare time units and intervals. |
+| C | Pie chart angles/shares | Share=angle/360, count=total×share | Do not compare proportions without totals. |
+| A | Two pies different totals | Calculate absolute share amounts separately | Detect rising share/falling amount. |
+| A | Index/base-year data | Index=value/base×100, recover actual with base | Distinguish index points and percent change. |
+| A | Data across multiple tables | Join on stated common key and unit | Handle missing or duplicated categories. |
+| A | Caselet: convert prose to data table | Define variables, units, missing observations | No assumptions not in passage. |
+| A | Caselet: weighted aggregate | Sum weighted quantities, divide valid total | Check population weights. |
+| A | Missing data and inferability | Solve known constraints, test multiple feasible tables | Reject invented values. |
+| A | Trend comparison and evidence-supported claims | Compute changes and denominators, state uncertainty | Avoid extrapolation without assumptions. |
+| A | Charts with fractions and ratio cross-model | Choose model from read data | Test exact answer and meaningful estimation. |
+| A | Business capacity/productivity data | Rate×time/capacity with stated constraints | Avoid mixing count and rate. |
+| A | Budget and revenue caselet | Reconcile money components, margins and changes | Use correct tax/discount assumptions. |
+| A | Ratio/percentage/statistics mixed DI | Normalize units, use weights, explicit base | Select method in unfamiliar multi-source dataset. |
+| E | Scatter plot and correlation interpretation | Association not causation | Interpret pattern/outlier without unjustified model. |
+
+### G3.24 Quantitative exam transfer and strategic calculation — 12 models
+
+| Priority | Named teaching model | Formula / solving condition | Independent check / discriminating trap |
+|---|---|---|---|
+| C | Translate wordy question to given/unknown | Identify quantities, unit and constraints before choosing method | Independent check with indirect wording and distractor facts. |
+| C | Identify solvable vs missing information | Two possible outcomes under same givens demonstrate insufficiency | Do not fill gaps with typical assumptions. |
+| C | Estimate before exact solving | Use bounds and unit checks | Reject mutually ambiguous options due to rounding. |
+| C | Choose between alternative methods | Compare unitary, ratio bar, equation, exact arithmetic on same structure | Grade answer and justified applicability, no mandated trick. |
+| A | Multi-concept percentage + ratio + averages | Use base and weighted totals | Novel scenario, no model hint. |
+| A | Rate + time + percentage change | Piecewise timeline and correct relative change | Fresh case with multiple conditions. |
+| A | Power/geometry + percentage scaling | Scale square/cube appropriately | Detect wrong linear approximation. |
+| A | Probability + restrictions + set counting | Define sample space and inclusion rules | Cross-check by small enumeration. |
+| A | Financial + chart interpretation | Compute amounts and weighted comparison | Novel tables and realistic wording, no real financial recommendation. |
+| A | Mixed timed model-selection set | Paper-equivalent declared rules and fresh eligible items; Track accuracy, time and skips |  never invent employer cutoff. |
+| A | Timed multi-stage reading and calculations | Read scope, choose attempt/skip, solve within declared session | Compare independent accuracy before optimizing speed. |
+| A | Post-assessment error triage | Separate reading, model, setup, arithmetic, units and time | Use related discriminating probe before diagnosis. |
+
+
+## G4. Pedagogical depth, student experience and role of formula sheets
+
+Use existing shared lesson renderer/primitive adapters. Every row becomes a demonstrable outcome with a primary representation, derivation/example, manipulation/prediction, intentional misconception contrast, guided attempt, unlabeled transfer, concise formula/rule recap, independent encounter, diagnosis/repair and fresh retest. An individual short formula lesson does not require seven giant screens; combine closely related beats without omitting pedagogical purpose. All learning assets accessible on mobile, clear mature light colors, focus state and motion-reduced equal information. Formula reference is a *learning artifact*, not independent evidence.
+
+| Topic clusters | Shared semantic visual / controls | Diagnosis and focused repair |
+|---|---|---|
+| Number fluency, factors, powers and logs | Place-value grid, number line, factor/exponent tree, residue wheel, expression tree with exact values, graph of base/exponent | Separately probe order of operations, cancellation/domain, sign, quotient direction, precision and residue cycle; show only relevant contrast, then require fresh example. |
+| Ratio, percentages, profit and pricing | Linked ratio bars with labeled denominator, before/after bars, transaction waterfall and percentage slider, base toggle | First ask learner to select reference quantity; probe calculation separately; if base wrong isolate changed-base contrast, if arithmetic wrong repair prerequisite; do not identify misconception from distractor alone. |
+| SI/CI, population, growth | Balance timeline and factors with explicit periods and units; show start/end balances, growth comparison | Test rate-period conversion vs simple/compound mechanism, trace changes and derive inverse. |
+| Averages, age, mixture and partnership | Sum/count ledger, adjustable weighted balance, ages timeline, conserved solute and capital exposure graph | Probe averaging ratios vs weighted totals, consistent dates, conservation, changing membership. |
+| Work, pipes and speed | Fill/empty progress constrained to capacity, active-worker timeline, segment velocity/relative-motion and route representation; controls for time, rate, overlap, start delay | Distinguish reciprocal rate, units, delayed interval and changed remaining work. Test nonpositive rate/unreachable. |
+| Trains/boats/races | Train interval animation, velocity vector arrows, track timeline, consistent speed units | Use new geometry to contrast path length and moving distance; identify relative velocity sign with independent probe. |
+| Algebra/series, geometry | Equation balance, term sequence state, derived relationship, manipulable dimension and geometry diagram with given labels | Probe constraints/domain, index vs count, area/volume versus length, insufficient information. Do not infer from scale drawing. |
+| Counting/probability | Choice tree, small exhaustive set/arrangement counters, frequency grids and changing denominators | Probe ordered vs unordered, duplicate handling, replacement, overlap and conditional sample space. Validate small cases using deterministic enumeration. |
+| DI, mixed models | Readable data table/plot with accessible data grid, toggle source units, optional model selector after attempt, worksheet with given/asked, estimate and exact result | Probe wrong row/base, unit, unsupported claim or model selection separately; no highlighting the answer during independent checks. |
+
+**Formula book architecture:** curated source-bound formula cards per named model: formula, symbols, units, derivation/explanation, validity conditions, limiting/edge case, common mistaken rule, worked original example, a related eligible independent retrieval exercise, and last-seen / independent-evidence state. Organized by group and importance; search by natural language such as "price increased consumption reduced", show related models and small contrast. Use versioned tags under existing skill/family mapping; not a parallel database or copied content page per employer. Student can pin/revisit; mark seen, can recall independently, can select and apply independently, retention due distinctly. No private keys in static assets. Revision planner chooses due formulas by independent evidence decay and current goals, never by scroll counts. Use exact arithmetic/rational where appropriate, specify precision/tolerance and accept legitimate equivalent solutions. Separate correct estimation from exact answer and evaluate only according to declared task.
+
+## G5. Operational progression and pacing
+
+- Phase **Start**: optional short, low-stakes diagnostic and interactive learning, not a compulsory long pretest. Choose first CORE outcome from learner needs and priority. Core model foundation (calculation and number representation, ratios/percent, basic rates, mean/DI, algebra) can overlap other streams. A learner proving a model independently may skip redundant teaching, retain due retrieval. Never award mastery for viewing a formula.
+- Phase **Apply**: use 193 applied outcomes according to company/goal/prerequisites. Learn common real-world variations and compound models, progressively remove worked-example scaffolding. Mix unknown types across days (not all percent questions in a block) after building understanding.
+- Phase **Transfer**: fresh, longer word problems with irrelevant facts, constraints, multi-step quantities and mixed graphs/tables; do not use deliberately ambiguous wording. Require learner identify requested quantity, inputs, applicable method and assumptions. Include wrong-model counterexample and compare multiple valid methods. After answer, show reviewed short solution plus full derivation and alternate valid method if meaningful. No memorized shortcut without derivation/validity.
+- Phase **Pace**: practice untimed first with accurate interpretation, then sectional timer under clearly stated rules; gradually coach item triage, option elimination when valid, skip/revisit where permitted, estimation vs exact, and error checks. Do not punish slow learners before reliable accuracy. Record active solving duration, skipped/abandoned vs submitted, independent accuracy and exposure separately; no artificial time-derived mastery or employer cutoff. Actual/mock company configuration versioned, role/cohort evidence; generic test openly labeled BountyCode practice. Timed task uses server-owned policy/clock, no hints or answer reveal.
+- Phase **Extend/Retain**: 19 extension models for appropriate goals and foundational prerequisites; keep coverage available but not force all students through them. Schedule fresh cumulative evidence and review using canonical SRS; if few days left, triage CORE then highest-value applied gaps with honest remaining-scope projection. A deadline never turns unassessed topics green.
+- Short readiness tests: use independent, previously unexposed eligible pool with reviewed model distribution, no predetermined employer cutoffs; separate domain accuracy, reasoning/method selection and pacing. Include multi-topic caselets and difficult transfer at comparable reading difficulty. Practice and mock question variants cannot be rebranded fresh after hints or solution exposure.
+
+## G6. Content/engineering delivery and quality gates
+
+The 338 named models define coverage, not new production assets yet. Reconcile existing 180 target references and all other branch sources with these models; map many-to-one or one-to-many **only after inspecting actual lesson/assessment evidence**. Record coverage state, released module path/hash, real model outcome, assumptions, actual prerequisite objective, primitive adapter, question family, misconception probes and independently eligible supply. Existing assessment/diagnostic services and explicit formula precision policy must drive results; no new per-lesson intelligence scripts. No duplicate skill registry, no hundreds of TSX files, no duplicate engine or hardcoded client grades. Use declarative recipes and bounded deterministic numeric/constraint engines; reviewed exact answer/tolerance/distractors, no LLM canonical key/tag/promotion. Test model formulas with independently derived examples, boundary values, dimension checks, counterexamples and randomized bounded reference checks where appropriate. Ambiguity and rounding checks apply to each item. Do not fabricate assessment answers or review approvals.
+
+Quant question planning allocation: 1,200 formative and 1,200 private independent for 338 outcomes. Baseline target for a released model is multiple meaningful formative encounters and distinct independently eligible initial check, retest and delayed retrieval families; 338×3=1,014 nominal independent slots and 186 additional reserve/mixed slots before collision/coverage audit. 1,200 formative allows at least three nominal slots per model with 186 for contrast/mixed variants; these are budgeting assumptions, not guaranteed independent family supply, and uneven depth must be adjusted based on error evidence/complexity. Mixed question coverage shared with other objectives is allowed only with actual rubric evidence and no duplicate attempt credit. If overlap, repeated exposure, unsupported evaluator or poor quality reduces independent supply, author/verify more unique families and block mastery action until available. Do not generate a single seed template with different digits and count 100 independent families. Audit real servable supply separately; no auto-release. Build and test one representative fully working module from number calculation, changed-base percentage, age algebra, work cycle, powers/logs, probability and chart caselet before bulk linking. Verify independent grade on actual learner account and DB, diagnostic ambiguity behavior, repair, fresh retest, delayed review and planner next action, mobile state persistence, accessible formula sheet, and no public answer leakage. Use all Appendix D/F gates and actual browser/runtime/DB tests when implementing. 
+**Coverage gate:** report counts by each of the 24 groups and named model: inventory, mapped content, educational review, independent question-family supply, diagnostic/repair/retest link, released, end-to-end verified, unavailable. Expose named coverage gaps to learner. Founder gets group-level aggregate errors (reading/setup/model selection/arithmetic/unit/precision/time), valid attempt counts and time distribution with sample size and version, no raw private responses or fabricated labels. Re-evaluation of importance must be based on declared evidence, code, reviews, anonymized actual assessment outcomes, not anecdotes alone. No BountyOps, no live deploy, no DB mutation as part of specification update.
 
