@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.algebra.01",
+  "content_version": 2,
+  "skill_id": "aptitude.algebra",
+  "title": "Quadratic formula and discriminant",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can a quadratic have two distinct real roots?",
+      "parameters": {
+        "prompt": "Can a quadratic have two distinct real roots?",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Can a quadratic have two distinct real roots?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only if leading coefficient zero"
+          }
+        ],
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Represent factoring as zero product and check candidate roots by substitution.",
+      "parameters": {
+        "prompt": "Represent factoring as zero product and check candidate roots by substitution.",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Quadratic formula and discriminant",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Solve x²−5x+6=0 over real numbers.",
+      "parameters": {
+        "prompt": "Solve x²−5x+6=0 over real numbers.",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Quadratic formula and discriminant",
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Use quadratic formula / factoring; verify each root in original equation and discriminant.",
+      "parameters": {
+        "prompt": "Use quadratic formula / factoring; verify each root in original equation and discriminant.",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Quadratic formula and discriminant",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare discriminant positive, zero and negative; ensure leading coefficient nonzero.",
+      "parameters": {
+        "prompt": "Compare discriminant positive, zero and negative; ensure leading coefficient nonzero.",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Quadratic formula and discriminant",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "quadratic",
+        "contrast_inputs": {
+          "coefficients": [
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Solve x²−7x+10=0; verify both roots.",
+      "parameters": {
+        "prompt": "Solve x²−7x+10=0; verify both roots.",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -7,
+            10
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Quadratic formula and discriminant",
+        "stimulus": "Solve x²−7x+10=0; verify both roots.",
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What does discriminant sign determine over real numbers?",
+      "parameters": {
+        "prompt": "What does discriminant sign determine over real numbers?",
+        "model_inputs": {
+          "coefficients": [
+            1,
+            -5,
+            6
+          ],
+          "model_name": "Quadratic formula and discriminant",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "quadratic"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Quadratic formula and discriminant",
+        "model_key": "quadratic"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For a≠0, D=b²−4ac; roots (-b±√D)/(2a)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.algebra",
+    "objective_hint": "Quadratic formula and discriminant",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.17",
+      "named_model": "Quadratic formula and discriminant",
+      "proposed_canonical_skill": "aptitude.algebra",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "For a≠0, D=b²−4ac; roots (-b±√D)/(2a).",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "quadratic"
+    }
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.plane_geometry.01",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry",
+  "title": "Pythagorean theorem and triples",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does the length of a right triangle's hypotenuse equal the sum of its legs?",
+      "parameters": {
+        "prompt": "Does the length of a right triangle's hypotenuse equal the sum of its legs?",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Does the length of a right triangle's hypotenuse equal the sum of its legs?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only if sides equal"
+          }
+        ],
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Construct squares on two perpendicular sides and compare areas.",
+      "parameters": {
+        "prompt": "Construct squares on two perpendicular sides and compare areas.",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Pythagorean theorem and triples",
+        "base_value": 1,
+        "unit": "cm",
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A right triangle has legs 6 cm and 8 cm. Find hypotenuse.",
+      "parameters": {
+        "prompt": "A right triangle has legs 6 cm and 8 cm. Find hypotenuse.",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "A right triangle has legs 6 cm and 8 cm. Find hypotenuse.",
+        "unit": "cm",
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Add squared leg lengths; take positive square root for length.",
+      "parameters": {
+        "prompt": "Add squared leg lengths; take positive square root for length.",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Pythagorean theorem and triples",
+        "base_value": 1,
+        "unit": "cm",
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast right with non-right triangle; do not use equality without perpendicular legs.",
+      "parameters": {
+        "prompt": "Contrast right with non-right triangle; do not use equality without perpendicular legs.",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Pythagorean theorem and triples",
+        "base_value": 1,
+        "unit": "cm",
+        "model_key": "pythagorean",
+        "contrast_inputs": {
+          "legs": [
+            3,
+            4
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Right triangle has legs 9 cm and 12 cm. Find hypotenuse.",
+      "parameters": {
+        "prompt": "Right triangle has legs 9 cm and 12 cm. Find hypotenuse.",
+        "model_inputs": {
+          "legs": [
+            9,
+            12
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Pythagorean theorem and triples",
+        "stimulus": "Right triangle has legs 9 cm and 12 cm. Find hypotenuse.",
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What condition licenses the Pythagorean formula?",
+      "parameters": {
+        "prompt": "What condition licenses the Pythagorean formula?",
+        "model_inputs": {
+          "legs": [
+            6,
+            8
+          ],
+          "model_name": "Pythagorean theorem and triples",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pythagorean"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Pythagorean theorem and triples",
+        "model_key": "pythagorean"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The hypotenuse is opposite the right angle; units squared before square root."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.geometry",
+    "objective_hint": "Pythagorean theorem and triples",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.18",
+      "named_model": "Pythagorean theorem and triples",
+      "proposed_canonical_skill": "aptitude.geometry",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "The hypotenuse is opposite the right angle; units squared before square root.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "pythagorean"
+    }
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.coordinate.01",
+  "content_version": 1,
+  "skill_id": "aptitude.geometry",
+  "title": "Distance and midpoint",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is straight-line distance between two points the sum of coordinate changes?",
+      "parameters": {
+        "prompt": "Is straight-line distance between two points the sum of coordinate changes?",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Is straight-line distance between two points the sum of coordinate changes?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only for non-axis-aligned points"
+          }
+        ],
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Plot points and horizontal/vertical projections; build a right triangle.",
+      "parameters": {
+        "prompt": "Plot points and horizontal/vertical projections; build a right triangle.",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Distance and midpoint",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find Euclidean distance from (1,2) to (7,10).",
+      "parameters": {
+        "prompt": "Find Euclidean distance from (1,2) to (7,10).",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find Euclidean distance from (1,2) to (7,10).",
+        "unit": "units",
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compute coordinate differences, square and sum; midpoint averages coordinate components.",
+      "parameters": {
+        "prompt": "Compute coordinate differences, square and sum; midpoint averages coordinate components.",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Distance and midpoint",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast Euclidean distance with Manhattan distance on grid paths.",
+      "parameters": {
+        "prompt": "Contrast Euclidean distance with Manhattan distance on grid paths.",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Distance and midpoint",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "coordinate",
+        "contrast_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              10
+            ]
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find Euclidean distance and midpoint from (−2,1) to (4,9).",
+      "parameters": {
+        "prompt": "Find Euclidean distance and midpoint from (−2,1) to (4,9).",
+        "model_inputs": {
+          "points": [
+            [
+              -2,
+              1
+            ],
+            [
+              4,
+              9
+            ]
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Distance and midpoint",
+        "stimulus": "Find Euclidean distance and midpoint from (−2,1) to (4,9).",
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which metric is being requested, and what units?",
+      "parameters": {
+        "prompt": "Which metric is being requested, and what units?",
+        "model_inputs": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "model_name": "Distance and midpoint",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "coordinate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Distance and midpoint",
+        "model_key": "coordinate"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.geometry",
+    "objective_hint": "Distance and midpoint",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.20",
+      "named_model": "Distance and midpoint",
+      "proposed_canonical_skill": "aptitude.geometry",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²).",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "coordinate"
+    }
+  },
+  "prerequisites": []
+}

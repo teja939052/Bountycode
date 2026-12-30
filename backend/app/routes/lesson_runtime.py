@@ -19,6 +19,7 @@ from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_public import public_lesson_content
 from app.content.lesson_access import lesson_available, preview_enabled
+from app.content.curriculum.prism_preview import PREFIX as PRISM_PREFIX, resolve_preview
 from pathlib import Path
 
 # Convert representative examples to dicts for JSON serialization
@@ -66,11 +67,15 @@ class StartSessionResponse(BaseModel):
     lesson_id: str
     student_id: str
     version: str
+    current_step_index: int = 0
+    completed: bool = False
 
 
 class InteractRequest(BaseModel):
     action: str = Field(..., min_length=1, max_length=80)
     submission_id: Optional[str] = Field(default=None, max_length=200)
+    prism_step_id: Optional[str] = Field(default=None, max_length=280)
+    prism_response: Optional[str] = Field(default=None, max_length=1000)
     seed: Optional[int] = None
     # Simulation exploration actions
     pointer: Optional[str] = None
@@ -131,6 +136,8 @@ async def start_session(
         lesson_id=session["lesson_id"],
         student_id=session["student_id"],
         version=session["version"],
+        current_step_index=session["current_step_index"],
+        completed=session["completed"],
     )
 
 
@@ -147,6 +154,10 @@ async def interact(
     action_payload: Dict[str, Any] = {}
     if req.submission_id:
         action_payload["submission_id"] = req.submission_id
+    if req.prism_step_id is not None:
+        action_payload["prism_step_id"] = req.prism_step_id
+    if req.prism_response is not None:
+        action_payload["prism_response"] = req.prism_response
     if req.seed is not None:
         action_payload["seed"] = req.seed
     if req.pointer is not None:
@@ -286,7 +297,7 @@ async def get_simulation_view(
 @router.get("/content/{slug}")
 async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
-    lesson = LESSON_CONTENT_CACHE.get(slug)
+    lesson = resolve_preview(slug) if slug.startswith(PRISM_PREFIX) else LESSON_CONTENT_CACHE.get(slug)
     if not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail="Lesson not available")
     return public_lesson_content(lesson)

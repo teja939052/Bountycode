@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.partnership.01",
+  "content_version": 1,
+  "skill_id": "aptitude.ratio_proportion",
+  "title": "Equal capital unequal duration",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "If two partners contribute equal money for different times, must their profit shares be equal?",
+      "parameters": {
+        "prompt": "If two partners contribute equal money for different times, must their profit shares be equal?",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "If two partners contribute equal money for different times, must their profit shares be equal?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Always equal"
+          },
+          {
+            "id": "option_2",
+            "text": "Depend on agreed time-weight rule"
+          },
+          {
+            "id": "option_3",
+            "text": "Cannot share at all"
+          }
+        ],
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Draw capital-time rectangles of equal height and different widths.",
+      "parameters": {
+        "prompt": "Draw capital-time rectangles of equal height and different widths.",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Equal capital unequal duration",
+        "base_value": 900,
+        "unit": "INR",
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Allocate ₹900 by capital-month weights: ₹1000 for 12 months versus ₹1000 for 6.",
+      "parameters": {
+        "prompt": "Allocate ₹900 by capital-month weights: ₹1000 for 12 months versus ₹1000 for 6.",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Allocate ₹900 by capital-month weights: ₹1000 for 12 months versus ₹1000 for 6.",
+        "unit": "INR",
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Multiply invested capital by duration; normalize the weights, verify total.",
+      "parameters": {
+        "prompt": "Multiply invested capital by duration; normalize the weights, verify total.",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Equal capital unequal duration",
+        "base_value": 900,
+        "unit": "INR",
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare equal capital alone with capital-month exposure under the stated profit-sharing rule.",
+      "parameters": {
+        "prompt": "Compare equal capital alone with capital-month exposure under the stated profit-sharing rule.",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Equal capital unequal duration",
+        "base_value": 900,
+        "unit": "INR",
+        "model_key": "partnership",
+        "contrast_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            12
+          ],
+          "profit": 900
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Share ₹1200 if contributions are ₹3000 for 4 months and ₹2000 for 6 months.",
+      "parameters": {
+        "prompt": "Share ₹1200 if contributions are ₹3000 for 4 months and ₹2000 for 6 months.",
+        "model_inputs": {
+          "capital": [
+            3000,
+            2000
+          ],
+          "months": [
+            4,
+            6
+          ],
+          "profit": 1200
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Equal capital unequal duration",
+        "stimulus": "Share ₹1200 if contributions are ₹3000 for 4 months and ₹2000 for 6 months.",
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which agreement must be stated before using capital-time weights?",
+      "parameters": {
+        "prompt": "Which agreement must be stated before using capital-time weights?",
+        "model_inputs": {
+          "capital": [
+            1000,
+            1000
+          ],
+          "months": [
+            12,
+            6
+          ],
+          "profit": 900,
+          "model_name": "Equal capital unequal duration",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "partnership"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Equal capital unequal duration",
+        "model_key": "partnership"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume profit allocated in proportion to capital × time, no fixed fee."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.ratio_proportion",
+    "objective_hint": "Equal capital unequal duration",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.11",
+      "named_model": "Equal capital unequal duration",
+      "proposed_canonical_skill": "aptitude.ratio_proportion",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Assume profit allocated in proportion to capital × time, no fixed fee.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "partnership"
+    }
+  },
+  "prerequisites": []
+}

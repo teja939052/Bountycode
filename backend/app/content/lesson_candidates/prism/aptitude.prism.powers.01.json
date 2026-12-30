@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.powers.01",
+  "content_version": 1,
+  "skill_id": "aptitude.simplification",
+  "title": "Zero and negative exponents",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "As exponent decreases one step, does the value subtract two or divide by two?",
+      "parameters": {
+        "prompt": "As exponent decreases one step, does the value subtract two or divide by two?",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "As exponent decreases one step, does the value subtract two or divide by two?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Subtract two"
+          },
+          {
+            "id": "option_2",
+            "text": "Divide by two"
+          },
+          {
+            "id": "option_3",
+            "text": "No constant change"
+          }
+        ],
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Trace a table of powers of two across zero exponent, retaining exact fractions.",
+      "parameters": {
+        "prompt": "Trace a table of powers of two across zero exponent, retaining exact fractions.",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Zero and negative exponents",
+        "base_value": 2,
+        "unit": "fraction",
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Evaluate 2 raised to -3.",
+      "parameters": {
+        "prompt": "Evaluate 2 raised to -3.",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Evaluate 2 raised to -3.",
+        "unit": "fraction",
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Use the ratio between consecutive rows and derive the reciprocal rule.",
+      "parameters": {
+        "prompt": "Use the ratio between consecutive rows and derive the reciprocal rule.",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Zero and negative exponents",
+        "base_value": 2,
+        "unit": "fraction",
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare -2 raised to an even power with the negative of 2 raised to that power; respect grouping.",
+      "parameters": {
+        "prompt": "Compare -2 raised to an even power with the negative of 2 raised to that power; respect grouping.",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Zero and negative exponents",
+        "base_value": 2,
+        "unit": "fraction",
+        "model_key": "powers",
+        "contrast_inputs": {
+          "base": -2,
+          "target_exponent": 2
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Evaluate 5 raised to -2 and explain why zero base has no negative power.",
+      "parameters": {
+        "prompt": "Evaluate 5 raised to -2 and explain why zero base has no negative power.",
+        "model_inputs": {
+          "base": 5,
+          "target_exponent": -2
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Zero and negative exponents",
+        "stimulus": "Evaluate 5 raised to -2 and explain why zero base has no negative power.",
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What is the condition on a base for exponent zero or negative integer?",
+      "parameters": {
+        "prompt": "What is the condition on a base for exponent zero or negative integer?",
+        "model_inputs": {
+          "base": 2,
+          "exponents": [
+            3,
+            2,
+            1,
+            0,
+            -1,
+            -2
+          ],
+          "model_name": "Zero and negative exponents",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "powers",
+          "target_exponent": -3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Zero and negative exponents",
+        "model_key": "powers"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "For nonzero a, a^(-n)=1/a^n. Parentheses matter."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.simplification",
+    "objective_hint": "Zero and negative exponents",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.3",
+      "named_model": "Zero and negative exponents",
+      "proposed_canonical_skill": "aptitude.simplification",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "For nonzero a, a^(-n)=1/a^n. Parentheses matter.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "powers"
+    }
+  },
+  "prerequisites": []
+}

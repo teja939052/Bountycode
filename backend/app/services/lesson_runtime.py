@@ -30,6 +30,7 @@ from app.content.curriculum_manifest import (
 from app.content.curriculum.registry import get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_access import lesson_available, preview_enabled
+from app.content.curriculum.prism_preview import PREFIX as PRISM_PREFIX, resolve_preview, check_action
 from app.content.world_registry import (
     ALL_WORLDS,
     get_world,
@@ -202,6 +203,8 @@ def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
 
 def _available_runtime_lesson(lesson_id: str):
     # Runtime and direct lesson routes share the same metadata gate.
+    if lesson_id.startswith(PRISM_PREFIX):
+        return resolve_preview(lesson_id)
     if lesson_id.startswith("released-practice:"):
         return None
     lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
@@ -439,7 +442,16 @@ class LessonRuntime:
 
             # Evaluate using simulation engine if attached, else default evaluator
             engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
-            if engine_id:
+            if db_session.lesson_id.startswith(PRISM_PREFIX):
+                states = dict(db_session.simulation_states or {})
+                state, error = check_action(step, states.get(step_id), action, action_payload)
+                if error:
+                    return None, error
+                states[step_id] = state
+                db_session.simulation_states = states
+                result = InteractionResult(max_score=0.0, feedback="Formative response saved; no mastery awarded.",
+                    next_state=LessonState.TRANSITIONING if action == "prism_continue" else LessonState.ACTING)
+            elif engine_id:
                 result = self._evaluate_simulation_step(
                     step, action, action_payload, db_session, step_id, engine_id
                 )
@@ -590,6 +602,11 @@ class LessonRuntime:
                 return None, "lesson_not_found"
             if _runtime_version(lesson) != db_session.content_version:
                 return None, "lesson_version_changed"
+
+            if db_session.lesson_id.startswith(PRISM_PREFIX):
+                if step_id != f"{db_session.lesson_id}_step_{db_session.current_step_index}":
+                    return None, "invalid_step_id"
+                return state["view"], None
 
             steps = lesson.steps
             try:

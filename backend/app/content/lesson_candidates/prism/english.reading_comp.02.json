@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "lesson_id": "english.reading_comp.02",
+  "content_version": 2,
+  "skill_id": "verbal.reading_comprehension",
+  "title": "Textual evidence and inference",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is every plausible explanation supported by a passage?",
+      "parameters": {
+        "prompt": "Is every plausible explanation supported by a passage?",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Is every plausible explanation supported by a passage?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Select exact sentence spans for duration, observation and measurement limits.",
+      "parameters": {
+        "prompt": "Select exact sentence spans for duration, observation and measurement limits.",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Classify each claim as supported, unsupported or contradicted; cite passage evidence.",
+      "parameters": {
+        "prompt": "Classify each claim as supported, unsupported or contradicted; cite passage evidence.",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Distinguish direct observation from causal inference; find exact source span for the contradiction.",
+      "parameters": {
+        "prompt": "Distinguish direct observation from causal inference; find exact source span for the contradiction.",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Change 'did not measure' to 'measured' and see which claim changes status; never treat missing evidence as proof of opposite.",
+      "parameters": {
+        "prompt": "Change 'did not measure' to 'measured' and see which claim changes status; never treat missing evidence as proof of opposite.",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A memo says two teams tested a process, both completed tasks sooner, and error rate was not recorded. Classify a claim of fewer errors.",
+      "parameters": {
+        "prompt": "A memo says two teams tested a process, both completed tasks sooner, and error rate was not recorded. Classify a claim of fewer errors.",
+        "model_inputs": {},
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "A memo says two teams tested a process, both completed tasks sooner, and error rate was not recorded. Classify a claim of fewer errors."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What is the difference between a plausible inference and an entailed claim?",
+      "parameters": {
+        "prompt": "What is the difference between a plausible inference and an entailed claim?",
+        "model_inputs": {
+          "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
+          "claims": [
+            "Visits increased during the pilot.",
+            "The pilot caused the entire increase.",
+            "The report measured the cost."
+          ],
+          "model_name": "Textual evidence and inference",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Textual evidence and inference",
+        "stimulus": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Quote only the minimal evidence span; preserve qualifiers and negation."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.reading_comprehension",
+    "objective_hint": "Textual evidence and inference",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "verbal",
+      "prd_section": "H3.4/I3.4/J1",
+      "named_model": "Textual evidence and inference",
+      "proposed_canonical_skill": "verbal.reading_comprehension",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Quote only the minimal evidence span; preserve qualifiers and negation.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.evidence_span"
+    }
+  },
+  "prerequisites": []
+}

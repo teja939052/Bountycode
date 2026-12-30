@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.number_series.01",
+  "content_version": 3,
+  "skill_id": "reasoning.series",
+  "title": "Arithmetic number series",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can a list of four numbers alone prove what comes next?",
+      "parameters": {
+        "prompt": "Can a list of four numbers alone prove what comes next?",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Can a list of four numbers alone prove what comes next?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Mark adjacent differences on the ordered term strip; restrict the rule family to constant difference.",
+      "parameters": {
+        "prompt": "Mark adjacent differences on the ordered term strip; restrict the rule family to constant difference.",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Under the declared arithmetic rule, give the next term of 4,9,14,19.",
+      "parameters": {
+        "prompt": "Under the declared arithmetic rule, give the next term of 4,9,14,19.",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare each adjacent difference; count one additional step under the stated rule.",
+      "parameters": {
+        "prompt": "Compare each adjacent difference; count one additional step under the stated rule.",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Without the rule restriction, a different continuation can agree on all four observed terms; distinguish fit from uniqueness.",
+      "parameters": {
+        "prompt": "Without the rule restriction, a different continuation can agree on all four observed terms; distinguish fit from uniqueness.",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Under the constant-difference rule, continue 21,16,11,6. Explain the sign.",
+      "parameters": {
+        "prompt": "Under the constant-difference rule, continue 21,16,11,6. Explain the sign.",
+        "model_inputs": {},
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series",
+        "stimulus": "Under the constant-difference rule, continue 21,16,11,6. Explain the sign."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What evidence and rule assumptions justify a continuation?",
+      "parameters": {
+        "prompt": "What evidence and rule assumptions justify a continuation?",
+        "model_inputs": {
+          "terms": [
+            4,
+            9,
+            14,
+            19
+          ],
+          "admissible_rule": "constant adjacent difference",
+          "model_name": "Arithmetic number series",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic number series"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Check every difference; a finite prefix never proves all unrestricted future terms."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.series",
+    "objective_hint": "Arithmetic number series",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Arithmetic number series",
+      "proposed_canonical_skill": "reasoning.series",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Check every difference; a finite prefix never proves all unrestricted future terms.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.arithmetic_series_next"
+    }
+  },
+  "prerequisites": []
+}

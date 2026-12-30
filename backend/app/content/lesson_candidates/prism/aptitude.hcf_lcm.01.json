@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.hcf_lcm.01",
+  "content_version": 3,
+  "skill_id": "aptitude.hcf_lcm",
+  "title": "HCF/LCM by prime factorization",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Two timers start together. Which event do we want: a divisor or a common multiple?",
+      "parameters": {
+        "prompt": "Two timers start together. Which event do we want: a divisor or a common multiple?",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Two timers start together. Which event do we want: a divisor or a common multiple?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "A common divisor"
+          },
+          {
+            "id": "option_2",
+            "text": "A common multiple"
+          },
+          {
+            "id": "option_3",
+            "text": "Neither"
+          }
+        ],
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Lay out prime-factor tiles for 12 and 18, matching common copies.",
+      "parameters": {
+        "prompt": "Lay out prime-factor tiles for 12 and 18, matching common copies.",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "HCF/LCM by prime factorization",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find the least positive common multiple of 12 and 18.",
+      "parameters": {
+        "prompt": "Find the least positive common multiple of 12 and 18.",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find the least positive common multiple of 12 and 18.",
+        "unit": "integer",
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Use maximum exponent of each prime for LCM and minimum for HCF; verify divisibility.",
+      "parameters": {
+        "prompt": "Use maximum exponent of each prime for LCM and minimum for HCF; verify divisibility.",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "HCF/LCM by prime factorization",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast product and least common multiple when factors overlap.",
+      "parameters": {
+        "prompt": "Contrast product and least common multiple when factors overlap.",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "HCF/LCM by prime factorization",
+        "base_value": 1,
+        "unit": "integer",
+        "model_key": "lcm",
+        "contrast_inputs": {
+          "numbers": [
+            8,
+            12
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Timers repeat every 15 and 21 minutes. When do both next ring?",
+      "parameters": {
+        "prompt": "Timers repeat every 15 and 21 minutes. When do both next ring?",
+        "model_inputs": {
+          "numbers": [
+            15,
+            21
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "HCF/LCM by prime factorization",
+        "stimulus": "Timers repeat every 15 and 21 minutes. When do both next ring?",
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How do minimum and maximum prime exponents differ?",
+      "parameters": {
+        "prompt": "How do minimum and maximum prime exponents differ?",
+        "model_inputs": {
+          "numbers": [
+            12,
+            18
+          ],
+          "model_name": "HCF/LCM by prime factorization",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "lcm"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "HCF/LCM by prime factorization",
+        "model_key": "lcm"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Factor each input; a common multiple must contain every required prime power."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.hcf_lcm",
+    "objective_hint": "HCF/LCM by prime factorization",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.2",
+      "named_model": "HCF/LCM by prime factorization",
+      "proposed_canonical_skill": "aptitude.hcf_lcm",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Factor each input; a common multiple must contain every required prime power.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "lcm"
+    }
+  },
+  "prerequisites": []
+}

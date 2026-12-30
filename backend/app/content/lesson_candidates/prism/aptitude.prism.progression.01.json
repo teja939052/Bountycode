@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.progression.01",
+  "content_version": 1,
+  "skill_id": "aptitude.algebra",
+  "title": "Arithmetic progression nth term",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is the ninth term reached after nine or eight jumps from the first term?",
+      "parameters": {
+        "prompt": "Is the ninth term reached after nine or eight jumps from the first term?",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Is the ninth term reached after nine or eight jumps from the first term?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Nine"
+          },
+          {
+            "id": "option_2",
+            "text": "Eight"
+          },
+          {
+            "id": "option_3",
+            "text": "Ten"
+          }
+        ],
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Trace the index/value table from term one with equal increments.",
+      "parameters": {
+        "prompt": "Trace the index/value table from term one with equal increments.",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Arithmetic progression nth term",
+        "base_value": 4,
+        "unit": "integer",
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find ninth term for first 4 and difference 3.",
+      "parameters": {
+        "prompt": "Find ninth term for first 4 and difference 3.",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find ninth term for first 4 and difference 3.",
+        "unit": "integer",
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build a_n = a_1+(n−1)d by counting transitions.",
+      "parameters": {
+        "prompt": "Build a_n = a_1+(n−1)d by counting transitions.",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Arithmetic progression nth term",
+        "base_value": 4,
+        "unit": "integer",
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare n jumps versus n−1 jumps; check formula at n=1.",
+      "parameters": {
+        "prompt": "Compare n jumps versus n−1 jumps; check formula at n=1.",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Arithmetic progression nth term",
+        "base_value": 4,
+        "unit": "integer",
+        "model_key": "progression",
+        "contrast_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 1
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "First term 17, common difference -2. Find term 8.",
+      "parameters": {
+        "prompt": "First term 17, common difference -2. Find term 8.",
+        "model_inputs": {
+          "first": 17,
+          "difference": -2,
+          "index": 8
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic progression nth term",
+        "stimulus": "First term 17, common difference -2. Find term 8.",
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What assumption distinguishes an AP from a general sequence?",
+      "parameters": {
+        "prompt": "What assumption distinguishes an AP from a general sequence?",
+        "model_inputs": {
+          "first": 4,
+          "difference": 3,
+          "index": 9,
+          "model_name": "Arithmetic progression nth term",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "progression"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Arithmetic progression nth term",
+        "model_key": "progression"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "One-indexed terms; constant difference for every adjacent pair."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.algebra",
+    "objective_hint": "Arithmetic progression nth term",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.16",
+      "named_model": "Arithmetic progression nth term",
+      "proposed_canonical_skill": "aptitude.algebra",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "One-indexed terms; constant difference for every adjacent pair.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "progression"
+    }
+  },
+  "prerequisites": []
+}

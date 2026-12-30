@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.prism.causal.01",
+  "content_version": 1,
+  "skill_id": "reasoning.analytical_reasoning",
+  "title": "Evaluate causal confounder",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does association by itself establish a cause?",
+      "parameters": {
+        "prompt": "Does association by itself establish a cause?",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Does association by itself establish a cause?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Separate observed correlation, experience, and the proposed causal mechanism.",
+      "parameters": {
+        "prompt": "Separate observed correlation, experience, and the proposed causal mechanism.",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is the stated evidence enough to establish causation?",
+      "parameters": {
+        "prompt": "Is the stated evidence enough to establish causation?",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Draw possible causal graphs; compare a tool effect with an experience confounder.",
+      "parameters": {
+        "prompt": "Draw possible causal graphs; compare a tool effect with an experience confounder.",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Construct a world where experience alone causes the observed difference.",
+      "parameters": {
+        "prompt": "Construct a world where experience alone causes the observed difference.",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Two classes with more practice also use different books. What evidence would help isolate book effect?",
+      "parameters": {
+        "prompt": "Two classes with more practice also use different books. What evidence would help isolate book effect?",
+        "model_inputs": {},
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder",
+        "stimulus": "Two classes with more practice also use different books. What evidence would help isolate book effect?"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What evidence distinguishes causation from correlation?",
+      "parameters": {
+        "prompt": "What evidence distinguishes causation from correlation?",
+        "model_inputs": {
+          "observations": [
+            "Teams using tool T finish faster",
+            "Teams with tool T also have more experience"
+          ],
+          "claim": "Tool T causes faster completion",
+          "model_name": "Evaluate causal confounder",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Evaluate causal confounder"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Do not infer mechanism from correlation alone; consider alternate explanations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.analytical_reasoning",
+    "objective_hint": "Evaluate causal confounder",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Evaluate causal confounder",
+      "proposed_canonical_skill": "reasoning.analytical_reasoning",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Do not infer mechanism from correlation alone; consider alternate explanations.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED"
+    }
+  },
+  "prerequisites": []
+}

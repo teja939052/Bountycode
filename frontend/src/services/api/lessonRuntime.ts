@@ -5,6 +5,8 @@ export type LessonRuntimeStartResponse = {
   lesson_id: string;
   student_id: string;
   version: string;
+  current_step_index: number;
+  completed: boolean;
 };
 
 export type LessonRuntimeInteractResponse = {

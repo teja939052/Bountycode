@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.direction_sense.01",
+  "content_version": 3,
+  "skill_id": "reasoning.direction_sense",
+  "title": "Displacement versus total distance",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "After a turn, does total path length equal straight-line displacement?",
+      "parameters": {
+        "prompt": "After a turn, does total path length equal straight-line displacement?",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "select_and_explain",
+        "question": "After a turn, does total path length equal straight-line displacement?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Track grid coordinates from origin, each move oriented by current facing.",
+      "parameters": {
+        "prompt": "Track grid coordinates from origin, each move oriented by current facing.",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Walk 3 units north, turn right and walk 4. Find east/north displacement and straight-line distance.",
+      "parameters": {
+        "prompt": "Walk 3 units north, turn right and walk 4. Find east/north displacement and straight-line distance.",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Record each axis separately; compare distance traveled and magnitude of final vector.",
+      "parameters": {
+        "prompt": "Record each axis separately; compare distance traveled and magnitude of final vector.",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Return along same route; path grows but displacement becomes zero.",
+      "parameters": {
+        "prompt": "Return along same route; path grows but displacement becomes zero.",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Walk 5 km east, then 12 km north. Give total and shortest straight-line distances.",
+      "parameters": {
+        "prompt": "Walk 5 km east, then 12 km north. Give total and shortest straight-line distances.",
+        "model_inputs": {},
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance",
+        "stimulus": "Walk 5 km east, then 12 km north. Give total and shortest straight-line distances."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When does left or right depend on facing?",
+      "parameters": {
+        "prompt": "When does left or right depend on facing?",
+        "model_inputs": {
+          "start": [
+            0,
+            0
+          ],
+          "facing": "north",
+          "moves": [
+            [
+              "forward",
+              3
+            ],
+            [
+              "right",
+              4
+            ]
+          ],
+          "model_name": "Displacement versus total distance",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Displacement versus total distance"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use north as positive y and east as positive x; update heading before move."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.direction_sense",
+    "objective_hint": "Displacement versus total distance",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Displacement versus total distance",
+      "proposed_canonical_skill": "reasoning.direction_sense",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use north as positive y and east as positive x; update heading before move.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": []
+    }
+  },
+  "prerequisites": []
+}

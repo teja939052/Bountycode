@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.averages.weighted.01",
+  "content_version": 2,
+  "skill_id": "aptitude.quantitative",
+  "title": "Combine groups",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Should equally averaging two group means give the overall mean if sizes differ?",
+      "parameters": {
+        "prompt": "Should equally averaging two group means give the overall mean if sizes differ?",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Should equally averaging two group means give the overall mean if sizes differ?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Always"
+          },
+          {
+            "id": "option_2",
+            "text": "Only for equal sizes or equal means"
+          },
+          {
+            "id": "option_3",
+            "text": "Never"
+          }
+        ],
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Represent each group by its count of equal-value blocks; compare total sums.",
+      "parameters": {
+        "prompt": "Represent each group by its count of equal-value blocks; compare total sums.",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combine groups",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find overall mean for groups of 3 at mean 60 and 7 at mean 80.",
+      "parameters": {
+        "prompt": "Find overall mean for groups of 3 at mean 60 and 7 at mean 80.",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find overall mean for groups of 3 at mean 60 and 7 at mean 80.",
+        "unit": "units",
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recover each group total as count × mean; divide sum by total count.",
+      "parameters": {
+        "prompt": "Recover each group total as count × mean; divide sum by total count.",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combine groups",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast equally weighting means with weighting by group size.",
+      "parameters": {
+        "prompt": "Contrast equally weighting means with weighting by group size.",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combine groups",
+        "base_value": 1,
+        "unit": "units",
+        "model_key": "weighted",
+        "contrast_inputs": {
+          "sizes": [
+            5,
+            5
+          ],
+          "means": [
+            60,
+            80
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Group of 4 averages 15, group of 6 averages 25. Find combined average.",
+      "parameters": {
+        "prompt": "Group of 4 averages 15, group of 6 averages 25. Find combined average.",
+        "model_inputs": {
+          "sizes": [
+            4,
+            6
+          ],
+          "means": [
+            15,
+            25
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Combine groups",
+        "stimulus": "Group of 4 averages 15, group of 6 averages 25. Find combined average.",
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What is the required denominator for a weighted mean?",
+      "parameters": {
+        "prompt": "What is the required denominator for a weighted mean?",
+        "model_inputs": {
+          "sizes": [
+            3,
+            7
+          ],
+          "means": [
+            60,
+            80
+          ],
+          "model_name": "Combine groups",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "weighted"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Combine groups",
+        "model_key": "weighted"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use sum of totals over sum of counts; positive total count."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.quantitative",
+    "objective_hint": "Combine groups",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.8",
+      "named_model": "Combine groups",
+      "proposed_canonical_skill": "aptitude.averages",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use sum of totals over sum of counts; positive total count.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "weighted"
+    }
+  },
+  "prerequisites": []
+}

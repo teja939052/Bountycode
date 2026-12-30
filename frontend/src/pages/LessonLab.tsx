@@ -10,6 +10,7 @@ import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
 import { WIDGET_REGISTRY, getWidget } from "@/components/widgets/widgetRegistry";
 import DecisionCard from "@/components/widgets/DecisionCard";
+import PrismActivity from "@/components/widgets/PrismActivity";
 
 
 type LessonStep = {
@@ -76,6 +77,7 @@ type AnswerResult = {
 export default function LessonLab() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const prism = Boolean(slug?.startsWith("prism-preview."));
   const [lesson, setLesson] = useState<LessonContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
@@ -90,10 +92,13 @@ export default function LessonLab() {
     let cancelled = false;
     const init = async () => {
       setLoading(true);
+      setLesson(null); setSessionId(null); setSessionStudentId(null); setCurrentStepIndex(0); setPhase("learn"); setStepError("");
       try {
         // Load lesson content - try the vertical slice API first
         let lessonData: any = null;
-        try {
+        if (prism && slug) {
+          lessonData = await api.lessonRuntime.getContent(slug);
+        } else try {
           const resp = await fetch(`/api/v1/lesson/${slug}`);
           if (resp.ok) {
             lessonData = await resp.json();
@@ -103,7 +108,7 @@ export default function LessonLab() {
         }
 
         // If not found in vertical slice, try lessons API
-        if (!lessonData) {
+        if (!prism && !lessonData) {
           try {
             const resp = await api.lessons.get(slug);
             lessonData = resp?.data ?? resp;
@@ -126,7 +131,7 @@ export default function LessonLab() {
           mental_model: lessonData.mental_model || "",
           canonical_skill: lessonData.canonical_skill || "",
           estimated_minutes: lessonData.estimated_minutes || 15,
-          diamonds: lessonData.diamonds || 50,
+          diamonds: lessonData.diamonds ?? 50,
           mastery_evidence: lessonData.mastery_evidence || [],
           why_this_matters: lessonData.why_this_matters || "",
           builds_toward: lessonData.builds_toward || "",
@@ -170,11 +175,13 @@ export default function LessonLab() {
         // Start a runtime session for this lesson
         if (lessonContent.canonical_skill) {
           try {
-            const started = await api.lessonRuntime.startSession(lessonContent.canonical_skill);
+            const started = await api.lessonRuntime.startSession(prism ? lessonContent.id : lessonContent.canonical_skill);
+            if (cancelled) return;
+            if (prism) {setCurrentStepIndex(started.current_step_index); if (started.completed) setPhase("completed");}
             setSessionId(started.session_id);
             setSessionStudentId(started.student_id);
           } catch {
-            // fail-open - lesson can still run without backend session
+            if (prism && !cancelled) setStepError("Unable to start a saved preview session. Reload to retry.");
           }
         }
       } catch {
@@ -185,7 +192,7 @@ export default function LessonLab() {
     };
     init();
     return () => { cancelled = true; };
-  }, [slug]);
+  }, [slug, prism]);
 
   const currentStep = lesson?.steps[currentStepIndex];
 
@@ -255,7 +262,7 @@ export default function LessonLab() {
       Loading widget…
     </div>}>
       <WidgetComponent
-        skillId={lesson.canonical_skill}
+        skillId={lesson?.canonical_skill}
         sessionId={sessionId}
         sessionStudentId={sessionStudentId}
         currentValue={simulationView?.current_value}
@@ -328,7 +335,7 @@ export default function LessonLab() {
               <p className="text-sm text-text-secondary mb-4">{lesson.mental_model}</p>
               <div className="flex items-center gap-4 text-xs text-text-muted">
                 <span>⏱️ {lesson.estimated_minutes} min</span>
-                <span>💎 {lesson.diamonds} XP</span>
+                {prism ? <span>Formative preview · no XP</span> : <span>💎 {lesson.diamonds} XP</span>}
                 <span>🎯 {lesson.canonical_skill}</span>
               </div>
             </div>
@@ -351,7 +358,8 @@ export default function LessonLab() {
               )}
 
               {/* Widget renderer */}
-              {WidgetComponent && (
+              {prism && sessionId && sessionStudentId && <PrismActivity key={currentStep.id} step={currentStep} sessionId={sessionId} studentId={sessionStudentId} onAdvance={()=>{setCurrentStepIndex(i=>i+1); if(currentStepIndex+1>=lesson.steps.length)setPhase("completed");}}/>}
+              {!prism && WidgetComponent && (
                 <WidgetComponent
                   skillId={lesson.canonical_skill}
                   currentValue={simulationView?.current_value}
@@ -364,7 +372,7 @@ export default function LessonLab() {
               )}
 
               {/* Fallback: decision card for steps with options but no widget */}
-              {!WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
+              {!prism && !WidgetComponentWithFallback && currentStep.options && currentStep.correct_index !== undefined && (
                 <DecisionCard
                   skillId={lesson.canonical_skill}
                   sessionId={sessionId}
@@ -408,7 +416,7 @@ export default function LessonLab() {
               <div className="text-4xl mb-4">🎉</div>
               <h3 className="font-bold text-text-primary text-lg mb-2">Lesson Complete!</h3>
               <p className="text-xs text-text-secondary mb-6">
-                You've mastered {lesson.canonical_skill}. Your progress has been recorded.
+                {prism ? "Formative preview completed. Independent assessment and mastery are not yet available." : "Lesson steps completed. Mastery requires independent assessment evidence."}
               </p>
               <Button variant="primary" onClick={() => navigate("/today")}>
                 Back to Today

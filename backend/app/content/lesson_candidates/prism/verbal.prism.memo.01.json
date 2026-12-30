@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "lesson_id": "verbal.prism.memo.01",
+  "content_version": 1,
+  "skill_id": "verbal.business_communication",
+  "title": "multi-source workplace memo",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does a deadline alone prove a task is ready?",
+      "parameters": {
+        "prompt": "Does a deadline alone prove a task is ready?",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Does a deadline alone prove a task is ready?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Separate memo instruction from table data; mark unknown values explicitly.",
+      "parameters": {
+        "prompt": "Separate memo instruction from table data; mark unknown values explicitly.",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which order can be started under stated priority and readiness facts? Explain what remains unknown.",
+      "parameters": {
+        "prompt": "Which order can be started under stated priority and readiness facts? Explain what remains unknown.",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Cross-reference due and parts status; avoid assuming unknown is ready.",
+      "parameters": {
+        "prompt": "Cross-reference due and parts status; avoid assuming unknown is ready.",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Change C status to ready and show the choice may no longer be unique without tie rule.",
+      "parameters": {
+        "prompt": "Change C status to ready and show the choice may no longer be unique without tie rule.",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare two shipment records with same deadline and incomplete readiness; state clarification needed.",
+      "parameters": {
+        "prompt": "Compare two shipment records with same deadline and incomplete readiness; state clarification needed.",
+        "model_inputs": {},
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Compare two shipment records with same deadline and incomplete readiness; state clarification needed."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which source establishes priority, and which establishes readiness?",
+      "parameters": {
+        "prompt": "Which source establishes priority, and which establishes readiness?",
+        "model_inputs": {
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "columns": [
+            "order",
+            "due",
+            "parts"
+          ],
+          "rows": [
+            [
+              "A",
+              "tomorrow",
+              "ready"
+            ],
+            [
+              "B",
+              "today",
+              "missing"
+            ],
+            [
+              "C",
+              "tomorrow",
+              "unknown"
+            ]
+          ],
+          "model_name": "multi-source workplace memo",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "multi-source workplace memo",
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Keep observations separate from assumptions; report missing conditions instead of guessing."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.business_communication",
+    "objective_hint": "multi-source workplace memo",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "verbal",
+      "prd_section": "H3.4/I3.4/J1",
+      "named_model": "multi-source workplace memo",
+      "proposed_canonical_skill": "verbal.business_communication",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Keep observations separate from assumptions; report missing conditions instead of guessing.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED"
+    }
+  },
+  "prerequisites": []
+}

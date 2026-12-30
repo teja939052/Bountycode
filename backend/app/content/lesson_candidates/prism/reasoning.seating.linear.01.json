@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.seating.linear.01",
+  "content_version": 3,
+  "skill_id": "reasoning.seating_arrangements",
+  "title": "Linear seating facing same way",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does every set of seating clues force a unique order?",
+      "parameters": {
+        "prompt": "Does every set of seating clues force a unique order?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "select_and_explain",
+        "question": "Does every set of seating clues force a unique order?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Mark D in seat 4 and place an adjacent A,B block; C must be to its left.",
+      "parameters": {
+        "prompt": "Mark D in seat 4 and place an adjacent A,B block; C must be to its left.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "D",
+            "seat": 4
+          },
+          {
+            "kind": "immediate_left",
+            "left": "A",
+            "right": "B"
+          },
+          {
+            "kind": "before",
+            "left": "C",
+            "right": "A"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "In the stated four-seat puzzle, who is in seat 2?",
+      "parameters": {
+        "prompt": "In the stated four-seat puzzle, who is in seat 2?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Linear seating facing same way"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Enumerate candidate orders; reject each that violates a named clue; distinguish query uniqueness from arrangement uniqueness.",
+      "parameters": {
+        "prompt": "Enumerate candidate orders; reject each that violates a named clue; distinguish query uniqueness from arrangement uniqueness.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "D",
+            "seat": 4
+          },
+          {
+            "kind": "immediate_left",
+            "left": "A",
+            "right": "B"
+          },
+          {
+            "kind": "before",
+            "left": "C",
+            "right": "A"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Remove C-before-A; find two valid boards with different seat-2 occupants. Add a conflicting clue and identify no solution.",
+      "parameters": {
+        "prompt": "Remove C-before-A; find two valid boards with different seat-2 occupants. Add a conflicting clue and identify no solution.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "D",
+            "seat": 4
+          },
+          {
+            "kind": "immediate_left",
+            "left": "A",
+            "right": "B"
+          },
+          {
+            "kind": "before",
+            "left": "C",
+            "right": "A"
+          }
+        ],
+        "contrast_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        }
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Five seats: E is last, P immediately left of Q, R first, S before P. Determine Q's position.",
+      "parameters": {
+        "prompt": "Five seats: E is last, P immediately left of Q, R first, S before P. Determine Q's position.",
+        "model_inputs": {
+          "entities": [
+            "E",
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "E",
+              "seat": 5
+            },
+            {
+              "kind": "immediate_left",
+              "left": "P",
+              "right": "Q"
+            },
+            {
+              "kind": "fixed",
+              "entity": "R",
+              "seat": 1
+            },
+            {
+              "kind": "before",
+              "left": "S",
+              "right": "P"
+            }
+          ]
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Linear seating facing same way",
+        "stimulus": "Five seats: E is last, P immediately left of Q, R first, S before P. Determine Q's position."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What distinguishes zero, one and several valid assignments?",
+      "parameters": {
+        "prompt": "What distinguishes zero, one and several valid assignments?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "D",
+              "seat": 4
+            },
+            {
+              "kind": "immediate_left",
+              "left": "A",
+              "right": "B"
+            },
+            {
+              "kind": "before",
+              "left": "C",
+              "right": "A"
+            }
+          ],
+          "model_name": "Linear seating facing same way",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Linear seating facing same way"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "All face the same direction; left means smaller seat number, immediate means one position away."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.seating_arrangements",
+    "objective_hint": "Linear seating facing same way",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Linear seating facing same way",
+      "proposed_canonical_skill": "reasoning.seating_arrangements",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "All face the same direction; left means smaller seat number, immediate means one position away.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.valid_arrangements"
+    }
+  },
+  "prerequisites": []
+}

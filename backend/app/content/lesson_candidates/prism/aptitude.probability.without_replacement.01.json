@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.probability.without_replacement.01",
+  "content_version": 3,
+  "skill_id": "aptitude.probability",
+  "title": "Without replacement",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "After one red ball is removed, is the chance of red still unchanged?",
+      "parameters": {
+        "prompt": "After one red ball is removed, is the chance of red still unchanged?",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "After one red ball is removed, is the chance of red still unchanged?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only with red selected"
+          }
+        ],
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Represent five distinguishable balls, remove one red, and count new sample space.",
+      "parameters": {
+        "prompt": "Represent five distinguishable balls, remove one red, and count new sample space.",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Without replacement",
+        "base_value": 3,
+        "unit": "probability",
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Uniform draws without replacement: 3 red, 2 blue. Probability both red?",
+      "parameters": {
+        "prompt": "Uniform draws without replacement: 3 red, 2 blue. Probability both red?",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Uniform draws without replacement: 3 red, 2 blue. Probability both red?",
+        "unit": "probability",
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Multiply first draw probability by conditional second draw probability; use exact fractions.",
+      "parameters": {
+        "prompt": "Multiply first draw probability by conditional second draw probability; use exact fractions.",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Without replacement",
+        "base_value": 3,
+        "unit": "probability",
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare with replacement; the second denominator changes only without replacement.",
+      "parameters": {
+        "prompt": "Compare with replacement; the second denominator changes only without replacement.",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Without replacement",
+        "base_value": 3,
+        "unit": "probability",
+        "model_key": "probability",
+        "contrast_inputs": {
+          "red": 1,
+          "blue": 4,
+          "draws": 2
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A bag has 3 red and 4 blue balls. Find probability of two red without replacement.",
+      "parameters": {
+        "prompt": "A bag has 3 red and 4 blue balls. Find probability of two red without replacement.",
+        "model_inputs": {
+          "red": 3,
+          "blue": 4,
+          "draws": 2
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Without replacement",
+        "stimulus": "A bag has 3 red and 4 blue balls. Find probability of two red without replacement.",
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why are successive draws dependent here?",
+      "parameters": {
+        "prompt": "Why are successive draws dependent here?",
+        "model_inputs": {
+          "red": 3,
+          "blue": 2,
+          "draws": 2,
+          "model_name": "Without replacement",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "probability"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Without replacement",
+        "model_key": "probability"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Count favorable and total outcomes after each draw; no replacement."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.probability",
+    "objective_hint": "Without replacement",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.22",
+      "named_model": "Without replacement",
+      "proposed_canonical_skill": "aptitude.probability",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Count favorable and total outcomes after each draw; no replacement.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [
+        "aptitude.probability.01"
+      ],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "probability"
+    }
+  },
+  "prerequisites": []
+}

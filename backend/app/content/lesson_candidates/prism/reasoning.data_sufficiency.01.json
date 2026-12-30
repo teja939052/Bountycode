@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.data_sufficiency.01",
+  "content_version": 3,
+  "skill_id": "reasoning.data_sufficiency",
+  "title": "Data sufficiency with separate statements",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is knowing an equation always enough to determine a variable?",
+      "parameters": {
+        "prompt": "Is knowing an equation always enough to determine a variable?",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Is knowing an equation always enough to determine a variable?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "List possible positive integer pairs for statement one, then restrict with statement two.",
+      "parameters": {
+        "prompt": "List possible positive integer pairs for statement one, then restrict with statement two.",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which statement or combination determines x uniquely?",
+      "parameters": {
+        "prompt": "Which statement or combination determines x uniquely?",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Evaluate statement one alone, two alone, both; compare sets of x-values.",
+      "parameters": {
+        "prompt": "Evaluate statement one alone, two alone, both; compare sets of x-values.",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find countermodels with same first statement but different x. Do not require all variables to be unique if the queried value is fixed.",
+      "parameters": {
+        "prompt": "Find countermodels with same first statement but different x. Do not require all variables to be unique if the queried value is fixed.",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Positive integers m,n: statement 1 m+n=12; statement 2 m=7. Which determines m?",
+      "parameters": {
+        "prompt": "Positive integers m,n: statement 1 m+n=12; statement 2 m=7. Which determines m?",
+        "model_inputs": {},
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements",
+        "stimulus": "Positive integers m,n: statement 1 m+n=12; statement 2 m=7. Which determines m?"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How do countermodels prove insufficiency?",
+      "parameters": {
+        "prompt": "How do countermodels prove insufficiency?",
+        "model_inputs": {
+          "domain": "positive integers",
+          "variables": [
+            "x",
+            "y"
+          ],
+          "query": "x",
+          "statements": [
+            "x+y=10",
+            "y=4"
+          ],
+          "model_name": "Data sufficiency with separate statements",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Data sufficiency with separate statements"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.data_sufficiency",
+    "objective_hint": "Data sufficiency with separate statements",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Data sufficiency with separate statements",
+      "proposed_canonical_skill": "reasoning.data_sufficiency",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Evaluate each statement separately, then conjunction; never mix possibilities inconsistently.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": []
+    }
+  },
+  "prerequisites": []
+}

@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.geometry.mensuration.01",
+  "content_version": 2,
+  "skill_id": "aptitude.geometry_mensuration",
+  "title": "Rectangle and square perimeter/area",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can two rectangles with equal perimeter have different areas?",
+      "parameters": {
+        "prompt": "Can two rectangles with equal perimeter have different areas?",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Can two rectangles with equal perimeter have different areas?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only squares have an area"
+          }
+        ],
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Draw a 12 by 5 cell grid; identify boundary and covered cells separately.",
+      "parameters": {
+        "prompt": "Draw a 12 by 5 cell grid; identify boundary and covered cells separately.",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Rectangle and square perimeter/area",
+        "base_value": 12,
+        "unit": "cm²",
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find area of 12 cm × 5 cm rectangle.",
+      "parameters": {
+        "prompt": "Find area of 12 cm × 5 cm rectangle.",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find area of 12 cm × 5 cm rectangle.",
+        "unit": "cm²",
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Multiply sides for area, add boundary lengths for perimeter.",
+      "parameters": {
+        "prompt": "Multiply sides for area, add boundary lengths for perimeter.",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Rectangle and square perimeter/area",
+        "base_value": 12,
+        "unit": "cm²",
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare rectangles 12×5 and 10×7: same perimeter, different area.",
+      "parameters": {
+        "prompt": "Compare rectangles 12×5 and 10×7: same perimeter, different area.",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Rectangle and square perimeter/area",
+        "base_value": 12,
+        "unit": "cm²",
+        "model_key": "rectangle",
+        "contrast_inputs": {
+          "length": 10,
+          "width": 7
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A 9 cm by 4 cm rectangle: find area and perimeter with units.",
+      "parameters": {
+        "prompt": "A 9 cm by 4 cm rectangle: find area and perimeter with units.",
+        "model_inputs": {
+          "length": 9,
+          "width": 4
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Rectangle and square perimeter/area",
+        "stimulus": "A 9 cm by 4 cm rectangle: find area and perimeter with units.",
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How do square units differ from linear units?",
+      "parameters": {
+        "prompt": "How do square units differ from linear units?",
+        "model_inputs": {
+          "length": 12,
+          "width": 5,
+          "model_name": "Rectangle and square perimeter/area",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "rectangle"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Rectangle and square perimeter/area",
+        "model_key": "rectangle"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume length and width perpendicular, positive and same unit."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.geometry_mensuration",
+    "objective_hint": "Rectangle and square perimeter/area",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.19",
+      "named_model": "Rectangle and square perimeter/area",
+      "proposed_canonical_skill": "aptitude.geometry_mensuration",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Assume length and width perpendicular, positive and same unit.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "rectangle"
+    }
+  },
+  "prerequisites": []
+}
