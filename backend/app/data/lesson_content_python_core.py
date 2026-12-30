@@ -593,7 +593,7 @@ _PYTHON_CORE: Dict[str, Dict[str, Any]] = {
         "how": "A nested list stores inner lists as its elements. Access an item with two indexes such as grid[row][column]. Iterate with an outer loop for each row and an inner loop for each value. Rows do not have to be the same length, so validate indexes when dimensions are not fixed.",
         "why": "Nested lists model matrices, seating charts, game boards and tabular data. They are useful in placement questions involving row sums, diagonals, transpose operations and grid traversal.",
         "pitfall": "Creating a grid with [[0] * columns] * rows repeats references to the same inner list, so changing one row changes all rows. Use a comprehension to create independent rows. Check row and column bounds before indexing.",
-        "code": "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])\nfor row in grid:\n    print(sum(row))",
+        "code": "grid = [[1, 2, 3], [4, 5, 6]]\nrow, column = 1, 2\nprint(grid[row][column])\nfor values in grid:\n    print(sum(values))",
         "output": "6\n6\n15",
         "exercise": "Create a 3 by 3 matrix, print its main diagonal sum, and calculate the sum of each row.",
         "expected": "For [[1,2,3],[4,5,6],[7,8,9]], the main diagonal sum is 15 and row sums are 6, 15 and 24.",
@@ -611,7 +611,7 @@ _PYTHON_CORE: Dict[str, Dict[str, Any]] = {
         "pitfall": "Binary search on unsorted data is incorrect. When implementing it, use a clear interval convention and update low or high so the interval always shrinks. Remember that sort() returns None; sorted() returns a new list.",
         "code": "scores = [72, 91, 65, 84]\nordered = sorted(scores, reverse=True)\ntarget = 84\nlow, high = 0, len(ordered) - 1\nwhile low <= high:\n    middle = (low + high) // 2\n    if ordered[middle] == target:\n        print('Found at', middle)\n        break\n    if ordered[middle] < target:\n        high = middle - 1\n    else:\n        low = middle + 1\nprint(ordered)",
         "output": "Found at 1\n[91, 84, 72, 65]",
-        "exercise": "Sort a list of marks in ascending order and implement binary search to determine whether 75 is present. Return its index or -1.",
+        "exercise": "Sort a list of marks in ascending order. Use a shrinking inclusive search interval to find 75. Return its index or -1.",
         "expected": "For [90, 75, 60, 80], the sorted list is [60, 75, 80, 90] and the search returns index 1.",
         "quiz": [
             ("What must be true before using binary search?", ["The list must be sorted", "The list must contain strings", "The list must be reversed", "The list must have even length"], 0, "Binary search relies on sorted order to discard half of the remaining search interval."),

@@ -31,7 +31,7 @@ function Visual({view}: {view: PrismView}) {
   </div>;
 }
 /** Shared LessonLab formative widget. No client-side grading or mastery writes. */
-export default function PrismActivity({step,sessionId,studentId,onAdvance}:{step:Step;sessionId:string;studentId:string;onAdvance:()=>void}) {
+export default function PrismActivity({step,sessionId,studentId,stepIndex,revision,onRevision,onAdvance}:{step:Step;sessionId:string;studentId:string;stepIndex:number;revision:number;onRevision:(revision:number)=>void;onAdvance:()=>void}) {
   const [response,setResponse] = useState("");
   const [choice,setChoice] = useState("");
   const [numeric,setNumeric]=useState("");
@@ -41,11 +41,11 @@ export default function PrismActivity({step,sessionId,studentId,onAdvance}:{step
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(true);
   const lock = useRef(false);
-  const draft = useRef<{id:string; action:string; response:string; choice:string; evidence:string;numeric:string}|null>(null);
+  const draft = useRef<{id:string; action:string; response:string; choice:string; evidence:string;numeric:string; revision:number}|null>(null);
   useEffect(()=>{
     let active=true;
     api.lessonRuntime.getSimulationView(sessionId,studentId,step.id).then(r=>{
-      if(active) setView(r.view as unknown as PrismView);
+      if(active) {setView(r.view as unknown as PrismView); if(typeof r.view.revision==="number") onRevision(r.view.revision);}
     }).catch(()=>{}).finally(()=>{if(active)setBusy(false);});
     return ()=>{active=false;};
   },[sessionId,studentId,step.id]);
@@ -54,15 +54,16 @@ export default function PrismActivity({step,sessionId,studentId,onAdvance}:{step
     lock.current=true; setBusy(true);setError("");
     const prev=draft.current;
     const evidence=JSON.stringify(span);
-    const ticket=prev && prev.action===action && prev.response===response && prev.choice===choice && prev.evidence===evidence && prev.numeric===numeric ? prev : {id:crypto.randomUUID(),action,response,choice,evidence,numeric};
+    const ticket=prev && prev.action===action && prev.response===response && prev.choice===choice && prev.evidence===evidence && prev.numeric===numeric ? prev : {id:crypto.randomUUID(),action,response,choice,evidence,numeric,revision};
     draft.current=ticket;
     try {
       const result=await api.lessonRuntime.submitInteraction(sessionId,studentId,action,{
-        submission_id:ticket.id,prism_step_id:step.id,
+        submission_id:ticket.id,prism_step_id:step.id,expected_step_index:stepIndex,expected_revision:ticket.revision,
         ...(numeric && action!=="prism_continue"?{prism_numeric:numeric}:{}),
         ...(action==="prism_commit"?{prism_response:response,...(choice?{selected_option_id:choice}:{}),...(span?{prism_evidence_start:span.start,prism_evidence_end:span.end,prism_evidence_quote:span.quote}:{})}:{})
       });
-      if(action==="prism_continue" && result.next_state==="transitioning"){onAdvance();return;}
+      if(typeof result.revision==="number") onRevision(result.revision);
+      if(action==="prism_continue" && (result.next_state==="transitioning" || result.next_state==="completed")){onAdvance();return;}
       const r=await api.lessonRuntime.getSimulationView(sessionId,studentId,step.id);
       setView(r.view as unknown as PrismView);
       draft.current=null;setNumeric("");
@@ -81,7 +82,7 @@ export default function PrismActivity({step,sessionId,studentId,onAdvance}:{step
     <div className="prism-paper space-y-4">
     {step.content&&step.content!==step.prompt&&<p className="text-sm">{step.content}</p>}
     <p className="font-medium">{step.prompt}</p>
-    {evidenceSource&&!view&&<div className="space-y-2"><p className="text-xs font-semibold">Select the first and last word of the evidence you used.</p><div className="flex flex-wrap gap-1" role="group" aria-label="Select evidence span">{tokens.map((t,i)=><button type="button" disabled={busy} key={t.start} aria-pressed={Boolean(span&&t.start>=span.start&&t.end<=span.end)} className={span&&t.start>=span.start&&t.end<=span.end?"prism-evidence-mark":"rounded border border-border px-1.5"} onClick={()=>selectEvidence(i)}>{t.text}</button>)}</div>{span&&<p className="text-sm" aria-live="polite">Selected: {span.quote}</p>}<button type="button" className="text-sm underline" disabled={busy} onClick={()=>{setSpan(null);setAnchor(null)}}>Clear selection</button>{anchor!==null&&<button type="button" className="ml-3 text-sm underline" onClick={()=>setAnchor(null)}>Use selected word</button>}</div>
+    {evidenceSource&&!view&&<div className="space-y-2"><p className="text-xs font-semibold">Select the first and last word of the evidence you used.</p><div className="flex flex-wrap gap-1" role="group" aria-label="Select evidence span">{tokens.map((t,i)=><button type="button" disabled={busy} key={t.start} aria-pressed={Boolean(span&&t.start>=span.start&&t.end<=span.end)} className={span&&t.start>=span.start&&t.end<=span.end?"prism-evidence-mark":"rounded border border-border px-1.5"} onClick={()=>selectEvidence(i)}>{t.text}</button>)}</div>{span&&<p className="text-sm" aria-live="polite">Selected: {span.quote}</p>}<button type="button" className="text-sm underline" disabled={busy} onClick={()=>{setSpan(null);setAnchor(null)}}>Clear selection</button>{anchor!==null&&<button type="button" className="ml-3 text-sm underline" onClick={()=>setAnchor(null)}>Use selected word</button>}</div>}
     {!!shown.length && <dl className="grid sm:grid-cols-2 gap-3">{shown.map(([k,v])=><div key={k} className="rounded-lg bg-slate-50 p-3"><dt className="text-xs text-text-muted capitalize">{label(k)}</dt><dd className="text-sm"><Datum value={v}/></dd></div>)}</dl>}
     </div>
     <div className="prism-paper space-y-4">

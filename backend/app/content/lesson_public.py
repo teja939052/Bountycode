@@ -10,7 +10,8 @@ from typing import Any
 _PRIVATE_KEYS = frozenset({
     "answer", "answers", "correct", "correct_index", "correct_answer",
     "correct_order", "correct_option_id", "correct_option_ids",
-    "expected_assignment", "expected_output", "expected_result",
+    "expected_assignment", "expected_output", "expected_result", "expected_query",
+    "schema_ddl", "seed_inserts", "formative_sql_labs", "expected_answer",
     "hidden_testcases", "hidden_test_cases", "private_data",
     "solution", "solutions", "answer_key", "grading_key",
     "misconception_feedback", "fix_steps", "correctIndex", "tests",
@@ -54,7 +55,7 @@ def public_lesson_content(lesson: dict[str, Any]) -> dict[str, Any]:
             or original.get("fix_steps")
             or original.get("step_type") in {
                 "predict", "predict_output", "assessment", "mastery",
-                "retrieve", "transfer", "debug", "build", "code_lab",
+                "retrieve", "transfer", "debug", "build", "code_lab", "sql_lab",
                 "practice",
             }
         ):

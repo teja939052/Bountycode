@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 from uuid import UUID
 
 from app.middleware.auth import get_current_user
-from app.services.lesson_runtime import LESSON_RUNTIME, LessonState
+from app.services.lesson_runtime import LESSON_RUNTIME, LessonState, public_runtime_lesson
 from app.content.representative_examples import EXAMPLE_BY_ID
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.curriculum_quarantine import is_servable
@@ -67,8 +67,10 @@ class StartSessionResponse(BaseModel):
     lesson_id: str
     student_id: str
     version: str
-    current_step_index: int = 0
-    completed: bool = False
+    current_step_index: int
+    revision: int
+    state: str
+    completed: bool
 
 
 class InteractRequest(BaseModel):
@@ -81,6 +83,8 @@ class InteractRequest(BaseModel):
     prism_evidence_end: Optional[int] = Field(default=None, ge=0, le=20000)
     prism_evidence_quote: Optional[str] = Field(default=None, max_length=20000)
     seed: Optional[int] = None
+    expected_step_index: Optional[int] = Field(default=None, ge=0)
+    expected_revision: Optional[int] = Field(default=None, ge=0)
     # Simulation exploration actions
     pointer: Optional[str] = None
     position: Optional[int] = None
@@ -114,6 +118,9 @@ class InteractResponse(BaseModel):
     next_state: str
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
+    current_step_index: Optional[int] = None
+    revision: Optional[int] = None
+    completed: Optional[bool] = None
 
 
 class ViewResponse(BaseModel):
@@ -141,6 +148,8 @@ async def start_session(
         student_id=session["student_id"],
         version=session["version"],
         current_step_index=session["current_step_index"],
+        revision=session["revision"],
+        state=session["state"],
         completed=session["completed"],
     )
 
@@ -166,6 +175,10 @@ async def interact(
         value = getattr(req, field)
         if value is not None:
             action_payload[field] = value
+    if req.expected_step_index is not None:
+        action_payload["expected_step_index"] = req.expected_step_index
+    if req.expected_revision is not None:
+        action_payload["expected_revision"] = req.expected_revision
     if req.seed is not None:
         action_payload["seed"] = req.seed
     if req.pointer is not None:
@@ -217,8 +230,8 @@ async def interact(
     )
 
     if error:
-        if error == "lesson_version_changed":
-            raise HTTPException(409, "Lesson version changed; reload required")
+        if error in {"stale_session", "lesson_version_changed"}:
+            raise HTTPException(409, "Session changed; reload required")
         if error == "submission_conflict":
             raise HTTPException(status_code=409, detail="Submission ID reused with different input")
         if error == "session_ownership_mismatch":
@@ -245,6 +258,9 @@ async def interact(
         next_state=result.next_state.value,
         misconception_id=result.misconception_id,
         hint=result.hint,
+        current_step_index=result.current_step_index,
+        revision=result.revision,
+        completed=result.completed,
     )
 
 
@@ -267,7 +283,7 @@ async def reveal_hint(session_id: UUID, req: HintRequest, user=Depends(get_curre
 
 @router.get("/{session_id}/view/{step_id:path}", response_model=ViewResponse)
 async def get_simulation_view(
-    session_id: str = FastAPIPath(..., min_length=1),
+    session_id: UUID = FastAPIPath(...),
     step_id: str = FastAPIPath(..., min_length=1),
     user=Depends(get_current_user),
 ):
@@ -275,7 +291,7 @@ async def get_simulation_view(
     student_id = str(getattr(user, "id", user) if not isinstance(user, dict) else user.get("id", "anonymous"))
 
     view, error = await LESSON_RUNTIME.get_simulation_public_view(
-        session_id=session_id,
+        session_id=str(session_id),
         student_id=student_id,
         step_id=step_id,
     )
@@ -287,6 +303,8 @@ async def get_simulation_view(
             raise HTTPException(status_code=404, detail="Session not found")
         if error == "lesson_not_found":
             raise HTTPException(status_code=404, detail="Lesson not found")
+        if error in {"stale_session", "lesson_version_changed"}:
+            raise HTTPException(409, "Session changed; reload required")
         if error == "invalid_step_id":
             raise HTTPException(status_code=400, detail="Invalid step ID")
         if error == "step_not_found":
@@ -305,10 +323,10 @@ async def get_simulation_view(
 @router.get("/content/{slug}")
 async def get_lesson_content(slug: str = FastAPIPath(..., min_length=1), user=Depends(get_current_user)):
     """Get lesson content by slug for frontend rendering."""
-    lesson = resolve_preview(slug) if slug.startswith(PRISM_PREFIX) else LESSON_CONTENT_CACHE.get(slug)
-    if not lesson_available(lesson, slug, preview=preview_enabled()):
+    lesson = public_runtime_lesson(slug)
+    if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not available")
-    return public_lesson_content(lesson)
+    return lesson
 
 
 @router.get("/content")
@@ -323,6 +341,7 @@ async def list_lesson_content(user=Depends(get_current_user)):
                 "canonical_skill": ldict.get("canonical_skill", ""),
                 "estimated_minutes": ldict.get("estimated_minutes", 15),
             }
-            for lid, ldict in LESSON_CONTENT_CACHE.items() if lesson_available(ldict, lid, preview=preview_enabled())
+            for lid in LESSON_CONTENT_CACHE
+            if (ldict := public_runtime_lesson(lid)) is not None
         ]
     }

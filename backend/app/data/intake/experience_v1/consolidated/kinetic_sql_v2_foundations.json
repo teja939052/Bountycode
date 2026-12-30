@@ -3,7 +3,7 @@
     "slug": "kinetic.sql.001.v2",
     "lesson_id": "kinetic.sql.001.v2",
     "planning_id": "plan.sql.001",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.select_projection",
     "srs_concept_tag": "sql.select_projection",
     "title": "SELECT",
@@ -73,13 +73,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Project named columns",
+        "prompt": "Return customer ids and names, ascending by id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT id,name FROM customers ORDER BY id",
+        "enforce_order": true,
+        "explanation": "Projection lists the requested columns; Asha appears twice because customers have distinct ids."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.002.v2",
     "lesson_id": "kinetic.sql.002.v2",
     "planning_id": "plan.sql.002",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.where_filtering",
     "srs_concept_tag": "sql.where_filtering",
     "title": "WHERE",
@@ -149,13 +163,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Filter input rows",
+        "prompt": "Return order id and amount for paid orders with amount >= 50, ordered by id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT id,amount FROM orders WHERE status='paid' AND amount>=50 ORDER BY id",
+        "enforce_order": true,
+        "explanation": "WHERE filters rows; both conditions must be TRUE."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.003.v2",
     "lesson_id": "kinetic.sql.003.v2",
     "planning_id": "plan.sql.003",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.where_filtering",
     "srs_concept_tag": "sql.where_filtering",
     "title": "NULL",
@@ -225,13 +253,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Find unknown amounts",
+        "prompt": "Return only ids of orders with an unknown amount, ascending by id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT id FROM orders WHERE amount IS NULL ORDER BY id",
+        "enforce_order": true,
+        "explanation": "IS NULL checks missingness; equality to NULL is UNKNOWN."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.005.v2",
     "lesson_id": "kinetic.sql.005.v2",
     "planning_id": "plan.sql.005",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.order_by_sorting",
     "srs_concept_tag": "sql.order_by_sorting",
     "title": "ORDER BY",
@@ -301,13 +343,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Stable sorting",
+        "prompt": "Return customer id and name, descending name, then ascending id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT id,name FROM customers ORDER BY name DESC,id ASC",
+        "enforce_order": true,
+        "explanation": "A unique tie breaker makes presentation reproducible."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.006.v2",
     "lesson_id": "kinetic.sql.006.v2",
     "planning_id": "plan.sql.006",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.select_projection",
     "srs_concept_tag": "sql.select_projection",
     "title": "DISTINCT",
@@ -377,13 +433,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Project distinct names",
+        "prompt": "Return distinct customer names in ascending alphabetical order.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT DISTINCT name FROM customers ORDER BY name",
+        "enforce_order": true,
+        "explanation": "DISTINCT works on the projected tuple, so duplicate names collapse."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.007.v2",
     "lesson_id": "kinetic.sql.007.v2",
     "planning_id": "plan.sql.007",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.group_by_aggregation",
     "srs_concept_tag": "sql.group_by_aggregation",
     "title": "GROUP BY",
@@ -453,13 +523,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Group rows",
+        "prompt": "Return customer_id and total number of orders, ordered by customer_id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT customer_id,COUNT(*) FROM orders GROUP BY customer_id ORDER BY customer_id",
+        "enforce_order": true,
+        "explanation": "GROUP BY creates one group per observed customer id."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.009.v2",
     "lesson_id": "kinetic.sql.009.v2",
     "planning_id": "plan.sql.009",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.group_by_aggregation",
     "srs_concept_tag": "sql.group_by_aggregation",
     "title": "Aggregate functions",
@@ -529,13 +613,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Aggregate observed values",
+        "prompt": "Return sum and count of non-null amounts.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT SUM(amount),COUNT(amount) FROM orders",
+        "enforce_order": true,
+        "explanation": "Both SUM and COUNT(amount) ignore NULL."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.011.v2",
     "lesson_id": "kinetic.sql.011.v2",
     "planning_id": "plan.sql.011",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.left_join",
     "srs_concept_tag": "sql.left_join",
     "title": "LEFT JOIN",
@@ -605,13 +703,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Preserve left entities",
+        "prompt": "Return each customer id and count of their actual orders, including zero, ordered by customer id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT c.id,COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id ORDER BY c.id",
+        "enforce_order": true,
+        "explanation": "LEFT JOIN preserves each left entity; COUNT(o.id) skips null-extended placeholders."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.012.v2",
     "lesson_id": "kinetic.sql.012.v2",
     "planning_id": "plan.sql.012",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.right_join",
     "srs_concept_tag": "sql.right_join",
     "title": "RIGHT JOIN",
@@ -681,13 +793,27 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Preserve right entities",
+        "prompt": "Put orders on the left and customers on the right. Return each customer id and order count including zero, ordered by customer id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT c.id,COUNT(o.id) FROM orders o RIGHT JOIN customers c ON o.customer_id=c.id GROUP BY c.id ORDER BY c.id",
+        "enforce_order": true,
+        "explanation": "RIGHT JOIN is the mirror of LEFT JOIN; SQLite versions supporting RIGHT JOIN can execute this directly."
+      }
+    ]
   },
   {
     "slug": "kinetic.sql.013.v2",
     "lesson_id": "kinetic.sql.013.v2",
     "planning_id": "plan.sql.013",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.full_outer_join",
     "srs_concept_tag": "sql.full_outer_join",
     "title": "FULL JOIN",
@@ -757,6 +883,20 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Preserve both inputs",
+        "prompt": "Combine customers with orders using full preservation; return customer id and order id sorted by customer id and order id (NULLs first).",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid); (14,NULL,15,pending) is a permitted NULL reference.",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid'); INSERT INTO orders VALUES (14,NULL,15,'pending');",
+        "expected_query": "SELECT c.id,o.id FROM customers c FULL JOIN orders o ON o.customer_id=c.id ORDER BY c.id,o.id",
+        "enforce_order": true,
+        "explanation": "FULL JOIN includes unmatched rows from both relations. The customer without orders and the order with a NULL reference both survive with null-extended columns."
+      }
+    ]
   }
 ]

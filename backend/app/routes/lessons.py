@@ -43,10 +43,10 @@ class LessonStart(BaseModel):
 
 
 class ExerciseSubmit(BaseModel):
-    lesson_id: str
-    step_id: str
-    code: str = ""
-    answer: Optional[str] = None
+    lesson_id: str = Field(min_length=1, max_length=255)
+    step_id: str = Field(min_length=1, max_length=255)
+    code: str = Field(default="", max_length=120000)
+    answer: Optional[str] = Field(default=None, max_length=20000)
 
 
 @router.get("")

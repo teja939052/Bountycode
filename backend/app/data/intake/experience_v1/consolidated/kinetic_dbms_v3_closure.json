@@ -1295,7 +1295,7 @@
     "slug": "kinetic.dbms.extension.031.v3",
     "lesson_id": "kinetic.dbms.extension.031.v3",
     "planning_id": "expand.dbms.031",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "cs_fundamentals.databases",
     "srs_concept_tag": "cs_fundamentals.databases",
     "title": "One-to-many cardinality",
@@ -1365,7 +1365,21 @@
       "source": "Original placement-aligned DBMS instruction",
       "note": "Implementation-specific behavior requires DBMS verification; no employer attribution."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "One-to-many relationship",
+        "prompt": "Return every customer id and number of matching child orders, including zero, ordered by id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT c.id,COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id ORDER BY c.id",
+        "enforce_order": true,
+        "explanation": "The parent is unique while a child foreign key need not be unique."
+      }
+    ]
   },
   {
     "slug": "kinetic.dbms.extension.032.v3",

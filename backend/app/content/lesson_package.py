@@ -301,7 +301,10 @@ def activity_to_step(act: Activity, index: int) -> Dict[str, Any]:
         "content": "",
         "instructional_intent": act.intent,
         "widget_id": act.widget_id,
-        "simulation_engine_id": act.simulation_engine_id,
+        "simulation_engine_id": act.simulation_engine_id or (
+            "mathematical_v1" if not act.scored and act.widget_id in {"math_slider", "slider"}
+            and act.parameters.get("problem_type") in {"percentage", "successive_percentage", "ratio"} else None
+        ),
         "simulation_parameters": act.parameters,
         "misconception_feedback": {},
         "expected_assignment": {},

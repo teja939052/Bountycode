@@ -1,293 +1,194 @@
+"""Unpublished variable-state teaching candidate for the existing LessonPlayer.
+
+Preserves the registry slug and lesson identity of the legacy Memory Palace.
+Python names bind to objects; rebinding is distinct from mutating an object.
+The examples are public formative teaching material, never judge fixtures.
 """
-Vertical Slice: Variables & State
-=================================
-
-A fully authored game-based learning experience for the concept:
-  variables and mutable program state
-
-Path: SDE → Programming Foundations → Variables/State
-
-The mission follows the simulation loop:
-  story_context → discovery → prediction → guided_build →
-  immediate_feedback → scaffolded_hints → transfer_challenge → mastery → srs_enrollment
-"""
-from typing import Dict, List, Any
 
 VERTICAL_SLICE = {
+    "id": "variables_state_memory_palace",
     "lesson_id": "variables_state_memory_palace",
     "module_id": "programming_fundamentals:variables",
-    "title": "Memory Palace",
-    "description": "Discover how a computer stores data by exploring memory as a palace of rooms.",
+    "title": "Variables and State",
+    "description": "Trace assignment, rebinding and shared object state in Python.",
+    "domain": "Programming Foundations",
     "difficulty": "beginner",
-    "est_minutes": 8,
-    "xp_reward": 150,
-    "skills_taught": ["variables", "memory_model", "assignment", "type_checking"],
-    "srs_concept_tag": "programming_fundamentals:variables",
-    "story_context": {
-        "title": "The Memory Palace",
-        "narration": (
-            "Computer memory is like a vast palace. Each room has a name (a variable) "
-            "and holds exactly one thing (a value). When you put something new in a room, "
-            "the old thing vanishes forever. Your job: become the caretaker of this palace."
-        ),
-        "setting": "memory_palace",
-        "character": "Memory Keeper",
-        "intro_text": (
-            "Welcome, Memory Keeper. I am the palace guide. Each room in this palace "
-            "is a variable — it has a name and holds one value. Let me show you how it works."
-        ),
+    "language": "python",
+    "duration_min": 12,
+    "est_minutes": 12,
+    "version": "2.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "skills_taught": ["variables", "assignment"],
+    "learning_objectives": [
+        "Trace the state of names after assignment and reassignment.",
+        "Distinguish rebinding a name from mutating a shared list.",
+    ],
+    "prerequisites": [],
+    "teaching_mode": "interactive_lab",
+    "mode": "formative",
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unreviewed",
+    "source_provenance": {
+        "source": "Existing variables_state lesson, corrected teaching candidate",
+        "source_path": "backend/app/content/curriculum/vertical_slice_variables.py",
+        "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+        "base_blob_sha1": "74b169ca8ae79ac02a0481fd1b2a27cff19f22a3",
+        "objective_id": "coding.variables.obj.predict",
+        "note": "Teaching examples only; not independent question-bank inventory.",
     },
-    "discovery": {
-        "title": "Rooms in the Palace",
-        "steps": [
-            {
-                "action": "inspect_room",
-                "room_name": "age",
-                "room_value": 21,
-                "narration": (
-                    "This room is called 'age'. Right now, it holds the number 21. "
-                    "The number 21 lives inside — it occupies that space."
-                ),
-                "interaction": {
-                    "type": "reveal_value",
-                    "prompt": "What do you think happens if we put a new number into this room?",
-                    "reveal_after": "The old value disappears. The room now holds the new number.",
+    "steps": [
+        {
+            "step_id": "variables_state:feel",
+            "step_number": 1,
+            "step_type": "explain",
+            "title": "Feel · A changing stock count",
+            "content": (
+                "Cresnel: An inventory starts with five items. You record the count, "
+                "then receive ten more. Should the earlier recorded number change? "
+                "Trace the names, rather than treating assignment as a permanent equation. "
+                "Use the integer experiment below: change the initial value and delta, "
+                "execute two lines, predict y, then reset and try a different delta. "
+                "That widget is a language-neutral model of integer values; Python itself uses name bindings."
+            ),
+        },
+        {
+            "step_id": "variables_state:discover",
+            "step_number": 2,
+            "step_type": "explain",
+            "title": "Discover · Names, objects and assignment",
+            "content": (
+                "Python assignment binds a name to an object. Evaluate the right side "
+                "first, then bind the left name to the resulting object. Integer objects "
+                "are immutable. In the authored state model below, x and y initially "
+                "refer to the same integer. Rebinding x does not change the binding of y."
+            ),
+            "code": "x = 5\ny = x\nx = x + 10\nprint(x, y)",
+            "example": (
+                "Teaching state (not a live execution trace):\n"
+                "After line 1: x → 5; y unbound.\n"
+                "After line 2: x → 5; y → 5.\n"
+                "After line 3: x → 15; y → 5.\n"
+                "After line 4: stdout is 15 5."
+            ),
+        },
+        {
+            "step_id": "variables_state:predict",
+            "step_number": 3,
+            "step_type": "predict_output",
+            "title": "Predict · Read state in execution order",
+            "prompt": "Enter the final values as x,y,z (three integers separated by commas, no spaces).",
+            "code": "x = 5\ny = x\nx = x + 10\nz = y * 2\nx = z - x",
+            "answer_placeholder": "x,y,z",
+            # Reuses the legacy Memory Palace final tracing example, not a bank item.
+            "expected_output": "-5,5,10",
+            "explanation": (
+                "Trace each assignment in order: y stays 5 when x is rebound. "
+                "z uses y, so z is 10. The last assignment evaluates 10 - 15, then "
+                "binds x to -5."
+            ),
+            "hints": [
+                "Write a row for each line and track only the names that change.",
+                "The right-hand side uses bindings from before that assignment.",
+            ],
+        },
+        {
+            "step_id": "variables_state:build",
+            "step_number": 4,
+            "step_type": "explain",
+            "title": "Build · Compare three ways to change state",
+            "content": (
+                "Choose each public teaching example and predict its visible output. "
+                "Then run the exact snippet in BountyForge's Python compiler and compare. "
+                "To experiment, change the assigned number or the appended item. "
+                "This comparison widget shows authored results, not live compiler evidence."
+            ),
+            "teaching_cases": [
+                {
+                    "label": "Rebind a number",
+                    "code": "stock = 5\nsaved = stock\nstock = stock + 2\nprint(stock, saved)",
+                    "illustrative_output": "7 5",
+                    "reasoning": "The integer is immutable. stock is rebound to 7; saved still refers to 5.",
                 },
-            },
-            {
-                "action": "change_value",
-                "room_name": "age",
-                "old_value": 21,
-                "new_value": 22,
-                "narration": (
-                    "We put 22 into the room named 'age'. The 21 vanished. "
-                    "The room now contains 22."
-                ),
-                "interaction": {
-                    "type": "drag_and_drop",
-                    "prompt": "Drag the number 22 into the room 'age'. Watch the old value disappear.",
+                {
+                    "label": "Mutate a shared list",
+                    "code": "stock = [5]\nsaved = stock\nstock.append(2)\nprint(stock, saved)",
+                    "illustrative_output": "[5, 2] [5, 2]",
+                    "reasoning": "Both names refer to the same list. append changes that object, not either binding.",
                 },
-            },
-            {
-                "action": "type_inspection",
-                "room_name": "name",
-                "room_value": "Rahul",
-                "narration": (
-                    "Not every room holds numbers. Some hold words. This room named 'name' "
-                    "holds the word 'Rahul'. The word 'Rahul' is a string."
-                ),
-                "interaction": {
-                    "type": "inspect_type",
-                    "code": 'name = "Rahul"\nprint(type(name))',
-                    "expected_output": "<class 'str'>",
-                    "hint": "type() tells you what kind of thing lives in a room.",
+                {
+                    "label": "Copy a list",
+                    "code": "stock = [5]\nsaved = stock.copy()\nstock.append(2)\nprint(stock, saved)",
+                    "illustrative_output": "[5, 2] [5]",
+                    "reasoning": "copy creates a separate outer list. Here the elements are immutable integers. Nested mutable elements would still be shared by a shallow copy.",
                 },
-            },
-        ],
-        "conclusion": (
-            "Variables are names you give to memory locations. Each variable holds one value. "
-            "Putting a new value in a variable 'overwrites' the old one."
-        ),
-    },
-    "prediction": {
-        "title": "Before You Code",
-        "question": "What will this code print?",
-        "code": 'a = 10\nb = a\na = 25\nprint(b)',
-        "options": [
-            {"id": "a", "text": "10", "correct": True, "explanation": "b got a copy of the value 10, not a link to a"},
-            {"id": "b", "text": "25", "correct": False, "explanation": "b was set to a's value (10) before a changed"},
-            {"id": "c", "text": "Error", "correct": False, "explanation": "No error — this code is valid Python"},
-            {"id": "d", "text": "None", "correct": False, "explanation": "b holds the value 10, not None"},
-        ],
-        "explanation": (
-            "When we write b = a, Python copies the VALUE 10 into a new room called b. "
-            "Later changing a does not affect b. Variables hold values, not other variables."
-        ),
-    },
-    "guided_build": {
-        "title": "Build Your First Variable Operations",
-        "steps": [
-            {
-                "step_order": 1,
-                "title": "Store and Retrieve",
-                "description": "Create variables to store student information, then build a summary string.",
-                "starter_code": 'def build_summary(name, age, score):\n    # TODO: store name, age, score in variables\n    # then return "Name: <name>, Age: <age>, Score: <score>"\n    pass',
-                "function_name": "build_summary",
-                "signature": "def build_summary(name, age, score) -> str:",
-                "test_cases": [
-                    {"input": ["Alice", 20, 85], "expected": "Name: Alice, Age: 20, Score: 85"},
-                    {"input": ["Bob", 22, 92], "expected": "Name: Bob, Age: 22, Score: 92"},
-                ],
-                "hidden_test_cases": [
-                    {"input": ["Charlie", 19, 77], "expected": "Name: Charlie, Age: 19, Score: 77"},
-                    {"input": ["Diana", 23, 100], "expected": "Name: Diana, Age: 23, Score: 100"},
-                    {"input": ["Eve", 21, 88], "expected": "Name: Eve, Age: 21, Score: 88"},
-                ],
-                "diamonds": 40,
-                "scaffolded_hints": [
-                    {"level": 1, "text": "Use three assignment statements: name_var = name, etc."},
-                    {"level": 2, "text": "Use an f-string: f\"Name: {name_var}, Age: {age_var}, Score: {score_var}\""},
-                    {"level": 3, "text": "The f-string evaluates variables at creation time. Make sure your variables hold the right values."},
-                ],
-            },
-            {
-                "step_order": 2,
-                "title": "Swap Without a Third Variable",
-                "description": "In Python, you can swap two variables in one line. Explore this.",
-                "starter_code": 'def swap_values(a, b):\n    # TODO: swap the values of a and b\n    # Then return (a, b)\n    pass',
-                "function_name": "swap_values",
-                "signature": "def swap_values(a, b) -> tuple:",
-                "test_cases": [
-                    {"input": [1, 2], "expected": (2, 1)},
-                    {"input": [10, 20], "expected": (20, 10)},
-                ],
-                "hidden_test_cases": [
-                    {"input": [0, 0], "expected": (0, 0)},
-                    {"input": [-5, 5], "expected": (5, -5)},
-                    {"input": [100, 200], "expected": (200, 100)},
-                ],
-                "diamonds": 50,
-                "scaffolded_hints": [
-                    {"level": 1, "text": "Try: a, b = b, a"},
-                    {"level": 2, "text": "Python evaluates the right side first, then assigns left to right."},
-                    {"level": 3, "text": "This uses tuple packing/unpacking under the hood. No temp variable needed."},
-                ],
-            },
-            {
-                "step_order": 3,
-                "title": "Type Conversion Challenge",
-                "description": "Variables can change type. Handle safe type conversion.",
-                "starter_code": 'def safe_convert(value):\n    # TODO: try to convert value to int\n    # if that fails, try float\n    # if that also fails, return the string unchanged\n    # return the converted value\n    pass',
-                "function_name": "safe_convert",
-                "signature": "def safe_convert(value):",
-                "test_cases": [
-                    {"input": ["42"], "expected": 42},
-                    {"input": ["3.14"], "expected": 3.14},
-                    {"input": ["hello"], "expected": "hello"},
-                    {"input": [100], "expected": 100},
-                ],
-                "hidden_test_cases": [
-                    {"input": ["0"], "expected": 0},
-                    {"input": ["-5"], "expected": -5},
-                    {"input": ["2.5"], "expected": 2.5},
-                    {"input": ["3.0"], "expected": 3.0},
-                ],
-                "diamonds": 60,
-                "scaffolded_hints": [
-                    {"level": 1, "text": "Use try/except blocks. Try int(value) first."},
-                    {"level": 2, "text": "If int() raises ValueError, try float(value). If that also raises, return str(value)."},
-                    {"level": 3, "text": "Edge cases: what about '3.0'? int('3.0') fails, so float('3.0') gives 3.0. That's correct behavior."},
-                ],
-            },
-        ],
-    },
-    "transfer_challenge": {
-        "title": "Bank Account State Machine",
-        "description": (
-            "Build a simple bank account that tracks balance through multiple transactions. "
-            "Each transaction updates the account's state (the balance variable)."
-        ),
-        "function_name": "bank_account",
-        "signature": "def bank_account(initial_balance: float, transactions: list) -> dict:",
-        "description_full": (
-            "Process a list of transactions. Each transaction is a dict: "
-            "{'type': 'deposit'|'withdrawal'|'interest', 'amount': float}. "
-            "Track the running balance. Return {'final_balance': float, 'transactions_processed': N, 'failed': [...]}.\n\n"
-            "Withdrawals that would make balance negative are failed (not processed). "
-            "Interest is 2% applied to current balance (type='interest', amount ignored)."
-        ),
-        "test_cases": [
-            {
-                "input": [100.0, [{"type": "deposit", "amount": 50}, {"type": "withdrawal", "amount": 30}]],
-                "expected": {"final_balance": 120.0, "transactions_processed": 2, "failed": []},
-            },
-            {
-                "input": [100.0, [{"type": "withdrawal", "amount": 200}]],
-                "expected": {"final_balance": 100.0, "transactions_processed": 0, "failed": ["withdrawal:200"]},
-            },
-        ],
-        "hidden_test_cases": [
-            {"input": [100.0, [{"type": "deposit", "amount": 50}, {"type": "interest"}, {"type": "withdrawal", "amount": 20}]], "expected": {"final_balance": 133.0, "transactions_processed": 3, "failed": []}},
-            {"input": [50.0, [{"type": "withdrawal", "amount": 50}, {"type": "withdrawal", "amount": 10}]], "expected": {"final_balance": 0.0, "transactions_processed": 1, "failed": ["withdrawal:10"]}},
-            {"input": [500.0, [{"type": "interest"}, {"type": "deposit", "amount": 100}, {"type": "withdrawal", "amount": 50}]], "expected": {"final_balance": 561.0, "transactions_processed": 3, "failed": []}},
-        ],
-        "time_limit_minutes": 8,
-        "diamonds": 100,
-        "scaffolded_hints": [
-            {"level": 1, "text": "Start with balance = initial_balance. Loop through transactions."},
-            {"level": 2, "text": "For each transaction, check the type. Update balance only if valid."},
-            {"level": 3, "text": "Use a list to track failed transactions. For interest: balance *= 1.02"},
-        ],
-    },
+            ],
+        },
+        {
+            "step_id": "variables_state:break",
+            "step_number": 5,
+            "step_type": "explain",
+            "title": "Break · Assignment is not cloning",
+            "content": (
+                "If you expected the saved list to remain unchanged, the mistake was "
+                "assuming that assignment clones an object. It does not. Compare "
+                "saved = stock with saved = stock.copy() for a flat list of integers. "
+                "If your prediction was already correct, use this as a brief contrast, "
+                "not a required diagnostic repair."
+            ),
+            "code": "items = [1]\nbackup = items\nitems = [9]\nprint(items, backup)",
+            "example": (
+                "Authored contrast: output is [9] [1]. Rebinding items to a new list "
+                "is different from calling items.append(9) on the old shared list."
+            ),
+        },
+        {
+            "step_id": "variables_state:transfer",
+            "step_number": 6,
+            "step_type": "explain",
+            "title": "Transfer · Preserve a shopping list",
+            "content": (
+                "In the existing Python compiler, create a list of two item counts. "
+                "Keep a separate snapshot, append a third integer to the working list, "
+                "and print both lists. Compare this with simply assigning the second "
+                "name to the first. Explain the difference in terms of binding and "
+                "object mutation. This is optional formative practice, not judged submission."
+            ),
+            "code": "counts = [3, 4]\n# Make a separate outer list before appending 2.\n# Print counts and the snapshot.",
+        },
+        {
+            "step_id": "variables_state:return",
+            "step_number": 7,
+            "step_type": "explain",
+            "title": "Return · The three rules",
+            "content": (
+                "1. Assignment evaluates the right side, then binds the left name.\n"
+                "2. Rebinding one name does not rebind another.\n"
+                "3. Mutation of a shared mutable object is observable through its aliases.\n\n"
+                "Later, trace a different snippet without looking at these examples. "
+                "The knowledge check is formative only. An official independent check "
+                "requires a separately eligible family; this candidate does not establish mastery."
+            ),
+        },
+    ],
     "assessment": {
-        "title": "Memory Palace Final Challenge",
-        "description": (
-            "You are the Memory Keeper. A program runs and manipulates several variables. "
-            "Predict the final state of all variables after execution."
-        ),
+        "mastery_threshold": 0.7,
+        "duration_sec": 0,
         "questions": [
             {
-                "type": "code_tracing",
-                "code": 'x = 5\ny = x\nx = x + 10\nz = y * 2\nx = z - x\n# What are the final values of x, y, z?',
-                "answer_format": "x=?, y=?, z=?",
-                "expected_answer": "x=-5, y=5, z=10",
+                "step_id": "variables_state:legacy-prediction",
+                "step_type": "practice",
+                "title": "Recall the assignment rule",
+                "prompt": "What does this Python code print? a = 10; b = a; a = 25; print(b)",
+                "options": ["10", "25", "Error", "None"],
+                "correct_index": 0,
                 "explanation": (
-                    "Trace step by step: x=5, y=x=5, x=x+10=15, z=y*2=10, x=z-x=10-15=-5. "
-                    "Final: x=-5, y=5, z=10."
+                    "b remains bound to the integer 10. Assigning 25 to a changes "
+                    "a's binding, not b's binding or the integer object."
                 ),
             },
-            {
-                "type": "concept",
-                "question": "Why can changing variable 'a' not affect variable 'b' after 'b = a'?",
-                "answer_format": "short_answer",
-                "keywords": ["copy", "value", "reference"],
-                "explanation": (
-                    "In Python, b = a copies the value from a into b's memory location. "
-                    "They are independent. (Except for mutable objects like lists — but for "
-                    "primitive types like int, str, float, it's always a value copy.)"
-                ),
-            },
-            {
-                "type": "debug",
-                "code": 'def calculate_total(price, tax_rate):\n    total = price + price * tax_rate\n    return "Total: " + total\n\nprint(calculate_total(100, 0.1))',
-                "error": 'TypeError: can only concatenate str (not "float") to str',
-                "question": "Fix the bug.",
-                "fix": 'return "Total: " + str(total)',
-                "explanation": "total is a float, but you can't concatenate a string with a float directly. Wrap it in str().",
-            },
         ],
-        "mastery_threshold": 70,
-        "diamonds": 150,
-    },
-    "srs_enrollment": {
-        "concept_id": "programming_fundamentals:variables",
-        "concept_name": "Variables and State",
-        "review_intervals": [1, 3, 7, 14, 30],
-        "key_points": [
-            "Variables store values, not references (for primitives)",
-            "Assignment copies the value",
-            "Python uses dynamic typing — a variable can hold different types",
-            "type() reveals what kind of value a variable holds",
-            "Overwriting a variable loses the old value forever",
-        ],
-        "spaced_fields": [
-            "assignment_overwrite",
-            "type_inspection",
-            "value_copy_vs_reference",
-            "dynamic_typing",
-        ],
-    },
-    "world_progression": {
-        "world_id": "code_foundations",
-        "competency_id": "variables_state",
-        "unlocks_next": ["control_flow", "data_types"],
-        "tower_badge": "first_variables",
-        "world_node": {
-            "level": 1,
-            "title": "Memory Palace",
-            "color": "mint",
-            "icon": "🏠",
-            "description": "Learn how variables store data in memory",
-        },
     },
 }

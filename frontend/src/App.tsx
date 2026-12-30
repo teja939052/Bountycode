@@ -52,6 +52,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
 const ReferenceMissionPage = lazy(() => import("./pages/ReferenceMissionPage"));
+const LessonLab = lazy(() => import("./pages/LessonLab"));
 const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
 const loadStudentExperience=()=>import("@/components/learning/experience/StudentExperience");
 const StudentExperience = lazy(() => loadStudentExperience().then(m => ({ default: m.StudentExperience })));
@@ -279,6 +280,7 @@ function AnimatedRoutes() {
         <Route path="/prepare/reference/:itemId" element={<ReferenceMissionPage />} />
         <Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage />} />
         <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
+        <Route path="/lab/:slug" element={<LessonLab />} />
         <Route path="/skills" element={<SkillMap />} />
         <Route
           path="/repair/:skillId"

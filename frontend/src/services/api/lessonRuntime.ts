@@ -6,6 +6,8 @@ export type LessonRuntimeStartResponse = {
   student_id: string;
   version: string;
   current_step_index: number;
+  revision: number;
+  state: string;
   completed: boolean;
 };
 
@@ -17,6 +19,9 @@ export type LessonRuntimeInteractResponse = {
   next_state: string;
   misconception_id: string | null;
   hint: string | null;
+  current_step_index: number | null;
+  revision: number | null;
+  completed: boolean | null;
 };
 
 export type LessonRuntimeViewResponse = {

@@ -3,6 +3,7 @@ Uses the curriculum registry for lesson content and PostgreSQL for student progr
 All answer evaluation is server-authoritative — answer keys never leak to the client.
 XP is not written here; it originates exclusively from the canonical gamification ledger.
 """
+import asyncio
 from typing import Dict, List, Optional, Any, Tuple
 from uuid import uuid5, UUID, NAMESPACE_URL
 
@@ -169,8 +170,30 @@ async def complete_step(user_id: str, lesson_id: str = "", step_id: str = "", co
     step = _find_step(lesson, step_id)
     if step is None:
         raise ValueError("Step not found")
-    correct, explanation = _grade_step_answer(step, answer)
-    return {"user_id": str(user_id), "lesson_id": lesson_id, "step_id": step_id,
+    extra = {}
+    if step.get("step_type") == "sql_lab" and step.get("sql_dialect") == "sqlite":
+        # Only the normalized, server-owned fixture is used. A student cannot
+        # choose DDL, seed data, reference SQL, ordering or a production DB.
+        fields = ("schema_ddl", "seed_inserts", "expected_query")
+        if not all(isinstance(step.get(key), str) and 0 < len(step[key]) <= 16000 for key in fields) or type(step.get("enforce_order")) is not bool:
+            correct, explanation = None, "The authored SQL fixture is incomplete."
+        elif not isinstance(answer, str) or not answer.strip() or len(answer) > 8000:
+            correct, explanation = None, "Enter a SQL query of at most 8,000 characters."
+        else:
+            from app.services.sql_engine import SQLEngine
+            result = await asyncio.to_thread(
+                SQLEngine.verify_read_only_query, step["schema_ddl"], step["seed_inserts"],
+                step["expected_query"], answer, enforce_order=step["enforce_order"])
+            # A malformed teaching fixture is not a wrong learner answer.
+            if (result.error_message or "").startswith("Lesson data error:"):
+                correct, explanation = None, "The authored SQL fixture could not be executed."
+            else:
+                correct = result.is_correct
+                explanation = (step.get("explanation") or "Correct query.") if correct else (result.error_message or "Recheck your query.")
+                extra["student_results"] = result.student_results or []
+    else:
+        correct, explanation = _grade_step_answer(step, answer)
+    return {**extra, "user_id": str(user_id), "lesson_id": lesson_id, "step_id": step_id,
             "correct": correct, "is_correct": correct, "graded": correct is not None,
             "explanation": explanation, "feedback": explanation, "verified": False,
             "completed": False, "step_completed": False, "lesson_complete": False,

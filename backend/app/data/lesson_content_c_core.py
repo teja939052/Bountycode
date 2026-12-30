@@ -98,7 +98,7 @@ _C_CORE: Dict[str, Dict[str, Any]] = {
         "exercise": "Read five integers into an array and calculate the minimum, maximum and average.",
         "expected2": "For 4, 8, 2, 10, 6 the minimum is 2, maximum is 10 and average is 6.",
         "quiz": [
-            ("What is the first valid index of an array in C?", ["1", "0", "-1", "Array length"], 1, "C arrays use zero-based indexing."),
+            ("What is the first valid index of an array in C?", ["1", "0", "-1", "Array length"], 1, "C arrays use zero-based indexing, so the first element has index zero."),
             ("What is the last valid index of int values[5]?", ["5", "4", "6", "0"], 1, "Five elements are indexed from zero through four."),
             ("Does C check array bounds automatically?", ["Yes", "No", "Only for char arrays", "Only in functions"], 1, "C array indexing does not provide automatic bounds checking."),
         ],
@@ -159,7 +159,7 @@ _C_CORE: Dict[str, Dict[str, Any]] = {
         "pitfall": "The performance guarantee depends on tree height; a plain BST does not automatically balance itself. Define how duplicate keys are handled and free every node. Recursive functions must handle NULL child pointers as base cases.",
         "code": "#include <stdio.h>\ntypedef struct Node { int value; struct Node *left, *right; } Node;\nvoid inorder(Node *root) {\n    if (root == NULL) return;\n    inorder(root->left);\n    printf(\"%d \", root->value);\n    inorder(root->right);\n}\nint main(void) { inorder(NULL); return 0; }",
         "expected": "The empty-tree traversal prints no values.",
-        "exercise": "Implement a recursive search function for a BST. Return a pointer to the matching node or NULL when the value is absent.",
+        "exercise": "Write a recursive BST search: compare the key with the current node, descend left for smaller keys and right for larger keys. Return the matching node pointer or NULL at an empty subtree.",
         "expected2": "Searching for an inserted value returns its node; searching for a missing value returns NULL.",
         "quiz": [
             ("What order does in-order traversal produce for a BST with unique keys?", ["Random order", "Sorted ascending order", "Reverse insertion order", "Level order"], 1, "In-order traversal visits left subtree, node and right subtree, producing sorted order under the BST invariant."),

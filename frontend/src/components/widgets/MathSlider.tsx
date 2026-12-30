@@ -1,353 +1,120 @@
-import React, { useState, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, XCircle, Plus, Minus, Terminal, Calculator, RefreshCw } from "lucide-react";
+import { useId, useState } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import api from "@/services/api";
 
-/**
- * MathSlider — Mathematical relationships discovery laboratory.
- *
- * Students manipulate sliders to discover mathematical relationships:
- * - Percentage transformations
- * - Ratios
- * - Rates
- * - Successive percentage changes
- *
- * Teaches: mathematical relationships through experimentation, not memorization.
- *
- * Connects to backend: mathematical_v1 simulation engine
- */
-
-interface MathSliderProps {
+type Change = { before: number; after: number; factor: number; label: string };
+type Props = {
   skillId?: string;
-  sessionId?: string;
-  sessionStudentId?: string;
+  sessionId?: string | null;
+  sessionStudentId?: string | null;
+  parameters?: Record<string, unknown>;
+  view?: Record<string, unknown> | null;
+  busy?: boolean;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
+};
+
+const MAX_HISTORY = 40;
+const display = (value: number) => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 6 }).format(value);
+const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+export function applyChange(before: number, factor: number): number | null {
+  const next = before * factor;
+  return finite(before) && before >= 0 && finite(factor) && factor >= 0 &&
+    finite(next) && next <= 1e12 ? next : null;
 }
 
-const DEFAULT_BASE_VALUE = 100;
-
-export function MathSlider({
-  skillId = "aptitude.percentage_fundamentals",
-  sessionId,
-  sessionStudentId,
-  onAction,
-}: MathSliderProps) {
-  const [baseValue, setBaseValue] = useState(DEFAULT_BASE_VALUE);
-  const [currentValue, setCurrentValue] = useState(DEFAULT_BASE_VALUE);
-  const [history, setHistory] = useState<Array<{ action: string; before: number; after: number }>>([]);
-  const [predictedValue, setPredictedValue] = useState("");
-  const [completed, setCompleted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const [localSession, setLocalSession] = useState<{id:string;student:string}|null>(null);
-  const sid = sessionId || localSession?.id;
-  const student = sessionStudentId || localSession?.student;
-  useEffect(() => {
-    const init = async () => {
-      try {
-        if (sessionId && sessionStudentId) return;
-        const started = await api.lessonRuntime.startSession(skillId);
-        setLocalSession({id:started.session_id,student:started.student_id});
-        const view = await api.lessonRuntime.getSimulationView(
-          started.session_id,
-          started.student_id,
-          `${skillId}_step_0`
-        );
-        if (typeof view.view.current_value === "number") {
-          setCurrentValue(view.view.current_value);
-        }
-        if (typeof view.view.base_value === "number") {
-          setBaseValue(view.view.base_value);
-        }
-      } catch {
-        setBaseValue(DEFAULT_BASE_VALUE);
-        setCurrentValue(DEFAULT_BASE_VALUE);
-      }
-    };
-    init();
-  }, [skillId, sessionId, sessionStudentId]);
-
-  const handleAction = useCallback(
-    async (action: string, payload: Record<string, unknown> = {}) => {
-      if (!sid || !student) {
-        handleLocalAction(action, payload);
-        return;
-      }
-
-      setError(null);
-      try {
-        await api.lessonRuntime.submitInteraction(
-          sid,
-          student,
-          action,
-          { ...payload, submission_id: `ms_${Date.now()}` }
-        );
-
-        const view = await api.lessonRuntime.getSimulationView(
-          sid,
-          student,
-          `${skillId}_step_0`
-        );
-
-        if (typeof view.view.current_value === "number") {
-          setCurrentValue(view.view.current_value);
-        }
-        if (view.view.history) {
-          setHistory(view.view.history as any[]);
-        }
-        if (typeof view.view.base_value === "number") setBaseValue(view.view.base_value);
-      } catch (err: any) {
-        setError(err?.message || "Operation failed");
-      }
-
-      onAction?.(action, payload);
-    },
-    [sid, student, skillId, baseValue, currentValue, history, onAction]
-  );
-
-  const handleLocalAction = useCallback(
-    (action: string, payload: Record<string, unknown>) => {
-      setError(null);
-      let newValue = currentValue;
-
-      if (action === "apply_percentage") {
-        const pct = payload.percentage as number;
-        newValue = currentValue * (1 + pct / 100);
-      } else if (action === "apply_ratio") {
-        const ratio = payload.ratio as number;
-        newValue = currentValue * ratio;
-      } else if (action === "apply_rate") {
-        const rate = payload.rate as number;
-        const time = payload.time as number;
-        newValue = currentValue + rate * time;
-      } else if (action === "compute_average") {
-        const values = payload.values as number[];
-        if (values.length > 0) {
-          newValue = values.reduce((a, b) => a + b, 0) / values.length;
-        }
-      }
-
-      newValue = Math.round(newValue * 100) / 100;
-      setCurrentValue(newValue);
-      setHistory([...history, { action, before: currentValue, after: newValue }]);
-    },
-    [currentValue, history]
-  );
-
-  const handlePredict = useCallback(async () => {
-    const val = parseFloat(predictedValue);
-    if (isNaN(val)) return;
-
-    if (!sid || !student) {
-      // Local validation
-      // Can't verify without server-side expected value
+/** Explicitly formative mathematical model. No session creation, submission or grade. */
+export function MathSlider({ parameters = {}, view, busy = false, onAction }: Props) {
+  const id = useId();
+  const authoredBase = parameters.base_value;
+  const base = finite(authoredBase) && authoredBase > 0 && authoredBase <= 1e12 ? authoredBase : 100;
+  const authoredPercent = parameters.percentage ?? parameters.first_change;
+  const initialPercent = finite(authoredPercent) && authoredPercent >= 0 && authoredPercent <= 100 ? authoredPercent : 20;
+  const [percent, setPercent] = useState(initialPercent);
+  const [localHistory, setHistory] = useState<Change[]>([]);
+  const connected = !!onAction;
+  const history = connected && Array.isArray(view?.history) ? view.history as Change[] : connected ? [] : localHistory;
+  const [prediction, setPrediction] = useState("");
+  const [predictionFeedback, setPredictionFeedback] = useState("");
+  const [error, setError] = useState("");
+  const current = connected && finite(view?.current_value) ? view.current_value : history.at(-1)?.after ?? base;
+  const max = Math.max(base, current, ...history.map(h => h.after), 1);
+  const net = (current / base - 1) * 100;
+  const reset = () => { if (connected) onAction?.("reset", {}); else setHistory([]); setPercent(initialPercent); setPrediction(""); setPredictionFeedback(""); setError(""); };
+  const apply = (factor: number, label: string) => {
+    setPredictionFeedback("");
+    if (connected) {
+      if (!busy && view) onAction?.(label.endsWith("%") ? "apply_percentage" : "apply_ratio", label.endsWith("%") ? { percentage: label.startsWith("−") ? -percent : percent } : { ratio: factor });
       return;
     }
-
-    try {
-      const result = await api.lessonRuntime.submitInteraction(
-        sid,
-        student,
-        "submit_answer",
-        {
-          submission_id: `ms_${Date.now()}`,
-          predicted_value: val,
-        }
-      );
-
-      if (result.correct === true) {
-        setCompleted(true);
-        onAction?.("complete", {});
-      } else {
-        setError(result.feedback || "Incorrect. Try again.");
-      }
-    } catch (err: any) {
-      setError(err?.message || "Prediction failed");
-    }
-  }, [sid, student, predictedValue, onAction]);
-
-  const reset = () => {
-    setCurrentValue(baseValue);
-    setHistory([]);
-    setError(null);
-    setCompleted(false);
-    setPredictedValue("");
+    setHistory(previous => {
+      const before = previous.at(-1)?.after ?? base;
+      const after = applyChange(before, factor);
+      if (after === null || previous.length >= MAX_HISTORY) return previous;
+      return [...previous, { before, after, factor, label }];
+    });
+    setError(applyChange(current, factor) === null || history.length >= MAX_HISTORY ? "Model limit reached. Undo a change or reset." : "");
   };
-
-  const netChange = baseValue === 0 ? 0 : ((currentValue - baseValue) / baseValue) * 100;
+  const checkPrediction = () => {
+    const value = Number(prediction);
+    if (!prediction.trim() || !finite(value)) return;
+    const expected = base * (1 + percent / 100) * (1 - percent / 100);
+    const equal = Math.abs(value - expected) <= 1e-8 * Math.max(1, Math.abs(expected));
+    setPredictionFeedback(equal ? "Matches this teaching model. Try changing the percentage." :
+      "Reconsider the base of the decrease. First calculate the increased value, then apply the decrease to that new value.");
+  };
+  if (parameters.problem_type && !["percentage", "successive_percentage", "ratio"].includes(String(parameters.problem_type))) {
+    return <p role="status" className="rounded-xl border border-border p-4">This model does not support the supplied mathematical relationship.</p>;
+  }
 
   return (
-    <Card tone="aptitude" interactive={false} className="max-w-2xl mx-auto">
-      <div className="px-6 py-4 border-b border-border bg-surface-elevated">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="font-bold text-text-primary text-sm">Mathematical Discovery Laboratory</h3>
-            <p className="text-xs text-text-muted">
-              Manipulate parameters to discover mathematical relationships
-            </p>
+    <Card hover={false} aria-busy={busy} className="space-y-5 !p-4 sm:!p-6">
+      <div>
+        <h3 className="text-lg font-semibold text-text-primary">Changing the base</h3>
+        <p className="text-sm text-text-secondary">Each transformation uses the current amount, not the original amount. {connected ? "Changes are saved in your teaching session. This is not independent mastery." : "This is local exploration only; no progress or score is saved."}</p>
+      </div>
+      <div className="space-y-3" aria-label="Amount comparison">
+        {[{ label: "Original amount", value: base }, { label: "Current amount", value: current }].map(row => (
+          <div key={row.label}>
+            <div className="flex justify-between gap-2 text-sm"><span>{row.label}</span><strong className="tabular-nums break-all">{display(row.value)}</strong></div>
+            <div className="h-4 rounded bg-slate-100 overflow-hidden" aria-hidden="true">
+              <div className={row.label === "Original amount" ? "h-full bg-slate-500" : "h-full bg-amber-700"} style={{ width: `${row.value / max * 100}%` }} />
+            </div>
           </div>
-          {completed && (
-            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle size={12} /> Complete
-            </span>
-          )}
+        ))}
+        <p role="status" className="text-sm font-medium">Net change: {net > 0 ? "+" : ""}{display(net)}%</p>
+      </div>
+      <div className="rounded-xl border border-border p-4 space-y-3">
+        <label htmlFor={id + "-percent"} className="block font-medium">Percentage change: {percent}%</label>
+        <input id={id + "-percent"} type="range" min={0} max={100} step={1} value={percent} onChange={e => { setPercent(Number(e.target.value)); setPredictionFeedback(""); }} className="w-full accent-amber-700" />
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={busy || (connected && !view)} variant="outline" onClick={() => apply(1 + percent / 100, `+${percent}%`)}>Increase {percent}%</Button>
+          <Button disabled={busy || (connected && !view)} variant="outline" onClick={() => apply(1 - percent / 100, `−${percent}%`)}>Decrease {percent}%</Button>
+          <Button disabled={busy || (connected && !view)} variant="outline" onClick={() => apply(1.5, "× 1.5")}>× 1.5</Button>
+          <Button disabled={busy || (connected && !view)} variant="outline" onClick={() => apply(.5, "÷ 2")}>÷ 2</Button>
         </div>
       </div>
-
-      <div className="p-6">
-        {/* Base value control */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-bold text-text-muted">Base Value</label>
-            <span className="text-xs font-mono text-text-primary">{baseValue}</span>
-          </div>
-          <input
-            type="range"
-            min="10"
-            max="1000"
-            step="10"
-            value={baseValue}
-            onChange={(e) => setBaseValue(parseInt(e.target.value))}
-            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
-          />
+      <section aria-label="Transformation history">
+        <h4 className="font-medium">Transformation history</h4>
+        {history.length === 0 ? <p className="text-sm text-text-secondary">Apply a change to see which base is used.</p> :
+          <ol className="mt-2 space-y-2">
+            {history.map((h, i) => <li key={i} className="rounded-lg border border-border p-3 text-sm break-words"><strong>{h.label}</strong> · {display(h.before)} × {display(h.factor)} = {display(h.after)}</li>)}
+          </ol>}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button variant="outline" disabled={busy || !history.length} onClick={() => { if (connected) onAction?.("undo", {}); else setHistory(h => h.slice(0, -1)); setError(""); setPredictionFeedback(""); }}>Undo change</Button>
+          <Button disabled={busy || (connected && !view)} variant="ghost" onClick={reset}>Reset model</Button>
         </div>
-
-        {/* Current value slider */}
-        <div className="mb-6">
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-bold text-text-muted">Current Value</label>
-            <span className="text-xs font-mono text-text-primary">{currentValue.toFixed(2)}</span>
-          </div>
-          <input
-            type="range"
-            min="0"
-            max="2000"
-            step="1"
-            value={currentValue}
-            onChange={(e) => setCurrentValue(parseFloat(e.target.value))}
-            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-ocean"
-          />
-          <div className="flex justify-between text-[10px] text-text-muted mt-1">
-            <span>0</span>
-            <span>1000</span>
-            <span>2000</span>
-          </div>
+        {error && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+      </section>
+      <form onSubmit={e => { e.preventDefault(); checkPrediction(); }} className="border-t border-border pt-4 space-y-3">
+        <h4 className="font-semibold">Predict before applying</h4>
+        <label htmlFor={id + "-prediction"} className="block text-sm">Starting from {display(base)}, what is the result of increasing by {percent}% and then decreasing by {percent}%?</label>
+        <div className="flex flex-wrap gap-2">
+          <input id={id + "-prediction"} type="number" step="any" inputMode="decimal" value={prediction} onChange={e => { setPrediction(e.target.value); setPredictionFeedback(""); }} className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2" />
+          <Button type="submit" disabled={!prediction.trim() || !Number.isFinite(Number(prediction))}>Check model prediction</Button>
         </div>
-
-        {/* Net change indicator */}
-        <div className="mb-6 rounded-xl border border-border p-4 bg-surface">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-bold text-text-muted uppercase tracking-wider">
-                Net Change
-              </p>
-              <span className={`text-lg font-bold ${netChange >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
-                {netChange >= 0 ? "+" : ""}{netChange.toFixed(1)}%
-              </span>
-            </div>
-            <div className="text-right">
-              <p className="text-xs text-text-muted">Base</p>
-              <span className="font-mono text-text-primary">{baseValue}</span>
-              <p className="text-xs text-text-muted">Current</p>
-              <span className="font-mono text-text-primary">{currentValue.toFixed(2)}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Operations */}
-        <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-3 uppercase tracking-wider">
-            Operations
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: 25 })}>
-              +25%
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: -25 })}>
-              -25%
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 1.5 })}>
-              × 1.5
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 0.5 })}>
-              ÷ 2
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: 10 })}>
-              +10%
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_percentage", { percentage: -10 })}>
-              -10%
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 2 })}>
-              × 2
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => handleAction("apply_ratio", { ratio: 0.25 })}>
-              ÷ 4
-            </Button>
-          </div>
-        </div>
-
-        {/* History */}
-        {history.length > 0 && (
-          <div className="mb-6">
-            <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-              Operation History
-            </p>
-            <div className="rounded-lg border border-border p-3 bg-white font-mono text-xs">
-              {history.map((h, i) => (
-                <div key={i} className="flex justify-between text-text-secondary">
-                  <span>{h.action}</span>
-                  <span>{h.before} → {h.after}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Error */}
-        {error && (
-          <div className="mb-4 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-            <span className="text-xs text-rose-600">{error}</span>
-          </div>
-        )}
-
-        {/* Prediction challenge */}
-        {!completed && (
-          <div className="pt-6 border-t border-border">
-            <div className="mb-4">
-              <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-                Prediction Challenge
-              </p>
-              <p className="text-sm text-text-secondary mb-3">
-                If we start at base value <span className="font-mono">{baseValue}</span> and apply a 20% increase followed by a 20% discount, what is the final value?
-              </p>
-              <div className="flex gap-3">
-                <input
-                  type="number"
-                  value={predictedValue}
-                  onChange={(e) => setPredictedValue(e.target.value)}
-                  placeholder="Enter value"
-                  className="flex-1 px-3 py-2 rounded-lg border border-border bg-white text-sm text-text-primary focus:outline-none focus:border-primary"
-                />
-                <Button variant="primary" size="sm" onClick={handlePredict} disabled={!predictedValue.trim()}>
-                  Check
-                </Button>
-              </div>
-              <p className="text-xs text-text-muted mt-2">
-                Hint: 20% increase then 20% discount does NOT return to the original value.
-              </p>
-            </div>
-          </div>
-        )}
-
-        <div className="flex justify-end mt-4">
-          <Button variant="ghost" size="sm" onClick={reset}>
-            <RefreshCw size={14} /> Reset
-          </Button>
-        </div>
-      </div>
+        {predictionFeedback && <p role="status" className="text-sm">{predictionFeedback}</p>}
+      </form>
     </Card>
   );
 }

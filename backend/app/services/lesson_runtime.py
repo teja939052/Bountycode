@@ -12,6 +12,11 @@ from __future__ import annotations
 
 import json
 import uuid
+from copy import deepcopy
+from pathlib import Path
+from functools import lru_cache
+from sqlalchemy import select
+from app.models.identity import User
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
@@ -78,6 +83,9 @@ class InteractionResult(BaseModel):
     misconception_id: Optional[str] = None
     hint: Optional[str] = None
     next_state: LessonState = LessonState.FEEDBACK
+    current_step_index: Optional[int] = None
+    revision: Optional[int] = None
+    completed: Optional[bool] = None
     private_data: Dict[str, Any] = Field(default_factory=dict)  # never sent to client
 
 
@@ -166,6 +174,15 @@ def register_simulation_engine(engine: SimulationEngine) -> None:
 def get_simulation_engine(engine_id: str) -> Optional[SimulationEngine]:
     return SIMULATION_ENGINES.get(engine_id)
 
+def _step_engine(data, saved_state=None):
+    engine_id = data.get("simulation_engine_id")
+    if engine_id == "programming_state_v1":
+        program = (data.get("simulation_parameters") or {}).get("program") or []
+        if (saved_state is not None and "cursor" in saved_state or
+                any(isinstance(instruction, dict) and instruction.get("op") in {"branch", "halt"} for instruction in program)):
+            return get_simulation_engine("program_machine_v1")
+    return get_simulation_engine(engine_id)
+
 
 # ─── Dynamic Activity Families ───────────────────────────────────────────
 
@@ -201,17 +218,44 @@ def get_activity_family(family_id: str) -> Optional[ActivityFamily]:
 
 
 
+@lru_cache(maxsize=1)
+def _runtime_packages():
+    from app.content.lesson_package import LessonPackage, validate_lesson_package
+    packages = {}
+    directory = Path(__file__).resolve().parents[1] / "content" / "lesson_packages"
+    for path in sorted(directory.glob("*.json")):
+        try:
+            package = LessonPackage.model_validate_json(path.read_text(encoding="utf-8"))
+            if not validate_lesson_package(package, skill_ids=set()) and package.lesson_id not in packages:
+                packages[package.lesson_id] = package
+        except (ValueError, OSError):
+            continue
+    return packages
+
+
 def _available_runtime_lesson(lesson_id: str):
-    # Runtime and direct lesson routes share the same metadata gate.
     if lesson_id.startswith(PRISM_PREFIX):
         return resolve_preview(lesson_id)
     if lesson_id.startswith("released-practice:"):
         return None
     lesson = get_lesson_by_id(lesson_id) or EXAMPLE_BY_ID.get(lesson_id) or get_lesson_dict(lesson_id)
+    if lesson is not None:
+        raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
+        return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
+    package = _runtime_packages().get(lesson_id)
+    if package and lesson_available(package.model_dump(), lesson_id, preview=preview_enabled()):
+        from app.content.lesson_package import package_to_lesson_definition
+        return package_to_lesson_definition(package)
+    return None
+
+
+def public_runtime_lesson(lesson_id: str):
+    from app.content.lesson_public import public_lesson_content
+    lesson = _available_runtime_lesson(lesson_id)
     if lesson is None:
         return None
-    raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
-    return lesson if lesson_available(raw, lesson_id, preview=preview_enabled()) else None
+    data = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    return public_lesson_content({**data, "id": lesson_id, "content_version": _runtime_version(lesson)})
 
 
 def _runtime_version(lesson, fallback="1.0.0"):
@@ -244,7 +288,10 @@ class LessonRuntime:
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
 
-            # Check for existing incomplete session
+            # The table has one row per user/lesson, even after completion.
+            # Serialize first creation with the same user lock as other learning services.
+            if (await session.execute(select(User.id).where(User.id == UUID(student_id)).with_for_update())).scalar_one_or_none() is None:
+                raise ValueError("Student is unavailable")
             existing = await repo.get_by_user_and_lesson(
                 UUID(student_id), lesson_id
             )
@@ -257,6 +304,7 @@ class LessonRuntime:
                     "student_id": str(existing.user_id),
                     "version": existing.content_version,
                     "current_step_index": existing.current_step_index,
+                    "revision": len(existing.submissions or []),
                     "state": existing.state,
                     "step_results": existing.step_results,
                     "submissions": existing.submissions,
@@ -287,6 +335,7 @@ class LessonRuntime:
                 "student_id": str(new_session.user_id),
                 "version": new_session.content_version,
                 "current_step_index": new_session.current_step_index,
+                "revision": len(new_session.submissions or []),
                 "state": new_session.state,
                 "step_results": new_session.step_results,
                 "submissions": new_session.submissions,
@@ -414,6 +463,13 @@ class LessonRuntime:
 
             if db_session.completed:
                 return None, "lesson_completed"
+            expected_step = action_payload.get("expected_step_index")
+            expected_revision = action_payload.get("expected_revision")
+            if (expected_step is not None and expected_step != db_session.current_step_index
+                    or expected_revision is not None and expected_revision != len(db_session.submissions or [])):
+                return None, "stale_session"
+            if len(db_session.submissions or []) >= 2048:
+                return None, "session_action_limit"
 
             # Content trust — validate lesson is servable before any interaction
             if not is_servable(db_session.lesson_id):
@@ -433,31 +489,41 @@ class LessonRuntime:
 
             step = steps[db_session.current_step_index]
             step_id = f"{db_session.lesson_id}_step_{db_session.current_step_index}"
-            attempt_number = len(
-                [s for s in db_session.submissions if s.get("step_id") == step_id]
-            ) + 1
-
-            allowed_attempts = max(4, db_session.max_retries_per_step) if db_session.lesson_id.startswith(PRISM_PREFIX) else db_session.max_retries_per_step
-            if attempt_number > allowed_attempts:
+            data = step if isinstance(step, dict) else step.model_dump()
+            engine_id = data.get("simulation_engine_id")
+            scored_actions = {"predict_variable", "submit_answer", "select_option", "check_answer", "submit_array", "submit_assignment", "submit_query", "check_constraint"}
+            is_scored_action = action in scored_actions
+            attempt_number = 1 + sum(
+                s.get("step_id") == step_id and s.get("action") in scored_actions
+                for s in (db_session.submissions or [])
+            )
+            if is_scored_action and attempt_number > db_session.max_retries_per_step:
                 return None, "max_retries_exceeded"
 
-            # Evaluate using simulation engine if attached, else default evaluator
-            engine_id = getattr(step, "simulation_engine_id", step.get("simulation_engine_id") if isinstance(step, dict) else None)
-            if db_session.lesson_id.startswith(PRISM_PREFIX):
-                states = dict(db_session.simulation_states or {})
-                state, error = check_action(step, states.get(step_id), action, action_payload)
-                if error:
-                    return None, error
-                states[step_id] = state
-                db_session.simulation_states = states
-                result = InteractionResult(max_score=0.0, feedback="Formative response saved; no mastery awarded.",
-                    next_state=LessonState.TRANSITIONING if action == "prism_continue" else LessonState.ACTING)
-            elif engine_id:
-                result = self._evaluate_simulation_step(
-                    step, action, action_payload, db_session, step_id, engine_id
-                )
-            else:
-                result = self._evaluate_default_step(step, action, action_payload)
+            try:
+                if db_session.lesson_id.startswith(PRISM_PREFIX):
+                    states = dict(db_session.simulation_states or {})
+                    state, error = check_action(step, states.get(step_id), action, action_payload)
+                    if error:
+                        return None, error
+                    states[step_id] = state
+                    db_session.simulation_states = states
+                    result = InteractionResult(max_score=0.0, feedback="Formative response saved; no mastery awarded.",
+                        next_state=LessonState.TRANSITIONING if action == "prism_continue" else LessonState.ACTING)
+                elif engine_id:
+                    result = self._evaluate_simulation_step(step, action, action_payload, db_session, step_id, engine_id)
+                else:
+                    result = self._evaluate_default_step(step, action, action_payload)
+            except (ValueError, TypeError, ArithmeticError, KeyError):
+                return None, "invalid_simulation_action"
+
+            if result.next_state == LessonState.ERROR:
+                return None, "unsupported_activity"
+            result.current_step_index = db_session.current_step_index + int(result.next_state == LessonState.TRANSITIONING)
+            result.completed = result.current_step_index >= len(steps)
+            result.revision = len(db_session.submissions or []) + 1
+            if result.completed:
+                result.next_state = LessonState.COMPLETED
 
             # Deliver misconception-specific feedback when authored and result is incorrect
             if not result.correct and result.misconception_id:
@@ -505,8 +571,8 @@ class LessonRuntime:
 
             # Transition state
             new_state = result.next_state
+            db_session.current_step_index = result.current_step_index
             if new_state == LessonState.TRANSITIONING:
-                db_session.current_step_index += 1
                 new_state = LessonState.PRESENTING
 
             # Check completion using the actual lesson definition
@@ -518,6 +584,7 @@ class LessonRuntime:
                 "current_step_index": db_session.current_step_index,
                 "state": new_state.value,
                 "completed": db_session.completed,
+                "completed_at": datetime.now(timezone.utc) if db_session.completed else None,
                 "updated_at": datetime.now(timezone.utc),
             })
 
@@ -586,56 +653,56 @@ class LessonRuntime:
         """
         async with self._session_factory() as session:
             repo = LearningSessionRepository(session)
-            db_session = await repo.get_by_id(UUID(session_id))
+            db_session = await repo.get_by_id_for_update(UUID(session_id))
             if db_session is None:
                 return None, "session_not_found"
-
-            # Enforce session ownership
             if str(db_session.user_id) != student_id:
                 return None, "session_ownership_mismatch"
-
-            state = db_session.simulation_states.get(step_id)
-            if state is None:
-                return None, "no_simulation_state"
-
             lesson = _available_runtime_lesson(db_session.lesson_id)
             if lesson is None:
                 return None, "lesson_not_found"
             if _runtime_version(lesson) != db_session.content_version:
                 return None, "lesson_version_changed"
-
+            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            index = db_session.current_step_index
             if db_session.lesson_id.startswith(PRISM_PREFIX):
-                if step_id != f"{db_session.lesson_id}_step_{db_session.current_step_index}":
-                    return None, "invalid_step_id"
-                return state["view"], None
-
-            steps = lesson.steps
-            try:
-                step_index = int(step_id.rsplit("_", 1)[-1])
-            except (ValueError, IndexError):
-                return None, "invalid_step_id"
-
-            if step_index < 0 or step_index >= len(steps):
+                if db_session.completed or step_id != f"{db_session.lesson_id}_step_{index}":
+                    return None, "stale_session"
+                state = (db_session.simulation_states or {}).get(step_id)
+                if state is None:
+                    return None, "no_simulation_state"
+                return {**state["view"], "revision": len(db_session.submissions or []), "current_step_index": index}, None
+            if db_session.completed or not 0 <= index < len(steps):
                 return None, "step_not_found"
-
-            step = steps[step_index]
-            engine_id = getattr(step, "simulation_engine_id", None)
-            if engine_id is None:
-                return None, "no_simulation_engine"
-
-            engine = get_simulation_engine(engine_id)
+            if step_id != f"{db_session.lesson_id}_step_{index}":
+                return None, "stale_session"
+            data = steps[index] if isinstance(steps[index], dict) else steps[index].model_dump()
+            engine = _step_engine(data, (db_session.simulation_states or {}).get(step_id))
             if engine is None:
                 return None, "engine_not_available"
-
-            return engine.public_view(state), None
+            states = deepcopy(db_session.simulation_states or {})
+            if step_id not in states:
+                try:
+                    states[step_id] = engine.initialize(data.get("simulation_parameters") or {}, uuid.uuid4().int & 0xFFFFFFFF)
+                except (ValueError, TypeError, ArithmeticError, KeyError):
+                    return None, "invalid_simulation_action"
+                await repo.update(db_session.id, {"simulation_states": states})
+                await session.commit()
+            view = engine.public_view(states[step_id])
+            return {**view, "revision": len(db_session.submissions or []), "current_step_index": index}, None
 
     # ── Evaluation ───────────────────────────────────────────────
 
     def _evaluate_default_step(self, step: Any, action: str, action_payload: Dict[str, Any]) -> InteractionResult:
         """Only explicitly supported teaching actions can advance the lesson."""
         data = step if isinstance(step, dict) else step.model_dump()
-        kind = data.get("step_type")
-        if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer"}:
+        kind = data.get("step_type") or data.get("type")
+        options = data.get("options")
+        if isinstance(options, list) and data.get("correct_index") is None:
+            keyed = [i for i, option in enumerate(options) if isinstance(option, dict) and option.get("correct") is True]
+            if len(keyed) == 1:
+                data = {**data, "correct_index": keyed[0]}
+        if kind in {"predict_output", "fill_blank", "debug_choice", "practice", "predict", "quiz", "assessment", "retrieve", "transfer", "numerical_entry"}:
             if action not in {"submit_answer", "select_option", "predict_variable", "check_answer"}:
                 return InteractionResult(feedback="Submit an answer first.", next_state=LessonState.ACTING)
             from app.services.lesson_service import _grade_step_answer
@@ -710,25 +777,32 @@ class LessonRuntime:
         engine_id: str,
     ) -> InteractionResult:
         """Evaluate a step that uses a deterministic simulation engine."""
-        engine = get_simulation_engine(engine_id)
+        data = step if isinstance(step, dict) else step.model_dump()
+        if data.get("step_type") in {"code_lab", "sql_lab", "build", "code", "debug"}:
+            return InteractionResult(feedback="This step requires an authorized executable grader.", next_state=LessonState.ERROR)
+        if action in {"submit_answer", "select_option"} and data.get("options"):
+            return self._evaluate_default_step(data, action, action_payload)
+        engine = _step_engine(data, (db_session.simulation_states or {}).get(step_id))
         if engine is None:
-            return InteractionResult(
-                correct=None,
-                score=0.0,
-                max_score=1.0,
-                feedback=f"Simulation engine '{engine_id}' not available.",
-                next_state=LessonState.ERROR,
-            )
-
+            return InteractionResult(feedback="Simulation engine not available.", next_state=LessonState.ERROR)
         # Initialize simulation state if this is the first interaction with this step.
         # Seed is generated server-side; client-supplied seeds are ignored.
-        simulation_states = db_session.simulation_states or {}
+        simulation_states = deepcopy(db_session.simulation_states or {})
         if step_id not in simulation_states:
-            parameters = getattr(step, "simulation_parameters", {}) or {}
+            parameters = data.get("simulation_parameters") or {}
             seed = uuid.uuid4().int & 0xFFFFFFFF
             simulation_states[step_id] = engine.initialize(parameters, seed)
 
         state = simulation_states[step_id]
+        db_session.simulation_states = simulation_states
+        if action == "exploration_complete":
+            if not engine.completion_condition(state):
+                return InteractionResult(feedback="Complete the teaching model first.", next_state=LessonState.ACTING)
+            if data.get("step_type") not in {"interactive", "discover", "explain", "teach", "demonstrate"}:
+                return InteractionResult(feedback="Submit the authored response instead.", next_state=LessonState.FEEDBACK)
+            if data.get("answer") not in (None, "") or data.get("options") or data.get("expected_output") not in (None, ""):
+                return InteractionResult(feedback="Submit the authored response instead.", next_state=LessonState.FEEDBACK)
+            return InteractionResult(max_score=0, feedback="Teaching exploration completed.", next_state=LessonState.TRANSITIONING)
 
         # ── Determine if this is a submission (scored) or exploration (teaching) ──
         submission_actions = {"predict_variable", "submit_answer", "submit_array",
@@ -736,6 +810,9 @@ class LessonRuntime:
         is_submission = action in submission_actions
 
         if is_submission:
+            expected_action = {"programming_state_v1": {"predict_variable"}, "mathematical_v1": {"submit_answer"}, "constraint_v1": {"submit_assignment"}}.get(engine_id)
+            if expected_action is not None and action not in expected_action:
+                return InteractionResult(feedback="Unsupported response type for this model.", next_state=LessonState.ERROR)
             # Server-authoritative evaluation — never trust client results.
             # Private context is built exclusively from trusted step definition
             # and server-owned simulation state.
@@ -765,6 +842,7 @@ class LessonRuntime:
 
             new_state = engine.transition(state, action, action_payload)
             simulation_states[step_id] = new_state
+            db_session.simulation_states = simulation_states
 
             # Return public view — no private data leaks to client
             public_view = engine.public_view(new_state)
@@ -791,32 +869,28 @@ class LessonRuntime:
         """
         private_context: Dict[str, Any] = {}
 
-        # Expected answer from step definition
-        if hasattr(step, "answer") and step.answer:
-            private_context["expected_answer"] = step.answer
-        if hasattr(step, "correct_index") and step.correct_index is not None:
-            private_context["correct_index"] = step.correct_index
-        if hasattr(step, "correct_order") and step.correct_order:
-            private_context["correct_order"] = step.correct_order
-        if hasattr(step, "expected_output") and step.expected_output:
-            private_context["expected_output"] = step.expected_output
+        data = step if isinstance(step, dict) else step.model_dump()
+        for name in ("answer", "correct_index", "correct_order", "expected_output"):
+            if data.get(name) is not None:
+                private_context["expected_answer" if name == "answer" else name] = data[name]
 
         # Simulation-derived expected values
-        engine_id = getattr(step, "simulation_engine_id", None)
+        engine_id = data.get("simulation_engine_id")
         if engine_id == "programming_state_v1":
             private_context["actual_variables"] = state.get("variables", {})
             private_context["expected_output"] = state.get("output", [])
         elif engine_id == "array_algorithm_v1":
             private_context["actual_array"] = state.get("array", [])
         elif engine_id == "mathematical_v1":
-            private_context["expected_value"] = state.get("current_value", 0)
+            private_context["expected_value"] = data.get("answer")
             private_context["tolerance"] = 0.01
         elif engine_id == "relational_table_v1":
             private_context["expected_result"] = state.get("current_result")
         elif engine_id == "constraint_v1":
             # Expected assignment must come from trusted step definition only,
             # never from the client payload.
-            expected = getattr(step, "expected_assignment", None)
+            expected = data.get("expected_assignment")
+            private_context["state"] = state
             private_context["expected_assignment"] = dict(expected) if expected else {}
 
         return private_context
@@ -1178,7 +1252,7 @@ from app.services import simulation_engines  # noqa: F401
 
 
 class ProgramMachineEngine(SimulationEngine):
-    engine_id = "programming_state_v1"
+    engine_id = "program_machine_v1"
     label = "Program State Machine"
     subject = "programming"
 
@@ -1189,7 +1263,7 @@ class ProgramMachineEngine(SimulationEngine):
         return pm_initialize(program=program, variables=variables)
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
-        return ["step_forward", "predict_variable", "submit_assignment"]
+        return self.public_view(state)["allowed_actions"]
 
     def transition(self, state: Dict[str, Any], action: str, action_payload: Dict[str, Any]) -> Dict[str, Any]:
         from app.services.program_machine import transition as pm_transition
@@ -1197,23 +1271,19 @@ class ProgramMachineEngine(SimulationEngine):
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
         from app.services.program_machine import public_view as pm_public_view
-        return pm_public_view(state)
+        frame = pm_public_view(state)
+        return {**frame, "current_line": frame["pc"], "frame": frame["step"], "completed": frame["status"] == "halted", "error": (frame.get("event") or {}).get("error"), "output": [str(v) for v in frame["output"]]}
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
-        return bool(state.get("halted", False))
+        return self.public_view(state)["completed"]
 
     def evaluate_submission(self, submission: Dict[str, Any], private_context: Dict[str, Any]) -> InteractionResult:
-        from app.services.program_machine import public_view as pm_public_view
-        expected = private_context.get("expected_output", [])
-        actual = submission.get("predicted_output", [])
-        correct = actual == expected
-        return InteractionResult(
-            correct=correct,
-            score=1.0 if correct else 0.0,
-            max_score=1.0,
-            feedback="Correct." if correct else f"Expected {expected}, got {actual}.",
-            next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
-        )
+        expected = private_context.get("expected_answer")
+        predicted = submission.get("predicted_value")
+        if expected in (None, "") or predicted is None:
+            return InteractionResult(feedback="A reviewed teaching response is required.", next_state=LessonState.FEEDBACK)
+        correct = str(expected).strip() == str(predicted).strip()
+        return InteractionResult(correct=correct, score=float(correct), feedback="Correct formative response." if correct else "Revisit the model.", next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK)
 
 
 class BFSLaboratoryEngine(SimulationEngine):

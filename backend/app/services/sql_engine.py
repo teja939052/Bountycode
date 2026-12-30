@@ -1,5 +1,6 @@
 # backend/app/services/sql_engine.py
 import sqlite3
+import math
 import time
 import re
 from collections import Counter
@@ -170,14 +171,6 @@ class SQLEngine:
             cursor.executescript(seed_inserts)
             conn.commit()
 
-            expected_cols, expected_rows, expected_error = cls._execute_query(cursor, expected_query)
-            if expected_error:
-                return SQLValidationResult(
-                    is_correct=False,
-                    error_message=f"Lesson data error: {expected_error}",
-                    execution_time_ms=(time.perf_counter() - started) * 1000,
-                )
-
             cursor.execute("PRAGMA query_only = ON")
             # SQLite engine limits are a second bound in addition to the
             # progress-handler deadline and returned-row cap.
@@ -219,10 +212,26 @@ class SQLEngine:
                         return sqlite3.SQLITE_DENY
                 return sqlite3.SQLITE_OK
 
-            deadline = time.perf_counter() + max(0.02, min(float(timeout_seconds), 1.0))
+            budget = max(0.02, min(float(timeout_seconds), 1.0))
+            deadline = time.perf_counter() + budget
             conn.set_authorizer(authorize)
             conn.set_progress_handler(lambda: 1 if time.perf_counter() > deadline else 0, 1_000)
 
+            # A mistaken or excessively expensive authored query must not
+            # bypass the isolation/budget used for learner SQL. No reference
+            # query or result is returned to the learner.
+            try:
+                if not isinstance(expected_query, str) or not re.match(r"^(SELECT|WITH)\b", expected_query.strip(), flags=re.IGNORECASE):
+                    raise sqlite3.OperationalError("Reference query must be read-only")
+                cursor.execute(expected_query)
+                expected_cols = [desc[0] for desc in cursor.description] if cursor.description else []
+                expected_rows = cursor.fetchmany(max_rows + 1)
+                if not expected_cols or len(expected_rows) > max_rows:
+                    raise sqlite3.OperationalError(f"Reference result must contain columns and at most {max_rows} rows")
+            except sqlite3.Error as exc:
+                return SQLValidationResult(is_correct=False, error_message=f"Lesson data error: {exc}",
+                                           execution_time_ms=(time.perf_counter() - started) * 1000)
+            deadline = time.perf_counter() + budget
             try:
                 cursor.execute(query)  # execute(), not executescript(): one statement only.
                 student_cols = [desc[0] for desc in cursor.description] if cursor.description else []
@@ -246,7 +255,27 @@ class SQLEngine:
                     execution_time_ms=(time.perf_counter() - started) * 1000,
                 )
 
-            student_dict = [dict(zip(student_cols, row)) for row in student_rows]
+            # SQL may return the same display name twice (e.g. c.id, o.id).
+            # Preserve every observed column in the JSON table without changing
+            # the positional row comparator or inventing new values.
+            labels = []
+            used = set()
+            for col in student_cols:
+                label, suffix = col, 2
+                while label in used:
+                    label = f"{col}_{suffix}"
+                    suffix += 1
+                labels.append(label)
+                used.add(label)
+            def display_value(value):
+                # Preserve SQL BLOBs and non-finite numeric results in a
+                # JSON-safe display form. Compare the actual row values below.
+                if isinstance(value, bytes):
+                    return "0x" + value.hex()
+                if isinstance(value, float) and not math.isfinite(value):
+                    return str(value)
+                return value
+            student_dict = [dict(zip(labels, map(display_value, row))) for row in student_rows]
             if len(student_cols) != len(expected_cols):
                 correct = False
                 message = f"Expected {len(expected_cols)} columns, but your query returned {len(student_cols)}."

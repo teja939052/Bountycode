@@ -562,7 +562,7 @@
     "lesson_id": "kinetic.java.application.07.v2",
     "planning_id": "expand.java.application.07",
     "title": "Read tokens and line boundaries with Scanner",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "coding.input_output",
     "srs_concept_tag": "coding.input_output",
     "domain": "java",
@@ -581,46 +581,47 @@
     ],
     "concept_explanation": {
       "title": "Read tokens and line boundaries with Scanner",
-      "text": "nextInt reads a token but leaves its following line separator. nextLine consumes the remaining current line. Consume that remainder intentionally before reading the next full line."
+      "text": "Consider a form with an integer age on its own line followed by a full name. Scanner.nextInt reads the integer token; it does not consume the following line separator. nextLine returns all remaining characters on the current line (possibly empty or whitespace) and consumes its separator. With input 3\\nAda Rao\\n, the cursor goes from before 3 to before the newline; the first nextLine returns empty, then the second reads Ada Rao. This is an authored cursor model, not live instrumentation. If the label belongs on the same line, preserve that remainder instead of discarding it. Check hasNextInt and hasNextLine for malformed or exhausted input. An intentionally empty label is a valid line if the problem permits it. Predict before revealing each case."
     },
     "worked_example": {
-      "title": "Predict and compare",
-      "problem": "Inspect the changed code and predict its result.",
-      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(Scanner s=new Scanner(\"7\\nhello\\n\")){s.nextInt();System.out.println(\"[\"+s.nextLine()+\"]\");}\n}\n}\n",
+      "title": "Break and repair the token/line boundary",
+      "problem": "Use exact stdin: 3 followed by a newline, then Ada Rao followed by a newline. Predict the bracketed output; compare the two read sequences. Run each in the existing Java compiler with that stdin. Brackets make an empty string visible.",
+      "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        try (Scanner sc = new Scanner(System.in)) {\n            int age = sc.nextInt();\n            System.out.println(\"[\" + sc.nextLine() + \"]\");\n        }\n    }\n}\n",
       "expected_stdout": "[]\n",
-      "explanation": "nextInt reads a token but leaves its following line separator. nextLine consumes the remaining current line. Consume that remainder intentionally before reading the next full line.",
+      "explanation": "Case A exposes the current-line remainder. Case B consumes it explicitly because the age occupies its own line. The extra nextLine must not be inserted blindly.",
       "compile_standard": "java17",
       "teaching_cases": [
         {
-          "label": "Case A",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(Scanner s=new Scanner(\"7\\nhello\\n\")){s.nextInt();System.out.println(\"[\"+s.nextLine()+\"]\");}\n}\n}\n",
+          "label": "Case A: read the remainder",
+          "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        try (Scanner sc = new Scanner(System.in)) {\n            int age = sc.nextInt();\n            System.out.println(\"[\" + sc.nextLine() + \"]\");\n        }\n    }\n}\n",
           "illustrative_output": "[]\n",
-          "reasoning": "nextInt reads a token but leaves its following line separator. nextLine consumes the remaining current line. Consume that remainder intentionally before reading the next full line. The first case prints \"[]\"."
+          "reasoning": "nextInt leaves the cursor immediately before the first newline. nextLine returns the empty remainder and consumes that newline."
         },
         {
-          "label": "Case B",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(Scanner s=new Scanner(\"7\\nhello\\n\")){s.nextInt();s.nextLine();System.out.println(s.nextLine());}\n}\n}\n",
-          "illustrative_output": "hello\n",
-          "reasoning": "nextInt reads a token but leaves its following line separator. nextLine consumes the remaining current line. Consume that remainder intentionally before reading the next full line. The changed case prints \"hello\"."
+          "label": "Case B: read the next full line",
+          "code": "import java.util.Scanner;\npublic class Main {\n    public static void main(String[] args) {\n        try (Scanner sc = new Scanner(System.in)) {\n            int age = sc.nextInt();\n            sc.nextLine(); // discard remainder of integer-only line\n            String name = sc.nextLine();\n            System.out.println(\"[\" + name + \"]\");\n        }\n    }\n}\n",
+          "illustrative_output": "[Ada Rao]\n",
+          "reasoning": "The first nextLine consumes the age-line remainder. The second reads the entire name including its space."
         }
-      ]
+      ],
+      "stdin": "3\nAda Rao\n"
     },
     "interactive_practice": [
       {
         "id": "kinetic.java.application.07.v2.practice",
-        "question": "Predict Case B's exact output.",
+        "question": "For stdin consisting of 3 on one line and Ada Rao on the next, predict Case B’s exact output.",
         "options": [
           "[]",
           "Compilation fails",
-          "hello",
-          "No output"
+          "[Ada Rao]",
+          "[Ada]"
         ],
         "correct_index": 2,
         "hints": [
-          "Token and line operations advance differently.",
-          "Trace the changed statements in order."
+          "Locate the cursor after nextInt.",
+          "Trace the two nextLine calls, including the space within the name."
         ],
-        "explanation": "nextInt reads a token but leaves its following line separator. nextLine consumes the remaining current line. Consume that remainder intentionally before reading the next full line."
+        "explanation": "The deliberate discard is for the age-only line; the second nextLine reads the full name."
       }
     ],
     "assessment": [
@@ -643,10 +644,11 @@
     ],
     "transfer_task": {
       "title": "Apply independently",
-      "problem": "Read an age followed by a full name containing spaces."
+      "problem": "Build a full Java 17 stdin program for a count on its own line followed by exactly that many labels, one per line. Print each enclosed in brackets, including a permitted empty label. Reject non-integer count, negative count or early EOF before producing a purported successful result. Run with 2\\nNorth Hall\\n\\n and 0\\n. Compare with input whose count and label are on the same line; that is outside this contract. Recap: token reads and line reads use different boundaries."
     },
     "source_provenance": {
-      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },

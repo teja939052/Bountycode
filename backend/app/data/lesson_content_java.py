@@ -3264,3 +3264,12 @@ HAND_CRAFTED_JAVA_LESSONS.update(dict([
         next_steps="Level 3 complete! You have mastered Java fundamentals, so keep building!",
     ),
 ]))
+
+
+# Reuse the existing richer Java core profile for this overlapping legacy ID.
+from app.data.lesson_content_java_core import get_java_core_lesson as _forge_core_lesson
+
+_forge_string_builder = _forge_core_lesson("String & StringBuilder")
+if _forge_string_builder is None:
+    raise ValueError("Missing authored Java StringBuilder core profile")
+HAND_CRAFTED_JAVA_LESSONS["java-l02-03"] = _forge_string_builder
