@@ -1,5 +1,5 @@
 # BountyCode — FINAL PRODUCT REQUIREMENTS & ENGINEERING CONTRACT
-**Version:** 1.2 · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
+**Version:** 1.3 · **Decision baseline:** 2026-12-29 (IST) · **Expanded model-level curriculum and engineering contract:** 2026-12-30 (IST) · **Product owners:** Bhanu Teja and Jagadeesh · **Status:** approved scope by founder direction; implementation and publication remain subject to verification. **One product, one active PRD.** This is not a claim of a production-ready deployment.
 
 ## 0. Authority, pinned vision and reference
 
@@ -7,7 +7,7 @@ Read this PRD first for every BountyCode product/engineering task. It supersedes
 
 **Immutable design reference:** [Java Foundations Notebook 01–05](final-sprint/references/java-foundations-notebook.html), original Git blob `f979bf996579f291968d8d9cf2b37ead097a6415`, recovered byte-identically from `feature/final-sprint-teja` at `f5379f8ad1cfc0542e52cd5474178c4ba04e7d2d` and identical copy on `feature/final-sprint-jayesh`. This is the pinned authoring/interaction reference, NOT a second production app. Verify hash when replacing. Do not overwrite it; intentionally changed creative reference gets a new version and explicit approval. Reference lesson UI uses light paper/ink, botanical accents, real concept-specific visualizations, synchronized code + flow + state + output and Cresnel guidance. It does not require the same layout or initial color for all subjects. Retain the original examples and physics of the interactions; no generic animation placeholders. The [Cresnel V1 lock](CRESNEL_V1_DESIGN_LOCK.md) remains a supporting artifact. No remote untrusted executable UI in content. Serve previews only with appropriate access and isolation.
 
-**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts. [Appendix G — quantitative aptitude: 338 priority-ordered model outcomes, drive evidence and formulas](#appendix-g--quantitative-aptitude-depth-drive-evidence-and-importance-ordered-authoring-plan-2026-12-30-ist) expands E3 and the original quantitative allocation; all appendices are part of this same PRD.
+**Required authoring and implementation navigation:** [Appendix D — connected module contract](#appendix-d--mandatory-per-module-linked-learning-contract-and-deterministic-intelligence-development-gate) (see Appendix D below; existing audit and deterministic rules), [Appendix E — concrete model curriculum](#appendix-e--concrete-problem-model-curriculum-and-production-authoring-specification-2026-12-30-ist), and [Appendix F — efficient implementation and tracking](#appendix-f--efficient-implementation-state-tracing-and-hard-acceptance-contract-2026-12-30-ist). Start with named problem models, not bulk skill-ID counts. [Appendix G — quantitative aptitude: 338 priority-ordered model outcomes, drive evidence and formulas](#appendix-g--quantitative-aptitude-depth-drive-evidence-and-importance-ordered-authoring-plan-2026-12-30-ist) expands E3 and the original quantitative allocation. [Appendix H — remaining 512 placement-aligned learning models, round mapping, question blueprints and test contracts](#appendix-h--placement-round-curriculum-granular-modelquestion-blueprint-and-shared-learning-intelligence-2026-12-30-ist) expands E4–E8; G + H contain 850 named coverage outcomes. All appendices are part of this same PRD.
 
 **Product promise:** BountyCode transforms an engineering student from a beginner into someone who independently understands, solves, debugs and transfers unfamiliar problems, retains knowledge and can demonstrate job-relevant placement competencies. We compete through the teaching and correction loop, not accumulated past-paper dumps, AI-generated answers, generic dashboards or hollow game progress.
 
@@ -87,6 +87,8 @@ Remaining affected domains (architecture, internet, communication, resume, proje
 
 ## 4. The learning experience — every module
 
+**Every released module must be independently teachable, assessable, diagnosable, repairable, retestable and resumable using shared canonical engine contracts (Appendix H5).** This is a per-module binding and independent evidence requirement, not permission to build duplicate engines.
+
 Use Golden Java notebook as interaction reference and authoring contract, with reusable domain recipes rather than forced same animation. Module is a versioned teaching object, not a page. Stable ID, canonical skill(s) with reviewed primary objective, prerequisite, source/provenance/license, difficulty and expected minutes, version/hash, reviewer/release state. Stable semantic anchor and validated visual parameter schema. Author example with correct expected state/output and pinned runtime; independent verification of examples, nonambiguous prediction, formative exercise, progressive hints/explanation, misconception/probe references, repair/retest references, related model/transfer and revision. Check accessibility, state reset, progress resume exact, rendering latency, no private assessment keys.
 
 Seven formative beats: **Feel** (purpose/intuition/scenario) → **Discover** (manipulate or animate principle / definition and interview takeaway) → **Predict** (commit an answer before replay; explain distractors) → **Build** (construct or interact) → **Break** (error case, constraint or wrong assumption; show grounded trace) → **Transfer** (recognize new context, one axis harder, optional hints) → **Return** (recap, formula/rule, mind map, next action). Add separate **independent assessment** after appropriate lesson/practice, no answer assistance. Not every atomic idea requires seven complex bespoke scenes. Teaching tools include comparison, examples, counterexamples, analogies, visual flow and code/state, meaningful controls. Use lab variants for arrays, sorting, graph, DBMS, OS, CN, reasoning, quant and verbal.
@@ -96,6 +98,8 @@ Seven formative beats: **Feel** (purpose/intuition/scenario) → **Discover** (m
 **Cresnel tutor:** original bird; short narration, clear language for beginners, movement anchored to semantic focus, optional show/hide and contextual doubts, progressive hint ladder and reviewed fallback; optional voice based on consent and supported provider (no required runtime LLM). Only grounded released lesson/practice context, no private keys, no grading/plan/reward authority, no fake mastery or unrestricted tool execution. Hints do not reveal all answers up front; independent assessment coaching disabled or only neutral navigation help. Standard fallback when AI unavailable. Never call external models for deterministic grading or source-of-truth evidence. Founder desire for deep intelligence is realized through measured reasoning/evidence, not LLM token consumption.
 
 ## 5. Question bank, visual solving and independent assessment
+
+**Executable item gate (Appendix H4):** exactly one designated visible sample and at least two separately verified protected hidden cases (minimum three) for each released coding/DSA/SQL/executable exercise. Add private correctness/scale/regression checks when needed. Non-executable items require reviewed answers/rubrics and genuinely unseen independent/retest/retention families, not fake code tests. No published hidden inputs or answers; docs contain formative blueprints only.
 
 One versioned canonical question store, existing source-bank ownership, reviewed metadata and hash-bound release. No copy per company or language; primary skill, secondary mappings when reviewed, prerequisites, domain, difficulty, family, provenance, license, version/hash, trust/publication, time estimate, format, reviewed constraints, input/output, examples and graded solution/test contract, visual data, hint references, misconception associations, company relevance evidence. Use source-bound visual models and truthful optimal approach under constraints. Source similarity/family dedup, independent answer reference and structural checks, ambiguity and language/dialect/precision check. Treat raw candidate, normalized, validated, independently verified, human-reviewed, trusted/published, reserved, quarantined and actually launchable as distinct, never merge counts. Never use LLM as canonical author/key/tagger/approver; draft assistance only per existing governance. Unreviewed candidates stay quarantined and are not in official questions. No leaked company question provenance, no scraped protected material if unauthorized.
 
@@ -1597,4 +1601,794 @@ The 338 named models define coverage, not new production assets yet. Reconcile e
 
 Quant question planning allocation: 1,200 formative and 1,200 private independent for 338 outcomes. Baseline target for a released model is multiple meaningful formative encounters and distinct independently eligible initial check, retest and delayed retrieval families; 338×3=1,014 nominal independent slots and 186 additional reserve/mixed slots before collision/coverage audit. 1,200 formative allows at least three nominal slots per model with 186 for contrast/mixed variants; these are budgeting assumptions, not guaranteed independent family supply, and uneven depth must be adjusted based on error evidence/complexity. Mixed question coverage shared with other objectives is allowed only with actual rubric evidence and no duplicate attempt credit. If overlap, repeated exposure, unsupported evaluator or poor quality reduces independent supply, author/verify more unique families and block mastery action until available. Do not generate a single seed template with different digits and count 100 independent families. Audit real servable supply separately; no auto-release. Build and test one representative fully working module from number calculation, changed-base percentage, age algebra, work cycle, powers/logs, probability and chart caselet before bulk linking. Verify independent grade on actual learner account and DB, diagnostic ambiguity behavior, repair, fresh retest, delayed review and planner next action, mobile state persistence, accessible formula sheet, and no public answer leakage. Use all Appendix D/F gates and actual browser/runtime/DB tests when implementing. 
 **Coverage gate:** report counts by each of the 24 groups and named model: inventory, mapped content, educational review, independent question-family supply, diagnostic/repair/retest link, released, end-to-end verified, unavailable. Expose named coverage gaps to learner. Founder gets group-level aggregate errors (reading/setup/model selection/arithmetic/unit/precision/time), valid attempt counts and time distribution with sample size and version, no raw private responses or fabricated labels. Re-evaluation of importance must be based on declared evidence, code, reviews, anonymized actual assessment outcomes, not anecdotes alone. No BountyOps, no live deploy, no DB mutation as part of specification update.
+
+# Appendix H — Placement-round curriculum, granular model/question blueprint and shared learning intelligence (2026-12-30 IST)
+
+**Normative continuation of Appendix G.** E4–E8 describe broad families; this appendix defines 512 separately named teaching/assessment outcomes across programming/CT/pseudocode + language semantics, DSA, logical reasoning, verbal and workplace communication, SQL/DBMS, CS/OOP/software/projects/technical and HR interviews. Combined with G's 338 quant outcomes, the **850 named coverage outcomes** (some deliberately cross-linked across modalities) define the granularity of the syllabus, not new skill IDs, 850 proof-of-completion modules or a requirement to learn every model sequentially. Retain 2,158 provisional teaching slots and 11,214+ question planning envelope from Appendix G, not hard ceilings; preserve existing actual 2,000 reference audit and canonical 504 taxonomy. Review and reuse existing registries, question bank, 10k visual models and labs before filling gaps. Common foundations plus four optional language tracks share an objective where valid and separately prove language-specific behavior. Course depth depends on the learner's target: foundational screening, standard technical placement, specialist coding, or additional role-specific preparation. Do not inflate quotas with superficial variants. Priorities here are evidence-informed recommendations and prerequisite judgments, not measured employer question frequencies. G quant models remain intact.
+
+## H1. Research evidence and placement-round mapping
+
+Public scope reviewed 2026-12-30. Candidate narratives are self-reported, sometimes updated after the actual drive, not authenticated official papers or representative statistics. Similar reports may recycle descriptions; deduplicate by actual event/cohort if independently known. Use high-level question families and create original problem statements and scenarios, do not copy protected assessment items, leaked/active test details, commercial UI or answer keys. Neither historical difficulty nor reported eligibility thresholds are official cutoff or promise. Do not conflate role-specific exams, year, vendors, interview phases or current employer pattern. Verify current employer/college/provider configuration before marking a mock as actual-format. Maintain source URL, publication/event date when known, role, domain, type of source, exact scope of supported claim, reviewed confidence and recheck state in the existing provenance metadata, not a parallel question bank.
+
+| Evidence | Role/round/model signals (paraphrased) |
+|---|---|
+| [TCS official 2026 hiring](https://www.tcs.com/careers/india/tcs-all-india-nqt-hiring), [TCS iON cognitive scope](https://www.tcsion.com/hub/national-qualifier-test/cognitive-ability/) | Official integrated hiring pattern for the specified cohort: foundation numerical/verbal/reasoning (75 minutes), advanced quantitative/reasoning and coding (115 minutes). Standalone cognitive product is distinct; the 2026 snapshot is not automatically the next drive pattern. |
+| [TCS Software Engineer report](https://www.geeksforgeeks.org/interview-experiences/tcs-interview-experience-for-software-engineer-role/), [TCS Digital report](https://www.geeksforgeeks.org/interview-experiences/tcs-nqt-off-campus-interview-experience-digital-full-time/) | Reported arrays/string manipulation, basic number programs, language/OOP, DB keys and project discussion; independent execution and technical explanation matter. Narrative evidence, not official distribution. |
+| [Cognizant GenC Sep 2025 Python cluster](https://www.geeksforgeeks.org/interview-experiences/cognizant-hiring-experience-for-genc-role/), [GenC Next Dec 2025 Java cluster](https://www.geeksforgeeks.org/interview-experiences/cognizant-genc-next-hiring-experience-2025-26-batch-on-campus/), [GenC Pro report](https://www.geeksforgeeks.org/interview-experiences/cognizant-interview-experience-for-genc-pro-cybersecurity-2025-on-campus-1/) | Reported communication + aptitude/cognitive, chosen language code tasks (arrays/string/frequency), SQL functions/joins, language MCQs, OOP, exceptions, threading, static/main, collections. Cluster-dependent web/cloud topics. |
+| [Infosys System Engineer Oct 2025](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-10/), [System Engineer off-campus](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-system-engineer-off-campus-1/), [trainee report](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-systems-engineer-trainee/) | Reported arithmetic/logic/puzzles/nonverbal, grammar/essay and code-reading/pseudocode; technical/OOP/projects and behavioral. Distinct from specialist route. |
+| [Infosys official HackWithInfy](https://www.infosys.com/careers/hackwithinfy.html), [SP 2025 report](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-sp-role-1/), [SP off-campus report](https://www.geeksforgeeks.org/interview-experiences/company-name-interview-experience-for-job-title-31/) | Official coding competition scope; user narratives mention window, graphs, DP, segment trees, timed coding and an additional coding/live interview. Two similar narratives are corroboration signals, not counts or guaranteed criteria. Advanced problems belong in specialist lane rather than mandatory first-year foundations. |
+| [Capgemini Exceller 2026 cohort report](https://www.geeksforgeeks.org/interview-experiences/capgemini-interview-experience-for-software-engineer-2026-on-campus/) | Candidate describes pseudocode on core IT (DB/net/cloud), arrays/strings, cognitive tasks, grammar/business communication and spoken activities; prepare formats with original tasks rather than copying games. |
+| [Accenture AASE 2026 cohort report](https://www.geeksforgeeks.org/interview-experiences/accenture-interview-experience-for-aase-advanced-associate-software-engineer-2026-batch-on-campus/), [advanced application engineering analyst report](https://www.geeksforgeeks.org/interview-experiences/accenture-interview-experience-for-advanced-application-engineering-analyst-fte/) | Reported game/cognitive tasks, behavioral, technical MCQs (OS/DB/net/cloud/DevOps) and role-specific code/SQL/web tasks plus communication. No universal company format. |
+| [Wipro Elite on-campus report](https://www.geeksforgeeks.org/interview-experiences/wipro-elite-interview-experience-on-campus/) | Reported English comprehension/grammar/word meanings, logical coding/directions/family/series/calendar, quant, writing and coding. |
+| [LTIMindtree GET report](https://www.geeksforgeeks.org/interview-experiences/ltimindtree-interview-experience-graduate-engineer-trainee-2025-recruitment/), [LTIMindtree 2025 assessment](https://www.geeksforgeeks.org/interview-experiences/lti-mindtree-on-campus-interview-experience-2025-batch/) | Reported technical/programming and communication; interview SQL join/index/data mutation/ranking, language/OOP, strings/recursion/projects. |
+| [Deloitte USI Analyst report](https://www.geeksforgeeks.org/interview-experiences/deloitte-usi-interview-experience-analyst-role/), [Business Technology Analyst report](https://www.geeksforgeeks.org/interview-experiences/deloitte-usi-interview-experience-business-technology-analyst-on-campus/), [Deloitte 2024 role report](https://www.geeksforgeeks.org/interview-experiences/deloitte-india-interview-experience-on-campus-2024/) | Programming/reasoning, DSA and SQL in certain roles, database types/OOP, project defense and behavior; another role reported technical/CS MCQs and case study without code. Role variation is significant. |
+| [HCL GET 2025 Noida report](https://www.jointaro.com/interviews/companies/hcl/experiences/graduate-engineer-trainee-get-noida-uttar-pradesh-november-1-2025-declined-offer-positive-26c80780/), [HCL GET Vijayawada Jan 2026 report](https://www.jointaro.com/interviews/companies/hcl/experiences/graduate-engineer-trainee-vijayawada-andhra-pradesh-january-5-2026-accepted-offer-positive-299038f5/) | Reported code/aptitude, Java interfaces/threads/collections/exceptions, SQL and simple code/web/project discussion. One report mentions JDBC; only optional when runtime and role support. |
+| [IBM India pooled software developer drive 2025 report](https://www.geeksforgeeks.org/campus-experiences/ibm-india-on-campus-interview-experience-2025/) | Reported coding rounds, pattern task explanation, SQL joins and database scenarios. Particular drive/eligibility, not universal IBM pattern. |
+| [AMCAT Logical Ability](https://www.myamcat.com/aspiration/featured_module/featured_module_logical.php), [AMCAT English](https://www.myamcat.com/aspiration/articles/featured_module_english.php), [AMCAT BTech sample report programming scope](https://www.myamcat.com/samplePapers/Sample_Report1_BTech.pdf) | Provider scope supports deductive/inductive/argument reasoning, syntax/vocabulary/reading and programming fundamentals/data structures/OOP/complexity; no private question counts. |
+| [MIT 6.006 algorithm curriculum](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/syllabus/), [ACM CS2023 foundations](https://csed.acm.org/computer-science-foundations/), [knowledge areas](https://csed.acm.org/knowledge-areas/) | Breadth and prerequisite models for algorithmic correctness, analysis, data structures, DB/OS/net/abstraction and engineering. Educational scope, not employer frequency. |
+
+### H2. Company role lenses and ultimate learning goals
+
+All lenses reference same eligible question/module families, not duplicate content. Source-derived topic associations are supported only at the level actually named; additional submodels are recommended prerequisites/transfer practice. Reconcile current source evidence in existing company mapping resolver. Grade foundation, independent coding, SQL, technical theory, mock/interview readiness separately; no one fake placement probability.
+
+| Lens and scope signal | Foundation and model priorities | Assessed work and outcome |
+|---|---|---|
+| TCS integrated hiring specified 2026 cohort | G numerical CORE + logic/English + selected-language I/O/condition/numeric/array/string, chosen advanced DSA tier | Separate foundation and advanced quantitative/reasoning/coding mock; compile/submit; technical OOP/DB and project drills; report scores by section, not offer prediction. |
+| Infosys System Engineer | Quant/logic/puzzles, verbal/grammar, pseudocode, OOP/CS and project fundamentals | Independent mixed screening, code-trace section, short factual interview and honest project defense. |
+| Infosys SP/DSE/HackWithInfy preparation | Strong selected-language implementation, arrays/hash/windows, trees/graphs, DP, advanced range queries where proven prerequisite | Unlabeled timed multicode set, efficient constraints and hidden scale checks, live explanation and fresh code follow-up; general competition practice not claiming exact exam. |
+| Cognizant GenC/Next/Pro role/cluster | Quant/cognitive/communication, selected Python or Java semantics, strings/arrays, SQL/functions/joins, OOP/error/collection; optional cloud/web where role evidence applies | Code+SQL execution, language MCQ with real semantics, independent assessment separate from business communication. |
+| Wipro Elite | Quant core, reasoning series/family/directions, comprehension/grammar/writing, selected-language program correctness | Mixed screening, original writing rubric, coding independent and technical/project interview check. |
+| Capgemini Exceller | Pseudocode (stack/queue/arrays, expressions), DB/network/cloud, language and original visual cognitive practice; coding foundations | Technical/pseudocode traces, code execution, cognitive section and spoken/communication study with checked rubric. |
+| Accenture ASE/AASE/AAEA | Cognitive, OS/DB/net/cloud, programming and SQL/web where supported | Role-specific optional SQL+coding+web tasks, original cognitive drills and communication; no authority on behavior/personality prediction. |
+| LTIMindtree GET | Quant/logic, programming fundamentals, OOP and SQL joins/ranking/indexes, project communication | Sectional screen then live code and SQL/technical/project explanations. |
+| Deloitte Analyst/ADMM/technology | Role-specific quant/logic/technical MCQs, selected code/DSA, DB/SQL, CS and business case communication | Technical and mixed case study, factual checks vs subjective assessed by reviewed rubric only. |
+| HCLTech GET | General aptitude, language fundamentals/collections/error handling/OOP, SQL and basic code, role-dependent web/JDBC | Independent language/SQL/code and technical interview simulation; no unsupported JDBC runtime. |
+| IBM software developer reported pooled drive | Coding/arrays/patterns, SQL joins and database scenario, clear approach explanation | Fresh executable code and SQL fixture, follow-up explanation and project/behavioral checks. |
+| Tech Mahindra, CGI, Mphasis, Hexaware, Persistent, Virtusa, NTT DATA, DXC, Coforge, Genpact | General service/engineering coverage over shared bank; no independently verified model-level company evidence in this focused review | Generic role practice only, marked unconfirmed; add fresh public employer/provider/college and candidate evidence before specific company claims. |
+
+UI shows verified format-specific date/cohort and source confidence, probable preparation gaps by actual learner evidence, recommended high-transfer models, eligible practice and independent mock availability. If no authorized source, no exact labels or fabricated “top questions.” Real candidate feedback from post-mock/voluntary anonymized post-drive category survey may improve priorities without collecting actual protected exam text. Promote recurring families only with deduplicated evidence, sample size and period.
+
+### H3. Concrete non-quant model ledger
+
+C (Core/P0) foundational or high placement transfer; A (Applied/P1) standard/intermediate/role-specific or mixed application; E (Extension/P2) specialist (optional unless learner's declared role requires it). Each row is distinct **teachable outcome plus original question/task blueprint**, not a validated bank item. Detailed original statements, checked reference solution, tests, variants, review, provenance and release gates still required. Reuse existing items after checking actual semantics and family role; don't create new questions if valid equivalent already exists. Each row must link to concept, prerequisite, actual scene, formative examples, diagnostic hypotheses/probe, repair, fresh independent initial/retest/delayed check before release. All user-facing names concrete; internal IDs resolved through existing registry. No external AI required.
+
+| Curriculum domain | Core | Applied | Extension | Total |
+|---|---:|---:|---:|---:|
+| Coding fundamentals and computational thinking | 103 | 23 | 0 | 126 |
+| Data structures and algorithms | 38 | 84 | 15 | 137 |
+| Logical reasoning and cognitive ability | 23 | 44 | 0 | 67 |
+| Verbal ability and communication | 26 | 37 | 0 | 63 |
+| SQL and database management | 21 | 27 | 0 | 48 |
+| CS core, OOP, software and project rounds | 29 | 42 | 0 | 71 |
+| **Non-quant total** | **240** | **257** | **15** | **512** |
+| Quant aptitude Appendix G | 126 | 193 | 19 | 338 |
+| **Combined coverage outcomes** | **366** | **450** | **34** | **850** |
+
+### H3.1 Coding fundamentals and computational thinking
+
+#### Program translation, input/output, data and expressions (20 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Problem contract | From a parcel-cost statement, write input, output, limits and three boundary examples before coding. |
+| C | Algorithm decomposition | Split a score report into parsing, validating, calculating and displaying; identify pure helper. |
+| C | Pseudocode assignment | Trace two assignments and a swap; distinguish mutation from equality. |
+| C | Program entry | Implement a minimal selected-language program reading and returning the stated result without prompts. |
+| C | Standard input tokens | Read three space-separated values across arbitrary line breaks; preserve specified type. |
+| C | Line input and whitespace | Read a full label containing spaces then count permitted characters. |
+| C | Multiple test cases | Read T independent records and reset local state on each iteration. |
+| C | Exact output | Print one result per record; compare whitespace and precision against contract. |
+| C | Integer and floating types | Choose a type to safely calculate a large quantity product and decimal average. |
+| C | Integer division | Compute quotient and remainder, including stated negative semantics for selected language. |
+| C | Casting before calculation | Compute a decimal average without truncation or overflow before conversion. |
+| C | Arithmetic precedence | Predict evaluation of a grouped expression and fix incorrect grouping. |
+| C | Relational operators | Classify given value against inclusive bounds, test exact endpoints. |
+| C | Boolean short circuit | Protect a division or index by correct check order. |
+| C | Logical conditions | Implement eligibility with AND/OR/NOT and reject a counterexample to wrong grouping. |
+| C | Bitwise basics | Extract/check/toggle a flag in a documented nonnegative fixed-width mask. |
+| C | Increment and update | Trace pre/post-increment only where defined; replace unsequenced side effects with explicit operations. |
+| C | Variables and scope | Trace block/function local state and prevent accidental shadowing. |
+| C | Constants and numeric limits | Replace magic limits and detect overflow in sum/product with declared constraints. |
+| C | Precision and rounding | Format rounded decimal output to defined precision; test tie convention. |
+
+#### Control flow, loops and number programs (26 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Single conditional | Apply one threshold inclusive at boundary. |
+| C | If/else | Classify sign or parity including zero. |
+| C | Else-if ordering | Implement tiered fee with nonoverlapping ranges. |
+| C | Nested decisions | Validate two related conditions and reason which path executes. |
+| C | Switch or equivalent branching | Dispatch allowed command and handle invalid default. |
+| C | For loop | Sum a finite sequence with correct starting and ending indexes. |
+| C | While loop | Process digits until exhausted, handle zero explicitly. |
+| C | Do-while or equivalent | Model a menu requiring one first iteration; terminate safely. |
+| C | Break and continue | Find first match while skipping invalid entries; verify termination. |
+| C | Counter and accumulator | Count qualifying values versus sum of qualifying values. |
+| C | Sentinel processing | Stop at specified end marker; don't count marker. |
+| C | Nested loops and rectangular grids | Generate coordinates for all cells of a rectangular board. |
+| C | Nested pair loops | Enumerate each unordered pair once; include last-index pairs. |
+| C | Patterns and row lengths | Print a triangular shape with exact row/whitespace rules. |
+| C | Digit sum and product | Implement nonnegative numeric digit operation including zero. |
+| C | Reverse digits | Reverse integer digits under stated leading-zero/overflow policy. |
+| C | Palindrome number | Compare decimal representation under explicit sign policy. |
+| C | Prime check | Test divisors only through safe bound, cases 0,1,2 and square. |
+| C | Prime range and sieve intro | Find primes in bounded interval, distinguish sieve and individual check. |
+| C | GCD and LCM | Use Euclidean algorithm; handle zero and overflow in LCM product. |
+| C | Factorial bounds | Compute factorial with defined output bounds and 0!. |
+| C | Fibonacci iteration | Return term or prefix with declared indexing, safe limits. |
+| C | Armstrong-like digit powers | Compare digit-power sum with original under explicit exponent convention. |
+| A | Perfect number/divisor totals | Sum proper divisors without duplicate square-root factor. |
+| A | Base conversion | Convert allowed base using division/remainders or positional evaluation. |
+| A | Frequency of digits | Count decimal digit occurrences including zero. |
+
+#### Arrays, strings, functions, debugging (33 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Array indexing | Read and update specified index safely; zero/last element. |
+| C | Traverse array | Compute sum and count without modifying input. |
+| C | Minimum and maximum | Track extrema in signed nonempty array. |
+| C | Second distinct maximum | Return distinct runner-up or defined absent result. |
+| C | Reverse array | Swap symmetrical positions in-place, including odd center. |
+| C | Search first/last match | Find requested index, absent and duplicate cases. |
+| C | Insert and remove | Shift elements with declared capacity and resulting length. |
+| C | Duplicate detection | Detect repetition without counting same index twice. |
+| C | Merge two lists | Combine under stated sortedness or order requirement. |
+| C | Matrix row/column | Compute separate row/column totals on nonsquare matrix. |
+| C | Matrix diagonal and transpose | Use shape constraints, verify rectangular transpose. |
+| A | Matrix rotation | Apply coordinate transformation and correct resulting dimensions. |
+| C | String length and indexing | Calculate length according to declared character representation. |
+| C | Character count | Count letters/digits/spaces according to specification. |
+| C | String reverse and palindrome | Normalize only explicitly allowed characters before check. |
+| C | Character frequency | Produce counts in explicit output order; preserve distinctions if case sensitive. |
+| C | Anagram comparison | Check exact multiset after stated normalization, not set equality. |
+| C | Substring versus subsequence | Detect contiguous or ordered occurrence under separate contract. |
+| C | Word/token parsing | Count and transform tokens with defined delimiter handling. |
+| C | String concatenation and builders | Assemble many fragments without repeated quadratic copying where relevant. |
+| C | Function parameters and returns | Write reusable helper; distinguish printing from returning. |
+| C | Value vs reference/alias | Predict which caller state mutates and repair unintended modification. |
+| C | Pure helper and unit test | Separate transformation from I/O, test deterministic repeated calls. |
+| C | Recursion base and progress | Implement bounded recursive digit sum with terminating smaller argument. |
+| C | Recursive call stack | Predict return values and stack depth, compare iterative version. |
+| C | Compile-time error | Repair invalid syntax using actual compiler line/diagnostic. |
+| C | Runtime error | Repair index/zero division/null error with correct guard; preserve other behavior. |
+| C | Wrong answer diagnosis | Use first differing visible input/output to identify invariant violation. |
+| C | Time limit diagnosis | Replace repeated nested scan with indexed lookup when justified. |
+| C | Space and resource use | Avoid unnecessary copy in loop, distinguish auxiliary memory. |
+| C | Complexity and constraints | Estimate loop count for dependent bounds; select appropriate implementation. |
+| A | Property and edge tests | Write tests for empty/single/duplicates/extremes and invariant; no undefined input. |
+| A | Refactoring and readability | Split a working program into functions without changing behavior. |
+
+#### C language-specific models (9 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | C scanf and printf | Read typed numbers and strings with safe declared width, check return count. |
+| C | C pointers and addresses | Explain address, dereference, null; update via valid pointer only. |
+| C | C array decay and length | Pass explicit size to function, explain sizeof distinction. |
+| C | C strings and NUL | Copy/compare safe terminated strings within buffer capacity. |
+| C | C structs | Model records, access fields and pass value/pointer. |
+| A | C allocation and lifetime | Allocate bounded array safely, free once; do not predict undefined behavior. |
+| A | C pointer arithmetic | Access within object bounds, never dereference one-past end. |
+| A | C signed overflow and UB | Identify undefined code and fix; no deterministic-output quiz for UB. |
+| A | C files and return status | Read bounded permitted fixture, handle open/read failure. |
+
+#### C++ language-specific models (10 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | C++ streams and getline | Consume pending newline safely when mixing formatted and line input. |
+| C | std::string and vector | Use size, push_back, element access without invalid indices. |
+| C | C++ reference and const reference | Compare copy and alias; avoid mutating const inputs. |
+| C | STL sort and comparator | Sort records by two keys using strict weak ordering. |
+| C | STL map/set and unordered forms | Select ordered vs hash collection; do not assume unspecified iteration order. |
+| C | Stack queue priority_queue | Use top/front/pop correctly and test empty state. |
+| A | Iterator validity | Identify invalid iterator after vector reallocation/erase and repair. |
+| A | RAII and ownership | Explain scope cleanup and smart pointers with safe lifetime example. |
+| A | Templates and lambdas | Write generic bounded helper and correct comparator capture. |
+| A | Virtual dispatch and destructor | Explain base pointer dispatch and ownership cleanup. |
+
+#### Java language-specific models (16 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Java boilerplate and main | Explain class, public/static/void/main and execute actual program. |
+| C | Scanner token and line | Handle nextInt/nextLine trap with intentional example and fresh input. |
+| C | Java primitives and casting | Distinguish int/long/double and cast before multiplication or divide. |
+| C | Java String equals vs reference | Compare content correctly; show distinct equal objects. |
+| C | String immutability and StringBuilder | Trace immutable concatenation, use builder for loop. |
+| C | Arrays and ArrayList | Use length vs size, get/add/remove without boundary mistakes. |
+| C | HashMap and HashSet | Count keys, handle duplicate/absence and output ordering explicitly. |
+| C | Java ArrayDeque and priority queue | Model queue/stack and min vs max comparator. |
+| C | Java constructor and static state | Differentiate per-instance fields and class-wide field. |
+| C | Java overload vs override | Predict resolution and dynamic dispatch with valid signatures. |
+| C | Java interface vs abstract class | Choose an abstraction and implement two substitutable objects. |
+| C | Java exceptions | Handle specific checked/unchecked failure under contract, avoid catch-all misuse. |
+| A | Java generics and boxing | Use typed collections and compare boxed values safely. |
+| A | Java threads and synchronization | Explain race on shared counter, test supported deterministic scenario. |
+| A | Java final and access controls | Distinguish immutable reference, overridable methods and visibility. |
+| A | Java buffered input | Read judge-scale inputs using supported runtime and compare correctness. |
+
+#### Python language-specific models (12 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Python parsing and indentation | Parse tokens safely, repair wrong indentation and branch. |
+| C | Python range/slice | Select exact inclusive/exclusive indices, negative indexing when permitted. |
+| C | Python floor division and modulo | Contrast negative division semantics with truncation language. |
+| C | Python list/dict/set/tuple | Select collection by ordering, mutability, membership and duplicate handling. |
+| C | Python aliases and repeated rows | Fix shared nested lists and shallow copy mutation. |
+| C | Python string methods | Parse/transform without mutating immutable string. |
+| C | Python functions and return | Differentiate return and print and implicit None. |
+| A | Python mutable default arguments | Show repeated calls and fix state leakage. |
+| A | Python sort key and stability | Sort records with stable key and deterministic tie convention. |
+| A | Python comprehension and iterators | Transform a sequence without needless materializing if stream use. |
+| A | Python class and methods | Explain self and instance/class attributes. |
+| A | Python exception/resources | Use specific exception and context manager if permitted. |
+
+### H3.2 Data structures and algorithms
+
+#### Arrays and matrices, hashing, search, sorting (38 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Running sum and extrema | Return a prefix/running summary under defined output. |
+| C | Move zeros stably | Move designated values to end preserving order. |
+| C | Rotate array by k | Normalize k and handle empty case under policy. |
+| C | Missing value in known distinct range | Recover absent value without unsafe sum overflow. |
+| C | Duplicate and distinct counts | Find duplicates under explicit repeated-value rules. |
+| C | Frequency map | Return counts and deterministic tie ordering. |
+| C | Two-value target pair | Find valid distinct indices, duplicates and absent case. |
+| A | Three-value target | Return unique triples with sorting/dedup under constraints. |
+| A | Four-value target | Return unique quadruples without integer overflow. |
+| C | Prefix sum queries | Answer inclusive ranges and first-index queries. |
+| A | Product except self | Use prefix/suffix with zero counts, no division if forbidden. |
+| A | Difference array updates | Apply inclusive updates and reconstruct, last index boundary. |
+| A | Subarray sum equals target | Use prefix frequency including zero, signed inputs. |
+| A | Longest consecutive values | Find sequence using set and handle duplicates. |
+| A | Equilibrium index | Compare left/right totals, multiple solutions policy. |
+| A | Maximum subarray | Best nonempty sum including all-negative case. |
+| A | Maximum product subarray | Track min/max ending product under signed inputs. |
+| A | Circular max subarray | Compare wrapped vs regular, avoid empty complement. |
+| C | Sorted two pointers | Find pair on sorted data; justify movement. |
+| C | Sorted unique compaction | Return logical length and modified prefix correctly. |
+| A | Container area | Use limiting height and pointer invariant, compare brute. |
+| A | Partition by predicate | Group values with specified stability requirement. |
+| C | Matrix search basic | Find target under explicitly sorted row/whole matrix conditions. |
+| A | Spiral traversal | Return every cell once on narrow/rectangular grids. |
+| A | Matrix rotate in place | Rotate square matrix and test orientation. |
+| A | 2D prefix rectangles | Answer rectangle sum queries with boundaries. |
+| C | Binary search membership | Return found/absent, empty and singleton. |
+| C | First and last occurrence | Find boundary with duplicate values. |
+| C | Lower/upper bound | Return insertion index and distinguish strictness. |
+| A | Rotated sorted search | Handle declared duplicate policy, sorted half invariant. |
+| A | Peak finding | Return any qualifying index under stated boundary rule. |
+| A | Binary search on answer | Find smallest feasible capacity for bounded partition constraint. |
+| C | Insertion sort | Maintain sorted prefix and preserve equal-key order. |
+| C | Selection/bubble sort | Compare passes and cost, validate state. |
+| A | Merge sort | Merge ordered halves, stable equal keys. |
+| A | Quick sort partition | Choose pivot and compare worst-case scenarios, duplicates. |
+| A | Counting sort | Use only bounded value range, offset signed keys. |
+| A | Radix sorting extension | Use stable digit pass under explicit key model. |
+
+#### Strings, windows and intervals (19 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Fixed-size window sum | Update incoming/outgoing values, cover last window. |
+| C | Fixed-window frequency | Count matching multiset windows without recalculating. |
+| A | Longest distinct substring | Track last positions or counts, no stale duplicate. |
+| A | At-most-k distinct substring | Maintain count invariant and shrink condition. |
+| A | Minimum covering window | Use required counts, not only set membership. |
+| A | Shortest nonnegative threshold window | Only use monotonic reasoning with valid nonnegative input. |
+| A | Signed shortest/sum windows | Explain negative-value counterexample; choose appropriate algorithm. |
+| C | Anagram groups | Canonical frequency/key and output order. |
+| A | Longest common prefix | Compare shortest boundary and empty list contract. |
+| A | String compression | Produce run-length groups, multi-digit counts. |
+| A | Palindrome expand center | Handle odd/even centers and tie rule. |
+| A | Pattern matching with overlaps | Return all matching positions, naive compared to optimized. |
+| E | KMP prefix function | Fallback with prefix lengths; verify overlapping matches. |
+| E | Rolling hash search | Validate candidate matches, avoid collision claim. |
+| C | Merge intervals | Sort by start and join under explicit endpoint convention. |
+| A | Insert interval | Update sorted nonoverlapping list preserving unaffected intervals. |
+| A | Interval intersection | Two sorted lists with open/closed boundaries. |
+| A | Minimum meeting resources | Sweep events with defined ties. |
+| A | Activity selection | Choose compatible tasks with exchange reasoning. |
+
+#### Linked lists, stacks, queues and heaps (22 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Linked list traversal and insert | Preserve links and update head/tail under contract. |
+| C | Delete node | Handle head, tail and absent elements. |
+| C | Reverse linked list | Save next pointer before rewire; test singleton. |
+| C | Middle and kth from end | Use two pointers with explicit even/k policy. |
+| A | Cycle detection and entry | Use identity, prove meeting, handle self-loop. |
+| A | Merge sorted linked lists | Preserve node identity and sorted sequence. |
+| A | Intersection by identity | Do not conflate equal values with shared node. |
+| A | Reorder or partition list | Keep specified stability and avoid accidental cycle. |
+| C | Balanced delimiter stack | Match nested pairs and reject premature closure. |
+| C | Postfix evaluation | Use correct operand order, valid token contract. |
+| A | Infix precedence and conversion | Use specified associativity and parentheses. |
+| A | Minimum stack | Support duplicate minima after pop. |
+| A | Next greater/smaller | Monotonic stack, strict/non-strict comparison declared. |
+| A | Stock span/daily wait | Store indices and handle equal values. |
+| A | Largest histogram rectangle | Compute correct width and flush stack. |
+| C | Queue FIFO and circular buffer | Wrap indices, distinguish full/empty. |
+| A | Queue using stacks | Preserve amortized ordering, empty cases. |
+| A | Sliding maximum deque | Expire by index and maintain decreasing values. |
+| C | Heap top-k and kth selection | Maintain bounded heap and valid k. |
+| A | Merge k sorted streams | Heap entries tagged with source, empty streams. |
+| A | Running median | Rebalance heaps, handle even count safely. |
+| A | Task priority scheduling | Process priorities/ties with stable declared behavior. |
+
+#### Trees and graphs (28 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Binary tree traversals | Pre/in/post-order, null and skewed shapes. |
+| C | Level order | Queue by depth and empty root. |
+| C | Tree height and depth | Use declared edge/node convention. |
+| A | Diameter | Combine two subtree heights and track global max. |
+| A | Balanced tree check | Compute height and balance once per node. |
+| C | BST search and insert | Respect left/right range and duplicate policy. |
+| A | BST validation | Use full ancestor bounds, not only children. |
+| A | BST kth order and successor | Use inorder and correct k. |
+| A | BST deletion | Handle leaf/one/two children with invariant. |
+| A | Lowest common ancestor | Respect node identity/existence contract. |
+| A | Root-leaf and arbitrary path sums | Distinguish different path definitions. |
+| A | Serialize and deserialize | Preserve null markers and roundtrip structure. |
+| E | Trie prefix and end marker | Distinguish whole word and prefix; delete safely. |
+| C | Graph representations | Build adjacency list from declared direction/weights. |
+| C | BFS and DFS traversal | Visit components, mark consistently, allow valid order. |
+| C | Connected components | Include isolated vertices and disjoint components. |
+| C | Grid flood fill and islands | Use 4/8-neighbor contract, rectangular rows. |
+| A | Unweighted shortest path | Use BFS and reconstruct path when needed. |
+| A | Multi-source BFS | Initialize all sources and track unreachable cells. |
+| A | Cycle directed vs undirected | Use recursion state or parent rules appropriate to graph. |
+| A | Topological order | Kahn/DFS, verify any order satisfies every edge. |
+| A | Bipartite coloring | Check all components and odd cycle. |
+| A | Disjoint set union | Find representative with compression and safe repeated union. |
+| A | Dijkstra | Nonnegative weights; skip stale entries and define unreachable. |
+| E | Bellman-Ford | Relax and detect reachable negative cycle, avoid infinity overflow. |
+| E | Floyd-Warshall | Compute all-pairs under allowed bounds and cycle policy. |
+| E | Minimum spanning tree | Kruskal/Prim, forest on disconnected graph when required. |
+| E | SCC, bridges and articulation | Select actual connectivity model, test multiedges if allowed. |
+
+#### Recursion, greedy, dynamic programming, advanced and mixed (30 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Subsets | Generate unique allowed subsets including empty. |
+| A | Permutations | Backtrack and handle repeated values via choice rules. |
+| A | Combinations with constraints | Prune only if no valid completion. |
+| A | Combination sum | Clarify reuse/positive conditions and output uniqueness. |
+| A | Grid backtracking | Maintain visited/undo, bounded board. |
+| E | N-queens / constrained assignment | Maintain row/column/diagonal conditions and verify solutions. |
+| A | Greedy interval/resource selection | Prove exchange or show counterexample. |
+| A | Fractional vs zero-one choice | Recognize divisible versus indivisible resources. |
+| C | DP memo vs tabulation | Define state and base, compare recursion count. |
+| A | Climb steps | Count under permitted increments and bounds. |
+| A | Nonadjacent optimal sum | Include negative/empty selection convention. |
+| A | Coin minimum | Handle unreachable sum and allowed reuse. |
+| A | Coin combinations | Distinguish permutations by loop order. |
+| A | 0/1 knapsack | Do not reuse item; capacity and value bounds. |
+| A | Subset sum and equal partition | Verify allowed nonnegative state range. |
+| A | Longest increasing subsequence | Strict vs nondecreasing, optional reconstruction. |
+| A | Grid unique paths/blocked cells | Correct start/end obstacles and overflow policy. |
+| A | Minimum cost path | Use movement and cost conditions to define recurrence. |
+| A | LCS vs common substring | Separate state meanings and output contract. |
+| A | Edit distance | Define insertion/deletion/substitution costs. |
+| A | Palindrome DP | Use interval length dependencies. |
+| E | Interval DP / matrix chain | Define split and base; cost overflow. |
+| E | Tree/DAG DP | Process children/dependencies safely. |
+| E | Bitmask state DP | Bound exponential state by constraints. |
+| E | Fenwick tree | Point update/prefix range sum indexed correctly. |
+| E | Segment tree | Point/range queries with identity and updates. |
+| E | Lazy propagation | Push pending updates only as required and test overlapping ranges. |
+| E | Binary lifting / advanced queries | Precompute ancestor table and validate depth limits. |
+| A | Mixed OA model selection | Unlabeled problem requiring evidence-based algorithm choice and constraints. |
+| A | Live coding explanation | State invariant, code, test boundary and compare alternative complexity without solution reveal. |
+
+### H3.3 Logical reasoning and cognitive ability
+
+#### Patterns, coding, analogy and attention (17 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Arithmetic number series | Find next term using justified constant difference; distractor changes one sign. |
+| C | Multiplicative series | Complete sequence with consistent ratio under sufficient clues. |
+| C | Alternating number series | Separate odd/even tracks and check both. |
+| A | Difference of differences | Infer second-level pattern with enough terms. |
+| A | Powers and mixed series | Select square/cube or composite rule uniquely among options. |
+| C | Missing or wrong term | Identify one term violating explicit narrow rule. |
+| C | Alphabet positions | Map letter to index and back including wrap. |
+| C | Alphabet skip and reversal | Trace increasing/decreasing step, avoid off-by-one. |
+| A | Alphanumeric interleaving | Track simultaneous letter and numeric rules. |
+| C | Semantic analogy | Choose matching relationship, not superficial association. |
+| C | Numeric analogy | Apply relation consistently to new pair. |
+| C | Odd one out | Use uniquely stated classification attribute; reject ambiguity. |
+| C | Symbol substitution | Decode mapping from sufficient examples. |
+| A | Shift/reversal coding | Invert defined transformation and verify both directions. |
+| A | Word-code matching | Derive mapping from overlapping evidence and detect nonunique code. |
+| C | Record matching | Find discrepancy in grouped reference codes, preserve position. |
+| A | Input/output transformation | Predict stage of constrained reordering and verify transformation. |
+
+#### Directions, relationships, ordering and arrangements (18 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Direction after turns | Use facing-relative left/right from starting direction. |
+| C | Displacement versus total distance | Plot route and shortest straight-line distance. |
+| A | Grid movement and constrained paths | Determine feasible route respecting blockages. |
+| C | Family relation direct | Trace stated parent/sibling relation without invented gender. |
+| A | Multigeneration family relation | Resolve relation across branches with unknown flag. |
+| C | Rank from two ends | Compute total or position without double counting. |
+| A | Ordering with ties and gaps | Determine forced relative order or possible range. |
+| C | Linear seating facing same way | Place candidates from adjacency and offset evidence. |
+| A | Linear seating opposite facing | Resolve left/right from person's viewpoint. |
+| A | Two rows facing | Match seats across rows with declared direction. |
+| A | Circular seating inward | Use rotational equivalence and adjacency. |
+| A | Circular seating outward | Reverse orientation where appropriate. |
+| A | Floor and stack arrangement | Place items ordered by floors with distance constraints. |
+| A | Multi-attribute grid | Resolve color/role/person assignments with one-to-one constraints. |
+| A | Days and schedule puzzle | Allocate shifts honoring precedences and capacity. |
+| A | Group selection rules | Choose team meeting minimum/maximum and exclusions. |
+| A | Conditional allocation | Test if-then implications over candidate selections. |
+| A | Combined arrangement transfer | Solve independently authored mixed puzzle; verify query uniqueness even if full solution not unique. |
+
+#### Deduction, arguments, sufficiency, decisions (16 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | All/some/no syllogism | Draw set countermodel; no unsupported existence assumptions. |
+| A | Multiple categorical premises | Combine relations and select must-follow versus possible. |
+| C | AND OR NOT statements | Evaluate truth under provided facts. |
+| C | If/only if | Distinguish necessary and sufficient conditions. |
+| A | Contrapositive and converse | Find logically equivalent statement; counterexample to converse. |
+| A | Quantifier negation | Negate all/some/none without shifting scope incorrectly. |
+| C | Statement and conclusion | Choose supported inference, not outside knowledge. |
+| A | Statement and assumption | Identify premise needed for argument. |
+| A | Strengthen and weaken | Choose evidence affecting inference, not restatement. |
+| A | Cause and effect | Distinguish causal claim from association and alternative explanation. |
+| A | Course of action | Evaluate explicit rule/objective, not subjective preference pretending unique key. |
+| A | Assertion and reason | Separate truth of statements and whether reason explains assertion. |
+| A | Data sufficiency individual statements | Test statement A/B separately, construct countermodels. |
+| A | Data sufficiency combined | Decide whether together determine requested answer. |
+| A | Eligibility and exception rules | Apply ordered predicates and exceptions. |
+| A | Truth/falsehood constraints | Check consistency using exhaustive tiny assignment, avoid ambiguous language. |
+
+#### Visual/spatial and time reasoning (16 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Shape rotation sequence | Track rotation angle without confusing reflection. |
+| C | Shape count/position sequence | Identify independent attribute change. |
+| A | Mirror and water reflection | Reflect on specified axis with labeled orientation. |
+| A | Figure matrix rule | Validate row/column operations and unique target. |
+| A | Overlay/intersection/XOR figure | Count or combine shape layers under explicit rule. |
+| A | Paper folding and hole punching | Reflect hole coordinates across folds in reverse order. |
+| A | Paper cutting | Compute kept shape after unfolding with stated cuts. |
+| A | Cube net and opposite faces | Fold virtual net, reject incompatible edges. |
+| A | Dice rotations | Match face adjacency and orientation, don't assume standard numbering. |
+| A | Painted cubes | Count interior/edge/corner cells under explicit dimensions. |
+| A | Spatial orientation and paths | Rotate labeled solid or traverse grid with accessible text alternate. |
+| C | Calendar day offset | Use modular seven day steps from stated date. |
+| A | Leap year and calendar repetitions | Apply stated Gregorian rules and boundary dates. |
+| A | Clock hand angle | Compute both moving hands and smaller angle. |
+| A | Clock rates | Compare gain/loss and elapsed time with stated assumptions. |
+| A | Timed mixed cognitive set | Choose among distinct pattern/logic tasks under declared rules; no copied vendor game. |
+
+### H3.4 Verbal ability and communication
+
+#### Grammar, usage and sentence correction (30 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Subject and predicate | Identify main subject despite modifying phrase. |
+| C | Sentence fragment and run-on | Choose complete correction preserving meaning. |
+| C | Subject-verb agreement simple | Match singular/plural head to verb. |
+| C | Agreement with intervening clause | Ignore distractor noun near verb. |
+| A | Agreement coordinated/either-neither | Apply explicit conventional grammar with dialect cases handled. |
+| C | Simple tense | Choose past/present/future based on stated timeline. |
+| C | Progressive vs simple | Distinguish ongoing and habitual action. |
+| A | Perfect aspect and sequencing | Choose prior event relation from new narrative. |
+| A | Tense consistency | Repair timeline shift preserving meaning. |
+| C | Articles a/an/the | Use sound and specificity under context. |
+| C | Countable and mass nouns | Choose much/many/fewer/less where appropriate. |
+| A | Determiners and quantifiers | Distinguish each/every/some/any and scope. |
+| C | Prepositions time/place | Choose context-appropriate relation. |
+| A | Dependent prepositions and collocations | Choose natural phrase in new context. |
+| C | Pronoun case and agreement | Select subject/object form and antecedent. |
+| A | Ambiguous pronoun reference | Rewrite to clarify referent. |
+| A | Relative clauses | Select relative pronoun/commas under meaning. |
+| C | Adjective vs adverb | Modify correct word and preserve meaning. |
+| A | Misplaced/dangling modifiers | Repair unintended subject/referral. |
+| A | Parallelism | Align coordinated items by grammatical function. |
+| A | Comparison and degree | Compare like entities, remove double comparison. |
+| C | Conjunctions and transitions | Choose cause, contrast, sequence or addition. |
+| A | Conditional sentences | Match real, hypothetical or past counterfactual. |
+| A | Modals and obligation | Distinguish permission, possibility and required action. |
+| A | Active/passive voice | Transform preserving agent and object meaning. |
+| A | Reported speech | Change reference according to stated time/position, not blindly. |
+| C | Punctuation and sentence boundaries | Fix comma splice or ambiguity. |
+| C | Word form and inflection | Choose noun/verb/adjective form from syntax. |
+| C | Error detection/no error | Correct uniquely flawed sentence; include no-error cases. |
+| A | Sentence improvement and concision | Choose clearer correct wording retaining all material facts. |
+
+#### Vocabulary, discourse and reading (23 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Synonyms in context | Select matching sense in original sentence. |
+| C | Antonyms in context | Choose opposite sense specific to meaning. |
+| C | Common confusing words | Select affect/effect-type usage in new context, avoid ambiguous dialect. |
+| A | Roots and word formation | Infer meaning/role from prefix/suffix plus text. |
+| A | Idioms and phrasal verbs | Match meaning and register without literal misread. |
+| A | Collocations | Select natural phrase based on context. |
+| C | Single blank completion | Use grammar and semantic clues together. |
+| A | Multiple blanks and cloze | Maintain local and global coherence. |
+| C | Sentence arrangement | Order original sentences by logical links and antecedents. |
+| A | Paragraph insertion | Locate sentence position from discourse cues. |
+| A | Odd sentence and topic consistency | Choose sentence outside central theme with reviewed unique key. |
+| C | Reading direct detail | Locate explicitly stated fact in unseen passage. |
+| C | Paraphrase recognition | Match meaning despite different surface wording. |
+| C | Main idea and title | Choose whole-passage scope rather than vivid detail. |
+| A | Summary and synthesis | Separate central claim from example or extra claim. |
+| C | Reading inference | Choose warranted unstated conclusion, evidence-backed. |
+| A | Author purpose and tone | Infer textual function without guessing psychology. |
+| A | Vocabulary from passage | Infer word sense using context. |
+| A | Paragraph function | Identify example, contrast, claim, explanation in whole argument. |
+| A | Critical verbal reasoning | Differentiate claim, support, assumption and counterevidence. |
+| A | Two passages comparisons | Compare stated viewpoints without mixing evidence. |
+| A | Chart plus passage | Select supported interpretation across two sources. |
+| A | Timed reading and editing | Unseen passage and grammar items with accuracy-first pacing. |
+
+#### Workplace communication and interview English (10 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Professional email purpose | Write original concise request with subject, context and action; rubric. |
+| C | Status update and escalation | State issue, impact, evidence and next step. |
+| A | Business communication editing | Select polite, precise wording for stated audience. |
+| A | Written response / short essay | Structured claim and evidence; reviewed rubric not automatic authoritative score. |
+| A | Listening comprehension | Answer factual question from original accessible audio/transcript according to construct. |
+| A | Reading aloud and pronunciation | Practice original text with feedback only unless validated scorer; no accent discrimination. |
+| A | Spoken explanation and clarification | Explain a familiar procedure and ask for missing constraint; rubric. |
+| A | Conversation comprehension | Identify requested action and follow-up in original dialogue. |
+| A | Self introduction | Explain truthful skills/project/goal succinctly. |
+| A | Technical explanation | Explain chosen algorithm or bug to nonexpert then technical listener. |
+
+### H3.5 SQL and database management
+
+#### SQL query construction and outputs (32 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Select and aliases | Return specified projections with explicit column names. |
+| C | Where and logical filtering | Filter by range and combined conditions; exact endpoints. |
+| C | Distinct versus duplicates | Return distinct values only if asked. |
+| C | Order by and tie-break | Produce stable required order; no assumed physical order. |
+| C | Limit/top and offset | Select bounded results with explicit order and dialect. |
+| C | NULL versus empty | Use IS NULL and three-valued logic, not equality. |
+| C | LIKE and pattern filtering | Match declared case/dialect and escaping. |
+| C | Arithmetic and string expressions | Compute column with explicit null and precision rules. |
+| C | Count rows versus count column | Use fixture containing null/duplicates. |
+| C | Sum average min max | Calculate aggregate including explicit empty set policy. |
+| C | Group by | Return one row per key; weighted aggregation correct. |
+| C | HAVING vs WHERE | Distinguish row filter and group filter. |
+| C | Conditional aggregate | Count or sum by predicate with empty/null semantics. |
+| C | Inner join | Return matching records across schema, duplicates expected. |
+| C | Left join | Preserve unmatched left rows and null right fields. |
+| A | Right/full outer joins | Use supported dialect; test unmatched on both sides. |
+| C | Join multiplicity | Predict many-to-many duplicate cardinality; fix unwanted fanout. |
+| A | ON vs WHERE after outer join | Keep optional rows under correct filter placement. |
+| A | Self join | Relate parent/employee record with null manager. |
+| A | Multiple joins | Compute report across three related tables without double count. |
+| A | Existence and anti-join | Use EXISTS/NOT EXISTS; handle null trap with NOT IN. |
+| A | Scalar and correlated subqueries | Return correct result cardinality and duplicate constraints. |
+| A | Second distinct highest value | Define tie and missing result; test duplicate top salary. |
+| A | Nth ranked value | Separate distinct rank vs row number. |
+| A | Union/all/intersect/except | Correct bag/set semantics and column compatibility. |
+| A | CTE and decomposition | Break aggregate query into checked logical stages. |
+| A | Row number, rank, dense rank | Predict ties and partition ordering. |
+| A | Running sum/window frame | Specify frame/ordering and peer ties. |
+| A | LAG/LEAD | Compare prior row in partition with missing boundary. |
+| A | Date/time and grouping | Use explicit timezone/dialect and period boundaries. |
+| A | Insert/update/delete | Modify isolated fixture, check unintended untouched rows. |
+| A | Upsert and constraints | Handle existing keys atomically in supported dialect. |
+
+#### DBMS interview and systems reasoning (16 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Primary candidate and foreign keys | Identify valid keys and enforce referential integrity in new schema. |
+| C | Unique, null and check constraints | Predict accepted/rejected row using dialect rules. |
+| C | One-to-many and many-to-many | Create junction table and cardinality constraints. |
+| C | Normalization and anomalies | Identify duplicate facts and update/delete anomaly. |
+| A | Functional dependencies and 1NF/2NF/3NF | Decompose concrete schema and explain preserved dependencies. |
+| A | BCNF and lossless decomposition | Check key condition with focused examples. |
+| C | ACID | Match transaction guarantees to observed failure. |
+| A | Transaction commit/rollback | Predict rows after rollback and commit. |
+| A | Isolation anomalies | Trace two transactions and differentiate dirty/lost/nonrepeatable/phantom. |
+| A | Deadlock/locking concept | Construct wait-for cycle and discuss safe handling. |
+| A | Index basics | Compare query workload and write overhead, not always faster. |
+| A | Composite index and query plan | Explain leading-column filter/selectivity from actual plan where possible. |
+| A | Delete/truncate/drop distinction | Compare structure/data behavior and transaction semantics by DB version. |
+| A | SQL vs NoSQL | Choose model based on concrete access/integrity needs, no universal winner. |
+| A | Views and stored procedure concepts | Explain query abstraction, permissions and tradeoffs. |
+| A | Migration and backup basics | Explain reversible schema change and restore validation. |
+
+### H3.6 CS core, OOP, software and project rounds
+
+#### OOP and language-neutral concepts (15 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Class vs object | Model two instances with different state and class behavior. |
+| C | Encapsulation | Enforce invariant via methods rather than public mutation. |
+| C | Abstraction | Expose interface and hide implementation details. |
+| C | Inheritance | Explain valid is-a relation versus unsuitable reuse. |
+| C | Polymorphism | Choose behavior through interface or base reference. |
+| C | Composition vs inheritance | Design owned relationship with substitutable components. |
+| C | Constructor and initialization | Predict initial state and validate invalid values. |
+| C | Static vs instance | Trace shared and individual state. |
+| C | Overload vs override | Explain compile-time selection and runtime dynamic dispatch where supported. |
+| A | Access modifiers | Choose visibility based on contract and language. |
+| A | Abstract class versus interface | Choose based on state/default behavior and language. |
+| A | Immutability and equality | Model value comparison and mutable object references. |
+| A | Exception design | Choose recoverable handling vs propagate with safe context. |
+| A | SOLID basics and cohesion | Refactor small responsibility split without unnecessary patterns. |
+| A | Dependency injection and testability | Replace dependency with a test double through interface. |
+
+#### Operating systems and computer architecture (16 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | Process vs thread | Compare address space and shared state. |
+| C | Scheduling terminology | Calculate turnaround and waiting under specified arrival/burst. |
+| A | FCFS and SJF | Trace Gantt chart with tie and preemption policy. |
+| A | Round robin | Trace queue, quantum and arriving tasks. |
+| A | Priority scheduling and starvation | Compare priorities and aging policy. |
+| C | Stack vs heap conceptual memory | Trace function frames and object lifetime, avoid language-independent guarantees. |
+| C | Virtual memory and paging | Translate page/offset and detect page fault. |
+| A | FIFO/LRU page replacement | Count faults for new reference sequence. |
+| A | Fragmentation and allocation | Compare internal/external under defined model. |
+| C | Race condition and critical section | Trace interleaved read-modify-write. |
+| A | Mutex vs semaphore | Choose synchronization for exclusive access or capacity. |
+| A | Deadlock conditions | Identify resource cycle and prevention. |
+| A | Producer-consumer | Reason bounded buffer safety and progress. |
+| A | Files/descriptors and buffering | Explain lifecycle and flush/durability distinction. |
+| C | Binary/hex and representation | Convert finite width and signed values under stated encoding. |
+| A | CPU registers and memory hierarchy | Explain locality and cache misses at concept level. |
+
+#### Computer networks, web, cloud and security (18 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | OSI/TCP-IP layers | Map request components to networking responsibilities. |
+| C | IP vs MAC vs port | Explain addressing at host/link/application endpoint. |
+| C | TCP vs UDP | Select transport for requirements, reliability/ordering distinction. |
+| C | DNS resolution concept | Trace domain lookup before connection. |
+| C | HTTP methods and status codes | Choose appropriate method/status for simple API scenario. |
+| C | HTTP vs HTTPS | Distinguish protected transport from app authorization. |
+| A | Subnet basics | Calculate usable range with explicitly stated IPv4 convention. |
+| A | TCP connection and reliability | Explain retransmission and order conceptually. |
+| A | Client-server request lifecycle | Trace DNS/connect/request/response/cache. |
+| A | REST, JSON and API validation | Use bounded request schema, errors and pagination. |
+| A | Caching and invalidation | Identify stale data and owner-scoped response. |
+| A | Authentication vs authorization | Reject unauthorized actor with valid login. |
+| A | Hashing, encryption and salting | Different purposes, no insecure password handling. |
+| A | Injection and XSS prevention | Review safe local toy code; parameterize/escape according to boundary. |
+| A | Cloud service models | Distinguish IaaS/PaaS/SaaS and deployment responsibilities. |
+| A | Containers vs VMs | Explain isolation and reproducibility without unsupported guarantee. |
+| A | Availability, queues and retries | Design bounded retry with idempotency and backpressure. |
+| A | System design tradeoffs | Estimate workload, select storage/cache and discuss failure modes. |
+
+#### Software engineering, Git, projects and professional interview (22 model outcomes)
+
+| Priority | Named model | Original question/task blueprint and skill discrimination |
+|---|---|---|
+| C | SDLC stages | Describe requirements through maintenance with example. |
+| C | Agile and iteration | Explain backlog, feedback and incremental delivery. |
+| C | Unit vs integration vs E2E tests | Choose appropriate test at boundary and provide example. |
+| C | Git working tree commit branch | Interpret change/commit/branch state. |
+| A | Merge conflict and revert | Resolve sample conflict, revert safely rather than rewriting shared history. |
+| A | CI and regression gates | Explain why build success not feature correctness. |
+| A | Debugging and logs | Reproduce bug, isolate cause, verify minimal fix with test. |
+| A | Code review and complexity | Review bounded function for correctness/readability/resource use. |
+| A | API/database project defense | Explain actual project data flow, schema and error path. |
+| A | Testing and deployment project defense | Explain actual checks and deployment limitations; no fabricated metrics. |
+| A | System diagram project defense | Trace request to database, justify design choice. |
+| A | Project extension task | Implement original bounded change under test, articulate tradeoffs. |
+| C | Resume verification and introduction | Summarize real evidence and claimed skills with follow-up. |
+| C | Strengths and growth areas | Give specific honest examples without canned claims. |
+| C | Teamwork and conflict | Explain own actions and outcome from genuine experience. |
+| C | Failure and learning | Use STAR-like structure with actual evidence and lessons. |
+| A | Behavioral ownership and deadlines | Prioritize commitments and explain tradeoff without inventing success. |
+| A | Situational judgment | Choose best response according to explicit criteria, subjective rubric when needed. |
+| A | Role motivation and company research | Use verified role information, ask thoughtful question. |
+| A | Interview problem-solving communication | Clarify requirements, narrate approach, test, accept correction. |
+| A | Technical cross-question follow-up | Respond to unfamiliar variant after initial concept answer. |
+| A | Mock interview with human/rubric review | Separate factual checks, coding evidence, communication and unvalidated self-assessment. |
+
+
+## H4. Original question-design examples and 1 visible / 2 hidden contract
+
+The H3 ledger is a question blueprint for every named outcome. Below are concrete original draft examples (not actual company questions, not canonical bank entries, not independent assessment supply because disclosed in this PRD). Candidate authors must write genuinely different fresh tasks for independent encounters; only release after independent reference verification and review under AGENTS. Do not publish hidden input or expected output in docs, build bundles, visual model, browser runtime packages, logs, or student-facing endpoints. Example answers shown here are illustrative, not leaked private keys.
+
+| Target model / placement relevance | Original task prompt (formative draft) | Single public example, if executable | Private validation scenario categories (not actual hidden test values) |
+|---|---|---|---|
+| Input parsing and integer types (all standard coding screens) | Read n nonnegative shipment weights (n≥1), return total in integer type able to represent 10^14; accept arbitrary token whitespace. n≤100000, each weight≤10^9. | 3 followed by 4 11 8 → 23 | irregular whitespace/single weight; upper-bound sum/large input. |
+| Branch and percentage integration (core) | Given integer package mass and upper accepted limit, return ACCEPT if mass≤limit, REJECT otherwise; nonnegative. | 7 7 → ACCEPT | exact adjacent below/above conditions; zero/large value. |
+| Loop/nested pair model (entry→DSA) | Input n and n integers, report count of index pairs i<j with distinct values; n≤1000. | 4; 2 3 2 7 → 5 | last-index pair omissions and all equal; negative/single edge per contract. |
+| Character frequency (reported array/string screen family) | Input a nonempty lowercase ASCII label, return most frequent character, ties choose alphabetically earliest. Length ≤100000. | cabbcaac → a | ties and single-character set; long repeated/mixed string. |
+| Stable array compaction (entry coding) | Read n values, move zeros to end retaining nonzero order, output sequence; n≥1. | 6; 0 4 0 −3 2 0 → 4 −3 2 0 0 0 | all zeros/no zeros; signed and repeated values at scale. |
+| Prefix sums (DSA standard) | Read n signed hourly changes and q inclusive 0-based ranges, return each inclusive sum; n,q≤100000, abs(value)≤10^9. | values [2,−1,5,3], query [1,3] → 7 | first/last/single ranges and negatives; high-volume/overflow. |
+| Sliding windows (standard→specialist) | Given nonnegative ticket counts and positive k≤n, find earliest k-day interval with greatest total, return 0-based start and sum. n≤100000. | [1,4,2,5], k=2 → 2 7 | ties and k=1/n; large count values and performance. |
+| Graph traversal (specialist) | Given rectangular passable/blocked grid and two passable coordinates, return minimum orthogonal moves or −1 if impossible; max 500×500. | grid rows "..." and ".#.", start (0,0), end (1,2) → 3 | unreachable/identical start; narrow or large grid with frontier stress. |
+| DP state (specialist) | Given positive task rewards in sequence, choose nonadjacent tasks to maximize sum; zero tasks allowed, n≤100000. | [5,1,6,2] → 11 | short/boundary and nonuniform reward; large repeated/overflow case. |
+| SQL join and grouping (cluster/analyst) | Given Customers(id,name) and Orders(id,customer_id,amount), output every customer ID and count of matching orders, sorted ID; zero for no orders. IDs unique, customer_id nullable. | customers 1,2; two orders of customer 1 → (1,2),(2,0) | unmatched/null foreign relation fixture; repeated customer orders and count-vs-null trap. |
+| SQL distinct ranking (technical interview) | In Scores(person_id,points), output second highest distinct non-null score or NULL if absent. | values 9,9,4,2 → 4 | fewer than two distinct values; ties/nulls and signed scores. |
+| Logic (cognitive) | Four labeled tasks occupy distinct slots. Give sufficient original clues for an exact query, then ask which slot must host a specified task. | Not executable student code; one interactive worked example whose clues are separately reviewed. | Exhaustive model check of answer uniqueness and independent fresh arrangement with different clues; preserve private answers. |
+| Verbal (screening) | Draft original short workplace passage with a qualified claim (e.g. limited pilot evidence); ask which inference is warranted without extrapolation. | One unrelated worked passage for explanation; independent passage unannotated. | Independently reviewed key with evidence spans and plausible invalid inference; fresh parallel passage and explicit ambiguity checks. |
+| OOP/OS/network/DB technical follow-up | Given toy order model with shared state, ask whether two instances share field state; trace an interleaving or SQL relation if relevant. | Reviewed visible conceptual trace, supported runnable snippet if coding. | New scenario requiring distinct causal reasoning, independent rubric/key; verify actual language and runtime if executable. |
+| Interview coding defense | After an independently solved fresh problem ask student to explain contract, invariant, runtime complexity and one edge-case test. | Public generic example of explanation only, not answer to live task. | Follow-up fresh condition and tradeoff, separately reviewed rubric; not an invented authoritative LLM interview score. |
+
+**Executable question policy (applies to coding fundamentals, pseudocode execution when deterministic, DSA, SQL tasks, executable compiler/repair/debug and authorized web functional exercises):** minimum **3 distinct checked test cases** per released executable item: exactly one designated visible sample case available to learner, and at least two distinct protected hidden tests at the authoritative judge. Hidden A targets a discriminating edge/boundary/known misconception, hidden B targets meaningful generalization, alternate structure or adversarial scale. Both are separately reviewed, not the sample with trivial value rename. Output, comparator (exact/order-independent only when specified, reviewed tolerance), language/dialect/runtime, constraints, seeds if generated offline, reference versions and checksums kept under existing protected grading contract. If legitimate correctness requires more than two hidden cases (many DSA/SQL/edge/scale tasks do), add protected checks or deterministic property/differential regressions; learner still sees only one designated sample and a transparent aggregate verdict. Three passing cases by themselves never prove unrestricted correctness. No hardcoded sample answer, client-side award, or exposing actual hidden input via error/trace. Browser Run uses public example or custom input for formative work; Submit uses authoritative independent judge. Honest statuses compile error, runtime error, wrong answer, timeout, resource/policy refusal, infrastructure fault, pass. Private tests not shipped to browser: no official grading solely via downloaded local tests. Server stores versioned score and evidence after valid authenticated encounter; rate/quota/cancel rules as PRD. Per supported language actual reference execution and parity, and independent tests for wrong variants, required before release; if unsupported mark blocked, not simulate pass. SQL use isolated per-case fixtures and semantic result comparator; never execute dangerous live DB writes. Pseudocode static MCQ is not executable unless semantics explicitly defined (undefined C/C++ behavior not output question).
+
+**Non-executable questions:** don't force fake compiler cases onto grammar, logical, factual interview or HR. Each model uses one worked visible example, at least two separately reviewed unseen question families (independent and retest), plus later retrieval family under G/F rules. Each standalone objective item has trusted private key, rationale, distractor/ambiguity validation; logical unique queried answer via reviewed proof or bounded enumeration; reading passage evidence; numeric exact/tolerance definition. For open-ended communication/project/interview, transparent human-review or validated scoring rubric with at least three explicit criteria; formative self/rubric feedback only when authoritative scorer unavailable. No independent authoritative mastery claim for subjective answer based on unvalidated AI, personality or fluency inference. Independence is about no coaching/exposure and real grading, not three arbitrary test-case labels. A module always reserves actual eligible independent assessment; missing supply blocks release/mastery path.
+
+## H5. Per-module independent behavior, one implementation per engine
+
+User asks each module to have its own learning/assessment/diagnosis/repair capability. **Independent module contract, shared canonical engines:** every released module is independently loadable, resumable, teachable, assessable, diagnosable, repairable and retestable by explicit data/profile and routes owned by common engines; no per-module forked assessment or intelligence implementations, no bespoke TSX for each question. Domain plugins supply typed behavior only where modality differs; common canonical state/evidence API stays authoritative. Orchestrator uses deterministic rules, no external model calls needed. Each module binds a meaningful actionable outcome, an input/constraint contract, prerequisite and transferable objective, semantic scene/playback, exercise variants and review/independent question pool. Connect upstream/downstream across models, e.g. input parse → arrays → frequency → hashing → window; OOP → language dispatch → code trace → interview; SQL null → outer join → group cardinality → report query; reading qualifier → argument scope → logic conclusion. If multiple outcomes in a module, assess each explicitly and do not confer unearned credit.
+
+| Engine contract | Required per-module specification, actual runtime evidence |
+|---|---|
+| Independent learning | Module version, outcomes, prerequisites, model conditions, seven-beat plan and revision/mind-map, visual primitive with semantic inputs, manipulation, prediction, build, break/counterexample, transfer. Learner can start or resume exact valid state from anywhere eligible. A worked example and multiple meaningful practice cases; no forced lengthy prose or cosmetic animations. |
+| Independent assessment | Server-issued eligible encounter after learning or valid opt-in prior-knowledge check, protected family exposure, fresh task without hints/solution trace, actual grader result or reviewed human rubric where supported, attributable objective evidence with version/idempotency. Independent from formative player; user can navigate without losing state. |
+| Diagnostic | Reviewed error hypotheses per objective and discriminating additional probe, based on actual input/result/compile/run trace or observed reasoning response. Examples: wrong loop boundary vs wrong accumulator; null handling vs multiplicity; rather than grammar "bad English", identify antecedent or tense if probe supports. Unknown stays unknown. Infrastructure fault never diagnosed as cognitive deficiency. |
+| Repair | Select targeted local contrast from canonical repair catalog, scaffold only minimum missing prerequisite and reapply in novel formative scenario. Provide choice and explicit reason; not forced long replay of same lesson. |
+| Retest/retention | Fresh independent item family, no revealed answer/hidden criteria leakage; after valid evidence update mastery/retention and due retrieval through existing authority. If absent or failed, mark uncertain/open and offer next valid action. |
+| Universal learning orchestrator | One versioned planner consumes accepted evidence, goal/time, active track, prerequisite graph, due cards and eligibility. Next recommendation includes actionable reason, concrete model name, time estimate and alternate path, never raw skill IDs. Read/plan/reward projection only after authoritative writes, offline formative state clearly pending. No duplicated DB writer or engine. |
+| Student analytics and founder | Maintain viewer-specific summary learned/independent/retained/unassessed/needs repair/unavailable. Group by named model, report actual learning transitions/errors, correction, code latency and verified readiness by round; privacy-minimized aggregate cohort with actual denominators, not simulated readiness/“hire probability.” |
+
+**Pedagogical example:** nested loops (pairs) shows why i<j reaches all combinations; learner toggles n, predicts count, manipulates inner/outer index, runs actual code, breaks j<n−1, sees missing last-index pairs via supported trace, fixes, transfers to novel pair predicate. Independent grading sees sample + protected tests, actual mismatch/unknown; probe whether condition vs counter update, repair just missing pair edge, fresh independent task family, schedule due retrieval and recommend hashing after verified prerequisites. Do not equate seeing an animation with ability to implement. Similar patterns in every domain: separate explicit uncertainty from known misconception. UI feedback shows facts, not invented thoughts; learning sticks through retrieval and varied practice, not more clicks.
+
+## H6. Whole student experience: manageable, animated, purposeful
+
+**Entrance:** after onboarding goal and selected language(s)/time/company targets, present a simple two-level path: placement preparation versus coding fundamentals, then current mission (one next action) plus optional alternate. No massive 850-node diagram or forcing all languages. Placement tracks run in parallel according to availability and readiness: quant/logic/verbal short slots + chosen language/practice, DSA after prerequisites, SQL/CS and communication as needed. Coding fundamentals track limits default plan to CT/language/DSA and offers optional others. Specialist DSA unlocked by independent evidence, not XP. Deadline triage chooses highest-value missing models and explains unserved areas; don't conceal progress deficits.
+
+**Standard lesson session:** preferred small learning blocks (e.g. 5–15 minutes depending on actual model), one active learning task with purpose and visual interaction, explicit prediction and manipulation, short independently graded check when eligible, optional focused repair and fresh retest; if larger exercise needs longer, schedule bound with resumable checkpoint. Pause/skip/defer rather than overwhelm; independent evidence still required for mastery. On Today show one next action and at most a few plan tiles; expandable subject map and optional full catalog/questions, purpose/estimated time/current stage/why. Use objective and progress names not raw IDs or meaningless levels. Show learning completed separate from independently mastered and retained. Group reviews into due/priority with formula and model cards, never a forced wall of tests.
+
+| Section | Unique interaction motif and motion | Purpose |
+|---|---|---|
+| Placement overview | Progressive lane/ribbon timeline with role-specific stage transitions; active band of 2–5 relevant upcoming model clusters; browseable full map by choice | Understand current step and next round; actual evidence changes progress, no false neural score. |
+| Coding fundamentals | Notebook code line trace, variables, stdin/stdout, expression tree, loop flowchart/pointer; GSAP semantic transitions, step/pause/back/replay and 1.5× default | See exact execution model with original Java preview quality; actual runtime vs simulation honest; mobile segmented views preserve state. |
+| DSA studio | Editable array/window/stack/graph/table canvases, constraint/complexity overlay; compare naive and improved through event/state counts, not fake benchmark | Recognize pattern from constraints, select invariant and implement; start with short examples and fade explanation. |
+| Logical reasoning lab | Constraint matrix, candidate slots, compass/family relation path, shape transformation or set/claim board; keyboard alternative | Move/inspect clue effects and contradictions, avoid auto-solving before learner attempt. |
+| Verbal reading studio | Calm passage and sentence editor, evidence spans, draggable/reorder cards with keyboard support; restrained highlight transitions | Learn grammar repair and claim/evidence; timing only in independent stage, no highlight revealing answers. |
+| SQL and CS labs | Row relationship/join and output, process timeline, page frames, lock graph, packet/request trace, object lifetime | Predict actual behavior, compare verified result. Model or actual runtime labeled. |
+| Independent assessment | Focused full-width neutral question workspace, one visible sample if executable, clear Run vs Submit, timer only when appropriate, no Cresnel hints | Capture real independent evidence. Show results and permitted feedback after final commit. |
+| Repair studio | Focused side-by-side contrast, targeted probe, minimal repair and fresh retest transition | Distinguish specific mistake and prove correction without repeating revealed item. |
+| Interview and OA rehearsal | Stage selector with original timed mocks and role-specific evidence summary; technical prompt/code/rubric in separate accessible panels | Practice actual modality, explain solution and project truthfully, not hiring prediction. |
+| Revision and progress | Actual learned vs independent vs retained chips, evidence age, topic list and optional dependency graph; formula/model sheet and review card | Build confidence from achieved evidence and meaningful milestones. |
+
+Use one coherent mature light design system with accessible accents, e.g. sapphire coding, amber quant, turquoise reasoning, violet verbal, brick SQL, slate core/interview; not one green-and-white skin or generic gradient. Only semantic animation on active state/route, shared renderer and event timeline, bounded workers; keyboard/focus/contrast, reduced motion, mobile low-memory performance and accessible equivalent. No giant game worlds, decorative motion, false progress or cloned assessment provider interfaces. Cresnel is context-aware advisory guide, optional/dismissible, never grader or answer revealer. Compiler remains real browser-first execution for eligible Run + authoritative isolated Submit, selected language warm cache; Appendix F performance budgets/actual measurement unchanged.
+
+## H7. Round-specific practice and release conditions
+
+Placement readiness is a set of **independent stage results**, not a generic course percentage. Supply timed role/lens mocks only from reviewed versioned scope configuration or clearly label BountyCode generic practice. No copying original vendor tests, no exact employer cutoff/hiring guarantee. Every timed session owns policy, server encounter/timestamps, immutable version and allowable tools; accessibility policy and interrupt handling explicit.
+
+- Foundation cognitive and language: independent numerical/logic/verbal sections, actual score and unanswered/skipped, accuracy first and pace separately. Review personalized error categories then fresh disjoint family retest; no hint in live round.
+- Technical MCQ/pseudocode/code reading: original language-valid snippets, defined evaluation order and input values, actual reference where executable; OOP/DB/OS/CN/network/cloud concepts and scenario questions; independently reviewed keys. No undefined behavior as output question. Include separate code-debug/error diagnostic exercises.
+- Code execution/OA: supported chosen languages, contract/constraints, one visible sample and at least two hidden independent test cases (see H4), compiler/runtime errors, official judge, grader and performance evidence. Basic program then pattern selection/medium mixed case; advanced only for role/goal and demonstrated prerequisites.
+- SQL round: isolated relational fixtures and output comparator with one sample and two hidden fixtures minimum; preserve duplicates, order, NULL and dialect assumptions; authoritative server execution only. If unsupported, mark unavailable/formative.
+- Web/project scenario: original task with bounded local fixture/test harness for applicable role. Not duplicate proprietary assessment UI; if server grading not real mark formative. Explain architecture, request path, tests and deployment from actual project experience.
+- Technical live interview: generated-from-reviewed-pool fresh conceptual prompt, code trace or unseen programming task, ask constraints/invariant/complexity, follow-up, review factual and rubric criteria. No fabricated automatic interview certification. HR/writing/listening/communication: original material, transparent rubric and human/validated scorer where possible; formative otherwise. No enforced mock voice or accent scoring.
+- Combine role mocks only on actual eligible families. Distinct model/family mapping, independent error and successful evidence trace, reviewed scope per role. Keep private keys/tests out of docs and bundles. Every individual module must pass its own independent release gate **and** stage integration verifies that grade affects next action, repair, retest, retention and dashboard; no shortcut with click completion.
+- Production authoring sequence: inventory existing models, map named outcomes and round relevance to exact canonical source/module/question families; preserve approved content, quarantine gaps; verify golden representative for each modality/language, then bounded batches, real DB and browser flows through all stages. Audit actual independent item families versus 11,214+ planning envelope: if insufficient expand bank only with genuine unique reviewed originals. Report tested/reviewed/released/verified counts separately; no fabricated approvals and no claim if blocker. A doc change does not alter frozen live allocation/code, migrations, backend, assessment assets, or deployment. Reconcile new PRD planning targets with existing implementation after review and avoid deleting other agents' work. BountyOps excluded.
+
+**H8. Acceptance gate:** for each model row and G quant row, record actual learner-facing name, primary canonical outcome and dependencies, role/round evidence class, teach/practice assets, independent question supply and tests, diagnostic probe, repair, retest/retention, UI primitive, version, provenance/review approval and actual e2e test path. Check a real authenticated learner through grading/repair/next recommendation with external AI disabled; old content remains compatible; verify compiler hidden privacy, no answer in CDN, idempotent evidence and Gamification Law, mobile and reduced motion. Explicitly flag uncovered company role/format, missing language runtime and unvalidated subjective grading. Student goal is transferable competence and realistic placement preparedness; this curriculum does not claim to cover every possible employer question or assure a job.
 
