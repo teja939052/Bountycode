@@ -28,6 +28,8 @@ const mocks = vi.hoisted(() => {
     },
     queryClient: { invalidateQueries: vi.fn() },
     execute: vi.fn(),
+    compilerEnabled: vi.fn(),
+    compilerRun: vi.fn(),
   };
 });
 
@@ -42,6 +44,15 @@ vi.mock("@tanstack/react-query", () => ({
 }));
 vi.mock("../hooks/useBrowserRuntime", () => ({
   useBrowserRuntime: () => ({ execute: mocks.execute }),
+}));
+
+vi.mock("../services/browserCompiler", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../services/browserCompiler")>(),
+  browserCompilerEnabled: mocks.compilerEnabled,
+  runBrowserCode: mocks.compilerRun,
+}));
+vi.mock("../components/learning/CodeTracer", () => ({
+  default: ({ language }: { language?: string }) => <div data-testid="code-lab-trace" data-language={language} />,
 }));
 
 vi.mock("../components/learning/GuideCreature", () => ({ default: () => null }));
@@ -133,6 +144,8 @@ describe("LessonPlayer behavioral guards", () => {
     mocks.api.lessonRuntime.submitInteraction.mockReset();
     mocks.api.lessonRuntime.getSimulationView.mockReset();
     mocks.execute.mockReset();
+    mocks.compilerEnabled.mockReset();
+    mocks.compilerRun.mockReset();
   });
 
   it("advances past an unknown visual widget without treating it as mastery evidence", async () => {
@@ -213,6 +226,68 @@ describe("LessonPlayer behavioral guards", () => {
       expect(screen.queryByText("Correct — nice work")).not.toBeInTheDocument();
     });
     expect(mocks.api.lessons.checkpoint).not.toHaveBeenCalled();
+  });
+
+  it("runs authored Java in the browser compiler and checks its actual output formatively", async () => {
+    const starter = "class Main { public static void main(String[] args) { System.out.println(7); } }";
+    configureLesson(lesson([{
+      step_id: "java-lab", step_number: 1, step_type: "code_lab", title: "Java code lab",
+      language: "java", starter_code: starter,
+    }]));
+    mocks.compilerEnabled.mockReturnValue(true);
+    mocks.compilerRun.mockResolvedValue({ success: true, stdout: "7\n", stderr: "" });
+    mocks.api.lessons.completeStep.mockResolvedValue({ correct: true, feedback: "Output matches.", verified: false });
+
+    renderLesson();
+    expect(await screen.findByRole("textbox", { name: "Edit the exercise code" })).toHaveValue(starter);
+    expect(screen.getByTestId("code-lab-trace")).toHaveAttribute("data-language", "java");
+    await userEvent.click(screen.getByRole("button", { name: "Run code" }));
+    expect(await screen.findByText("Output check passed")).toBeInTheDocument();
+    expect(mocks.compilerRun).toHaveBeenCalledWith("java", starter, "", expect.any(AbortSignal));
+    expect(mocks.execute).not.toHaveBeenCalled();
+    expect(mocks.api.lessons.completeStep).toHaveBeenCalledWith({ lesson_id: "lesson-player-test", step_id: "java-lab", answer: "7\n" });
+  });
+
+  it("surfaces a native compilation failure without submitting it for grading", async () => {
+    configureLesson(lesson([{
+      step_id: "native-lab", step_number: 1, step_type: "code_lab", title: "C++ code lab",
+      language: "cpp", starter_code: "int main() {",
+    }]));
+    mocks.compilerEnabled.mockReturnValue(true);
+    mocks.compilerRun.mockResolvedValue({ success: false, stdout: "", stderr: "", compile_error: "Expected closing brace" });
+    renderLesson();
+    await userEvent.click(await screen.findByRole("button", { name: "Run code" }));
+    expect(await screen.findByText("Output check not passed")).toBeInTheDocument();
+    expect(screen.getAllByText("Expected closing brace").length).toBeGreaterThan(0);
+    expect(mocks.api.lessons.completeStep).not.toHaveBeenCalled();
+  });
+
+  it("keeps an unavailable authored runtime separate from grading", async () => {
+    configureLesson(lesson([{
+      step_id: "python-lab", step_number: 1, step_type: "code_lab", title: "Python code lab",
+      language: "python", starter_code: "print(7)",
+    }]));
+    mocks.compilerEnabled.mockReturnValue(false);
+    renderLesson();
+    await userEvent.click(await screen.findByRole("button", { name: "Run code" }));
+    expect(await screen.findByText(/Browser execution is unavailable for python/)).toBeInTheDocument();
+    expect(mocks.compilerRun).not.toHaveBeenCalled();
+    expect(mocks.execute).not.toHaveBeenCalled();
+    expect(mocks.api.lessons.completeStep).not.toHaveBeenCalled();
+  });
+
+  it("preserves the disposable JavaScript worker for a legacy lesson without a language", async () => {
+    configureLesson(lesson([{
+      step_id: "legacy-lab", step_number: 1, step_type: "code_lab", title: "Legacy code lab",
+      starter_code: "console.log(1)",
+    }]));
+    mocks.execute.mockResolvedValue({ success: true, stdout: "1", stderr: "" });
+    mocks.api.lessons.completeStep.mockResolvedValue({ data: { correct: true, feedback: "Output matches." } });
+    renderLesson();
+    await userEvent.click(await screen.findByRole("button", { name: "Run code" }));
+    expect(await screen.findByText("Output check passed")).toBeInTheDocument();
+    expect(mocks.execute).toHaveBeenCalledWith("javascript", "console.log(1)", "", 3000);
+    expect(mocks.compilerRun).not.toHaveBeenCalled();
   });
 
   it("uses the seven-beat route only when all authored beats are present", async () => {

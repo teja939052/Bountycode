@@ -1,4 +1,4 @@
-import {render,screen} from "@testing-library/react";
+import {render,screen,within} from "@testing-library/react";
 import {MemoryRouter} from "react-router-dom";
 import {beforeEach,describe,expect,it,vi} from "vitest";
 import DashboardOverview from "./DashboardOverview";
@@ -45,6 +45,15 @@ describe("DashboardOverview canonical learner state",()=>{
     expect(screen.getAllByRole("link",{name:/Resume lesson/})).toHaveLength(2);
     expect(screen.getAllByRole("link",{name:/Resume lesson/})[0]).toHaveAttribute("href","/lessons/arrays");
     expect(screen.getByRole("heading",{name:"Continue where you left off."})).toBeInTheDocument();
+  });
+
+  it("makes the existing mistake notebook reachable from both navigation layouts and the revision signal",async()=>{
+    render(<MemoryRouter><DashboardOverview/></MemoryRouter>);
+    const desktop=within(screen.getByRole("complementary",{name:"Dashboard navigation"}));
+    const mobile=screen.getByLabelText("Mobile workspace");
+    expect(desktop.getByRole("link",{name:"Revision"})).toHaveAttribute("href","/mistake-notebook");
+    expect(mobile.querySelector('a[href="/mistake-notebook"]')).toHaveTextContent("Revision");
+    expect(await screen.findByRole("link",{name:/Review mistakes/})).toHaveAttribute("href","/mistake-notebook");
   });
 
   it("uses the saved lesson as the primary action while the daily plan is unavailable",async()=>{

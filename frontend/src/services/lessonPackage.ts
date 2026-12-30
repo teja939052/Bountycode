@@ -56,6 +56,7 @@ export interface LessonContentStep {
   simulation_engine_id?: string | null;
   widget_id?: string;
   instructional_intent?: string;
+  scored?: boolean;
   simulation_parameters?: Record<string, unknown>;
   misconception_feedback?: Record<string, string>;
   expected_assignment?: Record<string, unknown>;
@@ -109,12 +110,13 @@ function adaptPackage(raw: unknown): LessonContentShape | null {
     content_version: pkg.content_version,
     schema_version: pkg.schema_version,
     prerequisites: pkg.prerequisites,
-    steps: steps.map((s, i) => ({
+    steps: steps.map((s) => ({
       id: s.id,
       step_type: s.step_type,
       title: s.title,
       content: s.content,
       instructional_intent: s.instructional_intent,
+      scored: s.scored,
       widget_id: s.widget_id,
       simulation_engine_id: s.simulation_engine_id,
       simulation_parameters: s.simulation_parameters,
@@ -122,13 +124,16 @@ function adaptPackage(raw: unknown): LessonContentShape | null {
       expected_assignment: s.expected_assignment,
       hints: s.hints,
       correct_index: s.correct_index,
-      starter_code: "",
+      starter_code:
+        typeof s.simulation_parameters.starter_code === "string"
+          ? s.simulation_parameters.starter_code
+          : undefined,
       signature: "",
       description: "",
       test_cases: [],
       passing_score: 70,
       max_attempts: 3,
-      language: "python",
+      language: s.language,
     })),
   };
 }

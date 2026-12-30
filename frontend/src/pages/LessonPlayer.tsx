@@ -39,6 +39,7 @@ import ConceptSimulation from "../components/learning/ConceptSimulation";
 
 
 import { useBrowserRuntime } from "../hooks/useBrowserRuntime";
+import { browserCompilerEnabled, runBrowserCode as runCanonicalBrowserCode } from "../services/browserCompiler";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { Card } from "../components/design-system/Card";
 import { Button } from "../components/design-system/Button";
@@ -196,6 +197,12 @@ function lessonBeatRoute(
 
 type StepRequestGuard = () => boolean;
 
+function codeLabLanguage(step: Step): string {
+  const authored = step.language ?? step.simulation_parameters?.language;
+  const language = typeof authored === "string" && authored.trim() ? authored.trim().toLowerCase() : "javascript";
+  return language === "js" ? "javascript" : language === "c++" ? "cpp" : language;
+}
+
 function hasRegisteredVisualWidget(step: Step | undefined): boolean {
   return Boolean(
     step?.simulation_engine_id === "java_dispatch_v1" || (step?.widget_id
@@ -266,8 +273,11 @@ export default function LessonPlayer() {
   const activeStepKeyRef = useRef(activeStepKey);
   activeStepKeyRef.current = activeStepKey;
   const latestStepRequestRef = useRef(0);
+  const codeLabRunRef = useRef<AbortController | null>(null);
+  useEffect(() => () => { codeLabRunRef.current?.abort(); }, [activeStepKey]);
   const invalidatePendingStepRequests = useCallback(() => {
     latestStepRequestRef.current += 1;
+    codeLabRunRef.current?.abort();
   }, []);
   const beginStepRequest = useCallback((): StepRequestGuard | null => {
     if (activeStepKeyRef.current !== activeStepKey) return null;
@@ -569,8 +579,9 @@ export default function LessonPlayer() {
     if (!lesson || saving) return;
     const step = lesson.steps[currentStep];
     if (step.step_type !== "code_lab") return;
-    if ((step.language || "javascript").toLowerCase() !== "javascript") {
-      setStepError("This browser lab currently supports JavaScript. Use the full compiler for other languages.");
+    const language = codeLabLanguage(step);
+    if (language !== "javascript" && !browserCompilerEnabled(language)) {
+      setStepError(`Browser execution is unavailable for ${language}. Use the full compiler when that runtime is available.`);
       return;
     }
 
@@ -581,12 +592,17 @@ export default function LessonPlayer() {
     setCodeLabResult(null);
     setAnswerResult(null);
     setShowExplanation(false);
+    const controller = new AbortController();
+    codeLabRunRef.current = controller;
     try {
-      const run = await runBrowserCode("javascript", codeDraft, "", 3000);
+      const run = language === "javascript"
+        ? await runBrowserCode(language, codeDraft, "", 3000)
+        : await runCanonicalBrowserCode(language, codeDraft, "", controller.signal);
       if (!isCurrentRequest()) return;
       if (!run.success) {
-        setCodeLabResult({ success: false, passed: false, stdout: run.stdout || "", stderr: run.stderr || "" });
-        setStepError(run.stderr || "The code could not be run. Check the error and try again.");
+        const error = [run.compile_error, run.stderr].filter(Boolean).join("\n");
+        setCodeLabResult({ success: false, passed: false, stdout: run.stdout || "", stderr: error });
+        setStepError(error || "The code could not be run. Check the error and try again.");
         return;
       }
 
@@ -594,9 +610,9 @@ export default function LessonPlayer() {
       // it does not award XP or certify placement mastery.
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(run.stdout || "")} );
       if (!isCurrentRequest()) return;
-      const grade = response?.data;
-      if (!grade) throw new Error("The output could not be checked.");
-      const passed = Boolean(grade.correct);
+      const grade = response?.data ?? response;
+      if (typeof grade?.correct !== "boolean") throw new Error(grade?.feedback || "The output could not be checked.");
+      const passed = grade.correct;
       setAttemptedCount((count) => count + 1);
       if (passed) setCorrectCount((count) => count + 1);
       setCodeLabResult({ success: true, passed, stdout: run.stdout || "", stderr: "" });
@@ -614,6 +630,7 @@ export default function LessonPlayer() {
         setStepError(error?.message || "The browser runner could not start. Please retry.");
       }
     } finally {
+      if (codeLabRunRef.current === controller) codeLabRunRef.current = null;
       if (isCurrentRequest()) setSaving(false);
     }
   }, [lesson, lessonSlug, currentStep, saving, runBrowserCode, codeDraft, queryClient, beginStepRequest]);
@@ -1412,9 +1429,10 @@ export default function LessonPlayer() {
             <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
               {step.prompt && <p className="mb-3 text-sm font-semibold text-text-primary">{step.prompt}</p>}
               <div className="mb-2 flex items-center justify-between text-[11px] text-text-secondary">
-                <span>JavaScript · runs in a disposable browser worker</span>
+                <span>{codeLabLanguage(step) === "javascript" ? "JavaScript · disposable browser worker" : `${codeLabLanguage(step).toUpperCase()} · isolated browser compiler`}</span>
                 <button
                   type="button"
+                  disabled={saving}
                   onClick={() => { setCodeDraft(step.starter_code || ""); setCodeLabResult(null); setAnswerResult(null); setShowExplanation(false); setStepError(""); }}
                   className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-slate-100"
                 >
@@ -1454,7 +1472,7 @@ export default function LessonPlayer() {
                   <p className="mt-2 text-[11px] text-text-secondary">The expected output stays hidden; use the feedback and hints to revise your code.</p>
                 </div>
               )}
-              {codeDraft.trim() && <CodeTracer key={lessonSlug+":"+currentStep} code={codeDraft} language="javascript" className="mt-4"/>}
+              {codeDraft.trim() && <CodeTracer key={lessonSlug+":"+currentStep} code={codeDraft} language={codeLabLanguage(step)} className="mt-4"/>}
             </div>
           )}
 
