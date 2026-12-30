@@ -142,3 +142,20 @@ explicit four-language matrices while keeping missing implementations pending.
 Focused backend regression: 76 tests passed; frontend catalog tests and
 TypeScript remain passing. No trust state, production database, BountyOps or
 main branch was modified.
+
+## Batch 43 — human review handoff is now executable
+
+Added the admin-only Question Quality Workbench at `/admin/question-review`.
+It reads the exact versioned candidate bank and presents bounded, answer-safe
+review previews with mappings, visual state, explanations, hints, test-case
+counts and the current payload hash. Reviewers can explicitly approve or
+reject a payload version; decisions are append-only, hash-bound, reviewer-
+authenticated, rejection-note validated and idempotent. The API never writes
+question content to MongoDB/PostgreSQL, changes trust, or publishes a record.
+
+The review UI is linked from the founder console and uses the existing admin
+guard, not a new navigation or question system. Six workbench tests, four
+publication-contract tests, the release/readiness regression suite and
+frontend TypeScript checking passed. The bank is still quarantined and the
+release gate remains closed: review plumbing is complete, but no human review
+has been fabricated and no content has been promoted.

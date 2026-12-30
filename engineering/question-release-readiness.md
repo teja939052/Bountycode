@@ -192,3 +192,26 @@ The current readiness rerun reports:
 The compiler service now recognizes explicit C/C++/Python/Java solution
 matrices and preserves function, class and stdin/stdout contracts. It does not
 generate missing implementations or treat a partial matrix as certified.
+
+## Batch 43 — hash-bound question review workbench
+
+The generated queue is now connected to a founder-only review surface rather
+than remaining a report artifact. The workbench loads the exact candidate from
+the integrity-checked versioned bank and shows the statement, options,
+progressive hints, explanation, mappings, visual summary and test-case counts.
+Answers, expected outputs and private test payloads are deliberately omitted
+from this review projection. Each decision includes the current payload
+SHA-256 and authenticated reviewer identity. Hash changes return a conflict,
+rejection requires notes, identical retries are idempotent, and decisions are
+written atomically to an append-only review artifact.
+
+The route is protected by `require_admin` and is separate from the student
+catalog. Approve means “human review evidence recorded” only; it never mutates
+trust state, serving state, question files or the database, and cannot bypass
+independent correctness, mapping, compiler or release gates. The founder
+console now links to `/admin/question-review`.
+
+Evidence: six review-workbench tests, four publication-contract tests, the
+publication/release regression suite, and frontend TypeScript checking passed.
+Release eligibility remains 0 until deterministic gates pass and real human
+review evidence exists for the exact current payloads.

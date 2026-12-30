@@ -70,6 +70,7 @@ const routeImportFns = {
   FreeTrial: () => import("./FreeTrial"),
   PwaSetup: () => import("./PwaSetup"),
   AdminContent: () => import("./AdminContent"),
+  AdminQuestionReview: () => import("./AdminQuestionReview"),
   MyAssignments: () => import("./MyAssignments"),
 
   StudentDashboard: () => import("./StudentDashboard"),
@@ -203,6 +204,7 @@ const InterviewReplay = lazy(() => import('./InterviewReplay'));
 const FreeTrial = lazy(() => import('./FreeTrial'));
 const PwaSetup = lazy(() => import('./PwaSetup'));
 const AdminContent = lazy(() => import('./AdminContent'));
+const AdminQuestionReview = lazy(() => import('./AdminQuestionReview'));
 const MyAssignments = lazy(() => import('./MyAssignments'));
 const Concepts = lazy(() => import('./Concepts'));
 const StudyTimer = lazy(() => import('./StudyTimer'));
@@ -304,6 +306,7 @@ export {
   FreeTrial,
   PwaSetup,
   AdminContent,
+   AdminQuestionReview,
   MyAssignments,
   StudyTimer,
   CTDiagnosticPage,

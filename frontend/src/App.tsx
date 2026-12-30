@@ -134,6 +134,7 @@ import {
     FreeTrial,
    PwaSetup,
    AdminContent,
+   AdminQuestionReview,
    MyAssignments,
    AIMentor,
    Home,
@@ -230,6 +231,11 @@ function AnimatedRoutes() {
       <Route path="/admin" element={
         <ProtectedRoute>
           <AdminGuard><AdminDashboard /></AdminGuard>
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/question-review" element={
+        <ProtectedRoute>
+          <AdminGuard><AdminQuestionReview /></AdminGuard>
         </ProtectedRoute>
       } />
 

@@ -73,6 +73,7 @@ ROUTE_REGISTRY: list[RouteEntry] = [
     # Admin
     RouteEntry("app.routes.admin_monitoring", "router", "/api/v1/admin", ["admin"], True),
     RouteEntry("app.routes.admin_content", "router", "/api/v1/admin/content", ["admin-content"], True),
+    RouteEntry("app.routes.admin_question_review", "router", "/api/v1/admin/question-review", ["admin-question-review"], True),
 
     # Billing
     RouteEntry("app.routes.billing", "router", "/api/v1/billing", ["billing"], True),
