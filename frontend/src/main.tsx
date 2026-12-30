@@ -1,3 +1,4 @@
+import { scheduleCompilerBackgroundWarmup } from "./services/compilerBackgroundWarmup";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
@@ -5,7 +6,6 @@ import "./styles/candy.css";
 import { registerServiceWorker } from "./pwa";
 import { installGlobalErrorTracker } from "./services/errorTracker";
 import { initSentry } from "./observability/sentry";
-import { scheduleCompilerBackgroundWarmup } from "./services/compilerBackgroundWarmup";
 import App, { preloadInitialRoute } from "./App";
 import { QueryProvider } from "./providers/QueryProvider";
 const PwaInstallPrompt=React.lazy(()=>import("./components/PwaInstallPrompt"));
@@ -69,17 +69,7 @@ async function bootstrap() {
 
   try {
     registerServiceWorker();
-    const scheduleWarmup = () => {
-      // This is deliberately fire-and-forget: first paint and route rendering
-      // must never wait for compiler downloads or WASM initialization.
-      scheduleCompilerBackgroundWarmup();
-    };
-    const afterFirstPaint = () => window.setTimeout(scheduleWarmup, 0);
-    if (document.readyState === "loading") {
-      window.addEventListener("DOMContentLoaded", afterFirstPaint, {once: true, passive: true});
-    } else {
-      afterFirstPaint();
-    }
+    scheduleCompilerBackgroundWarmup();
   } catch (error) {
     console.error("Service worker registration failed:", error);
   }

@@ -44,15 +44,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import {
-  canBackgroundCompile,
-  warmQuickPractice,
-} from "../services/browserCompiler";
-import { usePythonWarmup } from "../hooks/usePythonWarmup";
-import {
   browserCompilerEnabled,
-  isStandaloneProgram,
   prepareBrowserRuntime,
-  precompileBrowserCode,
   runBrowserCode,
   runBrowserVisualTrace,
   type RuntimeMetrics,
@@ -159,35 +152,6 @@ const languageIds = Object.keys(LANGUAGE_META) as LanguageId[];
 const isLanguage = (value: string | undefined): value is LanguageId =>
   Boolean(value && languageIds.includes(value as LanguageId));
 
-// Skip the Quick handshake for clearly unsupported syntax. This also lets
-// the existing device-aware warmup start while the student is still editing.
-// Only the isolated compiler decides whether other programs are supported.
-function needsFullCompiler(language: LanguageId, source: string) {
-  if (source.length > 8192 || /[^\t\n\r -~]/.test(source)) return true;
-  if (language === "python") {
-    return (
-      /^[ \t]*(?:import|from|for|def|class|while|if|try|with|async)\b/m.test(
-        source,
-      ) ||
-      /^[ \t]*print\s*\(\s*(?:sum|range|len|list|min|max)\s*\(/m.test(source)
-    );
-  }
-  if (
-    language !== "java" &&
-    /^[ \t]*#[ \t]*(?:define|pragma|include[ \t]*["<](?!(?:stdio\.h|iostream|vector|algorithm)>))/m.test(
-      source,
-    )
-  )
-    return true;
-  const tokens = source.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, "");
-  return (
-    /\b(?:if|while|switch)\s*\(/.test(tokens) ||
-    (language === "cpp"
-      ? /\bfor\s*\([^);]*;/.test(tokens)
-      : /\bfor\s*\(/.test(tokens))
-  );
-}
-
 function setMeta(name: string, content: string) {
   let node = document.head.querySelector(
     `meta[name="${name}"]`,
@@ -246,18 +210,6 @@ function removeDraft(key: string) {
 function hasServerCompilerSession() {
   return Boolean(getAuthToken()) || hasSupabaseSession();
 }
-function isMeteredConnection() {
-  const connection = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
-  return (
-    connection?.saveData === true ||
-    ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "")
-  );
-}
-
 export default function PublicCompiler() {
   const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
   if (rawLanguage && !isLanguage(rawLanguage))
@@ -278,17 +230,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const examplesPage = /\/examples\/?$/.test(location.pathname);
   const storageKey = `bountycode:public-compiler:${language}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
-  const quickAvailable =
-    import.meta.env.VITE_BOUNTYFORGE_QUICK === "true" &&
-    browserCompilerEnabled(language);
-  const [fullOnly, setFullOnly] = useState(false);
-  const quick =
-    quickAvailable && !fullOnly && !needsFullCompiler(language, code);
-  const [lastEngine, setLastEngine] = useState("");
-  useEffect(() => {
-    if (quick && !examplesPage) return warmQuickPractice();
-  }, [quick, examplesPage]);
-  usePythonWarmup(examplesPage || quick ? "" : language, code);
   const [stdin, setStdin] = useState(() =>
     code === meta.starter && (language === "c" || language === "java")
       ? "41"
@@ -299,14 +240,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [prepareMessage, setPrepareMessage] = useState("");
-  const javaRuntimeConfigured =
-    language === "java" &&
-    import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" &&
-    import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
-  // Java can still use Quick mode for the starter, but its full runtime is
-  // large enough that waiting for the first complex edit is unacceptable.
-  // Start installing it as soon as the visible compiler page opens.
-  const allowPrepare = javaRuntimeConfigured;
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(
@@ -333,12 +266,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const abortRef = useRef<AbortController | null>(null);
   const browserRunAbortRef = useRef<AbortController | null>(null);
   const runtimePrepareRef = useRef<AbortController | null>(null);
-  const javaPrepareRef = useRef<AbortController | null>(null);
-  const precompileRef = useRef<AbortController | null>(null);
-  const javaSpeculativeRef = useRef<AbortController | null>(null);
   const visualControllerRef = useRef<AbortController | null>(null);
   const runtimeTraceControllerRef = useRef<AbortController | null>(null);
-  const precompileTimerRef = useRef<number | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const visualStageRef = useRef<HTMLDivElement>(null);
@@ -352,12 +281,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       matchMedia("(pointer: coarse)").matches,
   );
   const executionRef = useRef(0);
-  const [runtimeReadyLanguage, setRuntimeReadyLanguage] =
-    useState<LanguageId | null>(null);
 
   const updateCode = (value: string) => {
-    if (value !== latestDraft.current)
-      precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
     runtimeTraceControllerRef.current?.abort();
@@ -385,9 +310,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       abortRef.current?.abort();
       browserRunAbortRef.current?.abort();
       runtimePrepareRef.current?.abort();
-      javaPrepareRef.current?.abort();
-      precompileRef.current?.abort();
-      javaSpeculativeRef.current?.abort();
       visualControllerRef.current?.abort();
       runtimeTraceControllerRef.current?.abort();
     };
@@ -449,239 +371,47 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     }, visualInterval);
     return () => window.clearInterval(timer);
   }, [visualPlaying, visualTrace, visualInterval]);
-  // Keep runtime preparation alive while the student edits. The immutable
-  // compiler assets are much more expensive to load than a draft compile.
+  // Start the real selected-language toolchain at arrival, independently
+  // from editor loading and draft contents. Never execute a draft implicitly.
   useEffect(() => {
-    runtimePrepareRef.current?.abort();
-    runtimePrepareRef.current = null;
-    setRuntimeReadyLanguage(null);
-    setPrepareMessage("");
-    setPreparing(false);
-    // Prepare Full only during an idle-friendly background window. On a slow
-    // device, Quick and typing stay ahead of compiler installation; signed-in
-    // non-Quick runs can use the server fallback instead of starting a large
-    // local download on the critical path.
-    const backgroundAllowed = canBackgroundCompile();
-    const protectQuick = quick && !backgroundAllowed;
-    const canAutoPrepare =
-      backgroundAllowed &&
-      !protectQuick &&
-      (language === "c" ||
-        language === "cpp" ||
-        language === "python" ||
-        (language === "java" && javaRuntimeConfigured));
-    if (!canAutoPrepare || !browserCompilerEnabled(language)) return;
-    // Keep this preparation alive when source changes from Quick-compatible
-    // syntax to a complex program. It is the same visible compiler page and
-    // the retained frame is exactly what the full Run needs.
-    const forcePrewarm = true;
+    if (examplesPage || !browserCompilerEnabled(language)) return;
     const controller = new AbortController();
-    runtimePrepareRef.current = controller;
-    setPreparing(true);
-    setPhase("initializing");
-    setPrepareMessage(
-      `Preparing the full ${meta.name} compiler locally while you edit…`,
-    );
-    const prepare = forcePrewarm
-      ? prepareBrowserRuntime(
-          language,
-          controller.signal,
-          ({ loaded, total }) => {
-            if (
-              runtimePrepareRef.current !== controller ||
-              controller.signal.aborted ||
-              abortRef.current ||
-              !total
-            )
-              return;
-            setProgress({ loaded, total });
-          },
-          true,
-        )
-      : prepareBrowserRuntime(
-          language,
-          controller.signal,
-          ({ loaded, total }) => {
-            if (
-              runtimePrepareRef.current !== controller ||
-              controller.signal.aborted ||
-              abortRef.current ||
-              !total
-            )
-              return;
-            setProgress({ loaded, total });
-          },
-        );
-    void Promise.resolve(prepare)
-      .then(() => {
-        if (
-          runtimePrepareRef.current === controller &&
-          !controller.signal.aborted
-        ) {
-          setRuntimeReadyLanguage(language);
-          if (!abortRef.current) {
-            setProgress(null);
-            setPrepareMessage(`${meta.name} runtime ready.`);
-          }
-        }
-      })
-      .catch((error) => {
-        console.warn(
-          "BountyForge full compiler prewarm failed",
-          error instanceof Error ? error.message : error,
-        );
-        if (
-          runtimePrepareRef.current === controller &&
-          !controller.signal.aborted &&
-          !abortRef.current
-        ) {
+    let started = false;
+    const start = () => {
+      if (started || controller.signal.aborted || document.hidden || abortRef.current || navigator.onLine === false) return;
+      started = true;
+      runtimePrepareRef.current = controller;
+      setPreparing(true);
+      setPrepareMessage("Preparing execution…");
+      void prepareBrowserRuntime(language, controller.signal, ({ loaded, total }) => {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current && total) setProgress({ loaded, total });
+      }, true).then(() => {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current) {
           setProgress(null);
-          setPrepareMessage("Runtime preparation failed. Run code to retry.");
+          setPrepareMessage(language === "python" ? "" : "Ready to run.");
         }
-      })
-      .finally(() => {
+      }).catch(() => {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted && !abortRef.current) {
+          setProgress(null);
+          setPrepareMessage("Preparation interrupted. Run to retry.");
+        }
+      }).finally(() => {
         if (runtimePrepareRef.current === controller) {
           runtimePrepareRef.current = null;
           setPreparing(false);
         }
       });
+    };
+    start();
+    document.addEventListener("visibilitychange", start);
+    window.addEventListener("online", start);
     return () => {
+      document.removeEventListener("visibilitychange", start);
+      window.removeEventListener("online", start);
       controller.abort();
     };
-  }, [language, meta.name, quick]);
+  }, [examplesPage, language]);
 
-  // Compile a draft only after the runtime is ready. A code edit now cancels
-  // just this short compile and retains the prepared runtime frame.
-  useEffect(() => {
-    precompileRef.current?.abort();
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
-    precompileRef.current = null;
-    // Keep Quick mode isolated from speculative full compiler work. Full
-    // draft precompilation is valuable for complex code, but competing with a
-    // Quick run on a constrained device makes the fast path less predictable.
-    if (
-      abortRef.current ||
-      preparing ||
-      quick ||
-      (language !== "c" && language !== "cpp") ||
-      !browserCompilerEnabled(language) ||
-      runtimeReadyLanguage !== language ||
-      !isStandaloneProgram(language, code)
-    )
-      return;
-    const controller = new AbortController();
-    precompileRef.current = controller;
-    const executionId = executionRef.current;
-    setPrepareMessage(
-      `Preparing this ${meta.name} draft locally while you edit…`,
-    );
-    const timer = window.setTimeout(() => {
-      precompileTimerRef.current = undefined;
-      // This is the explicit compiler page, so precompile the visible draft
-      // even on constrained devices. Practice pages remain conservative, but
-      // delaying this here makes the first complex Run pay initialization a
-      // second time after the immutable runtime has already been installed.
-      if (abortRef.current) {
-        precompileRef.current = null;
-        setPrepareMessage("");
-        return;
-      }
-      void precompileBrowserCode(
-        language,
-        code,
-        controller.signal,
-        ({ loaded, total }) => {
-          if (
-            controller.signal.aborted ||
-            executionId !== executionRef.current ||
-            !total
-          )
-            return;
-          setPrepareMessage(
-            loaded === total
-              ? `Compiling ${meta.name} draft…`
-              : `Loading ${meta.name} compiler modules · ${Math.floor((100 * loaded) / total)}%`,
-          );
-        },
-      )
-        .then(() => {
-          if (
-            !controller.signal.aborted &&
-            executionId === executionRef.current
-          )
-            setPrepareMessage(`${meta.name} draft ready.`);
-        })
-        .catch(() => {
-          if (
-            !controller.signal.aborted &&
-            executionId === executionRef.current
-          )
-            setPrepareMessage("Preparation failed. Run code to retry.");
-        })
-        .finally(() => {
-          if (precompileRef.current === controller)
-            precompileRef.current = null;
-        });
-    }, 1200);
-    precompileTimerRef.current = timer;
-    return () => {
-      window.clearTimeout(timer);
-      if (precompileTimerRef.current === timer)
-        precompileTimerRef.current = undefined;
-      controller.abort();
-    };
-  }, [code, language, preparing, quick, runtimeReadyLanguage]);
-  // Java's split runtime already retains a verified class cache. Once the
-  // user pauses on a complex draft, use that existing isolated runtime to
-  // compile and execute the exact draft speculatively. A matching Run then
-  // becomes a class-cache hit instead of paying javac plus VM startup after
-  // the click. This is practice-only and never feeds official grading.
-  useEffect(() => {
-    javaSpeculativeRef.current?.abort();
-    javaSpeculativeRef.current = null;
-    if (
-      language !== "java" ||
-      quick ||
-      preparing ||
-      running ||
-      !browserCompilerEnabled("java") ||
-      !isStandaloneProgram("java", code) ||
-      code.length > 120000 ||
-      stdin.length > 50000
-    )
-      return;
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      if (
-        controller.signal.aborted ||
-        abortRef.current ||
-        runtimePrepareRef.current
-      )
-        return;
-      javaSpeculativeRef.current = controller;
-      void runBrowserCode(
-        "java",
-        code,
-        stdin,
-        controller.signal,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        false,
-      )
-        .catch(() => {})
-        .finally(() => {
-          if (javaSpeculativeRef.current === controller)
-            javaSpeculativeRef.current = null;
-        });
-    }, 1200);
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [code, stdin, language, quick, preparing, running]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage
@@ -753,7 +483,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         void recordBountyForgeEvidence({
           runId: `runtime-${compilerVisualCodeHash(code)}`,
           language,
-          engine: trace.engine ?? "quick",
+          engine: trace.engine ?? "full",
           evidence: trace.evidence,
           eventCount: trace.events.length,
           complete: trace.complete,
@@ -783,47 +513,12 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       }
     }
   };
-  const prepare = async () => {
-    if (!allowPrepare || running || preparing || runtimePrepareRef.current)
-      return;
-    const executionId = ++executionRef.current;
-    javaPrepareRef.current?.abort();
-    const controller = new AbortController();
-    javaPrepareRef.current = controller;
-    setPreparing(true);
-    setPrepareMessage("Preparing Java locally. You can keep editing.");
-    try {
-      await prepareBrowserRuntime(
-        "java",
-        controller.signal,
-        ({ loaded, total }) => {
-          if (executionId === executionRef.current && total)
-            setProgress({ loaded, total });
-        },
-      );
-      if (executionId === executionRef.current)
-        setPrepareMessage("Java runtime preparation complete. Run when ready.");
-    } catch {
-      if (executionId === executionRef.current)
-        setPrepareMessage("Preparation did not finish. Run code to retry.");
-    } finally {
-      if (javaPrepareRef.current === controller) javaPrepareRef.current = null;
-      if (executionId === executionRef.current) {
-        setPreparing(false);
-        setProgress(null);
-      }
-    }
-  };
   const run = async () => {
     // React state is committed asynchronously; the controller is the
     // synchronous single-flight guard for both clicks and keyboard shortcuts.
     if (abortRef.current) return;
-    if (precompileTimerRef.current !== undefined) {
-      clearTimeout(precompileTimerRef.current);
-      precompileTimerRef.current = undefined;
-      precompileRef.current?.abort();
-      precompileRef.current = null;
-    }
+    // Run joins the already-started preparation; no duplicate download.
+    runtimeTraceControllerRef.current?.abort();
     if (!runtimePrepareRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     const runStarted = performance.now();
@@ -845,8 +540,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setRuntimeProfile(null);
     setPhase("connecting");
     try {
-      setLastEngine("");
-      const useServerFirst = !quick && hasServerCompilerSession();
+      const serverAvailable = hasServerCompilerSession() && navigator.onLine !== false;
+      // One real compiler path; only infrastructure failure can trigger
+      // an authenticated server fallback.
+      const useServerFirst = serverAvailable && !browserCompilerEnabled(language);
       const startBrowserRun = () =>
         runBrowserCode(
           language,
@@ -881,10 +578,12 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             )
               setRuntimeProfile(profile);
           },
-          quick,
         );
       const runServerFallback = async () => {
-        browserController.abort();
+        // There is no concurrent browser job. Do not abort its controller:
+        // an unsuccessful server attempt must still permit a local retry.
+        runtimePrepareRef.current?.abort();
+        setPrepareMessage("Running on the server compiler…");
         setPhase("executing");
         const started = performance.now();
         const server = await compilerApi.executeCode({
@@ -915,21 +614,23 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         try {
           result = await runServerFallback();
         } catch (error) {
-          if (controller.signal.aborted) throw error;
+          if (controller.signal.aborted || !browserCompilerEnabled(language)) throw error;
+          setPrepareMessage("Server unavailable. Trying the local compiler…");
           result = await startBrowserRun();
         }
       } else {
-        result = await startBrowserRun();
+        // Never retry a real programme error or timeout on the server.
+        try {
+          result = await startBrowserRun();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "";
+          const infrastructureFailure = /browser runtime (?:unavailable|did not initialize|exceeded its preparation deadline)|browser compiler host is not configured|compiler queue deadline exceeded/i.test(message);
+          if (controller.signal.aborted || !serverAvailable || !infrastructureFailure) throw error;
+          result = await runServerFallback();
+        }
       }
       if (controller.signal.aborted || executionId !== executionRef.current)
         return;
-      setLastEngine(
-        result.engine === "server"
-          ? "Server compiler"
-          : result.engine === "quick"
-            ? "Quick mode"
-            : "Full compiler",
-      );
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0)
         setError(
@@ -940,16 +641,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       void compilerApi
         .recordTelemetry({
           language,
-          engine:
-            result.engine === "server"
-              ? "server"
-              : result.engine === "quick"
-                ? "quick"
-                : "full",
+          engine: result.engine === "server" ? "server" : "full",
           duration_ms: performance.now() - runStarted,
           lesson_path: location.pathname,
           success: result.success,
-          quick_candidate: quick,
+          quick_candidate: false,
           ...(result.engine === "server"
             ? { fallback_reason: "not_ready" as const }
             : {}),
@@ -979,21 +675,13 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     executionRef.current += 1;
     visualControllerRef.current?.abort();
     visualControllerRef.current = null;
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
+    runtimeTraceControllerRef.current?.abort();
     abortRef.current?.abort();
     abortRef.current = null;
     browserRunAbortRef.current?.abort();
     browserRunAbortRef.current = null;
     runtimePrepareRef.current?.abort();
     runtimePrepareRef.current = null;
-    javaPrepareRef.current?.abort();
-    javaPrepareRef.current = null;
-    precompileRef.current?.abort();
-    precompileRef.current = null;
-    javaSpeculativeRef.current?.abort();
-    javaSpeculativeRef.current = null;
-    setRuntimeReadyLanguage(null);
     setRunning(false);
     setPreparing(false);
     setPrepareMessage("");
@@ -1006,7 +694,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     stop();
     updateCode(meta.starter);
     setStdin(language === "c" || language === "java" ? "41" : "");
-    setLastEngine("");
     setOutput("");
     setError("");
     removeDraft(storageKey);
@@ -1047,34 +734,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [code, stdin, running, preparing, storageKey, quick]);
+  }, [code, stdin, running, preparing, storageKey]);
 
   return (
     <div className="bf-studio min-h-screen bg-[#f7faf7] text-[#17211b]">
-      {allowPrepare && isMeteredConnection() && (
-        <p
-          role="status"
-          className="mx-auto max-w-7xl px-4 py-2 text-xs font-semibold text-[#8a5a22]"
-        >
-          Java’s browser runtime is about 31 MB. On metered data, signed-in runs
-          use the server if local preparation exceeds 1.5 seconds.
-        </p>
-      )}
-      {(language === "c" || language === "cpp") && prepareMessage && (
-        <p
-          role="status"
-          className="mx-auto max-w-7xl px-4 py-2 text-sm font-semibold text-[#1f7a5c]"
-        >
-          {prepareMessage} {running && "Your run will start automatically."}
-        </p>
-      )}
-      {error && !running && (
-        <div className="mx-auto mt-4 max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Browser practice failed. Your source and input remain on this device.
-          Server fallback is disabled for guest compiler sessions until its
-          authentication and isolation guarantees are certified.
-        </div>
-      )}
       <div className="sr-only" aria-live="polite">
         Runtime phase:{" "}
         {preparing
@@ -1134,31 +797,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         </div>
       </header>
       <main className="bf-main mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
-        {quickAvailable && (
-          <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#cfe2d4] bg-white px-4 py-3 text-sm text-[#36584c]">
-            <label className="flex items-center gap-2 font-semibold">
-              <input
-                type="checkbox"
-                checked={fullOnly}
-                disabled={running}
-                onChange={(e) => setFullOnly(e.target.checked)}
-              />
-              Always use full compiler
-            </label>
-            <span className="flex-1 basis-72">
-              {quick
-                ? "Quick mode runs basic integer and output programs. Other code loads the full compiler automatically."
-                : "Full language tools run on this device. The first download may take a while."}
-            </span>
-            <span role="status" className="font-bold">
-              {running
-                ? quick && phase === "connecting"
-                  ? "Checking quick mode…"
-                  : "Using full compiler…"
-                : lastEngine && "Last run · " + lastEngine}
-            </span>
-          </div>
-        )}
         <div className="bf-intro mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">
@@ -1168,9 +806,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               {hasLanguage ? meta.name : "Free"} online compiler
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">
-              Write, compile and execute {meta.name} directly in your browser.
-              Your draft stays on this device; official assessment grading
-              remains server-verified.
+              Write, compile and execute {meta.name}. Run code to see results;
+              official assessment grading remains server-verified.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]">
@@ -1255,7 +892,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               >
                 {plainEditor ? "Advanced editor" : "Light editor"}
               </button>
-              <span className="text-xs text-[#718077]">Local practice</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -1366,7 +1002,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               <div className="flex items-center gap-2"><span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span><button type="button" onClick={() => setVisualOpen(false)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button></div>
             </div>
             <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.</div>
-            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; Full runs can expose bounded terminal evidence for C, C++, Python and Java. Variable and source-line tracing remains engine-specific.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
+            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Runtime evidence is bounded. Variable and source-line tracing depend on the language.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
             {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
             {!visualizing && visualTrace && activeVisualFrame && (
               <div ref={visualStageRef} className="bf-visual-content grid gap-5 p-5">
@@ -1432,25 +1068,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                   ))}
                 {error && <span className="block text-[#ffb4a8]">{error}</span>}
               </pre>
-              <div>
-                {allowPrepare && (
-                  <div className="border-t border-[#e3ece5] px-4 py-2">
-                    <button
-                      type="button"
-                      onClick={prepare}
-                      disabled={running || preparing}
-                      className="text-xs font-bold text-[#1f7a5c] disabled:opacity-50"
-                    >
-                      {preparing
-                        ? "Preparing Java…"
-                        : "Prepare Java while editing"}
-                    </button>
-                    <p role="status" className="text-xs text-[#526158]">
-                      {prepareMessage}
-                    </p>
-                  </div>
-                )}
-              </div>
+              {prepareMessage && <p role="status" className="px-4 py-2 text-xs text-[#526158]">{prepareMessage}</p>}
               <div className="flex gap-2 border-t border-[#e3ece5] p-4">
                 <button
                   onClick={run}
@@ -1491,7 +1109,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             <ShieldCheck size={18} className="text-[#1f7a5c]" />
             <p className="mt-2 font-bold text-[#17211b]">Isolated practice</p>
             <p className="mt-1">
-              Execution runs in a browser worker on a separate runtime origin.
+              Practice runs in an isolated runtime; verified submissions use the server judge.
             </p>
           </div>
           <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">

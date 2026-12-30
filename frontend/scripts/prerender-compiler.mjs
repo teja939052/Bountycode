@@ -2,9 +2,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import {quickOrigin} from "./quick-origin.mjs";
+import {fullRuntimeOrigin} from "./quick-origin.mjs";
 const dist = new URL("../dist/", import.meta.url);
-const runtime = quickOrigin(process.env);
+const runtime = fullRuntimeOrigin(process.env);
 const canonicalOrigin = process.env.PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
 const rawBuildSha = process.env.VITE_BUILD_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || "";
 const buildSha = /^[0-9a-f]{7,64}$/i.test(rawBuildSha) ? rawBuildSha : "local";
@@ -29,8 +29,8 @@ if (runtime) {
     resolve:{dedupe:["react","react-dom","react-router-dom"]},
     define:Object.fromEntries(Object.entries({
       VITE_BROWSER_COMPILER_ORIGIN:runtime,VITE_BROWSER_COMPILER_ENABLED:"true",
-      VITE_BROWSER_COMPILER_FULL_ORIGIN:process.env.VITE_BROWSER_COMPILER_FULL_ORIGIN || (process.env.CF_PAGES_BRANCH === "main" ? "https://main.bountyforge-runtime.pages.dev" : runtime),
-      VITE_BOUNTYFORGE_QUICK:"true",VITE_BROWSER_JAVA_SPLIT_WORKERS:"true",
+      VITE_BROWSER_COMPILER_FULL_ORIGIN:runtime,
+      VITE_BOUNTYFORGE_QUICK:"false",VITE_BROWSER_JAVA_SPLIT_WORKERS:"true",
       VITE_BROWSER_JAVA_PREWARM:"true",VITE_BUILD_SHA:buildSha,
     }).map(([key,value])=>["import.meta.env."+key,JSON.stringify(value)])),
     build:{target:"es2020",outDir:fileURLToPath(dist),emptyOutDir:false,copyPublicDir:false,
@@ -68,10 +68,12 @@ function page(route, language, examples = false) {
   const canonical = `${canonicalOrigin}${route}`;
   const schema = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: title.replace(" | BountyCode", ""), applicationCategory: "DeveloperApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: canonical });
   const head = `<title>${title}</title><meta name="description" content="${description}"><meta name="bountycode-build" content="${buildSha}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><script type="application/ld+json">${schema}</script>${stylesheetTags}`;
-  // Load only the small sandbox, in parallel with the editor. No program,
-  // input, credentials or full runtime is sent during navigation.
+  // Start the actual language bridge before React/editor JS finishes.
+  // No credentials, student source or input are sent on navigation.
+  const selected = language || "python";
+  const path = selected === "java" ? "/ristretto/bountyforge/" : "/bountyforge/";
   const bridge = !examples && runtime
-    ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe>`
+    ? `<iframe hidden data-bf-runtime="${selected}" title="Isolated practice compiler" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}${path}"></iframe>`
     : "";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
 }

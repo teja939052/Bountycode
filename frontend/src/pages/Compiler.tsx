@@ -1,3 +1,4 @@
+import { useCompilerWarmup } from "../hooks/useCompilerWarmup";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
@@ -208,6 +209,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   const langs = isProblemMode ? PROBLEM_LANGUAGES : LANGUAGES;
 
   const [language, setLanguage] = useState(langs[0].id);
+  useCompilerWarmup(language);
   const [code, setCode] = useState(() => {
     const cached = CodeCache.load(problemId, langs[0].id);
     if (cached) return cached;
@@ -388,7 +390,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         setExecutionTime(data.execution_time);
         setMemoryUsage(data.memory_usage);
         setActiveTab("console");
-        setStatusNote(`${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
+        setStatusNote(`Run finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
         playSound.success();
       } else {
         playSound.error();
@@ -447,7 +449,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       const totalTime = data.results?.reduce((a, r) => a + (r.execution_time || 0), 0) || 0;
       setExecutionTime(totalTime);
       setActiveTab("console");
-      setStatusNote((data.source === "browser-practice" ? "Local practice — " : "") + (data.all_passed ? "All test cases passed" : "Some test cases still fail"));
+      setStatusNote((data.all_passed ? "All visible tests passed" : "Some visible tests still fail"));
       if (data.all_passed) playSound.success();
       else playSound.error();
     } catch (err) {

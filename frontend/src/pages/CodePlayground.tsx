@@ -1,3 +1,4 @@
+import { useCompilerWarmup } from "../hooks/useCompilerWarmup";
 import { browserCompilerEnabled, runBrowserCode } from "../services/browserCompiler";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -46,6 +47,7 @@ export default function CodePlayground() {
   const iframeRef = useRef(null);
 
   const activeFile = project.files.find((f) => f.id === activeFileId);
+  useCompilerWarmup(activeFile?.language || "");
 
   const updateFile = useCallback((fileId, content) => {
     setProject((prev) => ({

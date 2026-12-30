@@ -1,14 +1,15 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
+import {setAuthToken} from "../services/api/request";
+import {compilerApi} from "../services/api/coding";
 import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, runBrowserVisualTrace, type PracticeResult } from "../services/browserCompiler";
 
 vi.mock("@monaco-editor/react", () => ({ default: () => null }));
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
   canBackgroundCompile: vi.fn(() => false),
-  warmQuickPractice: vi.fn(),
   isStandaloneProgram: () => true,
   prepareBrowserRuntime: vi.fn(),
   precompileBrowserCode: vi.fn(),
@@ -34,9 +35,9 @@ function workspace() {
 }
 
 describe("public compiler execution lifecycle", () => {
-  beforeEach(() => runMock.mockReset());
+  beforeEach(() => { runMock.mockReset(); vi.mocked(canBackgroundCompile).mockReturnValue(false); vi.mocked(prepareBrowserRuntime).mockReset().mockResolvedValue(undefined); });
   beforeEach(() => visualTraceMock.mockReset());
-  afterEach(()=>{cleanup(); localStorage.clear(); vi.clearAllMocks(); vi.unstubAllEnvs();});
+  afterEach(()=>{cleanup(); setAuthToken(null); localStorage.clear(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs();});
 
   it.each([
     ["python", "def f(x):\n    return x*x\nprint(f(3))"],
@@ -51,10 +52,10 @@ describe("public compiler execution lifecycle", () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(true);
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
     await act(async()=>{render(<MemoryRouter initialEntries={["/compiler/"+lang+"/"]}><PublicCompiler /></MemoryRouter>);});
+    await waitFor(() => expect(prepareBrowserRuntime).toHaveBeenCalledTimes(1), {timeout:2000});
     const calls=vi.mocked(prepareBrowserRuntime).mock.calls;
-    expect(calls.length).toBeGreaterThanOrEqual(1);
-    expect(calls.every(([language]) => language === lang)).toBe(true);
-    expect(calls.some(([, , , force]) => force === true)).toBe(true);
+    expect(calls[0][0]).toBe(lang);
+    expect(calls[0][3]).toBe(true);
     expect(runMock).not.toHaveBeenCalled();
   });
 
@@ -78,24 +79,23 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.queryByText("runtime-1")).not.toBeInTheDocument();
   });
 
-  it("runs quick mode by default when available and respects an explicit full run",async()=>{
+  it("always runs the real compiler even with the historical Quick flag",async()=>{
     vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
-    runMock.mockResolvedValueOnce({...result("9"),engine:"quick"}).mockResolvedValueOnce(result("9"));
+    runMock.mockResolvedValueOnce({...result("9"),engine:"full"});
     workspace();
+    expect(screen.queryByRole("checkbox",{name:"Always use full compiler"})).not.toBeInTheDocument();
+    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python",expect.any(AbortSignal),expect.any(Function),true);
     await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
-    expect(runMock.mock.calls[0][8]).toBe(true);
-    expect(screen.getByText("Last run · Quick mode")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox",{name:"Always use full compiler"}));
-    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
-    expect(runMock.mock.calls[1][8]).toBe(false);
-    expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
+    expect(runMock).toHaveBeenCalledTimes(1);
+    expect(runMock.mock.calls[0][8]).toBeUndefined();
+    expect(screen.getByText("9")).toBeInTheDocument();
   });
 
-  it("does not prewarm the full runtime on a constrained Quick device", () => {
-    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+  it("starts preparation immediately on a constrained device", async () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(false);
-    workspace();
-    expect(prepareBrowserRuntime).not.toHaveBeenCalled();
+    await act(async()=>{workspace();});
+    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python",expect.any(AbortSignal),expect.any(Function),true);
+    expect(runMock).not.toHaveBeenCalled();
   });
 
   it("opens the visual lens without starting or blocking execution", async () => {
@@ -135,14 +135,80 @@ describe("public compiler execution lifecycle", () => {
     expect(within(runtimeTheatre).getByText("Write value")).toBeInTheDocument();
   });
 
-  it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {
-    vi.mocked(canBackgroundCompile).mockReturnValueOnce(true);
-    vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
+  it("requests one empty Python runtime immediately and cancels on exit", async () => {
     const page = workspace();
-    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python", expect.any(AbortSignal));
+    expect(prepareBrowserRuntime).toHaveBeenCalledTimes(1);
+    expect(prepareBrowserRuntime).toHaveBeenCalledWith("python", expect.any(AbortSignal), expect.any(Function), true);
     expect(runMock).not.toHaveBeenCalled();
     page.unmount();
     expect(vi.mocked(prepareBrowserRuntime).mock.calls[0][1]?.aborted).toBe(true);
+  });
+
+  it("never executes or compiles a Java draft after an idle edit", async () => {
+    vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
+    vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
+    localStorage.setItem("bountycode:public-compiler:java","public class Main { public static void main(String[] args) { while(false) {} } }");
+    render(<MemoryRouter initialEntries={["/compiler/java/"]}><PublicCompiler /></MemoryRouter>);
+    await act(async()=>new Promise(resolve=>setTimeout(resolve,2100)));
+    expect(prepareBrowserRuntime).toHaveBeenCalledTimes(1);
+    expect(runMock).not.toHaveBeenCalled();
+  });
+
+  it("an immediate Run can join the already-started preparation", async () => {
+    vi.mocked(prepareBrowserRuntime).mockReturnValueOnce(new Promise(()=>{}));
+    runMock.mockResolvedValueOnce(result("42"));
+    workspace();
+    expect(prepareBrowserRuntime).toHaveBeenCalledTimes(1);
+    const preparing = vi.mocked(prepareBrowserRuntime).mock.calls[0][1];
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(preparing?.aborted).toBe(false);
+    expect(prepareBrowserRuntime).toHaveBeenCalledTimes(1);
+    expect(runMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("42")).toBeInTheDocument();
+  });
+
+  it("does not warm runtime on examples pages", async () => {
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
+    render(<MemoryRouter initialEntries={["/compiler/c/examples/"]}><PublicCompiler /></MemoryRouter>);
+    await act(async()=>{});
+    expect(prepareBrowserRuntime).not.toHaveBeenCalled();
+  });
+
+  it("uses local execution first for capable signed-in learners", async () => {
+    setAuthToken("test-session");
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
+    const server=vi.spyOn(compilerApi,"executeCode");
+    runMock.mockResolvedValueOnce(result("42"));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(runMock).toHaveBeenCalledTimes(1);
+    expect(server).not.toHaveBeenCalled();
+    expect(screen.getByText("42")).toBeInTheDocument();
+  });
+
+  it("uses the real compiler first even for constrained signed-in learners", async () => {
+    setAuthToken("test-session");
+    vi.mocked(canBackgroundCompile).mockReturnValue(false);
+    const server=vi.spyOn(compilerApi,"executeCode");
+    runMock.mockResolvedValueOnce(result("42"));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(runMock).toHaveBeenCalledTimes(1);
+    expect(server).not.toHaveBeenCalled();
+    expect(screen.getByText("42")).toBeInTheDocument();
+  });
+
+  it("falls back to the authenticated server only on browser infrastructure failure", async () => {
+    setAuthToken("test-session");
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
+    const server=vi.spyOn(compilerApi,"executeCode").mockResolvedValueOnce({success:true,stdout:"42"} as any);
+    runMock.mockRejectedValueOnce(new Error("Browser runtime unavailable. Your code is saved; try again."));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(server).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("42")).toBeInTheDocument();
   });
 
   it("allows only one execution when shortcuts arrive before React commits state", async () => {

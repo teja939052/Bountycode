@@ -1,3 +1,4 @@
+import { useCompilerWarmup } from "../../hooks/useCompilerWarmup";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { motion } from "framer-motion";
@@ -65,7 +66,7 @@ function formatMemory(bytes: number | null | undefined) {
 
 function summarizeVerdict(result: any) {
   if (!result) return { label: "Ready", tone: "text-brand-muted", detail: "Run samples or submit your solution" };
-  if (result.source === "browser-practice") return {label: result.all_passed ? "Samples passed" : result.success ? "Local run finished" : "Local practice failed", tone: result.success ? "text-emerald-600" : "text-brand-coral", detail:"Practice only — submit for verified grading"};
+  if (result.source === "browser-practice") return {label: result.all_passed ? "Samples passed" : result.success ? "Run finished" : "Run failed", tone: result.success ? "text-emerald-600" : "text-brand-coral", detail:"Practice only — submit for verified grading"};
   if (result.solved || result.all_passed) {
     return { label: "Accepted", tone: "text-emerald-600", detail: result.summary || "All checks passed" };
   }
@@ -88,6 +89,7 @@ type Props = {
 export default function LeetCodeEditorPanel({ problemId, problem, className = "", onSolved }: Props) {
   const reduced = useReducedMotion();
   const [language, setLanguage] = useState(() => getDefaultLanguage(problem));
+  useCompilerWarmup(language);
   const [code, setCode] = useState(() => loadCachedCode(problemId, getDefaultLanguage(problem)) || DEFAULT_CODE[getDefaultLanguage(problem)]);
   const [running, setRunning] = useState(false);
   const [submitting, setSubmitting] = useState(false);

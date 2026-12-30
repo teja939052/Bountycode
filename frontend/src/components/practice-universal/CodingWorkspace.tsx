@@ -8,8 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { canBackgroundCompile } from "@/services/browserCompiler";
-import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
+import { browserCompilerEnabled, prepareBrowserRuntime, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -271,11 +270,8 @@ function CodingWorkspaceSession({
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const runtimePrepareAbortRef = useRef<AbortController | null>(null);
-  const precompileAbortRef = useRef<AbortController | null>(null);
-  const precompileTimerRef = useRef<number | undefined>(undefined);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
-  const [runtimeReadyLanguage, setRuntimeReadyLanguage] = useState<string | null>(null);
 
   // Identity changes remount this session. Old async work cannot mutate a new
   // question or write an old draft into a different user's storage key.
@@ -286,23 +282,21 @@ function CodingWorkspaceSession({
   useEffect(() => {
     runtimePrepareAbortRef.current?.abort();
     runtimePrepareAbortRef.current = null;
-    setRuntimeReadyLanguage(null);
     const javaPrewarmEnabled = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
-    const supported = (currentLanguage === "c" || currentLanguage === "cpp" || javaPrewarmEnabled) && browserCompilerEnabled(currentLanguage);
-    if (!supported || !canBackgroundCompile()) return;
+    const supported = (currentLanguage !== "java" || javaPrewarmEnabled) && browserCompilerEnabled(currentLanguage);
+    if (!supported || document.hidden || navigator.onLine === false) return;
     const controller = new AbortController();
     runtimePrepareAbortRef.current = controller;
     setRuntimeProgress(null);
-    setRuntimeStatus(`Preparing ${currentLanguage === "java" ? "Java" : currentLanguage === "cpp" ? "C++" : "C"} locally while you edit…`);
+    setRuntimeStatus("Preparing execution…");
     void prepareBrowserRuntime(currentLanguage, controller.signal, progress => {
       if (runtimePrepareAbortRef.current !== controller || controller.signal.aborted) return;
       if (progress.total > 0) setRuntimeProgress(progress);
-    })
+    }, true)
       .then(() => {
         if (runtimePrepareAbortRef.current === controller && !controller.signal.aborted) {
-          setRuntimeReadyLanguage(currentLanguage);
           setRuntimeProgress(null);
-          setRuntimeStatus(`${currentLanguage === "java" ? "Java" : currentLanguage === "cpp" ? "C++" : "C"} runtime ready.`);
+          if (!abortRef.current) setRuntimeStatus(currentLanguage === "python" ? "" : "Ready to run.");
         }
       })
       .catch(() => {
@@ -312,68 +306,11 @@ function CodingWorkspaceSession({
         }
       })
       .finally(() => { if (runtimePrepareAbortRef.current === controller) runtimePrepareAbortRef.current = null; });
-    return () => { controller.abort(); };
+    return () => controller.abort();
   }, [currentLanguage]);
 
-  // Once the immutable runtime is ready, compile the current draft. Draft
-  // changes may cancel this short operation without throwing away runtime
-  // assets that took much longer to prepare.
-  useEffect(() => {
-    precompileAbortRef.current?.abort();
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
-    precompileAbortRef.current = null;
-    const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
-    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage) || runtimeReadyLanguage !== currentLanguage) return;
-    let source = code;
-    if (!isStandaloneProgram(currentLanguage, source)) {
-      const contract = parseFunctionContract(configuration.browserFunction);
-      if (!contract || (functionName && contract.name !== functionName) ||
-          !supportsFunctionContract(currentLanguage, contract) || !testCases.length) return;
-      try {
-        // The harness keeps the wrapper source stable and puts each sample's
-        // values on stdin, so compiling the first visible case prewarms every
-        // later case without sharing student execution state.
-        source = buildFunctionProgram(currentLanguage, code, contract, testCases[0].input).code;
-      } catch { return; }
-    }
-    if (!isStandaloneProgram(currentLanguage, source)) return;
-    const controller = new AbortController();
-    precompileAbortRef.current = controller;
-    const label = currentLanguage === "cpp" ? "C++" : "C";
-    setRuntimeProgress(null);
-    setRuntimeStatus(`Preparing this ${label} draft locally while you edit…`);
-    const timer = window.setTimeout(() => {
-      precompileTimerRef.current = undefined;
-      if (abortRef.current || !canBackgroundCompile()) {
-        precompileAbortRef.current = null;
-        setRuntimeStatus("");
-        return;
-      }
-      void precompileBrowserCode(currentLanguage, source, controller.signal, (progress) => {
-        if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
-        if (progress.loaded === progress.total) {
-          setRuntimeProgress(null);
-          setRuntimeStatus(`Compiling ${label} draft…`);
-        } else setRuntimeProgress(progress);
-      })
-        .then(() => {
-          if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-            setRuntimeProgress(null);
-            setRuntimeStatus("Draft ready.");
-          }
-        })
-        .catch(() => {
-          if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-            setRuntimeProgress(null);
-            setRuntimeStatus("Preparation failed. Run to retry.");
-          }
-        })
-        .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
-    }, 1200);
-    precompileTimerRef.current = timer;
-    return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-  }, [code, configuration.browserFunction, currentLanguage, functionName, testCases, runtimeReadyLanguage]);
+  // No speculative draft compilation: the existing exact-source runtime
+  // cache accelerates repeated explicit Run actions without consuming CPU on edits.
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
@@ -386,15 +323,11 @@ function CodingWorkspaceSession({
     if(key){try{window.localStorage.setItem(key,JSON.stringify(next));}catch{}}
   },[userId,draftIdentity]);
   const editCode=(next:string)=>{
-    if (next !== code) precompileAbortRef.current?.abort("draft-edited");
     setCode(next);saveDraft({...draftRef.current,[currentLanguage]:next});
   };
 
   const handleRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
-    precompileAbortRef.current = null;
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
     const version = ++executionVersionRef.current;
@@ -409,7 +342,7 @@ function CodingWorkspaceSession({
       const functionMode = Boolean(functionName || configuration.browserFunction != null);
       if(local&&functionMode&&(!contract||(functionName&&contract.name!==functionName)||!supportsFunctionContract(currentLanguage,contract)))throw new Error("This signature is not supported by browser practice. Verified submission remains available.");
       setLocalPractice(local);
-      setRuntimeStatus(local?"Preparing browser compiler…":"Running practice tests…");
+      setRuntimeStatus("Running practice tests…");
       const data: any = local
         ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionMode ? contract! : undefined,(phase,index,total)=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(`Test ${index}/${total}: ${phase}`);})
         : await api.executeCompilerTestCases({
@@ -432,9 +365,6 @@ function CodingWorkspaceSession({
 
   const handleCustomRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
-    clearTimeout(precompileTimerRef.current);
-    precompileTimerRef.current = undefined;
-    precompileAbortRef.current = null;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
@@ -544,7 +474,7 @@ function CodingWorkspaceSession({
         </div>}
       </div>}
       {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}
-      {localPractice && <p className="text-xs text-text-muted px-4">Local practice only — Submit for verified grading.</p>}
+      {localPractice && <p className="text-xs text-text-muted px-4">Sample runs are ungraded — Submit for verified grading.</p>}
       {/* Problem header */}
       <div className="p-4 border-b border-brand-primary/10 bg-gradient-to-r from-white to-brand-gold-pale">
         <div className="flex items-start justify-between gap-4">

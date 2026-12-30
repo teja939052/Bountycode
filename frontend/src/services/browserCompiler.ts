@@ -1,6 +1,5 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
-import {prepareQuickFrame,releaseQuickFrame,runQuick} from "./quickPractice";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
 import type { CompilerRuntimeTrace } from "./compilerVisualization";
 // Practice-only execution. Never use this result as assessment evidence.
@@ -40,34 +39,19 @@ export function canBackgroundCompile() {
   return document.visibilityState !== "hidden" && navigator.onLine !== false &&
     !device.connection?.saveData &&
     !["slow-2g","2g","3g"].includes(device.connection?.effectiveType ?? "") &&
-    (device.deviceMemory ?? Infinity) > 2 && (device.hardwareConcurrency || Infinity) > 2;
+    (device.deviceMemory ?? Infinity) > 4 && (device.hardwareConcurrency || Infinity) > 4;
 }
 export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
 }
 export async function runBrowserVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
-  let quickError: unknown;
-  if (import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
-    try {
-      const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-      const raw = await runQuick(origin, language, code, stdin, signal, true);
-      const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
-      if (trace?.evidence === "runtime-trace") return { ...trace, language, engine: "quick" };
-    } catch (error) {
-      if (signal?.aborted) throw new Error("Run cancelled.");
-      quickError = error;
-    }
-  }
-  return runBrowserFullVisualTrace(language, code, stdin, signal).catch((error) => {
-    if (quickError instanceof Error && language !== "c" && language !== "cpp" && language !== "java") throw quickError;
-    throw error;
-  });
+  return runBrowserFullVisualTrace(language, code, stdin, signal);
 }
 export async function runBrowserFullVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Full runtime tracing is unavailable for this language.");
   let profile: RuntimeProfile | undefined;
-  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, value => { profile = value; }, false, true);
+  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, value => { profile = value; }, true);
   const trace = result.trace;
   if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
   return { ...trace, language, engine: "full", ...(profile ? {profile} : {}) };
@@ -85,20 +69,24 @@ export function isStandaloneProgram(language: string, code: string): boolean {
 const FRAME_QUEUE_DEADLINE_MS = 240_000;
 // Keep a prepared compiler available while a student is actively studying,
 // while still bounding retained iframe memory when a page is abandoned.
-const FRAME_IDLE_EVICTION_MS = 10 * 60_000;
+const FRAME_IDLE_EVICTION_MS = 2 * 60_000;
 type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discard?: boolean) => void };
 type FrameWaiter = { background: boolean; grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
-let preconnectedOrigin = "";
+const preconnectedOrigins = new Set<string>();
 function preconnectCompiler(origin: string) {
-  if (preconnectedOrigin === origin || typeof document === "undefined") return;
+  if (preconnectedOrigins.has(origin) || typeof document === "undefined") return;
+  if (Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="preconnect"]')).some(link => link.href === origin + "/")) {
+    preconnectedOrigins.add(origin);
+    return;
+  }
   const link = document.createElement("link");
   link.rel = "preconnect";
   link.href = origin;
   link.crossOrigin = "anonymous";
   document.head.appendChild(link);
-  preconnectedOrigin = origin;
+  preconnectedOrigins.add(origin);
 }
 // C and C++ share a trusted compiler and a language-keyed program cache.
 // Python can retain the frame only if the bridge guarantees single-use workers.
@@ -117,12 +105,27 @@ function newFrame(origin: string, language: BrowserLanguage) {
 function disposeFrame(frame: HTMLIFrameElement, origin: string) {
   frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "dispose", id: crypto.randomUUID() }, origin);
 }
+// A student switching languages should not retain several heavyweight
+// compiler heaps. Leave in-flight work alone, retain the selected pool only.
+function evictIdleFrames(except?: string) {
+  for (const [key, entry] of framePool) {
+    if (key === except || entry.busy || entry.waiters.length) continue;
+    if (entry.idleTimer !== undefined) window.clearTimeout(entry.idleTimer);
+    if (entry.frame) {
+      disposeFrame(entry.frame, new URL(entry.frame.src).origin);
+      entry.frame.remove();
+    }
+    framePool.delete(key);
+  }
+}
 function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal, background = true): Promise<FrameLease> {
+  if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
+  const key = compilerPoolKey(origin, language);
+  evictIdleFrames(reusable ? key : undefined);
   if (!reusable) {
     const frame = newFrame(origin, language);
     return Promise.resolve({frame, created: true, release: () => { disposeFrame(frame, origin); frame.remove(); }});
   }
-  const key = compilerPoolKey(origin, language);
   let entry = framePool.get(key);
   if (!entry) {
     // The public compiler HTML can seed the full runtime before React mounts.
@@ -149,8 +152,16 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
         next.grant();
       } else {
         if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
+        // Do not retain an idle frame in a hidden tab, or alongside a
+        // newer active runtime. Active/queued leases are never evicted.
+        if (document.visibilityState === "hidden" || [...framePool].some(([other, value]) => other !== key && value.busy)) {
+          if (entry!.frame) disposeFrame(entry!.frame, origin);
+          entry!.frame?.remove();
+          framePool.delete(key);
+          return;
+        }
         entry!.idleTimer = window.setTimeout(() => {
-          if (!entry!.busy && !entry!.waiters.length) {
+          if (framePool.get(key) === entry && !entry!.busy && !entry!.waiters.length) {
             if (entry!.frame) disposeFrame(entry!.frame, origin);
             entry!.frame?.remove();
             framePool.delete(key);
@@ -205,11 +216,9 @@ type Warmup = { controller: AbortController; listeners: Set<(p: RuntimeProgress)
 const warmups = new Map<string, Warmup>();
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, force = false): Promise<void> {
   if (language !== "c" && language !== "cpp" && language !== "python" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
-  // A visible compiler page is explicit user intent. Its full runtime may be
-  // prepared even on a constrained device, so a complex first Run can reuse
-  // the isolated frame instead of beginning the download after the click.
-  if (language === "python" && !canBackgroundCompile() && !force) return Promise.resolve();
+  // Explicit manual preparation and Run remain available on every device.
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
+  if (!force && !canBackgroundCompile()) return Promise.resolve();
   let origin: string;
   try { origin = fullCompilerOrigin(location.origin); }
   catch (error) { return Promise.reject(error); }
@@ -282,14 +291,15 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
         if (language === "python") {
           // This is a hint, never a readiness claim. Release the frame
           // immediately so Run can use the worker even mid-initialization.
-          if (event.data.pythonPrime === true && event.data.pythonSingleUse === true && (canBackgroundCompile() || force)) {
+          if (event.data.pythonPrime === true && (event.data.pythonSingleUse === true || event.data.pythonPersistent === true) && (canBackgroundCompile() || force)) {
             lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prime-python",id,language}, origin);
           }
           finish();
           return;
         }
+        if (!force && !canBackgroundCompile()) { finish(new Error("Background preparation deferred.")); return; }
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language,
-          prepareNext:language === "java" && (canBackgroundCompile() || force)}, origin);
+          prepareNext:language === "java" && canBackgroundCompile()}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;
@@ -419,32 +429,10 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!events.length || events.length !== boundedEvents.length) return result;
   return {...result, trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: source.complete, truncated: source.truncated, events, executionMs: source.executionMs}};
 }
-export function warmQuickPractice() {
-  try {
-    const origin=compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN,location.origin);
-    prepareQuickFrame(origin);
-    return releaseQuickFrame;
-  } catch { return undefined; }
-}
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, tryQuick=false, trace=false): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, trace=false): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
-  const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-  preconnectCompiler(quickOrigin);
-  if (tryQuick && import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
-    onPhase?.("connecting");
-    const raw = await runQuick(quickOrigin,language,code,stdin,signal).catch(()=>null);
-    if (signal?.aborted) throw new Error("Run cancelled.");
-    if (raw) {
-      const result=normalizePracticeResult(raw);
-      if (canCompareObservation(result)) {
-        onPhase?.("completed");
-        return {...result,engine:"quick"};
-      }
-    }
-    onPhase?.("downloading");
-  }
   const origin = fullCompilerOrigin(location.origin);
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
@@ -489,9 +477,9 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin, trace,
-          prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
+          prepareNext: !trace && (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
-        try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
+        try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, {...result, engine:"full"}); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
         onPhase?.("failed");

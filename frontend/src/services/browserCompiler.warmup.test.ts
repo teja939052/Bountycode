@@ -20,57 +20,42 @@ afterEach(async () => {
   else Reflect.deleteProperty(HTMLIFrameElement.prototype, "sandbox");
   vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.useRealTimers();
 });
-it("binds quick results to the right origin, window and run, and strips grading claims",async()=>{
+it("binds real compiler output to the correct origin, window and run, ignoring legacy Quick flag",async()=>{
   vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
-  const run = runBrowserCode("java","source","27",undefined,undefined,undefined,undefined,undefined,true);
-  const frame=document.querySelector("iframe")!;
-  expect(frame.src).toBe(origin+"/bountyforge/quick/");
-  const source=frame.contentWindow!;
-  const post=vi.spyOn(source,"postMessage").mockImplementation(()=>{});
-  const send=(type:string,data={},sender=origin,owner:Window=source)=>window.dispatchEvent(new MessageEvent("message",{
-    source:owner,origin:sender,data:{protocol:"bountyforge-quick-v1",type,...data},
-  }));
-  send("ready",{},"https://wrong.example");
-  send("ready",{},origin,window);
+  const run = runBrowserCode("java","source","27");
+  const {frame,post,emit} = await frameBridge();
+  expect(frame.src).toBe(origin+"/ristretto/bountyforge/");
+  window.dispatchEvent(new MessageEvent("message",{origin:"https://wrong.example",source:frame.contentWindow,data:{protocol:"bountyforge-v1",type:"ready"}}));
+  window.dispatchEvent(new MessageEvent("message",{origin,source:window,data:{protocol:"bountyforge-v1",type:"ready"}}));
   expect(post).not.toHaveBeenCalled();
-  send("ready");
+  emit("ready",{javaSplitWorkers:true});
   const request=post.mock.calls[0][0];
   expect(request).toMatchObject({type:"run",language:"java",code:"source",stdin:"27"});
   const result={success:true,stdout:"28",stderr:"",exit_code:0,execution_time:0.001,verified:true,xp:999};
-  send("complete",{id:"old",result:{...result,stdout:"wrong"}});
-  send("complete",{id:request.id,result});
+  emit("result",{id:"old",result:{...result,stdout:"wrong"}});
+  emit("result",{id:request.id,result});
   const observed=await run;
-  expect(observed).toMatchObject({stdout:"28",engine:"quick",verified:false});
+  expect(observed).toMatchObject({stdout:"28",engine:"full",verified:false});
   expect(observed).not.toHaveProperty("xp");
 });
-it("does not start the full compiler after quick mode was cancelled",async()=>{
-  vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+it("cancels a full run before handshake without leaving an iframe",async()=>{
   const controller=new AbortController();
-  const run=runBrowserCode("c","code","",controller.signal,undefined,undefined,undefined,undefined,true);
+  const run=runBrowserCode("c","code","",controller.signal);
+  await frameBridge();
   controller.abort();
   await expect(run).rejects.toThrow("cancelled");
   expect(document.querySelector("iframe")).toBeNull();
 });
-it("forwards the unmodified source and input to the full compiler on a quick miss",async()=>{
-  vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
+it("forwards unmodified complex source and input directly to full compiler",async()=>{
   const code="print(sum(range(5)))";
-  const run=runBrowserCode("python",code,"raw",undefined,undefined,undefined,undefined,undefined,true);
-  const frame=document.querySelector("iframe")!;
-  const src=frame.contentWindow!;
-  const quick=vi.spyOn(src,"postMessage").mockImplementation(()=>{});
-  const emit=(data:object)=>window.dispatchEvent(new MessageEvent("message",{origin,source:src,data}));
-  const protocol="bountyforge-quick-v1";
-  emit({protocol,type:"ready"});
-  emit({protocol,type:"complete",id:quick.mock.calls[0][0].id,result:null});
-  await vi.advanceTimersByTimeAsync(0);
-  const full=document.querySelectorAll("iframe")[1].contentWindow!;
-  const post=vi.spyOn(full,"postMessage").mockImplementation(()=>{});
-  const send=(data:object)=>window.dispatchEvent(new MessageEvent("message",{origin,source:full,data:{protocol:"bountyforge-v1",...data}}));
-  send({type:"ready"});
+  const run=runBrowserCode("python",code,"raw");
+  const {post,emit,frame}=await frameBridge();
+  expect(frame.src).toBe(origin+"/bountyforge/");
+  emit("ready",{pythonSingleUse:true});
   const request=post.mock.calls[0][0];
   expect(request).toMatchObject({code,stdin:"raw",language:"python"});
-  send({type:"result",id:request.id,result:{success:true,stdout:"10",stderr:"",exit_code:0,execution_time:1}});
-  await expect(run).resolves.toMatchObject({stdout:"10",verified:false});
+  emit("result",{id:request.id,result:{success:true,stdout:"10",stderr:"",exit_code:0,execution_time:1}});
+  await expect(run).resolves.toMatchObject({stdout:"10",verified:false,engine:"full"});
 });
 async function frameBridge() {
   await Promise.resolve();
@@ -187,4 +172,75 @@ it("isolates a throwing progress callback from other subscribers", async () => {
   bridge.emit("prefetch-ready");
   await Promise.all([rejected, second]);
   expect(progress).toHaveBeenCalledTimes(1);
+});
+
+it("defers all full runtimes on a low memory device unless explicitly requested", async () => {
+  vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS", "true");
+  vi.stubEnv("VITE_BROWSER_JAVA_PREWARM", "true");
+  vi.spyOn(navigator,"hardwareConcurrency","get").mockReturnValue(4);
+  await Promise.all(["c","cpp","python","java"].map(language=>prepareBrowserRuntime(language)));
+  expect(document.querySelector("iframe")).toBeNull();
+  const manual = prepareBrowserRuntime("java",undefined,undefined,true);
+  const {post,emit}=await frameBridge();
+  emit("ready",{javaSplitWorkers:true});
+  const request=post.mock.calls.find(([message])=>message.type==="prefetch")![0];
+  emit("prefetch-ready",{id:request.id});
+  await manual;
+});
+
+it("keeps a prepared native frame warm for native runs but evicts it on language switch", async () => {
+  const warm = prepareBrowserRuntime("c");
+  const native = await runtime();
+  native.emit("prefetch-ready");
+  await warm;
+  const same = prepareBrowserRuntime("c");
+  expect(native.frame.isConnected).toBe(true);
+  // Re-handshake uses the same iframe, preserving its exact-source program cache.
+  await Promise.resolve();
+  const source = native.frame.contentWindow!;
+  window.dispatchEvent(new MessageEvent("message",{origin,source,data:{protocol:"bountyforge-v1",type:"ready"}}));
+  const request=native.post.mock.calls.filter(([message])=>message.type==="prefetch").at(-1)![0];
+  window.dispatchEvent(new MessageEvent("message",{origin,source,data:{protocol:"bountyforge-v1",type:"prefetch-ready",id:request.id}}));
+  await same;
+  const python=prepareBrowserRuntime("python");
+  const bridge=await frameBridge();
+  expect(native.frame.isConnected).toBe(false);
+  expect(document.querySelectorAll("iframe")).toHaveLength(1);
+  bridge.emit("ready",{pythonPrime:true,pythonPersistent:true});
+  await python;
+  expect(bridge.post.mock.calls.some(([message])=>message.type==="prime-python")).toBe(true);
+  vi.advanceTimersByTime(2*60_000+1);
+  expect(bridge.frame.isConnected).toBe(false);
+});
+
+it("can prime the deployed persistent Python bridge but never reuses its used interpreter", async () => {
+  const warm=prepareBrowserRuntime("python");
+  const {frame,post,emit}=await frameBridge();
+  const flags={pythonPrime:true,pythonPersistent:true,pythonSingleUse:false};
+  emit("ready",flags);
+  await warm;
+  expect(post.mock.calls.some(([message])=>message.type==="prime-python")).toBe(true);
+  const run=runBrowserCode("python","print(42)");
+  await Promise.resolve();
+  emit("ready",flags);
+  const request=post.mock.calls.find(([message])=>message.type==="run")![0];
+  expect(request.prepareNext).toBe(false);
+  emit("result",{id:request.id,result:{success:true,stdout:"42",stderr:"",exit_code:0,execution_time:0.01}});
+  await expect(run).resolves.toMatchObject({stdout:"42",verified:false});
+  expect(frame.isConnected).toBe(false);
+});
+
+it("adopts the full runtime frame seeded in the initial HTML instead of creating a duplicate", async () => {
+  const seeded=document.createElement("iframe");
+  seeded.dataset.bfRuntime="c";
+  seeded.src=origin+"/bountyforge/";
+  document.body.appendChild(seeded);
+  const warm=prepareBrowserRuntime("c",undefined,undefined,true);
+  const {frame,post,emit}=await frameBridge();
+  expect(frame).toBe(seeded);
+  expect(document.querySelectorAll("iframe")).toHaveLength(1);
+  emit("ready");
+  const request=post.mock.calls.find(([message])=>message.type==="prefetch")![0];
+  emit("prefetch-ready",{id:request.id});
+  await warm;
 });
