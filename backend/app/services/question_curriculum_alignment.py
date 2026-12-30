@@ -184,6 +184,12 @@ def _metadata_containers(candidate: Mapping[str, Any]) -> tuple[tuple[str, Mappi
 
     payload = _payload(candidate)
     containers: list[tuple[str, Mapping[str, Any]]] = [("candidate", candidate)]
+    source_identity = candidate.get("source_candidate_identity")
+    if isinstance(source_identity, Mapping):
+        # Recovery records keep source-owned canonical identifiers here. They
+        # are explicit provenance, not guesses from topic or prose, so the
+        # alignment report must not discard them.
+        containers.append(("source_candidate_identity", source_identity))
     for prefix, root in (("candidate", candidate), ("payload", payload)):
         for name in ("metadata", "curriculum", "allocation", "mapping"):
             value = root.get(name)

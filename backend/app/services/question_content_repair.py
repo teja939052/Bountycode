@@ -9,8 +9,10 @@ payload is always explicitly unverified and quarantined.
 from __future__ import annotations
 
 from copy import deepcopy
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
+import re
 from typing import Any, Iterable, Mapping
 
 from app.services.question_release import digest, normalize_question, normalize_tag
@@ -18,10 +20,24 @@ from app.services.question_quality import validate_structure
 from app.services.question_visualization import resolve_engine
 
 
-SERVICE_VERSION = "question-content-repair.v1"
+SERVICE_VERSION = "question-content-repair.v2"
 UNVERIFIED = "UNVERIFIED"
 QUARANTINED = "QUARANTINED"
 MAX_BATCH = 10_000
+
+_ESTIMATED_MINUTE_ALIASES = (
+    "estimated_minutes",
+    "estimated_time",
+    "time_estimate",
+    "duration_minutes",
+)
+_MINUTE_VALUE_RE = re.compile(r"^\s*([0-9]+(?:\.[0-9]+)?)\s*(?:minutes?|mins?|m)?\s*$", re.IGNORECASE)
+_CASE_ALIAS_GROUPS = (
+    ("test_cases", ("testcases", "visible_test_cases", "visible_testcases")),
+    ("hidden_test_cases", ("hidden_testcases", "hidden_tests")),
+)
+_HINT_ALIAS_FIELDS = ("hints", "progressive_hints", "hint_steps", "hint_ladder", "hint")
+_REASONING_ALIAS_FIELDS = ("reasoning_steps", "steps")
 
 
 def _present(value: Any) -> bool:
@@ -62,6 +78,104 @@ def _comparison_value(field: str, value: Any) -> Any:
     if isinstance(value, str):
         return value.strip()
     return value
+
+
+def _equivalent_value(value: Any) -> Any:
+    """Return a stable comparison form without rewriting the source value."""
+
+    if isinstance(value, tuple):
+        value = list(value)
+    try:
+        return json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+    except (TypeError, ValueError):
+        return repr(value)
+
+
+def _numeric_minutes(value: Any) -> int | float | None:
+    """Parse only an explicit positive numeric minute value.
+
+    Unit-bearing strings are accepted only when the numeric value is otherwise
+    unambiguous.  Words, ranges, booleans, and inferred values are rejected.
+    """
+
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float, Decimal)):
+        try:
+            number = Decimal(str(value))
+        except (InvalidOperation, ValueError):
+            return None
+    elif isinstance(value, str):
+        match = _MINUTE_VALUE_RE.fullmatch(value)
+        if not match:
+            return None
+        try:
+            number = Decimal(match.group(1))
+        except InvalidOperation:
+            return None
+    else:
+        return None
+    if not number.is_finite() or number <= 0:
+        return None
+    if number == number.to_integral_value():
+        return int(number)
+    return float(number)
+
+
+def _repair_estimated_minutes(payload: dict[str, Any], changes: list[dict[str, Any]], reasons: list[str]) -> None:
+    """Canonicalize equivalent explicit time aliases, otherwise preserve them."""
+
+    populated = [(field, payload.get(field)) for field in _ESTIMATED_MINUTE_ALIASES if _present(payload.get(field))]
+    if not populated:
+        return
+    parsed = [(field, _numeric_minutes(value)) for field, value in populated]
+    if any(value is None for _, value in parsed):
+        reasons.append("invalid_estimated_minutes_alias")
+        return
+    values = {value for _, value in parsed}
+    if len(values) != 1:
+        _conflict(reasons, "estimated_minutes")
+        return
+
+    canonical = next(iter(values))
+    if payload.get("estimated_minutes") != canonical:
+        payload["estimated_minutes"] = canonical
+        source = next(field for field, value in parsed if value == canonical)
+        _change(changes, "estimated_minutes", source, "canonical_numeric_estimated_minutes")
+    for field, _ in populated:
+        if field == "estimated_minutes":
+            continue
+        payload.pop(field, None)
+        _change(changes, field, field, "collapse_equivalent_estimated_minutes_alias")
+
+
+def _collapse_alias_group(
+    payload: dict[str, Any],
+    target: str,
+    aliases: tuple[str, ...],
+    changes: list[dict[str, Any]],
+    reasons: list[str],
+) -> Any:
+    """Collapse a representation alias only after semantic equality is proven."""
+
+    names = (target,) + aliases
+    populated = [(name, payload.get(name)) for name in names if _present(payload.get(name))]
+    if not populated:
+        return None
+    baseline = _equivalent_value(populated[0][1])
+    if any(_equivalent_value(value) != baseline for _, value in populated[1:]):
+        _conflict(reasons, target)
+        return None
+    canonical_value = deepcopy(populated[0][1])
+    if not _present(payload.get(target)):
+        payload[target] = canonical_value
+        _change(changes, target, populated[0][0], "unambiguous_schema_alias")
+    for field, _ in populated:
+        if field == target:
+            continue
+        payload.pop(field, None)
+        _change(changes, field, field, f"collapse_equivalent_{target}_alias")
+    return payload.get(target)
 
 
 def _change(changes: list[dict[str, Any]], field: str, source: str, reason: str) -> None:
@@ -164,59 +278,166 @@ def _extract_text_shape(value: Any, *, field: str, reasons: list[str]) -> str | 
     return baseline
 
 
-def _repair_explanation_and_hints(payload: dict[str, Any], changes: list[dict[str, Any]], reasons: list[str]) -> None:
-    solution = payload.get("solution") if isinstance(payload.get("solution"), Mapping) else {}
+def _normalize_hint_value(value: Any, field: str, reasons: list[str]) -> list[str] | None:
+    if isinstance(value, str):
+        text = value.strip()
+        if text:
+            return [text]
+        reasons.append(f"invalid_{field}_shape")
+        return None
+    if not isinstance(value, (list, tuple)):
+        reasons.append(f"invalid_{field}_shape")
+        return None
+    normalized: list[str] = []
+    for hint in value:
+        if isinstance(hint, str):
+            text = hint.strip()
+        elif isinstance(hint, Mapping):
+            candidates = [
+                hint.get(key)
+                for key in ("text", "hint", "content", "explanation")
+                if _present(hint.get(key))
+            ]
+            if not candidates or any(str(item).strip() != str(candidates[0]).strip() for item in candidates[1:]):
+                reasons.append(f"ambiguous_{field}_shape")
+                return None
+            text = str(candidates[0]).strip()
+        else:
+            reasons.append(f"invalid_{field}_shape")
+            return None
+        if not text:
+            reasons.append(f"invalid_{field}_shape")
+            return None
+        normalized.append(text)
+    if not normalized:
+        reasons.append(f"invalid_{field}_shape")
+        return None
+    return normalized
 
-    if not _present(payload.get("explanation")) and _present(solution.get("explanation")):
-        explanation = _extract_text_shape(solution.get("explanation"), field="explanation", reasons=reasons)
-        if explanation:
-            payload["explanation"] = explanation
-            _change(changes, "explanation", "solution.explanation", "explicit_learner_explanation_alias")
-    elif _present(payload.get("explanation")):
+
+def _repair_hints(payload: dict[str, Any], changes: list[dict[str, Any]], reasons: list[str]) -> None:
+    """Collapse only equivalent explicit hint aliases; never use answer fields."""
+
+    solution = payload.get("solution") if isinstance(payload.get("solution"), Mapping) else {}
+    sources: list[tuple[str, Any]] = [
+        (field, payload.get(field))
+        for field in _HINT_ALIAS_FIELDS
+        if _present(payload.get(field))
+    ]
+    if _present(solution.get("hints")):
+        sources.append(("solution.hints", solution["hints"]))
+    if not sources:
+        return
+
+    normalized_sources: list[tuple[str, list[str]]] = []
+    for field, value in sources:
+        normalized = _normalize_hint_value(value, field, reasons)
+        if normalized is None:
+            return
+        normalized_sources.append((field, normalized))
+    baseline = normalized_sources[0][1]
+    if any(value != baseline for _, value in normalized_sources[1:]):
+        _conflict(reasons, "hints")
+        return
+
+    if payload.get("hints") != baseline:
+        payload["hints"] = deepcopy(baseline)
+        _change(changes, "hints", normalized_sources[0][0], "canonical_hint_text_shape")
+    for field, _ in normalized_sources:
+        if field == "hints" or field == "solution.hints":
+            continue
+        payload.pop(field, None)
+        _change(changes, field, field, "collapse_equivalent_hint_alias")
+
+
+def _reasoning_steps(value: Any, field: str, reasons: list[str]) -> list[str] | None:
+    if isinstance(value, str):
+        text = value.strip()
+        return [text] if text else None
+    if not isinstance(value, (list, tuple)):
+        reasons.append(f"invalid_{field}_shape")
+        return None
+    steps: list[str] = []
+    for step in value:
+        if isinstance(step, str):
+            text = step.strip()
+        elif isinstance(step, Mapping):
+            candidates = [
+                step.get(key)
+                for key in ("step", "text", "reasoning", "content")
+                if _present(step.get(key))
+            ]
+            if not candidates or any(str(item).strip() != str(candidates[0]).strip() for item in candidates[1:]):
+                reasons.append(f"ambiguous_{field}_shape")
+                return None
+            text = str(candidates[0]).strip()
+        else:
+            reasons.append(f"invalid_{field}_shape")
+            return None
+        if not text:
+            reasons.append(f"invalid_{field}_shape")
+            return None
+        steps.append(text)
+    return steps or None
+
+
+def _repair_explanation(payload: dict[str, Any], changes: list[dict[str, Any]], reasons: list[str]) -> None:
+    solution = payload.get("solution") if isinstance(payload.get("solution"), Mapping) else {}
+    explanation_present = _present(payload.get("explanation")) or _present(solution.get("explanation"))
+    if _present(payload.get("explanation")):
         explanation = _extract_text_shape(payload["explanation"], field="explanation", reasons=reasons)
         if explanation and explanation != payload["explanation"]:
             payload["explanation"] = explanation
             _change(changes, "explanation", "explanation", "canonical_text_shape")
-
-    if not _present(payload.get("hints")) and _present(solution.get("hints")):
-        payload["hints"] = deepcopy(solution["hints"])
-        _change(changes, "hints", "solution.hints", "explicit_hint_alias")
-    elif isinstance(payload.get("hints"), str):
-        payload["hints"] = [payload["hints"].strip()]
-        _change(changes, "hints", "hints", "canonical_hint_list")
-
-    hints = payload.get("hints")
-    if hints is None:
         return
-    if not isinstance(hints, list):
-        reasons.append("invalid_hints_shape")
+    if _present(solution.get("explanation")):
+        explanation = _extract_text_shape(solution["explanation"], field="explanation", reasons=reasons)
+        if explanation:
+            payload["explanation"] = explanation
+            _change(changes, "explanation", "solution.explanation", "explicit_learner_explanation_alias")
         return
-    normalized: list[str] = []
-    for hint in hints:
-        if isinstance(hint, str):
-            text = hint.strip()
-        elif isinstance(hint, Mapping):
-            candidates = [hint.get(key) for key in ("text", "hint", "content", "explanation") if _present(hint.get(key))]
-            if not candidates or any(str(item).strip() != str(candidates[0]).strip() for item in candidates[1:]):
-                reasons.append("ambiguous_hint_shape")
-                return
-            text = str(candidates[0]).strip()
-        else:
-            reasons.append("invalid_hints_shape")
+    if explanation_present:
+        return
+
+    sources: list[tuple[str, Any]] = [
+        (field, payload.get(field))
+        for field in _REASONING_ALIAS_FIELDS
+        if _present(payload.get(field))
+    ]
+    if _present(solution.get("reasoning_steps")):
+        sources.append(("solution.reasoning_steps", solution["reasoning_steps"]))
+    if _present(solution.get("steps")):
+        sources.append(("solution.steps", solution["steps"]))
+    if not sources:
+        reasons.append("missing_reasoning_steps_for_explanation")
+        return
+
+    normalized_sources: list[tuple[str, list[str]]] = []
+    for field, value in sources:
+        steps = _reasoning_steps(value, field, reasons)
+        if steps is None:
             return
-        if not text:
-            reasons.append("invalid_hints_shape")
-            return
-        normalized.append(text)
-    if normalized != hints:
-        payload["hints"] = normalized
-        _change(changes, "hints", "hints", "canonical_hint_text_shape")
+        normalized_sources.append((field, steps))
+    baseline = normalized_sources[0][1]
+    if any(value != baseline for _, value in normalized_sources[1:]):
+        _conflict(reasons, "reasoning_steps")
+        return
+    if len(baseline) < 2:
+        reasons.append("insufficient_reasoning_steps_for_explanation")
+        return
+
+    payload["explanation"] = "\n".join(f"{index}. {step}" for index, step in enumerate(baseline, start=1))
+    _change(changes, "explanation", normalized_sources[0][0], "direct_ordered_reasoning_rendering")
+
+
+def _repair_explanation_and_hints(payload: dict[str, Any], changes: list[dict[str, Any]], reasons: list[str]) -> None:
+    _repair_explanation(payload, changes, reasons)
+    _repair_hints(payload, changes, reasons)
 
 
 def _case_sources(payload: dict[str, Any], hidden: bool, changes: list[dict[str, Any]], reasons: list[str]) -> list[Any] | None:
-    canonical = "hidden_test_cases" if hidden else "test_cases"
-    aliases = ("hidden_testcases", "hidden_tests") if hidden else ("testcases",)
-    _coalesce_alias(payload, canonical, aliases, changes, reasons)
+    canonical, aliases = _CASE_ALIAS_GROUPS[1 if hidden else 0]
+    _collapse_alias_group(payload, canonical, aliases, changes, reasons)
     cases = payload.get(canonical)
     if cases is None:
         return None
@@ -329,7 +550,7 @@ def repair_candidate(candidate: Mapping[str, Any]) -> dict[str, Any]:
     _coalesce_alias(payload, "rubric", ("evaluation_rubric",), changes, reasons)
     _coalesce_alias(payload, "difficulty", ("level",), changes, reasons)
     _coalesce_alias(payload, "language", ("programming_language",), changes, reasons)
-    _coalesce_alias(payload, "estimated_minutes", ("estimated_time",), changes, reasons)
+    _repair_estimated_minutes(payload, changes, reasons)
     _normalize_options_shape(payload, changes, reasons)
     _repair_constraints(payload, changes, reasons)
     _repair_expected_outputs(payload, changes, reasons)
@@ -356,19 +577,33 @@ def repair_candidate(candidate: Mapping[str, Any]) -> dict[str, Any]:
         _change(changes, "trust_status", "repair_policy", "force_unverified_quarantine")
 
     unique_reasons = list(dict.fromkeys(reasons))
+    original_digest = _stable_digest(original)
+    repaired_digest = _stable_digest(payload)
+    candidate_id = str(candidate.get("candidate_id") or payload.get("id") or "unknown")
+    repair_provenance = {
+        "status": UNVERIFIED,
+        "promotion_allowed": False,
+        "repair_service_version": SERVICE_VERSION,
+        "candidate_id": candidate_id,
+        "source_payload_sha256": original_digest,
+        "normalized_payload_sha256": repaired_digest,
+        "payload_hash_changed": original_digest != repaired_digest,
+        "source_provenance_preserved": "provenance" in original,
+    }
     content_changed = any(
         change.get("field") not in {"trust_status", "serving_status", "candidate_status", "is_active"}
         for change in changes
     )
     return {
         "service_version": SERVICE_VERSION,
-        "candidate_id": str(candidate.get("candidate_id") or payload.get("id") or "unknown"),
-        "original_digest": _stable_digest(original),
-        "repaired_digest": _stable_digest(payload),
+        "candidate_id": candidate_id,
+        "original_digest": original_digest,
+        "repaired_digest": repaired_digest,
         "changed": payload != original,
         "content_changed": content_changed,
         "payload": payload,
         "changes": changes,
+        "provenance": repair_provenance,
         "quarantine": {
             "quarantined": True,
             "reasons": unique_reasons,

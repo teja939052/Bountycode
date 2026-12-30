@@ -64,6 +64,20 @@ def test_classification_reads_explicit_nested_metadata_and_builds_stable_key():
     assert result["blocked"] is False
 
 
+def test_recovery_source_identity_is_used_for_explicit_canonical_skill():
+    candidate = _candidate(metadata=False)
+    candidate["source_candidate_identity"] = {
+        "canonical_skill_id": "dsa.arrays",
+        "concept_id": "dsa.arrays",
+        "lesson_slug": "arrays_basics",
+    }
+
+    result = classify_candidate(candidate)
+
+    assert result["canonical_skill_id"] == "dsa.arrays"
+    assert "canonical_skill_missing" not in result["issues"]
+
+
 def test_boolean_independence_metadata_is_explicit_purpose_metadata():
     candidate = _candidate("boolean-independent", purpose=None)
     candidate["payload"]["metadata"]["is_independent"] = True

@@ -30,6 +30,7 @@ from typing import Any, Iterable, Mapping, Sequence
 from app.services.question_candidate_quality import validate_candidate
 from app.services.question_mapping_registry import derive_canonical_mappings
 from app.services.question_curriculum_alignment import align_question_candidates
+from app.services.question_duplicate_resolution import resolve_question_duplicates
 from app.services.question_materialized_bank import (
     DEFAULT_BANK_DIR, EXPECTED_MATERIALIZED_COUNT, load_materialized_candidates,
 )
@@ -642,12 +643,37 @@ def process_materialized_bank(
         evidence[candidate_id] = {"evidence_rows": rows}
     bank_paths = {domain: data["path"] for domain, data in bank["file_evidence"].items()}
     curriculum = align_question_candidates(candidates)
+    duplicates = resolve_question_duplicates(candidates, target_unique_count=EXPECTED_MATERIALIZED_COUNT)
+    duplicate_by_id = {
+        row.get("candidate_id"): row
+        for row in duplicates.get("records", [])
+        if _text(row.get("candidate_id"))
+    }
+    # Keep the curriculum projection conservative: a non-representative
+    # duplicate cannot consume an allocation slot even when its other fields
+    # look complete. The selected representative remains subject to every
+    # independent content and review gate.
+    for row in curriculum.get("records", []):
+        decision = duplicate_by_id.get(row.get("record_id"))
+        if not isinstance(decision, Mapping):
+            continue
+        row["duplicate_resolution"] = {
+            "keep": decision.get("keep") is True,
+            "decision": decision.get("decision"),
+            "representative_candidate_id": decision.get("representative_candidate_id"),
+        }
+        if decision.get("keep") is not True:
+            row["blocked"] = True
+            row["allocation_key"] = None
+            row["issues"] = sorted(set(row.get("issues", [])) | {"duplicate_non_representative"})
+    curriculum["summary"]["duplicate_resolution"] = duplicates.get("summary", {})
     alignment_by_id = {row["record_id"]: row for row in curriculum["records"] if row.get("record_id")}
     artifact = process_candidates(
         candidates, bank_paths=bank_paths, external_evidence=evidence,
         curriculum_alignment=alignment_by_id,
     )
     artifact["summary"]["curriculum_alignment"] = curriculum["summary"]
+    artifact["summary"]["duplicate_resolution"] = duplicates.get("summary", {})
     artifact["content"] = {
         "bank_version": bank["bank_version"],
         "manifest_path": bank["manifest_path"],

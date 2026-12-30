@@ -36,6 +36,14 @@ ARTIFACT_VERSION = "question-compiler-certification-artifact.v1"
 SUPPORTED_LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 RUNTIME_TOOLS = {"c": ("gcc",), "cpp": ("g++",), "python": ("python",), "java": ("javac", "java")}
 _ALIASES = {"c++": "cpp", "cxx": "cpp", "py": "python"}
+LANGUAGE_MATRIX_ORDER = ("c", "cpp", "python", "java")
+_SOLUTION_MAPPING_KEYS = ("reference_solutions", "solutions")
+_CONTRACT_KEYS = ("compiler_contract", "execution_contract", "contract", "function_contract", "class_contract")
+_LEGACY_CONTRACT_KEYS = (
+    "contract_type", "kind", "mode", "function_name", "method_name", "class_name",
+    "parameters", "parameter_types", "returns", "return_type", "receiver",
+)
+_CASE_KEYS = ("visible_test_cases", "visible_cases", "hidden_test_cases", "hidden_testcases", "test_cases", "testcases")
 _STATUSES = ("passed", "failed", "pending")
 
 PythonExecutor = Callable[..., Awaitable[Mapping[str, Any]]]
@@ -50,6 +58,11 @@ def _text(value: Any) -> str:
 def _payload(candidate: Mapping[str, Any]) -> Mapping[str, Any]:
     value = candidate.get("payload")
     return value if isinstance(value, Mapping) else {}
+
+
+def _normalize_language(language: Any) -> str:
+    value = _text(language).lower()
+    return _ALIASES.get(value, value)
 
 
 def payload_digest(payload: Mapping[str, Any]) -> str:
@@ -130,6 +143,142 @@ def _solution_code(payload: Mapping[str, Any]) -> str | None:
     return None
 
 
+def _implementation_code(value: Any) -> str | None:
+    if isinstance(value, str) and value.strip():
+        return value
+    if not isinstance(value, Mapping):
+        return None
+    for key in ("code", "source", "solution", "reference_solution"):
+        nested = value.get(key)
+        if isinstance(nested, str) and nested.strip():
+            return nested
+        if isinstance(nested, Mapping):
+            code = nested.get("code")
+            if isinstance(code, str) and code.strip():
+                return code
+    return None
+
+
+def _contract_spec(value: Mapping[str, Any]) -> tuple[str, str | None, Any] | None:
+    explicit = [(key, value[key]) for key in _CONTRACT_KEYS if key in value]
+    if explicit:
+        first_key, first_value = explicit[0]
+        if any(item != first_value for _, item in explicit[1:]):
+            return ("conflict", None, None)
+        return ("explicit", first_key, first_value)
+    legacy = {key: value[key] for key in _LEGACY_CONTRACT_KEYS if key in value}
+    if legacy:
+        return ("legacy", None, legacy)
+    return None
+
+
+def _spec_equal(left: tuple[str, str | None, Any], right: tuple[str, str | None, Any]) -> bool:
+    if left[0] != right[0]:
+        return False
+    if left[0] == "explicit":
+        return left[2] == right[2]
+    return left[2] == right[2]
+
+
+def _matrix_payload(value: Mapping[str, Any]) -> Mapping[str, Any]:
+    candidate_payload = value.get("payload")
+    return candidate_payload if isinstance(candidate_payload, Mapping) else value
+
+
+def select_language_matrix(candidate_or_payload: Mapping[str, Any]) -> dict[str, Any]:
+    """Select only explicitly supplied C/C++/Python/Java implementations.
+
+    The selector is intentionally content-preserving: it only discovers code
+    already present in ``solutions`` or ``reference_solutions``.  Missing
+    languages are reported independently from execution failures so callers
+    cannot mistake a partial matrix for a complete certification.
+    """
+
+    payload = _matrix_payload(candidate_or_payload)
+    seen_mapping = False
+    implementations: dict[str, dict[str, Any]] = {}
+    invalid_languages: list[str] = []
+    unsupported_languages: list[str] = []
+    conflicts: list[str] = []
+    for mapping_key in _SOLUTION_MAPPING_KEYS:
+        raw_mapping = payload.get(mapping_key)
+        if raw_mapping is None:
+            continue
+        seen_mapping = True
+        if not isinstance(raw_mapping, Mapping):
+            invalid_languages.append(f"{mapping_key}:not_mapping")
+            continue
+        for raw_language, raw_implementation in raw_mapping.items():
+            language = _normalize_language(raw_language)
+            if language not in SUPPORTED_LANGUAGES:
+                unsupported_languages.append(_text(raw_language) or "<missing>")
+                continue
+            code = _implementation_code(raw_implementation)
+            contract = raw_implementation if isinstance(raw_implementation, Mapping) else {}
+            spec = _contract_spec(contract)
+            if spec is not None and spec[0] == "conflict":
+                invalid_languages.append(f"{language}:conflicting_contract")
+                continue
+            fingerprint = json.dumps(raw_implementation, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+            existing = implementations.get(language)
+            if existing is not None:
+                if existing["fingerprint"] != fingerprint:
+                    conflicts.append(language)
+                continue
+            if code is None:
+                invalid_languages.append(f"{language}:missing_code")
+                continue
+            implementations[language] = {
+                "language": language,
+                "code": code,
+                "contract_spec": spec,
+                "case_overrides": {key: raw_implementation[key] for key in _CASE_KEYS if isinstance(raw_implementation, Mapping) and key in raw_implementation},
+                "source_key": mapping_key,
+                "fingerprint": fingerprint,
+            }
+
+    implemented = [language for language in LANGUAGE_MATRIX_ORDER if language in implementations]
+    missing = [language for language in LANGUAGE_MATRIX_ORDER if language not in implementations]
+    return {
+        "explicit": seen_mapping,
+        "required_languages": list(LANGUAGE_MATRIX_ORDER),
+        "implementations": implementations,
+        "implemented_languages": implemented,
+        "missing_languages": missing,
+        "missing_language_implementations": missing,
+        "invalid_language_implementations": _unique(sorted(invalid_languages)),
+        "unsupported_languages": _unique(sorted(unsupported_languages)),
+        "conflicting_languages": _unique(sorted(conflicts)),
+        "complete": bool(seen_mapping) and not missing and not invalid_languages and not conflicts and not unsupported_languages,
+    }
+
+
+def _language_document(payload: Mapping[str, Any], implementation: Mapping[str, Any]) -> tuple[dict[str, Any], bool]:
+    document = dict(payload)
+    for key in (*_SOLUTION_MAPPING_KEYS, "solution", "reference_solution", *_CONTRACT_KEYS, *_LEGACY_CONTRACT_KEYS):
+        document.pop(key, None)
+    document["language"] = implementation["language"]
+    document["solution"] = {"language": implementation["language"], "code": implementation["code"]}
+
+    top_spec = _contract_spec(payload)
+    implementation_spec = implementation.get("contract_spec")
+    conflict = False
+    if implementation_spec is not None:
+        if top_spec is not None and not _spec_equal(top_spec, implementation_spec):
+            conflict = True
+        if implementation_spec[0] == "explicit":
+            document[implementation_spec[1]] = implementation_spec[2]
+        elif implementation_spec[0] == "legacy":
+            document.update(implementation_spec[2])
+    elif top_spec is not None:
+        if top_spec[0] == "explicit":
+            document[top_spec[1]] = top_spec[2]
+        elif top_spec[0] == "legacy":
+            document.update(top_spec[2])
+    document.update(implementation.get("case_overrides", {}))
+    return document, conflict
+
+
 def _prepare_document(payload: Mapping[str, Any]) -> dict[str, Any]:
     document = dict(payload)
     # Materialized legacy coding rows use test_cases for visible cases and a
@@ -162,6 +311,8 @@ def _reason(code: str) -> str:
         "case_execution_error": "At least one grading case raised an execution error.",
         "output_mismatch": "At least one supplied expected output disagreed with isolated execution.",
         "runtime_timeout": "The isolated runtime timed out before complete case evidence was produced.",
+        "language_implementation_contract_conflict": "The language implementation declares a contract that conflicts with the question contract.",
+        "missing_language_implementations": "One or more required language implementations were not supplied.",
     }.get(code, code)
 
 
@@ -254,10 +405,16 @@ def _apply_result(record: dict[str, Any], result: Mapping[str, Any], prepared: P
     return _failed(record, failure or "output_mismatch")
 
 
-async def _certify_one(candidate: Mapping[str, Any], *, timeout: int, python_executor: PythonExecutor, native_executor: NativeExecutor, runtime_checker: RuntimeChecker) -> dict[str, Any]:
-    payload = _payload(candidate)
+async def _certify_one(
+    candidate: Mapping[str, Any], *, timeout: int, python_executor: PythonExecutor,
+    native_executor: NativeExecutor, runtime_checker: RuntimeChecker,
+    payload_override: Mapping[str, Any] | None = None,
+    precheck_reason_codes: Iterable[str] = (),
+) -> dict[str, Any]:
+    source_payload = _payload(candidate)
+    payload = payload_override if payload_override is not None else source_payload
     try:
-        digest = payload_digest(payload)
+        digest = payload_digest(source_payload)
     except (TypeError, ValueError):
         digest = None
     classification = classify_cases(_prepare_document(payload))
@@ -267,7 +424,7 @@ async def _certify_one(candidate: Mapping[str, Any], *, timeout: int, python_exe
         return _pending(record, ["payload_digest_unavailable"])
     if not _text(identity.get("candidate_id")) or not _text(identity.get("question_id")):
         return _pending(record, ["source_question_identity_missing"])
-    pending = list(classification.pending_reason_codes)
+    pending = list(precheck_reason_codes) + list(classification.pending_reason_codes)
     if _solution_code(payload) is None:
         pending.append("missing_solution_code")
     if pending:
@@ -313,6 +470,97 @@ async def _certify_one(candidate: Mapping[str, Any], *, timeout: int, python_exe
     return _apply_result(record, result, prepared)
 
 
+def _matrix_record(
+    candidate: Mapping[str, Any], matrix: Mapping[str, Any], language_records: Sequence[Mapping[str, Any]]
+) -> dict[str, Any]:
+    identity = source_question_identity(candidate)
+    try:
+        digest = payload_digest(_payload(candidate))
+    except (TypeError, ValueError):
+        digest = None
+    statuses = [record.get("status") for record in language_records]
+    missing = list(matrix.get("missing_language_implementations", []))
+    invalid = list(matrix.get("invalid_language_implementations", []))
+    conflicts = list(matrix.get("conflicting_languages", []))
+    pending_codes: list[str] = []
+    if missing:
+        pending_codes.append("missing_language_implementations")
+    if invalid or conflicts:
+        pending_codes.append("compiler_contract_prepare_failed")
+    if any(status == "pending" for status in statuses):
+        status = "pending"
+    elif pending_codes:
+        status = "pending"
+    elif any(status == "failed" for status in statuses):
+        status = "failed"
+    elif statuses and all(status == "passed" for status in statuses) and matrix.get("complete") is True:
+        status = "passed"
+    else:
+        status = "pending"
+
+    record = {
+        "certification_version": SERVICE_VERSION,
+        "candidate_id": identity.get("candidate_id"),
+        "question_id": identity.get("question_id"),
+        "source_question_identity": identity,
+        "payload_sha256": digest,
+        "content_digest": digest,
+        "current_payload_sha256": digest,
+        "language": "matrix",
+        "contract": None,
+        "contract_kind": "language_matrix",
+        "cases_available": sum(int(item.get("cases_available", 0) or 0) for item in language_records),
+        "cases_checked": sum(int(item.get("cases_checked", 0) or 0) for item in language_records),
+        "cases_passed": sum(int(item.get("cases_passed", 0) or 0) for item in language_records),
+        "score": None,
+        "case_results": [],
+        "status": status,
+        "pending_reason_codes": _unique(pending_codes),
+        "pending_reasons": [_reason(code) for code in _unique(pending_codes)],
+        "failure_reason_code": None if status != "failed" else "language_matrix_incomplete",
+        "runtime": {"languages": [dict(item.get("runtime", {})) for item in language_records]},
+        "expected_output_source": "materialized_payload_unverified",
+        "independent_correctness_verified": False,
+        "trust_status": "UNVERIFIED",
+        "serving_status": "QUARANTINED",
+        "promotion_allowed": False,
+        "release_eligible": False,
+        "implemented_languages": list(matrix.get("implemented_languages", [])),
+        "missing_language_implementations": missing,
+        "invalid_language_implementations": invalid,
+        "conflicting_languages": conflicts,
+        "language_certifications": [dict(item) for item in language_records],
+    }
+    return record
+
+
+async def _certify_matrix_candidate(
+    candidate: Mapping[str, Any], *, timeout: int, python_executor: PythonExecutor,
+    native_executor: NativeExecutor, runtime_checker: RuntimeChecker,
+) -> dict[str, Any]:
+    payload = _payload(candidate)
+    matrix = select_language_matrix(candidate)
+    language_records: list[Mapping[str, Any]] = []
+    for language in LANGUAGE_MATRIX_ORDER:
+        implementation = matrix["implementations"].get(language)
+        if implementation is None:
+            continue
+        document, contract_conflict = _language_document(payload, implementation)
+        precheck = ("language_implementation_contract_conflict",) if contract_conflict else ()
+        language_records.append(
+            await _certify_one(
+                candidate,
+                timeout=timeout,
+                python_executor=python_executor,
+                native_executor=native_executor,
+                runtime_checker=runtime_checker,
+                payload_override=document,
+                precheck_reason_codes=precheck,
+            )
+        )
+    return _matrix_record(candidate, matrix, language_records)
+
+
 def _summary(input_count: int, selected_count: int, records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     statuses = Counter(_text(record.get("status")) or "pending" for record in records)
     languages = Counter(_text(record.get("language")) or "<missing>" for record in records)
@@ -346,7 +594,22 @@ async def certify_candidates(candidates: Sequence[Mapping[str, Any]], *, workers
 
     async def run(candidate: Mapping[str, Any]) -> dict[str, Any]:
         async with semaphore:
-            return await _certify_one(candidate, timeout=max(1, int(timeout or 10)), python_executor=python_executor, native_executor=native_executor, runtime_checker=runtime_checker)
+            matrix = select_language_matrix(candidate)
+            if matrix["explicit"]:
+                return await _certify_matrix_candidate(
+                    candidate,
+                    timeout=max(1, int(timeout or 10)),
+                    python_executor=python_executor,
+                    native_executor=native_executor,
+                    runtime_checker=runtime_checker,
+                )
+            return await _certify_one(
+                candidate,
+                timeout=max(1, int(timeout or 10)),
+                python_executor=python_executor,
+                native_executor=native_executor,
+                runtime_checker=runtime_checker,
+            )
 
     records = await asyncio.gather(*(run(candidate) for candidate in selected))
     return {
@@ -393,6 +656,6 @@ __all__ = [
     "certify_candidates", "certify_materialized_bank", "certify_materialized_questions", "evidence_binding",
     "is_compiler_applicable", "is_evidence_bound", "payload_digest",
     "process_materialized_questions", "runtime_availability", "select_compiler_candidates",
-    "select_compiler_questions",
+    "select_compiler_questions", "select_language_matrix",
     "source_question_identity",
 ]

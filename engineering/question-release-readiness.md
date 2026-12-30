@@ -163,3 +163,32 @@ Do not publish, deduce tags, populate private family IDs, or mark human review
 from these numbers. Prioritize deduplicating and reviewing the independently
 calculated questions, then obtain original, source-backed missing content and
 contract-preserving independent C/C++/Python/Java/SQL tests.
+
+## 2026-12-30 continuation: conservative repair and duplicate resolution
+
+The safe repair path was applied to the versioned correction bank and rewrote
+3,365 records using only equivalent aliases, explicit numeric time values, and
+direct ordered renderings of existing reasoning steps. All 10,000 source
+evidence pointers and hashes were preserved; all 10,000 remain
+`UNVERIFIED`/`QUARANTINED`.
+
+The connected duplicate resolver found 6,477 representatives from 10,000
+records: 6,481 normalized prompt keys, 9,424 source-question identities, 774
+overlapping duplicate components, and 3,523 duplicate representatives dropped
+from allocation consideration. It never mutates or deletes source content.
+
+The current readiness rerun reports:
+
+| Measure | Count |
+|---|---:|
+| Records processed | 10,000 |
+| Visual gate passed | 10,000 |
+| Execution gate passed | 3,752 |
+| Structural gate passed | 0 |
+| Canonical curriculum allocation | 0 / 5,500 formative; 0 / 4,500 private |
+| Compiler gate passed | 0 |
+| Automated checked / release eligible | 0 / 0 |
+
+The compiler service now recognizes explicit C/C++/Python/Java solution
+matrices and preserves function, class and stdin/stdout contracts. It does not
+generate missing implementations or treat a partial matrix as certified.

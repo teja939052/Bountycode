@@ -127,3 +127,18 @@ checks) and 14 directly executed curriculum assertion tests passed.
 Full application regression is blocked by absent SQLAlchemy/pytest in this
 workspace. No original bank content, trusted release, production or database
 state was changed. Publication remains blocked.
+
+## Batch 42 — safe bank repair, connected deduplication and compiler matrix
+
+The conservative repair service was applied to the materialized versioned bank:
+3,365 records changed mechanically, 10,000 source hashes were preserved, and
+0 records were promoted. Duplicate resolution now selects 6,477 stable
+representatives from 10,000 records and reports a 3,523-question unique deficit
+without deleting source rows. Readiness now consumes this duplicate projection.
+The current full run retains 3,752 independent deterministic answer passes,
+10,000 visual passes, 0 structural passes, 0 curriculum allocations, and 0
+release-eligible records. The compiler certification layer now supports
+explicit four-language matrices while keeping missing implementations pending.
+Focused backend regression: 76 tests passed; frontend catalog tests and
+TypeScript remain passing. No trust state, production database, BountyOps or
+main branch was modified.
