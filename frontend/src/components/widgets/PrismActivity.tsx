@@ -4,6 +4,7 @@ import { Button } from "@/components/design-system/Button";
 import VisualReplay from "@/components/learning/VisualReplay";
 import {prismFrames,type PrismView} from "@/components/learning/prismReplay";
 import GuideCreature from "@/components/learning/GuideCreature";
+import PercentageScene from "@/components/learning/PercentageScene";
 
 type Step = {
   id: string;
@@ -24,9 +25,9 @@ function Datum({value}: {value: unknown}) {
 function Visual({view}: {view: PrismView}) {
   const {frames,extra}=prismFrames(view);
   return <div className="space-y-3">
-    {frames.length>0 && <VisualReplay frames={frames} extra={extra} extraLabels={["Contrast case"]} title="Explore the model"/>}
+    {view.kind!=="percentage" && frames.length>0 && <VisualReplay frames={frames} extra={extra} extraLabels={["Contrast case"]} title="Explore the model"/>}
     {view.kind==="constraint" && <p>{view.count} valid arrangement(s). {Number(view.count)>8?"Showing the first eight.":""}{view.contrast_count!=null?" Contrast: "+view.contrast_count+" valid arrangements.":""}</p>}
-    {view.kind==="percentage" && <div className="space-y-2">{(view.nodes??[]).map(n=><div key={n.id}><div className="flex justify-between gap-2"><span>{n.label}</span><strong>{n.value}</strong></div><div className="h-3 rounded bg-slate-100"><div className="h-3 rounded bg-[#087b70]" style={{width:(100*n.scale)+"%"}}/></div></div>)}</div>}
+    {view.kind==="percentage" && <PercentageScene nodes={view.nodes??[]} edges={view.edges??[]}/>}
     {view.message && <p>{view.message}</p>}
   </div>;
 }
