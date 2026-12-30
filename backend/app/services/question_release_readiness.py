@@ -29,15 +29,20 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from app.services.question_candidate_quality import validate_candidate
 from app.services.question_mapping_registry import derive_canonical_mappings
+from app.services.question_curriculum_alignment import align_question_candidates
+from app.services.question_materialized_bank import (
+    DEFAULT_BANK_DIR, EXPECTED_MATERIALIZED_COUNT, load_materialized_candidates,
+)
+from app.services.question_independent_verifier import (
+    SERVICE_VERSION as INDEPENDENT_VERIFIER_VERSION, verify_independent_answer,
+)
 from app.services.question_visual_binding import bind_question_visualization
 
 
 SERVICE_VERSION = "question-release-readiness.v1"
 ARTIFACT_VERSION = "question-release-readiness-artifact.v1"
-DEFAULT_BANK_DIR = Path("app/data/candidates/question_corrections_v1")
 DEFAULT_COMPILER_EVIDENCE = Path("docs/research/question_execution_certification_v2.json")
-DEFAULT_INDEPENDENT_EVIDENCE = Path("docs/research/question_independent_verification_v1.json")
-EXPECTED_MATERIALIZED_COUNT = 10_000
+DEFAULT_INDEPENDENT_EVIDENCE = Path("docs/research/question_independent_verification_v2.json")
 
 _MAPPING_ISSUES = frozenset({"invalid_skill_mapping", "missing_mapping"})
 _COMPILER_TYPES = frozenset({"coding", "sql"})
@@ -46,14 +51,6 @@ _PASS_STATUS = "passed"
 
 def _backend_root(root: str | Path | None) -> Path:
     return Path(root).resolve() if root is not None else Path(__file__).resolve().parents[2]
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _content_digest(payload: Mapping[str, Any]) -> str:
@@ -90,76 +87,6 @@ def _compiler_applicable(candidate: Mapping[str, Any]) -> bool:
     question_type = _text(payload.get("type") or payload.get("question_type")).lower()
     domain = _text(candidate.get("domain")).lower()
     return question_type in _COMPILER_TYPES or domain in _COMPILER_TYPES
-
-
-def load_materialized_candidates(
-    root: str | Path | None = None,
-) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Load and integrity-check the committed 10,000-question correction bank.
-
-    The loader reads versioned files under ``app/data`` only.  It never loads
-    question content from MongoDB and never alters the source records.
-    """
-
-    backend = _backend_root(root)
-    directory = (backend / DEFAULT_BANK_DIR).resolve()
-    manifest_path = (directory / "manifest.json").resolve()
-    if not manifest_path.is_relative_to(backend) or not manifest_path.is_file():
-        raise ValueError("materialized correction-bank manifest is missing")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    files = manifest.get("candidate_files")
-    if not isinstance(files, Mapping) or not files:
-        raise ValueError("correction-bank manifest has no candidate files")
-
-    candidates: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    file_evidence: dict[str, dict[str, Any]] = {}
-    for domain, metadata in sorted(files.items()):
-        metadata = _mapping(metadata)
-        relative_path = metadata.get("path")
-        if not isinstance(relative_path, str) or not relative_path:
-            raise ValueError(f"invalid candidate file metadata for {domain}")
-        path = (directory / relative_path).resolve()
-        if not path.is_relative_to(directory) or not path.is_file():
-            raise ValueError(f"candidate file is missing for {domain}")
-        actual_hash = _sha256(path)
-        declared_hash = _text(metadata.get("sha256"))
-        if declared_hash and actual_hash != declared_hash:
-            raise ValueError(f"candidate file hash mismatch for {domain}")
-        packet = json.loads(path.read_text(encoding="utf-8"))
-        rows = packet.get("questions", packet.get("candidates")) if isinstance(packet, Mapping) else None
-        if not isinstance(rows, list) or len(rows) != int(metadata.get("count", -1)):
-            raise ValueError(f"candidate count mismatch for {domain}")
-        file_evidence[str(domain)] = {
-            "path": path.relative_to(backend).as_posix(),
-            "sha256": actual_hash,
-            "count": len(rows),
-        }
-        for candidate in rows:
-            if not isinstance(candidate, dict):
-                raise ValueError(f"non-object candidate in {domain}")
-            candidate_id = _text(candidate.get("candidate_id"))
-            if not candidate_id or candidate_id in seen:
-                raise ValueError(f"duplicate candidate identity: {candidate_id or '<missing>'}")
-            if candidate.get("domain") != domain:
-                raise ValueError(f"candidate domain mismatch for {candidate_id}")
-            seen.add(candidate_id)
-            candidates.append(candidate)
-
-    declared_total = int(_mapping(manifest.get("summary")).get("processed", len(candidates)))
-    if declared_total != len(candidates):
-        raise ValueError(f"manifest processed count mismatch: {declared_total} != {len(candidates)}")
-    return (
-        {
-            "bank_version": manifest.get("bank_version", "unknown"),
-            "manifest_path": manifest_path.relative_to(backend).as_posix(),
-            "manifest_sha256": _sha256(manifest_path),
-            "declared_count": declared_total,
-            "file_evidence": file_evidence,
-            "policy": deepcopy(_mapping(manifest.get("policy"))),
-        },
-        candidates,
-    )
 
 
 def load_compiler_evidence(path: str | Path | None, root: str | Path | None = None) -> dict[str, dict[str, Any]]:
@@ -206,18 +133,21 @@ def load_independent_evidence(path: str | Path | None, root: str | Path | None =
     if not evidence_path.is_absolute():
         evidence_path = (_backend_root(root) / evidence_path).resolve()
     if not evidence_path.is_file():
-        return {}
+        raise ValueError("independent evidence file missing; regenerate with run_question_independent_verification")
     packet = json.loads(evidence_path.read_text(encoding="utf-8"))
-    records = packet.get("records") if isinstance(packet, Mapping) else None
+    if not isinstance(packet, Mapping) or packet.get("service_version") != INDEPENDENT_VERIFIER_VERSION:
+        raise ValueError("outdated independent evidence; regenerate with current verifier")
+    records = packet.get("records")
     if not isinstance(records, list):
-        return {}
+        raise ValueError("independent evidence records missing")
     result: dict[str, dict[str, Any]] = {}
     for row in records:
-        if not isinstance(row, Mapping):
-            continue
-        candidate_id = _text(row.get("candidate_id"))
-        if candidate_id:
-            result[candidate_id] = dict(row)
+        candidate_id = _text(_mapping(row).get("candidate_id"))
+        if not candidate_id or candidate_id in result:
+            raise ValueError("duplicate or missing independent evidence candidate identity")
+        if row.get("verifier_version") != INDEPENDENT_VERIFIER_VERSION:
+            raise ValueError("outdated independent evidence row")
+        result[candidate_id] = dict(row)
     return result
 
 
@@ -299,6 +229,13 @@ def _select_passing_evidence(
 ) -> tuple[dict[str, Any] | None, list[str]]:
     reasons: list[str] = []
     for evidence in evidence_rows:
+        if "verifier_version" in evidence:
+            if evidence.get("verifier_version") != INDEPENDENT_VERIFIER_VERSION:
+                reasons.append("outdated_independent_verifier")
+                continue
+            if evidence != verify_independent_answer(candidate):
+                reasons.append("independent_evidence_replay_mismatch")
+                continue
         bound, binding_reason = _bound_evidence(candidate, evidence, current_digest)
         if not bound:
             reasons.append(binding_reason)
@@ -306,7 +243,7 @@ def _select_passing_evidence(
         passed, evidence_reason = _case_evidence_passes(evidence)
         if passed:
             return dict(evidence), []
-        reasons.append(evidence_reason)
+        reasons.append(_text(evidence.get("blocked_reason")) or evidence_reason)
     return None, sorted(set(reasons)) or ["execution_evidence_missing"]
 
 
@@ -492,6 +429,7 @@ def evaluate_candidate(
     *,
     bank_path: str,
     external_evidence: Mapping[str, Any] | None = None,
+    curriculum_alignment: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate one candidate and return an evidence-only readiness record."""
 
@@ -501,6 +439,21 @@ def evaluate_candidate(
     structural = _structural_gate(validation)
     canonical_mapping = derive_canonical_mappings(candidate)
     mapping = _mapping_gate(candidate, validation, canonical_mapping)
+    # Bank-wide duplicate/independent-family evidence must participate in the
+    # canonical mapping gate, not merely appear in a separate research report.
+    if curriculum_alignment is not None:
+        curriculum_issues = list(curriculum_alignment.get("issues", []))
+        eligible = curriculum_alignment.get("blocked") is False
+        mapping["curriculum_alignment"] = {
+            "passed": eligible,
+            "group": curriculum_alignment.get("group"),
+            "purpose": curriculum_alignment.get("purpose"),
+            "depth": curriculum_alignment.get("depth"),
+            "issues": curriculum_issues,
+        }
+        if not eligible:
+            mapping["passed"] = False
+            mapping["missing"] = sorted(set(mapping["missing"]) | set(curriculum_issues or ["curriculum_alignment_missing"]))
     visual, visual_binding = _visual_gate(candidate)
     evidence_rows = _evidence_candidates(candidate, external_evidence)
     execution, selected_execution = _execution_gate(candidate, evidence_rows, current_digest)
@@ -554,6 +507,7 @@ def process_candidates(
     *,
     bank_paths: Mapping[str, str] | None = None,
     external_evidence: Mapping[str, Mapping[str, Any]] | None = None,
+    curriculum_alignment: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Process every supplied candidate; no limit and no payload mutation."""
 
@@ -573,7 +527,11 @@ def process_candidates(
         bank_path = (bank_paths or {}).get(domain, f"{domain}.json")
         candidate_id = _text(candidate.get("candidate_id"))
         external = (external_evidence or {}).get(candidate_id)
-        record = evaluate_candidate(candidate, bank_path=bank_path, external_evidence=external)
+        allocation = (
+            curriculum_alignment.get(candidate_id, {"blocked": True, "issues": ["curriculum_alignment_missing"]})
+            if curriculum_alignment is not None else None
+        )
+        record = evaluate_candidate(candidate, bank_path=bank_path, external_evidence=external, curriculum_alignment=allocation)
         records.append(record)
         status = record["status"]
         status_counts[status] += 1
@@ -664,7 +622,16 @@ def process_materialized_bank(
             f"release-readiness requires exactly {EXPECTED_MATERIALIZED_COUNT} materialized candidates; got {len(candidates)}"
         )
     compiler_evidence = load_compiler_evidence(compiler_evidence_path, root)
-    independent_evidence = load_independent_evidence(independent_evidence_path, root)
+    # Replay the current deterministic verifier by default. Evidence cannot
+    # silently go stale after a change in payload or verification semantics.
+    if independent_evidence_path is None:
+        independent_evidence = {
+            row["candidate_id"]: row for row in map(verify_independent_answer, candidates)
+        }
+    else:
+        independent_evidence = load_independent_evidence(independent_evidence_path, root)
+        if set(independent_evidence) != {candidate["candidate_id"] for candidate in candidates}:
+            raise ValueError("independent evidence must cover the complete materialized bank")
     evidence: dict[str, dict[str, Any]] = {}
     for candidate_id in sorted(set(compiler_evidence) | set(independent_evidence)):
         rows: list[dict[str, Any]] = []
@@ -674,7 +641,13 @@ def process_materialized_bank(
             rows.append(independent_evidence[candidate_id])
         evidence[candidate_id] = {"evidence_rows": rows}
     bank_paths = {domain: data["path"] for domain, data in bank["file_evidence"].items()}
-    artifact = process_candidates(candidates, bank_paths=bank_paths, external_evidence=evidence)
+    curriculum = align_question_candidates(candidates)
+    alignment_by_id = {row["record_id"]: row for row in curriculum["records"] if row.get("record_id")}
+    artifact = process_candidates(
+        candidates, bank_paths=bank_paths, external_evidence=evidence,
+        curriculum_alignment=alignment_by_id,
+    )
+    artifact["summary"]["curriculum_alignment"] = curriculum["summary"]
     artifact["content"] = {
         "bank_version": bank["bank_version"],
         "manifest_path": bank["manifest_path"],
@@ -683,7 +656,8 @@ def process_materialized_bank(
         "file_evidence": bank["file_evidence"],
         "compiler_evidence_path": str(compiler_evidence_path or DEFAULT_COMPILER_EVIDENCE),
         "compiler_evidence_rows_loaded": len(compiler_evidence),
-        "independent_evidence_path": str(independent_evidence_path or DEFAULT_INDEPENDENT_EVIDENCE),
+        "independent_evidence_path": str(independent_evidence_path) if independent_evidence_path else None,
+        "independent_verifier_version": INDEPENDENT_VERIFIER_VERSION,
         "independent_evidence_rows_loaded": len(independent_evidence),
     }
     return artifact

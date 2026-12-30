@@ -6,14 +6,9 @@ can be evaluated without an LLM, network access, source metadata, or bank
 mutation.  A successful record is evidence about the exact current payload;
 it is not a trust-state transition.
 
-Supported independent oracles:
-
-* explicit arithmetic, percentage, interest, ratio, counting, and clock-angle
-  prompts with unambiguous numeric operands;
-* an explicit ``expected_answer`` (or ``answer_oracle.value``) that can be
-  matched exactly to one option.
-
-Anything outside those bounded forms is blocked rather than guessed.
+Supported oracles are anchored, self-contained quantitative problem forms.
+A stored expected answer is not independent evidence. It may corroborate a
+computed answer but cannot substitute for one. Output contains no option keys.
 """
 
 from __future__ import annotations
@@ -27,17 +22,12 @@ import re
 from typing import Any
 
 
-SERVICE_VERSION = "question-independent-verifier.v1"
+SERVICE_VERSION = "question-independent-verifier.v2"
 
-_NUMBER = r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)"
-_NUMBER_RE = re.compile(_NUMBER)
-_ARITHMETIC_RE = re.compile(
-    rf"(?<![\w.])({_NUMBER})\s*(\+|−|\-|×|\*|÷|/|plus|minus|times|multiplied\s+by|divided\s+by)\s*({_NUMBER})(?![\w.])",
-    re.IGNORECASE,
-)
-_RATIO_RE = re.compile(rf"({_NUMBER})\s*:\s*({_NUMBER})")
-_CLOCK_RE = re.compile(r"\b(\d{1,2})\s*[:.]\s*(\d{2})\b")
-
+# Bounded decimal / grouped integer operands; no eval or arbitrary expressions.
+_NUMBER = r"[-+]?(?:\d{1,3}(?:,\d{3}){1,3}|\d{1,12}(?:\.\d{1,8})?)"
+_CURRENCY = r"(?:rs\.?\s*|₹\s*)?"
+_PREFIX = re.compile(r"^(?:(?:practice problem|sample quantitative question|quantitative practice question) \d{1,6}:\s*|\((?:si|ci|simple interest|hcf|lcm|discount|geometry|time & work|average speed)\)\s*)")
 _NON_CODING_BLOCKLIST = frozenset({"coding", "sql"})
 
 
@@ -99,10 +89,8 @@ def verify_independent_answer(candidate: Mapping[str, Any]) -> dict[str, Any]:
 
     oracles: list[dict[str, Any]] = []
     exact_oracle = _explicit_exact_oracle(payload)
-    if exact_oracle is not None:
-        if "blocked_reason" in exact_oracle:
-            return _blocked(record, str(exact_oracle["blocked_reason"]))
-        oracles.append(exact_oracle)
+    if exact_oracle is not None and "blocked_reason" in exact_oracle:
+        return _blocked(record, str(exact_oracle["blocked_reason"]))
 
     numeric_oracle = _numeric_oracle(_text(payload.get("question") or payload.get("prompt")))
     if numeric_oracle is not None:
@@ -118,6 +106,8 @@ def verify_independent_answer(candidate: Mapping[str, Any]) -> dict[str, Any]:
 
     if not oracles:
         return _blocked(record, "no_bounded_deterministic_oracle")
+    if exact_oracle is not None:
+        oracles.append(exact_oracle)
 
     for oracle in oracles:
         result = _check_oracle(oracle, option_texts, declared_index)
@@ -188,7 +178,12 @@ def _declared_answer_index(payload: Mapping[str, Any], options: list[str | None]
             return None, "invalid_declared_answer_index"
         index = raw_index
 
-    if raw_answer is not None:
+    if type(raw_answer) is int:
+        # The canonical schema permits an integer alias only when paired with
+        # an identical explicit index. Never reinterpret it as option text.
+        if index is None or raw_answer != index:
+            return None, "declared_answer_fields_conflict"
+    elif raw_answer is not None:
         answer = _exact_key(raw_answer)
         matches = [i for i, option in enumerate(options) if option is not None and _exact_key(option) == answer]
         if len(matches) != 1:
@@ -197,6 +192,10 @@ def _declared_answer_index(payload: Mapping[str, Any], options: list[str | None]
             return None, "declared_answer_fields_conflict"
         index = matches[0]
 
+    marked = [i for i, raw in enumerate(payload.get("options", []))
+              if isinstance(raw, Mapping) and raw.get("is_correct") is True]
+    if marked and (len(marked) != 1 or index != marked[0]):
+        return None, "declared_answer_fields_conflict"
     if index is None:
         return None, "declared_answer_required"
     return index, None
@@ -252,7 +251,7 @@ def _check_oracle(oracle: Mapping[str, Any], options: list[str | None], declared
         return {"kind": kind, "status": "blocked", "blocked_reason": "invalid_numeric_oracle"}
     matches: list[int] = []
     for index, option in enumerate(options):
-        parsed = _parse_numeric_option(option or "")
+        parsed = _parse_numeric_option(option or "", str(oracle.get("unit", "")))
         if parsed == expected:
             matches.append(index)
     if len(matches) != 1:
@@ -265,224 +264,202 @@ def _check_oracle(oracle: Mapping[str, Any], options: list[str | None], declared
 
 
 def _case_result(kind: str, declared_index: int, oracle_index: int) -> dict[str, Any]:
+    # The published evidence ledger must not reveal either answer-key index.
     if declared_index == oracle_index:
-        return {
-            "kind": kind,
-            "status": "passed",
-            "declared_option_index": declared_index,
-            "oracle_option_index": oracle_index,
-        }
+        return {"kind": kind, "status": "passed"}
     return {
         "kind": kind,
         "status": "failed",
         "blocked_reason": "declared_answer_disagrees_with_deterministic_oracle",
-        "declared_option_index": declared_index,
-        "oracle_option_index": oracle_index,
     }
 
 
-def _numeric_oracle(prompt: str) -> dict[str, Any] | None:
-    if not prompt:
-        return None
-    text = prompt.lower().replace("–", "-").replace("—", "-")
-
-    for recognizer in (
-        _clock_oracle,
-        _interest_oracle,
-        _percentage_oracle,
-        _ratio_oracle,
-        _counting_oracle,
-        _arithmetic_oracle,
-    ):
-        result = recognizer(text)
-        if result is not None:
-            return result
-    return None
-
-
-def _numeric_result(kind: str, value: Fraction) -> dict[str, Any]:
-    return {"kind": kind, "expected": value}
-
-
-def _numeric_operands(text: str) -> list[Fraction]:
-    return [_parse_number(match.group(0)) for match in _NUMBER_RE.finditer(text)]
+def _numeric_result(kind: str, value: Fraction, unit: str = "") -> dict[str, Any]:
+    return {"kind": kind, "expected": value, "unit": unit}
 
 
 def _parse_number(value: str) -> Fraction:
-    cleaned = value.replace(",", "")
-    if "." in cleaned:
-        whole, decimal = cleaned.split(".", 1)
-        sign = -1 if whole.startswith("-") else 1
-        whole = whole.lstrip("+-") or "0"
-        return sign * Fraction(int(whole) * 10 ** len(decimal) + int(decimal), 10 ** len(decimal))
-    return Fraction(int(cleaned), 1)
+    return Fraction(value.replace(",", ""))
 
 
-def _parse_numeric_option(value: str) -> Fraction | None:
-    text = value.strip().lower().replace(",", "")
-    fraction = re.fullmatch(r"\s*([-+]?\d+)\s*/\s*(\d+)\s*(?:%|percent)?\s*", text)
-    if fraction:
-        denominator = int(fraction.group(2))
-        return Fraction(int(fraction.group(1)), denominator) if denominator else None
-    match = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*(?:%|percent)?\s*(?:[a-z₹$€£]+)?\s*", text)
-    if not match:
-        return None
-    return _parse_number(match.group(1))
+_UNIT_SUFFIXES = {
+    "": r"",
+    "percent": r"%|percent",
+    "money": r"rs\.?|₹|rupees?",
+    "distance": r"km|kilomet(?:er|re)s?",
+    "speed": r"km/h|kmph|kph",
+    "days": r"days?",
+    "seconds": r"s|sec(?:ond)?s?",
+    "degrees": r"°|degrees?",
+    "jobs": r"jobs?",
+}
 
 
-def _arithmetic_oracle(text: str) -> dict[str, Any] | None:
-    matches = list(_ARITHMETIC_RE.finditer(text))
-    if not matches or len(_numeric_operands(text)) != 2:
-        return None
-    match = matches[0]
-    left, right = _parse_number(match.group(1)), _parse_number(match.group(3))
-    operator = match.group(2).lower().replace("−", "-").replace("×", "*").replace("÷", "/")
-    if operator in {"+", "plus"}:
-        result = left + right
-    elif operator in {"-", "minus"}:
-        result = left - right
-    elif operator in {"*", "times", "multiplied by"}:
-        result = left * right
-    elif operator in {"/", "divided by"}:
-        if right == 0:
-            return {"blocked_reason": "division_by_zero"}
-        result = left / right
-    else:
-        return {"blocked_reason": "unsupported_arithmetic_operator"}
-    return _numeric_result("arithmetic", result)
-
-
-def _percentage_oracle(text: str) -> dict[str, Any] | None:
-    of = re.search(rf"({_NUMBER})\s*(?:%|percent)\s+of\s+({_NUMBER})", text)
-    if of and len(_numeric_operands(text)) == 2:
-        return _numeric_result("percentage", _parse_number(of.group(1)) * _parse_number(of.group(2)) / 100)
-
-    change = re.search(rf"({_NUMBER})\s+(increased|decreased)\s+by\s+({_NUMBER})\s*(?:%|percent)", text)
-    if change and len(_numeric_operands(text)) == 2:
-        base = _parse_number(change.group(1))
-        rate = _parse_number(change.group(3)) / 100
-        return _numeric_result("percentage", base * (1 + rate if change.group(2) == "increased" else 1 - rate))
-
-    percent_of = re.search(rf"(?:what|find)\s+(?:is\s+)?(?:the\s+)?(?:percentage|percent)\s+of\s+({_NUMBER})\s+(?:in|of)\s+({_NUMBER})", text)
-    if percent_of and len(_numeric_operands(text)) == 2:
-        denominator = _parse_number(percent_of.group(2))
-        if denominator == 0:
-            return {"blocked_reason": "percentage_denominator_zero"}
-        return _numeric_result("percentage", _parse_number(percent_of.group(1)) * 100 / denominator)
+def _parse_numeric_option(value: str, unit: str) -> Fraction | None:
+    text = value.strip().lower()
+    if unit == "money":
+        text = re.sub(r"^(?:rs\.?|₹)\s*", "", text)
+    suffix = _UNIT_SUFFIXES.get(unit, "")
+    if suffix:
+        text = re.sub(rf"\s*(?:{suffix})$", "", text).strip()
+    number = re.fullmatch(_NUMBER, text)
+    if number:
+        return _parse_number(number.group())
+    fraction = re.fullmatch(r"([-+]?\d{1,12})\s*/\s*(\d{1,12})", text)
+    if fraction and int(fraction[2]):
+        return Fraction(int(fraction[1]), int(fraction[2]))
     return None
 
 
-def _interest_oracle(text: str) -> dict[str, Any] | None:
-    if "interest" not in text or not re.search(r"\b(simple|compound)\s+interest\b", text):
+def _numeric_oracle(prompt: str) -> dict[str, Any] | None:
+    # Full-match grammars deliberately reject additional clauses, unspecified
+    # rounding, unknown units, placeholder snippets, and compound tasks.
+    if not prompt or len(prompt) > 600:
         return None
-    match = re.search(
-        rf"(?:on|principal\s*(?:is|=)?)\s*(?:rs\.?|₹|\$)?\s*({_NUMBER}).*?"
-        rf"(?:at|rate\s*(?:is|=)?)\s*({_NUMBER})\s*(?:%|percent).*?"
-        rf"(?:for|time\s*(?:is|=)?)\s*({_NUMBER})\s*(?:years?|yrs?)",
-        text,
-    )
-    if not match or len(_numeric_operands(text)) != 3:
-        return None
-    principal = _parse_number(match.group(1))
-    rate = _parse_number(match.group(2))
-    years = _parse_number(match.group(3))
-    if years.denominator != 1 or years < 0:
-        return {"blocked_reason": "interest_time_must_be_non_negative_integer_years"}
-    if "compound" in text:
-        interest = principal * ((1 + rate / 100) ** years.numerator - 1)
-        kind = "compound_interest"
-    else:
-        interest = principal * rate * years / 100
-        kind = "simple_interest"
-    if "amount" in text or "total" in text:
-        interest += principal
-    return _numeric_result(kind, interest)
+    text = " ".join(prompt.lower().replace("–", "-").replace("—", "-").split())
+    text = _PREFIX.sub("", text, count=1).rstrip("?.:")
+    n = rf"({_NUMBER})"
+    money = _CURRENCY + n
 
+    def match(pattern: str):
+        return re.fullmatch(pattern, text)
 
-def _ratio_oracle(text: str) -> dict[str, Any] | None:
-    ratio = _RATIO_RE.search(text)
-    if not ratio:
-        return None
-    operands = _numeric_operands(text)
-    if len(operands) != 3:
-        return None
-    first, second = _parse_number(ratio.group(1)), _parse_number(ratio.group(2))
-    if first <= 0 or second <= 0:
-        return {"blocked_reason": "ratio_parts_must_be_positive"}
-    total_match = re.search(rf"(?:total|sum)\s*(?:is|=|of)?\s*({_NUMBER})", text)
-    divide_match = re.search(rf"(?:divide|distribute)\s+({_NUMBER})\s+(?:in|into)\s+(?:the\s+)?ratio", text)
-    if total_match:
-        total = _parse_number(total_match.group(1))
-    elif divide_match:
-        total = _parse_number(divide_match.group(1))
-    else:
-        total = next((number for number in operands if number not in {first, second}), None)
-    if total is None:
-        return {"blocked_reason": "ratio_total_required"}
+    def result(kind: str, x: Fraction, unit: str = ""):
+        return _numeric_result(kind, x, unit)
 
-    if re.search(r"\b(smaller|smallest|lesser)\b", text):
-        selected = min(first, second)
-    elif re.search(r"\b(larger|largest|greater)\b", text):
-        selected = max(first, second)
-    elif re.search(r"\b(second|b|y)\s+(?:part|share|number)?\b", text):
-        selected = second
-    elif re.search(r"\b(first|a|x)\s+(?:part|share|number)?\b", text):
-        selected = first
-    else:
-        return {"blocked_reason": "ratio_target_part_required"}
-    return _numeric_result("ratio", total * selected / (first + second))
+    def nums(m):
+        return tuple(_parse_number(v) for v in m.groups())
 
+    def invalid(reason="operands_out_of_bounds"):
+        return {"blocked_reason": reason}
 
-def _counting_oracle(text: str) -> dict[str, Any] | None:
-    operands = _numeric_operands(text)
-    combination = re.search(rf"({_NUMBER})\s*(?:c|choose)\s*({_NUMBER})|choose\s+({_NUMBER})\s+from\s+({_NUMBER})", text)
-    if combination and len(operands) == 2:
-        if combination.group(1) is not None:
-            n, r = _parse_number(combination.group(1)), _parse_number(combination.group(2))
-        else:
-            r, n = _parse_number(combination.group(3)), _parse_number(combination.group(4))
-        if not _non_negative_ints(n, r) or r > n or n > 100:
-            return {"blocked_reason": "counting_operands_out_of_bounds"}
-        return _numeric_result("counting_combination", Fraction(math.comb(n.numerator, r.numerator)))
+    m = match(rf"(?:what is|calculate|find) {n} *(\+|−|-|×|\*|÷|/|plus|minus|times|multiplied by|divided by) *{n}")
+    if m:
+        a, b = _parse_number(m[1]), _parse_number(m[3])
+        op = m[2]
+        if op in {"+", "plus"}:
+            return result("arithmetic", a + b)
+        if op in {"-", "−", "minus"}:
+            return result("arithmetic", a - b)
+        if op in {"×", "*", "times", "multiplied by"}:
+            return result("arithmetic", a * b)
+        return result("arithmetic", a / b) if b else invalid("division_by_zero")
 
-    permutation = re.search(rf"({_NUMBER})\s*p\s*({_NUMBER})|arrange\s+({_NUMBER})\s+from\s+({_NUMBER})", text)
-    if permutation and len(operands) == 2:
-        if permutation.group(1) is not None:
-            n, r = _parse_number(permutation.group(1)), _parse_number(permutation.group(2))
-        else:
-            r, n = _parse_number(permutation.group(3)), _parse_number(permutation.group(4))
-        if not _non_negative_ints(n, r) or r > n or n > 100:
-            return {"blocked_reason": "counting_operands_out_of_bounds"}
-        return _numeric_result("counting_permutation", Fraction(math.perm(n.numerator, r.numerator)))
+    m = match(rf"(?:what is|calculate|find) {n} *(?:%|percent) of {n}")
+    if m:
+        a, b = nums(m)
+        return result("percentage", a * b / 100)
+    m = match(rf"(?:what is|calculate|find) {n} (increased|decreased) by {n} *(?:%|percent)")
+    if m:
+        a, b = _parse_number(m[1]), _parse_number(m[3])
+        return result("percentage", a * (1 + b / 100 if m[2] == "increased" else 1 - b / 100))
+    m = match(rf"a price rises from {n} to {n}\. what is the percentage increase")
+    if m:
+        a, b = nums(m)
+        return result("percentage_change", (b - a) * 100 / a, "percent") if 0 < a <= b else invalid()
+    m = match(rf"if {n}% of a number is {n}, what is {n}% of (?:the same|the) number")
+    if m:
+        a, b, c = nums(m)
+        return result("inverse_percentage", b * c / a) if a > 0 else invalid()
+    m = match(rf"the price of an item is first (increased|decreased) by {n}% and then (increased|decreased) by {n}%\. the net change in price is")
+    if m:
+        a, b = _parse_number(m[2]), _parse_number(m[4])
+        if not (0 <= a <= 100 and 0 <= b <= 100):
+            return invalid()
+        return result("successive_percentage", 100 * ((1 + (a if m[1] == "increased" else -a) / 100) * (1 + (b if m[3] == "increased" else -b) / 100) - 1), "percent")
 
-    bounded = re.search(rf"(?:from|between)\s+({_NUMBER})\s+(?:to|and)\s+({_NUMBER}).*\binclusive\b", text)
-    if bounded and len(operands) == 2 and any(word in text for word in ("integer", "number", "whole")):
-        lower, upper = _parse_number(bounded.group(1)), _parse_number(bounded.group(2))
-        if lower.denominator != 1 or upper.denominator != 1:
-            return {"blocked_reason": "counting_bounds_must_be_integers"}
-        return _numeric_result("counting_range", Fraction(abs(upper.numerator - lower.numerator) + 1))
+    for pattern in (
+        rf"a shopkeeper buys an item for {money} and wants a {n}% profit\. what should the selling price be",
+        rf"a shopkeeper buys an item for {money} and sells it at {n}% profit\. what is the selling price",
+        rf"a shopkeeper buys an article for {money} and sells it at a profit of {n}%\. the selling price is",
+    ):
+        m = match(pattern)
+        if m:
+            a, b = nums(m)
+            return result("selling_price", a * (1 + b / 100), "money") if a > 0 and b >= 0 else invalid()
+    m = match(rf"if the cost price of {n} articles equals the selling price of {n} articles, find the profit percentage")
+    if m:
+        a, b = nums(m)
+        return result("profit_percentage", (a / b - 1) * 100, "percent") if a >= b > 0 and _integer(a, b) else invalid()
+    m = match(rf"a shirt marked at {money} is sold with two successive discounts of {n}% and {n}%\. the price paid is")
+    if m:
+        a, b, c = nums(m)
+        return result("successive_discount", a * (1 - b / 100) * (1 - c / 100), "money") if a > 0 and 0 <= b <= 100 and 0 <= c <= 100 else invalid()
+
+    m = match(rf"(?:(?:find the )?(simple|compound) interest on {money} at {n}% (?:per annum )?for {n} years?(?: is)?)")
+    if m:
+        a, rate, years = tuple(_parse_number(v) for v in m.groups()[1:])
+        if a < 0 or rate < 0 or not _integer(years) or not 0 <= years <= 100:
+            return invalid()
+        if m[1] == "simple":
+            return result("simple_interest", a * rate * years / 100, "money")
+        # Compound interest requires explicit compounding frequency.
+        return invalid("compounding_frequency_not_specified")
+    m = match(rf"divide {money} in the ratio {n}:{n}\. (?:what is|find) the (larger|smaller) share")
+    if m:
+        a,b,c = tuple(_parse_number(v) for v in m.groups()[:3])
+        if min(a,b,c) <= 0:
+            return invalid()
+        return result("ratio", a * (max(b,c) if m[4] == "larger" else min(b,c)) / (b+c), "money")
+    m = match(rf"{money} is divided between a and b in the ratio {n}:{n}\. ([ab])'s share is")
+    if m:
+        a,b,c = tuple(_parse_number(v) for v in m.groups()[:3])
+        return result("ratio_share", a * (b if m[4] == "a" else c) / (b+c), "money") if min(a,b,c) > 0 else invalid()
+
+    m = match(r"what is the average of ([-+]?\d{1,12}(?:\.\d{1,8})?(?:, [-+]?\d{1,12}(?:\.\d{1,8})?){1,19})")
+    if m:
+        values = [_parse_number(v) for v in m[1].split(", ")]
+        return result("average", sum(values, Fraction()) / len(values))
+    m = match(rf"the average of {n} numbers is {n}\. if one of them, {n}, is replaced by {n}, the new average is")
+    if m:
+        a,b,c,d = nums(m)
+        return result("average_replacement", (a*b-c+d)/a) if a > 0 and _integer(a) else invalid()
+    m = match(rf"a does a job in {n} days, b in {n} days\. together, how many jobs in {n} days")
+    if m:
+        a,b,c = nums(m)
+        return result("work_completed", c/a+c/b, "jobs") if min(a,b) > 0 and c >= 0 else invalid()
+    for pattern in (
+        rf"a finishes a job in {n} days, b in {n} days\. working together, in how many days do they finish one job",
+        rf"a can finish a job in {n} days and b can finish it in {n} days\. working together, they finish it in",
+        rf"a completes a job in {n} days, b in {n} days\. working together, they finish in",
+    ):
+        m = match(pattern)
+        if m:
+            a,b = nums(m)
+            return result("combined_work", a*b/(a+b), "days") if min(a,b) > 0 else invalid()
+    m = match(rf"a train travels at {n} km/h for {n} hours\. how far does it travel")
+    if m:
+        a,b = nums(m)
+        return result("distance", a*b, "distance") if min(a,b) >= 0 else invalid()
+    m = match(rf"a train travels {n} km in {n} hours\. what is its speed in km/h")
+    if m:
+        a,b = nums(m)
+        return result("speed", a/b, "speed") if a >= 0 and b > 0 else invalid()
+    m = match(rf"a car goes from p to q at {n} km/h and returns along the same road at {n} km/h\. the average speed for the whole trip is")
+    if m:
+        a,b = nums(m)
+        return result("round_trip_speed", 2*a*b/(a+b), "speed") if min(a,b) > 0 else invalid()
+    m = match(rf"two trains of lengths {n} m and {n} m run in opposite directions at {n} km/h and {n} km/h\. they take how many seconds to cross each other completely")
+    if m:
+        a,b,c,d = nums(m)
+        return result("opposite_trains", (a+b)*Fraction(18,5)/(c+d), "seconds") if min(a,b,c,d) > 0 else invalid()
+    m = match(rf"how many ways can you choose {n} from {n}")
+    if m:
+        r,n_total = nums(m)
+        return result("counting_combination", Fraction(math.comb(int(n_total),int(r)))) if _integer(r,n_total) and 0 <= r <= n_total <= 100 else invalid()
+    m = match(r"(?:what is|find) the (smaller|reflex) angle between the hands of a clock at (\d{1,2}):(\d{2})")
+    if m:
+        h, mn = int(m[2]), int(m[3])
+        if not 1 <= h <= 12 or not 0 <= mn <= 59:
+            return invalid("invalid_clock_time")
+        a = abs(Fraction((h%12)*30) + Fraction(mn,2) - mn*6)
+        a = min(a, 360-a)
+        return result("clock_angle", 360-a if m[1] == "reflex" else a, "degrees")
     return None
 
 
-def _non_negative_ints(*values: Fraction) -> bool:
-    return all(value.denominator == 1 and value >= 0 for value in values)
-
-
-def _clock_oracle(text: str) -> dict[str, Any] | None:
-    if "angle" not in text:
-        return None
-    match = _CLOCK_RE.search(text)
-    if not match or len(_numeric_operands(text)) != 2:
-        return None
-    hour, minute = int(match.group(1)), int(match.group(2))
-    if not 1 <= hour <= 12 or not 0 <= minute <= 59:
-        return {"blocked_reason": "invalid_clock_time"}
-    hour_angle = Fraction((hour % 12) * 30, 1) + Fraction(minute, 2)
-    minute_angle = Fraction(minute * 6, 1)
-    smaller = abs(hour_angle - minute_angle)
-    smaller = min(smaller, Fraction(360) - smaller)
-    result = Fraction(360) - smaller if "reflex" in text else smaller
-    return _numeric_result("clock_angle", result)
+def _integer(*values: Fraction) -> bool:
+    return all(value.denominator == 1 for value in values)
 
 
 def _exact_key(value: Any) -> str:

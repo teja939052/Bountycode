@@ -35,7 +35,7 @@ def _candidate(
         "candidate_id": record_id,
         "payload": {
             "id": record_id,
-            "question": "A source-backed fixture.",
+            "question": f"Source-backed test fixture {record_id}.",
             "topic": "arrays",
             "metadata": values if metadata else {},
         },
@@ -143,8 +143,8 @@ def test_family_target_and_collisions_are_reported_only_from_explicit_family_ids
     dsa = next(group for group in report["groups"] if group["group"] == "dsa")
 
     assert dsa["family_metadata_present"] is True
-    assert dsa["independent_family_count"] == 2
-    assert dsa["independent_family_deficit"] == 4
+    assert dsa["independent_family_count"] == 1
+    assert dsa["independent_family_deficit"] == 5
     assert dsa["independent_family_excess"] == 0
     assert any(
         collision["collision_type"] == "formative_private_independent_overlap"
@@ -194,3 +194,33 @@ def test_alignment_does_not_mutate_candidate_payload():
     align_question_candidates([candidate])
 
     assert candidate == before
+
+def test_recovery_identity_is_distinct_from_source_identity_and_cannot_double_allocate():
+    first = _candidate("wrapper-a")
+    first["payload"]["id"] = "source-a"
+    assert classify_candidate(first)["blocked"] is False
+    second = deepcopy(first)
+    second["candidate_id"] = "wrapper-b"
+    report = align_question_candidates([first, second])
+    assert report["summary"]["allocatable"] == 0
+    assert all("duplicate_source_question_id" in row["issues"] for row in report["records"])
+
+
+def test_private_family_requires_identity_and_cannot_overlap_guided_material_across_groups():
+    guided = _candidate("guided", group="aptitude", family="shared")
+    private = _candidate("private", group="DSA", purpose=PRIVATE_INDEPENDENT, family="shared")
+    missing = _candidate("missing", purpose=PRIVATE_INDEPENDENT, family=None)
+    report = align_question_candidates([guided, private, missing])
+    assert report["summary"]["actual_totals"] == {FORMATIVE: 1, PRIVATE_INDEPENDENT: 0}
+    by_id = {row["record_id"]: row for row in report["records"]}
+    assert "formative_private_independent_overlap" in by_id["private"]["issues"]
+    assert "private_independent_family_missing" in by_id["missing"]["issues"]
+
+def test_duplicate_normalized_question_wording_cannot_fill_two_allocation_slots():
+    first = _candidate("one")
+    second = _candidate("two", purpose=PRIVATE_INDEPENDENT, family="different")
+    first["payload"]["question"] = "Find the result of this fixture."
+    second["payload"]["question"] = "  Find the RESULT of this fixture.  "
+    report = align_question_candidates([first, second])
+    assert report["summary"]["allocatable"] == 0
+    assert all("duplicate_question_prompt" in row["issues"] for row in report["records"])

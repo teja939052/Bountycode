@@ -192,3 +192,36 @@ def test_external_legacy_certification_without_digest_is_not_accepted():
     assert result["status"] == "UNVERIFIED"
     assert result["serving_status"] == "QUARANTINED"
     assert "evidence_not_bound_to_current_content" in result["remediation"]["reason_codes"]
+
+
+def test_outdated_and_forged_v2_oracles_cannot_pass_execution_gate():
+    from app.services.question_independent_verifier import verify_independent_answer
+    candidate = _candidate()
+    candidate["payload"]["question"] = "What is 50% of 600?"
+    candidate["payload"]["options"] = ["250", "300", "350", "400"]
+    candidate["payload"]["correct_index"] = 1
+    candidate["payload"]["correct_answer"] = "300"
+    genuine = verify_independent_answer(candidate)
+    digest = _payload_digest(candidate["payload"])
+    accepted, _ = readiness._select_passing_evidence(candidate, [genuine], digest)
+    assert accepted == genuine
+    outdated = {**genuine, "verifier_version": "question-independent-verifier.v1"}
+    accepted, reasons = readiness._select_passing_evidence(candidate, [outdated], digest)
+    assert accepted is None and "outdated_independent_verifier" in reasons
+    forged = {**genuine, "case_results": [{"kind": "fake", "status": "passed"}]}
+    accepted, reasons = readiness._select_passing_evidence(candidate, [forged], digest)
+    assert accepted is None and "independent_evidence_replay_mismatch" in reasons
+
+
+def test_bank_curriculum_overlap_blocks_mapping_even_with_other_mapping_metadata(monkeypatch):
+    monkeypatch.setattr(readiness, "bind_question_visualization", lambda candidate: {
+        "available": True, "engine": "fixture", "steps": [{"step": 1}],
+    })
+    record = readiness.evaluate_candidate(
+        _candidate(), bank_path="fixture.json",
+        curriculum_alignment={"blocked": True, "group": "aptitude", "purpose": "private_independent",
+                              "depth": "D2", "issues": ["formative_private_independent_overlap"]},
+    )
+    assert record["gates"]["mapping"]["passed"] is False
+    assert "formative_private_independent_overlap" in record["gates"]["mapping"]["missing"]
+    assert record["trust_status"] == "UNVERIFIED"

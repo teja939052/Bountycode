@@ -9,24 +9,28 @@ database row, or makes a candidate servable.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import hashlib
+import os
+import tempfile
 import json
 from pathlib import Path
 import sys
 from typing import Any, Sequence
 
 try:
-    from app.services.question_independent_verifier import verify_candidates
-    from app.services.question_release_readiness import load_materialized_candidates
+    from app.services.question_independent_verifier import SERVICE_VERSION, verify_candidates
+    from app.services.question_materialized_bank import EXPECTED_MATERIALIZED_COUNT, load_materialized_candidates
 except ModuleNotFoundError:  # pragma: no cover - direct file invocation
     backend = Path(__file__).resolve().parents[2]
     if str(backend) not in sys.path:
         sys.path.insert(0, str(backend))
-    from app.services.question_independent_verifier import verify_candidates
-    from app.services.question_release_readiness import load_materialized_candidates
+    from app.services.question_independent_verifier import SERVICE_VERSION, verify_candidates
+    from app.services.question_materialized_bank import EXPECTED_MATERIALIZED_COUNT, load_materialized_candidates
 
 
-ARTIFACT_VERSION = "question-independent-verification-artifact.v1"
-DEFAULT_OUTPUT = Path("docs/research/question_independent_verification_v1.json")
+ARTIFACT_VERSION = "question-independent-verification-artifact.v2"
+DEFAULT_OUTPUT = Path("docs/research/question_independent_verification_v2.json")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -35,6 +39,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--backend-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--summary-output", type=Path, help="optional compact, metadata-only production review summary")
     return parser
 
 
@@ -50,19 +55,81 @@ def _summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             sum(1 for case in record.get("case_results", []) if isinstance(case, dict) and case.get("status") == "passed")
             for record in records
         ),
+        "passed_by_oracle": dict(sorted(Counter(
+            case["kind"] for record in records if record["status"] == "passed"
+            for case in record["case_results"]
+        ).items())),
+        "blocked_by_reason": dict(sorted(Counter(
+            record["blocked_reason"] for record in records if record["status"] != "passed"
+        ).items())),
         "release_eligible": 0,
         "promotion_allowed": False,
     }
+
+
+def _review_summary(candidates: list[dict[str, Any]], records: list[dict[str, Any]]) -> dict[str, Any]:
+    from app.services.question_candidate_quality import validate_candidate
+    from app.services.question_curriculum_alignment import align_question_candidates
+
+    answers_passed = {r["candidate_id"] for r in records if r["status"] == "passed"}
+    issues = Counter()
+    passed_issues = Counter()
+    all_prompts = Counter()
+    passed_prompts = Counter()
+    for candidate in candidates:
+        payload = candidate["payload"]
+        prompt = " ".join(str(payload.get("question") or payload.get("prompt") or "").casefold().split())
+        if prompt:
+            all_prompts[prompt] += 1
+        codes = {issue["code"] for issue in validate_candidate(candidate)["issues"]}
+        issues.update(codes)
+        if candidate["candidate_id"] in answers_passed:
+            if prompt:
+                passed_prompts[prompt] += 1
+            passed_issues.update(codes)
+    return {
+        "unique_normalized_prompt_counts": {
+            "all": len(all_prompts),
+            "answer_checked": len(passed_prompts),
+        },
+        "duplicate_normalized_prompt_rows": {
+            "all": sum(count for count in all_prompts.values() if count > 1),
+            "answer_checked": sum(count for count in passed_prompts.values() if count > 1),
+        },
+        "quality_issue_counts": dict(sorted(issues.items())),
+        "answer_checked_quality_issue_counts": dict(sorted(passed_issues.items())),
+        "curriculum_allocation": align_question_candidates(candidates)["summary"],
+        "scope": "review signals only; not independent family assignment, human review, or publication",
+    }
+
+
+def _atomic_write(output: Path, artifact: dict[str, Any]) -> str:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    encoded = (json.dumps(artifact, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=output.parent, prefix=f".{output.name}.", delete=False) as handle:
+            temporary = Path(handle.name)
+            handle.write(encoded)
+            handle.flush()
+            os.fsync(handle.fileno())
+        temporary.replace(output)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     backend_root = args.backend_root.resolve()
     bank, candidates = load_materialized_candidates(backend_root)
+    if len(candidates) != EXPECTED_MATERIALIZED_COUNT:
+        raise ValueError("independent evidence requires the complete 10,000-question bank")
     records = verify_candidates(candidates)
     artifact = {
         "artifact_version": ARTIFACT_VERSION,
-        "service_version": "question-independent-verifier.v1",
+        "service_version": SERVICE_VERSION,
         "content": {
             "bank_version": bank.get("bank_version"),
             "manifest_path": bank.get("manifest_path"),
@@ -84,9 +151,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         "records": records,
     }
     output = args.output if args.output.is_absolute() else backend_root / args.output
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(artifact, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"artifact_path": str(output), **artifact["summary"]}, sort_keys=True))
+    artifact_hash = _atomic_write(output, artifact)
+    if args.summary_output:
+        summary_path = args.summary_output if args.summary_output.is_absolute() else backend_root / args.summary_output
+        summary = {
+            "artifact_version": ARTIFACT_VERSION,
+            "service_version": SERVICE_VERSION,
+            "evidence_sha256": artifact_hash,
+            "content": artifact["content"],
+            "policy": artifact["policy"],
+            "summary": artifact["summary"],
+            "review": _review_summary(candidates, records),
+        }
+        _atomic_write(summary_path, summary)
+    print(json.dumps({"artifact_path": str(output), "artifact_sha256": artifact_hash, **artifact["summary"]}, sort_keys=True))
     return 0
 
 

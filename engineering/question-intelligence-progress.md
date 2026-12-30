@@ -109,3 +109,21 @@ database and mutated no content. It reports `records_missing_required_metadata`
 for all 17,462 records because the current source corpus does not carry the
 locked provenance fields consistently; those records remain quarantined until a
 reviewed reconciliation supplies independent evidence.
+
+## Batch 41 — strict answer evidence and genuine curriculum separation
+
+Continues `7e48d4b9`: 3,752 current payload-bound, independently calculated
+answer matches (2,637 new, one earlier ambiguous clock match withdrawn);
+6,248 blocked. Only 1,117 distinct normalized prompts among checked rows,
+not 3,752 unique questions. 902 rows share original source IDs; 4,287 rows
+share normalized question wording. Private assessment family overlaps and
+missing family IDs cannot count as independent allocation. The review gate
+now consumes the complete curriculum alignment. See
+`engineering/question-release-readiness.md` and
+`backend/docs/research/question_independent_verification_v2_summary.json`
+for exact evidence hash, reproduction commands, and quality blockers.
+4 dependency-free unittest methods (26 subcases plus full bank and tamper
+checks) and 14 directly executed curriculum assertion tests passed.
+Full application regression is blocked by absent SQLAlchemy/pytest in this
+workspace. No original bank content, trusted release, production or database
+state was changed. Publication remains blocked.

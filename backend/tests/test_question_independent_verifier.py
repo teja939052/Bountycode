@@ -49,7 +49,7 @@ def test_numeric_oracles_verify_exact_declared_option(question, options, correct
     assert candidate == before
 
 
-def test_simple_exact_option_uses_explicit_expected_answer():
+def test_self_asserted_expected_answer_is_not_independent_evidence():
     candidate = _candidate(
         "Which protocol is connectionless?",
         ["TCP", "UDP", "HTTP"],
@@ -59,16 +59,8 @@ def test_simple_exact_option_uses_explicit_expected_answer():
 
     evidence = verify_independent_answer(candidate)
 
-    assert evidence["status"] == "passed"
-    assert evidence["independent_correctness_verified"] is True
-    assert evidence["case_results"] == [
-        {
-            "kind": "exact_option",
-            "status": "passed",
-            "declared_option_index": 1,
-            "oracle_option_index": 1,
-        }
-    ]
+    assert evidence["status"] == "blocked"
+    assert evidence["blocked_reason"] == "no_bounded_deterministic_oracle"
 
 
 def test_mismatch_is_blocked_and_never_claims_independent_correctness():

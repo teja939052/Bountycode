@@ -264,21 +264,19 @@ def _normalise_skill(value: Any) -> str | None:
 
 
 def _record_identity(candidate: Mapping[str, Any]) -> tuple[str | None, str | None, list[str]]:
-    values = _explicit_values(candidate, ("candidate_id", "question_id", "id"))
-    # ``id`` may be found inside the payload because it is the only identity
-    # field needed for ordering; it is never used as curriculum metadata.
-    if not values:
-        payload = _payload(candidate)
-        for field in ("candidate_id", "question_id", "id"):
-            value = _text(payload.get(field))
-            if value:
-                values.append((f"payload.{field}", value))
-    unique = sorted({str(value).strip() for _, value in values if _text(value)})
-    if len(unique) > 1:
+    # Recovery candidate IDs and original source-question IDs are separate
+    # namespaces. Require consistency *within* a namespace, not equality
+    # between the wrapper and its legitimate source payload.
+    candidate_values = _explicit_values(candidate, ("candidate_id",))
+    question_values = _explicit_values(candidate, ("question_id", "id"))
+    candidate_ids = {value for _, value in candidate_values}
+    question_ids = {value for _, value in question_values}
+    if len(candidate_ids) > 1 or len(question_ids) > 1:
         return None, None, ["record_id_conflict"]
-    if not unique:
+    values = candidate_values or question_values
+    if not values:
         return None, None, ["record_id_missing"]
-    return unique[0], unique[0].casefold(), []
+    return values[0][1], values[0][1].casefold(), []
 
 
 def _record_key(candidate: Any) -> str:
@@ -392,9 +390,8 @@ def classify_candidate(candidate: Mapping[str, Any]) -> dict[str, Any]:
     company_provenance, company_source, company_present = _explicit_company_provenance(candidate)
     company_issues = ["company_provenance_conflict"] if company_present and company_provenance is None else []
 
-    # Family metadata is optional.  It is never a reason to block an otherwise
-    # mapped allocation, but the report will explicitly say when the six-family
-    # target could not be evaluated.
+    # Formative material may lack family metadata; private assessment cannot.
+    # The six-family target is based only on non-overlapping private families.
     issues = sorted(
         set(
             identity_issues
@@ -407,10 +404,13 @@ def classify_candidate(candidate: Mapping[str, Any]) -> dict[str, Any]:
         )
         - {"family_metadata_missing"}
     )
+    if purpose == PRIVATE_INDEPENDENT and not family_id:
+        issues = sorted(set(issues) | {"private_independent_family_missing"})
     blocked = bool(issues)
     allocation_key = f"{group}:{purpose}:{depth}" if not blocked and group and purpose and depth else None
     return {
         "record_id": record_id,
+        "source_question_id": next((v for _, v in _explicit_values(candidate, ("question_id", "id"))), None) if not identity_issues else None,
         "record_key": _record_key(candidate),
         "group": group,
         "purpose": purpose,
@@ -477,7 +477,18 @@ def align_question_candidates(candidates: Iterable[Mapping[str, Any]]) -> dict[s
     never consume a target slot.  No target is filled synthetically.
     """
 
-    classified = [classify_candidate(candidate) for candidate in candidates]
+    classified = []
+    prompt_groups: dict[str, list[int]] = defaultdict(list)
+    for candidate in candidates:
+        if isinstance(candidate, Mapping):
+            payload = _payload(candidate)
+            # Exact normalized wording only. This is a review blocker, not an
+            # inferred assessment family or a claim of semantic equivalence.
+            prompt = _text(payload.get("question") or payload.get("prompt"))
+            normalized = " ".join(prompt.casefold().split())
+            if normalized:
+                prompt_groups[normalized].append(len(classified))
+        classified.append(classify_candidate(candidate))
 
     # Duplicate explicit identities would otherwise inflate a target.  Mark
     # every occurrence blocked rather than selecting one based on input order.
@@ -493,6 +504,38 @@ def align_question_candidates(candidates: Iterable[Mapping[str, Any]]) -> dict[s
                 row["blocked"] = True
                 row["allocation_key"] = None
                 classified[index] = row
+
+    # Source IDs may repeat under different recovery IDs. Also reserve every
+    # explicit formative family (including presently blocked records), so a
+    # private check cannot reuse guided material merely by changing its group.
+    by_source: dict[str, list[int]] = defaultdict(list)
+    for index, row in enumerate(classified):
+        if row.get("source_question_id"):
+            by_source[str(row["source_question_id"]).casefold()].append(index)
+    formative_families = {
+        str(row["family_id"]).casefold() for row in classified
+        if row.get("purpose") == FORMATIVE and row.get("family_id")
+    }
+    def block(index: int, reason: str) -> None:
+        row = classified[index]
+        row["issues"] = sorted(set(row["issues"]) | {reason})
+        row["blocked"] = True
+        row["allocation_key"] = None
+
+    for indexes in by_source.values():
+        if len(indexes) > 1:
+            for index in indexes:
+                block(index, "duplicate_source_question_id")
+
+    for indexes in prompt_groups.values():
+        if len(indexes) > 1:
+            for index in indexes:
+                block(index, "duplicate_question_prompt")
+
+    for index, row in enumerate(classified):
+        if (row.get("purpose") == PRIVATE_INDEPENDENT and row.get("family_id")
+                and str(row["family_id"]).casefold() in formative_families):
+            block(index, "formative_private_independent_overlap")
 
     classified.sort(key=_sort_key)
     group_reports = {group: _empty_group_report(group) for group in CURRICULUM_GROUPS}
@@ -526,12 +569,15 @@ def align_question_candidates(candidates: Iterable[Mapping[str, Any]]) -> dict[s
         family_counts: dict[str, Counter[str]] = {
             purpose: Counter(
                 str(row["family_id"]).casefold()
-                for row in valid_rows
-                if row.get("group") == group and row.get("purpose") == purpose and row.get("family_id")
+                for row in group_rows
+                if row.get("purpose") == purpose and row.get("family_id")
             )
             for purpose in PURPOSES
         }
-        independent_counts = family_counts[PRIVATE_INDEPENDENT]
+        independent_counts = Counter(
+            str(row["family_id"]).casefold() for row in valid_rows
+            if row.get("group") == group and row.get("purpose") == PRIVATE_INDEPENDENT and row.get("family_id")
+        )
         report["independent_family_counts"] = dict(sorted(independent_counts.items()))
         report["independent_family_count"] = len(independent_counts)
         if report["family_metadata_present"]:
@@ -549,7 +595,7 @@ def align_question_candidates(candidates: Iterable[Mapping[str, Any]]) -> dict[s
                     "private_independent_count": family_counts[PRIVATE_INDEPENDENT][family_id],
                 }
             )
-        for family_id, count in sorted(independent_counts.items()):
+        for family_id, count in sorted(family_counts[PRIVATE_INDEPENDENT].items()):
             if count > 1:
                 collisions.append(
                     {
