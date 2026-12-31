@@ -109,3 +109,51 @@ describe("prediction exposure integrity",()=>{
   expect(screen.getByText("1 / 2 variants predicted correctly in this session")).toBeTruthy();
  });
 });
+
+describe("source-synchronized boundary traces",()=>{
+ it("reveals the scanner state only after prediction and highlights the matching source line",async()=>{
+  const {boundaryCasesForLesson}=await import("./foundation-labs/boundaryCases");
+  const boundary=boundaryCasesForLesson("java-l02-07")!;
+  const {container}=render(<TeachingCaseLab cases={boundary.cases} language="java" title={boundary.title}/>);
+  expect(screen.queryByRole("region",{name:"Authored state trace"})).toBeNull();
+  fireEvent.change(screen.getByLabelText("Your predicted output"),{target:{value:"3:[]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
+  expect(screen.getByText("Correct prediction.")).toBeTruthy();
+  expect(container.querySelector('[aria-current="step"]')?.textContent).toContain("new Scanner");
+  fireEvent.click(screen.getByRole("button",{name:"Next state"}));
+  expect(container.querySelector('[aria-current="step"]')?.textContent).toContain("nextInt");
+  fireEvent.click(screen.getByRole("button",{name:"Next state"}));
+  expect(container.querySelector('[aria-current="step"]')?.textContent).toContain("String label");
+  fireEvent.click(screen.getByRole("button",{name:"Repair: consume separator"}));
+  expect(screen.queryByRole("region",{name:"Authored state trace"})).toBeNull();
+  runtime.run.mockResolvedValue({success:true,stdout:"3:[Ada Rao]\n",stderr:""});
+  fireEvent.click(screen.getByRole("button",{name:"Run actual example"}));
+  expect(await screen.findByText("Observed output matches the authored example.")).toBeTruthy();
+  expect(runtime.run).toHaveBeenCalledWith("java",boundary.cases[1].code,"3\nAda Rao\n",expect.any(AbortSignal));
+ });
+ it("preserves meaningful spaces in the repaired Scanner output",async()=>{
+  const {boundaryCasesForLesson}=await import("./foundation-labs/boundaryCases");
+  render(<TeachingCaseLab cases={boundaryCasesForLesson("java-l02-07")!.cases} language="java"/>);
+  fireEvent.click(screen.getByRole("button",{name:"CRLF and spaces"}));
+  fireEvent.change(screen.getByLabelText("Your predicted output"),{target:{value:"12:[Ada Rao]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
+  expect(screen.getByText("Not quite. Compare your prediction with the authored output.")).toBeTruthy();
+ });
+});
+
+it("shows exactly the missing boundary cells and clears the trace on repair",async()=>{
+ const {boundaryCasesForLesson}=await import("./foundation-labs/boundaryCases");
+ render(<TeachingCaseLab cases={boundaryCasesForLesson("kinetic.beginner.loops.19.v1")!.cases} language="java"/>);
+ fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
+ const next=screen.getByRole("button",{name:"Next state"}) as HTMLButtonElement;
+ for(let i=0;i<40&&!next.disabled;i++)fireEvent.click(next);
+ expect(next.disabled).toBe(true);
+ expect(screen.getByRole("cell",{name:"Pair (0,3): Missing"})).toBeTruthy();
+ expect(screen.getByRole("cell",{name:"Pair (1,3): Missing"})).toBeTruthy();
+ expect(screen.getByRole("cell",{name:"Pair (2,3): Missing"})).toBeTruthy();
+ expect(screen.getByRole("cell",{name:"Pair (0,2): Visited"})).toBeTruthy();
+ fireEvent.click(screen.getByRole("button",{name:"Repair · n=4"}));
+ expect(screen.queryByRole("region",{name:"Authored state trace"})).toBeNull();
+ fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
+ expect(screen.getByRole("cell",{name:"Pair (0,3): Pending"})).toBeTruthy();
+});

@@ -1,4 +1,5 @@
 import LessonMilestone from '../components/learning/LessonMilestone';
+import {boundaryCasesForLesson} from "../components/learning/foundation-labs/boundaryCases";
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -875,7 +876,10 @@ export default function LessonPlayer() {
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
 
-          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {currentStep===0&&phase==="learn"&&(() => {
+            const boundary=boundaryCasesForLesson(lesson.slug || lessonSlug);
+            return boundary ? <TeachingCaseLab key={lessonSlug+":boundary"} cases={boundary.cases} language="java" title={boundary.title}/> : lesson.skill_id ? <ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/> : null;
+          })()}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
