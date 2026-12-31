@@ -93,12 +93,12 @@ export const experienceApi: ExperiencePort = {
         return { kind: "companies", available_companies: p.options, targets: await Promise.all(p.targets.map(async t => {
           const company = p.options.find(c => c.id === t.company_id);
           const role = company?.roles.find(r => r.id === t.role_id);
-          const base = {id:t.company_id+":"+t.role_id, company:company?.name??t.company_id, role:role?.name??t.role_id, deadline:t.deadline};
+          const base = {id:t.company_id+":"+t.role_id, company_id:t.company_id, role_id:t.role_id, company:company?.name??t.company_id, role:role?.name??t.role_id, deadline:t.deadline};
           try {
             const query = new URLSearchParams({role:t.role_id,limit:"24"});
-            const lens = await request<{readiness:import("@/components/learning/CompanyReadiness").Readiness;note:string;activities:{id:string;title:string;domain:string;kind:string;minutes:number;difficulty:string;launchable:boolean;destination:string|null;reason:string}[]}>("/api/v1/company-prep/lens/"+encodeURIComponent(t.company_id)+"?"+query,fresh);
+            const lens = await request<{readiness:import("@/components/learning/CompanyReadiness").Readiness;note:string;pages?:number;total?:number;activities:{id:string;title:string;domain:string;kind:string;minutes:number;difficulty:string;launchable:boolean;destination:string|null;reason:string}[]}>("/api/v1/company-prep/lens/"+encodeURIComponent(t.company_id)+"?"+query,fresh);
             if (!Array.isArray(lens.activities) || !lens.readiness) throw new Error("Invalid company lens response");
-            return {...base, readiness:lens.readiness, blueprint_note:lens.note, activities:lens.activities.map(a=>({...a,launchable:a.launchable&&!!a.destination,destination:a.destination??undefined}))};
+            return {...base, readiness:lens.readiness, blueprint_note:lens.note, pages:lens.pages??1, total:lens.total??lens.activities.length, activities:lens.activities.map(a=>({...a,launchable:a.launchable&&!!a.destination,destination:a.destination??undefined}))};
           } catch(error) {
             const e=error as {status?:number;name?:string;message?:string};
             if(e.status===401||e.status===403||e.name==="AbortError"||/session (expired|changed)/i.test(e.message??""))throw error;
