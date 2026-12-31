@@ -99,3 +99,19 @@ test("dispose and visibility changes discard unused spares", () => {
   send({type:"dispose",id:"dispose"});
   assert.equal(workers[1].terminated,true);
 });
+test("execution gets 20 seconds and a timed-out worker is replaced", () => {
+  const {workers, run, timers, messages, result} = setup();
+  run("slow", "while True: pass", "", false);
+  const worker = workers[0];
+  worker.emit({type:"running"});
+  const deadline = [...timers.values()].find(timer => timer.ms === 20_000);
+  assert.ok(deadline, "execution deadline must be 20 seconds");
+  assert.equal([...timers.values()].some(timer => timer.ms === 10_000), false);
+  deadline.fn();
+  assert.equal(worker.terminated, true);
+  assert.equal(messages.at(-1).result.exit_code, 124);
+  assert.match(messages.at(-1).result.stderr, /20 seconds/);
+  run("retry", "print(42)", "", false);
+  result(workers[1], "42");
+  assert.equal(messages.at(-1).result.stdout, "42");
+});
