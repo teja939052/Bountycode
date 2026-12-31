@@ -7,6 +7,45 @@ student program; malformed/missing stage results are infrastructure failures.
 from math import isfinite
 
 
+# Only explicit runtime outcomes and internally consistent legacy results can
+# be used by either the formative diagnostic projection or batch grader.
+_UNAVAILABLE = frozenset({
+    "infrastructure_failure", "termination_unknown", "timeout", "resource_limit",
+    "cancelled", "execution_unavailable", "output_limit",
+})
+
+
+def execution_category(result):
+    if not isinstance(result, dict) or type(result.get("success")) is not bool:
+        return "infrastructure_failure"
+    outcome = result.get("outcome")
+    if outcome is not None and not isinstance(outcome, str):
+        return "infrastructure_failure"
+    if outcome in _UNAVAILABLE:
+        return outcome if not result["success"] else "infrastructure_failure"
+    if result.get("error"):
+        return "execution_unavailable"
+    exit_code = result.get("exit_code")
+    if type(exit_code) is not int:
+        return "execution_unavailable"
+    compile_error = result.get("compile_error")
+    if compile_error is not None and not isinstance(compile_error, str):
+        return "infrastructure_failure"
+    if exit_code < 0 or exit_code >= 128:
+        return "termination_unknown" if not result["success"] else "infrastructure_failure"
+    if result["success"]:
+        category = "success" if exit_code == 0 and not compile_error else "infrastructure_failure"
+    elif exit_code == 0:
+        category = "infrastructure_failure"
+    elif compile_error:
+        category = "compilation_failure"
+    else:
+        category = "runtime_failure"
+    if outcome is not None and outcome != category:
+        return "infrastructure_failure"
+    return category
+
+
 def _metric(value):
     if type(value) in (int, float) and 0 <= value <= 1e15 and isfinite(value):
         return value
@@ -47,7 +86,7 @@ def normalize_piston_response(payload, language):
         compilation = _stage(compile_result)
         if compilation is None:
             return unavailable, False
-        if compilation.get("signal"):
+        if compilation.get("signal") or compilation["code"] < 0 or compilation["code"] >= 128:
             return {"success": False, "outcome": "termination_unknown",
                     "error": "Compilation terminated by the runtime.", "language": language}, True
         if compilation.get("code") != 0:
@@ -66,10 +105,11 @@ def normalize_piston_response(payload, language):
         "success": success, "outcome": "success" if success else "runtime_failure", "exit_code": execution.get("code"),
         "stdout": _stdout(execution), "stderr": _stderr(execution),
         "compile_error": None, "language": language,
+        "grading_eligible": isinstance(execution.get("stdout"), str),
         "execution_time": _metric(execution.get("time")),
         "memory_usage": _metric(execution.get("memory")),
     }
-    if execution.get("signal"):
+    if execution.get("signal") or execution["code"] < 0 or execution["code"] >= 128:
         # A signal alone is not proof of an infinite loop or misconception.
         result["error"] = "Execution terminated by the runtime."
         result["outcome"] = "termination_unknown"
@@ -82,26 +122,21 @@ def case_projection(index, case, execution, normalize):
     Provider/transport errors (including ambiguous termination) must not be
     assigned a score. Do not copy provider error text into hidden case DTOs.
     """
-    if not isinstance(execution, dict) or type(execution.get("success")) is not bool:
-        return None
-    success = execution["success"]
-    exit_code = execution.get("exit_code")
-    if execution.get("error") or execution.get("outcome") in {
-            "infrastructure_failure", "termination_unknown", "cancelled", "execution_unavailable"}:
-        return None
-    if success:
-        if (exit_code is not None and (type(exit_code) is not int or exit_code != 0)
-                or not isinstance(execution.get("stdout"), str)):
+    category = execution_category(execution)
+    if category == "success":
+        if not isinstance(execution.get("stdout"), str) or execution.get("grading_eligible") is False:
             return None
         actual = normalize(execution["stdout"])
         passed = actual == normalize(case.get("expected", case.get("expected_output", "")))
         error = None
-    else:
-        if not execution.get("compile_error") and (type(exit_code) is not int or exit_code == 0):
+    elif category in {"compilation_failure", "runtime_failure"}:
+        if execution.get("grading_eligible") is False:
             return None
         actual = ""
         passed = False
-        error = "Compilation failed." if execution.get("compile_error") else "Runtime failed."
+        error = "Compilation failed." if category == "compilation_failure" else "Runtime failed."
+    else:
+        return None
     hidden = bool(case.get("is_hidden", False))
     return {
         "test_case_index": index + 1, "passed": passed, "is_hidden": hidden,

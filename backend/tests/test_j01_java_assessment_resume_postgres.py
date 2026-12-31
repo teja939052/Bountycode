@@ -16,16 +16,17 @@ from app.middleware.auth import get_current_user
 from app.models.content import QuestionMetadata
 from app.models.identity import User
 from app.models.learning import (
-    BKTObservation, LearnerSkillState, LearningAttempt, LearningEvidence, Skill,
+    BKTObservation, LearnerSkillState, LearningAttempt, LearningEvidence, RepairMission, Skill,
 )
-from app.routes import questions
+from app.routes import questions, repair
 from app.services import question_store
 from app.services.question_release import digest
 from tests.pg_release_fixture import release_pg
 
 
 @pytest.mark.asyncio
-async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg):
+@pytest.mark.parametrize("correct", [True, False])
+async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg, correct):
     factory, uid = release_pg
     skill_name = "coding.loops"
     source = {
@@ -57,6 +58,7 @@ async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg):
 
     app = FastAPI()
     app.include_router(questions.router)
+    app.include_router(repair.router)
 
     async def isolated_session():
         async with factory() as db:
@@ -85,7 +87,7 @@ async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg):
     assert repeated.status_code == 200 and repeated.json() == view
     assert (await request(other_id, "GET", path)).status_code == 404
 
-    payload = {"version": "v1", "operation_id": str(uuid4()), "option_id": "0"}
+    payload = {"version": "v1", "operation_id": str(uuid4()), "option_id": "0" if correct else "1"}
     assert (await request(other_id, "POST", path + "/answer", json=payload)).status_code == 404
     assert (await request(uid, "POST", path + "/answer",
                           json={**payload, "version": "stale"})).status_code == 409
@@ -95,16 +97,37 @@ async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg):
     graded = await request(uid, "POST", path + "/answer", json=payload)
     assert graded.status_code == 200, graded.text
     outcome = graded.json()
-    assert outcome["completed"] and outcome["result"]["correct"] is True
+    assert outcome["completed"] and outcome["result"]["correct"] is correct
     replay = await request(uid, "POST", path + "/answer", json=payload)
     assert replay.status_code == 200 and replay.json() == outcome
-    conflict = await request(uid, "POST", path + "/answer", json={**payload, "option_id": "1"})
+    conflict = await request(uid, "POST", path + "/answer", json={**payload, "option_id": "1" if correct else "0"})
     assert conflict.status_code == 409
     final = await request(uid, "GET", path)
     assert final.status_code == 200 and final.json()["result"] == outcome["result"]
     assert (await request(other_id, "GET", path)).status_code == 404
 
+    # No reviewed repair families exist for this synthetic assessment. The
+    # failed attempt must persist once, but it cannot manufacture a diagnosis,
+    # offer an unreviewed intervention or silently close the obligation.
+    mission_id = outcome["result"].get("new_repair_mission_id")
+    if not correct:
+        assert mission_id
+        mission_path = "/api/v1/repair/missions/" + mission_id
+        unavailable = await request(uid, "POST", mission_path + "/cognitive/advance")
+        assert unavailable.status_code == 200, unavailable.text
+        assert unavailable.json()["stage"] == "unavailable"
+        assert not unavailable.json()["verified"]
+        assert "question" not in unavailable.json()
+        assert (await request(other_id, "POST", mission_path + "/cognitive/advance")).status_code == 404
+        assert (await request(uid, "POST", mission_path + "/complete")).status_code == 409
+    else:
+        assert not mission_id
+
     async with factory() as db:
+        missions = (await db.execute(select(RepairMission))).scalars().all()
+        assert len(missions) == (0 if correct else 1)
+        if missions:
+            assert missions[0].status in {"open", "in_progress"}
         for model in (LearningAttempt, LearningEvidence, BKTObservation):
             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 1
         state = (await db.execute(select(LearnerSkillState))).scalar_one()

@@ -87,6 +87,16 @@ class StaticJudge:
             return out
 
         out["ast_valid"] = True
+        # AST node positions are UTF-8 byte columns in CPython. No names,
+        # literal values, or source text enter the compiler evidence.
+        structural = (ast.For, ast.AsyncFor, ast.While, ast.If, ast.Subscript,
+                      ast.Compare, ast.Assign, ast.AugAssign, ast.Call)
+        out["ast_nodes"] = [
+            {"kind": type(node).__name__, "lineno": node.lineno,
+             "column": node.col_offset + 1}
+            for node in nodes if isinstance(node, structural)
+        ][:1024]
+        out["syntax_capability"] = "syntax_tree"
         functions = [node for node in nodes if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))]
         calls = [node.func for node in nodes if isinstance(node, ast.Call)]
         slices = [node for node in nodes if isinstance(node, ast.Slice)]

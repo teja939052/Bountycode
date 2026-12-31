@@ -149,6 +149,7 @@ class CodeExecutionWorker:
     def _sandbox_result_to_dict(self, result: SandboxResult) -> Dict[str, Any]:
         return {
             "success": result.success,
+            "outcome": result.outcome,
             "exit_code": result.exit_code,
             "stdout": result.stdout,
             "stderr": result.stderr,

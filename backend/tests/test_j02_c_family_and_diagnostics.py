@@ -67,3 +67,20 @@ class PracticeEvidenceTest(unittest.IsolatedAsyncioTestCase):
         last = worker.ws_manager.send_personal.await_args
         self.assertEqual(last.args[0], "fixture-owner")
         self.assertEqual(last.args[1].payload["result"], response)
+
+    async def test_python_index_evidence_is_structural_and_formative(self):
+        result = await attach_practice_diagnostics(
+            {"success": False, "exit_code": 1}, "secret_name = [1]\nprint(secret_name[2])", "python")
+        d = result["diagnostics"]
+        self.assertTrue(d["syntax_tree_valid"])
+        self.assertTrue(any(n["kind"] == "Subscript" and n["lineno"] == 2 for n in d["static_findings"]))
+        self.assertNotIn("secret_name", str(d))
+        self.assertEqual({h["kind"] for h in d["hypotheses"]}, {"array_bounds", "index_initialization"})
+        self.assertFalse(d["mastery_eligible"])
+
+    async def test_malformed_provider_response_does_not_crash_or_diagnose(self):
+        for response in (None, [], {"success": True, "outcome": []},
+                         {"success": False, "exit_code": 0, "compile_error": "contradiction"}):
+            result = await attach_practice_diagnostics(response, "print(1)", "python")
+            self.assertEqual(result["diagnostics"]["hypotheses"], [])
+            self.assertEqual(result["diagnostics"]["next_action"], "retry_execution")

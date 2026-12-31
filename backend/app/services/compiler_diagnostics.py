@@ -9,23 +9,7 @@ import asyncio
 from app.services.static_judge import StaticJudge
 
 
-def execution_category(result):
-    # Transport/unknown failures must take precedence over arbitrary text or
-    # contradictory result fields. No guessing from submitted stdout/stderr.
-    if not isinstance(result, dict) or type(result.get("success")) is not bool:
-        return "infrastructure_failure"
-    if result.get("outcome") in {"infrastructure_failure", "termination_unknown", "timeout",
-                                  "resource_limit", "cancelled"}:
-        return result["outcome"]
-    if result.get("error"):
-        return "execution_unavailable"
-    if result.get("success") and result.get("exit_code") == 0:
-        return "success"
-    if not result["success"] and result.get("compile_error"):
-        return "compilation_failure"
-    if not result["success"] and type(result.get("exit_code")) is int and result["exit_code"] != 0:
-        return "runtime_failure"
-    return "execution_unavailable"
+from app.services.compiler_result import execution_category
 
 
 async def attach_practice_diagnostics(result, source, language):
@@ -44,12 +28,9 @@ async def attach_practice_diagnostics(result, source, language):
             "syntax_tree" if analysis["ast_valid"] else "not_verified")
         # Only structural names and positions, never user-supplied strings.
         findings = analysis.get("ast_nodes", [])[:128]
-        if language.lower() == "python" and analysis["ast_valid"]:
-            findings = [{"kind": item["type"] + "_loop", "lineno": item["lineno"]}
-                        for item in analysis["loops"][:128]]
         diagnostic["static_findings"] = findings
         diagnostic["next_action"] = "inspect_compiler_error"
-        if any(n["kind"] in {"ARRAY_ACCESS", "subscript_expression"} for n in findings):
+        if any(n["kind"] in {"ARRAY_ACCESS", "subscript_expression", "Subscript"} for n in findings):
             # Candidate checks only; no diagnosis or specific cause is asserted.
             diagnostic["hypotheses"] = [
                 {"kind": "array_bounds", "status": "unconfirmed", "probe": "Which indices are valid for the array?"},
@@ -59,4 +40,7 @@ async def attach_practice_diagnostics(result, source, language):
         diagnostic["next_action"] = "continue_practice"
     else:
         diagnostic["next_action"] = "retry_execution"
+    # Never crash or echo a malformed non-object provider result.
+    if not isinstance(result, dict):
+        result = {"success": False, "error": "Execution unavailable; please retry."}
     return {**result, "diagnostics": diagnostic}

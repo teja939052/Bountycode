@@ -55,3 +55,24 @@ class BatchEvidenceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class SharedOutcomeTest(unittest.TestCase):
+    def test_all_unavailable_outcomes_are_ungradable_even_with_nonzero_exit(self):
+        for outcome in ("timeout", "output_limit", "resource_limit", "execution_unavailable",
+                        "termination_unknown", "cancelled", "infrastructure_failure", "other"):
+            with self.subTest(outcome=outcome):
+                self.assertIsNone(case_projection(0, {"expected": "x"},
+                    {"success": False, "outcome": outcome, "exit_code": 1}, str.strip))
+
+    def test_combined_piston_output_is_formative_not_authoritative(self):
+        from app.services.compiler_result import normalize_piston_response
+        value, healthy = normalize_piston_response({"run": {"code": 0, "output": "42"}}, "c")
+        self.assertTrue(healthy and value["success"])
+        self.assertIsNone(case_projection(0, {"expected": "42"}, value, str.strip))
+
+    def test_contradictory_result_and_missing_exit_are_ungradable(self):
+        for result in ({"success": True, "stdout": "42"},
+                       {"success": True, "exit_code": 0, "stdout": "42", "compile_error": "bad"},
+                       {"success": False, "exit_code": 0, "compile_error": "bad"},
+                       {"success": False, "exit_code": 1, "outcome": []}):
+            self.assertIsNone(case_projection(0, {"expected": "42"}, result, str.strip))
