@@ -99,6 +99,18 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('scratch')");
   });
 
+  it("does not replace the lightweight editor while the student is typing", async () => {
+    workspace();
+    const source = screen.getByRole("textbox", {name:"Source code"});
+    fireEvent.focus(source);
+    fireEvent.change(source, {target:{value:"print(73)"}});
+    await act(async () => { await import("../components/CompilerEditor"); });
+    expect(screen.getByRole("textbox", {name:"Source code"})).toBe(source);
+    expect(source).toHaveValue("print(73)");
+    fireEvent.blur(source);
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print(73)");
+  });
+
   it("keeps the language runtime warming when switching tabs", async () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(true);
     let finish!: () => void;

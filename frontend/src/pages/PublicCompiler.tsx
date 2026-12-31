@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import "./publicCompilerStudio.css";
 import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
 import { Play, Square, RotateCcw, Terminal } from "lucide-react";
-import { CompilerEditor } from "../components/CompilerEditor";
 import { gsap } from "gsap";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import {
@@ -20,6 +19,7 @@ import {
 import { compilerApi } from "../services/api/coding";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
+type EditorProps = { language: string; theme: string; value: string; onChange: (value: string) => void };
 type Example = {
   title: string;
   description: string;
@@ -191,6 +191,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [activeTab, setActiveTab] = useState("main");
   const storageKey = activeTab === "main" ? baseKey : `${baseKey}:${activeTab}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
+  const [EditorComponent, setEditorComponent] = useState<ComponentType<EditorProps> | null>(null);
+  const [fallbackFocused, setFallbackFocused] = useState(false);
   const [theme, setTheme] = useState(() => readDraft("bountycode:editor-theme", "vs-dark"));
   // The public workspace has one execution mode: the real isolated compiler.
   const [lastEngine, setLastEngine] = useState("");
@@ -238,6 +240,14 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const executionRef = useRef(0);
   const [runtimeReadyLanguage, setRuntimeReadyLanguage] =
     useState<LanguageId | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void import("../components/CompilerEditor").then(({ CompilerEditor }) => {
+      if (mounted) setEditorComponent(() => CompilerEditor);
+    }).catch(() => { /* The lightweight editor remains usable if Monaco cannot load. */ });
+    return () => { mounted = false; };
+  }, []);
 
   useEffect(() => {
     const terminal = terminalRef.current;
@@ -775,7 +785,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               <button type="button" className="bf-add-tab" onClick={addTab} disabled={tabs.length >= 10} aria-label="New scratch tab">+</button>
             </div>
             <div className="bf-editor-caption">Single-file programs · Run uses the active tab <span className="bf-typing-line" ref={typingRef} aria-hidden="true" /></div>
-            <div className="bf-monaco"><CompilerEditor key={activeTab} language={language} theme={theme} value={code} onChange={updateCode} /></div>
+            <div className="bf-monaco">{EditorComponent && !fallbackFocused
+              ? <EditorComponent key={activeTab} language={language} theme={theme} value={code} onChange={updateCode} />
+              : <textarea className="bf-editor-fallback" aria-label="Source code" value={code} spellCheck={false} autoCapitalize="off" autoCorrect="off" onFocus={() => setFallbackFocused(true)} onBlur={() => setFallbackFocused(false)} onChange={(event) => updateCode(event.target.value)} />}</div>
           </section>
           <aside className="bf-console" aria-label="Input and output chamber">
             <section className="bf-input-panel">

@@ -64,6 +64,8 @@
 .bf-studio[data-theme="bounty-red"] :is(.bf-header,.bf-toolbar,.bf-tabs) { background:#25191e; }
 .bf-studio[data-theme="bounty-red"] :is(.bf-editor-pane,.bf-console,.bf-example) { background:#1c1518; }
 .bf-studio[data-theme="bounty-red"] :is(.bf-language,.bf-reset,.bf-theme select,.bf-input-panel textarea) { background:#302126; color:#f4e8e9; }
+.bf-studio:is([data-theme="vs-dark"],[data-theme="hc-black"],[data-theme="bounty-red"]) .bf-editor-fallback { background:#1e1e1e; color:#eee; }
+.bf-studio[data-theme="bounty-red"] .bf-editor-fallback { background:#1c1518; color:#f4e8e9; }
 .bf-studio[data-theme="bounty-red"] :is(.bf-theme,.bf-preparation,.bf-panel-heading button,.bf-header h1) { color:#e6c8cf; }
 .bf-studio:is([data-theme="vs-dark"],[data-theme="hc-black"],[data-theme="bounty-red"]) .bf-tabs { background:#252526; }
 .bf-studio:is([data-theme="vs-dark"],[data-theme="hc-black"],[data-theme="bounty-red"]) .bf-tab { color:#c8c8c8; }
@@ -78,7 +80,7 @@
 .bf-studio[data-theme="vs-dark"] .bf-language[aria-current=page], .bf-studio[data-theme="hc-black"] .bf-language[aria-current=page] { background:#333; border-color:var(--bf-accent); color:#fff; }
 .bf-studio[data-theme="vs-dark"] :is(.bf-theme,.bf-preparation,.bf-panel-heading button), .bf-studio[data-theme="hc-black"] :is(.bf-theme,.bf-preparation,.bf-panel-heading button) { color:#c9c9c9; }
 .bf-studio[data-theme="vs-dark"] .bf-input-panel textarea, .bf-studio[data-theme="hc-black"] .bf-input-panel textarea { background:#252526; color:#e1e1e1; }
-.bf-editor-pane textarea {
+.bf-editor-fallback {
   width:100%; flex:1; min-height:clamp(380px,70vh,750px); resize:vertical; border:0;
   background:#fff; color:#1e2e42; padding:16px;
   font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; tab-size:4;
@@ -105,7 +107,7 @@
 .bf-download-progress progress { display:block; width:100%; height:5px; accent-color:#ffd18a; margin-top:6px; }
 .bf-preparation { padding:0 12px 12px; font-size:12px; color:#526173; overflow-wrap:anywhere; }
 .bf-studio :is(button,a,textarea):focus-visible { outline:2px solid var(--bf-accent); outline-offset:2px; }
-.bf-editor-pane textarea:focus-visible { outline-offset:-2px; }
+.bf-editor-fallback:focus-visible { outline-offset:-2px; }
 .bf-running-icon { animation:bf-spin .9s linear infinite; }
 @keyframes bf-spin { to { transform:rotate(360deg); } }
 @media(max-width:720px) {
@@ -117,7 +119,7 @@
   .bf-actions .bf-run { flex:1; min-width:0; }
   .bf-actions button { padding:8px 10px; min-height:44px; }
   .bf-split { grid-template-columns:minmax(0,1fr); }
-  .bf-editor-pane textarea { min-height:330px; font-size:16px; }
+  .bf-editor-fallback { min-height:330px; font-size:16px; }
   .bf-monaco { height:380px; }
   .bf-terminal-output { max-height:360px; }
   .bf-input-panel textarea { font-size:16px; }
