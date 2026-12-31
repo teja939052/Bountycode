@@ -67,6 +67,10 @@ The audit report is a versioned sidecar registry (`bountycode-contract-registry/
 ## Automated deployed-host smoke
 With Playwright and Chromium installed in the execution environment, run `node compiler-browser/smoke.mjs https://bountycode.pages.dev https://your-separate-runner-origin`. It exercises 16 real browser checks: stdin/library use, EOF, compile error, and loop termination in each language. It must be supplemented by the remaining manual security/device matrix. No deployed-host smoke run was completed in the initial authoring environment because networked runtime downloads were unavailable.
 
+## Sysroot compression comparison
+
+Run `node compiler-browser/sysroot-compression-report.mjs VERIFIED_SYSROOT_GZIP RAW_SHA256 [NEW_BROTLI_OUTPUT]` to compare gzip and Brotli compression on the exact verified sysroot. The tool validates the uncompressed SHA-256, confirms byte-identical roundtrips, reports sizes and local timings, and optionally writes an exclusive experimental Brotli file. It does not update runtime manifests or enable Brotli. Node timings are not browser or mobile performance evidence; browser support and a tested gzip fallback are required before changing delivery.
+
 ## Public compiler performance workloads
 
 `public-run.mjs` measures the actual editor-to-output path against the specified staging app and runtime. Set `BOUNTYFORGE_PUBLIC_RUNS` to a meaningful sample count (for example, 20 or more). By default it repeats the same source with changing input. Set `BOUNTYFORGE_EDIT_SOURCE=true` to add a semantics-preserving source edit before each subsequent run, forcing a different source cache key. Set `BOUNTYFORGE_EDIT_PAUSE_MS` to measure either immediate Run after an edit (0) or a pause that allows background draft compilation. Set `BOUNTYFORGE_IMMEDIATE_RUN=true` to include cold preparation in the first run. Compare these separately; a warm cached result is not evidence of cold or changed-source latency. Verify the exact frontend and runtime revisions and review the recorded runtime profiles before interpreting results.
