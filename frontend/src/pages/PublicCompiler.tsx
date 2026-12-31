@@ -784,7 +784,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               </div>
               <div className="bf-run-scene" data-active={running || preparing} aria-hidden="true">
                 <span className="bf-run-scene-line" />
-                <span>{running ? "EXECUTING" : preparing ? "PREPARING" : error ? "NEEDS ATTENTION" : lastEngine ? "COMPLETE" : "READY"}</span>
+                <span>{running ? phase.toUpperCase() : preparing ? "PREPARING" : error ? "NEEDS ATTENTION" : lastEngine ? "COMPLETE" : "READY"}</span>
               </div>
               {progress && progress.total > 0 && (
                 <div className="bf-download-progress">

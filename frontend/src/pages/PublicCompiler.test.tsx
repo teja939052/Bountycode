@@ -76,11 +76,11 @@ describe("public compiler execution lifecycle", () => {
 
   it("persists the selected editor theme", () => {
     const view = workspace();
-    fireEvent.change(screen.getByRole("combobox", {name: "Editor theme"}), {target: {value: "vs-dark"}});
-    expect(localStorage.getItem("bountycode:editor-theme")).toBe("vs-dark");
+    fireEvent.change(screen.getByRole("combobox", {name: "Editor theme"}), {target: {value: "bounty-red"}});
+    expect(localStorage.getItem("bountycode:editor-theme")).toBe("bounty-red");
     view.unmount();
     workspace();
-    expect(screen.getByRole("combobox", {name: "Editor theme"})).toHaveValue("vs-dark");
+    expect(screen.getByRole("combobox", {name: "Editor theme"})).toHaveValue("bounty-red");
   });
 
   it("keeps scratch programs separate and runs only the active tab", async () => {
