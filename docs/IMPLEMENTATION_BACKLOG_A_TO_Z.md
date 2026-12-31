@@ -1,3 +1,0 @@
-# BountyCode — A–Z Implementation Backlog (Initial) — retired specification
-
-**This is not an active product or curriculum specification.** All former conflicting scope, fixed-world navigation, old quotas, architecture requirements and dates have been removed from the active file. Use the [single final BountyCode PRD](BOUNTYCODE_FINAL_PRD.md) and [original Java notebook](final-sprint/references/java-foundations-notebook.html). The previous text remains available in Git history (pre-pin snapshot [caa927e6](https://github.com/teja939052/Bountycode/blob/caa927e6f9b4e1c47a96d558fa286a07df2fc0aa/docs/IMPLEMENTATION_BACKLOG_A_TO_Z.md)). This link-only compatibility pointer prevents historical links or agents from reviving obsolete instructions.
