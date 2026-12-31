@@ -812,7 +812,16 @@ class PostgresLearningService:
 
     async def get_due_reviews(self, user_id: UUID, limit: int = 5) -> List[Dict[str, Any]]:
         """Get due spaced-repetition cards for a user."""
-        cards = await self.review_card_repo.get_due_cards(user_id, limit=limit)
+        return await self.get_review_cards(user_id, limit=limit, due_only=True)
+
+    async def get_review_cards(
+        self, user_id: UUID, limit: int = 20, *, due_only: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Project persisted review cards without granting evidence or changing schedules."""
+        if due_only:
+            cards = await self.review_card_repo.get_due_cards(user_id, limit=limit)
+        else:
+            cards = await self.review_card_repo.list_cards(user_id, limit=limit)
         return [
             {
                 "id": str(card.id),

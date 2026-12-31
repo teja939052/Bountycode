@@ -24,6 +24,7 @@ from app.content.lesson_access import lesson_skill_id
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.database import get_session
 from app.middleware.auth import get_current_user
+from tests.pg_release_fixture import release_pg
 
 @pytest.mark.asyncio
 async def test_independent_assessment_roundtrip(monkeypatch):
@@ -276,3 +277,85 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                 await outer.rollback()
     finally:
         await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_owned_due_and_upcoming_cards_and_unverified_review_rejection(release_pg):
+    """Real persisted schedule rows; no client-authorized retention or evidence."""
+    from datetime import datetime, timedelta, timezone
+    from uuid import UUID
+    from app.routes import srs
+
+    factory, owner = release_pg
+    now = datetime.now(timezone.utc)
+    due_at = now - timedelta(days=2)
+    future_at = now + timedelta(days=2)
+    async with factory.begin() as db:
+        another_user = User(email=f"{uuid4().hex}@example.invalid",
+                            name="Another learner", password_hash="fixture")
+        db.add(another_user)
+        await db.flush()
+        due = ReviewCard(user_id=owner, problem_id="owned-due", next_review=due_at,
+                         difficulty="medium", interval=3, repetitions=1, ease_factor=2500)
+        future = ReviewCard(user_id=owner, problem_id="owned-future", next_review=future_at,
+                            difficulty="easy", interval=6, repetitions=2, ease_factor=2350)
+        private = ReviewCard(user_id=another_user.id, problem_id="other-private",
+                             next_review=due_at, difficulty="medium", interval=1,
+                             repetitions=0, ease_factor=2500)
+        db.add_all([due, future, private])
+        await db.flush()
+        due_id, future_id, private_id = due.id, future.id, private.id
+
+    app = FastAPI()
+    app.include_router(srs.router)
+
+    async def authenticated():
+        return {"id": str(owner)}
+
+    async def session():
+        async with factory() as db:
+            yield db
+
+    app.dependency_overrides[get_current_user] = authenticated
+    app.dependency_overrides[get_session] = session
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/api/v1/srs/cards")
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "private, no-store"
+        cards = response.json()["cards"]
+        assert [UUID(row["id"]) for row in cards] == [due_id, future_id]
+        assert cards[1]["ease_factor"] == 2.35
+        assert datetime.fromisoformat(cards[1]["next_review"].replace("Z", "+00:00")) == future_at
+
+        response = await client.get("/api/v1/srs/due?limit=1")
+        assert response.status_code == 200, response.text
+        assert [UUID(row["id"]) for row in response.json()["cards"]] == [due_id]
+        assert (await client.get("/api/v1/srs/cards?limit=0")).status_code == 422
+        assert (await client.get("/api/v1/srs/due?limit=101")).status_code == 422
+
+        for candidate in (due_id, future_id, private_id, uuid4()):
+            rejected = await client.post(f"/api/v1/srs/cards/{candidate}/review?score=100")
+            assert rejected.status_code == 409
+            assert rejected.json()["detail"]["code"] == "verified_review_required"
+            assert rejected.headers["cache-control"] == "private, no-store"
+
+        async def malformed_identity():
+            return {"id": "not-a-uuid"}
+
+        app.dependency_overrides[get_current_user] = malformed_identity
+        assert (await client.get("/api/v1/srs/due")).status_code == 401
+
+        async def unauthorized():
+            raise HTTPException(status_code=401, detail="Not authenticated")
+
+        app.dependency_overrides[get_current_user] = unauthorized
+        assert (await client.get("/api/v1/srs/cards")).status_code == 401
+        assert (await client.post(f"/api/v1/srs/cards/{due_id}/review?score=100")).status_code == 401
+
+    async with factory() as db:
+        persisted = await db.get(ReviewCard, due_id)
+        assert persisted.next_review == due_at
+        assert persisted.repetitions == 1
+        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
+        assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 0
