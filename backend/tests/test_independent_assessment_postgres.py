@@ -387,3 +387,95 @@ def test_review_schedule_transition_requires_elapsed_verified_retrieval():
     assert should_update_review_schedule(now - timedelta(days=1), verified_retention=True, now=now)
     with pytest.raises(ValueError):
         should_update_review_schedule(now.replace(tzinfo=None), verified_retention=True, now=now)
+
+
+@pytest.mark.asyncio
+async def test_delayed_retrieval_advances_due_schedule_only_after_verified_context(release_pg, monkeypatch):
+    """A19: real accepted context checks; elapsed timestamps in a disposable schema."""
+    from datetime import datetime, timedelta, timezone
+    from uuid import UUID
+    from app.services.cognitive_checks import VERSION as CHECK_VERSION
+
+    factory, owner = release_pg
+    async with factory.begin() as db:
+        skill = Skill(name="coding.variables", topic="coding", difficulty="medium", is_active=True)
+        db.add(skill)
+        await db.flush()
+        component = skill.name + ".fixture_assignment"
+        fixtures = {}
+        for key, kind, delay in (("a", "acquisition", None),
+                                 ("b", "acquisition", None),
+                                 ("r7", "retention", 7)):
+            qid = "srs-context-fixture-" + key
+            context = {"review_status": "HUMAN_REVIEWED", "version": CHECK_VERSION,
+                       "kind": kind, "component": component, "context": "fixture"}
+            if delay is not None:
+                context.update(source_context="fixture", delay_days=delay)
+            # Synthetic fixture only. This never registers or approves source content.
+            raw = {"id": qid, "type": "mcq", "topic": "variables", "difficulty": "medium",
+                   "question": f"Test-only context {key}", "options": ["valid", "invalid"],
+                   "correct_index": 0, "assessment_only": True,
+                   "explanation": "Fixture answer.", "cognitive_check": context,
+                   "cognitive_mapping": {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
+                                         "family": qid, "components": [component]}}
+            fixtures[qid] = raw
+            db.add(QuestionMetadata(question_id=qid, topic="variables", difficulty="medium",
+                                    trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True,
+                                    content_bank="fixture", content_version="v1", content_hash=digest(raw),
+                                    canonical_skill_id=skill.name, estimated_minutes=5))
+        await db.flush()
+        monkeypatch.setattr(question_store, "get_source_question", lambda bank, qid: fixtures.get(qid))
+        assert await question_store.find(session=db) == []
+
+        # Fresh acquisition: two separate eligible families, no retention advancement.
+        for _ in range(2):
+            check = await checks.start(db, owner, skill.name)
+            assert check["check_kind"] == "acquisition"
+            assert "correct_index" not in check["question"]
+            result = await checks.answer(db, owner, UUID(check["session_id"]), uuid4(), "0", "v1")
+            assert result["result"]["correct"] is True
+            assert result["result"]["check_kind"] == "acquisition"
+        card = (await db.execute(select(ReviewCard).where(ReviewCard.user_id == owner))).scalar_one()
+        assert card.repetitions == 1
+        assert await checks.catalog(db, owner) == []
+        with pytest.raises(HTTPException) as exc:
+            await checks.start(db, owner, skill.name)
+        assert exc.value.status_code == 409
+
+        # Test-clock fixture: anchor rows and due date are aged inside this isolated
+        # transaction. Neither a client timestamp nor a production clock is changed.
+        now = datetime.now(timezone.utc)
+        attempts = (await db.execute(select(LearningAttempt).where(
+            LearningAttempt.user_id == owner).order_by(LearningAttempt.created_at, LearningAttempt.id)
+        )).scalars().all()
+        assert len(attempts) == 2
+        for index, attempt in enumerate(attempts):
+            attempt.created_at = now - timedelta(days=9-index)
+        card.next_review = now - timedelta(days=1)
+        overdue = card.next_review
+        await db.flush()
+
+        catalog = await checks.catalog(db, owner)
+        assert catalog == [{"skill_id": skill.name, "available": 1, "next_kind": "retention"}]
+        check = await checks.start(db, owner, skill.name)
+        assert check["check_kind"] == "retention"
+        assert check["question"]["id"] == "srs-context-fixture-r7"
+        op = uuid4()
+        result = await checks.answer(db, owner, UUID(check["session_id"]), op, "0", "v1")
+        assert result["result"]["context_check_verified"] is True
+        assert result["result"]["correct"] is True
+        await db.refresh(card)
+        assert card.next_review > overdue
+        assert card.interval == 6
+        assert card.repetitions == 2
+        advanced = card.next_review
+        assert await checks.answer(db, owner, UUID(check["session_id"]), op, "0", "v1") == result
+        await db.refresh(card)
+        assert card.next_review == advanced and card.repetitions == 2
+        retained = (await db.execute(select(LearningAttempt).where(
+            LearningAttempt.user_id == owner,
+            LearningAttempt.question_id == "srs-context-fixture-r7"))).scalar_one()
+        assert retained.evidence_type == "independent"
+        assert retained.attempt_metadata["retention_verified"] is True
+        assert retained.attempt_metadata["cognitive_check"]["delay_days"] == 7
+        assert await checks.catalog(db, owner) == []
