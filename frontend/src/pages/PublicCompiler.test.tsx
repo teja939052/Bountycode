@@ -83,6 +83,22 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByRole("combobox", {name: "Editor theme"})).toHaveValue("vs-dark");
   });
 
+  it("keeps scratch programs separate and runs only the active tab", async () => {
+    runMock.mockResolvedValue(result("scratch"));
+    const view = workspace();
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print('main')"}});
+    fireEvent.click(screen.getByRole("button", {name:"New scratch tab"}));
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print('scratch')"}});
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(runMock.mock.calls.at(-1)?.slice(0, 2)).toEqual(["python", "print('scratch')"]);
+    fireEvent.click(screen.getByRole("button", {name:"main.py"}));
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('main')");
+    view.unmount();
+    workspace();
+    fireEvent.click(screen.getByRole("button", {name:"Scratch 1"}));
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('scratch')");
+  });
+
   it("runs edited source and input directly from the simple workspace", async () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(false);
     runMock.mockResolvedValueOnce(result("42"));

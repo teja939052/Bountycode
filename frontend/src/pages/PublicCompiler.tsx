@@ -157,6 +157,16 @@ function removeDraft(key: string) {
     /* best effort */
   }
 }
+function readTabs(key: string): string[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(key) || '["main"]');
+    if (Array.isArray(value)) {
+      const ids = value.filter((id): id is string => typeof id === "string" && /^(main|scratch-[a-z0-9-]+)$/.test(id));
+      if (ids.includes("main")) return [...new Set(ids)].slice(0, 10);
+    }
+  } catch { /* storage is optional */ }
+  return ["main"];
+}
 export default function PublicCompiler() {
   const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
   if (rawLanguage && !isLanguage(rawLanguage))
@@ -175,7 +185,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const meta = LANGUAGE_META[language];
   const location = useLocation();
   const examplesPage = /\/examples\/?$/.test(location.pathname);
-  const storageKey = `bountycode:public-compiler:${language}`;
+  const baseKey = `bountycode:public-compiler:${language}`;
+  const tabsKey = `${baseKey}:tabs`;
+  const [tabs, setTabs] = useState(() => readTabs(tabsKey));
+  const [activeTab, setActiveTab] = useState("main");
+  const storageKey = activeTab === "main" ? baseKey : `${baseKey}:${activeTab}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
   const [theme, setTheme] = useState(() => readDraft("bountycode:editor-theme", "vs-dark"));
   // The public workspace has one execution mode: the real isolated compiler.
@@ -215,6 +229,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const joinedPrecompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const latestDraft = useRef(code);
+  const latestKey = useRef(storageKey);
+  const typingRef = useRef<HTMLSpanElement | null>(null);
+  const typingAnimationRef = useRef<gsap.core.Tween | null>(null);
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -225,7 +242,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   useEffect(() => {
     const terminal = terminalRef.current;
     if (!terminal || (!running && !output && !error) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const animation = gsap.fromTo(terminal, { borderTopColor: "#d7a04a" }, { borderTopColor: "var(--bf-accent)", duration: 0.65, ease: "power2.out" });
+    const animation = gsap.timeline();
+    animation.fromTo(terminal, { borderTopColor: "#ff7c88" }, { borderTopColor: "var(--bf-accent)", duration: 0.65, ease: "power2.out" });
+    animation.fromTo(terminal.querySelector(".bf-run-scene"), { opacity: 0.2, x: -18 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0);
     return () => { animation.kill(); };
   }, [running, output, error]);
   useEffect(() => {
@@ -241,6 +260,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
+    if (typingRef.current && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      typingAnimationRef.current?.kill();
+      typingAnimationRef.current = gsap.fromTo(typingRef.current, { scaleX: 0.05, opacity: 1 }, { scaleX: 1, opacity: 0, duration: 0.7, ease: "power2.out" });
+    }
     clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(
       () => writeDraft(storageKey, latestDraft.current),
@@ -250,7 +273,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   useEffect(() => {
     const flush = () => {
       clearTimeout(draftTimer.current);
-      writeDraft(storageKey, latestDraft.current);
+      if (latestKey.current === storageKey) writeDraft(storageKey, latestDraft.current);
     };
     window.addEventListener("pagehide", flush);
     return () => {
@@ -262,6 +285,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       runtimePrepareRef.current?.abort();
       precompileRef.current?.abort();
       joinedPrecompileRef.current?.abort();
+      typingAnimationRef.current?.kill();
     };
   }, [storageKey]);
   // Keep runtime preparation alive while the student edits. The immutable
@@ -649,6 +673,33 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setPhase("connecting");
     removeDraft(storageKey);
   };
+  const selectTab = (id: string) => {
+    if (id === activeTab) return;
+    stop();
+    clearTimeout(draftTimer.current);
+    writeDraft(storageKey, latestDraft.current);
+    const nextKey = id === "main" ? baseKey : `${baseKey}:${id}`;
+    const nextCode = readDraft(nextKey, "");
+    latestKey.current = nextKey;
+    latestDraft.current = nextCode;
+    setCode(nextCode);
+    setActiveTab(id);
+    setOutput(""); setError(""); setLastEngine(""); setPhase("connecting");
+  };
+  const addTab = () => {
+    if (tabs.length >= 10) return;
+    const id = `scratch-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    const next = [...tabs, id];
+    setTabs(next); writeDraft(tabsKey, JSON.stringify(next));
+    selectTab(id);
+  };
+  const closeTab = (id: string) => {
+    if (id === "main" || !window.confirm("Close this scratch tab and delete its saved code?")) return;
+    if (id === activeTab) selectTab("main");
+    const next = tabs.filter((tab) => tab !== id);
+    setTabs(next); writeDraft(tabsKey, JSON.stringify(next));
+    removeDraft(`${baseKey}:${id}`);
+  };
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey)) return;
@@ -690,7 +741,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             ))}
           </nav>
           <div className="bf-actions">
-            <label className="bf-theme">Editor theme <select value={theme} onChange={(event) => { setTheme(event.target.value); writeDraft("bountycode:editor-theme", event.target.value); }}><option value="vs">Light</option><option value="vs-dark">Dark</option><option value="hc-black">High contrast</option></select></label>
+            <label className="bf-theme">Editor theme <select value={theme} onChange={(event) => { setTheme(event.target.value); writeDraft("bountycode:editor-theme", event.target.value); }}><option value="vs">Light</option><option value="vs-dark">Dark</option><option value="bounty-red">Kilo red</option><option value="hc-black">High contrast</option></select></label>
             <button type="button" className="bf-run" onClick={run} disabled={running}>
               {running ? <><RotateCcw size={16} className="bf-running-icon" /> Running…</> : <><Play size={16} fill="currentColor" /> Run code</>}
             </button>
@@ -706,9 +757,14 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         )}
         <div className="bf-split">
           <section className="bf-editor-pane" aria-label="Code editor">
-            <div className="bf-panel-heading">
-              <span className="bf-file-dot" aria-hidden="true" /> {meta.filename}<span className="bf-file-label">SOURCE</span>
+            <div className="bf-tabs" aria-label="Open programs">
+              {tabs.map((id, index) => <div className="bf-tab-group" key={id}>
+                <button type="button" className="bf-tab" aria-pressed={id === activeTab} onClick={() => selectTab(id)}><span className="bf-file-dot" aria-hidden="true" />{id === "main" ? meta.filename : `Scratch ${index}`}</button>
+                {id !== "main" && <button type="button" className="bf-tab-close" aria-label={`Close Scratch ${index}`} onClick={() => closeTab(id)}>×</button>}
+              </div>)}
+              <button type="button" className="bf-add-tab" onClick={addTab} disabled={tabs.length >= 10} aria-label="New scratch tab">+</button>
             </div>
+            <div className="bf-editor-caption">Single-file programs · Run uses the active tab <span className="bf-typing-line" ref={typingRef} aria-hidden="true" /></div>
             <div className="bf-monaco"><CompilerEditor language={language} theme={theme} value={code} onChange={updateCode} /></div>
           </section>
           <aside className="bf-console" aria-label="Input and output chamber">
@@ -725,6 +781,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
                 <span className="bf-terminal-status" data-state={running || preparing ? "busy" : error ? "error" : phase === "cancelled" ? "stopped" : lastEngine ? "done" : "idle"} role="status">
                   {running ? "Running" : preparing ? "Preparing" : error ? "Error" : phase === "cancelled" ? "Stopped" : lastEngine ? "Finished" : "Idle"}
                 </span>
+              </div>
+              <div className="bf-run-scene" data-active={running || preparing} aria-hidden="true">
+                <span className="bf-run-scene-line" />
+                <span>{running ? "EXECUTING" : preparing ? "PREPARING" : error ? "NEEDS ATTENTION" : lastEngine ? "COMPLETE" : "READY"}</span>
               </div>
               {progress && progress.total > 0 && (
                 <div className="bf-download-progress">
