@@ -267,7 +267,11 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
           // This is a hint, never a readiness claim. Release the frame
           // immediately so Run can use the worker even mid-initialization.
           if (event.data.pythonPrime === true && event.data.pythonSingleUse === true && (canBackgroundCompile() || force)) {
-            lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prime-python",id,language}, origin);
+            const device = navigator as Navigator & { deviceMemory?: number };
+            // Two empty interpreters trade memory for instant consecutive runs.
+            // Only opt in when the browser reports ample memory and CPU.
+            const reserve = (device.deviceMemory ?? 0) >= 8 && (device.hardwareConcurrency || 0) >= 4 && canBackgroundCompile();
+            lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prime-python",id,language,reserve}, origin);
           }
           finish();
           return;
