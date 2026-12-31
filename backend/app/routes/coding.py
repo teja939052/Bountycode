@@ -200,6 +200,7 @@ async def submit_coding_answer(
         test_results = await code_engine.execute_against_test_cases(
             req.code, submission.language, test_cases,
             function_name=challenge_content.get("function_name", "") or "",
+            protected=True,
         )
     except Exception:
         raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
@@ -378,7 +379,11 @@ async def get_solution(
         "title": challenge_data.get("title", ""),
         "description": challenge_data.get("description", ""),
         "examples": challenge_data.get("examples", []),
-        "test_cases": challenge_data.get("test_cases", []),
+        "test_cases": [
+            {k: c[k] for k in ("input", "expected", "expected_output", "is_hidden") if k in c}
+            for c in (challenge_data.get("test_cases") or [])
+            if isinstance(c, dict) and c.get("is_hidden") is False
+        ],
         "hints": challenge_data.get("hints", []),
         "follow_up": challenge_data.get("follow_up", ""),
         "solution_approach": challenge_data.get("solution_approach", ""),

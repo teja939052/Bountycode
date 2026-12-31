@@ -38,17 +38,17 @@ async def submit_answer(payload: SubmitAnswer, question_id: Optional[str] = None
     if not isinstance(hidden, list) or len(hidden) < 2 or not isinstance(visible, list) or not visible:
         raise HTTPException(422, "Validated grading cases required")
     cases = []
-    for case in visible + hidden:
+    for index, case in enumerate(visible + hidden):
         if not isinstance(case, dict) or not isinstance(case.get("input"), str):
             raise HTTPException(422, "Unsupported grading case")
         expected = case.get("expected", case.get("expected_output"))
         if not isinstance(expected, str):
             raise HTTPException(422, "Unsupported expected output")
-        cases.append({"input": case["input"], "expected": expected, "is_hidden": True})
+        cases.append({"input": case["input"], "expected": expected, "is_hidden": index >= len(visible)})
     if not payload.answer.strip():
         raise HTTPException(422, "Code required")
     result = await CodeExecutionEngine().execute_against_test_cases(
-        payload.answer, payload.language, cases)
+        payload.answer, payload.language, cases, protected=True)
     if not result.get("success") or result.get("total_count") != len(cases):
         raise HTTPException(503, "Grading unavailable")
     passed = result.get("passed_count")

@@ -5,6 +5,7 @@ from app.services.job_queue import JobQueue, Job, JobType, JobStatus, get_job_qu
 from app.services.docker_sandbox import get_docker_sandbox, SandboxResult, LANGUAGE_CONFIGS
 from app.services.code_executor import CodeExecutionEngine
 from app.services.compiler_diagnostics import attach_practice_diagnostics
+from app.services.compiler_repair import attach_owned_repair
 from app.services.websocket_manager import get_connection_manager, WSEvents, MessageType
 from app.services.request_metrics import metrics as request_metrics
 from app.services.structured_logging import get_logger
@@ -65,6 +66,7 @@ class CodeExecutionWorker:
                 
                 result = await self.sandbox.execute(code, language, stdin, timeout)
                 response = await attach_practice_diagnostics(self._sandbox_result_to_dict(result), code, language)
+                response = await attach_owned_repair(response, job.user_id, payload.get("repair_mission_id"))
                 if job.user_id:
                     await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
                 return response
@@ -75,6 +77,7 @@ class CodeExecutionWorker:
 
             result = await self.engine.execute_code(code, language, stdin, timeout)
             response = await attach_practice_diagnostics(result, code, language)
+            response = await attach_owned_repair(response, job.user_id, payload.get("repair_mission_id"))
             if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
             return response
@@ -97,18 +100,10 @@ class CodeExecutionWorker:
             if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_started(job.id, "test_cases"))
 
-            docker_gate = asyncio.Semaphore(1)
-
-            async def run_case(code, lang, stdin, timeout):
-                if settings.DOCKER_SANDBOX_ENABLED and lang.lower() in LANGUAGE_CONFIGS:
-                    async with docker_gate:
-                        return self._sandbox_result_to_dict(await self.sandbox.execute(code, lang, stdin, timeout))
-                return await self.engine.execute_code(code, lang, stdin, timeout)
-
             result = await self.engine.execute_against_test_cases(
                 payload.get("code", ""), language, payload.get("test_cases", []),
                 function_name=payload.get("function_name", ""),
-                timeout=payload.get("timeout", 5), execute_case=run_case,
+                timeout=payload.get("timeout", 5),
             )
             if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, result))

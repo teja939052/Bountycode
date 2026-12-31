@@ -62,7 +62,7 @@ async def test_docker_structured_exit_classification(wait, state, expected):
     sandbox = DockerSandbox()
     container = Mock()
     container.wait.return_value = wait
-    container.logs.return_value = b""
+    container.logs.return_value = []
     container.attrs = {"State": state}
     container.stats.return_value = {}
     client = SimpleNamespace(containers=SimpleNamespace(run=Mock(return_value=container)))
@@ -171,3 +171,60 @@ def test_docker_requests_adapter_resolves_unix_pool_without_connecting():
         assert isinstance(pool, UnixHTTPConnectionPool)
     finally:
         adapter.close()
+
+
+@pytest.mark.asyncio
+async def test_log_budget_returns_ungradable_output_limit_and_cleans_up():
+    from app.services.docker_sandbox import MAX_CAPTURE_BYTES
+    sandbox = DockerSandbox()
+    container = Mock()
+    container.wait.return_value = {"StatusCode": 0}
+    container.logs.side_effect = [iter([b"x" * MAX_CAPTURE_BYTES, b"x"]), iter([b""])]
+    container.attrs = {"State": {}}
+    container.stats.return_value = {}
+    client = SimpleNamespace(containers=SimpleNamespace(run=Mock(return_value=container)))
+    result = await sandbox._run_in_container(client, "fixture", "true", "/workspace", {})
+    assert result["outcome"] == "output_limit" and result["stdout"] == ""
+    assert client.containers.run.call_args.kwargs["log_config"]["Config"]["max-size"] == "16m"
+    container.remove.assert_called_once_with(force=True)
+
+
+@pytest.mark.skipif(os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES") != "1",
+                    reason="requires actual Docker daemon, explicitly enabled in isolated CI")
+@pytest.mark.asyncio
+async def test_actual_docker_output_budget_and_timeout():
+    sandbox = DockerSandbox()
+    try:
+        flood = await sandbox.execute("print('x' * 300000)", "python", timeout=10)
+        assert not flood.success and flood.outcome == "output_limit", flood
+        timeout = await sandbox.execute("while True: pass", "python", timeout=2)
+        assert not timeout.success and timeout.outcome == "timeout", timeout
+    finally:
+        await sandbox.close()
+
+
+@pytest.mark.skipif(os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES") != "1",
+                    reason="requires actual Docker daemon, explicitly enabled in isolated CI")
+@pytest.mark.asyncio
+@pytest.mark.parametrize("language", list(FIXTURES))
+async def test_actual_protected_batch_uses_isolated_judge_and_redacts_cases(monkeypatch, language):
+    from app.services import code_executor, docker_sandbox
+    sandbox = DockerSandbox()
+    engine = code_executor.CodeExecutionEngine.__new__(code_executor.CodeExecutionEngine)
+    engine.execute_code = AsyncMock(side_effect=AssertionError("private cases must not reach fallback"))
+    monkeypatch.setattr(docker_sandbox, "get_docker_sandbox", lambda: sandbox)
+    monkeypatch.setattr(code_executor, "get_settings", lambda: SimpleNamespace(
+        DOCKER_SANDBOX_ENABLED=True, DOCKER_SANDBOX_NETWORK_DISABLED=True,
+        DOCKER_SANDBOX_READ_ONLY_ROOTFS=True))
+    try:
+        result = await engine.execute_against_test_cases(FIXTURES[language][0], language, [
+            {"input":"21\n", "expected":"42", "is_hidden":False},
+            {"input":"731\n", "expected":"1462", "is_hidden":True},
+            {"input":"914\n", "expected":"1849", "is_hidden":True},
+        ], protected=True, timeout=20)
+        assert result["success"] and result["passed_count"] == 2 and result["score"] == 66.7, result
+        assert all(row["input"] == row["expected"] == row["actual"] == "[HIDDEN]"
+                   for row in result["results"][1:])
+        engine.execute_code.assert_not_awaited()
+    finally:
+        await sandbox.close()

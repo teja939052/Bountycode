@@ -7,6 +7,7 @@ from .cognitive_evidence import mapping_snapshot
 from .cognitive_lab import validate_lab
 
 PROTOCOL_VERSION="cognitive-repair-v1"
+COMPILER_HYPOTHESES=frozenset({"array_bounds","index_initialization"})
 
 def protocol_item(q):
     m=mapping_snapshot(q)
@@ -29,6 +30,11 @@ def protocol_item(q):
             return None
     if role=="intervention" and (not isinstance(q.get("explanation"),str) or not q["explanation"].strip()):
         return None
+    compiler=raw.get("compiler_hypotheses")
+    if "compiler_hypotheses" in raw and (role!="diagnostic" or not isinstance(compiler,list)
+        or not compiler or any(not isinstance(k,str) or k not in COMPILER_HYPOTHESES for k in compiler)
+        or len(set(compiler))!=len(compiler)):
+        return None
     instruction=raw.get("instruction")
     if instruction is not None and (role!="intervention" or not isinstance(instruction,str) or not instruction.strip() or len(instruction)>4000):
         return None
@@ -37,6 +43,7 @@ def protocol_item(q):
         return None
     return {"role":role,"discriminator":target,"family":m["family"],
             "mapping_version":m["mapping_version"],"signals":raw.get("signals",{}) if role=="diagnostic" else {},
+            **({"compiler_hypotheses":sorted(compiler)} if compiler else {}),
             **({"instruction":instruction} if instruction else {}),
             **({"lab":lab} if lab is not None else {})}
 
@@ -80,7 +87,7 @@ def next_stage(history):
     passed={h["family"] for h in checks if h["role"]=="retest" and h["discriminator"]==target and h["correct"] is True and h.get("attempt_id")}
     return ("complete" if len(passed)>=2 else "retest"),target
 
-def select_item(items, history, seen_ids, seen_families, *, preferred=None):
+def select_item(items, history, seen_ids, seen_families, *, preferred=None, compiler_hypotheses=()):
     role,target=next_stage(history)
     if role not in {"diagnostic","intervention","retest"}:
         return None
@@ -107,6 +114,12 @@ def select_item(items, history, seen_ids, seen_families, *, preferred=None):
                 and sum(map(len,groups.values()))==len(set.union(*groups.values()))):
                 viable.add(d)
         options=[(q,m) for q,m in options if m["discriminator"] in viable]
+    if compiler_hypotheses:
+        # Compiler evidence may only select the initial reviewed probe. The
+        # complete fresh pathway and all subsequent evidence gates are unchanged.
+        if history or role!="diagnostic":
+            return None
+        options=[(q,m) for q,m in options if set(m.get("compiler_hypotheses",())) & set(compiler_hypotheses)]
     # A server-observed distractor may prioritize an initial hypothesis; it is
     # never sufficient to establish diagnosis or reduce the two-probe gate.
     return min(options,key=lambda pair:(pair[1]["discriminator"]!=preferred,

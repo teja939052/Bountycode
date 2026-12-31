@@ -525,8 +525,12 @@ async def submit_company_mock_answer(
     if not trusted_question:
         raise HTTPException(status_code=404, detail="Question content is unavailable")
     hidden_cases = trusted_question.get("hidden_test_cases") or []
-    if not hidden_cases:
-        raise HTTPException(status_code=409, detail="No hidden grading cases are available")
+    visible_cases = trusted_question.get("visible_test_cases") or []
+    if not isinstance(hidden_cases,list) or len(hidden_cases)<2 or not isinstance(visible_cases,list) or not visible_cases:
+        raise HTTPException(status_code=503, detail="Validated visible and hidden grading cases required")
+    cases = visible_cases + hidden_cases
+    if any(not isinstance(case, dict) for case in cases):
+        raise HTTPException(status_code=503, detail="Invalid grading contract")
 
     engine = CodeExecutionEngine()
     execution = await engine.execute_against_test_cases(
@@ -534,19 +538,20 @@ async def submit_company_mock_answer(
         language=language,
         test_cases=[
             {
-                "input": case.get("input", ""),
-                "expected": case.get("expected", case.get("expected_output", "")),
-                "is_hidden": True,
+                "input": case.get("input"),
+                "expected": case.get("expected", case.get("expected_output")),
+                "is_hidden": index >= len(visible_cases),
             }
-            for case in hidden_cases
+            for index, case in enumerate(cases)
         ],
         function_name=trusted_question.get("function_name", "") or "",
+        protected=True,
     )
-    if not execution.get("success", False):
-        raise HTTPException(status_code=422, detail=execution.get("error") or "Code execution failed")
+    if not execution.get("success", False) or execution.get("total_count") != len(cases):
+        raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
 
     passed_count = int(execution.get("passed_count", 0) or 0)
-    total_count = int(execution.get("total_count", len(hidden_cases)) or len(hidden_cases))
+    total_count = int(execution.get("total_count", len(cases)) or len(cases))
     score = float(execution.get("score", 0) or 0)
     all_passed = bool(execution.get("all_passed", False))
     answer = {

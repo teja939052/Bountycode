@@ -8,6 +8,7 @@ from app.models.operations import AnalyticsEvent
 from app.middleware.auth import get_current_user, optional_get_current_user
 from app.services.code_executor import CodeExecutionEngine
 from app.services.compiler_diagnostics import attach_practice_diagnostics
+from app.services.compiler_repair import verify_owned_mission, attach_owned_repair
 from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 from app.services.job_queue import get_job_queue, Job, JobType, JobStatus
 from app.services.websocket_manager import get_connection_manager, WSEvents
@@ -29,6 +30,7 @@ class ExecuteCodeRequest(BaseModel):
     stdin: Optional[str] = Field(default="", max_length=50000)
     timeout: Optional[int] = Field(default=5, ge=1, le=30)
     async_mode: bool = Field(default=False, description="Run asynchronously via job queue")
+    repair_mission_id: Optional[UUID] = Field(default=None, description="Optionally route a failed practice run to an existing owned repair mission")
 
     def model_post_init(self, __context) -> None:
         if self.language.lower() not in SUPPORTED_LANGUAGE_IDS:
@@ -116,6 +118,9 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
             detail="Code execution is temporarily unavailable. Your saved work is safe. Please try again shortly.",
         )
 
+    if req.repair_mission_id is not None:
+        await verify_owned_mission(user["id"], req.repair_mission_id)
+
     # Always cap the runtime timeout to the configured ceiling so a malicious or
     # malformed request can't pin a worker for minutes.
     max_timeout = settings.SANDBOX_TIMEOUT if not (req.async_mode or settings.DOCKER_SANDBOX_ENABLED) else settings.PISTON_TIMEOUT
@@ -130,6 +135,7 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
                 "language": req.language,
                 "stdin": req.stdin or "",
                 "timeout": timeout,
+                "repair_mission_id": str(req.repair_mission_id) if req.repair_mission_id else None,
             },
             user_id=user["id"],
             priority=5,
@@ -144,7 +150,8 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
             stdin=req.stdin or "",
             timeout=timeout,
         )
-        return await attach_practice_diagnostics(result, req.code, req.language)
+        response = await attach_practice_diagnostics(result, req.code, req.language)
+        return await attach_owned_repair(response, user["id"], req.repair_mission_id)
 
 
 @router.post("/execute-test-cases")

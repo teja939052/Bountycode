@@ -107,6 +107,27 @@ LANGUAGE_CONFIGS = {
 }
 
 
+MAX_CAPTURE_BYTES = 256 * 1024
+
+
+def _bounded_logs(container, *, stdout):
+    """Read at most the configured output budget, never materialize huge logs."""
+    stream = container.logs(stdout=stdout, stderr=not stdout, stream=True)
+    data = bytearray()
+    lines = 0
+    try:
+        for chunk in stream:
+            lines += chunk.count(b"\n")
+            if len(data) + len(chunk) > MAX_CAPTURE_BYTES or lines > 4096:
+                return "", True
+            data.extend(chunk)
+        return data.decode("utf-8", errors="replace"), False
+    finally:
+        close = getattr(stream, "close", None)
+        if close:
+            close()
+
+
 class DockerSandbox:
     """Secure Docker-based code execution sandbox."""
 
@@ -209,7 +230,7 @@ class DockerSandbox:
                         volumes={tmpdir: {"bind": "/workspace", "mode": "rw"}},
                         timeout=timeout,
                     )
-                    if compile_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown"}:
+                    if compile_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown", "output_limit"}:
                         return SandboxResult(success=False, error="Compilation could not complete.",
                             outcome=compile_result["outcome"], language=language)
                     if compile_result["exit_code"] != 0:
@@ -242,7 +263,7 @@ class DockerSandbox:
                 )
 
                 execution_time = (time.perf_counter() - started) * 1000
-                if run_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown"}:
+                if run_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown", "output_limit"}:
                     return SandboxResult(success=False, error="Execution could not complete.",
                         outcome=run_result["outcome"], language=language, execution_time=execution_time)
                 success = run_result["exit_code"] == 0
@@ -297,6 +318,11 @@ class DockerSandbox:
             "volumes": volumes,
             "stdin_open": bool(stdin),
             "detach": True,
+            # Keep log storage bounded. Rotation threshold exceeds the captured
+            # output budget so a rotated stream cannot be accepted as complete.
+            "log_config": docker.types.LogConfig(type="json-file",
+                config={"max-size":"16m","max-file":"2"}),
+
             "cpu_quota": settings.DOCKER_SANDBOX_CPU_QUOTA,
             "cpu_period": 100000,
             "mem_limit": settings.DOCKER_SANDBOX_MEMORY_LIMIT,
@@ -328,12 +354,12 @@ class DockerSandbox:
                     finally:
                         sock.close()
 
-                result = container.wait(timeout=timeout)
-                stdout = container.logs(stdout=True, stderr=False).decode("utf-8", errors="replace")
-                stderr = container.logs(stdout=False, stderr=True).decode("utf-8", errors="replace")
-                return result, stdout, stderr
+                result = container.wait(timeout=timeout + 5)
+                stdout, out_limited = _bounded_logs(container, stdout=True)
+                stderr, err_limited = _bounded_logs(container, stdout=False)
+                return result, stdout, stderr, out_limited or err_limited
 
-            result, stdout, stderr = await asyncio.wait_for(
+            result, stdout, stderr, limited = await asyncio.wait_for(
                 loop.run_in_executor(None, wait_with_stdin),
                 timeout=timeout + 2,  # Extra buffer for container startup
             )
@@ -350,6 +376,8 @@ class DockerSandbox:
                 outcome = "resource_limit"
             elif wait_error or state.get("Error") or type(exit_code) is not int:
                 outcome = "infrastructure_failure"
+            elif limited:
+                outcome = "output_limit"
             elif exit_code in {125, 126, 127} or exit_code >= 128 or exit_code < 0:
                 outcome = "termination_unknown"
             else:

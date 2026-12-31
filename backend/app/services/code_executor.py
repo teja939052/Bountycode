@@ -556,6 +556,7 @@ int main() {
         *,
         timeout: int = 5,
         execute_case=None,
+        protected: bool = False,
     ) -> Dict[str, Any]:
         """Grade stdin/stdout cases using one aggregation path for sync and queued runs."""
         if not test_cases or len(test_cases) > self.MAX_TEST_CASES:
@@ -570,15 +571,47 @@ int main() {
             return {"success": False, "all_passed": False,
                     "error": "Function-based grading unavailable on this runtime."}
 
+        # A batch must have an explicit input/output contract. Do not turn
+        # malformed content into an empty expected result or guess serialization.
+        if any(not isinstance(c.get("input"), str)
+               or not isinstance(c.get("expected", c.get("expected_output")), str)
+               or type(c.get("is_hidden", False)) is not bool for c in test_cases):
+            return {"success": False, "all_passed": False, "error": "Invalid stdin/stdout grading contract"}
+        # Older protected callers did not reliably mark hidden cases. Only
+        # explicit public cases may be projected; unknown visibility is hidden.
+        if protected:
+            # At least one declared visible case and two explicitly private
+            # cases are required for official grading. Unknown visibility is
+            # redacted but cannot satisfy the private inventory requirement.
+            if (sum(c.get("is_hidden") is False for c in test_cases)<1
+                or sum(c.get("is_hidden") is True for c in test_cases)<2):
+                return {"success": False, "all_passed": False,
+                        "error": "Approved visible and hidden grading cases required."}
+            test_cases = [{**c, "is_hidden": c.get("is_hidden") is not False} for c in test_cases]
         timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
-        runner = execute_case or self.execute_code
-        tc_semaphore = asyncio.Semaphore(6)
+        # Hidden/protected suites may never be sent to Piston/public fallback
+        # providers, nor the development-only local subprocess runner.
+        private = protected or any(c.get("is_hidden") is True for c in test_cases)
+        config = get_settings()
+        if execute_case is None and (private or config.DOCKER_SANDBOX_ENABLED):
+            from app.services.docker_sandbox import get_docker_sandbox, LANGUAGE_CONFIGS
+            from dataclasses import asdict
+            if (not config.DOCKER_SANDBOX_ENABLED or not config.DOCKER_SANDBOX_NETWORK_DISABLED
+                or not config.DOCKER_SANDBOX_READ_ONLY_ROOTFS or language.lower() not in LANGUAGE_CONFIGS):
+                return {"success": False, "all_passed": False,
+                        "error": "Private isolated grading unavailable; no score recorded."}
+            sandbox = get_docker_sandbox()
+            async def runner(code, lang, stdin, timeout):
+                return asdict(await sandbox.execute(code, lang, stdin, timeout))
+            tc_semaphore = asyncio.Semaphore(1)
+        else:
+            # execute_case is a server-only dependency injection for trusted tests.
+            runner = execute_case or self.execute_code
+            tc_semaphore = asyncio.Semaphore(6)
 
         async def run_single_test(idx, case):
             async with tc_semaphore:
-                stdin = case.get("input", "")
-                if not isinstance(stdin, str):
-                    stdin = self._normalize_text(stdin)
+                stdin = case["input"]
                 try:
                     execution = await runner(source_code, language, stdin, timeout)
                     return case_projection(idx, case, execution, self._normalize_text)

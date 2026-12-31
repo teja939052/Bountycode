@@ -24,7 +24,7 @@ from app.routes import compiler, lessons, questions, repair
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content import lesson_release
 from app.services import code_executor, lesson_service
-from app.services import question_store
+from app.services import question_store, compiler_repair
 from app.services.cognitive_protocol import PROTOCOL_VERSION
 from app.services.cognitive_repair_runtime import available_repair_steps
 from app.services.question_release import digest
@@ -32,7 +32,8 @@ from tests.pg_release_fixture import release_pg
 
 
 @pytest.mark.asyncio
-async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release_pg, tmp_path):
+@pytest.mark.parametrize("runtime", ["java", "python"])
+async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release_pg, tmp_path, runtime):
     factory, uid = release_pg
     skill = "coding.loops"
     target = "fixture-loop-boundary"
@@ -51,7 +52,7 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
             raw["cognitive_protocol"] = {
                 "review_status": "HUMAN_REVIEWED", "version": PROTOCOL_VERSION,
                 "role": role, "discriminator": target,
-                **({"signals": {"1": target}} if role == "diagnostic" else {}),
+                **({"signals": {"1": target}, "compiler_hypotheses": ["array_bounds"]} if role == "diagnostic" else {}),
             }
         sources[item_id] = raw
 
@@ -92,23 +93,28 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     fixed = actual_lesson["worked_example"]["teaching_cases"][1]["code"]
     wrong = fixed.replace("i<a.length", "i<=a.length")
     assert wrong != fixed
+    if runtime == "python":
+        fixed = "a = [2, 4]\nprint([a[i] for i in range(len(a))])"
+        wrong = fixed.replace("len(a)", "len(a)+1")
     # Test only: run the exact two known fixtures locally. No submitted or
     # arbitrary source is ever allowed to reach a host subprocess.
     async def fixture_post(url, *, json, headers):
-        assert json["language"] == "java"
-        assert json["files"][0]["name"] == "Main.java"
+        assert json["language"] == runtime
+        if runtime == "java":
+            assert json["files"][0]["name"] == "Main.java"
         assert 0 < json["run_timeout"] <= 3000
         source = json["files"][0]["content"]
         assert source in {fixed, wrong}, "Unapproved source cannot run on the test host"
-        file = tmp_path / "Main.java"
+        file = tmp_path / ("Main.java" if runtime == "java" else "main.py")
         file.write_text(source, encoding="utf-8")
         completed = await asyncio.to_thread(subprocess.run,
-            [java, "-Xmx96m", str(file)], cwd=tmp_path, text=True,
+            ([java, "-Xmx96m", str(file)] if runtime == "java" else [__import__("sys").executable, "-I", str(file)]), cwd=tmp_path, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
         return SimpleNamespace(status_code=200, json=lambda: {"run": {
             "code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr,
         }})
     monkeypatch.setenv("BOUNTYCODE_JAVA_AST_ENABLED", "1")
+    monkeypatch.setattr(compiler_repair, "get_session_factory", lambda: factory)
     monkeypatch.setattr(compiler, "is_feature_enabled", lambda name: True)
     monkeypatch.setattr(compiler.settings, "DOCKER_SANDBOX_ENABLED", False)
     monkeypatch.setattr(compiler.engine, "_check_circuit_breaker", AsyncMock(return_value=True))
@@ -149,14 +155,14 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     assert context["assessment_available"] == 1
     assert context["mastery"] is None
     run = "/api/v1/compiler/execute"
-    failed = await request("POST", run, {"language": "java", "code": wrong})
-    assert not failed["success"] and "ArrayIndexOutOfBoundsException" in failed["stderr"]
+    failed = await request("POST", run, {"language": runtime, "code": wrong})
+    assert not failed["success"] and ("ArrayIndexOutOfBoundsException" if runtime == "java" else "IndexError") in failed["stderr"]
     d = failed["diagnostics"]
     assert d["category"] == "runtime_failure" and d["syntax_tree_valid"]
-    assert any(n["kind"] == "ARRAY_ACCESS" for n in d["static_findings"])
+    assert any(n["kind"] == ("ARRAY_ACCESS" if runtime == "java" else "Subscript") for n in d["static_findings"])
     assert {h["status"] for h in d["hypotheses"]} == {"unconfirmed"}
     assert not d["mastery_eligible"] and await attempts() == 0
-    corrected = await request("POST", run, {"language": "java", "code": fixed})
+    corrected = await request("POST", run, {"language": runtime, "code": fixed})
     assert corrected["success"] and corrected["stdout"] == "[2, 4]"
     assert not corrected["diagnostics"]["mastery_eligible"]
     formative = await request("POST", "/api/v1/lessons/formative-check", {
@@ -181,6 +187,32 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         available = await available_repair_steps(db, uid)
         assert any(r["mission_id"] == mission_id and r["stage"] == "diagnostic" for r in available)
 
+    linked = {"language": runtime, "code": wrong, "repair_mission_id": mission_id}
+    await request("POST", run, linked, owner=other_id, status=404)
+    linked_success = await request("POST", run, {**linked, "code": fixed})
+    assert linked_success["repair"] == {"status": "not_matched"}
+    selected = await request("POST", run, linked)
+    assert selected["repair"]["status"] == "probe_available"
+    first_probe = selected["repair"]["view"]
+    assert first_probe["stage"] == "diagnostic" and not first_probe["verified"]
+    assert "discriminator" not in str(first_probe) and "signals" not in str(first_probe)
+    assert (await request("POST", run, linked))["repair"]["view"] == first_probe
+    # Queue the same authenticated request, then run the actual worker handler
+    # using the same isolated database and fixed compiler fixture.
+    from app.services.code_execution_worker import CodeExecutionWorker
+    worker = CodeExecutionWorker.__new__(CodeExecutionWorker)
+    worker.engine = compiler.engine
+    worker.ws_manager = SimpleNamespace(send_personal=AsyncMock())
+    enqueue = AsyncMock(return_value="fixture-job")
+    monkeypatch.setattr(compiler.job_queue, "enqueue", enqueue)
+    queued = await request("POST", run, {**linked, "async_mode": True})
+    assert queued["status"] == "queued"
+    job = enqueue.await_args.args[0]
+    assert job.user_id == str(uid) and job.payload["repair_mission_id"] == mission_id
+    queued_result = await worker._handle_code_execution(job)
+    assert queued_result["repair"]["view"] == first_probe
+    assert worker.ws_manager.send_personal.await_args.args[0] == str(uid)
+    assert await attempts() == 1
     seen = {initial["question"]["id"]}
     for index, (stage, option, next_stage) in enumerate((
         ("diagnostic", "1", "diagnostic"),
@@ -191,6 +223,8 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     )):
         view = await request("POST", path + "/cognitive/advance")
         assert view["stage"] == stage
+        if index == 0:
+            assert view == first_probe
         assert not view["verified"]
         q = view["question"]
         assert q["id"] not in seen
@@ -208,7 +242,10 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         assert await request("POST", path + "/cognitive/answer", payload) == result
         await request("POST", path + "/cognitive/answer", {**payload, "option_id": "0" if option == "1" else "1"}, status=409)
         assert await attempts() == 1 + max(0, index - 2)
+        if index == 0:
+            assert (await request("POST", run, linked))["repair"] == {"status": "not_matched"}
 
+    await request("POST", run, linked, status=409)
     assert len(seen) == 6
     context = await request("GET", "/api/v1/lessons/" + slug + "/learning-context")
     assert context["open_repair_count"] == 0

@@ -722,7 +722,8 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
         "description": q.get("question", ""),
         "starter_code": {"python": starter_py},
         "language": "python",
-        "test_cases": [_ser(t) for t in (tc + hidden)],
+        "test_cases": [{**_ser(t), "is_hidden": False} for t in tc] +
+                      [{**_ser(t), "is_hidden": True} for t in hidden],
         "time_limit": meta["minutes"] * 60,
         "difficulty": q.get("difficulty", "medium"),
         "topic": q.get("topic", "arrays"),
@@ -734,6 +735,22 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
         "stage": meta.get("stage", ""),
         "verified_by_takers": q.get("verified_by_takers"),
     }
+
+
+def _public_oa_question(q: dict) -> dict:
+    """Never project private test definitions or grading keys."""
+    allowed = ("question_uid", "section", "section_label", "kind", "question",
+               "description", "starter_code", "language", "time_limit", "difficulty",
+               "topic", "function_name", "trust_status", "source_bank",
+               "verification_version", "question_id", "stage", "verified_by_takers",
+               "options", "hints")
+    safe = {k: q[k] for k in allowed if k in q}
+    if q.get("kind") == "code":
+        safe["test_cases"] = [
+            {k: c[k] for k in ("input", "expected", "expected_output", "is_hidden") if k in c}
+            for c in (q.get("test_cases") or []) if isinstance(c, dict) and c.get("is_hidden") is False
+        ]
+    return safe
 
 
 def _starter_from(code: str) -> str:
@@ -1073,6 +1090,7 @@ async def _score_code(item: SubmitOAItem, qdef: dict, function_name: str = ""):
             language=item.language or qdef.get("language", "python"),
             test_cases=tcs,
             function_name=function_name or qdef.get("function_name", "") or "",
+            protected=True,
         )
     except Exception:
         raise HTTPException(503, "Grading unavailable; no score recorded")
@@ -1310,6 +1328,7 @@ async def start_oa(
         "score_breakdown": {},
         "review_metadata": {},
     }
+    safe_questions = [_public_oa_question(q) for q in questions]
     # Store session in PostgreSQL via OASession
     assessment_service = PostgresAssessmentService(session)
     oa_session = await assessment_service.oa_session_repo.create({
@@ -1320,7 +1339,7 @@ async def start_oa(
         "mode": req.mode,
         "integrity_enabled": req.integrity,
         "status": "in_progress",
-        "questions": safe_questions,
+        "questions": questions,
     })
     session_id = str(oa_session.id)
     rid = request_id_var.get("")
@@ -1334,12 +1353,6 @@ async def start_oa(
             request_id=rid,
         ),
     )
-
-    # Build client-safe payload (no answer keys exposed)
-    safe_questions = []
-    for q in questions:
-        safe = {k: v for k, v in q.items() if not k.startswith("_")}
-        safe_questions.append(safe)
 
     scheme = _marking_for(company)
     struct = _EXAM_STRUCTURE_FOR.get(company.lower())

@@ -84,3 +84,25 @@ class PracticeEvidenceTest(unittest.IsolatedAsyncioTestCase):
             result = await attach_practice_diagnostics(response, "print(1)", "python")
             self.assertEqual(result["diagnostics"]["hypotheses"], [])
             self.assertEqual(result["diagnostics"]["next_action"], "retry_execution")
+
+    async def test_queued_link_uses_authenticated_job_owner_not_payload(self):
+        from unittest.mock import AsyncMock, patch
+        from types import SimpleNamespace
+        from app.services import code_execution_worker as worker_module
+        from app.services.job_queue import Job
+        worker = worker_module.CodeExecutionWorker.__new__(worker_module.CodeExecutionWorker)
+        worker.engine = SimpleNamespace(execute_code=AsyncMock(return_value={"success":False, "exit_code":1}))
+        worker.ws_manager = SimpleNamespace(send_personal=AsyncMock())
+        job = Job(user_id="actual-owner", payload={"code":"a=[1]\nprint(a[2])", "language":"python",
+                   "user_id":"untrusted-owner", "repair_mission_id":"mission-id"})
+        async def attach(response, owner, mission):
+            self.assertEqual(owner, "actual-owner")
+            self.assertEqual(mission, "mission-id")
+            self.assertEqual(response["diagnostics"]["category"], "runtime_failure")
+            return {**response, "repair":{"status":"not_matched"}}
+        with patch.object(worker_module.settings,"DOCKER_SANDBOX_ENABLED",False), patch.object(
+                worker_module, "attach_owned_repair", side_effect=attach) as link:
+            response = await worker._handle_code_execution(job)
+        link.assert_awaited_once()
+        self.assertEqual(response["repair"]["status"], "not_matched")
+        self.assertEqual(worker.ws_manager.send_personal.await_args.args[0], "actual-owner")
