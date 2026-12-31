@@ -42,37 +42,58 @@ function Graphic({visual}: {visual: VisualGraphic}) {
 }
 
 type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[]};
+type ReplayGroup={id:string;label:string;frames:PracticeFrame[]};
+
+/** Group IDs are original hint slots, not positions in the filtered tab list. */
 export default function VisualReplay({frames,title,source,extra=[]}:Props) {
-  const [group,setGroup]=useState(0),[step,setStep]=useState(0);
-  const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
-  const groups=[{label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{label:"Hint "+(i+1),frames:f}]:[])];
-  const safeGroup=Math.min(group,groups.length-1), active=groups[safeGroup]?.frames??[];
-  const index=Math.min(step,Math.max(0,active.length-1)), frame=active[index], previous=active[index-1];
-  const changed=previous ? frame?.cells.flatMap(cell=>{
-    const before=previous.cells.find(item=>item.label===cell.label);
-    return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
-  }) ?? [] : [];
+  const [selected,setSelected]=useState("problem");
+  const [speed,setSpeed]=useState(1.5);
+  const groups:ReplayGroup[]=[{id:"problem",label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{id:"hint:"+i,label:"Hint "+(i+1),frames:f}]:[])];
+  const active=groups.find(g=>g.id===selected)??groups[0];
   useEffect(()=>{
-    if (!playing) return;
-    if (index>=active.length-1) {setPlaying(false);return;}
-    const timer=setTimeout(()=>setStep(i=>i+1),1200/speed);
-    return ()=>clearTimeout(timer);
-  },[playing,index,active.length,speed]);
-  if (!frame) return null;
-  function seek(i:number){setPlaying(false);setStep(Math.max(0,Math.min(active.length-1,i)));}
+    if (selected!==active.id) setSelected(active.id);
+  },[selected,active.id]);
+  if (!active.frames.length) return null;
+  // A replaced trace (even one with the same length) is a new semantic
+  // sequence. Remount its local player to cancel pending callbacks and avoid
+  // transferring an old cursor into different authored content.
+  const sequenceKey=JSON.stringify([active.id,source,active.frames]);
   return <section className="vr-panel" aria-label={title}>
     <div className="vr-heading"><h3>{title}</h3><span>Illustration</span></div>
     {groups.length>1&&<div className="vr-tabs" role="group" aria-label="Illustration selection">
-      {groups.map((g,i)=><button key={g.label} type="button" aria-pressed={i===safeGroup}
-        onClick={()=>{setPlaying(false);setGroup(i);setStep(0);}}>{g.label}</button>)}
+      {groups.map(g=><button key={g.id} type="button" aria-pressed={g.id===active.id}
+        onClick={()=>setSelected(g.id)}>{g.label}</button>)}
     </div>}
+    <ReplayPlayer key={sequenceKey} frames={active.frames} source={source} speed={speed} setSpeed={setSpeed}/>
+  </section>;
+}
+
+function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void}) {
+  const [index,setStep]=useState(0);
+  const [playing,setPlaying]=useState(false);
+  const frame=active[index], previous=active[index-1];
+  const changed=previous ? frame.cells.flatMap(cell=>{
+    const before=previous.cells.find(item=>item.label===cell.label);
+    return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
+  }) : [];
+  const last=active.length-1;
+  // Playing is strictly presentation state; ticking never changes answers,
+  // evidence, grades, or server state.
+  useEffect(()=>{
+    if (!playing) return;
+    if (index>=last) {setPlaying(false);return;}
+    const timer=setTimeout(()=>setStep(i=>Math.min(i+1,last)),1200/speed);
+    return ()=>clearTimeout(timer);
+  },[playing,index,last,speed]);
+  function seek(i:number){setPlaying(false);setStep(Math.max(0,Math.min(last,i)));}
+  return <>
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
     {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
       <strong>Step {index+1} of {active.length}</strong>
       <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
     </p>}
     {source&&<pre className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
-    <div key={`${safeGroup}:${index}`} className="vr-canvas" data-layout={frame.layout}>
+    <div key={index} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
       <div className="vr-cells">
         {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
@@ -85,9 +106,10 @@ export default function VisualReplay({frames,title,source,extra=[]}:Props) {
       <button type="button" disabled={index===0} onClick={()=>seek(index-1)}>Previous</button>
       <button type="button" onClick={()=>{if(playing)setPlaying(false);else {if(index===active.length-1)setStep(0);setPlaying(true);}}}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
       <button type="button" disabled={index===active.length-1} onClick={()=>seek(index+1)}>Next</button>
+      <button type="button" disabled={index===0&&!playing} onClick={()=>seek(0)}>Reset</button>
       <label>Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
       <span aria-live={playing?"off":"polite"}>{index+1} / {active.length}</span>
       <input aria-label="Jump to illustration step" type="range" min={0} max={active.length-1} value={index} onChange={e=>seek(Number(e.target.value))}/>
     </nav>}
-  </section>;
+  </>;
 }
