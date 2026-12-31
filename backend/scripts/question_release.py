@@ -48,6 +48,16 @@ async def run(args):
     async with get_session_factory()() as session:
         row = (await session.execute(select(QuestionMetadata).where(
             QuestionMetadata.question_id == args.question_id).with_for_update())).scalar_one_or_none()
+        async def reject_transition(message):
+            # Rejections against a bound row are auditable but never mutate
+            # its release status, active flag, or source binding.
+            session.add(TrustRecord(question_id=row.question_id,
+                                    from_status=row.trust_status, to_status=row.trust_status,
+                                    reviewed_by=args.actor,
+                                    review_notes=f"REJECTED {args.action} | {args.hash} | {message}"))
+            await session.commit()
+            raise ValueError(message)
+
         if args.action == "register":
             if row is not None and (row.content_hash or row.serving_status != "UNPUBLISHED"):
                 raise ValueError("Existing release binding; replacement requires version migration")
@@ -76,22 +86,22 @@ async def run(args):
             if row is None or row.content_bank != args.bank or row.content_hash != args.hash:
                 raise ValueError("Release binding not found or hash mismatch")
             if row.serving_status in {"REVOKED", "QUARANTINED", "DEPRECATED"}:
-                raise ValueError("Terminal publication state")
+                await reject_transition("Terminal publication state")
             before = row.trust_status
             if args.action in STAGES:
                 expected, after = STAGES[args.action]
                 if before != expected or row.serving_status != "UNPUBLISHED":
-                    raise ValueError("Invalid trust transition")
+                    await reject_transition("Invalid trust transition")
                 row.trust_status = after
             elif args.action == "publish":
                 if before != "TRUSTED" or row.serving_status != "UNPUBLISHED":
-                    raise ValueError("Only independently reviewed TRUSTED content can publish")
+                    await reject_transition("Only independently reviewed TRUSTED content can publish")
                 metadata = {key: getattr(row, key) for key in (
                     "question_id", "trust_status", "is_active", "content_hash",
                     "content_version", "canonical_skill_id", "estimated_minutes")}
                 metadata["serving_status"] = "PUBLISHED"
                 if resolve_release(raw, metadata) is None:
-                    raise ValueError("Source or release metadata is not eligible")
+                    await reject_transition("Source or release metadata is not eligible")
                 row.serving_status = "PUBLISHED"
                 after = before
             elif args.action == "revoke":
