@@ -338,7 +338,7 @@ const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
         }
     }
     if (bytes) stage(hit ? "pch:cache-hit" : "pch:ready");
-    return bytes ? {bytes: bytes.slice(), source: candidate.source, hit} : null;
+    return bytes ? {bytes: bytes.slice(), source: candidate.source, hit, cacheKey: key} : null;
 };
 export async function prepareRuntime(stage) {
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
@@ -397,7 +397,30 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     const compilerArgs = pch && invocation.compilerArgs[0] === "-cc1"
         ? ["-cc1", "-include-pch", "/bountyforge.pch", ...invocation.compilerArgs.slice(1)]
         : invocation.compilerArgs;
-    let exitCode = clang.callMain(compilerArgs);
+    const beforeCompilerDiagnostics = stderr;
+    let exitCode;
+    try {
+        exitCode = clang.callMain(compilerArgs);
+    } catch (error) {
+        if (!pch) throw error;
+        exitCode = 1;
+    }
+    if (exitCode !== 0 && pch) {
+        // A stale or incompatible PCH must never turn a valid program into a
+        // compilation failure. Discard it and retry in a fresh compiler FS.
+        const failed = bountyForgePchCache.get(pch.cacheKey);
+        if (failed) {
+            bountyForgePchBytes -= failed.bytes || 0;
+            bountyForgePchCache.delete(pch.cacheKey);
+        }
+        stderr = beforeCompilerDiagnostics;
+        stage("pch:fallback");
+        profile.pchFallback = 1;
+        clang = await makeClang();
+        clang.FS.writeFile(fileName, source);
+        bountyForgeInstallSysroot(clang, runtime.sysroot, extraFiles);
+        exitCode = clang.callMain(invocation.compilerArgs);
+    }
     stage("clang:compiled");
     profile.clangCompileMs = Math.round(performance.now() - clangCompileStart);
     if (exitCode !== 0)
