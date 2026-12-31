@@ -346,12 +346,12 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    // Only precompile an actual standalone native draft after runtime warmup.
+    // Only precompile a standalone draft after the selected runtime is warm.
     if (
       abortRef.current ||
       preparing ||
       examplesPage ||
-      (language !== "c" && language !== "cpp") ||
+      (language !== "c" && language !== "cpp" && !(language === "java" && javaRuntimeConfigured)) ||
       !browserCompilerEnabled(language) ||
       runtimeReadyLanguage !== language ||
       !isStandaloneProgram(language, code)
@@ -427,7 +427,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       // compilation of the already submitted snapshot.
       if (joinedPrecompileRef.current !== controller) controller.abort();
     };
-  }, [code, language, preparing, examplesPage, runtimeReadyLanguage]);
+  }, [code, language, preparing, examplesPage, runtimeReadyLanguage, javaRuntimeConfigured]);
   // Java preparation loads the runtime only. Never run a user's draft
   // speculatively: execution starts exclusively from Run or explicit trace.
   useEffect(() => {
