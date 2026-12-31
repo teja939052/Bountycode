@@ -1,0 +1,57 @@
+# Jagadeesh — final production sprint progress
+
+Date: 2026-12-31 IST. Status: **J00 partial / J01 started; NOT production ready.**
+
+## Branch and authority
+
+- Integration branch: `feature/final-jagadeesh-intelligence`.
+- Base: `main` at `1b8068f14d8c9c8338e7786707b869d5aaea891a`.
+- Teja integration head inspected: `bfc7f8d14d7dc0182e4a958afedff952ac3efca0`.
+- Pinned PRD v1.5 blob: `9111208ea85aa5e6fe521a08850a7fdb4c9623cc`; same as previous audit. Appendix J overrides historical target counts (2,200 lesson slots, 15,500 items, 1,359 named targets). Actual reviewed releases are a separate gate.
+- Java notebook: `f979bf996579f291968d8d9cf2b37ead097a6415`, unchanged.
+- No edits to main, Teja, BountyOps, content, frontend, shared schemas, migrations, compiler packages or live systems.
+
+## J00: recover selectively, not a wholesale branch merge
+
+Earlier targeted comparison (base above; exact sampled service blobs) identified:
+- `feature/final-sprint-jayesh` `1d900cdcd4585c9b000ca2608528c0acebf905bd` and P0E `48b057b0fc13c269cf283fb869b3044a86881cc7`: richer legacy service files but highly divergent (687/686 ahead, 122 behind respectively); do not merge wholesale.
+- Vision branch `4197c01c1dcf8dfcdff1a31ae85539a00fc4d1a5` and P0B `2bd830d9da783efd0e6dd3cc836a7b0328c0b78c`: also divergent. Full changed-file lists were capped; this is targeted evidence, not exhaustive certification.
+- Main's `routes/srs.py` and `routes/submissions.py` have placeholder behavior; old SRS route uses self-reported grade and older learning-step policy lacks a matching durable schema. Do not reinstate those unsafe writes.
+- Reuse `services/postgres_learning.py` (one transactional mastery/evidence writer), `released_assessment.py` (server-owned reserved MCQs), `cognitive_repair_runtime.py` (owned diagnostic/intervention/retest protocol), `adaptive_action_planner.py` (deterministic ranking). Do not add duplicate engines. The last three plus lesson runtime need integration checks; the assessment source differs on Teja's branch, so no edits to that shared file.
+
+### Committed recovery
+
+`756d5789631d712987c02bacc9cdbbd68ad6d0fe` — J00 SRS due projection recovery.
+- `backend/app/services/spaced_repetition.py`: restores card deserialization, UTC due-date filtering, deterministic oldest-first ordering, bounded returned result, sync/async existing caller compatibility. No new writes, rewards, or scheduling-policy change (existing 1/6-day policy retained pending reconciliation).
+- `backend/tests/test_srs_due_projection_recovery.py`: eight focused standard-library tests. Against exact fetched base blob `a05e83ba3f48897edb2f8c650f2d311ca5a401d6`, prior baseline was 1/8 pass; patched source 8/8 pass, rerun on 2026-12-31. Command: `cd recovery-working && PYTHONPATH=backend python -m unittest discover -s backend/tests -p test_srs_due_projection_recovery.py -v`. Python compilation passed. Remote comparison confirms only these two files changed.
+- Existing legacy SRS schedule suite not certified. PostgreSQL review writes, self-grade route, learning-step persistence and actual planner integration remain open.
+
+## J01: test-first golden transaction
+
+New path: `backend/tests/test_j01_java_assessment_resume_postgres.py`.
+- Uses actual FastAPI assessment endpoints, canonical released assessment, actual grading/learning writer, isolated PostgreSQL fixture and fresh SQLAlchemy sessions per HTTP request.
+- Synthetic Java loop MCQ (test-only source and isolated metadata); never publish or use as production content. No private production assessment tests/keys committed.
+- Assertions: exact encounter resumed on a fresh request, another user cannot view or answer, stale version cannot grade, valid submission and exact replay yield identical result, changed replay returns conflict, result persists, exactly one attempt/evidence/BKT observation and matching learner state.
+- Python syntax compiled locally. Actual database test NOT RUN: environment lacks a full checked-out repo, SQLAlchemy/pytest/asyncpg and local PostgreSQL. Direct Git clone was blocked by TLS trust failure; no TLS bypass. Run in isolated CI/local DB: `cd backend && python -m pytest -q tests/test_j01_java_assessment_resume_postgres.py`. Fixture explicitly rejects non-local databases and rolls back all data. Review any test failures before claiming integration.
+- This is an assessment/resume slice, not an actual visualization-to-compiler-to-repair golden journey. The existing `test_foundation_planner_postgres.py` baseline is Python only and is changed on Teja's branch. Do not overwrite it.
+
+## Shared contract coordination (Teja review requested, not yet agreed)
+
+No schema/DTO changes made. Retain existing contracts and route prefixes:
+- `POST /api/v1/lesson-runtime/session`, `POST /api/v1/lesson-runtime/{session_id}/interact` (server-owned session, version and submission ID; formative only).
+- `POST /api/v1/questions/practice/start`, owned practice answer/hint routes, no independent mastery from formative views/answers.
+- `POST /api/v1/questions/assessment/start`, `GET /api/v1/questions/assessment/{session_id}`, `POST .../answer` (version, operation UUID, option ID; no client scores/hints/keys).
+- `/api/v1/repair/missions` and existing cognitive repair protocol; fresh independently eligible family, never resolve merely from a hint.
+- Existing study planner / shared tracker: read authoritative mastery, separate formative/progress/retention. Frontend never writes mastery/XP.
+- Compiler execution, diagnostics, capability flags, resume DTO extensions and any contract changes must be reviewed jointly against Teja's actual branch before implementation. Agree Java pilot slug/skill/content version and reviewed fixture family identifiers before wiring. No new router, database table, score writer or lesson engine by default.
+
+## Release blockers and next actions
+
+The existing `docs/INITIAL_PATHWAY_REVIEW_CHECKLIST.md` documents unapproved drafts, Python-only first-route fixture inventory, publicly exposed reserved questions, and no approved C/C++/Java first-module assessment set. No publication on this branch. Allocate fresh protected assessment assets outside public Git/CDN using existing release governance. The same checklist documents API/schema divergence and analytics migration conflict (18 historical rollups): do not perform production migrations. These are documented observations, not independently remeasured live.
+
+1. Teja: confirm shared contract and exact reviewed Java loop pilot (lesson, skill, formative family, unseen independent/retest families).
+2. Jagadeesh: run new and existing release tests with isolated DB; reconcile overlapping assessment changes and verify actual compiler runtime execution. Then connect diagnostic/probe/repair/retest and durable learning transaction through existing services. Do not add a second pipeline.
+3. J02–J11 remain pending: real AST and execution evidence, diagnostic/probe, repair/retest, authoritative coding assessments, orchestrator, retention, company readiness, persistence, auth/payment/rate limits, CDN/performance, analytics, release tests.
+4. No release until all applicable PRD acceptance scenarios pass. Rollback of this narrow batch: revert its commits on the integration branch; no DB or deployment rollback required.
+
+The exact J01 commit SHA is recorded by Git history for this report and in the draft review. Do not change main or merge without coordinator approval.
