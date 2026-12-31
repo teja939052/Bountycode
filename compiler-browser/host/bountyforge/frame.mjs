@@ -5,28 +5,31 @@ const protocol = "bountyforge-v1";
 let active = false;
 let worker;
 let sparePython;
+let reservePython;
 let spareExpiry;
 function dropSpare() {
   clearTimeout(spareExpiry);
   sparePython?.terminate();
+  reservePython?.terminate();
   sparePython = undefined;
+  reservePython = undefined;
 }
 // This interpreter receives no student program until consumed exactly once.
-function primePython() {
+function primePython(reserve = false) {
   if (document.hidden) return;
-  if (sparePython) {
-    clearTimeout(spareExpiry);
-    spareExpiry = setTimeout(dropSpare, 60000);
-    return;
-  }
-  try {
+  const create = () => {
     const fresh = new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
-    sparePython = fresh;
-    const failed = () => { if (fresh === sparePython) dropSpare(); };
+    const failed = () => { if (fresh === sparePython || fresh === reservePython) dropSpare(); };
     fresh.onerror = fresh.onmessageerror = failed;
     fresh.onmessage = ({data}) => { if (data?.type === "prefetch-failed") failed(); };
-    spareExpiry = setTimeout(failed, 60000);
     fresh.postMessage({type:"prefetch", language:"python"});
+    return fresh;
+  };
+  try {
+    if (!sparePython) sparePython = create();
+    if (reserve && !reservePython) reservePython = create();
+    clearTimeout(spareExpiry);
+    spareExpiry = setTimeout(dropSpare, 60000);
   } catch { dropSpare(); }
 }
 addEventListener("visibilitychange", () => { if (document.hidden) dropSpare(); });
@@ -94,7 +97,7 @@ addEventListener("message", (event) => {
   if (!active && event.source === parent && isAllowedParent(event.origin) &&
       m?.protocol === protocol && m.type === "prime-python" &&
       typeof m.id === "string" && m.id && m.language === "python") {
-    primePython();
+    primePython(m.reserve === true);
     return;
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
@@ -209,7 +212,9 @@ addEventListener("message", (event) => {
     if (m.language === "python" && !worker) {
       clearTimeout(spareExpiry);
       worker = sparePython;
-      sparePython = undefined;
+      sparePython = reservePython;
+      reservePython = undefined;
+      if (sparePython) spareExpiry = setTimeout(dropSpare, 60000);
     }
     if (!worker) worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
     send(origin, {id:m.id, type:"phase", phase:"initializing"});
