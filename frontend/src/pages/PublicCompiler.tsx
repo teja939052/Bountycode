@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import "./publicCompilerStudio.css";
 import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
 import { Play, Square, RotateCcw, Terminal } from "lucide-react";
+import { CompilerEditor } from "../components/CompilerEditor";
+import { gsap } from "gsap";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import {
   browserCompilerEnabled,
@@ -175,6 +177,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const examplesPage = /\/examples\/?$/.test(location.pathname);
   const storageKey = `bountycode:public-compiler:${language}`;
   const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
+  const [theme, setTheme] = useState(() => readDraft("bountycode:editor-theme", "vs-dark"));
   // The public workspace has one execution mode: the real isolated compiler.
   const [lastEngine, setLastEngine] = useState("");
   usePythonWarmup(examplesPage ? "" : language, code);
@@ -203,6 +206,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     null,
   );
   const abortRef = useRef<AbortController | null>(null);
+  const terminalRef = useRef<HTMLElement | null>(null);
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
   const browserRunAbortRef = useRef<AbortController | null>(null);
   const runtimePrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
@@ -216,6 +221,20 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const executionRef = useRef(0);
   const [runtimeReadyLanguage, setRuntimeReadyLanguage] =
     useState<LanguageId | null>(null);
+
+  useEffect(() => {
+    const terminal = terminalRef.current;
+    if (!terminal || (!running && !output && !error) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = gsap.fromTo(terminal, { borderTopColor: "#d7a04a" }, { borderTopColor: "var(--bf-accent)", duration: 0.65, ease: "power2.out" });
+    return () => { animation.kill(); };
+  }, [running, output, error]);
+  useEffect(() => {
+    if (!workspaceRef.current || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const context = gsap.context(() => {
+      gsap.from(".bf-editor-pane, .bf-console", { opacity: 0, y: 12, duration: 0.45, stagger: 0.08, ease: "power2.out" });
+    }, workspaceRef);
+    return () => context.revert();
+  }, []);
 
   const updateCode = (value: string) => {
     if (value !== latestDraft.current)
@@ -648,7 +667,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   }, [code, stdin, running, preparing, storageKey]);
 
   return (
-    <div className="bf-studio" data-language={language}>
+    <div ref={workspaceRef} className="bf-studio" data-language={language} data-theme={theme}>
       <div className="sr-only" aria-live="polite">
         Runtime phase: {preparing ? "preparing" : phase}
         {runtimeMetrics ? `; runtime initialization ${runtimeMetrics.primed ? "started in advance" : runtimeMetrics.reused ? "reused" : "cold"}` : ""}
@@ -671,6 +690,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             ))}
           </nav>
           <div className="bf-actions">
+            <label className="bf-theme">Editor theme <select value={theme} onChange={(event) => { setTheme(event.target.value); writeDraft("bountycode:editor-theme", event.target.value); }}><option value="vs">Light</option><option value="vs-dark">Dark</option><option value="hc-black">High contrast</option></select></label>
             <button type="button" className="bf-run" onClick={run} disabled={running}>
               {running ? <><RotateCcw size={16} className="bf-running-icon" /> Running…</> : <><Play size={16} fill="currentColor" /> Run code</>}
             </button>
@@ -686,10 +706,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         )}
         <div className="bf-split">
           <section className="bf-editor-pane" aria-label="Code editor">
-            <label htmlFor="compiler-source" className="bf-panel-heading">
-              <span className="bf-file-dot" aria-hidden="true" /> {meta.filename}
-            </label>
-            <textarea id="compiler-source" aria-label="Source code" spellCheck={false} autoCapitalize="off" autoCorrect="off" value={code} onChange={(event) => updateCode(event.target.value)} />
+            <div className="bf-panel-heading">
+              <span className="bf-file-dot" aria-hidden="true" /> {meta.filename}<span className="bf-file-label">SOURCE</span>
+            </div>
+            <div className="bf-monaco"><CompilerEditor language={language} theme={theme} value={code} onChange={updateCode} /></div>
           </section>
           <aside className="bf-console" aria-label="Input and output chamber">
             <section className="bf-input-panel">
@@ -699,7 +719,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               </div>
               <textarea id="compiler-stdin" value={stdin} onChange={(e) => setStdin(e.target.value)} placeholder="Enter input if needed" spellCheck={false} />
             </section>
-            <section className="bf-terminal" aria-label="Program output">
+            <section ref={terminalRef} className="bf-terminal" aria-label="Program output">
               <div className="bf-terminal-heading">
                 <span><Terminal size={16} aria-hidden="true" /> Output</span>
                 <span className="bf-terminal-status" data-state={running || preparing ? "busy" : error ? "error" : phase === "cancelled" ? "stopped" : lastEngine ? "done" : "idle"} role="status">

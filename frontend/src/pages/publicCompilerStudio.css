@@ -42,7 +42,20 @@
 .bf-split { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr); gap:12px; align-items:stretch; }
 .bf-editor-pane,.bf-console { min-width:0; background:#fff; border:1px solid var(--bf-border); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
 .bf-panel-heading { display:flex; align-items:center; gap:8px; padding:12px 14px; font-size:13px; font-weight:700; color:var(--bf-ink); border-bottom:1px solid var(--bf-border); }
+.bf-monaco { height:clamp(380px,70vh,750px); min-width:0; }
+.bf-theme { display:flex; align-items:center; gap:6px; color:#415163; font-size:12px; font-weight:700; }
+.bf-theme select { min-height:42px; border:1px solid var(--bf-border); border-radius:6px; padding:6px; background:white; color:#182638; }
 .bf-file-dot { width:8px; height:8px; border-radius:50%; background:var(--bf-accent); }
+.bf-file-label { margin-left:auto; font-size:10px; letter-spacing:.12em; opacity:.65; }
+.bf-studio[data-theme="vs-dark"], .bf-studio[data-theme="hc-black"] { --bf-border:#3a3a3a; --bf-ink:#e1e1e1; background:#181818; }
+.bf-studio[data-theme="vs-dark"] .bf-header, .bf-studio[data-theme="hc-black"] .bf-header { background:#252526; }
+.bf-studio[data-theme="vs-dark"] .bf-header h1, .bf-studio[data-theme="hc-black"] .bf-header h1 { color:#c6c6c6; }
+.bf-studio[data-theme="vs-dark"] .bf-toolbar, .bf-studio[data-theme="hc-black"] .bf-toolbar { background:#181818; }
+.bf-studio[data-theme="vs-dark"] :is(.bf-editor-pane,.bf-console,.bf-example), .bf-studio[data-theme="hc-black"] :is(.bf-editor-pane,.bf-console,.bf-example) { background:#1e1e1e; }
+.bf-studio[data-theme="vs-dark"] :is(.bf-language,.bf-reset,.bf-theme select), .bf-studio[data-theme="hc-black"] :is(.bf-language,.bf-reset,.bf-theme select) { background:#292929; color:#e1e1e1; }
+.bf-studio[data-theme="vs-dark"] .bf-language[aria-current=page], .bf-studio[data-theme="hc-black"] .bf-language[aria-current=page] { background:#333; border-color:var(--bf-accent); color:#fff; }
+.bf-studio[data-theme="vs-dark"] :is(.bf-theme,.bf-preparation,.bf-panel-heading button), .bf-studio[data-theme="hc-black"] :is(.bf-theme,.bf-preparation,.bf-panel-heading button) { color:#c9c9c9; }
+.bf-studio[data-theme="vs-dark"] .bf-input-panel textarea, .bf-studio[data-theme="hc-black"] .bf-input-panel textarea { background:#252526; color:#e1e1e1; }
 .bf-editor-pane textarea {
   width:100%; flex:1; min-height:clamp(380px,70vh,750px); resize:vertical; border:0;
   background:#fff; color:#1e2e42; padding:16px;
@@ -82,6 +95,7 @@
   .bf-actions button { padding:8px 10px; min-height:44px; }
   .bf-split { grid-template-columns:minmax(0,1fr); }
   .bf-editor-pane textarea { min-height:330px; font-size:16px; }
+  .bf-monaco { height:380px; }
   .bf-terminal-output { max-height:360px; }
   .bf-input-panel textarea { font-size:16px; }
 }

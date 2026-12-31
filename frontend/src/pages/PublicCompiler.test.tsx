@@ -6,6 +6,11 @@ import { setAuthToken } from "../services/api/request";
 import { compilerApi } from "../services/api/coding";
 import { canBackgroundCompile, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
 
+vi.mock("../components/CompilerEditor", () => ({
+  CompilerEditor: ({ value, onChange }: { value: string; onChange: (value: string) => void }) =>
+    <textarea aria-label="Source code" value={value} onChange={(event) => onChange(event.target.value)} />,
+}));
+
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
   canBackgroundCompile: vi.fn(() => false),
@@ -67,6 +72,15 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByRole("region", {name:"Program output"})).toBeInTheDocument();
     expect(screen.queryByRole("button", {name:/visual|trace|upload|download|fullscreen/i})).not.toBeInTheDocument();
     expect(runMock).not.toHaveBeenCalled();
+  });
+
+  it("persists the selected editor theme", () => {
+    const view = workspace();
+    fireEvent.change(screen.getByRole("combobox", {name: "Editor theme"}), {target: {value: "vs-dark"}});
+    expect(localStorage.getItem("bountycode:editor-theme")).toBe("vs-dark");
+    view.unmount();
+    workspace();
+    expect(screen.getByRole("combobox", {name: "Editor theme"})).toHaveValue("vs-dark");
   });
 
   it("runs edited source and input directly from the simple workspace", async () => {
