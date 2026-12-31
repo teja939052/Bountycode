@@ -133,15 +133,15 @@ class DockerSandbox:
         if image_name in self._image_cache:
             return True
 
-        client = await self._get_client()
         try:
+            client = await self._get_client()
             loop = asyncio.get_event_loop()
             await loop.run_in_executor(None, lambda: client.images.pull(image_name))
             self._image_cache[image_name] = True
-            logger.info("Docker image pulled", image=image_name)
+            logger.info("Docker image pulled: %s", image_name)
             return True
         except Exception as e:
-            logger.error("Failed to pull image", image=image_name, error=str(e))
+            logger.error("Failed to prepare Docker image %s (%s)", image_name, type(e).__name__)
             return False
 
     async def execute(
@@ -165,6 +165,7 @@ class DockerSandbox:
             return SandboxResult(
                 success=False,
                 error=f"Failed to prepare execution environment for {language}",
+                outcome="infrastructure_failure",
                 language=language,
             )
 
@@ -188,10 +189,10 @@ class DockerSandbox:
             # Compile the exact submitted Java source; never replace a learner's
             # program with a successful empty Main class.
 
-            client = await self._get_client()
             started = time.perf_counter()
 
             try:
+                client = await self._get_client()
                 # Compile if needed
                 compile_error = None
                 if config["compile_cmd"]:
@@ -267,7 +268,7 @@ class DockerSandbox:
                     language=language,
                 )
             except Exception as e:
-                logger.error("Sandbox execution error", error=str(e))
+                logger.error("Sandbox execution failed (%s)", type(e).__name__)
                 return SandboxResult(
                     success=False,
                     error="Sandbox unavailable; please retry.",

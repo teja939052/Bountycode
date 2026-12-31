@@ -80,7 +80,7 @@ class CodeExecutionWorker:
             return response
 
         except Exception as e:
-            logger.error("Code execution failed", job_id=job.id)
+            logger.error("Code execution failed for job %s", job.id)
             response = await attach_practice_diagnostics({
                 "success": False, "outcome": "infrastructure_failure",
                 "error": "Execution unavailable; please retry.", "language": language,
@@ -114,7 +114,7 @@ class CodeExecutionWorker:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, result))
             return result
         except Exception:
-            logger.error("Test cases execution failed", job_id=job.id)
+            logger.error("Test cases execution failed for job %s", job.id)
             return {"success": False, "all_passed": False,
                     "error": "Grading unavailable; no score recorded. Please retry."}
 
@@ -137,7 +137,7 @@ class CodeExecutionWorker:
             
             return trace
         except Exception as e:
-            logger.error("Execution trace failed", job_id=job.id, error=str(e))
+            logger.error("Execution trace failed for job %s (%s)", job.id, type(e).__name__)
             error_result = {
                 "success": False,
                 "error": f"Trace generation failed: {str(e)}",

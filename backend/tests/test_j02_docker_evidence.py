@@ -99,3 +99,75 @@ async def test_actual_docker_isolated_reference_and_failure(language):
         assert not fail.success
     finally:
         await sandbox.close()
+
+
+@pytest.mark.asyncio
+async def test_docker_client_unavailable_is_a_provider_failure():
+    sandbox = DockerSandbox()
+    sandbox._get_client = AsyncMock(side_effect=RuntimeError("private transport detail"))
+    value = await sandbox.execute("print(42)", "python")
+    assert value.outcome == "infrastructure_failure" and not value.success
+    assert "private transport detail" not in value.error
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Unix Domain Socket transport")
+def test_installed_docker_sdk_can_negotiate_unix_transport():
+    """A local protocol fixture (not an actual daemon) detects SDK/requests drift."""
+    import docker
+    import http.server
+    import socketserver
+    import tempfile
+    from threading import Thread
+    from pathlib import Path
+
+    class VersionHandler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/version":
+                value = b'{"ApiVersion":"1.44"}'
+            elif self.path.endswith("/_ping"):
+                value = b"OK"
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(value)))
+            self.end_headers()
+            self.wfile.write(value)
+
+        def log_message(self, *args):
+            pass
+
+    # AF_UNIX paths have a platform length limit; avoid long CI pytest paths.
+    with tempfile.TemporaryDirectory(prefix="bc-docker-proto-") as folder:
+        path = str(Path(folder) / "api.sock")
+        try:
+            server = socketserver.UnixStreamServer(path, VersionHandler)
+        except PermissionError:
+            if os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES") == "1":
+                raise
+            pytest.skip("local runner forbids Unix sockets")
+        with server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                client = docker.DockerClient(base_url="unix://" + path, version="auto", timeout=2)
+                try:
+                    assert client.ping()
+                finally:
+                    client.close()
+            finally:
+                server.shutdown()
+                thread.join(timeout=3)
+
+
+def test_docker_requests_adapter_resolves_unix_pool_without_connecting():
+    import requests
+    from docker.transport.unixconn import UnixHTTPAdapter, UnixHTTPConnectionPool
+
+    adapter = UnixHTTPAdapter("http+unix:///tmp/bountycode-fixture.sock")
+    try:
+        request = requests.Request("GET", "http+docker://localhost/version").prepare()
+        pool = adapter.get_connection_with_tls_context(request, True)
+        assert isinstance(pool, UnixHTTPConnectionPool)
+    finally:
+        adapter.close()
