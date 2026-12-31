@@ -17,7 +17,8 @@ export default function PracticeLibrary(){
 function PracticeCatalog({subject,embedded=false}:{subject?:StudioSubject;embedded?:boolean}){
  const [params,setParams]=useSearchParams();
  const skill=params.get('skill')??'';
- const [mode,setMode]=useState<'practice'|'revision'>('practice');
+ const mode=params.get('mode')==='revision'&&!embedded?'revision':'practice';
+ const setMode=(next:'practice'|'revision')=>setParams(old=>{const updated=new URLSearchParams(old);if(next==='revision')updated.set('mode','revision');else updated.delete('mode');return updated});
  const [topic,setTopic]=useState(''),[difficulty,setDifficulty]=useState(''),[type,setType]=useState(''),[page,setPage]=useState(1),[retry,setRetry]=useState(0);
  const [catalog,setCatalog]=useState<Catalog|null>(null),[filters,setFilters]=useState<Filters|null>(null),[error,setError]=useState(false),[filterError,setFilterError]=useState(false);
  useEffect(()=>{if(mode!=='practice')return;let live=true;const c=new AbortController();setFilterError(false);request<Filters>('/api/v1/questions/filters'+(subject?'?domain='+subject:''),{signal:c.signal,cache:'no-store'},0).then(f=>{if(!Array.isArray(f.topics)||!Array.isArray(f.difficulties)||!Array.isArray(f.types))throw Error('Invalid filters');if(live)setFilters(f)}).catch(()=>{if(live)setFilterError(true)});return()=>{live=false;c.abort()}},[mode,retry,subject]);
