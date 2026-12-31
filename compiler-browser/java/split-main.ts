@@ -253,7 +253,7 @@ addEventListener("message", async (event: MessageEvent) => {
       const runId=++nextId;
       let running=false;
       wire(execution,runId,r=>{
-        if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+        if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(20000,false);}
         else if(r.type==="output")append(r.stream,r.text);
         else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
         else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
