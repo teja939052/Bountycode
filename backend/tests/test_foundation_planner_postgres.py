@@ -177,6 +177,14 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                             response=await client.post("/api/v1/questions/assessment/start",json={"skill_id":skill.name})
                             assert response.status_code==200,response.text
                             check=response.json()
+                            if not used:
+                                resumed = await today()
+                                assert resumed["resume"]["session_id"] == check["session_id"]
+                                assert resumed["next_action_id"] == "resume:" + check["session_id"]
+                                assert any(m["session_id"] == check["session_id"] for m in resumed["missions"])
+                                same = await client.post("/api/v1/questions/assessment/start",json={"skill_id":skill.name})
+                                assert same.json()["session_id"] == check["session_id"]
+                                assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                             qid=check["question"]["id"]
                             assert qid not in used
                             used.add(qid)
@@ -191,7 +199,18 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                         state=(await db.execute(select(LearnerSkillState))).scalar_one()
                         assert state.total_attempts==8 and state.mastery_level=="level_3"
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==8
-                        assert (await today())["accounted_minutes"]>0
+                        final_plan = await today()
+                        assert final_plan["accounted_minutes"]>0
+                        assert final_plan["resume"] is None
+                        lens = await client.get("/api/v1/company-prep/lens/unified")
+                        assert lens.status_code == 200, lens.text
+                        readiness = lens.json()["readiness"]
+                        assert readiness["score"] is None
+                        coverage = readiness["coverage"]
+                        assert coverage["independently_observed_skills"] == 1
+                        assert coverage["demonstrated_skills"] == 1
+                        assert coverage["required_skills"] > coverage["demonstrated_skills"]
+                        assert coverage["skills_without_released_supply"] > 0
                         week=await client.get("/api/v1/study/week")
                         assert week.status_code==200,week.text
                         days=week.json()["days"]

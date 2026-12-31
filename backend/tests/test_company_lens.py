@@ -41,3 +41,23 @@ def test_real_merged_sources_are_staged_without_publication():
         assert resolve_release(q,meta) is None
         assert q["origin"]["attribution"]=="source_tags_not_verified_exam_claim"
         assert q["review_state"]=="unverified"
+
+
+def test_pattern_coverage_keeps_unassessed_and_missing_supply_in_denominator():
+    from types import SimpleNamespace
+    from app.services.company_lens import preparation_coverage
+    weights = {"coding.variables": 1, "coding.loops": 1, "dsa.arrays": 1}
+    records = [SimpleNamespace(skill_id="coding.variables"), SimpleNamespace(skill_id="coding.variables")]
+    skills = [{"skill_id": "coding.variables", "distinct_questions": 6},
+              {"skill_id": "coding.loops", "distinct_questions": 0},
+              {"skill_id": "dsa.arrays", "distinct_questions": 1}]
+    coverage = preparation_coverage(weights, records, skills, {"coding.variables": 3, "coding.loops": 5})
+    assert coverage["required_skills"] == 3
+    assert coverage["skills_with_released_supply"] == 1
+    assert coverage["skills_without_released_supply"] == 2
+    assert coverage["independently_observed_skills"] == 2
+    assert coverage["unassessed_skills"] == 1
+    assert coverage["demonstrated_skills"] == 1
+    assert coverage["mastered_skills"] == 0
+    assert coverage["demonstrated_coverage"] == .3333
+    assert preparation_coverage({}, [], [], {})["demonstrated_coverage"] is None

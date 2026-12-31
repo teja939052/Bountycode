@@ -86,6 +86,8 @@ async def catalog(session, uid, skill_id=None):
             continue
         rank = priority(q)
         entry = groups.setdefault(skill, {"skill_id":skill,"available":0,"next_kind":"ordinary","_rank":4})
+        if current is not None:
+            entry["active_session_id"] = str(current.id)
         entry["available"] += 1
         if rank < entry["_rank"]:
             entry["_rank"] = rank

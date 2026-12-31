@@ -5,7 +5,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from pydantic import BaseModel, Field
 from app.services import question_store
-from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL
+from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL, LANGUAGES, preparation_coverage
 from app.services.skill_taxonomy import all_canonical_ids
 from app.services.daily_planner import daily_planner
 from app.services.formative_progress import project_history
@@ -55,15 +55,19 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         raise HTTPException(422,"Skill is not in this preparation lens")
     snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
     prefs=snapshot["preferences"]
-    language=prefs.get("language") or "python"
-    if language not in {"c","cpp","python","java"}:
-        language="python"
+    from app.services.study_horizon import selected_languages
+    language, *additional_languages = selected_languages(prefs)
+    selected = {language, *additional_languages}
+    weights = {sid: weight for sid, weight in weights.items()
+               if sid.split(".", 1)[0] not in LANGUAGES or sid.split(".", 1)[0] in selected}
+    if skill and skill not in weights:
+        raise HTTPException(422, "Skill is outside selected language scope")
     levels=daily_planner._mastery_levels(snapshot["skills"])
     history=project_history(snapshot.get("history",()),snapshot["records"],
                             day=datetime.now(ZoneInfo("Asia/Kolkata")).date())
     # Use the exact same released candidates and prerequisite thresholds as Today.
     # Browsing is not a second scheduler, and never writes evidence or grants mastery.
-    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,"sql")
+    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,*additional_languages,"sql")
              and r.kind in {"lesson","practice","assessment"} and r.available
              and r.trust.upper()=="TRUSTED" and r.publication.upper()=="PUBLISHED"]
     known={s.skill_id for s in snapshot["signals"] if s.mastery is not None}
@@ -126,11 +130,12 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
                                a["relevance"]!="source_company_tag",-weights[a["skill_id"]],a["id"]))
     n=len(filtered)
     measured=[s for s in snapshot["skills"] if s.get("skill_id") in weights and s.get("distinct_questions",0)>0]
-    return {"company":key,"role":role,"language":language,"blueprint_status":"configured_unverified" if bp else
+    return {"company":key,"role":role,"language":language,"additional_languages":additional_languages,"blueprint_status":"configured_unverified" if bp else
             "unified" if key=="unified" else "blueprint_pending",
             "sections":summaries,"activities":filtered[(page-1)*limit:page*limit],"total":n,
             "page":page,"pages":max(1,(n+limit-1)//limit),
-            "readiness":{"status":"blueprint_unverified","score":None},
+            "readiness":{"status":"blueprint_unverified","score":None,
+                         "coverage":preparation_coverage(weights, records, snapshot["skills"], levels)},
             "measured_relevant_skills":len(measured),
             "note":"Shared evidence and role-relevant skills; no employer-certified readiness or hiring probability."}
 

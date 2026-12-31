@@ -15,7 +15,7 @@ dict format are unchanged.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field, replace
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 from zoneinfo import ZoneInfo
 from collections import Counter
 from typing import Any, Dict, List, Optional
@@ -133,6 +133,7 @@ class DailyTask:
     content_version: str = ""
     domain: str = ""
     status: str = "planned"
+    session_id: Optional[str] = None
 
 
 @dataclass
@@ -153,6 +154,9 @@ class DailyPlan:
     eligible_catalog_count: int = 0
     revision: int = 0
     policy_version: str = "daily-schedule-v4-retention"
+    resume: Optional[dict] = None
+    review_obligations: List[dict] = field(default_factory=list)
+    preference_revision: int = 0
 
 
 class _Signal:
@@ -173,6 +177,44 @@ def earliest_due_by_skill(review_rows, skill_names):
         if name is not None and due is not None and (name not in due_by_skill or due < due_by_skill[name]):
             due_by_skill[name] = due
     return due_by_skill
+
+
+def active_assessment_resume(rows, checks):
+    """Find the oldest owned, still-released independent encounter.
+
+    The assessment catalog already validates the reserved version, skill and
+    reviewed mapping. Never serialize the reserved prompt, family or state.
+    """
+    available = {(c["skill_id"], c.get("active_session_id")) for c in checks if c.get("available", 0) > 0}
+    active = sorted((r for r in rows if r.state == "independent_assessment"
+                     and not r.completed and ((r.simulation_states or {}).get("skill_id"), str(r.id)) in available),
+                    key=lambda r: (r.created_at, str(r.id)))
+    if not active:
+        return None
+    row = active[0]
+    return {"session_id": str(row.id), "skill_id": row.simulation_states["skill_id"],
+            "version": row.content_version, "kind": "independent_assessment"}
+
+
+def review_obligations(due_by_skill, checks, day, *, now):
+    """Expose actual review obligations even when fresh retrieval is unavailable.
+
+    This is a read-only view, not a grade or a review completion. An ordinary
+    independent check must not be represented as a verified delayed retrieval.
+    """
+    kinds = {c["skill_id"]: c.get("next_kind") for c in checks if c.get("available", 0) > 0}
+    result = []
+    for skill, due in sorted(due_by_skill.items(), key=lambda item: (item[1], item[0])):
+        if not is_canonical(skill) or due.utcoffset() is None:
+            continue
+        if due.astimezone(ZoneInfo("Asia/Kolkata")).date() > day:
+            continue
+        elapsed = due <= now
+        status = ("scheduled_later" if not elapsed else
+                  "retrieval_available" if kinds.get(skill) == "retention" else "retrieval_unavailable")
+        result.append({"skill_id": skill, "due_at": due.isoformat(), "status": status,
+                       "overdue": elapsed and due.astimezone(ZoneInfo("Asia/Kolkata")).date() < now.astimezone(ZoneInfo("Asia/Kolkata")).date()})
+    return result
 
 
 REFERENCE_MINUTES = 5
@@ -321,7 +363,7 @@ class DailyPlanner:
         records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
                    and (scope is None or r.skill_id in scope)]
         # Repairs are live obligations, not speculative future curriculum.
-        if target_date == datetime.now(ZoneInfo("Asia/Kolkata")).date():
+        if target_date == (snapshot.get("as_of") or datetime.now(timezone.utc)).astimezone(ZoneInfo("Asia/Kolkata")).date():
             for step in snapshot.get("repair_steps", ()):
                 aid="repair-step:"+step["mission_id"]
                 if aid in forecast_excluded:
@@ -336,11 +378,33 @@ class DailyPlanner:
         for r in records:
             if r.kind == "assessment":
                 due, repair = check_priority(r.skill_id, snapshot.get("due_by_skill", {}), snapshot.get("repair_skills", set()), target_date)
-                r = replace(r, retention_urgency=max(due,r.retention_urgency), repair_urgency=repair)
+                r = replace(r, retention_urgency=max(due, r.retention_urgency) if r.retention_urgency else 0., repair_urgency=repair)
             if scope is not None and r.kind in {"lesson", "practice"}:
                 r = replace(r, curriculum_priority=curriculum.get(r.skill_id, {}).get("priority", 0.))
             prioritized.append(r)
         records = prioritized
+
+        # Resume a previously issued assessment before allocating new work.
+        # The owned read endpoint revalidates its release on every use.
+        now = snapshot.get("as_of") or datetime.now(timezone.utc)
+        is_today = target_date == now.astimezone(ZoneInfo("Asia/Kolkata")).date()
+        checks = snapshot.get("assessment_catalog", ())
+        resume = active_assessment_resume(snapshot.get("assessment_history", ()), checks) if is_today else None
+        resume_task = None
+        if resume:
+            available_minutes = budget - reference_minutes - sum(m.accounted_minutes for m in existing)
+            # A rest day remains a rest day; expose the resume affordance but
+            # do not schedule it outside the learner's remaining time.
+            if available_minutes >= 5:
+                sid = resume["skill_id"]
+                resume_task = DailyTask(id="resume:" + resume["session_id"], type="assessment",
+                    title="Resume independent check: " + sid, description="Continue the reserved encounter",
+                    reason="An independent assessment is already in progress.",
+                    estimated_minutes=5, skill_id=sid, domain=sid.split(".", 1)[0],
+                    content_id="assessment:" + sid, content_version=CHECK_VERSION,
+                    priority="high", to=f"/prepare/assessment/{sid}", session_id=resume["session_id"])
+            records = [r for r in records if r.action_id != "assessment_" + resume["skill_id"]]
+        resume_minutes = resume_task.estimated_minutes if resume_task else 0
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -348,7 +412,7 @@ class DailyPlanner:
         # ── Schedule via package adapter ───────────────────────────────
         schedule = plan_from_snapshot(
             day=target_date,
-            budget_minutes=max(0, budget - reference_minutes),
+            budget_minutes=max(0, budget - reference_minutes - resume_minutes),
             language=language,
             signals=signals,
             targets=targets,
@@ -397,6 +461,9 @@ class DailyPlanner:
                     next_action = t
                     break
 
+        if resume_task:
+            tasks.insert(len(existing), resume_task)
+            next_action = resume_task
         tasks = reference_completed + tasks
         fallback = []
         if next_action is None:
@@ -411,7 +478,7 @@ class DailyPlanner:
         return DailyPlan(
             user_id=user_id,
             date=target_date.isoformat(),
-            total_estimated_minutes=schedule.scheduled_minutes + sum(t.estimated_minutes for t in fallback),
+            total_estimated_minutes=resume_minutes + schedule.scheduled_minutes + sum(t.estimated_minutes for t in fallback),
             tasks=tasks,
             study_budget_minutes=budget,
             balance_applied={},
@@ -424,6 +491,10 @@ class DailyPlanner:
             eligible_catalog_count=len(records),
             revision=revision,
             policy_version=schedule.policy_version,
+            resume=resume,
+            preference_revision=preferences.get("revision", 0),
+            review_obligations=review_obligations(snapshot.get("due_by_skill", {}), checks, target_date, now=now),
+
         )
 
     async def load_snapshot(self, user_id: str) -> dict:
@@ -497,7 +568,7 @@ class DailyPlanner:
             reference_inventory = {}
         logger.info("planner.snapshot duration_ms=%.2f records=%d reference_records=%d", (time.perf_counter()-started)*1000, len(records), len(reference_inventory))
         from app.services.curriculum_sequence import sequence_for_inventory
-        return {"curriculum_sequence": sequence_for_inventory(reference_inventory), "reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
+        return {"curriculum_sequence": sequence_for_inventory(reference_inventory), "reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps, "assessment_catalog": checks, "as_of": datetime.now(timezone.utc)}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -725,6 +796,9 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "catalog_count": plan.eligible_catalog_count,
         "excluded_counts": dict(Counter(plan.excluded.values())),
         "revision": plan.revision,
+        "preference_revision": plan.preference_revision,
+        "resume": plan.resume,
+        "review_obligations": plan.review_obligations,
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
@@ -745,6 +819,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
                 "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
                 "status": t.status,
+                "session_id": t.session_id,
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
