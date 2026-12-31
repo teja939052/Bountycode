@@ -86,6 +86,7 @@ def build_report():
                            "formats": dict(Counter(r["format"] for r in valid)),
                            "validation_errors": dict(Counter(r["error"] for r in bank["items"] if "error" in r))}
     return {"mode": "read_only_review_preflight", "published_by_this_script": 0,
+            "complete_for_scope": all("error" not in bank for bank in banks),
             "banks": banks, "duplicate_question_ids": duplicate_ids}
 
 
@@ -98,6 +99,8 @@ def main():
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({**report, "banks": [{k: v for k, v in b.items() if k != "items"} for b in report["banks"]],
                       "duplicate_question_ids": len(report["duplicate_question_ids"])}, indent=2))
+    if not report["complete_for_scope"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
