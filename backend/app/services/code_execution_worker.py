@@ -4,6 +4,8 @@ from typing import Dict, Any, List, Optional
 from app.services.job_queue import JobQueue, Job, JobType, JobStatus, get_job_queue
 from app.services.docker_sandbox import get_docker_sandbox, SandboxResult, LANGUAGE_CONFIGS
 from app.services.code_executor import CodeExecutionEngine
+from app.services.compiler_diagnostics import attach_practice_diagnostics
+from app.services.compiler_repair import attach_owned_repair
 from app.services.websocket_manager import get_connection_manager, WSEvents, MessageType
 from app.services.request_metrics import metrics as request_metrics
 from app.services.structured_logging import get_logger
@@ -63,165 +65,54 @@ class CodeExecutionWorker:
                     await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 30, "running_docker"))
                 
                 result = await self.sandbox.execute(code, language, stdin, timeout)
-                return self._sandbox_result_to_dict(result)
+                response = await attach_practice_diagnostics(self._sandbox_result_to_dict(result), code, language)
+                response = await attach_owned_repair(response, job.user_id, payload.get("repair_mission_id"))
+                if job.user_id:
+                    await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+                return response
 
             # Fallback to Piston API
             if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 50, "running_piston"))
 
             result = await self.engine.execute_code(code, language, stdin, timeout)
-            return result
+            response = await attach_practice_diagnostics(result, code, language)
+            response = await attach_owned_repair(response, job.user_id, payload.get("repair_mission_id"))
+            if job.user_id:
+                await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+            return response
 
         except Exception as e:
-            logger.error("Code execution failed", job_id=job.id, error=str(e))
-            return {
-                "success": False,
-                "error": f"Execution failed: {str(e)}",
-                "language": language,
-            }
+            logger.error("Code execution failed for job %s", job.id)
+            response = await attach_practice_diagnostics({
+                "success": False, "outcome": "infrastructure_failure",
+                "error": "Execution unavailable; please retry.", "language": language,
+            }, code, language)
+            if job.user_id:
+                await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+            return response
 
     async def _handle_test_cases(self, job: Job) -> Dict[str, Any]:
-        """Handle test case execution job."""
+        """Use the canonical batch grader; no local oracle or duplicate score writer."""
         payload = job.payload
-        code = payload.get("code", "")
         language = payload.get("language", "python")
-        test_cases = payload.get("test_cases", [])
-
-        if job.user_id:
-            await self.ws_manager.send_personal(job.user_id, WSEvents.job_started(job.id, "test_cases"))
-            await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 10, "preparing"))
-
         try:
-            total = len(test_cases)
-
-            # ── Oracle path: one local sandbox run for ALL cases (zero API cost) ──
-            if (
-                not settings.DOCKER_SANDBOX_ENABLED
-                and language.lower() == "python"
-                and test_cases
-            ):
-                from app.services.local_sandbox import execute_local_python_batch
-
-                batch = await execute_local_python_batch(
-                    code,
-                    [tc.get("input", "") for tc in test_cases],
-                    timeout=10,
-                    function_name=payload.get("function_name", ""),
-                )
-                if batch.get("success") and not batch.get("compile_error"):
-                    results = []
-                    passed_count = 0
-                    for idx, ((ok, output), case) in enumerate(
-                        zip(batch["results"], test_cases)
-                    ):
-                        expected = case.get("expected", case.get("expected_output", ""))
-                        is_hidden = case.get("is_hidden", False)
-                        if ok:
-                            actual = self._normalize_text(output)
-                            passed = actual == self._normalize_text(expected)
-                        else:
-                            actual = output
-                            passed = False
-                        results.append({
-                            "test_case_index": idx + 1,
-                            "passed": passed,
-                            "is_hidden": is_hidden,
-                            "input": "" if is_hidden else case.get("input", ""),
-                            "expected": expected if not is_hidden else "[HIDDEN]",
-                            "actual": actual if not is_hidden else "[HIDDEN]",
-                            "error": None if ok else actual,
-                            "execution_time": 0,
-                        })
-                        if passed:
-                            passed_count += 1
-
-                    result = {
-                        "success": True,
-                        "all_passed": passed_count == total,
-                        "passed_count": passed_count,
-                        "total_count": total,
-                        "score": round(passed_count / total * 100, 1) if total > 0 else 0,
-                        "summary": f"{passed_count}/{total} Test Cases Passed",
-                        "results": results,
-                        "engine": "local_oracle_batch",
-                    }
-                    if job.user_id:
-                        await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 95, "finalizing"))
-                        await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, result))
-                    return result
-                # Oracle unavailable → fall through to per-case path below.
-
-            results = []
-            passed_count = 0
-
-            for idx, case in enumerate(test_cases):
-                if job.user_id:
-                    progress = 10 + int((idx / total) * 80)
-                    await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(
-                        job.id, progress, f"running_test_{idx + 1}"
-                    ))
-
-                stdin = case.get("input", "")
-                expected = case.get("expected", case.get("expected_output", ""))
-                is_hidden = case.get("is_hidden", False)
-
-                # Execute single test case
-                if settings.DOCKER_SANDBOX_ENABLED and language.lower() in LANGUAGE_CONFIGS:
-                    result = await self.sandbox.execute(code, language, stdin, 10)
-                    execution = self._sandbox_result_to_dict(result)
-                else:
-                    execution = await self.engine.execute_code(code, language, stdin, 10)
-
-                passed = False
-                actual = ""
-                if execution["success"]:
-                    actual = self._normalize_text(execution["stdout"])
-                    passed = actual == self._normalize_text(expected)
-                else:
-                    actual = execution.get("error", "Execution failed")
-
-                results.append({
-                    "test_case_index": idx + 1,
-                    "passed": passed,
-                    "is_hidden": is_hidden,
-                    "input": stdin if not is_hidden else "[HIDDEN]",
-                    "expected": expected if not is_hidden else "[HIDDEN]",
-                    "actual": actual if not is_hidden else "[HIDDEN]",
-                    "error": execution.get("error") if not execution["success"] else None,
-                    "execution_time": execution.get("execution_time", 0),
-                })
-
-                if passed:
-                    passed_count += 1
-
-            all_passed = passed_count == total
-            score = round(passed_count / total * 100, 1) if total > 0 else 0
-
-            result = {
-                "success": True,
-                "all_passed": all_passed,
-                "passed_count": passed_count,
-                "total_count": total,
-                "score": score,
-                "summary": f"{passed_count}/{total} Test Cases Passed",
-                "results": results,
-            }
-
             if job.user_id:
-                await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 95, "finalizing"))
+                await self.ws_manager.send_personal(job.user_id, WSEvents.job_started(job.id, "test_cases"))
+
+            result = await self.engine.execute_against_test_cases(
+                payload.get("code", ""), language, payload.get("test_cases", []),
+                function_name=payload.get("function_name", ""),
+                function_contract=payload.get("function_contract"),
+                timeout=payload.get("timeout", 5),
+            )
+            if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, result))
-
             return result
-
-        except Exception as e:
-            logger.error("Test cases execution failed", job_id=job.id, error=str(e))
-            error_result = {
-                "success": False,
-                "error": f"Test execution failed: {str(e)}",
-            }
-            if job.user_id:
-                await self.ws_manager.send_personal(job.user_id, WSEvents.job_failed(job.id, str(e)))
-            return error_result
+        except Exception:
+            logger.error("Test cases execution failed for job %s", job.id)
+            return {"success": False, "all_passed": False,
+                    "error": "Grading unavailable; no score recorded. Please retry."}
 
     async def _handle_execution_trace(self, job: Job) -> Dict[str, Any]:
         """Handle execution trace generation job."""
@@ -242,7 +133,7 @@ class CodeExecutionWorker:
             
             return trace
         except Exception as e:
-            logger.error("Execution trace failed", job_id=job.id, error=str(e))
+            logger.error("Execution trace failed for job %s (%s)", job.id, type(e).__name__)
             error_result = {
                 "success": False,
                 "error": f"Trace generation failed: {str(e)}",
@@ -254,6 +145,7 @@ class CodeExecutionWorker:
     def _sandbox_result_to_dict(self, result: SandboxResult) -> Dict[str, Any]:
         return {
             "success": result.success,
+            "outcome": result.outcome,
             "exit_code": result.exit_code,
             "stdout": result.stdout,
             "stderr": result.stderr,

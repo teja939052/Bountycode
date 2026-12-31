@@ -23,7 +23,7 @@ Tests cover all 21 required areas:
  20. XP idempotency
  21. Existing API compatibility
 
-Uses local Supabase PostgreSQL (postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres).
+Uses an explicitly configured disposable PostgreSQL integration schema.
 
 All tests write to real PostgreSQL tables — no mocked repositories.
 """
@@ -56,17 +56,14 @@ from app.repositories.gamification import XPEventLedgerRepository
 from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_learning import PostgresLearningService
 
-DATABASE_URL = 'postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres'
-
+from tests.pg_release_fixture import isolated_pg_engine
 
 @pytest.fixture
-async def session():
-    """Create an async SQLAlchemy session for testing."""
-    engine = create_async_engine(DATABASE_URL)
-    async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    async with async_session() as session:
-        yield session
-    await engine.dispose()
+async def session(isolated_pg_engine):
+    factory = sessionmaker(isolated_pg_engine, class_=AsyncSession, expire_on_commit=False)
+    async with factory() as db:
+        yield db
+        await db.rollback()
 
 
 @pytest.fixture
@@ -738,13 +735,13 @@ async def test_concurrent_submission_handling(session, test_user, assessment_ser
 # ══════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_transaction_commit():
+async def test_transaction_commit(isolated_pg_engine):
     """Test that committed transaction persists all assessment writes."""
     from app.database import get_engine
     from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
     from sqlalchemy.orm import sessionmaker
 
-    engine = create_async_engine(DATABASE_URL)
+    engine = isolated_pg_engine
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     async with async_session() as tx_session:
         from app.models.identity import User
@@ -791,7 +788,7 @@ async def test_transaction_commit():
         await tx_session.commit()
 
     # Verify data persists using a new session
-    engine2 = create_async_engine(DATABASE_URL)
+    engine2 = isolated_pg_engine
     async_session2 = sessionmaker(engine2, class_=AsyncSession, expire_on_commit=False)
     async with async_session2() as verify_session:
         result = await verify_session.execute(
@@ -800,8 +797,6 @@ async def test_transaction_commit():
         retrieved = result.scalar_one_or_none()
         assert retrieved is not None
         assert retrieved.status == "in_progress"
-    await engine2.dispose()
-    await engine.dispose()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -809,13 +804,13 @@ async def test_transaction_commit():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_transaction_rollback():
+async def test_nested_transaction_rollback(isolated_pg_engine):
     """Test that rolled-back transaction discards all assessment writes."""
     from app.database import get_engine
     from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
     from sqlalchemy.orm import sessionmaker
 
-    engine = create_async_engine(DATABASE_URL)
+    engine = isolated_pg_engine
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     attempt_id = None
     async with async_session() as tx_session:
@@ -860,7 +855,7 @@ async def test_transaction_rollback():
     # Session closed → outer transaction rolled back
 
     # Verify data does NOT persist
-    engine2 = create_async_engine(DATABASE_URL)
+    engine2 = isolated_pg_engine
     async_session2 = sessionmaker(engine2, class_=AsyncSession, expire_on_commit=False)
     async with async_session2() as verify_session:
         if attempt_id is not None:
@@ -869,8 +864,6 @@ async def test_transaction_rollback():
             )
             retrieved = result.scalar_one_or_none()
             assert retrieved is None
-    await engine2.dispose()
-    await engine.dispose()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -878,13 +871,13 @@ async def test_transaction_rollback():
 # ═══════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_transaction_rollback():
+async def test_transaction_rollback(isolated_pg_engine):
     """Test that rolled-back transaction discards all assessment writes."""
     from app.database import get_engine
     from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
     from sqlalchemy.orm import sessionmaker
 
-    engine = create_async_engine(DATABASE_URL)
+    engine = isolated_pg_engine
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     attempt_id = None
     async with async_session() as tx_session:
@@ -928,7 +921,7 @@ async def test_transaction_rollback():
     # Session closed → transaction rolled back
 
     # Verify data does NOT persist
-    engine2 = create_async_engine(DATABASE_URL)
+    engine2 = isolated_pg_engine
     async_session2 = sessionmaker(engine2, class_=AsyncSession, expire_on_commit=False)
     async with async_session2() as verify_session:
         if attempt_id is not None:
@@ -937,8 +930,6 @@ async def test_transaction_rollback():
             )
             retrieved = result.scalar_one_or_none()
             assert retrieved is None
-    await engine2.dispose()
-    await engine.dispose()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

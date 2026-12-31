@@ -1,3 +1,9 @@
 pytest>=7.0
 pytest-asyncio>=0.21
 httpx>=0.24
+
+# Legacy regression fixtures only; never install MongoDB drivers in app runtime.
+# Preserve collection of the pre-PostgreSQL tests until their ownership is migrated.
+mongomock-motor==0.0.36
+motor==3.6.1
+pymongo==4.9.2

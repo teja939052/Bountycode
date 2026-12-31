@@ -104,3 +104,24 @@ def test_intake_and_traversal_are_not_release_banks():
     from app.services import question_store as store
     assert store.get_source_question("app/data/intake/aptitude_generated_v2.json", "x") is None
     assert store.get_source_question("../../etc/passwd", "x") is None
+
+
+def test_coding_release_requires_distinct_executable_cases_and_visibility():
+    source = {
+        "id": "fixture-code-contract", "type": "coding", "topic": "arrays",
+        "difficulty": "easy", "language": "python", "question": "Return the input doubled.",
+        "visible_test_cases": [{"input": "1", "expected": "2"}],
+        "hidden_test_cases": [{"input": "2", "expected": "4"}, {"input": "0", "expected": "0"}],
+    }
+    released = normalize_question(source)
+    assert released["format"] == "code"
+    assert "hidden_test_cases" not in public_question(released)
+    for patch in (
+        {"hidden_test_cases": source["hidden_test_cases"][:1]},
+        {"hidden_test_cases": [source["visible_test_cases"][0], source["hidden_test_cases"][0]]},
+        {"hidden_test_cases": [{"input": "2", "expected": 4}, source["hidden_test_cases"][1]]},
+        {"visible_test_cases": [{"input": "1", "expected": "2", "is_hidden": True}]},
+        {"language": "unknown"},
+    ):
+        with pytest.raises(ValueError):
+            normalize_question({**source, **patch})

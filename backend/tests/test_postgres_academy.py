@@ -14,20 +14,14 @@ from app.repositories.academy import (
     model_dict,
 )
 
-DATABASE_URL = os.environ.get(
-    "SUPABASE_DB_URL",
-    "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode",
-)
-
+from tests.pg_release_fixture import isolated_pg_engine
 
 @pytest.fixture
-async def session():
-    engine = create_async_engine(DATABASE_URL)
-    factory = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+async def session(isolated_pg_engine):
+    factory = sessionmaker(isolated_pg_engine, class_=AsyncSession, expire_on_commit=False)
     async with factory() as db:
         yield db
         await db.rollback()
-    await engine.dispose()
 
 
 @pytest.fixture

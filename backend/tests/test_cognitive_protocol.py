@@ -176,3 +176,19 @@ def test_expanded_draft_inventory_matches_canonical_skills_and_does_not_serve():
                 candidate["cognitive_protocol"]["review_status"]="HUMAN_REVIEWED"
                 assert protocol_item(candidate) is not None
                 assert protocol_item(raw) is None
+
+
+def test_compiler_mapping_is_explicit_and_keeps_full_pathway_gate():
+    items=pool()
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("array_bounds",)) is None
+    items[1]["cognitive_protocol"]["compiler_hypotheses"]=["array_bounds"]
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("array_bounds",))["id"]=="d2"
+    assert select_item(items[:-1],[],set(),set(),compiler_hypotheses=("array_bounds",)) is None
+    assert select_item(items,[event("diagnostic","d1",signal="stall")],set(),set(),
+                       compiler_hypotheses=("array_bounds",)) is None
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("index_initialization",)) is None
+    for invalid in ("array_bounds", [], ["array_bounds","array_bounds"], ["unknown"], [1]):
+        items[1]["cognitive_protocol"]["compiler_hypotheses"]=invalid
+        assert protocol_item(items[1]) is None
+    items[2]["cognitive_protocol"]["compiler_hypotheses"]=["array_bounds"]
+    assert protocol_item(items[2]) is None

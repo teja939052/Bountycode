@@ -78,13 +78,18 @@ async def _preferred_discriminator(session,uid,mission_id,skill):
                 return target
     return None
 
-async def advance(session,uid,mission_id):
+async def advance(session,uid,mission_id,*,compiler_hypotheses=()):
     mission,skill,row=await _owned(session,uid,mission_id)
     if mission.status not in {"open","in_progress"}:
-        return _dto(row,mission,skill)
-    if row and (row.simulation_states or {}).get("current"):
-        return _dto(row,mission,skill,await _question(session,row,skill))
+        return None if compiler_hypotheses else _dto(row,mission,skill)
     history=_history(row)
+    if compiler_hypotheses and history:
+        return None
+    if row and (row.simulation_states or {}).get("current"):
+        q=await _question(session,row,skill)
+        if compiler_hypotheses and not set(protocol_item(q).get("compiler_hypotheses",())) & set(compiler_hypotheses):
+            return None
+        return _dto(row,mission,skill,q)
     stage,_=next_stage(history)
     if stage in {"uncertain","complete"}:
         return _dto(row,mission,skill)
@@ -95,8 +100,10 @@ async def advance(session,uid,mission_id):
     seen=await _seen(session,uid)
     families=observed_families(states)
     preferred=await _preferred_discriminator(session,uid,mission_id,skill) if not history else None
-    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families,preferred=preferred)
+    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families,preferred=preferred,compiler_hypotheses=compiler_hypotheses)
     if not q:
+        if compiler_hypotheses:
+            return None
         if stage=="diagnostic" and diagnostic_state(history)[1] and not diagnostic_state(history)[3]:
             return {**_dto(row,mission,skill),"stage":"uncertain","message":"The available probes did not establish a specific gap. Your mission stays open."}
         return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}

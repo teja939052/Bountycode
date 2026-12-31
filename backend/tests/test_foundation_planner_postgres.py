@@ -34,7 +34,9 @@ from scripts.foundation_review_packet import SLUGS, BANK, build_packet
 async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
     url = os.environ.get("SUPABASE_DB_URL", "")
     parsed = urlsplit(url)
-    if parsed.hostname not in {"127.0.0.1","localhost"} or parsed.path != "/bountycode_test":
+    if (parsed.scheme != "postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path != "/bountycode_test" or parsed.username != "bountyops_test"
+            or parsed.query or parsed.fragment):
         pytest.fail("An isolated local bountycode_test database is mandatory")
     engine = create_async_engine(url)
     schema = "foundation_" + uuid4().hex
@@ -42,9 +44,11 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
         async with engine.connect() as conn:
             async with conn.begin() as outer:
                 identity = (await conn.execute(text(
-                    "SELECT current_database(), current_user, host(inet_server_addr())"
+                    "SELECT current_database(), current_user"
                 ))).one()
-                assert tuple(identity) == ("bountycode_test", "bountyops_test", "127.0.0.1")
+                assert tuple(identity) == ("bountycode_test", "bountyops_test")
+                # The URL is loopback, but a published Docker service port may
+                # report its container IP. Database and role must still match.
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema

@@ -192,10 +192,11 @@ async def get_readiness(company: str = None, user=Depends(get_current_user)):
 
 @router.post("/activity")
 async def record_activity(activity: dict, user=Depends(get_current_user)):
-    """Record a learning activity event."""
+    """Client telemetry cannot create canonical assessment evidence."""
     return {
         "user_id": user["id"],
-        "activity": activity,
-        "recorded": True,
-        "evidence_id": f"ev_{user['id']}_{activity.get('activity_type', 'unknown')}",
+        "recorded": False,
+        "mastery_updated": False,
+        "evidence_id": None,
+        "status": "formative_only",
     }
