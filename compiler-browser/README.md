@@ -35,7 +35,9 @@ when a source file begins with a bounded, unconditional list of angle-bracket
 headers; sources with macros, conditional includes, duplicate headers, or
 unsupported preambles fall back to the normal compiler path. The cache is
 worker-local, LRU-bounded to four entries/64 MiB, timestamp-independent, and
-never crosses a compiler worker or student execution boundary. The first
+never crosses a compiler worker or student execution boundary. If a PCH-backed
+compile fails or the PCH is invalid, the cached entry is discarded and compilation
+is retried in a fresh compiler filesystem without the PCH. The first
 distinct header set pays the PCH build cost; later edited-source compilations
 can reuse it. C, Python, Java, assessment grading, and the default disabled
 runtime are unchanged. Enable this only after running the cross-browser C/C++
