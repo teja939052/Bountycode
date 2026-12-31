@@ -1,12 +1,11 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
-import {prepareQuickFrame,releaseQuickFrame,runQuick} from "./quickPractice";
 import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
 import type { CompilerRuntimeTrace } from "./compilerVisualization";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
 export type PracticeResult = {
-  engine?: "quick" | "full" | "server";
+  engine?: "full" | "server";
   success: boolean; stdout: string; stderr: string; compile_error?: string;
   exit_code: number; execution_time: number; output_truncated?:boolean; source: "browser-practice"; verified: false;
   trace?: CompilerRuntimeTrace;
@@ -16,7 +15,7 @@ export type RuntimeProgress = { loaded: number; total: number; cached?: boolean 
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number; primed?: boolean };
 export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
-export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage; engine?: "quick" | "full"; profile?: RuntimeProfile };
+export type BrowserVisualRuntimeTrace = CompilerRuntimeTrace & { language: BrowserLanguage; engine?: "full"; profile?: RuntimeProfile };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -47,27 +46,12 @@ export function browserCompilerEnabled(language: string) {
 }
 export async function runBrowserVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
-  let quickError: unknown;
-  if (import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
-    try {
-      const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-      const raw = await runQuick(origin, language, code, stdin, signal, true);
-      const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
-      if (trace?.evidence === "runtime-trace") return { ...trace, language, engine: "quick" };
-    } catch (error) {
-      if (signal?.aborted) throw new Error("Run cancelled.");
-      quickError = error;
-    }
-  }
-  return runBrowserFullVisualTrace(language, code, stdin, signal).catch((error) => {
-    if (quickError instanceof Error && language !== "c" && language !== "cpp" && language !== "java") throw quickError;
-    throw error;
-  });
+  return runBrowserFullVisualTrace(language, code, stdin, signal);
 }
 export async function runBrowserFullVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Full runtime tracing is unavailable for this language.");
   let profile: RuntimeProfile | undefined;
-  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, value => { profile = value; }, false, true);
+  const result = await runBrowserCode(language, code, stdin, signal, undefined, undefined, undefined, value => { profile = value; }, true);
   const trace = result.trace;
   if (!trace || trace.evidence !== "runtime-trace" || !trace.events.length) throw new Error("The Full runtime could not produce bounded trace evidence.");
   return { ...trace, language, engine: "full", ...(profile ? {profile} : {}) };
@@ -419,35 +403,10 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!events.length || events.length !== boundedEvents.length) return result;
   return {...result, trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: source.complete, truncated: source.truncated, events, executionMs: source.executionMs}};
 }
-export function warmQuickPractice() {
-  try {
-    const origin=compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN,location.origin);
-    prepareQuickFrame(origin);
-    return releaseQuickFrame;
-  } catch { return undefined; }
-}
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, tryQuick=false, trace=false): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void, trace=false): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
-  if (tryQuick && import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
-    onPhase?.("connecting");
-    // The optional quick host must not be a dependency of the Full toolchain.
-    const raw = await (async () => {
-      const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-      preconnectCompiler(quickOrigin);
-      return runQuick(quickOrigin,language,code,stdin,signal);
-    })().catch(()=>null);
-    if (signal?.aborted) throw new Error("Run cancelled.");
-    if (raw) {
-      const result=normalizePracticeResult(raw);
-      if (canCompareObservation(result)) {
-        onPhase?.("completed");
-        return {...result,engine:"quick"};
-      }
-    }
-    onPhase?.("downloading");
-  }
   const origin = fullCompilerOrigin(location.origin);
   preconnectCompiler(origin);
   const id = crypto.randomUUID();
