@@ -206,6 +206,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const browserRunAbortRef = useRef<AbortController | null>(null);
   const runtimePrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
+  const startedPrecompileRef = useRef<{ controller: AbortController; source: string } | null>(null);
+  const joinedPrecompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const latestDraft = useRef(code);
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -240,6 +242,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       browserRunAbortRef.current?.abort();
       runtimePrepareRef.current?.abort();
       precompileRef.current?.abort();
+      joinedPrecompileRef.current?.abort();
     };
   }, [storageKey]);
   // Keep runtime preparation alive while the student edits. The immutable
@@ -307,7 +310,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           setRuntimeReadyLanguage(language);
           if (!abortRef.current) {
             setProgress(null);
-            setPrepareMessage(`${meta.name} runtime ready.`);
+            setPrepareMessage(language === "python" ? "Python runtime warming in the background." : `${meta.name} runtime ready.`);
           }
         }
       })
@@ -371,7 +374,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         setPrepareMessage("");
         return;
       }
-      void precompileBrowserCode(
+      startedPrecompileRef.current = { controller, source: code };
+      void (async () => precompileBrowserCode(
         language,
         code,
         controller.signal,
@@ -388,7 +392,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               : `Loading ${meta.name} compiler modules · ${Math.floor((100 * loaded) / total)}%`,
           );
         },
-      )
+      ))()
         .then(() => {
           if (
             !controller.signal.aborted &&
@@ -406,6 +410,12 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         .finally(() => {
           if (precompileRef.current === controller)
             precompileRef.current = null;
+          if (startedPrecompileRef.current?.controller === controller)
+            startedPrecompileRef.current = null;
+          if (joinedPrecompileRef.current === controller) {
+            joinedPrecompileRef.current = null;
+            if (abortRef.current) setPrepareMessage("");
+          }
         });
     }, 1200);
     precompileTimerRef.current = timer;
@@ -413,7 +423,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       window.clearTimeout(timer);
       if (precompileTimerRef.current === timer)
         precompileTimerRef.current = undefined;
-      controller.abort();
+      // Once Run has adopted this exact draft, later edits must not cancel
+      // compilation of the already submitted snapshot.
+      if (joinedPrecompileRef.current !== controller) controller.abort();
     };
   }, [code, language, preparing, examplesPage, runtimeReadyLanguage]);
   // Java preparation loads the runtime only. Never run a user's draft
@@ -456,14 +468,21 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     // React state is committed asynchronously; the controller is the
     // synchronous single-flight guard for both clicks and keyboard shortcuts.
     if (abortRef.current) return;
-    if (precompileTimerRef.current !== undefined) {
-      clearTimeout(precompileTimerRef.current);
-      precompileTimerRef.current = undefined;
+    const started = startedPrecompileRef.current;
+    const join = started && started.source === code &&
+      started.controller === precompileRef.current && !started.controller.signal.aborted;
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
+    if (join) {
+      // Run queues behind the exact in-flight native compilation and then
+      // consumes its cached program; do not throw away the warm frame.
+      joinedPrecompileRef.current = started.controller;
+      setPrepareMessage("Finishing draft compilation…");
+    } else {
+      precompileRef.current?.abort();
+      if (!runtimePrepareRef.current) setPrepareMessage("");
     }
-    // A precompile may already be running after its timer has fired.
-    precompileRef.current?.abort();
     precompileRef.current = null;
-    if (!runtimePrepareRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     const runStarted = performance.now();
     const controller = new AbortController();
@@ -564,7 +583,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         );
       }
     } finally {
-      if (abortRef.current === controller) abortRef.current = null;
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        joinedPrecompileRef.current?.abort();
+        joinedPrecompileRef.current = null;
+      }
       if (browserRunAbortRef.current === browserController)
         browserRunAbortRef.current = null;
       if (!controller.signal.aborted && executionId === executionRef.current) {
@@ -586,6 +609,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     runtimePrepareRef.current = null;
     precompileRef.current?.abort();
     precompileRef.current = null;
+    joinedPrecompileRef.current?.abort();
+    joinedPrecompileRef.current = null;
     setRuntimeReadyLanguage(null);
     setRunning(false);
     setPreparing(false);

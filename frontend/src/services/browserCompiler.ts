@@ -90,15 +90,15 @@ type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discar
 type FrameWaiter = { background: boolean; grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
-let preconnectedOrigin = "";
+const preconnectedOrigins = new Set<string>();
 function preconnectCompiler(origin: string) {
-  if (preconnectedOrigin === origin || typeof document === "undefined") return;
+  if (preconnectedOrigins.has(origin) || typeof document === "undefined") return;
   const link = document.createElement("link");
   link.rel = "preconnect";
   link.href = origin;
   link.crossOrigin = "anonymous";
   document.head.appendChild(link);
-  preconnectedOrigin = origin;
+  preconnectedOrigins.add(origin);
 }
 // C and C++ share a trusted compiler and a language-keyed program cache.
 // Python can retain the frame only if the bridge guarantees single-use workers.
@@ -430,11 +430,14 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
-  const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
-  preconnectCompiler(quickOrigin);
   if (tryQuick && import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
     onPhase?.("connecting");
-    const raw = await runQuick(quickOrigin,language,code,stdin,signal).catch(()=>null);
+    // The optional quick host must not be a dependency of the Full toolchain.
+    const raw = await (async () => {
+      const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+      preconnectCompiler(quickOrigin);
+      return runQuick(quickOrigin,language,code,stdin,signal);
+    })().catch(()=>null);
     if (signal?.aborted) throw new Error("Run cancelled.");
     if (raw) {
       const result=normalizePracticeResult(raw);
