@@ -62,12 +62,29 @@ export const experienceApi: ExperiencePort = {
     switch (target.area) {
       case "today": return today();
       case "profile": return { kind: "profile", profile: await profile() };
-      case "journey":
+      case "journey": {
+        const [evidence, lessons] = await Promise.allSettled([
+          request<Evidence>("/api/v1/study/evidence", fresh).then(value => {
+            if (!Array.isArray(value.skills)) throw new Error("Invalid evidence response");
+            return value.skills.map(mapSkill);
+          }),
+          releasedLessons(),
+        ]);
+        for (const result of [evidence, lessons]) {
+          if (result.status === "rejected") {
+            const error = result.reason;
+            if (error?.status === 401 || error?.status === 403 || error?.name === "AbortError" || /session (expired|changed)/i.test(String(error?.message ?? ""))) throw error;
+          }
+        }
+        const unavailable: ('evidence'|'lessons')[] = [];
+        if (evidence.status === "rejected") unavailable.push("evidence");
+        if (lessons.status === "rejected") unavailable.push("lessons");
+        return {kind:"journey", skills:evidence.status === "fulfilled" ? evidence.value : [], lessons:lessons.status === "fulfilled" ? lessons.value : [], unavailable};
+      }
       case "progress": {
         const evidence = await request<Evidence>("/api/v1/study/evidence", fresh);
         const skills = evidence.skills.map(mapSkill);
-        return target.area === "journey" ? { kind: "journey", skills, lessons: await releasedLessons() } :
-          { kind: "progress", skills, repairs: evidence.repairs, reviews_due: evidence.reviews_due,
+        return { kind: "progress", skills, repairs: evidence.repairs, reviews_due: evidence.reviews_due,
             completed_missions: evidence.completed_missions, independent_attempts: evidence.independent_attempts,
             as_of: evidence.as_of };
       }

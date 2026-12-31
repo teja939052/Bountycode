@@ -1,0 +1,96 @@
+{
+  "slug": "kinetic.java.002.v2_1",
+  "lesson_id": "kinetic.java.002.v2_1",
+  "planning_id": "plan.java.002.revision1",
+  "title": "Primitive types",
+  "version": "1.0.1",
+  "skill_id": "coding.types",
+  "srs_concept_tag": "coding.types",
+  "domain": "java",
+  "language": "java",
+  "description": "Java primitives hold values directly.",
+  "difficulty": "intermediate",
+  "est_minutes": 11,
+  "xp_reward": 0,
+  "trust_status": "UNVERIFIED",
+  "publication_status": "UNPUBLISHED",
+  "teaching_mode": "worked_example",
+  "formative_acknowledgment": "feedback_only",
+  "learning_objectives": [
+    "Primitive types",
+    "Compute a large price times quantity without intermediate int overflow."
+  ],
+  "concept_explanation": {
+    "title": "Primitive types",
+    "text": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range."
+  },
+  "worked_example": {
+    "title": "Predict and compare",
+    "problem": "Inspect the changed code and predict its result.",
+    "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Integer.MAX_VALUE+1);\n}\n}\n",
+    "expected_stdout": "-2147483648\n",
+    "explanation": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range.",
+    "compile_standard": "java17",
+    "teaching_cases": [
+      {
+        "label": "Case A",
+        "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Integer.MAX_VALUE+1);\n}\n}\n",
+        "illustrative_output": "-2147483648\n",
+        "reasoning": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range. The first case prints \"-2147483648\"."
+      },
+      {
+        "label": "Case B",
+        "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println((long)Integer.MAX_VALUE+1);\n}\n}\n",
+        "illustrative_output": "2147483648\n",
+        "reasoning": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range. The changed case prints \"2147483648\"."
+      }
+    ]
+  },
+  "interactive_practice": [
+    {
+      "id": "kinetic.java.002.v2_1.practice",
+      "question": "Predict Case B's exact output.",
+      "options": [
+        "2147483648",
+        "-2147483648",
+        "Compilation fails",
+        "No output"
+      ],
+      "correct_index": 0,
+      "hints": [
+        "Check whether an operand is promoted to long before addition.",
+        "Trace the changed statements from top to bottom."
+      ],
+      "explanation": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range."
+    }
+  ],
+  "assessment": [
+    {
+      "id": "kinetic.java.002.v2_1.check",
+      "question": "Which expression avoids overflow before widening?",
+      "options": [
+        "(long)(a*b)",
+        "(long)a*b",
+        "int(a*b)",
+        "a*b then assign to long"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "One operand must become long before multiplication.",
+        "Apply the language rule rather than guessing the output."
+      ],
+      "explanation": "Java primitives hold values directly. int is a signed 32-bit integer; long is signed 64-bit. Promote before arithmetic when a result can exceed int range."
+    }
+  ],
+  "transfer_task": {
+    "title": "Apply independently",
+    "problem": "Compute a large price times quantity without intermediate int overflow."
+  },
+  "source_provenance": {
+    "source": "Revision of existing BountyCode draft; no employer attribution",
+    "parent_lesson_id": "kinetic.java.002.v2",
+    "parent_source_sha256": "03a8e74163ff6ed2a7006f7dfaf7eb03eedd2417a7880b41e2acd4d85f32f772",
+    "revision_note": "Correct addition hint; all other material requires independent review."
+  },
+  "review_state": "unverified"
+}

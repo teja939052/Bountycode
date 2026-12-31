@@ -12,9 +12,9 @@ vi.mock('./DashboardOverview', () => ({default: () => null}));
 afterEach(() => { cleanup(); request.mockReset(); session.assertCurrent.mockReset(); session.confirm.mockReset(); });
 
 const goals = [
-  ['Build foundations', 'foundations'],
-  ['Prepare for internships', 'internships'],
-  ['Prepare for placements', 'placements'],
+  ['Coding fundamentals', 'foundations'],
+  ['Internship preparation', 'internships'],
+  ['Placement preparation', 'placements'],
 ] as const;
 const languages = [['C', 'c'], ['C++', 'cpp'], ['PYTHON', 'python'], ['JAVA', 'java']] as const;
 
@@ -26,7 +26,7 @@ describe('onboarding journey preferences', () => {
       fireEvent.click(screen.getByRole('button', {name: new RegExp(goalLabel)}));
       fireEvent.click(screen.getByRole('button', {name: 'Year 2'}));
       fireEvent.click(screen.getByRole('button', {name: /Continue/}));
-      fireEvent.click(screen.getByRole('button', {name: languageLabel, exact: true}));
+      fireEvent.click(screen.getByRole('button', {name: languageLabel}));
       fireEvent.click(screen.getByRole('button', {name: /Continue/}));
       fireEvent.click(screen.getByRole('button', {name: /Continue/}));
       fireEvent.click(screen.getByRole('button', {name: /Open my workspace/}));
