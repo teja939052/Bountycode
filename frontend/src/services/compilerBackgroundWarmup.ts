@@ -43,6 +43,12 @@ export function scheduleCompilerBackgroundWarmup() {
       }).catch(() => {}).finally(() => {
         window.clearTimeout(stopAt);
         if (active === controller) active = undefined;
+        // A tab can become visible before its aborted warmup settles. Retry
+        // after the same idle window instead of silently losing preparation.
+        if (controller.signal.aborted && !finished && !document.hidden && connectionAllowsWarmup()) {
+          window.clearTimeout(resumeTimer);
+          resumeTimer = window.setTimeout(schedule, 2_000);
+        }
       });
     };
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void, options?: {timeout:number}) => number }).requestIdleCallback;
