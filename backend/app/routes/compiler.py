@@ -271,5 +271,9 @@ class TraceCodeRequest(BaseModel):
 
 @router.post("/trace")
 async def trace_code_execution(req: TraceCodeRequest, user=Depends(get_current_user)):
-    """Reject unverified runtime tracing before any job is queued."""
-    raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)
+    """Return formative trace only when the isolated capability is enabled."""
+    from app.services.code_tracer import isolated_execution_trace
+    result = await isolated_execution_trace(req.code, req.language, req.stdin or "")
+    if not result["success"]:
+        raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)
+    return result

@@ -123,3 +123,53 @@ async def test_protected_batch_requires_visible_and_two_hidden_cases():
                                                            protected=True,execute_case=runner)
         assert not response["success"] and "score" not in response
     runner.assert_not_awaited()
+
+
+def test_oa_starter_never_exposes_reference_solution():
+    from app.routes.oa import _to_oa_code, _public_oa_question
+    source = {"type": "coding", "language": "python", "function_name": "solve",
+              "function_contract": {"version": "typed-function-v1", "parameters": ["int32"], "returns": "int32"},
+              "solution": {"code": "def solve(n): return 918273645"},
+              "visible_test_cases": [{"args": [1], "expected": 2}],
+              "hidden_test_cases": [{"args": [918273645], "expected": 0}, {"args": [3], "expected": 6}]}
+    q = _to_oa_code(source, "coding", {"label": "Coding", "minutes": 5}, 0)
+    dto = _public_oa_question(q)
+    assert dto["starter_code"]["python"] == "def solve(arg_0):\n    pass"
+    assert len(dto["test_cases"]) == 1 and "918273645" not in str(dto)
+    assert len(q["test_cases"]) == 3
+
+
+@pytest.mark.asyncio
+async def test_oa_start_rejects_client_opt_out_of_release_gate():
+    from app.routes.oa import StartOARequest, start_oa
+    from fastapi import HTTPException
+    session = AsyncMock()
+    with pytest.raises(HTTPException) as err:
+        await start_oa("tcs", StartOARequest(verified_only=False), user={"plan": "free"}, session=session)
+    assert err.value.status_code == 422
+    session.execute.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_oa_coding_grades_only_live_reserved_release_and_never_detached_cases(monkeypatch):
+    from app.routes.oa import SubmitOAItem, _score_code
+    from app.services import question_store, code_executor
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    source = {"id": "fixture", "version": "v1", "format": "code", "assessment_only": True,
+              "language": "python", "visible_test_cases": [{"input": "1", "expected": "2"}],
+              "hidden_test_cases": [{"input": "2", "expected": "4"}, {"input": "3", "expected": "6"}]}
+    loader = AsyncMock(return_value=source)
+    monkeypatch.setattr(question_store, "get_grading_question", loader)
+    runner = AsyncMock(return_value={"success": True, "total_count": 3, "score": 100})
+    monkeypatch.setattr(code_executor, "CodeExecutionEngine", lambda: SimpleNamespace(execute_against_test_cases=runner))
+    q = {"question_id": "fixture", "version": "v1", "test_cases": [{"input": "untrusted", "expected": "fake"}]}
+    item = SubmitOAItem(question_uid="coding-0", answer="fixture", language="python")
+    assert (await _score_code(item, q, session=object()))[0] == 100
+    assert runner.await_args.kwargs["protected"] is True
+    assert all(c["input"] != "untrusted" for c in runner.await_args.kwargs["test_cases"])
+    assert loader.await_args.kwargs["lock"] is True
+    loader.side_effect = [source, None]
+    with pytest.raises(HTTPException) as error:
+        await _score_code(item, q, session=object())
+    assert error.value.status_code == 409

@@ -5,7 +5,6 @@ import re
 from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
-from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 from app.services.compiler_result import normalize_piston_response, case_projection, aggregate_cases
 
 
@@ -636,13 +635,8 @@ int main() {
         This is also the queued worker's entry point. Never send submitted
         source or stdin to an external model or synthesize execution state.
         """
-        return {
-            "success": False,
-            "source": "disabled",
-            "language": (language or "").lower(),
-            "steps": [],
-            "error": TRACE_UNAVAILABLE_MESSAGE,
-        }
+        from app.services.code_tracer import isolated_execution_trace
+        return await isolated_execution_trace(code, language, stdin)
 
     def get_boilerplate(self, language: str, problem_type: str = "general") -> str:
         """Get starter code boilerplate for a language."""

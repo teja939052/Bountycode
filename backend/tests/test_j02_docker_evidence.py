@@ -12,6 +12,7 @@ import pytest
 from app.services.compiler_result import case_projection, execution_category
 from app.services.code_execution_worker import CodeExecutionWorker
 from app.services.docker_sandbox import DockerSandbox
+from tests.test_j02_function_grading import FIXTURES as FUNCTION_FIXTURES, CONTRACT, CASES
 
 
 @pytest.mark.asyncio
@@ -226,5 +227,50 @@ async def test_actual_protected_batch_uses_isolated_judge_and_redacts_cases(monk
         assert all(row["input"] == row["expected"] == row["actual"] == "[HIDDEN]"
                    for row in result["results"][1:])
         engine.execute_code.assert_not_awaited()
+    finally:
+        await sandbox.close()
+
+
+# Existing CI Docker gate validates typed function grading as well as stdin/stdout.
+@pytest.mark.skipif(os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES")!="1",reason="actual Docker required")
+@pytest.mark.asyncio
+@pytest.mark.parametrize("language",list(FUNCTION_FIXTURES))
+async def test_actual_docker_typed_function_batch(language,monkeypatch):
+    from app.services import code_executor,docker_sandbox
+    sandbox=docker_sandbox.DockerSandbox()
+    monkeypatch.setattr(docker_sandbox,"get_docker_sandbox",lambda:sandbox)
+    monkeypatch.setattr(code_executor,"get_settings",lambda:SimpleNamespace(
+        DOCKER_SANDBOX_ENABLED=True,DOCKER_SANDBOX_NETWORK_DISABLED=True,DOCKER_SANDBOX_READ_ONLY_ROOTFS=True))
+    engine=code_executor.CodeExecutionEngine.__new__(code_executor.CodeExecutionEngine)
+    engine.execute_code=AsyncMock(side_effect=AssertionError("protected fallback"))
+    try:
+        outcome=await engine.execute_against_test_cases(FUNCTION_FIXTURES[language],language,CASES,
+            function_name="total",function_contract=CONTRACT,protected=True,timeout=20)
+        assert outcome["success"] and outcome["passed_count"]==2,outcome
+        assert all(row["input"]==row["expected"]==row["actual"]=="[HIDDEN]" for row in outcome["results"][1:])
+        engine.execute_code.assert_not_awaited()
+    finally:
+        await sandbox.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.skipif(os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES") != "1",
+                    reason="requires an actual isolated Docker runtime")
+async def test_actual_docker_python_trace_observes_executed_lines(monkeypatch):
+    from app.services import code_tracer, docker_sandbox
+    from app.config import get_settings
+    sandbox = DockerSandbox()
+    monkeypatch.setenv("BOUNTYCODE_PYTHON_TRACE_ENABLED", "1")
+    monkeypatch.setattr(get_settings(), "DOCKER_SANDBOX_ENABLED", True)
+    monkeypatch.setattr(docker_sandbox, "get_docker_sandbox", lambda: sandbox)
+    try:
+        code = "total = 0\nfor i in range(3):\n    total += i\nprint(total)"
+        result = await code_tracer.isolated_execution_trace(code, "python")
+        assert result["success"] and result["output"] == "3", result
+        assert [s["line"] for s in result["steps"]].count(3) == 3
+        assert any(s["variables"].get("total") == "3" for s in result["steps"])
+        assert result["trace_integrity"] == "student_process_untrusted"
+        assert result["mastery_eligible"] is False and not result["truncated"]
+        assert not (await code_tracer.isolated_execution_trace(code, "java"))["success"]
     finally:
         await sandbox.close()

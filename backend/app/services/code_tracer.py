@@ -286,3 +286,141 @@ def detect_algorithm_type(code: str, steps: list) -> str:
             return "dynamic_programming"
 
     return "unknown"
+
+
+# Runtime tracing is opt-in and only uses the existing network-disabled Docker
+# sandbox. It is an advisory view of student-process instrumentation, not a
+# trusted grading/diagnostic signal: submitted Python may tamper with its tracer.
+from threading import BoundedSemaphore
+
+_MAX_TRACE_STEPS = 128
+_TRACE_GATE = BoundedSemaphore(2)
+
+
+def build_python_trace_source(code, marker):
+    """Generate a bounded Python line tracer; execution belongs to Docker."""
+    return "bc_source = " + repr(code) + "\nbc_marker = " + repr(marker) + "\n" + r'''
+import sys as bc_sys
+import json as bc_json
+
+bc_steps = []
+bc_truncated = False
+
+def bc_trace(frame, event, arg):
+    global bc_truncated
+    if frame.f_code.co_filename != "<bountycode-practice>":
+        return None
+    if event not in ("line", "return", "exception"):
+        return bc_trace
+    if len(bc_steps) >= 128:
+        bc_truncated = True
+        return None
+    values = {}
+    for key, value in frame.f_locals.items():
+        if key.startswith("__") or len(key) > 64:
+            continue
+        if len(values) >= 8:
+            break
+        # Never invoke user-defined repr or traverse arbitrary objects.
+        if type(value) is str:
+            text = repr(value[:48])
+        elif type(value) is int and value.bit_length() <= 128:
+            text = str(value)
+        elif type(value) in (bool, float, type(None)):
+            text = str(value)
+        elif type(value) in (tuple, list, dict, set):
+            text = "<collection of " + str(len(value)) + " items>"
+        else:
+            continue
+        values[key] = text[:80]
+    bc_steps.append({"step": len(bc_steps)+1, "line": frame.f_lineno,
+                     "action": event, "variables": values})
+    return bc_trace
+
+bc_exit = 0
+try:
+    bc_compiled = compile(bc_source, "<bountycode-practice>", "exec")
+    bc_sys.settrace(bc_trace)
+    exec(bc_compiled, {"__name__": "__main__", "__file__": "<bountycode-practice>"})
+except BaseException:
+    bc_exit = 1
+finally:
+    bc_sys.settrace(None)
+    bc_sys.__stderr__.write("\n" + bc_marker + bc_json.dumps(
+        {"steps": bc_steps, "truncated": bc_truncated},
+        ensure_ascii=True, separators=(",", ":")) + "\n")
+raise SystemExit(bc_exit)
+'''
+
+
+def parse_python_trace(stderr, marker, code):
+    """Reject malformed/missing/oversized frames and never infer steps."""
+    import json
+    if not isinstance(stderr, str) or len(stderr) > 256 * 1024:
+        return None
+    frames = [line[len(marker):] for line in stderr.splitlines() if line.startswith(marker)]
+    if len(frames) != 1:
+        return None
+    try:
+        value = json.loads(frames[0])
+        if not isinstance(value, dict) or set(value) != {"steps", "truncated"}:
+            return None
+        steps = value["steps"]
+        if type(value["truncated"]) is not bool or not isinstance(steps, list) or not 0 < len(steps) <= _MAX_TRACE_STEPS:
+            return None
+        limit = len(code.splitlines())
+        for index, step in enumerate(steps, 1):
+            if (not isinstance(step, dict) or set(step) != {"step", "line", "action", "variables"}
+                    or type(step["step"]) is not int or step["step"] != index
+                    or type(step["line"]) is not int or not 1 <= step["line"] <= limit
+                    or step["action"] not in ("line", "return", "exception")
+                    or not isinstance(step["variables"], dict) or len(step["variables"]) > 8
+                    or any(not isinstance(k, str) or len(k) > 64 or not isinstance(v, str) or len(v) > 80
+                           for k, v in step["variables"].items())):
+                return None
+        return value
+    except (ValueError, TypeError, RecursionError):
+        return None
+
+
+async def isolated_execution_trace(code, language, stdin=""):
+    import os
+    from uuid import uuid4
+    from dataclasses import asdict
+    from app.config import get_settings
+    from app.services.compiler_result import execution_category
+    from app.services.feature_flags import is_feature_enabled
+
+    lang = (language or "").lower()
+    unavailable = {"success": False, "source": "disabled", "language": lang,
+                   "steps": [], "error": TRACE_UNAVAILABLE_MESSAGE}
+    config = get_settings()
+    if (lang != "python" or os.environ.get("BOUNTYCODE_PYTHON_TRACE_ENABLED") != "1"
+            or not is_feature_enabled("compiler")
+            or not config.DOCKER_SANDBOX_ENABLED or not config.DOCKER_SANDBOX_NETWORK_DISABLED
+            or not config.DOCKER_SANDBOX_READ_ONLY_ROOTFS
+            or not isinstance(code, str) or not 0 < len(code) <= 16000
+            or not isinstance(stdin, str) or len(stdin) > 10000):
+        return unavailable
+    from app.services.docker_sandbox import get_docker_sandbox
+    if not _TRACE_GATE.acquire(blocking=False):
+        return {**unavailable, "error": "Trace capacity busy; please retry."}
+    try:
+        marker = "BOUNTYCODE_TRACE_" + uuid4().hex + ":"
+        result = asdict(await get_docker_sandbox().execute(
+            build_python_trace_source(code, marker), "python", stdin, 5))
+        outcome = execution_category(result)
+        if outcome not in {"success", "runtime_failure"}:
+            return unavailable
+        trace = parse_python_trace(result.get("stderr"), marker, code)
+        if trace is None:
+            return unavailable
+        return {"success": True, "language": lang, "source": "docker_python_line_trace",
+                "algorithm": "Python line execution", "steps": trace["steps"],
+                "truncated": trace["truncated"], "output": result.get("stdout", ""),
+                "execution_outcome": outcome, "trace_integrity": "student_process_untrusted",
+                "scope": "formative_only", "mastery_eligible": False}
+    except Exception:
+        return unavailable
+    finally:
+        _TRACE_GATE.release()

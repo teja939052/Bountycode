@@ -75,3 +75,32 @@ async def test_student_failures_do_not_open_provider_breaker(payload, healthy, m
         engine._record_success.assert_not_awaited()
         engine._record_failure.assert_awaited_once()
         engine._try_fallback.assert_awaited_once()
+
+
+def test_trace_parser_rejects_unbounded_or_malformed_frames():
+    import json
+    from app.services.code_tracer import parse_python_trace
+    marker = "test:"
+    fixture = {"steps": [{"step": 1, "line": 1, "action": "line", "variables": {"i": "0"}}],
+               "truncated": False}
+    payload = marker + json.dumps(fixture)
+    assert parse_python_trace(payload, marker, "i=0") == fixture
+    assert parse_python_trace(payload + "\n" + payload, marker, "i=0") is None
+    for invalid in ({"step": True}, {"line": 999}, {"action": "invented"}, {"variables": {"i": "x"*81}}):
+        altered = {**fixture, "steps": [{**fixture["steps"][0], **invalid}]}
+        assert parse_python_trace(marker + json.dumps(altered), marker, "i=0") is None
+
+
+def test_fixed_python_tracer_observes_actual_events_without_user_repr():
+    import subprocess
+    import sys
+    from app.services.code_tracer import build_python_trace_source, parse_python_trace
+    # Only this fixed test-author source runs on the host, never learner code.
+    source = "class Sample:\n    def __repr__(self):\n        raise ValueError('called repr')\nx = Sample()\ntotal = 0\nfor i in range(3):\n    total += i\nprint(total)"
+    marker = "fixture:"
+    proc = subprocess.run([sys.executable, "-I", "-c", build_python_trace_source(source, marker)],
+                          text=True, capture_output=True, timeout=5)
+    assert proc.returncode == 0 and proc.stdout.strip() == "3", proc.stderr
+    trace = parse_python_trace(proc.stderr, marker, source)
+    assert trace and [s["line"] for s in trace["steps"]].count(7) == 3
+    assert any(s["variables"].get("total") == "3" for s in trace["steps"])

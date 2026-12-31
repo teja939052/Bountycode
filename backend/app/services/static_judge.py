@@ -80,7 +80,11 @@ class StaticJudge:
                 nodes.append(node)
         except SyntaxError as exc:
             # Never echo the offending source text or treat a syntax error as a diagnosis.
-            out["errors"].append(f"Syntax error: {exc.msg} at line {exc.lineno}")
+            out["errors"].append(f"Syntax error at line {exc.lineno}")
+            out["syntax_capability"] = "syntax_tree"
+            out["syntax_errors"] = ([{"kind": "syntax_error", "lineno": exc.lineno,
+                                       "column": exc.offset}]
+                                    if exc.lineno and exc.offset and exc.offset > 0 else [])
             return out
         except (ValueError, RecursionError):
             out["errors"].append("Source could not be parsed within static analysis limits.")

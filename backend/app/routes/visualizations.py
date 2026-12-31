@@ -1102,8 +1102,12 @@ Make the steps clear, educational, and easy to follow. Show variable states at e
 
 @router.post("/trace")
 async def generate_code_trace(req: TraceRequest, user=Depends(get_current_user)):
-    """Do not fabricate execution state or send submitted code to an LLM."""
-    raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)
+    """Use the existing isolated trace path, never an LLM or host execution."""
+    from app.services.code_tracer import isolated_execution_trace
+    result = await isolated_execution_trace(req.code, req.language, req.stdin)
+    if not result["success"]:
+        raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)
+    return result
 
 
 @router.get("/algorithm/{algorithm_name}")

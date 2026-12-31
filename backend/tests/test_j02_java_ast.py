@@ -70,6 +70,8 @@ class JavaAstTest(unittest.TestCase):
         self.assertFalse(r["ast_valid"])
         self.assertIn("Java syntax error at line", r["errors"][0])
         self.assertEqual(r["ast_nodes"], [])
+        self.assertTrue(r["syntax_errors"])
+        self.assertEqual(r["syntax_errors"][0]["lineno"], 1)
 
 
 if __name__ == "__main__":

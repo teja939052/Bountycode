@@ -40,7 +40,22 @@ def analyze_c_family(source, language, *, max_nodes=20_000):
         tree = parser.parse(data)
         root = tree.root_node
         if root.has_error:
-            return unavailable("C-family syntax tree contains errors or incomplete constructs.", "syntax_tree")
+            # Traverse only erroneous branches, with a bounded work budget.
+            errors = []
+            budget = max_nodes
+            pending = [root]
+            while pending and budget > 0 and len(errors) < 128:
+                node = pending.pop()
+                budget -= 1
+                if node.is_error or node.is_missing:
+                    errors.append({"kind": "syntax_error", "lineno": node.start_point.row + 1,
+                                   "column": node.start_point.column + 1})
+                    continue
+                if node.child_count > budget:
+                    break
+                pending.extend(reversed([c for c in node.children if c.has_error or c.is_missing]))
+            return {**unavailable("C-family syntax tree contains errors or incomplete constructs.", "syntax_tree"),
+                    "syntax_errors": errors}
         pending = [root]
         count = 0
         findings = []

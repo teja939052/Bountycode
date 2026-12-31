@@ -16,7 +16,7 @@ async def attach_practice_diagnostics(result, source, language):
     """Attach a safe additive DTO to practice-only responses, never to hidden grading."""
     category = execution_category(result)
     diagnostic = {"category": category, "scope": "formative_only",
-                  "static_findings": [], "hypotheses": [],
+                  "static_findings": [], "syntax_errors": [], "hypotheses": [],
                   "runtime_trace_supported": False, "mastery_eligible": False}
     if category in {"compilation_failure", "runtime_failure"}:
         try:
@@ -29,6 +29,7 @@ async def attach_practice_diagnostics(result, source, language):
         # Only structural names and positions, never user-supplied strings.
         findings = analysis.get("ast_nodes", [])[:128]
         diagnostic["static_findings"] = findings
+        diagnostic["syntax_errors"] = analysis.get("syntax_errors", [])[:128]
         diagnostic["next_action"] = "inspect_compiler_error"
         if any(n["kind"] in {"ARRAY_ACCESS", "subscript_expression", "Subscript"} for n in findings):
             # Candidate checks only; no diagnosis or specific cause is asserted.

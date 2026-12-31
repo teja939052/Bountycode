@@ -1,7 +1,6 @@
 """Typed function contract, private grading, actual fixed-language harnesses."""
 from dataclasses import asdict
 from pathlib import Path
-import os
 import shutil
 import subprocess
 import sys
@@ -113,27 +112,6 @@ async def test_function_grading_never_falls_back_even_for_visible_case(monkeypat
         function_name="total",function_contract=CONTRACT)
     assert not result["success"] and "score" not in result
     engine.execute_code.assert_not_awaited()
-
-
-@pytest.mark.skipif(os.environ.get("BOUNTYCODE_RUN_DOCKER_FIXTURES")!="1",reason="actual Docker required")
-@pytest.mark.asyncio
-@pytest.mark.parametrize("language",list(FIXTURES))
-async def test_actual_docker_typed_function_batch(language,monkeypatch):
-    from app.services import code_executor,docker_sandbox
-    sandbox=docker_sandbox.DockerSandbox()
-    monkeypatch.setattr(docker_sandbox,"get_docker_sandbox",lambda:sandbox)
-    monkeypatch.setattr(code_executor,"get_settings",lambda:SimpleNamespace(
-        DOCKER_SANDBOX_ENABLED=True,DOCKER_SANDBOX_NETWORK_DISABLED=True,DOCKER_SANDBOX_READ_ONLY_ROOTFS=True))
-    engine=CodeExecutionEngine.__new__(CodeExecutionEngine)
-    engine.execute_code=AsyncMock(side_effect=AssertionError("protected fallback"))
-    try:
-        outcome=await engine.execute_against_test_cases(FIXTURES[language],language,CASES,
-            function_name="total",function_contract=CONTRACT,protected=True,timeout=20)
-        assert outcome["success"] and outcome["passed_count"]==2,outcome
-        assert all(row["input"]==row["expected"]==row["actual"]=="[HIDDEN]" for row in outcome["results"][1:])
-        engine.execute_code.assert_not_awaited()
-    finally:
-        await sandbox.close()
 
 
 @pytest.mark.asyncio

@@ -18,7 +18,7 @@ _KINDS = frozenset(("FOR_LOOP", "ENHANCED_FOR_LOOP", "WHILE_LOOP", "DO_WHILE_LOO
 def analyze_java_syntax(source):
     """Return static syntax findings only; absence of a JDK is not a syntax failure."""
     def unavailable(message):
-        return {"ast_valid": False, "ast_nodes": [], "errors": [message]}
+        return {"ast_valid": False, "ast_nodes": [], "errors": [message], "syntax_capability": "unavailable"}
 
     if os.environ.get("BOUNTYCODE_JAVA_AST_ENABLED") != "1":
         return unavailable("Java AST parser is not enabled.")
@@ -50,12 +50,16 @@ def analyze_java_syntax(source):
             return unavailable("Java AST parser returned no result.")
         if lines[0] == "INVALID":
             errors = []
+            locations = []
             for row in lines[1:]:
                 tag, line, col = row.split("\t")
                 if tag != "ERROR":
                     raise ValueError("invalid diagnostic")
                 errors.append(f"Java syntax error at line {int(line)}, column {int(col)}")
-            return {"ast_valid": False, "ast_nodes": [], "errors": errors or ["Java syntax error."]}
+                if int(line) > 0 and int(col) > 0:
+                    locations.append({"kind": "syntax_error", "lineno": int(line), "column": int(col)})
+            return {"ast_valid": False, "ast_nodes": [], "errors": errors or ["Java syntax error."],
+                    "syntax_capability": "syntax_tree", "syntax_errors": locations[:128]}
         if lines[0] != "OK" or len(lines) > 1025:
             return unavailable("Java AST parser unavailable or resource budget exceeded.")
         nodes = []
@@ -65,7 +69,7 @@ def analyze_java_syntax(source):
                 raise ValueError("invalid finding")
             nodes.append({"kind": kind, "lineno": int(line), "column": int(col)})
         nodes.sort(key=lambda n: (n["lineno"], n["column"], n["kind"]))
-        return {"ast_valid": True, "ast_nodes": nodes, "errors": []}
+        return {"ast_valid": True, "ast_nodes": nodes, "errors": [], "syntax_capability": "syntax_tree"}
     except (OSError, subprocess.TimeoutExpired, UnicodeError, ValueError):
         return unavailable("Java AST parser unavailable or resource budget exceeded.")
     finally:

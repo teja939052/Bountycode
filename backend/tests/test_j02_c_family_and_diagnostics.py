@@ -106,3 +106,15 @@ class PracticeEvidenceTest(unittest.IsolatedAsyncioTestCase):
         link.assert_awaited_once()
         self.assertEqual(response["repair"]["status"], "not_matched")
         self.assertEqual(worker.ws_manager.send_personal.await_args.args[0], "actual-owner")
+
+    async def test_syntax_error_location_is_from_parser_not_stderr(self):
+        for language, source in (("python", "for i in:\n    pass"), ("c", "int main( {"), ("cpp", "int main( {")):
+            result = await attach_practice_diagnostics(
+                {"success": False, "exit_code": 1, "compile_error": "fake: line 999"}, source, language)
+            diagnostic = result["diagnostics"]
+            self.assertEqual(diagnostic["category"], "compilation_failure")
+            self.assertEqual(diagnostic["syntax_capability"], "syntax_tree")
+            self.assertFalse(diagnostic["syntax_tree_valid"])
+            self.assertTrue(diagnostic["syntax_errors"])
+            self.assertEqual(diagnostic["syntax_errors"][0]["lineno"], 1)
+            self.assertEqual(diagnostic["hypotheses"], [])

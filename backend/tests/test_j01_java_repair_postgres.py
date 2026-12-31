@@ -21,10 +21,10 @@ from app.middleware import auth as auth_middleware
 from app.models.content import QuestionMetadata
 from app.models.identity import User
 from app.models.learning import LearningAttempt, LearningEvidence, BKTObservation, RepairMission, Skill
-from app.routes import compiler, lessons, questions, repair
+from app.routes import compiler, lessons, questions, repair, study
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content import lesson_release
-from app.services import code_executor, lesson_service
+from app.services import code_executor, lesson_service, daily_planner, skill_assessment
 from app.services import question_store, compiler_repair
 from app.services.cognitive_protocol import PROTOCOL_VERSION
 from app.services.cognitive_repair_runtime import available_repair_steps
@@ -125,7 +125,11 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     monkeypatch.setattr(compiler.engine, "_record_success", AsyncMock())
     monkeypatch.setattr(compiler.engine, "_record_failure", AsyncMock())
     monkeypatch.setattr(code_executor.request_metrics, "record", AsyncMock())
+    for module in (daily_planner, study, skill_assessment, question_store):
+        monkeypatch.setattr(module, "get_session_factory", lambda: factory)
+    monkeypatch.setattr(daily_planner, "LESSON_SLUGS", (slug,))
     app = FastAPI()
+    app.include_router(study.router)
     app.include_router(compiler.router)
     app.include_router(lessons.router)
     app.include_router(questions.router)
@@ -149,6 +153,11 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         async with factory() as db:
             return (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()
 
+    async def plan():
+        return (await request("GET", "/api/v1/study/today?budget_minutes=120"))["data"]
+
+    first_plan = await plan()
+    assert not any(m["kind"] == "repair" for m in first_plan["missions"])
     await request("GET", "/api/v1/lessons/" + slug + "/learning-context", owner=None, status=401)
     lesson = await request("GET", "/api/v1/lessons/" + slug)
     assert "correct_index" not in lesson["assessment"]["questions"][0]
@@ -181,6 +190,8 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     assert outcome["result"]["correct"] is False
     mission_id = outcome["result"]["new_repair_mission_id"]
     assert mission_id and await attempts() == 1
+    repair_plan = await plan()
+    assert any(m["kind"] == "repair" and m["content_id"] == mission_id for m in repair_plan["missions"])
     path = "/api/v1/repair/missions/" + mission_id
     await request("POST", path + "/complete", status=409)
     await request("POST", path + "/cognitive/advance", owner=other_id, status=404)
@@ -250,6 +261,9 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     assert len(seen) == 6
     context = await request("GET", "/api/v1/lessons/" + slug + "/learning-context")
     assert context["open_repair_count"] == 0
+    final_plan = await plan()
+    assert not any(m["kind"] == "repair" and m["content_id"] == mission_id and m["status"] == "planned"
+                   for m in final_plan["missions"])
     assert context["mastery"]["recorded_attempts"] == 3
     assert (await request("GET", "/api/v1/repair/missions"))["missions"] == []
     async with factory() as db:
