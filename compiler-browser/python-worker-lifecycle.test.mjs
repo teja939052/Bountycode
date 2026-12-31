@@ -135,3 +135,22 @@ test("starts a clean Python spare during execution without sharing student data"
   result(spare, "new input");
   assert.equal(spare.terminated, true);
 });
+test("bounded reserve supplies two isolated Python runs and is discarded on dispose", () => {
+  const {workers,send,run,result} = setup();
+  send({type:"prime-python",id:"prime",language:"python",reserve:true});
+  send({type:"prime-python",id:"repeat",language:"python",reserve:true});
+  assert.equal(workers.length,2);
+  assert.deepEqual(workers.map(w=>w.requests.length),[1,1]);
+  run("first","print(input())","one",false);
+  result(workers[0],"one");
+  assert.equal(workers[0].terminated,true);
+  run("second","print(input())","two",false);
+  assert.equal(workers.length,2);
+  assert.equal(workers[1].requests[1].stdin,"two");
+  result(workers[1],"two");
+  assert.equal(workers[1].terminated,true);
+  send({type:"prime-python",id:"again",language:"python",reserve:true});
+  send({type:"dispose",id:"dispose"});
+  assert.equal(workers[2].terminated,true);
+  assert.equal(workers[3].terminated,true);
+});
