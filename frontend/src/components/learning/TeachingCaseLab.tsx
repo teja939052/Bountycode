@@ -9,6 +9,14 @@ export type TeachingCase = {label:string;code:string;illustrative_output:string;
 export function normalizeTeachingOutput(value:string){
  return value.replace(/\r\n/g,"\n").trim().split(/\n/).map(line=>line.trim()).join("\n");
 }
+/** Java input trace cursors are UTF-16 offsets, including surrogate pairs. */
+export function inputCharacters(text:string,cursor:number){
+ let offset=0;
+ return Array.from(text,(character,index)=>{
+  const start=offset;offset+=character.length;
+  return {character,index,offset:start,consumed:offset<=cursor,current:start<=cursor&&cursor<offset};
+ });
+}
 /** A bounded authored experiment, not an arbitrary code execution service. */
 type Props={cases:TeachingCase[];language?:string;title?:string};
 export default function TeachingCaseLab({cases,language,title}:Props){
@@ -66,7 +74,7 @@ function TeachingCaseSession({cases,language,title}:Props){
    {traceFrame.input&&<div className="rounded border bg-white p-3">
     <p className="mb-2 text-xs font-semibold">Input stream · cursor at character {traceFrame.input.cursor}</p>
     <div className="flex flex-wrap items-stretch gap-1 font-mono text-xs" aria-label="Input characters">
-     {[...traceFrame.input.text].map((char,i)=><span key={i} aria-label={`Character ${i}: ${JSON.stringify(char)} (${i<traceFrame.input!.cursor?"consumed":"unread"})`} className={`relative rounded border px-2 py-1 ${i<traceFrame.input!.cursor?"bg-[#dcefe0] text-[#28553b]":"bg-white"} ${i===traceFrame.input!.cursor?"border-l-4 border-l-amber-700":""}`}>{char==="\n"?"LF":char==="\r"?"CR":char===" "?"SP":char}</span>)}
+     {inputCharacters(traceFrame.input.text,traceFrame.input.cursor).map(({character,index,offset,consumed,current})=><span key={offset} aria-label={`Character ${index} at UTF-16 offset ${offset}: ${JSON.stringify(character)} (${consumed?"consumed":"unread"})`} className={`relative rounded border px-2 py-1 ${consumed?"bg-[#dcefe0] text-[#28553b]":"bg-white"} ${current?"border-l-4 border-l-amber-700":""}`}>{character==="\n"?"LF":character==="\r"?"CR":character===" "?"SP":character}</span>)}
      {traceFrame.input.cursor===traceFrame.input.text.length&&<span className="border-l-4 border-amber-700 px-2 py-1">EOF</span>}
     </div><p className="mt-2 text-xs">Green = consumed · brown left edge = next read position</p>
    </div>}

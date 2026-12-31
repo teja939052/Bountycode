@@ -2,7 +2,7 @@
 import React from "react";
 import {afterEach,describe,it,expect,vi} from "vitest";
 import {act,cleanup,fireEvent,render,screen,waitFor} from "@testing-library/react";
-import TeachingCaseLab,{normalizeTeachingOutput} from "./TeachingCaseLab";
+import TeachingCaseLab,{normalizeTeachingOutput,inputCharacters} from "./TeachingCaseLab";
 const runtime=vi.hoisted(()=>({run:vi.fn()}));
 vi.mock("../../services/browserCompiler",()=>({browserCompilerEnabled:()=>true,isStandaloneProgram:()=>true,supportsBrowserLanguage:()=>true,runBrowserCode:runtime.run}));
 afterEach(()=>{cleanup();runtime.run.mockReset()});
@@ -180,4 +180,29 @@ it("shares the 1.5× clock and cancels a running trace when a case changes",asyn
   expect(screen.getByText("Step 1 of 5")).toBeTruthy();
   expect(screen.getByRole("button",{name:"Play trace"})).toBeTruthy();
  }finally{vi.useRealTimers();}
+});
+
+
+describe("Unicode input cursor",()=>{
+ it("maps UTF-16 cursor offsets to complete displayed characters",()=>{
+  expect(inputCharacters("A😀B",1)).toEqual([
+   {character:"A",index:0,offset:0,consumed:true,current:false},
+   {character:"😀",index:1,offset:1,consumed:false,current:true},
+   {character:"B",index:2,offset:3,consumed:false,current:false},
+  ]);
+  expect(inputCharacters("A😀B",3)[2]).toMatchObject({offset:3,consumed:false,current:true});
+ });
+ it("marks the character after a supplementary character at the correct offset",async()=>{
+  const {scannerCase}=await import("./foundation-labs/boundaryCases");
+  const value=scannerCase("Unicode input",3,"😀 Ada",true);
+  render(<TeachingCaseLab cases={[value]} language="java"/>);
+  fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
+  fireEvent.click(screen.getByRole("button",{name:"Next state"}));
+  fireEvent.click(screen.getByRole("button",{name:"Next state"}));
+  expect(screen.getByLabelText('Character 2 at UTF-16 offset 2: "😀" (unread)')).toBeTruthy();
+  expect(screen.getByLabelText('Character 3 at UTF-16 offset 4: " " (unread)')).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Next state"}));
+  expect(screen.getByLabelText('Character 3 at UTF-16 offset 4: " " (consumed)')).toBeTruthy();
+  expect(screen.getByText("EOF")).toBeTruthy();
+ });
 });
