@@ -32,9 +32,33 @@ function primePython(reserve = false) {
     spareExpiry = setTimeout(dropSpare, 60000);
   } catch { dropSpare(); }
 }
-addEventListener("visibilitychange", () => { if (document.hidden) dropSpare(); });
+addEventListener("visibilitychange", () => { if (document.hidden) { dropSpare(); dropSpareCcGuest(); } });
 let ccCompiler;
 let ccGuest;
+let spareCcGuest;
+let reserveCcGuest;
+let spareCcExpiry;
+function dropSpareCcGuest() {
+  clearTimeout(spareCcExpiry);
+  spareCcGuest?.terminate();
+  reserveCcGuest?.terminate();
+  spareCcGuest = undefined;
+  reserveCcGuest = undefined;
+}
+function primeCcGuest(reserve = false) {
+  if (document.hidden) return;
+  const create = () => {
+    const fresh = new Worker(new URL("./cc-guest.mjs", import.meta.url), {type:"module"});
+    fresh.onerror = fresh.onmessageerror = () => { if (spareCcGuest === fresh || reserveCcGuest === fresh) dropSpareCcGuest(); };
+    return fresh;
+  };
+  try {
+    if (!spareCcGuest) spareCcGuest = create();
+    if (reserve && !reserveCcGuest) reserveCcGuest = create();
+    clearTimeout(spareCcExpiry);
+    spareCcExpiry = setTimeout(dropSpareCcGuest, 60000);
+  } catch { dropSpareCcGuest(); }
+}
 let ccCompilerLanguage;
 let ccCompilerRuns = 0;
 // BrowserCC creates a fresh Emscripten Clang and LLD instance for every
@@ -70,7 +94,7 @@ function acquireCcCompiler(language) {
   ccCompilerRuns += 1;
   return ccCompiler;
 }
-function disposeRuntime(){active=false;dropSpare();discardCcCompiler();programs.clear();guestModules.clear();worker?.terminate();worker=undefined;}
+function disposeRuntime(){active=false;dropSpare();dropSpareCcGuest();discardCcCompiler();programs.clear();guestModules.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
@@ -111,7 +135,10 @@ addEventListener("message", (event) => {
       target=splitCc?ccCompiler:worker;
       timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
-        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready",data.error);
+        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") {
+          if (splitCc && data.type === "prefetch-ready" && m.prepareNext === true) primeCcGuest(true);
+          complete(data.type==="prefetch-ready",data.error);
+        }
         else if (["runtime-progress","runtime-stage","runtime-profile"].includes(data?.type)) send(origin, {id:m.id, ...data});
       };
       target.onerror=target.onmessageerror=()=>complete(false);
@@ -152,11 +179,15 @@ addEventListener("message", (event) => {
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
         const moduleCache=cacheGuestModule(key,bytes);
-        ccGuest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
+        clearTimeout(spareCcExpiry);
+        ccGuest=spareCcGuest || new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
+        spareCcGuest=reserveCcGuest;
+        reserveCcGuest=undefined;
+        if (spareCcGuest) spareCcExpiry=setTimeout(dropSpareCcGuest,60000);
         ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
         ccGuest.onmessage=({data})=>{
           if(finished)return;
-          if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),20000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
+          if(data?.type==="running"&&!guestStarted){guestStarted=true;if(m.prepareNext === true)primeCcGuest();clearTimeout(timer);timer=setTimeout(()=>timeout(true),20000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
         if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}});
