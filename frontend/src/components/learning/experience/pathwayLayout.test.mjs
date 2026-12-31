@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert/strict';
 import {pathwayLanes} from './pathwayLayout.ts';
 test('every supplied domain appears exactly once, including unknown future domains',()=>{

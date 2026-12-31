@@ -1,4 +1,4 @@
-import test from 'node:test';
+import {test} from 'vitest';
 import assert from 'node:assert/strict';
 import {SUBJECT_REFERENCE,STUDIO_SUBJECTS,isStudioSubject,SUBJECT_CONFIG} from './subjectReference.ts';
 test('three studio references have unique entries, conditions and examples or explanations',()=>{
