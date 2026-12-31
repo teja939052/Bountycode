@@ -601,6 +601,7 @@ class PostgresLearningService:
                     from app.services.spaced_repetition import (
                         SpacedRepetitionEngine,
                         ReviewGrade,
+                        should_update_review_schedule,
                     )
                     prob_id = (
                         str(skill_uuid) if skill_uuid else activity_data.get("competency_id", "")
@@ -609,32 +610,40 @@ class PostgresLearningService:
                         existing_card = await self.review_card_repo.get_by_user_and_problem(
                             user_id, prob_id
                         )
-                        engine = SpacedRepetitionEngine()
-                        grade = ReviewGrade.GOOD if passed else ReviewGrade.AGAIN
-                        if existing_card:
-                            state = engine.create_new_card(
-                                concept_id=prob_id, user_id=str(user_id)
+                        # The accepted independent result may create the first
+                        # obligation, but an ordinary check cannot consume or
+                        # postpone existing delayed retrieval.
+                        if should_update_review_schedule(
+                            existing_card.next_review if existing_card else None,
+                            verified_retention=bool(context_check and context_check.get("kind") == "retention"),
+                            now=datetime.now(timezone.utc),
+                        ):
+                            engine = SpacedRepetitionEngine()
+                            grade = ReviewGrade.GOOD if passed else ReviewGrade.AGAIN
+                            if existing_card:
+                                state = engine.create_new_card(
+                                    concept_id=prob_id, user_id=str(user_id)
+                                )
+                                state.interval = existing_card.interval
+                                state.repetitions = existing_card.repetitions
+                                state.ease_factor = min(5.0, max(1.3, existing_card.ease_factor / 1000.0))
+                                state.next_review = existing_card.next_review
+                            else:
+                                state = engine.create_new_card(
+                                    concept_id=prob_id, user_id=str(user_id)
+                                )
+                            state = engine.review(state, grade)
+                            await self.review_card_repo.create_or_update(
+                                user_id=user_id,
+                                problem_id=prob_id,
+                                next_review=state.next_review,
+                                difficulty=state.difficulty
+                                if hasattr(state, "difficulty")
+                                else "medium",
+                                interval=state.interval,
+                                repetitions=state.repetitions,
+                                ease_factor=round(state.ease_factor * 1000),
                             )
-                            state.interval = existing_card.interval
-                            state.repetitions = existing_card.repetitions
-                            state.ease_factor = min(5.0, max(1.3, existing_card.ease_factor / 1000.0))
-                            state.next_review = existing_card.next_review
-                        else:
-                            state = engine.create_new_card(
-                                concept_id=prob_id, user_id=str(user_id)
-                            )
-                        state = engine.review(state, grade)
-                        await self.review_card_repo.create_or_update(
-                            user_id=user_id,
-                            problem_id=prob_id,
-                            next_review=state.next_review,
-                            difficulty=state.difficulty
-                            if hasattr(state, "difficulty")
-                            else "medium",
-                            interval=state.interval,
-                            repetitions=state.repetitions,
-                            ease_factor=round(state.ease_factor * 1000),
-                        )
                 except Exception as exc:
                     logger.exception("SRS write failed for %s", user_id)
                     raise
@@ -812,7 +821,16 @@ class PostgresLearningService:
 
     async def get_due_reviews(self, user_id: UUID, limit: int = 5) -> List[Dict[str, Any]]:
         """Get due spaced-repetition cards for a user."""
-        cards = await self.review_card_repo.get_due_cards(user_id, limit=limit)
+        return await self.get_review_cards(user_id, limit=limit, due_only=True)
+
+    async def get_review_cards(
+        self, user_id: UUID, limit: int = 20, *, due_only: bool = False
+    ) -> List[Dict[str, Any]]:
+        """Project persisted review cards without granting evidence or changing schedules."""
+        if due_only:
+            cards = await self.review_card_repo.get_due_cards(user_id, limit=limit)
+        else:
+            cards = await self.review_card_repo.list_cards(user_id, limit=limit)
         return [
             {
                 "id": str(card.id),

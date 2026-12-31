@@ -179,3 +179,33 @@ async def test_evidence_uses_owned_canonical_records(monkeypatch):
     assert result["repairs"][0]["mission_id"] == str(repair.id)
     independent.assert_awaited_once_with(session, uid)
     due.assert_awaited_once_with(uid)
+
+
+@pytest.mark.asyncio
+async def test_legacy_learning_endpoints_require_auth_and_never_fake_success():
+    from fastapi import FastAPI, HTTPException
+    from httpx import ASGITransport, AsyncClient
+    from app.routes import learning
+    from app.middleware.auth import get_current_user
+
+    app = FastAPI()
+    app.include_router(learning.router)
+
+    async def deny():
+        raise HTTPException(status_code=401, detail="Not authenticated")
+
+    app.dependency_overrides[get_current_user] = deny
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        path = "/api/v1/learning/path?user_id=owner&skill_id=coding.variables"
+        assert (await client.post(path)).status_code == 401
+        assert (await client.post("/api/v1/learning/activity", json={"score": 10})).status_code == 401
+
+        async def owner():
+            return {"id": "owner"}
+
+        app.dependency_overrides[get_current_user] = owner
+        assert (await client.post(path)).status_code == 503
+        assert (await client.post("/api/v1/learning/path?user_id=other&skill_id=coding.variables")).status_code == 404
+        result = await client.post("/api/v1/learning/activity", json={"score": 10})
+        assert result.status_code == 503
+        assert "recorded" not in result.json()
