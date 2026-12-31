@@ -42,3 +42,36 @@ async def test_legacy_runtime_never_returns_a_fake_grade(monkeypatch):
         assert rejected.value.status_code == expected
     assert not judge.mock_calls
     assert not hasattr(submission, "problem_id")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload,healthy", [
+    ({"compile": {"code": 1, "stderr": "syntax error"}}, True),
+    ({"run": {"code": 1, "stderr": "runtime error"}}, True),
+    ({"compile": {"code": 0}}, False),
+])
+async def test_student_failures_do_not_open_provider_breaker(payload, healthy, monkeypatch):
+    import asyncio
+    from app.services import code_executor
+
+    engine = CodeExecutionEngine.__new__(CodeExecutionEngine)
+    engine._piston_url = "https://example.invalid/execute"
+    engine._piston_headers = {}
+    response = SimpleNamespace(status_code=200, json=lambda: payload)
+    engine._get_client = AsyncMock(return_value=SimpleNamespace(post=AsyncMock(return_value=response)))
+    engine._get_semaphore = AsyncMock(return_value=asyncio.Semaphore(1))
+    engine._check_circuit_breaker = AsyncMock(return_value=True)
+    engine._record_success = AsyncMock()
+    engine._record_failure = AsyncMock()
+    engine._try_fallback = AsyncMock(return_value={})
+    monkeypatch.setattr(code_executor.request_metrics, "record", AsyncMock())
+    result = await engine.execute_code("synthetic code fixture", "java")
+    assert not result["success"]
+    if healthy:
+        engine._record_success.assert_awaited_once()
+        engine._record_failure.assert_not_awaited()
+        engine._try_fallback.assert_not_awaited()
+    else:
+        engine._record_success.assert_not_awaited()
+        engine._record_failure.assert_awaited_once()
+        engine._try_fallback.assert_awaited_once()

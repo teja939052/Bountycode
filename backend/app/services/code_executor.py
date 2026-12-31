@@ -6,6 +6,7 @@ from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
 from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
+from app.services.compiler_result import normalize_piston_response
 
 
 # ─── Multi-language helper functions ────────────────────────────────
@@ -494,41 +495,27 @@ int main() {
                         "error": "Piston API returned invalid JSON",
                     }
 
-            # Parse output
-            run_output = result.get("run", {})
-            compile_output = result.get("compile", {})
-
-            stdout = run_output.get("output", "")
-            stderr = run_output.get("stderr", "")
-            exit_code = run_output.get("code", 1)
-            success = exit_code == 0
-
-            if success:
-                await self._record_success()
-                await request_metrics.record(
-                    "compiler",
-                    "success",
-                    duration_ms=(time.perf_counter() - started) * 1000,
-                )
-            else:
+            normalized, provider_healthy = normalize_piston_response(result, language)
+            if not provider_healthy:
                 await self._record_failure()
                 await request_metrics.record(
-                    "compiler",
-                    "failure",
+                    "compiler", "failure",
                     duration_ms=(time.perf_counter() - started) * 1000,
-                    error=stderr or "Runtime error",
+                    error="Incomplete compiler result",
                 )
+                fallback = await self._try_fallback(language, code, stdin, timeout)
+                return fallback or normalized
 
-            return {
-                "success": success,
-                "exit_code": exit_code,
-                "stdout": stdout.strip(),
-                "stderr": stderr.strip(),
-                "compile_error": compile_output.get("stderr", "") if compile_output.get("code", 0) != 0 else None,
-                "language": language,
-                "execution_time": run_output.get("time", 0),
-                "memory_usage": run_output.get("memory", 0),
-            }
+            # A valid compiler response can be a failed student program.
+            # Do not open the infrastructure circuit breaker on normal code errors.
+            await self._record_success()
+            await request_metrics.record(
+                "compiler",
+                "success" if normalized["success"] else "failure",
+                duration_ms=(time.perf_counter() - started) * 1000,
+                error=None if normalized["success"] else "Program did not complete successfully",
+            )
+            return normalized
 
         except httpx.TimeoutException:
             await self._record_failure()
@@ -538,25 +525,24 @@ int main() {
                 return fallback
             return {
                 "success": False,
-                "error": "Code execution timed out (possible infinite loop)",
-                "hint": "Check for infinite loops or very long-running operations",
+                "error": "Compiler service did not respond in time. Please retry.",
             }
         except httpx.RequestError as e:
             await self._record_failure()
-            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error=str(e))
+            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error="Compiler network request failed")
             fallback = await self._try_fallback(language, code, stdin, timeout)
             if fallback:
                 return fallback
             return {
                 "success": False,
-                "error": f"Network error: {str(e)}",
+                "error": "Compiler network unavailable. Please retry.",
             }
         except Exception as e:
             await self._record_failure()
-            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error=str(e))
+            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error="Compiler execution request failed")
             return {
                 "success": False,
-                "error": f"Execution failed: {str(e)}",
+                "error": "Compiler request failed. Please retry.",
             }
 
     async def execute_against_test_cases(
