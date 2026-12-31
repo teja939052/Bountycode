@@ -537,16 +537,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             )
               setRuntimeProfile(profile);
           },
-          false,
         );
       if (controller.signal.aborted || executionId !== executionRef.current)
         return;
       setLastEngine(
-        result.engine === "server"
-          ? "Server compiler"
-          : result.engine === "quick"
-            ? "Quick mode"
-            : "Full compiler",
+        result.engine === "server" ? "Server compiler" : "Full compiler",
       );
       setOutput(result.stdout || (result.success ? "(program completed with no output)" : ""));
       if (!result.success || result.stderr || result.compile_error || result.exit_code !== 0)
@@ -559,11 +554,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         .recordTelemetry({
           language,
           engine:
-            result.engine === "server"
-              ? "server"
-              : result.engine === "quick"
-                ? "quick"
-                : "full",
+            result.engine === "server" ? "server" : "full",
           duration_ms: performance.now() - runStarted,
           lesson_path: location.pathname,
           success: result.success,
