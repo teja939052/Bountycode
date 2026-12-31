@@ -55,3 +55,18 @@ The existing `docs/INITIAL_PATHWAY_REVIEW_CHECKLIST.md` documents unapproved dra
 4. No release until all applicable PRD acceptance scenarios pass. Rollback of this narrow batch: revert its commits on the integration branch; no DB or deployment rollback required.
 
 The exact J01 commit SHA is recorded by Git history for this report and in the draft review. Do not change main or merge without coordinator approval.
+
+
+## J02/J04 continuation — runtime evidence integrity (2026-12-31 IST)
+
+Commit `5b3e1e6af5d7eb73eed8126f60e0ef82d0574744` — fail closed on unsupported arbitrary-code traces and legacy fabricated grading.
+- `backend/app/services/code_executor.py`, `code_tracer.py`, `routes/compiler.py`, `routes/visualizations.py`: removed arbitrary learner code/stdin AI trace and invented fallback execution. Direct/queued engine entry returns disabled, no steps and no stdout; both authenticated HTTP trace routes return 503 before queueing. Existing authored algorithm teaching templates are untouched. Real isolated runtime tracing is not yet available; ordinary compiler execute, browser practice runtime and actual execution providers were not removed. Separate legacy question visualization route still requires a reviewed deterministic implementation; not certified.
+- `backend/app/routes/problems.py`: legacy full-problem run used to return unconditional success, fixed score 85, XP and mastery claims without executing a single test. Known problem now returns 503 until authoritative grading is connected; missing problem remains 404. No rewards or state writes.
+- `backend/tests/test_j02_runtime_evidence_integrity.py`: regression on each of five languages, no queue/model calls, false-grade rejection. Local compileall passed. 17 assertions exercised isolated actual function bodies (AST-loaded without unrelated app dependencies); NOT full application HTTP/pytest integration. Full tests require repo dependencies and CI.
+
+Next commit in history — static evidence recovery in existing `StaticJudge` (not a duplicate parser/engine):
+- `backend/app/services/static_judge.py`: genuine bounded Python AST parsing, source-line findings, structured syntax failures, JSON-serializable annotations, syntactic pattern checks that exclude comments/string contents. Direct self-call is a syntactic observation, not proof of runtime recursion. No complexity claim from loop count. Java/C/C++/JS regex results remain textual only and never claim AST validity. No external LLM, no runtime execution and no new scores or schema fields.
+- `backend/tests/test_j02_static_evidence.py`: baseline 0/8 pass (six failed test methods, including four language subtests, two errors); patched 8/8 pass. Command: `cd j02-working && PYTHONPATH=backend python -m unittest discover -s backend/tests -p test_j02_static_evidence.py -v`. Compileall passed. New route tests are committed for full CI, not locally certified.
+- Teja head `bfc7f8d14d7dc0182e4a958afedff952ac3efca0` checked: all six edited source files had matching base blobs on both branches before change. Existing response keys retained; unsupported operations intentionally fail closed. Confirm frontend error handling in joint review. No new shared schema.
+
+J00/J01 remain partial; J02/J04 now partial (integrity safeguards, genuine Python static findings); Java AST/runtime tracing, normalized provider result contract, authenticated golden coding journey, real diagnostic hypotheses and repair routing still outstanding. Do not represent this as launching Java execution tracing or official coding assessments. No production mutation.
