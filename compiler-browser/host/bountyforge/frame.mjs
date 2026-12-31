@@ -139,7 +139,7 @@ addEventListener("message", (event) => {
       send(origin,{id:m.id,...message});
     };
     const timeout=(execution)=>{
-      const stderr=execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline";
+      const stderr=execution?"Time Limit: execution exceeded 20 seconds":"Time Limit: compiler preparation exceeded its deadline";
       end({type:"result",result:{success:false,stdout:"",stderr,exit_code:124,execution_time:(performance.now()-started)/1000,cc_guest_timeout:execution,
         ...(m.trace===true?{trace:terminalRuntimeTrace({language:m.language,stderr,exitCode:124,executionMs:performance.now()-started})}: {})}},!execution);
     };
@@ -152,7 +152,7 @@ addEventListener("message", (event) => {
         ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
         ccGuest.onmessage=({data})=>{
           if(finished)return;
-          if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
+          if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),20000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
         if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}});
@@ -223,7 +223,7 @@ addEventListener("message", (event) => {
       else if (data?.type === "phase") send(origin, {id:m.id, type:"phase", phase:data.phase});
       else if (data?.type === "running") {
         clearTimeout(timer);
-        timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: execution exceeded 10 seconds", exit_code:124, execution_time:10}}, true), 10000);
+        timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: execution exceeded 20 seconds", exit_code:124, execution_time:20}}, true), 20000);
         send(origin, {id:m.id, type:"phase", phase:"executing"});
       }
     };
