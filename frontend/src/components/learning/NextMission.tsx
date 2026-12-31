@@ -8,7 +8,7 @@ export function resolveContinuation(plan:DailyPlan,excludePath?:string){
  const mission=plan.missions.find(m=>m.id===plan.next_action_id&&(m.status==="planned"||m.status==="in_progress"));
  if(!mission)return null;
  const destination=missionDestination(mission);
- if(!destination||destination===excludePath)return null;
+ if(!destination||(excludePath&&destination.split(/[?#]/,1)[0]===excludePath.split(/[?#]/,1)[0]))return null;
  return {mission,destination};
 }
 
