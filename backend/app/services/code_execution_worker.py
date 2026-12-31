@@ -4,6 +4,7 @@ from typing import Dict, Any, List, Optional
 from app.services.job_queue import JobQueue, Job, JobType, JobStatus, get_job_queue
 from app.services.docker_sandbox import get_docker_sandbox, SandboxResult, LANGUAGE_CONFIGS
 from app.services.code_executor import CodeExecutionEngine
+from app.services.compiler_diagnostics import attach_practice_diagnostics
 from app.services.websocket_manager import get_connection_manager, WSEvents, MessageType
 from app.services.request_metrics import metrics as request_metrics
 from app.services.structured_logging import get_logger
@@ -63,22 +64,30 @@ class CodeExecutionWorker:
                     await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 30, "running_docker"))
                 
                 result = await self.sandbox.execute(code, language, stdin, timeout)
-                return self._sandbox_result_to_dict(result)
+                response = await attach_practice_diagnostics(self._sandbox_result_to_dict(result), code, language)
+                if job.user_id:
+                    await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+                return response
 
             # Fallback to Piston API
             if job.user_id:
                 await self.ws_manager.send_personal(job.user_id, WSEvents.job_progress(job.id, 50, "running_piston"))
 
             result = await self.engine.execute_code(code, language, stdin, timeout)
-            return result
+            response = await attach_practice_diagnostics(result, code, language)
+            if job.user_id:
+                await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+            return response
 
         except Exception as e:
-            logger.error("Code execution failed", job_id=job.id, error=str(e))
-            return {
-                "success": False,
-                "error": f"Execution failed: {str(e)}",
-                "language": language,
-            }
+            logger.error("Code execution failed", job_id=job.id)
+            response = await attach_practice_diagnostics({
+                "success": False, "outcome": "infrastructure_failure",
+                "error": "Execution unavailable; please retry.", "language": language,
+            }, code, language)
+            if job.user_id:
+                await self.ws_manager.send_personal(job.user_id, WSEvents.job_completed(job.id, response))
+            return response
 
     async def _handle_test_cases(self, job: Job) -> Dict[str, Any]:
         """Use the canonical batch grader; no local oracle or duplicate score writer."""

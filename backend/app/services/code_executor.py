@@ -438,13 +438,15 @@ int main() {
 
         timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
         lang_config = self.SUPPORTED_LANGUAGES[lang]
-        filename = f"main.{lang_config['extension']}"
+        filename = "Main.java" if lang == "java" else f"main.{lang_config['extension']}"
 
         payload = {
             "language": lang_config["language"],
             "version": lang_config["version"],
             "files": [{"name": filename, "content": code}],
             "stdin": stdin,
+            "run_timeout": min(timeout * 1000, 3000),
+            "compile_timeout": min(timeout * 1000, 10000),
         }
 
         started = time.perf_counter()

@@ -56,7 +56,10 @@ class StaticJudge:
             result.update(self._analyze_javascript(code))
         elif language == "java" and os.environ.get("BOUNTYCODE_JAVA_AST_ENABLED") == "1":
             result.update(self._analyze_java_ast(code))
-        elif language in ("cpp", "c", "java"):
+        elif language in ("cpp", "c"):
+            from app.services.c_family_ast import analyze_c_family
+            result.update(analyze_c_family(code, language, max_nodes=self.MAX_AST_NODES))
+        elif language == "java":
             result.update(self._analyze_c_family(code, language))
         else:
             result["errors"].append(f"Unsupported language for static analysis: {language}")

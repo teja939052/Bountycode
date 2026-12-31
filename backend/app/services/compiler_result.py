@@ -38,7 +38,8 @@ def _stderr(stage):
 
 def normalize_piston_response(payload, language):
     """Return (legacy response, provider_healthy), not a student diagnosis."""
-    unavailable = {"success": False, "error": "Compiler returned an incomplete execution result."}
+    unavailable = {"success": False, "outcome": "infrastructure_failure",
+                   "error": "Compiler returned an incomplete execution result."}
     if not isinstance(payload, dict):
         return unavailable, False
     compile_result = payload.get("compile")
@@ -46,9 +47,12 @@ def normalize_piston_response(payload, language):
         compilation = _stage(compile_result)
         if compilation is None:
             return unavailable, False
-        if compilation.get("code") != 0 or compilation.get("signal"):
+        if compilation.get("signal"):
+            return {"success": False, "outcome": "termination_unknown",
+                    "error": "Compilation terminated by the runtime.", "language": language}, True
+        if compilation.get("code") != 0:
             return {
-                "success": False, "exit_code": compilation.get("code"),
+                "success": False, "outcome": "compilation_failure", "exit_code": compilation.get("code"),
                 "stdout": "", "stderr": _stderr(compilation),
                 "compile_error": _stderr(compilation) or _stdout(compilation) or "Compilation failed.",
                 "language": language, "execution_time": _metric(compilation.get("time")),
@@ -59,7 +63,7 @@ def normalize_piston_response(payload, language):
         return unavailable, False
     success = execution.get("code") == 0 and not execution.get("signal")
     result = {
-        "success": success, "exit_code": execution.get("code"),
+        "success": success, "outcome": "success" if success else "runtime_failure", "exit_code": execution.get("code"),
         "stdout": _stdout(execution), "stderr": _stderr(execution),
         "compile_error": None, "language": language,
         "execution_time": _metric(execution.get("time")),
@@ -68,6 +72,7 @@ def normalize_piston_response(payload, language):
     if execution.get("signal"):
         # A signal alone is not proof of an infinite loop or misconception.
         result["error"] = "Execution terminated by the runtime."
+        result["outcome"] = "termination_unknown"
     return result, True
 
 
@@ -81,7 +86,8 @@ def case_projection(index, case, execution, normalize):
         return None
     success = execution["success"]
     exit_code = execution.get("exit_code")
-    if execution.get("error"):
+    if execution.get("error") or execution.get("outcome") in {
+            "infrastructure_failure", "termination_unknown", "cancelled", "execution_unavailable"}:
         return None
     if success:
         if (exit_code is not None and (type(exit_code) is not int or exit_code != 0)

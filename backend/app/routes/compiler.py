@@ -7,6 +7,7 @@ from app.database import get_session
 from app.models.operations import AnalyticsEvent
 from app.middleware.auth import get_current_user, optional_get_current_user
 from app.services.code_executor import CodeExecutionEngine
+from app.services.compiler_diagnostics import attach_practice_diagnostics
 from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 from app.services.job_queue import get_job_queue, Job, JobType, JobStatus
 from app.services.websocket_manager import get_connection_manager, WSEvents
@@ -143,7 +144,7 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
             stdin=req.stdin or "",
             timeout=timeout,
         )
-        return result
+        return await attach_practice_diagnostics(result, req.code, req.language)
 
 
 @router.post("/execute-test-cases")

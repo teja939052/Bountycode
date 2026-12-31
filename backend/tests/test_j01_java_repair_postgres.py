@@ -1,8 +1,15 @@
 """J01 additional golden repair transaction with real isolated PostgreSQL.
 
-Synthetic, source-hash-bound MCQs only. No production promotion, no compiler
-mock is represented as a real runtime. The fixture owns the test schema.
+Uses the actual repository Java lesson, real JDK execution of two fixed
+source-derived fixtures through the compiler HTTP boundary, and synthetic
+source-hash-bound assessment families. No production promotions or arbitrary
+host code execution. This does not certify the deployed isolated judge.
 """
+import asyncio
+import shutil
+import subprocess
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 from uuid import uuid4
 import pytest
 from fastapi import FastAPI
@@ -13,7 +20,10 @@ from app.middleware.auth import get_current_user
 from app.models.content import QuestionMetadata
 from app.models.identity import User
 from app.models.learning import LearningAttempt, LearningEvidence, BKTObservation, RepairMission, Skill
-from app.routes import questions, repair
+from app.routes import compiler, lessons, questions, repair
+from app.content.curriculum.registry import LESSON_REGISTRY
+from app.content import lesson_release
+from app.services import code_executor, lesson_service
 from app.services import question_store
 from app.services.cognitive_protocol import PROTOCOL_VERSION
 from app.services.cognitive_repair_runtime import available_repair_steps
@@ -22,7 +32,7 @@ from tests.pg_release_fixture import release_pg
 
 
 @pytest.mark.asyncio
-async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release_pg):
+async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release_pg, tmp_path):
     factory, uid = release_pg
     skill = "coding.loops"
     target = "fixture-loop-boundary"
@@ -64,7 +74,52 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
                 canonical_skill_id=skill, estimated_minutes=2))
     monkeypatch.setattr(question_store, "get_source_question",
                         lambda bank, qid: sources.get(qid) if bank == "fixture" else None)
+    # Test-only approval of a real, immutable authored Java lesson. Never
+    # publish the source or mutate the actual release manifest.
+    slug = "kinetic.java.application.10.v2"
+    actual_lesson = LESSON_REGISTRY[slug]
+    assert actual_lesson["skill_id"] == skill
+    assert actual_lesson["trust_status"] == "UNVERIFIED"
+    monkeypatch.setattr(lesson_release, "load_approvals", lambda: {slug: {
+        "lesson_id": slug, "version": str(actual_lesson["version"]), "skill_id": skill,
+        "source_sha256": lesson_release.lesson_digest(actual_lesson),
+        "decision": "APPROVED", "reviewer": "TEST FIXTURE",
+        "review_evidence": "isolated source test only", "reviewed_at": "2026-12-31",
+    }})
+    monkeypatch.setattr(lesson_service, "preview_enabled", lambda: False)
+    java = shutil.which("java")
+    assert java, "Java runtime is required for the golden journey"
+    fixed = actual_lesson["worked_example"]["teaching_cases"][1]["code"]
+    wrong = fixed.replace("i<a.length", "i<=a.length")
+    assert wrong != fixed
+    # Test only: run the exact two known fixtures locally. No submitted or
+    # arbitrary source is ever allowed to reach a host subprocess.
+    async def fixture_post(url, *, json, headers):
+        assert json["language"] == "java"
+        assert json["files"][0]["name"] == "Main.java"
+        assert 0 < json["run_timeout"] <= 3000
+        source = json["files"][0]["content"]
+        assert source in {fixed, wrong}, "Unapproved source cannot run on the test host"
+        file = tmp_path / "Main.java"
+        file.write_text(source, encoding="utf-8")
+        completed = await asyncio.to_thread(subprocess.run,
+            [java, "-Xmx96m", str(file)], cwd=tmp_path, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15)
+        return SimpleNamespace(status_code=200, json=lambda: {"run": {
+            "code": completed.returncode, "stdout": completed.stdout, "stderr": completed.stderr,
+        }})
+    monkeypatch.setenv("BOUNTYCODE_JAVA_AST_ENABLED", "1")
+    monkeypatch.setattr(compiler, "is_feature_enabled", lambda name: True)
+    monkeypatch.setattr(compiler.settings, "DOCKER_SANDBOX_ENABLED", False)
+    monkeypatch.setattr(compiler.engine, "_check_circuit_breaker", AsyncMock(return_value=True))
+    monkeypatch.setattr(compiler.engine, "_get_client", AsyncMock(return_value=SimpleNamespace(post=fixture_post)))
+    monkeypatch.setattr(compiler.engine, "_get_semaphore", AsyncMock(return_value=asyncio.Semaphore(1)))
+    monkeypatch.setattr(compiler.engine, "_record_success", AsyncMock())
+    monkeypatch.setattr(compiler.engine, "_record_failure", AsyncMock())
+    monkeypatch.setattr(code_executor.request_metrics, "record", AsyncMock())
     app = FastAPI()
+    app.include_router(compiler.router)
+    app.include_router(lessons.router)
     app.include_router(questions.router)
     app.include_router(repair.router)
 
@@ -87,6 +142,29 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     async def attempts():
         async with factory() as db:
             return (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()
+
+    lesson = await request("GET", "/api/v1/lessons/" + slug)
+    assert "correct_index" not in lesson["assessment"]["questions"][0]
+    context = await request("GET", "/api/v1/lessons/" + slug + "/learning-context")
+    assert context["assessment_available"] == 1
+    assert context["mastery"] is None
+    run = "/api/v1/compiler/execute"
+    failed = await request("POST", run, {"language": "java", "code": wrong})
+    assert not failed["success"] and "ArrayIndexOutOfBoundsException" in failed["stderr"]
+    d = failed["diagnostics"]
+    assert d["category"] == "runtime_failure" and d["syntax_tree_valid"]
+    assert any(n["kind"] == "ARRAY_ACCESS" for n in d["static_findings"])
+    assert {h["status"] for h in d["hypotheses"]} == {"unconfirmed"}
+    assert not d["mastery_eligible"] and await attempts() == 0
+    corrected = await request("POST", run, {"language": "java", "code": fixed})
+    assert corrected["success"] and corrected["stdout"] == "[2, 4]"
+    assert not corrected["diagnostics"]["mastery_eligible"]
+    formative = await request("POST", "/api/v1/lessons/formative-check", {
+        "lesson_id": slug, "answers": {str(i): q["correct_index"]
+                                      for i, q in enumerate(actual_lesson["assessment"])},
+    })
+    assert formative["formative_progress_saved"] and not formative["verified_completion"]
+    assert await attempts() == 0
 
     base = "/api/v1/questions/assessment"
     initial = await request("POST", base + "/start", {"skill_id": skill})
@@ -132,6 +210,9 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         assert await attempts() == 1 + max(0, index - 2)
 
     assert len(seen) == 6
+    context = await request("GET", "/api/v1/lessons/" + slug + "/learning-context")
+    assert context["open_repair_count"] == 0
+    assert context["mastery"]["recorded_attempts"] == 3
     assert (await request("GET", "/api/v1/repair/missions"))["missions"] == []
     async with factory() as db:
         mission = (await db.execute(select(RepairMission))).scalar_one()

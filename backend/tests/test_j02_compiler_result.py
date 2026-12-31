@@ -45,6 +45,15 @@ class CompilerResultTest(unittest.TestCase):
         self.assertFalse(result["success"])
         self.assertNotIn("loop", result["error"])
 
+    def test_compile_signal_is_not_a_student_compile_error(self):
+        result, healthy = normalize_piston_response(
+            {"compile": {"code": None, "signal": "SIGKILL"}}, "java")
+        self.assertTrue(healthy)
+        self.assertEqual(result["outcome"], "termination_unknown")
+        self.assertNotIn("compile_error", result)
+        from app.services.compiler_result import case_projection
+        self.assertIsNone(case_projection(0, {"expected": "42"}, result, str.strip))
+
     def test_empty_compile_error_still_detects_failure(self):
         result, healthy = normalize_piston_response({"compile": {"code": 1}}, "java")
         self.assertTrue(healthy)

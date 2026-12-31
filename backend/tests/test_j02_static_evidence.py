@@ -29,7 +29,7 @@ class StaticEvidenceTest(unittest.TestCase):
         json.dumps(value)
 
     def test_textual_languages_do_not_claim_ast_success(self):
-        for language in ("java", "c", "cpp", "javascript"):
+        for language in ("java", "javascript"):
             with self.subTest(language=language):
                 value = self.judge.analyze("for(i=0;i<3;i++) {}", language)
                 self.assertFalse(value["ast_valid"])
