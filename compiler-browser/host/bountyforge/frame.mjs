@@ -126,6 +126,7 @@ addEventListener("message", (event) => {
   const origin = event.origin;
   let timer;
   let finished = false;
+  let pythonNextPrimed = false;
   if(splitCc&&(m.language==="c"||m.language==="cpp")){
     const started=performance.now();
     let profile={programCacheHit:0},guestStarted=false;
@@ -222,6 +223,11 @@ addEventListener("message", (event) => {
       else if (data?.type === "runtime-stage" && typeof data.stage==="string" && data.stage.length<=100 && Number.isFinite(data.elapsedMs)) send(origin, {id:m.id, ...data});
       else if (data?.type === "phase") send(origin, {id:m.id, type:"phase", phase:data.phase});
       else if (data?.type === "running") {
+        // Start an empty single-use spare while the current run is executing.
+        if (m.language === "python" && m.prepareNext === true && !pythonNextPrimed) {
+          pythonNextPrimed = true;
+          primePython();
+        }
         clearTimeout(timer);
         timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: execution exceeded 20 seconds", exit_code:124, execution_time:20}}, true), 20000);
         send(origin, {id:m.id, type:"phase", phase:"executing"});
