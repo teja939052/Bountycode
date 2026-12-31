@@ -60,9 +60,10 @@ describe("public compiler execution lifecycle", () => {
     expect(runMock).not.toHaveBeenCalled();
   });
 
-  it("shows the live visualizer on arrival without executing the draft", () => {
+  it("keeps the visualizer off the initial execution path", () => {
     workspace();
-    expect(screen.getByRole("region", {name: "BountyForge visual lens"})).toBeInTheDocument();
+    expect(screen.queryByRole("region", {name: "BountyForge visual lens"})).not.toBeInTheDocument();
+    expect(screen.getByRole("button", {name: "Open BountyForge visual lens"})).toHaveAttribute("aria-expanded", "false");
     expect(runMock).not.toHaveBeenCalled();
     expect(visualTraceMock).not.toHaveBeenCalled();
   });
@@ -71,6 +72,7 @@ describe("public compiler execution lifecycle", () => {
     let resolve!: (value: any) => void;
     visualTraceMock.mockImplementationOnce(() => new Promise(r => { resolve = r; }));
     workspace();
+    fireEvent.click(screen.getByRole("button", {name: "Open BountyForge visual lens"}));
     fireEvent.click(screen.getByRole("button", {name: "Capture actual runtime trace"}));
     const signal = visualTraceMock.mock.calls[0][3];
     fireEvent.click(screen.getByRole("button", {name: "Light editor"}));
@@ -91,6 +93,24 @@ describe("public compiler execution lifecycle", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
     expect(runMock.mock.calls[1][8]).toBe(false);
     expect(screen.getByText("10")).toBeInTheDocument();
+  });
+
+  it("shows honest terminal states and preserves output and errors", async () => {
+    vi.mocked(canBackgroundCompile).mockReturnValue(false);
+    const pending = deferred();
+    runMock.mockReturnValueOnce(pending.promise);
+    workspace();
+    const terminal = screen.getByRole("complementary", {name:"Input and output chamber"});
+    expect(within(terminal).getByText("Idle")).toBeInTheDocument();
+    fireEvent.click(within(terminal).getByRole("button", {name:"Run code"}));
+    expect(within(terminal).getByText("Running")).toBeInTheDocument();
+    await act(async () => pending.resolve({...result("partial stdout"), success:false, exit_code:1, stderr:"runtime error"}));
+    expect(within(terminal).getByText("Error")).toBeInTheDocument();
+    expect(within(terminal).getByText("partial stdout")).toBeInTheDocument();
+    expect(within(terminal).getByText("runtime error")).toBeInTheDocument();
+    fireEvent.click(within(terminal).getByRole("button", {name:"Reset code"}));
+    expect(within(terminal).getByText("Idle")).toBeInTheDocument();
+    expect(within(terminal).queryByText("runtime error")).not.toBeInTheDocument();
   });
 
   it("keeps signed-in practice local and retries after an infrastructure failure", async () => {
