@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {quickOrigin} from "./quick-origin.mjs";
 const dist = new URL("../dist/", import.meta.url);
 const runtime = quickOrigin(process.env);
+const fullRuntime = process.env.VITE_BROWSER_COMPILER_FULL_ORIGIN || (process.env.CF_PAGES_BRANCH === "main" ? "https://main.bountyforge-runtime.pages.dev" : runtime);
 const canonicalOrigin = process.env.PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
 const rawBuildSha = process.env.VITE_BUILD_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || "";
 const buildSha = /^[0-9a-f]{7,64}$/i.test(rawBuildSha) ? rawBuildSha : "local";
@@ -29,7 +30,7 @@ if (runtime) {
     resolve:{dedupe:["react","react-dom","react-router-dom"]},
     define:Object.fromEntries(Object.entries({
       VITE_BROWSER_COMPILER_ORIGIN:runtime,VITE_BROWSER_COMPILER_ENABLED:"true",
-      VITE_BROWSER_COMPILER_FULL_ORIGIN:process.env.VITE_BROWSER_COMPILER_FULL_ORIGIN || (process.env.CF_PAGES_BRANCH === "main" ? "https://main.bountyforge-runtime.pages.dev" : runtime),
+      VITE_BROWSER_COMPILER_FULL_ORIGIN:fullRuntime,
       VITE_BOUNTYFORGE_QUICK:"true",VITE_BROWSER_JAVA_SPLIT_WORKERS:"true",
       VITE_BROWSER_JAVA_PREWARM:"true",VITE_BUILD_SHA:buildSha,
     }).map(([key,value])=>["import.meta.env."+key,JSON.stringify(value)])),
@@ -49,7 +50,8 @@ if (runtime) {
     .process("@tailwind base;@tailwind components;@tailwind utilities;",{from:undefined});
   const componentStyles = result.output.filter(item => item.type === "asset" && item.fileName.endsWith(".css"))
     .map(item => `<link rel="stylesheet" href="/${item.fileName}">`).join("");
-  stylesheetTags = `<link rel="preconnect" href="${runtime}"><link rel="modulepreload" href="/${entry.fileName}"><style>${css}</style>${componentStyles}`;
+  const fullPreconnect = fullRuntime !== runtime ? `<link rel="preconnect" href="${fullRuntime}" crossorigin>` : "";
+  stylesheetTags = `<link rel="preconnect" href="${runtime}">${fullPreconnect}<link rel="modulepreload" href="/${entry.fileName}"><style>${css}</style>${componentStyles}`;
 }
 
 function staticBody(language, examples = false) {

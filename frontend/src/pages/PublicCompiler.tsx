@@ -273,7 +273,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   useEffect(() => {
     const flush = () => {
       clearTimeout(draftTimer.current);
-      if (latestKey.current === storageKey) writeDraft(storageKey, latestDraft.current);
+      writeDraft(latestKey.current, latestDraft.current);
     };
     window.addEventListener("pagehide", flush);
     return () => {
@@ -287,7 +287,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       joinedPrecompileRef.current?.abort();
       typingAnimationRef.current?.kill();
     };
-  }, [storageKey]);
+  }, [baseKey]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -675,7 +675,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   };
   const selectTab = (id: string) => {
     if (id === activeTab) return;
-    stop();
+    if (abortRef.current) {
+      stop();
+    } else {
+      // A tab change invalidates only the draft compile. Keep the shared
+      // language runtime downloading or warm for the next Run.
+      clearTimeout(precompileTimerRef.current);
+      precompileTimerRef.current = undefined;
+      precompileRef.current?.abort("draft-switched");
+      precompileRef.current = null;
+    }
     clearTimeout(draftTimer.current);
     writeDraft(storageKey, latestDraft.current);
     const nextKey = id === "main" ? baseKey : `${baseKey}:${id}`;
@@ -684,7 +693,8 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     latestDraft.current = nextCode;
     setCode(nextCode);
     setActiveTab(id);
-    setOutput(""); setError(""); setLastEngine(""); setPhase("connecting");
+    setOutput(""); setError(""); setLastEngine("");
+    if (!preparing) setPhase("connecting");
   };
   const addTab = () => {
     if (tabs.length >= 10) return;

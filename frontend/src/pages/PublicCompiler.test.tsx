@@ -99,6 +99,32 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('scratch')");
   });
 
+  it("keeps the language runtime warming when switching tabs", async () => {
+    vi.mocked(canBackgroundCompile).mockReturnValue(true);
+    let finish!: () => void;
+    vi.mocked(prepareBrowserRuntime).mockReturnValue(new Promise<void>((resolve) => { finish = resolve; }));
+    workspace("c");
+    const signal = vi.mocked(prepareBrowserRuntime).mock.calls[0][1];
+    expect(signal?.aborted).toBe(false);
+    fireEvent.click(screen.getByRole("button", {name:"New scratch tab"}));
+    expect(signal?.aborted).toBe(false);
+    fireEvent.click(screen.getByRole("button", {name:"main.c"}));
+    expect(signal?.aborted).toBe(false);
+    await act(async () => finish());
+  });
+
+  it("cancels an active run when switching tabs and ignores its late result", async () => {
+    const pending = deferred();
+    runMock.mockReturnValueOnce(pending.promise);
+    workspace();
+    fireEvent.click(screen.getByRole("button", {name:"Run code"}));
+    const signal = runMock.mock.calls[0][3];
+    fireEvent.click(screen.getByRole("button", {name:"New scratch tab"}));
+    expect(signal?.aborted).toBe(true);
+    await act(async () => pending.resolve(result("late output")));
+    expect(screen.queryByText("late output")).not.toBeInTheDocument();
+  });
+
   it("runs edited source and input directly from the simple workspace", async () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(false);
     runMock.mockResolvedValueOnce(result("42"));
