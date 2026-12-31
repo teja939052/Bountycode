@@ -765,7 +765,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               <button type="button" className="bf-add-tab" onClick={addTab} disabled={tabs.length >= 10} aria-label="New scratch tab">+</button>
             </div>
             <div className="bf-editor-caption">Single-file programs · Run uses the active tab <span className="bf-typing-line" ref={typingRef} aria-hidden="true" /></div>
-            <div className="bf-monaco"><CompilerEditor language={language} theme={theme} value={code} onChange={updateCode} /></div>
+            <div className="bf-monaco"><CompilerEditor key={activeTab} language={language} theme={theme} value={code} onChange={updateCode} /></div>
           </section>
           <aside className="bf-console" aria-label="Input and output chamber">
             <section className="bf-input-panel">
