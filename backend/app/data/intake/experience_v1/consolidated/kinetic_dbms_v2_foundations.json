@@ -79,7 +79,7 @@
     "slug": "kinetic.dbms.003.v2",
     "lesson_id": "kinetic.dbms.003.v2",
     "planning_id": "plan.dbms.003",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "sql.constraints",
     "srs_concept_tag": "sql.constraints",
     "title": "Foreign keys",
@@ -149,7 +149,21 @@
       "source": "Original placement-aligned instruction",
       "note": "No claim of actual employer questions."
     },
-    "review_state": "unverified"
+    "review_state": "unverified",
+    "formative_sql_labs": [
+      {
+        "title": "Inspect references",
+        "prompt": "Return each order id and the name of its referenced customer, ascending by order id.",
+        "sql_dialect": "sqlite",
+        "schema_preview": "customers(id PK, name); orders(id PK, customer_id FK → customers.id, amount nullable, status)",
+        "sample_data": "customers: (1,Asha), (2,Ben), (3,Chen), (4,Asha)\norders: (10,1,80,paid), (11,1,NULL,pending), (12,2,20,paid), (13,4,80,paid)",
+        "schema_ddl": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), amount INTEGER, status TEXT NOT NULL);",
+        "seed_inserts": "INSERT INTO customers VALUES (1,'Asha'),(2,'Ben'),(3,'Chen'),(4,'Asha');\nINSERT INTO orders VALUES (10,1,80,'paid'),(11,1,NULL,'pending'),(12,2,20,'paid'),(13,4,80,'paid');",
+        "expected_query": "SELECT o.id,c.name FROM orders o JOIN customers c ON c.id=o.customer_id ORDER BY o.id",
+        "enforce_order": true,
+        "explanation": "The foreign key references a parent key; multiple orders may reference the same customer."
+      }
+    ]
   },
   {
     "slug": "kinetic.dbms.005.v2",

@@ -68,10 +68,13 @@ type Step = {
   starter_code?: string;
   expected_output?: string;
   schema_preview?: string;
+  sql_dialect?: string;
   sample_data?: string;
   request_preview?: string;
   log_output?: string;
   hints?: string[];
+  widget_id?: string;
+  simulation_engine_id?: string;
   component_id?: string;
   props?: Record<string, any>;
   page_type?: PageType;
@@ -156,6 +159,7 @@ export default function LessonPlayer() {
   const [lesson, setLesson] = useState<LessonContent | null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
+  const textRequestGeneration=useRef(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [assessmentResult, setAssessmentResult] = useState<any>(null);
@@ -199,6 +203,8 @@ export default function LessonPlayer() {
 
   useEffect(() => {
     let cancelled = false;
+    textRequestGeneration.current++;
+    setSaving(false);
     progressLoaded.current = false;
     setLoading(true);
     setLesson(null);
@@ -247,6 +253,7 @@ export default function LessonPlayer() {
 
     return () => {
       cancelled = true;
+      textRequestGeneration.current++;
       progressLoaded.current = false;
     };
   }, [lessonSlug, trackId, moduleId, topicId]);
@@ -303,11 +310,14 @@ export default function LessonPlayer() {
     if (!lesson || !textAnswer.trim() || answerResult !== null || saving) return;
     const step = lesson.steps[currentStep];
     if (!["predict_output", "fill_blank", "sql_lab"].includes(step.step_type)) return;
+    if (step.step_type==="sql_lab"&&step.sql_dialect!=="sqlite") return;
+    const requestGeneration=++textRequestGeneration.current;
 
     setStepError("");
     setSaving(true);
     try {
       const response: any = await api.lessons.completeStep({ lesson_id: lessonSlug, step_id: step.step_id ?? String(currentStep), answer: String(textAnswer)} );
+      if (requestGeneration!==textRequestGeneration.current) return;
       const result = response?.data ?? response;
       if (!result || typeof result.correct !== "boolean") throw new Error(result?.explanation || "The answer could not be graded.");
       setAttemptedCount((count) => count + 1);
@@ -324,9 +334,9 @@ export default function LessonPlayer() {
       setShowExplanation(true);
       void queryClient.invalidateQueries({ queryKey: ["adaptive"] });
     } catch (error: any) {
-      setStepError(error?.message || "Could not check this answer. Please retry.");
+      if(requestGeneration===textRequestGeneration.current) setStepError(error?.message || "Could not check this answer. Please retry.");
     } finally {
-      setSaving(false);
+      if(requestGeneration===textRequestGeneration.current) setSaving(false);
     }
   }, [lesson, lessonSlug, currentStep, textAnswer, answerResult, saving, queryClient]);
 
@@ -450,6 +460,7 @@ export default function LessonPlayer() {
   }, [lesson, currentStep, answerResult, codeLabResult]);
 
   const goBack = useCallback(() => {
+    if (saving) return;
     if (phase === "assessment") {
       setPhase("learn");
       setAssessmentAnswers({});
@@ -463,7 +474,7 @@ export default function LessonPlayer() {
       setAnswerResult(null);
       setShowExplanation(false);
     }
-  }, [currentStep, phase]);
+  }, [currentStep, phase, saving]);
 
   const handleComplete = useCallback(async () => {
     if (!lesson || saving) return;
@@ -734,6 +745,7 @@ export default function LessonPlayer() {
               Learn
             </Link>
             <h1 className="text-xl font-bold mt-1">{lesson.title}</h1>
+            {lesson.steps.some(item => ["programming_state_v1","mathematical_v1","constraint_v1"].includes(item.simulation_engine_id ?? "") || ["math_slider","constraint_puzzle","execution_stepper"].includes(item.widget_id ?? "")) && <Link to={`/lab/${encodeURIComponent(lessonSlug)}`} className="inline-flex mt-2 text-sm font-medium text-primary underline underline-offset-4">Open interactive teaching lab</Link>}
             <p className="text-xs text-text-secondary">
               {lesson.domain} · {lesson.difficulty} · {lesson.duration_min} min
             </p>
@@ -1106,19 +1118,20 @@ export default function LessonPlayer() {
                 className="w-full resize-y rounded-lg border border-slate-200 bg-[#101820] p-3 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-brand-sky disabled:opacity-60"
               />
               <div className="mt-3 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-text-secondary">Fresh in-memory SQLite dataset · no paid compiler call</span>
+                <span className="text-[11px] text-text-secondary">{step.sql_dialect==="sqlite"?"Isolated in-memory SQLite · formative only":"This legacy SQL exercise has no approved runtime fixture."}</span>
                 <button
                   type="button"
                   onClick={() => void handleTextAnswer()}
-                  disabled={!textAnswer.trim() || saving || showExplanation}
+                  disabled={step.sql_dialect!=="sqlite" || !textAnswer.trim() || saving || showExplanation}
                   className="min-h-10 rounded-lg bg-brand-sky px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {saving ? "Checking…" : "Check query"}
                 </button>
               </div>
-              {answerResult?.sqlResults && answerResult.sqlResults.length > 0 && (
-                <pre className="mt-3 overflow-x-auto rounded-lg bg-[#101820] p-3 font-mono text-xs leading-5 text-slate-100">{JSON.stringify(answerResult.sqlResults, null, 2)}</pre>
-              )}
+              {answerResult?.sqlResults && <div className="mt-3 rounded-lg border bg-white p-3">
+                <p className="mb-2 text-sm font-semibold">Actual query result (up to 10 rows)</p>
+                {answerResult.sqlResults.length===0?<p className="text-sm text-slate-600">No result rows returned.</p>:<div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{Object.keys(answerResult.sqlResults[0]).map(column=><th key={column} scope="col" className="border-b p-2 font-mono">{column}</th>)}</tr></thead><tbody>{answerResult.sqlResults.map((row,index)=><tr key={index}>{Object.keys(answerResult.sqlResults![0]).map(column=><td key={column} className="border-b p-2 font-mono">{row[column]===null?"NULL":String(row[column]??"")}</td>)}</tr>)}</tbody></table></div>}
+              </div>}
             </div>
           )}
 
@@ -1364,7 +1377,7 @@ export default function LessonPlayer() {
             <div className="flex items-center justify-between mt-4">
               <button
                 onClick={goBack}
-                disabled={currentStep === 0}
+                disabled={currentStep === 0 || saving}
                 className="rounded-xl border border-slate-200 px-4 py-2 text-sm disabled:opacity-30 hover:bg-slate-100"
               >
                 <ArrowLeft size={14} className="inline mr-1" />

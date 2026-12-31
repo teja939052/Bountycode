@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.prism.strategy.01",
+  "content_version": 1,
+  "skill_id": "aptitude.quantitative",
+  "title": "Estimate before exact solving",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can an estimated upper bound help catch a misplaced decimal?",
+      "parameters": {
+        "prompt": "Can an estimated upper bound help catch a misplaced decimal?",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Can an estimated upper bound help catch a misplaced decimal?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Always use estimate as final exact answer"
+          }
+        ],
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Use benchmark 200 per item, six items; mark discount as decreasing total.",
+      "parameters": {
+        "prompt": "Use benchmark 200 per item, six items; mark discount as decreasing total.",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Estimate before exact solving",
+        "base_value": 199,
+        "unit": "INR",
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find exact total for 6 items at ₹199 each with 5% order discount.",
+      "parameters": {
+        "prompt": "Find exact total for 6 items at ₹199 each with 5% order discount.",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find exact total for 6 items at ₹199 each with 5% order discount.",
+        "unit": "INR",
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compute pre-discount total, multiply by 0.95, compare estimate and exact.",
+      "parameters": {
+        "prompt": "Compute pre-discount total, multiply by 0.95, compare estimate and exact.",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Estimate before exact solving",
+        "base_value": 199,
+        "unit": "INR",
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Reject totals exceeding pre-discount amount or inconsistent by a factor of ten.",
+      "parameters": {
+        "prompt": "Reject totals exceeding pre-discount amount or inconsistent by a factor of ten.",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Estimate before exact solving",
+        "base_value": 199,
+        "unit": "INR",
+        "model_key": "estimate",
+        "contrast_inputs": {
+          "price": 200,
+          "quantity": 6,
+          "discount_percent": 0
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Estimate then find total for 4 items at ₹249 with 10% discount.",
+      "parameters": {
+        "prompt": "Estimate then find total for 4 items at ₹249 with 10% discount.",
+        "model_inputs": {
+          "price": 249,
+          "quantity": 4,
+          "discount_percent": 10
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Estimate before exact solving",
+        "stimulus": "Estimate then find total for 4 items at ₹249 with 10% discount.",
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When is estimation enough and when is exact value needed?",
+      "parameters": {
+        "prompt": "When is estimation enough and when is exact value needed?",
+        "model_inputs": {
+          "price": 199,
+          "quantity": 6,
+          "discount_percent": 5,
+          "model_name": "Estimate before exact solving",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "estimate"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Estimate before exact solving",
+        "model_key": "estimate"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Round only for a bound/check; use exact inputs for final monetary amount."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.quantitative",
+    "objective_hint": "Estimate before exact solving",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.24",
+      "named_model": "Estimate before exact solving",
+      "proposed_canonical_skill": "aptitude.quantitative",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Round only for a bound/check; use exact inputs for final monetary amount.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "estimate"
+    }
+  },
+  "prerequisites": []
+}

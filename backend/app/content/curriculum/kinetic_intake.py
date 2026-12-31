@@ -8,6 +8,13 @@ from pathlib import Path
 from app.services.skill_taxonomy import is_canonical
 
 INTAKE = Path(__file__).resolve().parents[2] / "data" / "intake" / "experience_v1" / "consolidated"
+POST_LOCK_DRAFT_FILES = (
+    INTAKE / "kinetic_expansion01_applied_gaps.json",
+    INTAKE / "kinetic_expansion02_systems_and_reasoning.json",
+    INTAKE / "kinetic_rollout_closure_v1.json",
+    INTAKE / "forge_prd_v15_increment.json",
+)
+
 DRAFT_FILES = (
     INTAKE / "kinetic_cross_subject_v1.json",
     INTAKE / "kinetic_beginner_v2.json",
@@ -89,9 +96,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_interview_v3_closure.json",
     INTAKE / "kinetic_beginner_v3_closure.json",
     INTAKE / "kinetic_shared_programming_v3_closure.json",
-    INTAKE / "kinetic_expansion01_applied_gaps.json",
-    INTAKE / "kinetic_expansion02_systems_and_reasoning.json",
-    INTAKE / "kinetic_rollout_closure_v1.json",
+    *POST_LOCK_DRAFT_FILES,
 )
 
 def load_kinetic_intake():

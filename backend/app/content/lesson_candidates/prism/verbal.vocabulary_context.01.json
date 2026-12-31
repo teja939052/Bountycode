@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "lesson_id": "verbal.vocabulary_context.01",
+  "content_version": 3,
+  "skill_id": "verbal.vocabulary",
+  "title": "Context clue contrast",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can the same word choice be justified without context?",
+      "parameters": {
+        "prompt": "Can the same word choice be justified without context?",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Can the same word choice be justified without context?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Mark contrast connector 'but' and the explanatory phrase after it.",
+      "parameters": {
+        "prompt": "Mark contrast connector 'but' and the explanatory phrase after it.",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "The first proposal was vague, but the revised one specified every cost and deadline."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which meaning of vague fits the sentence? Cite supporting words.",
+      "parameters": {
+        "prompt": "Which meaning of vague fits the sentence? Cite supporting words.",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "The first proposal was vague, but the revised one specified every cost and deadline."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare each option against the contrast; preserve intended meaning.",
+      "parameters": {
+        "prompt": "Compare each option against the contrast; preserve intended meaning.",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "The first proposal was vague, but the revised one specified every cost and deadline."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Swap vague with detailed and check how contrast collapses.",
+      "parameters": {
+        "prompt": "Swap vague with detailed and check how contrast collapses.",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "The first proposal was vague, but the revised one specified every cost and deadline."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "In 'Unlike the noisy lobby, the study was tranquil,' infer tranquil from context.",
+      "parameters": {
+        "prompt": "In 'Unlike the noisy lobby, the study was tranquil,' infer tranquil from context.",
+        "model_inputs": {},
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "In 'Unlike the noisy lobby, the study was tranquil,' infer tranquil from context."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How does a contrast connector help infer meaning?",
+      "parameters": {
+        "prompt": "How does a contrast connector help infer meaning?",
+        "model_inputs": {
+          "passage": "The first proposal was vague, but the revised one specified every cost and deadline.",
+          "target": "vague",
+          "options": [
+            "imprecise",
+            "detailed",
+            "costly",
+            "revised"
+          ],
+          "model_name": "Context clue contrast",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "reading_comprehension",
+        "title": "Context clue contrast",
+        "stimulus": "The first proposal was vague, but the revised one specified every cost and deadline."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use words in the sentence and grammatical role, not unrelated associations."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.vocabulary",
+    "objective_hint": "Context clue contrast",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "verbal",
+      "prd_section": "H3.4/I3.4/J1",
+      "named_model": "Context clue contrast",
+      "proposed_canonical_skill": "verbal.vocabulary",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use words in the sentence and grammatical role, not unrelated associations.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": []
+    }
+  },
+  "prerequisites": []
+}

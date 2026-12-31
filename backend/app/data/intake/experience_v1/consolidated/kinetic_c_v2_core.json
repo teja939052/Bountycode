@@ -1267,7 +1267,7 @@
     "slug": "kinetic.c.009.v2",
     "lesson_id": "kinetic.c.009.v2",
     "planning_id": "plan.c.009",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "coding.input_output",
     "srs_concept_tag": "coding.input_output",
     "title": "Formatted input",
@@ -1287,15 +1287,29 @@
     ],
     "concept_explanation": {
       "title": "Formatted input",
-      "text": "Formatted input conversions require correctly typed destination pointers. Check the number of successful assignments before using values. This deterministic example uses sscanf on a string; scanf uses the same conversion rules on stdin."
+      "text": "Formatted input conversions require correctly typed destination pointers. Check the number of successful assignments before using values. This deterministic example uses sscanf on a string; scanf uses the same conversion rules on stdin. Before Run, distinguish a successful conversion count from the numeric values themselves. With scanf(\"%d %d\", &a, &b), try 12 5 (two assignments), 12 x (one assignment), and immediate EOF (no valid record). Both destination objects are int; never use an unbounded %s. Token reads skip whitespace, except conversions such as %c. The code is a teaching example, not an official judge."
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
       "code": "#include <stdio.h>\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"12 5\",\"%d %d\",&a,&b); if(n==2) printf(\"%d\\n\",a+b);\n    return 0;\n}\n",
-      "problem": "Read the program, predict its output, then compile and compare.",
+      "problem": "Predict the valid sum and failed-record contrast before comparing the authored outputs. Then adapt the code to real stdin in BountyForge.",
       "explanation": "Both conversions succeed, then add the two values. Expected stdout: 17.",
       "expected_stdout": "17\n",
-      "compile_standard": "c17"
+      "compile_standard": "c17",
+      "teaching_cases": [
+        {
+          "label": "Two conversions",
+          "code": "#include <stdio.h>\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"12 5\",\"%d %d\",&a,&b); if(n==2) printf(\"%d\\n\",a+b);\n    return 0;\n}\n",
+          "illustrative_output": "17\n",
+          "reasoning": "Both conversions succeed; the sum is 17."
+        },
+        {
+          "label": "Second conversion fails",
+          "code": "#include <stdio.h>\nint main(void) {\n    int a=0,b=0; int n=sscanf(\"12 x\",\"%d %d\",&a,&b); if(n==2) printf(\"%d\\n\",a+b); else puts(\"invalid\");\n    return 0;\n}\n",
+          "illustrative_output": "invalid\n",
+          "reasoning": "sscanf returns one; the program must not use b as an accepted record."
+        }
+      ]
     },
     "interactive_practice": [
       {
@@ -1335,10 +1349,11 @@
     ],
     "transfer_task": {
       "title": "Apply the mechanism independently",
-      "problem": "Read two integers from stdin and reject input when the assignment count is not two."
+      "problem": "Read two bounded ints (each -1000..1000) from actual stdin, check scanf returns 2, print their sum or invalid. Test 12 5, -2 2, 7 x and EOF. A conversion count is not a guarantee that an arbitrary textual integer fits int; the stated bounded input is part of this exercise."
     },
     "source_provenance": {
-      "source": "Original authored C17 placement preparation; not employer-attributed"
+      "source": "Original authored C17 placement preparation; not employer-attributed",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },

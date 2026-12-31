@@ -12,7 +12,7 @@ export default defineConfig({
     css: true,
     include: ["src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     // Native Node test suites run separately via npm run test:node.
-    exclude: [...configDefaults.exclude, "src/components/bc2/**/*.test.mjs", "src/utils/*.test.mjs"],
+    exclude: [...configDefaults.exclude, "src/components/bc2/**/*.test.mjs", "src/utils/*.test.mjs", "src/components/learning/experience/*.test.mjs"],
     testTimeout: 10000,
     pool: "threads",
     // Bound simultaneous jsdom instances on shared developer and CI machines.

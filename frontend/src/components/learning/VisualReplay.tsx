@@ -42,14 +42,14 @@ function Graphic({visual}: {visual: VisualGraphic}) {
   </svg>;
 }
 
-type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[]};
+type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[];extraLabels?:string[]};
 type ReplayGroup={id:string;label:string;frames:PracticeFrame[]};
 
 /** Group IDs are original hint slots, not positions in the filtered tab list. */
-export default function VisualReplay({frames,title,source,extra=[]}:Props) {
+export default function VisualReplay({frames,title,source,extra=[],extraLabels=[]}:Props) {
   const [selected,setSelected]=useState("problem");
   const [speed,setSpeed]=useState(DEFAULT_SCENE_SPEED);
-  const groups:ReplayGroup[]=[{id:"problem",label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{id:"hint:"+i,label:"Hint "+(i+1),frames:f}]:[])];
+  const groups:ReplayGroup[]=[{id:"problem",label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{id:"hint:"+i,label:extraLabels[i]??("Hint "+(i+1)),frames:f}]:[])];
   const active=groups.find(g=>g.id===selected)??groups[0];
   useEffect(()=>{
     if (selected!==active.id) setSelected(active.id);

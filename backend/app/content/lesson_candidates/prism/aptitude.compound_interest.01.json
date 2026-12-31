@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.compound_interest.01",
+  "content_version": 3,
+  "skill_id": "aptitude.compound_interest",
+  "title": "Compound interest annual",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does compound interest add the same rupee amount every year?",
+      "parameters": {
+        "prompt": "Does compound interest add the same rupee amount every year?",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Does compound interest add the same rupee amount every year?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only at zero rate"
+          }
+        ],
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare simple and compounded balances after each year using a two-column timeline.",
+      "parameters": {
+        "prompt": "Compare simple and compounded balances after each year using a two-column timeline.",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Compound interest annual",
+        "base_value": 1000,
+        "unit": "INR",
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find amount after 2 years at 10% annual compounding on ₹1000.",
+      "parameters": {
+        "prompt": "Find amount after 2 years at 10% annual compounding on ₹1000.",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find amount after 2 years at 10% annual compounding on ₹1000.",
+        "unit": "INR",
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Multiply by the periodic factor at each boundary; subtract principal for interest only.",
+      "parameters": {
+        "prompt": "Multiply by the periodic factor at each boundary; subtract principal for interest only.",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Compound interest annual",
+        "base_value": 1000,
+        "unit": "INR",
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast annual compounding with simple interest and distinguish annual rate from period count.",
+      "parameters": {
+        "prompt": "Contrast annual compounding with simple interest and distinguish annual rate from period count.",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Compound interest annual",
+        "base_value": 1000,
+        "unit": "INR",
+        "model_key": "compound",
+        "contrast_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 1
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find the amount after 3 years for ₹2000 at 5% annual compounding.",
+      "parameters": {
+        "prompt": "Find the amount after 3 years for ₹2000 at 5% annual compounding.",
+        "model_inputs": {
+          "principal": 2000,
+          "rate": 5,
+          "periods": 3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Compound interest annual",
+        "stimulus": "Find the amount after 3 years for ₹2000 at 5% annual compounding.",
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why is compounding frequency needed?",
+      "parameters": {
+        "prompt": "Why is compounding frequency needed?",
+        "model_inputs": {
+          "principal": 1000,
+          "rate": 10,
+          "periods": 2,
+          "model_name": "Compound interest annual",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "compound"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Compound interest annual",
+        "model_key": "compound"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume no fees or deposits; balance after each period becomes next base."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.compound_interest",
+    "objective_hint": "Compound interest annual",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.7",
+      "named_model": "Compound interest annual",
+      "proposed_canonical_skill": "aptitude.compound_interest",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Assume no fees or deposits; balance after each period becomes next base.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "compound"
+    }
+  },
+  "prerequisites": []
+}

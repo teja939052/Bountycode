@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.trains_boats.01",
+  "content_version": 2,
+  "skill_id": "aptitude.trains_boats_streams",
+  "title": "Train crossing platform/bridge",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When a train crosses a platform completely, how far does its front move?",
+      "parameters": {
+        "prompt": "When a train crosses a platform completely, how far does its front move?",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "When a train crosses a platform completely, how far does its front move?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Train length only"
+          },
+          {
+            "id": "option_2",
+            "text": "Platform length only"
+          },
+          {
+            "id": "option_3",
+            "text": "Train plus platform lengths"
+          }
+        ],
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Mark front and rear of train at entry and final clearance on a line.",
+      "parameters": {
+        "prompt": "Mark front and rear of train at entry and final clearance on a line.",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Train crossing platform/bridge",
+        "base_value": 150,
+        "unit": "seconds",
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Train 150 m, platform 90 m, speed 12 m/s. Find clearance time.",
+      "parameters": {
+        "prompt": "Train 150 m, platform 90 m, speed 12 m/s. Find clearance time.",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Train 150 m, platform 90 m, speed 12 m/s. Find clearance time.",
+        "unit": "seconds",
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Add train and platform lengths, then divide by speed.",
+      "parameters": {
+        "prompt": "Add train and platform lengths, then divide by speed.",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Train crossing platform/bridge",
+        "base_value": 150,
+        "unit": "seconds",
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast crossing a pole (zero length) with crossing a finite platform.",
+      "parameters": {
+        "prompt": "Contrast crossing a pole (zero length) with crossing a finite platform.",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Train crossing platform/bridge",
+        "base_value": 150,
+        "unit": "seconds",
+        "model_key": "train",
+        "contrast_inputs": {
+          "train_m": 150,
+          "platform_m": 0,
+          "speed_mps": 12
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Train 180 m crosses platform 120 m at 15 m/s. Find time.",
+      "parameters": {
+        "prompt": "Train 180 m crosses platform 120 m at 15 m/s. Find time.",
+        "model_inputs": {
+          "train_m": 180,
+          "platform_m": 120,
+          "speed_mps": 15
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Train crossing platform/bridge",
+        "stimulus": "Train 180 m crosses platform 120 m at 15 m/s. Find time.",
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why is the rear's clearance, not front's arrival, the endpoint?",
+      "parameters": {
+        "prompt": "Why is the rear's clearance, not front's arrival, the endpoint?",
+        "model_inputs": {
+          "train_m": 150,
+          "platform_m": 90,
+          "speed_mps": 12,
+          "model_name": "Train crossing platform/bridge",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "train"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Train crossing platform/bridge",
+        "model_key": "train"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use constant speed and consistent SI units."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.trains_boats_streams",
+    "objective_hint": "Train crossing platform/bridge",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.15",
+      "named_model": "Train crossing platform/bridge",
+      "proposed_canonical_skill": "aptitude.trains_boats_streams",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use constant speed and consistent SI units.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "train"
+    }
+  },
+  "prerequisites": []
+}

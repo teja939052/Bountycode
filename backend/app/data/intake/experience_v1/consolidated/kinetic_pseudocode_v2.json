@@ -3,7 +3,7 @@
     "lesson_id": "kinetic.pseudo.expressions.01.v2",
     "slug": "kinetic.pseudo.expressions.01.v2",
     "planning_id": "plan.pseudocode.001",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "pseudocode.state_tracing",
     "srs_concept_tag": "pseudocode.state_tracing",
     "title": "Assignment",
@@ -22,12 +22,12 @@
     ],
     "concept_explanation": {
       "title": "Assignment",
-      "text": "An assignment evaluates the right side using the current state before updating the left side. A later statement reads the updated value. Trace values in order, not as simultaneous equations."
+      "text": "An assignment evaluates the right side using the current state before updating the left side. A later statement reads the updated value. Trace values in order, not as simultaneous equations. Feel: an inventory has two recorded counters. Discover: write one row after each command, naming unbound values separately. The arrow is assignment, not mathematical equality. Break: a simultaneous update reads both old values, while sequential assignments use the latest state; a swap without a temporary may lose a value."
     },
     "worked_example": {
       "title": "Dry-run the pseudocode",
       "problem": "a ← 4\nb ← a + 3\na ← b − 2\nPRINT a, b",
-      "explanation": "b becomes 7; a then becomes 5. Output is 5, 7."
+      "explanation": "Authored trace: after a←4, a=4 and b is unbound. After b←a+3, a=4,b=7. After a←b−2, a=5,b=7. PRINT reads the final bindings: 5, 7. To replay, start with an empty state and apply one row at a time."
     },
     "interactive_practice": [
       {
@@ -67,11 +67,12 @@
     ],
     "transfer_task": {
       "title": "Predict a changed execution",
-      "problem": "Trace three assignments that reuse both old and updated state."
+      "problem": "Start with red←2, blue←9. Predict red←blue; blue←red, then reset and use temp←red; red←blue; blue←temp. Record all three state columns after each line and explain why the first sequence loses 2 while the second swaps. This is a trace practice, not independent assessment."
     },
     "source_provenance": {
       "source": "original authored placement-aligned pseudocode practice",
-      "note": "No claim of actual employer exam provenance."
+      "note": "No claim of actual employer exam provenance.",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },

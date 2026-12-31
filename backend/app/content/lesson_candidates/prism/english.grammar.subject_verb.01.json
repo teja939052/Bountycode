@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "lesson_id": "english.grammar.subject_verb.01",
+  "content_version": 2,
+  "skill_id": "verbal.grammar",
+  "title": "Agreement with intervening clause",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does the noun nearest the verb always control agreement?",
+      "parameters": {
+        "prompt": "Does the noun nearest the verb always control agreement?",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Does the noun nearest the verb always control agreement?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Highlight head noun separately from the intervening prepositional phrase.",
+      "parameters": {
+        "prompt": "Highlight head noun separately from the intervening prepositional phrase.",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "The list of requested files ___ on the desk."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose is or are in the sentence, and give the subject head.",
+      "parameters": {
+        "prompt": "Choose is or are in the sentence, and give the subject head.",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "The list of requested files ___ on the desk."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Remove intervening phrase temporarily and test agreement; restore phrase without changing head.",
+      "parameters": {
+        "prompt": "Remove intervening phrase temporarily and test agreement; restore phrase without changing head.",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "The list of requested files ___ on the desk."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast 'The lists of a file' with 'The list of files'; only head number decides in these examples.",
+      "parameters": {
+        "prompt": "Contrast 'The lists of a file' with 'The list of files'; only head number decides in these examples.",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "The list of requested files ___ on the desk."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Choose is/are: The folder of scanned forms ___ ready.",
+      "parameters": {
+        "prompt": "Choose is/are: The folder of scanned forms ___ ready.",
+        "model_inputs": {},
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "Choose is/are: The folder of scanned forms ___ ready."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which noun controls agreement under this stated standard?",
+      "parameters": {
+        "prompt": "Which noun controls agreement under this stated standard?",
+        "model_inputs": {
+          "sentence": "The list of requested files ___ on the desk.",
+          "options": [
+            "is",
+            "are"
+          ],
+          "head": "list",
+          "intervening": "of requested files",
+          "model_name": "Agreement with intervening clause",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Agreement with intervening clause",
+        "stimulus": "The list of requested files ___ on the desk."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify head noun; do not use the nearest plural noun as automatic subject."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.grammar",
+    "objective_hint": "Agreement with intervening clause",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "verbal",
+      "prd_section": "H3.4/I3.4/J1",
+      "named_model": "Agreement with intervening clause",
+      "proposed_canonical_skill": "verbal.grammar",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Identify head noun; do not use the nearest plural noun as automatic subject.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": []
+    }
+  },
+  "prerequisites": []
+}

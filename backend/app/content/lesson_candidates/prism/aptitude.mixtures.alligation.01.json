@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.mixtures.alligation.01",
+  "content_version": 2,
+  "skill_id": "aptitude.mixtures_alligation",
+  "title": "Weighted blend with two quantities",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Will a blend concentration differ from the simple mean when volumes differ?",
+      "parameters": {
+        "prompt": "Will a blend concentration differ from the simple mean when volumes differ?",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Will a blend concentration differ from the simple mean when volumes differ?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes, when concentrations differ"
+          },
+          {
+            "id": "option_2",
+            "text": "No, always mean"
+          },
+          {
+            "id": "option_3",
+            "text": "Only if pure water"
+          }
+        ],
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare contributions of solute from two containers before combining.",
+      "parameters": {
+        "prompt": "Compare contributions of solute from two containers before combining.",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Weighted blend with two quantities",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find concentration of 2 L at 20% and 3 L at 40%, assuming additive volumes.",
+      "parameters": {
+        "prompt": "Find concentration of 2 L at 20% and 3 L at 40%, assuming additive volumes.",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find concentration of 2 L at 20% and 3 L at 40%, assuming additive volumes.",
+        "unit": "percent",
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compute total solute / total mixture volume; preserve concentration units.",
+      "parameters": {
+        "prompt": "Compute total solute / total mixture volume; preserve concentration units.",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Weighted blend with two quantities",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast averaging percentages with weighting by actual volume; reject outside-range blend.",
+      "parameters": {
+        "prompt": "Contrast averaging percentages with weighting by actual volume; reject outside-range blend.",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Weighted blend with two quantities",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "mixture",
+        "contrast_inputs": {
+          "volumes": [
+            3,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Mix 4 L at 10% with 1 L at 30%. Find concentration.",
+      "parameters": {
+        "prompt": "Mix 4 L at 10% with 1 L at 30%. Find concentration.",
+        "model_inputs": {
+          "volumes": [
+            4,
+            1
+          ],
+          "concentrations": [
+            10,
+            30
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Weighted blend with two quantities",
+        "stimulus": "Mix 4 L at 10% with 1 L at 30%. Find concentration.",
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which assumption is needed when adding volumes?",
+      "parameters": {
+        "prompt": "Which assumption is needed when adding volumes?",
+        "model_inputs": {
+          "volumes": [
+            2,
+            3
+          ],
+          "concentrations": [
+            20,
+            40
+          ],
+          "model_name": "Weighted blend with two quantities",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "mixture"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Weighted blend with two quantities",
+        "model_key": "mixture"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use conserved solute quantity; same concentration basis in both containers."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.mixtures_alligation",
+    "objective_hint": "Weighted blend with two quantities",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.10",
+      "named_model": "Weighted blend with two quantities",
+      "proposed_canonical_skill": "aptitude.mixtures_alligation",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use conserved solute quantity; same concentration basis in both containers.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "mixture"
+    }
+  },
+  "prerequisites": []
+}

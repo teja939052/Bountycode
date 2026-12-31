@@ -32,6 +32,7 @@ export const WIDGET_TYPES = [
   "decision_card",
   "numerical_entry",
   "slider",
+  "math_slider",
   "parsons_puzzle",
   "cloze_tokens",
   "execution_stepper",

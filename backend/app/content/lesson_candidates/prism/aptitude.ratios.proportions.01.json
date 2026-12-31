@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.ratios.proportions.01",
+  "content_version": 3,
+  "skill_id": "aptitude.quantitative",
+  "title": "Divide a total in ratio",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does 2:5 mean two fifths of the total or two of seven parts?",
+      "parameters": {
+        "prompt": "Does 2:5 mean two fifths of the total or two of seven parts?",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Does 2:5 mean two fifths of the total or two of seven parts?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Two fifths of total"
+          },
+          {
+            "id": "option_2",
+            "text": "Two sevenths of total"
+          },
+          {
+            "id": "option_3",
+            "text": "Five sevenths of total"
+          }
+        ],
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Draw seven equal cells, assigning two to first share and five to second.",
+      "parameters": {
+        "prompt": "Draw seven equal cells, assigning two to first share and five to second.",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Divide a total in ratio",
+        "base_value": 84,
+        "unit": "units",
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find the first share of 84 units in ratio 2:5.",
+      "parameters": {
+        "prompt": "Find the first share of 84 units in ratio 2:5.",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find the first share of 84 units in ratio 2:5.",
+        "unit": "units",
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Divide the total by the sum of weights; allocate parts and verify sum.",
+      "parameters": {
+        "prompt": "Divide the total by the sum of weights; allocate parts and verify sum.",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Divide a total in ratio",
+        "base_value": 84,
+        "unit": "units",
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast part-to-part ratio with part-to-whole fraction.",
+      "parameters": {
+        "prompt": "Contrast part-to-part ratio with part-to-whole fraction.",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Divide a total in ratio",
+        "base_value": 84,
+        "unit": "units",
+        "model_key": "ratio",
+        "contrast_inputs": {
+          "total": 12,
+          "ratio": [
+            2,
+            4
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Divide 150 units in the ratio 3:7 and check sum.",
+      "parameters": {
+        "prompt": "Divide 150 units in the ratio 3:7 and check sum.",
+        "model_inputs": {
+          "total": 150,
+          "ratio": [
+            3,
+            7
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Divide a total in ratio",
+        "stimulus": "Divide 150 units in the ratio 3:7 and check sum.",
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why normalize units before comparing ratios?",
+      "parameters": {
+        "prompt": "Why normalize units before comparing ratios?",
+        "model_inputs": {
+          "total": 84,
+          "ratio": [
+            2,
+            5
+          ],
+          "model_name": "Divide a total in ratio",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "ratio"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Divide a total in ratio",
+        "model_key": "ratio"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Add the ratio terms before finding a single part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.quantitative",
+    "objective_hint": "Divide a total in ratio",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.4",
+      "named_model": "Divide a total in ratio",
+      "proposed_canonical_skill": "aptitude.ratio_proportion",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Add the ratio terms before finding a single part.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "ratio"
+    }
+  },
+  "prerequisites": []
+}

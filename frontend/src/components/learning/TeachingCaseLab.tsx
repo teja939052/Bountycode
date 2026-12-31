@@ -1,6 +1,8 @@
-import {useEffect,useRef,useState} from "react";
+import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {DEFAULT_SCENE_SPEED,SCENE_SPEEDS,useScenePlayback} from "./useScenePlayback";
-import {browserCompilerEnabled,isStandaloneProgram,runBrowserCode,type PracticeResult} from "../../services/browserCompiler";
+import {browserCompilerEnabled,isStandaloneProgram,runBrowserCode,supportsBrowserLanguage,type PracticeResult} from "../../services/browserCompiler";
+
+const RuntimeTheatre=lazy(()=>import("../bountyforge/RuntimeTheatre"));
 
 export type TeachingTraceFrame = {line:number;title:string;explanation:string;state:{label:string;value:string}[];input?:{text:string;cursor:number};pairs?:{size:number;visited:string[];missing:string[];active?:string}};
 export type TeachingCase = {label:string;code:string;illustrative_output:string;reasoning:string;stdin?:string;trace?:TeachingTraceFrame[];exactOutput?:boolean};
@@ -23,11 +25,12 @@ function TeachingCaseSession({cases,language,title}:Props){
  const [previouslyExposed,setPreviouslyExposed]=useState(false);
  const [observed,setObserved]=useState<PracticeResult|null>(null),[runError,setRunError]=useState(""),[running,setRunning]=useState(false);
  const activeRun=useRef<AbortController|null>(null);
+ const [draft,setDraft]=useState(cases[0]?.code??""),[stdin,setStdin]=useState(cases[0]?.stdin??""),[phase,setPhase]=useState(""),[editableRun,setEditableRun]=useState(false);
  useEffect(()=>()=>{activeRun.current?.abort();activeRun.current=null},[]);
- const cancelRun=()=>{activeRun.current?.abort();activeRun.current=null;setRunning(false);setObserved(null);setRunError("")};
+ const cancelRun=()=>{activeRun.current?.abort();activeRun.current=null;setRunning(false);setPhase("");setObserved(null);setRunError("")};
  const current=cases[selected];
  if(!current)return null;
- const select=(i:number)=>{cancelRun();setSelected(i);playback.reset();setPrediction("");setRevealed(false);setPreviouslyExposed(false)};
+ const select=(i:number)=>{cancelRun();setDraft(cases[i]?.code??"");setStdin(cases[i]?.stdin??"");setSelected(i);playback.reset();setPrediction("");setRevealed(false);setPreviouslyExposed(false)};
  const normalize=current.exactOutput?(v:string)=>v.replace(/\r\n/g,"\n").replace(/\n$/,""):normalizeTeachingOutput;
  const matches=normalize(prediction)===normalize(current.illustrative_output);
  const traceFrame=revealed?current.trace?.[traceIndex]:undefined;
@@ -41,11 +44,11 @@ function TeachingCaseSession({cases,language,title}:Props){
   if(!alreadySeen&&attempted&&matches)setExplored(old=>old.includes(selected)?old:[...old,selected]);
  };
  const canRun=Boolean(language&&browserCompilerEnabled(language)&&isStandaloneProgram(language,current.code));
- const execute=async()=>{
-  if(!canRun||!language||activeRun.current)return;
+ const execute=async(editable=false)=>{
+  if(!language||!browserCompilerEnabled(language)||activeRun.current||(editable?!draft.trim():!canRun))return;
   const controller=new AbortController();activeRun.current=controller;
-  setRunning(true);setObserved(null);setRunError("");
-  try{const result=await runBrowserCode(language,current.code,current.stdin??"",controller.signal);
+  setRunning(true);setEditableRun(editable);setObserved(null);setRunError("");setPhase("connecting");
+  try{const result=editable?await runBrowserCode(language,draft,stdin,controller.signal,undefined,value=>{if(activeRun.current===controller&&!controller.signal.aborted)setPhase(value)},undefined,undefined,false,true):await runBrowserCode(language,current.code,current.stdin??"",controller.signal);
    if(activeRun.current===controller&&!controller.signal.aborted){exposed.current.add(selected);setObserved(result)};
   }catch(error){if(activeRun.current===controller&&!controller.signal.aborted)setRunError(error instanceof Error?error.message:"Practice compiler unavailable.");}
   finally{if(activeRun.current===controller){activeRun.current=null;setRunning(false);}}
@@ -84,10 +87,26 @@ function TeachingCaseSession({cases,language,title}:Props){
   </section>}
   {canRun&&<div className="space-y-3 rounded-lg border border-[var(--bc-border)] p-3">
    <p className="text-xs">Predict before running if you want to check your first prediction. Running first is assisted exploration.</p>
-   <div className="flex flex-wrap gap-2"><button type="button" disabled={running} onClick={()=>void execute()} className="min-h-11 rounded-lg border border-[var(--bc-border)] bg-[var(--bc-brand-soft)] px-4 py-2 text-sm font-semibold">{running?"Running example…":"Run actual example"}</button>{running&&<button type="button" onClick={cancelRun} className="min-h-11 px-3 text-sm">Cancel run</button>}</div>
-   {runError&&<p role="alert" className="text-sm text-rose-700">{runError}</p>}
-   {observed&&<div role="status" className="space-y-2"><p className="text-sm font-semibold">Observed compiler result</p><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-[#17231c] p-3 text-xs text-white">{observed.stdout||"(no stdout)"}</pre>{(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap text-xs text-rose-800">{observed.compile_error||observed.stderr}</pre>}<p className="text-sm">{!observed.success?"Execution failed.":observed.output_truncated?"Output truncated; comparison unavailable.":normalize(observed.stdout)===normalize(current.illustrative_output)?"Observed output matches the authored example.":"Observed output differs from the authored example."}</p></div>}
+   <div className="flex flex-wrap gap-2"><button type="button" disabled={running} onClick={()=>void execute()} className="min-h-11 rounded-lg border border-[var(--bc-border)] bg-[var(--bc-brand-soft)] px-4 py-2 text-sm font-semibold">{running?"Running example…":"Run actual example"}</button>{running&&!editableRun&&<button type="button" onClick={cancelRun} className="min-h-11 px-3 text-sm">Cancel run</button>}</div>
+   {!editableRun&&runError&&<p role="alert" className="text-sm text-rose-700">{runError}</p>}
+   {!editableRun&&observed&&<div role="status" className="space-y-2"><p className="text-sm font-semibold">Observed compiler result</p><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-[#17231c] p-3 text-xs text-white">{observed.stdout||"(no stdout)"}</pre>{(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap text-xs text-rose-800">{observed.compile_error||observed.stderr}</pre>}<p className="text-sm">{!observed.success?"Execution failed.":observed.output_truncated?"Output truncated; comparison unavailable.":normalize(observed.stdout)===normalize(current.illustrative_output)?"Observed output matches the authored example.":"Observed output differs from the authored example."}</p></div>}
   </div>}
+  {language&&supportsBrowserLanguage(language)&&<section aria-label="Run and modify the example" className="space-y-3 border-t border-[#d7e5dc] pt-4">
+    <h4 className="font-semibold text-sm">Try the real compiler</h4>
+    {browserCompilerEnabled(language)?<><label className="block text-sm">Editable source<textarea aria-label="Editable teaching source" value={draft} onChange={e=>{cancelRun();setDraft(e.target.value);}} rows={8} maxLength={120000} spellCheck={false} className="mt-2 w-full rounded-lg border border-[#d7e5dc] bg-white p-3 font-mono text-xs"/></label>
+      <label className="block text-sm">Standard input (optional)<textarea aria-label="Teaching standard input" value={stdin} onChange={e=>{cancelRun();setStdin(e.target.value);}} maxLength={50000} rows={2} className="mt-2 w-full rounded-lg border border-[#d7e5dc] p-3 font-mono text-xs"/></label>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={running||!draft.trim()} onClick={()=>void execute(true)} className="min-h-11 rounded-lg bg-[#146b43] px-4 text-sm font-semibold text-white disabled:opacity-50">Run example</button>
+        {running&&editableRun&&<button type="button" onClick={()=>{cancelRun();setRunError("Run cancelled.");}} className="min-h-11 rounded-lg border px-3 text-sm">Cancel run</button>}
+        <button type="button" onClick={()=>{cancelRun();setDraft(current.code);setStdin(current.stdin??"");}} className="min-h-11 rounded-lg border px-3 text-sm">Reset source</button>
+      </div>
+      {editableRun&&phase&&<p role="status" className="text-sm">Compiler: {phase}</p>}
+      {editableRun&&runError&&<p role="alert" className="text-sm text-red-700">{runError}</p>}
+      {editableRun&&observed&&<div className="space-y-2" role="status"><p className="font-semibold text-sm">{observed.success?"Actual browser output":"Actual browser run did not succeed"}</p><pre className="whitespace-pre-wrap overflow-x-auto rounded bg-[#17231c] p-3 font-mono text-xs text-white">{observed.stdout||"(no standard output)"}</pre>
+      {(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap overflow-x-auto rounded bg-red-50 p-3 text-xs text-red-800">{[observed.compile_error,observed.stderr].filter(Boolean).join("\n")}</pre>}
+      {observed.trace?.evidence==="runtime-trace"&&observed.trace.events.length>0?<Suspense fallback={<p>Loading runtime events…</p>}><RuntimeTheatre trace={observed.trace}/></Suspense>:<p className="text-xs">The runtime did not supply a supported event trace. Output is shown without invented events.</p>}</div>}
+    </>:<p className="text-sm">The browser compiler is not configured here. You can still compare the authored example.</p>}
+  </section>}
   <p className="text-xs">{canRun?"The isolated browser compiler provides practice observations, not verified assessments.":"These are authored examples, not a live compiler."} Prediction and comparison are formative only and do not award mastery or XP.</p>
  </section>;
 }

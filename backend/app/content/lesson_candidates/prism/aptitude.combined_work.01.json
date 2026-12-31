@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.combined_work.01",
+  "content_version": 2,
+  "skill_id": "aptitude.combined_work",
+  "title": "Two workers together",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can two positive constant work rates take longer together than either alone?",
+      "parameters": {
+        "prompt": "Can two positive constant work rates take longer together than either alone?",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Can two positive constant work rates take longer together than either alone?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "Only if work rates unequal"
+          }
+        ],
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Show completed fractions of one identical job per day on a timeline.",
+      "parameters": {
+        "prompt": "Show completed fractions of one identical job per day on a timeline.",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Two workers together",
+        "base_value": 1,
+        "unit": "days",
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A finishes in 6 days and B in 12 days. How long together?",
+      "parameters": {
+        "prompt": "A finishes in 6 days and B in 12 days. How long together?",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "A finishes in 6 days and B in 12 days. How long together?",
+        "unit": "days",
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Convert times to jobs/day, add rates, invert for one job.",
+      "parameters": {
+        "prompt": "Convert times to jobs/day, add rates, invert for one job.",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Two workers together",
+        "base_value": 1,
+        "unit": "days",
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast adding completion times with adding rates; test magnitude.",
+      "parameters": {
+        "prompt": "Contrast adding completion times with adding rates; test magnitude.",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Two workers together",
+        "base_value": 1,
+        "unit": "days",
+        "model_key": "work",
+        "contrast_inputs": {
+          "times": [
+            6,
+            6
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A takes 8 days and B 24 days. Find joint time.",
+      "parameters": {
+        "prompt": "A takes 8 days and B 24 days. Find joint time.",
+        "model_inputs": {
+          "times": [
+            8,
+            24
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Two workers together",
+        "stimulus": "A takes 8 days and B 24 days. Find joint time.",
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When is adding rates justified?",
+      "parameters": {
+        "prompt": "When is adding rates justified?",
+        "model_inputs": {
+          "times": [
+            6,
+            12
+          ],
+          "model_name": "Two workers together",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "work"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Two workers together",
+        "model_key": "work"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume independent constant rates on the same divisible job."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.combined_work",
+    "objective_hint": "Two workers together",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.12",
+      "named_model": "Two workers together",
+      "proposed_canonical_skill": "aptitude.combined_work",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Assume independent constant rates on the same divisible job.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "work"
+    }
+  },
+  "prerequisites": []
+}

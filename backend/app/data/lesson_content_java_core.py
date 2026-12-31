@@ -109,8 +109,8 @@ _JAVA_CORE: Dict[str, Dict[str, Any]] = {
         "how": "String objects are immutable: operations such as concatenation create new String values. StringBuilder is mutable and supports append, insert, delete and reverse without creating a new String for every change. Convert the final builder to a String with toString().",
         "why": "Use String for values that should not change and StringBuilder for repeated concatenation, such as constructing reports or processing many tokens in a loop.",
         "pitfall": "Repeated String concatenation in a large loop can create many temporary objects. StringBuilder is not thread-safe; use StringBuffer only when its synchronization is specifically needed. Compare String contents with equals(), not ==.",
-        "code": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder text = new StringBuilder();\n        text.append(\"Bounty\").append(\"code\");\n        text.insert(6, \" Learning\");\n        System.out.println(text.toString());\n    }\n}",
-        "expected": "Bounty Learningcode",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        sb.append(\"Bounty\").append(\"Code\");\n        sb.insert(6, \" Learning\");\n        System.out.println(sb.toString());\n    }\n}",
+        "expected": "Bounty LearningCode",
         "exercise": "Use StringBuilder to join five skill names with a comma and a space. Avoid adding an extra separator after the final skill.",
         "expected2": "The result is one string containing all five skills separated by exactly ', '.",
         "quiz": [
@@ -175,7 +175,7 @@ _JAVA_CORE: Dict[str, Dict[str, Any]] = {
         "pitfall": "Fields and static methods are not dynamically dispatched like overridden instance methods. The declared reference type controls which members are accessible at compile time, while the runtime object selects the overridden instance method implementation.",
         "code": "class Shape { double area() { return 0; } }\nclass Rectangle extends Shape {\n    double width = 4, height = 5;\n    @Override double area() { return width * height; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Shape shape = new Rectangle();\n        System.out.println(shape.area());\n    }\n}",
         "expected": "20.0",
-        "exercise": "Create a Notification interface with send(). Implement EmailNotification and SmsNotification, store both in a List<Notification>, and call send on each.",
+        "exercise": "Create a Notification interface with send(). Define EmailNotification and SmsNotification classes, store both in a List<Notification>, and call send on each.",
         "expected2": "The same loop calls each object's own implementation without checking its concrete class.",
         "quiz": [
             ("What determines which overridden instance method runs?", ["The variable name", "The runtime object type", "The file name", "The package name"], 1, "Dynamic dispatch selects the overridden method using the actual object type at runtime."),

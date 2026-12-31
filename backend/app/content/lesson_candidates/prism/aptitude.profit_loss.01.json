@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.profit_loss.01",
+  "content_version": 3,
+  "skill_id": "aptitude.profit_loss",
+  "title": "Profit/loss percentage on cost",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which amount is the denominator when reporting profit rate?",
+      "parameters": {
+        "prompt": "Which amount is the denominator when reporting profit rate?",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Which amount is the denominator when reporting profit rate?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Cost price"
+          },
+          {
+            "id": "option_2",
+            "text": "Selling price"
+          },
+          {
+            "id": "option_3",
+            "text": "Profit amount"
+          }
+        ],
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Show cost and selling price as bars sharing a monetary unit; isolate profit.",
+      "parameters": {
+        "prompt": "Show cost and selling price as bars sharing a monetary unit; isolate profit.",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Profit/loss percentage on cost",
+        "base_value": 240,
+        "unit": "INR",
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find the profit percentage for cost ₹240 and selling price ₹300.",
+      "parameters": {
+        "prompt": "Find the profit percentage for cost ₹240 and selling price ₹300.",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find the profit percentage for cost ₹240 and selling price ₹300.",
+        "unit": "INR",
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Subtract cost from selling price; divide by cost and multiply by 100.",
+      "parameters": {
+        "prompt": "Subtract cost from selling price; divide by cost and multiply by 100.",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Profit/loss percentage on cost",
+        "base_value": 240,
+        "unit": "INR",
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare profit on cost to margin on selling price; same rupees, different denominator.",
+      "parameters": {
+        "prompt": "Compare profit on cost to margin on selling price; same rupees, different denominator.",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Profit/loss percentage on cost",
+        "base_value": 240,
+        "unit": "INR",
+        "model_key": "profit",
+        "contrast_inputs": {
+          "cost": 300,
+          "selling": 240
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "An item costs ₹350 and sells for ₹315. Find percentage loss on cost.",
+      "parameters": {
+        "prompt": "An item costs ₹350 and sells for ₹315. Find percentage loss on cost.",
+        "model_inputs": {
+          "cost": 350,
+          "selling": 315
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Profit/loss percentage on cost",
+        "stimulus": "An item costs ₹350 and sells for ₹315. Find percentage loss on cost.",
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What changes if a commercial report asks for margin instead?",
+      "parameters": {
+        "prompt": "What changes if a commercial report asks for margin instead?",
+        "model_inputs": {
+          "cost": 240,
+          "selling": 300,
+          "model_name": "Profit/loss percentage on cost",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "profit"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Profit/loss percentage on cost",
+        "model_key": "profit"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use the cost price for profit/loss percentage; cost must be positive."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.profit_loss",
+    "objective_hint": "Profit/loss percentage on cost",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.6",
+      "named_model": "Profit/loss percentage on cost",
+      "proposed_canonical_skill": "aptitude.profit_loss",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use the cost price for profit/loss percentage; cost must be positive.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [
+        "aptitude.percentage.fundamentals.01"
+      ],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "profit"
+    }
+  },
+  "prerequisites": []
+}

@@ -2891,3 +2891,15 @@ print(f'{usd} USD = {inr} INR')""",
         next_steps="You have finished Levels 1-3! Your next stop is control flow: if, elif, and else.",
     ),
 ]))
+
+
+# Explicit legacy-ID reconciliation: current core profiles already supply the
+# same topics with the richer renderer contract. Do not regenerate questions.
+from app.data.lesson_content_python_core import get_python_core_lesson as _forge_core_lesson
+
+_FORGE_CORE_OVERLAPS = {'python-l01-01': 'What is Python?', 'python-l01-02': 'Hello World in Python', 'python-l01-03': 'print() Function', 'python-l01-04': 'Comments in Python', 'python-l01-06': 'Indentation Matters', 'python-l02-01': 'Numbers: int & float', 'python-l02-02': 'Strings in Python', 'python-l02-07': 'Input with input()', 'python-l02-03': 'Booleans', 'python-l02-04': 'Variable Naming Rules', 'python-l02-05': 'Multiple Assignment', 'python-l02-06': 'type() & isinstance()', 'python-l03-01': 'Arithmetic Operators', 'python-l03-02': 'Comparison Operators', 'python-l03-03': 'Logical Operators', 'python-l03-05': 'Identity & Membership', 'python-l03-06': 'Operator Precedence'}
+for _legacy_id, _core_title in _FORGE_CORE_OVERLAPS.items():
+    _core_content = _forge_core_lesson(_core_title)
+    if _core_content is None:
+        raise ValueError(f"Missing authored Python core profile: {_core_title}")
+    HAND_CRAFTED_PYTHON_LESSONS[_legacy_id] = _core_content

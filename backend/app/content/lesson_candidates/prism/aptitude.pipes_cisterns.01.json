@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.pipes_cisterns.01",
+  "content_version": 2,
+  "skill_id": "aptitude.pipes_cisterns",
+  "title": "Inlet and outlet",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "If one pipe fills and another drains, should their completion times be added?",
+      "parameters": {
+        "prompt": "If one pipe fills and another drains, should their completion times be added?",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "If one pipe fills and another drains, should their completion times be added?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Add the times"
+          },
+          {
+            "id": "option_2",
+            "text": "Subtract the outflow rate from inflow rate"
+          },
+          {
+            "id": "option_3",
+            "text": "Multiply the times"
+          }
+        ],
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Show a tank with positive inflow and negative outflow at each hour.",
+      "parameters": {
+        "prompt": "Show a tank with positive inflow and negative outflow at each hour.",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Inlet and outlet",
+        "base_value": 6,
+        "unit": "hours",
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "An inlet fills in 6 h; outlet empties in 12 h. With both open, how long to fill?",
+      "parameters": {
+        "prompt": "An inlet fills in 6 h; outlet empties in 12 h. With both open, how long to fill?",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "An inlet fills in 6 h; outlet empties in 12 h. With both open, how long to fill?",
+        "unit": "hours",
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Represent each rate in tank/hour; subtract outflow and invert positive net rate.",
+      "parameters": {
+        "prompt": "Represent each rate in tank/hour; subtract outflow and invert positive net rate.",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Inlet and outlet",
+        "base_value": 6,
+        "unit": "hours",
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "If outflow equals inflow, no accumulation; test if a fill time exists.",
+      "parameters": {
+        "prompt": "If outflow equals inflow, no accumulation; test if a fill time exists.",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Inlet and outlet",
+        "base_value": 6,
+        "unit": "hours",
+        "model_key": "pipes",
+        "contrast_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 6
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Inlet fills in 8 h, outlet empties in 24 h. Find fill time.",
+      "parameters": {
+        "prompt": "Inlet fills in 8 h, outlet empties in 24 h. Find fill time.",
+        "model_inputs": {
+          "fill_hours": 8,
+          "drain_hours": 24
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Inlet and outlet",
+        "stimulus": "Inlet fills in 8 h, outlet empties in 24 h. Find fill time.",
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What does zero or negative net rate imply for initially empty tank?",
+      "parameters": {
+        "prompt": "What does zero or negative net rate imply for initially empty tank?",
+        "model_inputs": {
+          "fill_hours": 6,
+          "drain_hours": 12,
+          "model_name": "Inlet and outlet",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "pipes"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Inlet and outlet",
+        "model_key": "pipes"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Assume constant rates even as water level changes, and no overflow."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.pipes_cisterns",
+    "objective_hint": "Inlet and outlet",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.13",
+      "named_model": "Inlet and outlet",
+      "proposed_canonical_skill": "aptitude.pipes_cisterns",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Assume constant rates even as water level changes, and no overflow.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "pipes"
+    }
+  },
+  "prerequisites": []
+}

@@ -1,7 +1,7 @@
 """Cross-subject draft curriculum tests: coverage, identity and release boundary."""
 import json
 from collections import Counter
-from app.content.curriculum.kinetic_intake import DRAFT_FILES, INTAKE, load_kinetic_intake
+from app.content.curriculum.kinetic_intake import POST_LOCK_DRAFT_FILES, INTAKE, load_kinetic_intake
 from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
@@ -271,7 +271,7 @@ def test_draft_curriculum_identity_and_release_boundary():
     # plan. Track their identities explicitly without treating them as
     # approved or as a change to the locked target.
     extension_planning_ids = set()
-    for source in DRAFT_FILES[-3:]:
+    for source in POST_LOCK_DRAFT_FILES:
         for row in json.loads(source.read_text(encoding="utf-8")):
             planning_id = row["planning_id"]
             assert planning_id not in expected

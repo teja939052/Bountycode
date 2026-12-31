@@ -1,130 +1,35 @@
-"""
-Promoted Lesson: Git and Testing
-================================
-
-Service-company technical foundation. Follows the full content contract.
-
-Provenance: Pattern-relevant for service-company technical aptitude.
-Not a claim about any private employer question bank.
-"""
-from typing import Dict, List, Any
-
+"""Unpublished Git and testing candidate, no live repo actions by learners."""
+from .nexus_lesson import lesson, explain, choice, order, check, teaching_case
 LESSON_ID = "cs_git_testing_01"
-VERSION = "1.0.0"
-SKILL_ID = "cs.git_testing"
-COMPANY_RELEVANCE = ["tcs", "infosys", "wipro", "cognizant", "capgemini", "accenture"]
-EST_MINUTES = 12
-XP_REWARD = 100
-
-GIT_TESTING_LESSON: Dict[str, Any] = {
-    "lesson_id": LESSON_ID,
-    "version": VERSION,
-    "module_id": "computer_science:git_testing",
-    "title": "Git and Testing",
-    "description": "Master version control basics (commit, branch, merge) and testing fundamentals (unit tests, assertions).",
-    "difficulty": "beginner",
-    "est_minutes": EST_MINUTES,
-    "xp_reward": XP_REWARD,
-    "skills_taught": ["git_commit", "git_branch", "git_merge", "unit_testing", "assertions"],
-    "srs_concept_tag": SKILL_ID,
-    "company_relevance": COMPANY_RELEVANCE,
-    "learning_objectives": [
-        "Explain git commit, branch, and merge.",
-        "Write a basic unit test with assertions.",
-        "Distinguish between testing and debugging.",
-        "Explain why version control matters in teams.",
-    ],
-    "prerequisites": [],
-    "concept_explanation": {
-        "title": "Git and Testing",
-        "text": (
-            "Git tracks changes to code over time. A commit saves a snapshot; a branch creates "
-            "a parallel line of development; merge combines branches. Testing verifies code "
-            "behavior — unit tests check individual functions in isolation using assertions."
-        ),
-        "key_formula": "git commit → git branch → git merge. assert condition, message.",
-    },
-    "worked_example": {
-        "title": "Unit test for add function",
-        "code": "def add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n    print(\"All tests passed\")\ntest_add()",
-        "explanation": "assert checks that add(2,3) equals 5. If not, AssertionError is raised.",
-    },
-    "interactive_practice": [
-        {
-            "id": "gt_practice_1",
-            "type": "mcq",
-            "question": "What does git commit do?",
-            "options": ["Downloads code", "Saves a snapshot", "Deletes a branch", "Merges branches"],
-            "correct_index": 1,
-            "explanation": "git commit saves a snapshot of staged changes to the repository history.",
-        },
-        {
-            "id": "gt_practice_2",
-            "type": "mcq",
-            "question": "What does assert do in a test?",
-            "options": ["Prints output", "Checks a condition", "Starts a server", "Deletes data"],
-            "correct_index": 1,
-            "explanation": "assert verifies a condition is True; raises AssertionError if False.",
-        },
-    ],
-    "misconception_feedback": {
-        "testing_vs_debugging": {
-            "title": "Common mistake: Confusing testing and debugging",
-            "text": "Testing finds bugs (verify behavior). Debugging fixes bugs (find root cause).",
-        },
-    },
-    "assessment": [
-        {
-            "id": "gt_assess_1",
-            "type": "mcq",
-            "question": "What does git merge do?",
-            "options": ["Deletes commits", "Combines branches", "Renames branches", "Pushes to server"],
-            "correct_index": 1,
-            "explanation": "git merge combines changes from one branch into another.",
-        },
-        {
-            "id": "gt_assess_2",
-            "type": "mcq",
-            "question": "Unit tests test what?",
-            "options": ["Whole system", "Individual functions", "User interface", "Database only"],
-            "correct_index": 1,
-            "explanation": "Unit tests verify individual functions or units in isolation.",
-        },
-    ],
-    "transfer_task": {
-        "title": "Real-world: Test a multiply function",
-        "problem": (
-            "Write unit tests for: def multiply(a, b): return a * b. "
-            "Test positive, negative, and zero cases."
-        ),
-        "code": "def multiply(a, b):\n    return a * b\n\ndef test_multiply():\n    assert multiply(3, 4) == 12\n    assert multiply(-2, 5) == -10\n    assert multiply(0, 100) == 0\n    print(\"All multiply tests passed\")\ntest_multiply()",
-    },
-    "deterministic_answer_key": {
-        "gt_practice_1": 1,
-        "gt_practice_2": 1,
-        "gt_assess_1": 1,
-        "gt_assess_2": 1,
-    },
-    "source_provenance": {
-        "source": "pattern-relevant",
-        "source_urls": [
-            "https://git-scm.com/docs",
-            "https://docs.python.org/3/library/unittest.html",
-        ],
-        "note": (
-            "This preparation path targets commonly reported patterns and role expectations. "
-            "It is not a claim about a private employer question bank."
-        ),
-    },
-    "review_state": "human_reviewed",
-    "accessibility_metadata": {
-        "color_blind_safe": True,
-        "screen_reader_friendly": True,
-        "font_scale_support": True,
-    },
-    "spaced_repetition_metadata": {
-        "initial_interval_days": 2,
-        "ease_factor": 2.5,
-        "retention_target": 0.85,
-    },
-}
+VERSION = "2.0.0"
+SKILL_ID = "software_engineering.git_version_control"
+COMPANY_RELEVANCE = []
+EST_MINUTES = 17
+XP_REWARD = 0
+TEST_BEFORE = """def clamp(n):
+    return min(n, 100)
+print(clamp(-5))
+"""
+TEST_AFTER = """def clamp(n):
+    return max(0, min(n, 100))
+assert clamp(-5) == 0
+assert clamp(50) == 50
+assert clamp(101) == 100
+print(clamp(-5))
+"""
+GIT_TESTING_LESSON = lesson("cs_git_testing",LESSON_ID,SKILL_ID,
+    "Git and testing: branch safely, verify a change",EST_MINUTES,
+    ["Distinguish a working tree, staging area, commit and branch; use regression tests before merging."],
+    [explain("feel","Feel · a change is not yet a commit","Editing a file changes the working tree. Staging chooses the content for a commit. A local commit is not automatically pushed."),
+     explain("discover","Discover · branch pointer and tests","Toy repo starts at commit A on main. Create fix-clamp from A, commit B there, then merge B into main after review. If main has not diverged, the merge can fast-forward.",request_preview="main → A\nfix-clamp → A → B\nAfter approved fast-forward: main → B"),
+     choice("predict","Predict · staging and commit","A tracked file is changed and staged, then edited again without staging. Which version goes into a normal git commit?",["The newest working-tree edit","The staged content","Both as separate commits","The remote version"],1,"The index determines ordinary committed content."),
+     order("build","Build · small reviewed repair","Put this local branch workflow in order.",["Review diff and commit staged change","Create a branch from the agreed base","Integrate through team review","Reproduce and run regression tests after fixing"],[1,3,0,2]),
+     explain("case","Contrast · code repair with regression","Compare a failing boundary with a repair that tests three ranges.",teaching_cases=[teaching_case("Before",TEST_BEFORE,"-5","The lower boundary is missing."),teaching_case("After",TEST_AFTER,"0","Both bounds are enforced and tested.")]),
+     choice("break","Break · shared history","A shared branch changed while you worked. Before integrating, what is a safe action?",["Force-push blindly","Delete teammates' changes","Inspect updated history and resolve conflicts under team workflow","Ignore tests"],2,"Preserve shared work and follow review policy."),
+     choice("transfer","Transfer · reason about tests","A fix only tested clamp(50). Which new case catches the reported lower-bound bug?",["clamp(60)==60","clamp(100)==100","clamp(0)==0","clamp(-5)==0"],3,"The negative input exposes the original defect."),
+     explain("return","Return · explain your diff","Describe the failure, smallest fix, tests run, remaining limitations and exact changes for a reviewer. Do not rewrite shared history without approval.")],
+    [check("stage","What selects content for a normal commit?",["The staging area","The remote URL","A branch name alone","A terminal color"],0,"The index stores staged changes."),
+     check("local","Does commit alone send code to a remote?",["Yes","No","Only on main","Only with Python"],1,"Push is a separate action."),
+     check("ff","When can a merge fast-forward?",["Every conflict","Never","Current tip is an ancestor of target tip","Only after deleting files"],2,"The pointer can move without a merge commit."),
+     check("regress","What establishes the original bug is tested?",["A screenshot alone","More frameworks","A branch name","A regression case failing before and passing after"],3,"It directly exercises the failure.")],
+    ["docs/BOUNTYCODE_FINAL_PRD.md","backend/app/content/curriculum/cs_git_testing.py (pinned baseline)"],version=VERSION,module_id="computer_science:git_testing",language="python")

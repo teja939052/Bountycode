@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.prism.schedule.01",
+  "content_version": 1,
+  "skill_id": "reasoning.constraint_satisfaction",
+  "title": "schedule + exception",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can one exception change an otherwise valid schedule?",
+      "parameters": {
+        "prompt": "Can one exception change an otherwise valid schedule?",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "select_and_explain",
+        "question": "Can one exception change an otherwise valid schedule?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Create three slots, filter orders by precedence and excluded slot.",
+      "parameters": {
+        "prompt": "Create three slots, filter orders by precedence and excluded slot.",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "Review",
+          "Demo",
+          "Deploy"
+        ],
+        "seats": [
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "before",
+            "left": "Review",
+            "right": "Deploy"
+          },
+          {
+            "kind": "not_fixed",
+            "entity": "Demo",
+            "seat": 1
+          },
+          {
+            "kind": "fixed",
+            "entity": "Deploy",
+            "seat": 3
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which task occupies slot 2?",
+      "parameters": {
+        "prompt": "Which task occupies slot 2?",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "schedule + exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Check all assignments against all three constraints; trace eliminated boards.",
+      "parameters": {
+        "prompt": "Check all assignments against all three constraints; trace eliminated boards.",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "Review",
+          "Demo",
+          "Deploy"
+        ],
+        "seats": [
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "before",
+            "left": "Review",
+            "right": "Deploy"
+          },
+          {
+            "kind": "not_fixed",
+            "entity": "Demo",
+            "seat": 1
+          },
+          {
+            "kind": "fixed",
+            "entity": "Deploy",
+            "seat": 3
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Remove Demo-not-first; compare two feasible schedules with different slot-2 tasks.",
+      "parameters": {
+        "prompt": "Remove Demo-not-first; compare two feasible schedules with different slot-2 tasks.",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "Review",
+          "Demo",
+          "Deploy"
+        ],
+        "seats": [
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "before",
+            "left": "Review",
+            "right": "Deploy"
+          },
+          {
+            "kind": "not_fixed",
+            "entity": "Demo",
+            "seat": 1
+          },
+          {
+            "kind": "fixed",
+            "entity": "Deploy",
+            "seat": 3
+          }
+        ],
+        "contrast_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        }
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Review must be before Demo, Deploy not first, Demo third. Determine Deploy slot if unique.",
+      "parameters": {
+        "prompt": "Review must be before Demo, Deploy not first, Demo third. Determine Deploy slot if unique.",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Demo"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Deploy",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Demo",
+              "seat": 3
+            }
+          ]
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "schedule + exception",
+        "stimulus": "Review must be before Demo, Deploy not first, Demo third. Determine Deploy slot if unique."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When does a unique queried answer exist even with multiple schedules?",
+      "parameters": {
+        "prompt": "When does a unique queried answer exist even with multiple schedules?",
+        "model_inputs": {
+          "entities": [
+            "Review",
+            "Demo",
+            "Deploy"
+          ],
+          "seats": [
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "before",
+              "left": "Review",
+              "right": "Deploy"
+            },
+            {
+              "kind": "not_fixed",
+              "entity": "Demo",
+              "seat": 1
+            },
+            {
+              "kind": "fixed",
+              "entity": "Deploy",
+              "seat": 3
+            }
+          ],
+          "model_name": "schedule + exception",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "schedule + exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "List feasible schedules, then project only the requested slot."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.constraint_satisfaction",
+    "objective_hint": "schedule + exception",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "schedule + exception",
+      "proposed_canonical_skill": "reasoning.constraint_satisfaction",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "List feasible schedules, then project only the requested slot.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "model_function": "app.content.curriculum.prism_models.valid_arrangements"
+    }
+  },
+  "prerequisites": []
+}

@@ -133,6 +133,14 @@ for _ct_lid, _ct_lesson in CT_LESSONS.items():
     LESSON_REGISTRY[_ct_lesson["slug"]] = _ct_lesson
 
 
+# Coordinator proposal: NEXUS candidates remain preview-only.
+from app.content.curriculum.nexus_role_candidates import NEXUS_ROLE_CANDIDATES
+
+for _nexus_slug, _nexus_lesson in NEXUS_ROLE_CANDIDATES.items():
+    if _nexus_slug in LESSON_REGISTRY:
+        raise ValueError(f"Duplicate NEXUS lesson identity: {_nexus_slug}")
+    LESSON_REGISTRY[_nexus_slug] = _nexus_lesson
+
 # Keep the draft intake separate from published content; lesson_access enforces release.
 for _draft_slug, _draft in load_kinetic_intake().items():
     if _draft_slug in LESSON_REGISTRY:

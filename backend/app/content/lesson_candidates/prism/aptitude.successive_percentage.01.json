@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.successive_percentage.01",
+  "content_version": 2,
+  "skill_id": "aptitude.successive_percentage",
+  "title": "Successive Percentage Changes — The Changing Base",
+  "estimated_minutes": 25,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A ₹100 item goes up 20%, then goes down 20%. Does the price return to ₹100? Commit your intuition before seeing a calculation.",
+      "parameters": {
+        "question": "Would the final price equal the original ₹100?",
+        "options": [
+          {
+            "id": "same",
+            "text": "Exactly the same"
+          },
+          {
+            "id": "lower",
+            "text": "Lower than the original"
+          },
+          {
+            "id": "higher",
+            "text": "Higher than the original"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "What does the second percentage refer to?"
+      ],
+      "misconception_ids": [
+        "aptitude.percentage_base"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Explore a ₹80 base that increases by 25% and then decreases by 10%. At each step, identify the amount that is now 100%.",
+      "parameters": {
+        "problem_type": "successive_percentage",
+        "base_value": 80,
+        "first_change": 25,
+        "second_change": -10
+      },
+      "allowed_actions": [
+        "next_step",
+        "back_step",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The first rate is measured against the starting amount.",
+        "After step one, make the new amount the whole bar before applying the decrease."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Predict the final price in rupees. Start at ₹100, increase by 20%, then decrease the resulting price by 20%. Submit before revealing the trace.",
+      "parameters": {
+        "question": "What is the final price in rupees?",
+        "unit": "INR",
+        "problem_type": "successive_percentage",
+        "base_value": 100,
+        "first_change": 20,
+        "second_change": -20
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "First write the amount after the increase.",
+        "Which amount is the base for the discount?"
+      ],
+      "misconception_ids": [
+        "aptitude.percentage_base"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Build the two-step change: name the base, calculate the absolute change, and then update the amount. Use the current amount as the base of the next step.",
+      "parameters": {
+        "problem_type": "successive_percentage",
+        "base_value": 100,
+        "first_change": 20,
+        "second_change": -20
+      },
+      "allowed_actions": [
+        "next_step",
+        "back_step",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Increase: multiply the current amount by 1 + rate/100.",
+        "Decrease: multiply the current amount by 1 − rate/100.",
+        "To get net percent change, compare the final amount with the starting amount."
+      ],
+      "misconception_ids": [
+        "aptitude.percentage_base"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast two models on ₹300 with +20% then −20%: use ₹300 twice, or use the updated base for the discount. Predict which model matches a real price update, then inspect the absolute changes.",
+      "parameters": {
+        "problem_type": "successive_percentage",
+        "base_value": 300,
+        "first_change": 20,
+        "second_change": -20,
+        "contrast": "original_base_twice_vs_current_base"
+      },
+      "allowed_actions": [
+        "next_step",
+        "back_step",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "The two rates are equal in size, but the amounts to which they apply need not be equal.",
+        "Compute the second discount using each proposed base and compare the models."
+      ],
+      "misconception_ids": [
+        "aptitude.percentage_base"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A stock quantity increases by 25%, then decreases by 10%. The final quantity is 225 units. Find the original quantity; explain why subtracting the net rate from the final amount is not reliable.",
+      "parameters": {
+        "problem_type": "reverse_successive_percentage",
+        "question": "How many units were in stock originally?",
+        "final_value": 225,
+        "first_change": 25,
+        "second_change": -10,
+        "unit": "units"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Work backward using the inverse of each multiplier, starting with the last change.",
+        "A multiplier is reversible only if it is nonzero."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Recall the denominator rule without calculating. For a second percentage change, which amount represents the whole? Explain how this differs from a percentage-point change.",
+      "parameters": {
+        "question": "Which base should a second percentage change use?",
+        "options": [
+          {
+            "id": "initial",
+            "text": "Always the initial amount"
+          },
+          {
+            "id": "current",
+            "text": "The amount immediately before that change"
+          },
+          {
+            "id": "rate",
+            "text": "The percentage rate itself"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Review only if needed: a percentage is a fraction of its specified base. A move from 20% to 25% is 5 percentage points, not a 5% relative increase."
+      ],
+      "misconception_ids": [
+        "aptitude.percentage_base"
+      ],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [
+    "aptitude.percentage_base"
+  ],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.successive_percentage",
+    "objective_hint": "Track the base at every signed percentage change, calculate the net change, and reverse nonzero multipliers.",
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "independent_assessment_eligible": false,
+    "authored_prerequisite_lesson_ids": [
+      "aptitude.percentage.fundamentals.01"
+    ],
+    "golden_candidate": {
+      "review_status": "CANDIDATE_UNPUBLISHED",
+      "mode": "formative_only",
+      "objective_id": "aptitude.successive_percentage.obj.apply",
+      "placement_relevance": "Pattern-relevant quantitative aptitude: prices, discounts, quantities and percent change. No employer-specific provenance claim.",
+      "reference": "docs/BOUNTYCODE_FINAL_PRD.md#j5-golden-teaching-recipes--exact-interactions-by-domain",
+      "presentation": "Reuse the shared percentage bar and text-state view; show each previous amount as the current 100% base, the signed rate, absolute delta and new amount. No answer before prediction commit.",
+      "recap": [
+        "A percentage is a fraction of a specified base.",
+        "For each change, multiply the current amount by (1 + signed_rate/100).",
+        "Net relative change compares final with initial; percentage points compare two percentage values.",
+        "Reverse only nonzero multipliers; a 100% decrease loses information."
+      ],
+      "diagnostic_candidate": {
+        "existing_misconception_id": "aptitude.percentage_base",
+        "status": "BLOCKED_PENDING_REVIEWED_PROBE_BINDING",
+        "hypotheses": [
+          "wrong_current_base",
+          "arithmetic_or_sign_error",
+          "unknown"
+        ],
+        "base_selection_probe": {
+          "scenario": {
+            "base_value": 240,
+            "first_change": 25,
+            "second_change": -10
+          },
+          "instruction": "Select the amount that is the base of the second change without calculating the discount."
+        },
+        "arithmetic_probe": {
+          "instruction": "Given an explicitly labeled base of 350 units, calculate a 10% decrease. Distinguish magnitude from direction."
+        },
+        "decision_policy": "A wrong result alone is not diagnosis. Compare base-selection and calculation observations; if ambiguous remain unknown."
+      },
+      "repair_candidate": {
+        "status": "BLOCKED_PENDING_OWNER_BINDING",
+        "scenario": {
+          "problem_type": "successive_percentage",
+          "base_value": 160,
+          "first_change": 25,
+          "second_change": -20
+        },
+        "instruction": "If supported base confusion, contrast original and updated bases, narrate signed deltas, and step through the true model. If arithmetic/sign remains uncertain, practice an explicitly specified base. This is assisted learning, not closure."
+      },
+      "independent_assessment": {
+        "status": "BLOCKED",
+        "reason": "No verified released fresh family or server binding for this package. Do not issue an encounter or award mastery from authored activities."
+      },
+      "fresh_retest": {
+        "status": "BLOCKED",
+        "reason": "Requires a separately reviewed eligible family, server-side exposure exclusion and authorized repair/retest transition. Never reuse the formative scenario."
+      },
+      "revision": {
+        "status": "BLOCKED_PENDING_SRS_BINDING",
+        "reference_mode": "assisted",
+        "retrieval": "Recall the base rule; schedule real independent retention only through canonical review owner."
+      },
+      "resume": {
+        "status": "BLOCKED_PENDING_SHARED_RUNTIME",
+        "required_state": [
+          "content_version",
+          "activity_id",
+          "scenario inputs",
+          "trace cursor",
+          "formative attempt state"
+        ],
+        "instruction": "Reconstruct the exact scene from authored inputs and a server-owned cursor; do not store independent grade on the client."
+      },
+      "accessibility": {
+        "keyboard": "Reach numeric inputs, choice controls and step/back/reset via keyboard.",
+        "text_state": "Expose original/current base, rate, delta and result as labeled text; bars must not encode meaning by color only.",
+        "reduced_motion": "Render direct state changes when reduced motion is requested."
+      },
+      "integration_status": "BLOCKED_SHARED_RENDERER_AND_RUNTIME",
+      "existing_model": "app.services.percentage_engine; registered PercentageLaboratoryEngine (percentage_v1) cannot be assigned as simulation_engine_id until schema and UI/route owners reconcile it."
+    }
+  },
+  "prerequisites": [
+    "aptitude.percentage_fundamentals"
+  ]
+}

@@ -1,0 +1,683 @@
+[
+  {
+    "slug": "kinetic.forge.v15.repeated-invocation",
+    "lesson_id": "kinetic.forge.v15.repeated-invocation",
+    "planning_id": "proposed.forge.v15.repeated-invocation",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.scope_state",
+    "srs_concept_tag": "computational_thinking.scope_state",
+    "title": "Independent calls, independent results",
+    "domain": "ct",
+    "description": "Explain why each helper invocation needs its own accumulator.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain why each helper invocation needs its own accumulator."
+    ],
+    "concept_explanation": {
+      "title": "Independent calls, independent results",
+      "text": "Feel: a report processor handles two separate batches. A prior result must not leak into the next call. Define a function contract: accept a list of nonnegative counts, return its sum, with empty sum zero. Discover: initialize total inside the function for every invocation. Break: a shared global accumulator remembers prior calls even when the new input is empty. Predict reset points before evaluating records."
+    },
+    "worked_example": {
+      "title": "Discover and trace",
+      "problem": "Batch A [2,3], batch B [4], batch C []. Trace starting and ending total in each call.",
+      "explanation": "With a local accumulator: A starts 0 and returns 5; B starts 0 and returns 4; C starts 0 and returns 0. A persistent accumulator would start B at 5 and C at 9. The output must not depend on call history."
+    },
+    "interactive_practice": [
+      {
+        "question": "A helper has accumulated 5 in a global total. It is called with [4] without a reset. What does the faulty helper return?",
+        "options": [
+          "4",
+          "5",
+          "9",
+          "0"
+        ],
+        "correct_index": 2,
+        "explanation": "The old 5 remains and 4 is added.",
+        "hints": [
+          "Track the starting total of the second call.",
+          "The code has not reset the global value."
+        ],
+        "id": "kinetic.forge.v15.repeated-invocation.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "Which fix satisfies an independent sum contract on repeated calls?",
+        "options": [
+          "Reset only for negative values",
+          "Keep one global counter",
+          "Reuse the previous output",
+          "Create a local total initialized to zero in each call"
+        ],
+        "correct_index": 3,
+        "explanation": "Local initialization ensures the second call and an empty batch start from the same state.",
+        "hints": [
+          "Identify which scope outlives a call.",
+          "Consider an empty input after a nonempty input."
+        ],
+        "id": "kinetic.forge.v15.repeated-invocation.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Build a local-state helper for counts of qualifying readings. Test two calls with different data and a third with no data. Explain how swapping call order must not change each result. Recap: input plus local initialization defines independent calls."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    }
+  },
+  {
+    "slug": "kinetic.forge.v15.failure-isolation",
+    "lesson_id": "kinetic.forge.v15.failure-isolation",
+    "planning_id": "proposed.forge.v15.failure-isolation",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.test_case_construction",
+    "srs_concept_tag": "computational_thinking.test_case_construction",
+    "title": "Find the first failing boundary",
+    "domain": "ct",
+    "description": "Isolate a failing sample with observable expected and actual results.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Isolate a failing sample with observable expected and actual results."
+    ],
+    "concept_explanation": {
+      "title": "Find the first failing boundary",
+      "text": "Feel: a stock validator passes the sample but rejects a legal endpoint. Discover: write the contract 0 ≤ count ≤ 5; valid includes both endpoints. Separate the expected result from actual behavior. Break: strict comparisons reject zero and five. Change only the failing predicate and rerun the original case plus boundaries. Wrong output is not proof of a particular misconception."
+    },
+    "worked_example": {
+      "title": "Discover and trace",
+      "problem": "Observed rule 0 < count < 5. Probe counts -1,0,2,5,6; compare with contract.",
+      "explanation": "Expected flags false,true,true,true,false; faulty flags false,false,true,false,false. Zero and five distinguish strict and inclusive comparisons. Negative and six distinguish a missing guard."
+    },
+    "interactive_practice": [
+      {
+        "question": "Which single input distinguishes the observed strict rule from the inclusive contract?",
+        "options": [
+          "2",
+          "-1",
+          "6",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "Five is legal at the upper endpoint but fails the strict condition.",
+        "hints": [
+          "Use an endpoint rather than the center.",
+          "Both rules reject out-of-range values."
+        ],
+        "id": "kinetic.forge.v15.failure-isolation.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "After changing <= and >= boundaries, what is a good regression set?",
+        "options": [
+          "Only 5",
+          "Only previous successful sample",
+          "-1,0,2,5,6",
+          "No tests"
+        ],
+        "correct_index": 2,
+        "explanation": "It covers just outside, endpoints and an interior case.",
+        "hints": [
+          "Preserve an original pass.",
+          "Test near both boundaries."
+        ],
+        "id": "kinetic.forge.v15.failure-isolation.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "For an allowed score interval 10..20, write a five-case regression table and identify the first observed mismatch for a bad OR-based predicate. Recap: expected, actual, isolating change, rerun."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    }
+  },
+  {
+    "slug": "kinetic.forge.v15.sequential-effects",
+    "lesson_id": "kinetic.forge.v15.sequential-effects",
+    "planning_id": "proposed.forge.v15.sequential-effects",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Rewrite side effects into explicit state transitions",
+    "domain": "pseudocode",
+    "description": "Trace changes in a specified order without relying on language-specific increment order.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace changes in a specified order without relying on language-specific increment order."
+    ],
+    "concept_explanation": {
+      "title": "Rewrite side effects into explicit state transitions",
+      "text": "Feel: a counter is used before it is incremented. Discover: make each read and write explicit rather than using ambiguous expressions. In this pseudocode all assignments execute in order; READ_VALUE retrieves the current value, and later assignments update the name. Break: swapping read and update changes the output even when final counter is the same."
+    },
+    "worked_example": {
+      "title": "Discover and trace",
+      "problem": "x ← 4; old ← x; x ← x + 1; result ← old + x; PRINT result,x.",
+      "explanation": "After reading old=4, x becomes 5; result=9. If old is read after increment, result would be 10. In C/C++ avoid expressions that have unsequenced conflicting accesses; this model does not prescribe their evaluation order."
+    },
+    "interactive_practice": [
+      {
+        "question": "For the explicit sequence given, which state is printed?",
+        "options": [
+          "10,5",
+          "9,5",
+          "8,4",
+          "9,4"
+        ],
+        "correct_index": 1,
+        "explanation": "old=4 and x=5 are distinct values when result is evaluated.",
+        "hints": [
+          "Write one variable row after each statement.",
+          "Resolve both reads before adding."
+        ],
+        "id": "kinetic.forge.v15.sequential-effects.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "Which change preserves specified execution order?",
+        "options": [
+          "Combine all mutations into one ambiguous expression",
+          "Evaluate result before old exists",
+          "Keep read and increment in distinct sequential statements",
+          "Assume every language increments first"
+        ],
+        "correct_index": 2,
+        "explanation": "Separating the statements keeps the read/update order explicit.",
+        "hints": [
+          "Avoid relying on unspecified evaluation order.",
+          "Describe when each value is read."
+        ],
+        "id": "kinetic.forge.v15.sequential-effects.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Trace a ticket counter initialized to 10: save its current ID, increment twice, then print saved and current. Contrast reading after the first increment. Recap: name each intermediate state."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    }
+  },
+  {
+    "slug": "kinetic.forge.v15.line-command",
+    "lesson_id": "kinetic.forge.v15.line-command",
+    "planning_id": "proposed.forge.v15.line-command",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Separate token and line command contracts",
+    "domain": "pseudocode",
+    "description": "Model a count and full-line labels before implementing language-specific reads.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Model a count and full-line labels before implementing language-specific reads."
+    ],
+    "concept_explanation": {
+      "title": "Separate token and line command contracts",
+      "text": "Feel: a menu reads a count, then labels that may contain spaces or be empty. Discover: input line 1 contains only an integer count; next N whole lines are labels. Define a line as the characters before its newline; a blank line is an empty label, not EOF. Break: reading one whitespace-delimited token loses part of a multiword label; ignoring an empty line shifts record count."
+    },
+    "worked_example": {
+      "title": "Discover and trace",
+      "problem": "Input lines: 2 | North Hall | [empty line]. Pseudocode: READ count-line; repeat count times READ full-line and PRINT bracketed label.",
+      "explanation": "Count=2; first record is North Hall, second record empty. Outputs [North Hall] and []. Missing second line is EOF and must be rejected under this contract."
+    },
+    "interactive_practice": [
+      {
+        "question": "How many records are present when a count of 2 is followed by one full label and one blank line?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "The blank line is a real record under the stated contract.",
+        "hints": [
+          "Distinguish empty string and absent line.",
+          "Count the lines, not nonempty tokens."
+        ],
+        "id": "kinetic.forge.v15.line-command.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "If the second line is missing at EOF, which result respects the contract?",
+        "options": [
+          "Invent an empty record",
+          "Repeat the previous label",
+          "Skip validation",
+          "Report incomplete input"
+        ],
+        "correct_index": 3,
+        "explanation": "EOF is not a blank record and the declared count is not satisfied.",
+        "hints": [
+          "Compare expected count to available lines.",
+          "Do not substitute invented input."
+        ],
+        "id": "kinetic.forge.v15.line-command.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Write pseudocode for an integer command count and exactly that many line labels. Track current index, record count and output; compare a zero-count case and missing last record. Recap: parsing type, line boundaries, validation."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    }
+  },
+  {
+    "slug": "kinetic.forge.v15.bounded-buffer",
+    "lesson_id": "kinetic.forge.v15.bounded-buffer",
+    "planning_id": "proposed.forge.v15.bounded-buffer",
+    "version": "1.0.0",
+    "skill_id": "c.strings_c",
+    "srs_concept_tag": "c.strings_c",
+    "title": "Bounded C text copy",
+    "domain": "c",
+    "description": "Check capacity including NUL before copying a terminated string.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Check capacity including NUL before copying a terminated string."
+    ],
+    "concept_explanation": {
+      "title": "Bounded C text copy",
+      "text": "Feel: a four-letter label must fit in a five-byte C buffer. Discover: strlen excludes NUL; sizeof a local char array gives capacity bytes. Validate n < capacity before copying n+1 bytes, including NUL. The source must already be a valid terminated string. Break: a five-letter source does not fit. Reject first; do not run an overflowing write."
+    },
+    "worked_example": {
+      "title": "Predict, build and break",
+      "problem": "Predict whether the source plus terminator fits. Run both complete snippets using the C17 compiler.",
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char dst[5];\n    const char *src = \"code\";\n    size_t n = strlen(src);\n    if (n >= sizeof dst) puts(\"too long\");\n    else { memcpy(dst, src, n + 1); puts(dst); }\n}\n",
+      "expected_stdout": "code\n",
+      "compile_standard": "c17",
+      "explanation": "Compare the two authored teaching variants; run the actual code separately to verify the mechanism.",
+      "teaching_cases": [
+        {
+          "label": "Valid bounded copy",
+          "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char dst[5];\n    const char *src = \"code\";\n    size_t n = strlen(src);\n    if (n >= sizeof dst) puts(\"too long\");\n    else { memcpy(dst, src, n + 1); puts(dst); }\n}\n",
+          "illustrative_output": "code\n",
+          "reasoning": "Four bytes plus the NUL fit exactly in five."
+        },
+        {
+          "label": "Reject without copying",
+          "code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    char dst[5];\n    const char *src = \"codes\";\n    size_t n = strlen(src);\n    if (n >= sizeof dst) puts(\"too long\");\n    else { memcpy(dst, src, n + 1); puts(dst); }\n}\n",
+          "illustrative_output": "too long\n",
+          "reasoning": "Five source bytes plus NUL would require six slots. Reject before writing."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "question": "For capacity 5, what is the longest supported single-byte text length?",
+        "options": [
+          "5",
+          "4",
+          "6",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "One byte is reserved for NUL.",
+        "hints": [
+          "Count terminator separately.",
+          "Capacity is total bytes."
+        ],
+        "id": "kinetic.forge.v15.bounded-buffer.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "Which check is sufficient for a terminated source before copying n+1 bytes?",
+        "options": [
+          "n <= capacity",
+          "n < capacity",
+          "n > capacity",
+          "Always copy capacity+1"
+        ],
+        "correct_index": 1,
+        "explanation": "n < capacity leaves one slot for the terminating byte.",
+        "hints": [
+          "Consider n equal to capacity.",
+          "Check before memory writes."
+        ],
+        "id": "kinetic.forge.v15.bounded-buffer.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Write a bounded function taking destination, capacity, and valid terminated source. Test empty text, exact fit, one over capacity and capacity zero. Return a failure flag for insufficient room; do not modify destination on failure. Recap: length excludes NUL; capacity includes it."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    },
+    "language": "c"
+  },
+  {
+    "slug": "kinetic.forge.v15.wide-classification",
+    "lesson_id": "kinetic.forge.v15.wide-classification",
+    "planning_id": "proposed.forge.v15.wide-classification",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Wide C++ arithmetic before threshold",
+    "domain": "cpp",
+    "description": "Widen an operand before multiplication and check the exact boundary.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Widen an operand before multiplication and check the exact boundary."
+    ],
+    "concept_explanation": {
+      "title": "Wide C++ arithmetic before threshold",
+      "text": "Feel: classify a quantity×price total around 2,500,000,000. Discover: the product of two int32_t values may exceed their representable range. Convert an operand to int64_t before multiplying; assigning a narrow product to a wide variable afterwards cannot undo signed overflow. Break: identify the unsafe narrow expression without executing undefined behavior."
+    },
+    "worked_example": {
+      "title": "Predict, build and break",
+      "problem": "Predict both exact totals and categories. Compile and run only the defined, widened variants.",
+      "code": "#include <iostream>\n#include <cstdint>\nint main() {\n    std::int32_t quantity=50000, price=50000;\n    std::int64_t total=std::int64_t(quantity)*price;\n    std::cout << total << '\\n' << (total>=2500000000LL ? \"large\" : \"small\") << '\\n';\n}\n",
+      "expected_stdout": "2500000000\nlarge\n",
+      "compile_standard": "c++17",
+      "explanation": "Compare the two authored teaching variants; run the actual code separately to verify the mechanism.",
+      "teaching_cases": [
+        {
+          "label": "Wide multiplication before classification",
+          "code": "#include <iostream>\n#include <cstdint>\nint main() {\n    std::int32_t quantity=50000, price=50000;\n    std::int64_t total=std::int64_t(quantity)*price;\n    std::cout << total << '\\n' << (total>=2500000000LL ? \"large\" : \"small\") << '\\n';\n}\n",
+          "illustrative_output": "2500000000\nlarge\n",
+          "reasoning": "One operand is widened before multiplication; total is representable."
+        },
+        {
+          "label": "Below threshold",
+          "code": "#include <iostream>\n#include <cstdint>\nint main() {\n    std::int32_t quantity=49999, price=50000;\n    std::int64_t total=std::int64_t(quantity)*price;\n    std::cout << total << '\\n' << (total>=2500000000LL ? \"large\" : \"small\") << '\\n';\n}\n",
+          "illustrative_output": "2499950000\nsmall\n",
+          "reasoning": "The exact signed 64-bit product stays below the inclusive threshold."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "question": "Which expression widens before multiplication?",
+        "options": [
+          "int64_t(q*p)",
+          "int64_t(q)*p",
+          "int64_t(q*p+0)",
+          "q*p"
+        ],
+        "correct_index": 1,
+        "explanation": "The left operand is widened before the operator is evaluated.",
+        "hints": [
+          "Watch the order of conversion.",
+          "Casting a completed product is too late."
+        ],
+        "id": "kinetic.forge.v15.wide-classification.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "When the stated inclusive threshold equals the wide result, what classification is required?",
+        "options": [
+          "small",
+          "large",
+          "undefined",
+          "none"
+        ],
+        "correct_index": 1,
+        "explanation": "The comparison uses >=.",
+        "hints": [
+          "Read the boundary operator.",
+          "Equality qualifies."
+        ],
+        "id": "kinetic.forge.v15.wide-classification.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Classify bounded nonnegative 32-bit operands against a signed 64-bit threshold. Test zero, threshold equality and the largest permitted operands. Explain why the safe multiplication does not run the narrow-overflow contrast."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    },
+    "language": "cpp"
+  },
+  {
+    "slug": "kinetic.forge.v15.nested-records",
+    "lesson_id": "kinetic.forge.v15.nested-records",
+    "planning_id": "proposed.forge.v15.nested-records",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "title": "Independent nested record rows",
+    "domain": "python",
+    "description": "Create separate mutable rows and distinguish alias mutation from rebinding.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create separate mutable rows and distinguish alias mutation from rebinding."
+    ],
+    "concept_explanation": {
+      "title": "Independent nested record rows",
+      "text": "Feel: two independent inventory shelves must not change together. Discover: list repetition copies references to the same nested list; a comprehension with a list expression creates a new list each iteration. Break: mutate one cell of repeated rows, observe both change. A shallow outer copy still preserves shared inner references."
+    },
+    "worked_example": {
+      "title": "Predict, build and break",
+      "problem": "Predict which row changes, then execute both snippets in Python.",
+      "code": "rows = [[0, 0] for _ in range(2)]\nrows[0][0] = 9\nprint(rows)\n",
+      "expected_stdout": "[[9, 0], [0, 0]]\n",
+      "compile_standard": "python3",
+      "explanation": "Compare the two authored teaching variants; run the actual code separately to verify the mechanism.",
+      "teaching_cases": [
+        {
+          "label": "Independent inner rows",
+          "code": "rows = [[0, 0] for _ in range(2)]\nrows[0][0] = 9\nprint(rows)\n",
+          "illustrative_output": "[[9, 0], [0, 0]]\n",
+          "reasoning": "The comprehension constructs a fresh inner list each iteration."
+        },
+        {
+          "label": "Broken shared inner row",
+          "code": "rows = [[0, 0]] * 2\nrows[0][0] = 9\nprint(rows)\n",
+          "illustrative_output": "[[9, 0], [9, 0]]\n",
+          "reasoning": "Repetition shares one inner list, so mutation is visible through both outer slots."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "question": "Why do both rows change in the repeated-list example?",
+        "options": [
+          "Integers are mutable",
+          "The rows alias one inner list",
+          "print duplicates data",
+          "The outer list has one element"
+        ],
+        "correct_index": 1,
+        "explanation": "Both outer slots refer to the same mutable inner object.",
+        "hints": [
+          "Trace object identity, not merely equal contents.",
+          "List repetition reuses references."
+        ],
+        "id": "kinetic.forge.v15.nested-records.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "Which initialization gives independent rows?",
+        "options": [
+          "[[0,0]]*2",
+          "rows.copy() on shared rows",
+          "[[0,0] for _ in range(2)]",
+          "Alias the first row twice"
+        ],
+        "correct_index": 2,
+        "explanation": "The inner literal is evaluated separately for each iteration.",
+        "hints": [
+          "Look for repeated construction.",
+          "An outer copy alone is shallow."
+        ],
+        "id": "kinetic.forge.v15.nested-records.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Create three separate rows of two counts, modify the middle row only, assert the other two are unchanged; also test zero rows. Explain alias versus equal value."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    },
+    "language": "python"
+  },
+  {
+    "slug": "kinetic.forge.v15.mixed-record",
+    "lesson_id": "kinetic.forge.v15.mixed-record",
+    "planning_id": "proposed.forge.v15.mixed-record",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Parse mixed Java record fields",
+    "domain": "java",
+    "description": "Preserve a textual ID, bounded integer amount and the full remaining description.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "review_state": "unverified",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preserve a textual ID, bounded integer amount and the full remaining description."
+    ],
+    "concept_explanation": {
+      "title": "Parse mixed Java record fields",
+      "text": "Feel: an invoice ID 007 is not the number 7. Discover: the record format is ID token, integer amount, one separator space, then description to end of line. The description can be empty and can contain spaces. Read ID as text, parse the amount, consume the same-line remainder, remove exactly one separator. Break: the separate-line Scanner fix discards useful text in this format. Under this sample contract identifiers and amounts are valid."
+    },
+    "worked_example": {
+      "title": "Predict, build and break",
+      "problem": "Use exact stdin 007 12 North Hall then newline; predict how the record fields appear.",
+      "code": "import java.util.Scanner;\npublic class Main {\n public static void main(String[] args) {\n  try (Scanner sc = new Scanner(System.in)) {\n   String id = sc.next();\n   int amount = sc.nextInt();\n   String remainder = sc.nextLine();\n   String desc = remainder.startsWith(\" \") ? remainder.substring(1) : remainder;\n   System.out.println(id + \"|\" + amount + \"|[\" + desc + \"]\");\n  }\n }\n}\n",
+      "expected_stdout": "007|12|[North Hall]\n",
+      "compile_standard": "java17",
+      "explanation": "Compare the two authored teaching variants; run the actual code separately to verify the mechanism.",
+      "teaching_cases": [
+        {
+          "label": "Preserve text ID and description",
+          "code": "import java.util.Scanner;\npublic class Main {\n public static void main(String[] args) {\n  try (Scanner sc = new Scanner(System.in)) {\n   String id = sc.next();\n   int amount = sc.nextInt();\n   String remainder = sc.nextLine();\n   String desc = remainder.startsWith(\" \") ? remainder.substring(1) : remainder;\n   System.out.println(id + \"|\" + amount + \"|[\" + desc + \"]\");\n  }\n }\n}\n",
+          "illustrative_output": "007|12|[North Hall]\n",
+          "reasoning": "ID is read as text. nextLine reads remainder on the same line; remove exactly one separator space."
+        },
+        {
+          "label": "Broken discard of current-line description",
+          "code": "import java.util.Scanner;\npublic class Main {\n public static void main(String[] args) {\n  try (Scanner sc = new Scanner(System.in)) {\n   String id = sc.next();\n   int amount = sc.nextInt();\n   sc.nextLine();\n   String remainder = sc.hasNextLine() ? sc.nextLine() : \"\";\n   String desc = remainder.startsWith(\" \") ? remainder.substring(1) : remainder;\n   System.out.println(id + \"|\" + amount + \"|[\" + desc + \"]\");\n  }\n }\n}\n",
+          "illustrative_output": "007|12|[]\n",
+          "reasoning": "Discarding the remainder loses the description. The following line is absent."
+        }
+      ],
+      "stdin": "007 12 North Hall\n"
+    },
+    "interactive_practice": [
+      {
+        "question": "What is lost if the ID 007 is read as an int?",
+        "options": [
+          "Nothing",
+          "Leading zeros",
+          "Amount",
+          "Line separator"
+        ],
+        "correct_index": 1,
+        "explanation": "Integer conversion loses the textual identifier formatting.",
+        "hints": [
+          "Distinguish ID from a quantity.",
+          "Preserve its exact token text."
+        ],
+        "id": "kinetic.forge.v15.mixed-record.practice"
+      }
+    ],
+    "assessment": [
+      {
+        "question": "After nextInt, which operation preserves a description on the same line?",
+        "options": [
+          "Discard the rest and read another line",
+          "nextLine and handle the structural separator",
+          "nextInt",
+          "Close the scanner"
+        ],
+        "correct_index": 1,
+        "explanation": "The remaining current line contains the description.",
+        "hints": [
+          "The description is not on the following line.",
+          "Use the remainder rather than discarding it."
+        ],
+        "id": "kinetic.forge.v15.mixed-record.check"
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer and recap",
+      "problem": "Build a parser for N records after a count-only line; for each record preserve textual ID and description, accept empty descriptions, sum bounded amounts into long, and reject incomplete records. Try two records including an empty description. Recap: token/line boundaries depend on the record contract."
+    },
+    "source_provenance": {
+      "source": "Original public formative teaching candidate; BountyCode PRD v1.5 Appendix J1",
+      "base_commit": "42949716036075058cdd0f8dd462b92b86c61ba2",
+      "note": "Proposed planning identity; requires coordinator registration and human review; not canonical question bank material."
+    },
+    "language": "java"
+  }
+]

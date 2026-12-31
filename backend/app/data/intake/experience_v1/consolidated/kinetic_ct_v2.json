@@ -3,7 +3,7 @@
     "lesson_id": "kinetic.ct.specify.01.v2",
     "slug": "kinetic.ct.specify.01.v2",
     "planning_id": "plan.ct.001",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "computational_thinking.problem_decomposition",
     "srs_concept_tag": "computational_thinking.problem_decomposition",
     "title": "Problem definition",
@@ -22,12 +22,12 @@
     ],
     "concept_explanation": {
       "title": "Problem definition",
-      "text": "A problem definition states the result to produce before choosing a method. Identify the goal, what is given, and what counts as a correct answer. Do not confuse a suggested implementation with a requirement."
+      "text": "A problem definition states the result to produce before choosing a method. Identify the goal, what is given, and what counts as a correct answer. Do not confuse a suggested implementation with a requirement. Feel: a teacher asks “how many passed?”; the required result is one count, not the list. Discover: identify input list, inclusive cutoff and output integer; the list may be empty, so zero is valid. Break: sorting changes order but still does not answer the count question. Predict an empty list and a list containing the cutoff before checking. A contract does not itself prescribe implementation."
     },
     "worked_example": {
       "title": "Reason through a concrete case",
       "problem": "Given a list of marks, report how many students scored at least 40.",
-      "explanation": "The goal is a count, not a sorted list or the passing marks themselves."
+      "explanation": "Mark each given score as qualifying or not. For [20,40,55], the flags are no, yes, yes; the count is 2. Changing the cutoff changes the decision, not the output type. This is a deterministic teaching model, not measured learner evidence."
     },
     "interactive_practice": [
       {
@@ -67,10 +67,11 @@
     ],
     "transfer_task": {
       "title": "Apply the reasoning to a new situation",
-      "problem": "Rewrite a vague request to find good products into an explicit measurable requirement."
+      "problem": "Rewrite “find good products” as a contract: list of integer ratings 0–5, qualify ratings ≥4, return the count, including 0 for an empty list; no input modification. Check [], [3,4,5], [4,4]. Explain which boundary catches exclusive comparison and which catches accidental deduplication."
     },
     "source_provenance": {
-      "source": "original authored computational thinking curriculum"
+      "source": "original authored computational thinking curriculum",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },

@@ -920,12 +920,11 @@ class LearningSessionRepository(RepositoryBase):
     async def get_by_user_and_lesson(
         self, user_id: UUID, lesson_id: str
     ) -> Optional[LearningSession]:
-        """Get active (not completed) session for user+lesson."""
+        """Get the unique durable session for user+lesson, including completed."""
         result = await self.session.execute(
             select(LearningSession).where(
                 LearningSession.user_id == user_id,
                 LearningSession.lesson_id == lesson_id,
-                LearningSession.completed == False,
             )
         )
         return result.scalar_one_or_none()

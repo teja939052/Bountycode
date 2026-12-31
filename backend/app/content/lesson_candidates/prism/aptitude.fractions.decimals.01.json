@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.fractions.decimals.01",
+  "content_version": 3,
+  "skill_id": "aptitude.fractions_decimals",
+  "title": "Fraction addition and subtraction",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can the sum of two fractions less than one exceed one?",
+      "parameters": {
+        "prompt": "Can the sum of two fractions less than one exceed one?",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Can the sum of two fractions less than one exceed one?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Yes"
+          },
+          {
+            "id": "option_2",
+            "text": "No"
+          },
+          {
+            "id": "option_3",
+            "text": "It depends on the fractions"
+          }
+        ],
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Shade two bars with thirds and eighths; subdivide both into equal twenty-fourths.",
+      "parameters": {
+        "prompt": "Shade two bars with thirds and eighths; subdivide both into equal twenty-fourths.",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Fraction addition and subtraction",
+        "base_value": 1,
+        "unit": "fraction",
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Add 2/3 and 5/8 without rounding.",
+      "parameters": {
+        "prompt": "Add 2/3 and 5/8 without rounding.",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Add 2/3 and 5/8 without rounding.",
+        "unit": "fraction",
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Convert to equal denominator, count shaded parts, then simplify.",
+      "parameters": {
+        "prompt": "Convert to equal denominator, count shaded parts, then simplify.",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Fraction addition and subtraction",
+        "base_value": 1,
+        "unit": "fraction",
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare adding denominators with counting equal-sized parts; check the result against a bound.",
+      "parameters": {
+        "prompt": "Compare adding denominators with counting equal-sized parts; check the result against a bound.",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Fraction addition and subtraction",
+        "base_value": 1,
+        "unit": "fraction",
+        "model_key": "fractions",
+        "contrast_inputs": {
+          "fractions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "A recipe needs 3/4 cup and then 2/5 cup. Find total cups.",
+      "parameters": {
+        "prompt": "A recipe needs 3/4 cup and then 2/5 cup. Find total cups.",
+        "model_inputs": {
+          "fractions": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Fraction addition and subtraction",
+        "stimulus": "A recipe needs 3/4 cup and then 2/5 cup. Find total cups.",
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why must denominators match before adding?",
+      "parameters": {
+        "prompt": "Why must denominators match before adding?",
+        "model_inputs": {
+          "fractions": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "model_name": "Fraction addition and subtraction",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "fractions"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Fraction addition and subtraction",
+        "model_key": "fractions"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use a common multiple of 3 and 8; denominator names the size of a part."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.fractions_decimals",
+    "objective_hint": "Fraction addition and subtraction",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.1",
+      "named_model": "Fraction addition and subtraction",
+      "proposed_canonical_skill": "aptitude.fractions_decimals",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use a common multiple of 3 and 8; denominator names the size of a part.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "fractions"
+    }
+  },
+  "prerequisites": []
+}

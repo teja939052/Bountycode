@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.speed_distance.01",
+  "content_version": 3,
+  "skill_id": "aptitude.relative_speed",
+  "title": "Average speed equal distance",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Is the average of two speeds always the trip average?",
+      "parameters": {
+        "prompt": "Is the average of two speeds always the trip average?",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Is the average of two speeds always the trip average?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Always"
+          },
+          {
+            "id": "option_2",
+            "text": "Only under appropriate weighting"
+          },
+          {
+            "id": "option_3",
+            "text": "Never"
+          }
+        ],
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Draw equal route segments with different time bars; add total distance and time.",
+      "parameters": {
+        "prompt": "Draw equal route segments with different time bars; add total distance and time.",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Average speed equal distance",
+        "base_value": 1,
+        "unit": "km/h",
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Travel 60 km at 30 km/h and 60 km at 60 km/h. Find average speed.",
+      "parameters": {
+        "prompt": "Travel 60 km at 30 km/h and 60 km at 60 km/h. Find average speed.",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Travel 60 km at 30 km/h and 60 km at 60 km/h. Find average speed.",
+        "unit": "km/h",
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compute individual times, then total distance divided by total time.",
+      "parameters": {
+        "prompt": "Compute individual times, then total distance divided by total time.",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Average speed equal distance",
+        "base_value": 1,
+        "unit": "km/h",
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast equal-distance with equal-time arithmetic mean; include stops in time if stated.",
+      "parameters": {
+        "prompt": "Contrast equal-distance with equal-time arithmetic mean; include stops in time if stated.",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Average speed equal distance",
+        "base_value": 1,
+        "unit": "km/h",
+        "model_key": "speed",
+        "contrast_inputs": {
+          "distances": [
+            30,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Travel 40 km at 20 km/h and 40 km at 40 km/h. Find average.",
+      "parameters": {
+        "prompt": "Travel 40 km at 20 km/h and 40 km at 40 km/h. Find average.",
+        "model_inputs": {
+          "distances": [
+            40,
+            40
+          ],
+          "speeds": [
+            20,
+            40
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Average speed equal distance",
+        "stimulus": "Travel 40 km at 20 km/h and 40 km at 40 km/h. Find average.",
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which denominator belongs in average speed?",
+      "parameters": {
+        "prompt": "Which denominator belongs in average speed?",
+        "model_inputs": {
+          "distances": [
+            60,
+            60
+          ],
+          "speeds": [
+            30,
+            60
+          ],
+          "model_name": "Average speed equal distance",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "speed"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Average speed equal distance",
+        "model_key": "speed"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use distance/time with consistent units and total elapsed time."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.relative_speed",
+    "objective_hint": "Average speed equal distance",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.14",
+      "named_model": "Average speed equal distance",
+      "proposed_canonical_skill": "aptitude.speed_time_distance",
+      "previous_version": 2,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use distance/time with consistent units and total elapsed time.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "speed"
+    }
+  },
+  "prerequisites": []
+}

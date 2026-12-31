@@ -4,7 +4,7 @@ import {afterEach,describe,it,expect,vi} from "vitest";
 import {act,cleanup,fireEvent,render,screen,waitFor} from "@testing-library/react";
 import TeachingCaseLab,{normalizeTeachingOutput} from "./TeachingCaseLab";
 const runtime=vi.hoisted(()=>({run:vi.fn()}));
-vi.mock("../../services/browserCompiler",()=>({browserCompilerEnabled:()=>true,isStandaloneProgram:()=>true,runBrowserCode:runtime.run}));
+vi.mock("../../services/browserCompiler",()=>({browserCompilerEnabled:()=>true,isStandaloneProgram:()=>true,supportsBrowserLanguage:()=>true,runBrowserCode:runtime.run}));
 afterEach(()=>{cleanup();runtime.run.mockReset()});
 const cases=[
  {label:"Case A",code:"int n=3;",illustrative_output:"3\n",reasoning:"First trace."},

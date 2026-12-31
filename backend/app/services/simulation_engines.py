@@ -17,6 +17,8 @@ so the Lesson Runtime can route steps to the correct engine.
 from __future__ import annotations
 
 import random
+import math
+from copy import deepcopy
 from typing import Any, Dict, List, Optional
 
 from app.services.lesson_runtime import (
@@ -42,6 +44,15 @@ class ProgrammingStateEngine(SimulationEngine):
     def initialize(self, parameters: Dict[str, Any], seed: int) -> Dict[str, Any]:
         rng = random.Random(seed)
         program = parameters.get("program", [])
+        if not isinstance(program, list) or not 1 <= len(program) <= 200:
+            raise ValueError("Unsupported or empty program")
+        for instruction in program:
+            if not isinstance(instruction, dict) or instruction.get("op") not in {"assign", "print", "array_assign", "error", "while", "if", "jump"}:
+                raise ValueError("Unsupported instruction")
+            op = instruction["op"]
+            for target in (("exit_line",) if op == "while" else ("then_line", "else_line") if op == "if" else ("target",) if op == "jump" else ()):
+                if type(instruction.get(target)) is not int or not 0 <= instruction[target] <= len(program):
+                    raise ValueError("Explicit branch target required")
         variables: Dict[str, Any] = {}
         output: List[str] = []
         current_line = 0
@@ -56,11 +67,12 @@ class ProgrammingStateEngine(SimulationEngine):
             "completed": completed,
             "error": error,
             "seed": seed,
+            "history": [],
         }
 
     def allowed_actions(self, state: Dict[str, Any]) -> List[str]:
         if state.get("completed") or state.get("error"):
-            return ["reset"]
+            return ["step_backward", "reset"]
         return ["step_forward", "step_backward", "predict_variable", "reset"]
 
     def _eval_expression(self, expr: Dict[str, Any], variables: Dict[str, Any]) -> Any:
@@ -69,8 +81,13 @@ class ProgrammingStateEngine(SimulationEngine):
         if kind == "literal":
             return expr.get("value")
         if kind == "variable":
-            return variables.get(expr.get("name"))
-        if kind == "binary":
+            return variables[expr.get("name")]
+        if kind == "arithmetic":
+            def operand(value):
+                return {"kind": "variable", "name": value} if isinstance(value, str) else {"kind": "literal", "value": value} if isinstance(value, (int, float)) else value
+            expr = {"kind": "binary", "operator": expr.get("op"), "left": operand(expr.get("left")), "right": operand(expr.get("right"))}
+            kind = "binary"
+        if kind in {"binary", "binary_op"}:
             left = self._eval_expression(expr.get("left", {}), variables)
             right = self._eval_expression(expr.get("right", {}), variables)
             op = expr.get("operator")
@@ -81,9 +98,9 @@ class ProgrammingStateEngine(SimulationEngine):
             if op == "*":
                 return left * right
             if op == "/":
-                return left / right if right != 0 else None
+                return left / right
             if op == "%":
-                return left % right if right != 0 else None
+                return left % right
             if op == "==":
                 return left == right
             if op == "!=":
@@ -101,8 +118,8 @@ class ProgrammingStateEngine(SimulationEngine):
             idx = self._eval_expression(expr.get("index", {}), variables)
             if isinstance(idx, int) and 0 <= idx < len(arr):
                 return arr[idx]
-            return None
-        return None
+            raise ValueError("Invalid array index")
+        raise ValueError("Unsupported expression")
 
     def _execute_instruction(self, state: Dict[str, Any], instruction: Dict[str, Any]) -> Dict[str, Any]:
         """Execute a single instruction and return the new state."""
@@ -143,37 +160,42 @@ class ProgrammingStateEngine(SimulationEngine):
         return new_state
 
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        new_state = dict(state)
-        new_state["variables"] = dict(state.get("variables", {}))
-        new_state["output"] = list(state.get("output", []))
-
-        if action == "step_forward":
-            current_line = state.get("current_line", 0)
-            program = state.get("program", [])
-            if current_line < len(program):
-                instruction = program[current_line]
+        new_state = deepcopy(state)
+        history = new_state.setdefault("history", [])
+        if action == "reset":
+            return self.initialize({"program": state["program"]}, state.get("seed", 0))
+        if action == "step_backward":
+            if history:
+                previous = history.pop()
+                new_state.update(previous)
+            return new_state
+        if action != "step_forward" or new_state.get("completed") or new_state.get("error"):
+            return new_state
+        if len(history) >= 512:
+            new_state["error"] = "Teaching trace limit reached; rewind or reset."
+            return new_state
+        program = new_state["program"]
+        line = new_state["current_line"]
+        if not 0 <= line < len(program):
+            new_state["completed"] = True
+            return new_state
+        history.append({key: deepcopy(new_state[key]) for key in ("current_line", "variables", "output", "completed", "error")})
+        instruction = program[line]
+        op = instruction["op"]
+        try:
+            if op == "while":
+                next_line = line + 1 if self._eval_expression(instruction["condition"], new_state["variables"]) else instruction["exit_line"]
+            elif op == "if":
+                next_line = instruction["then_line"] if self._eval_expression(instruction["condition"], new_state["variables"]) else instruction["else_line"]
+            elif op == "jump":
+                next_line = instruction["target"]
+            else:
                 new_state = self._execute_instruction(new_state, instruction)
-                new_state["current_line"] = current_line + 1
-            if new_state.get("current_line", 0) >= len(program):
-                new_state["completed"] = True
-        elif action == "step_backward":
-            new_state["current_line"] = max(0, state.get("current_line", 0) - 1)
-            # Rewind: re-execute from start up to current_line - 1
-            new_state["variables"] = {}
-            new_state["output"] = []
-            program = state.get("program", [])
-            for i in range(new_state["current_line"]):
-                new_state = self._execute_instruction(new_state, program[i])
-        elif action == "reset":
-            new_state["current_line"] = 0
-            new_state["variables"] = {}
-            new_state["output"] = []
-            new_state["completed"] = False
-            new_state["error"] = None
-        elif action == "predict_variable":
-            # Client submits a prediction; engine validates in evaluate_submission
-            pass
-
+                next_line = line + 1
+            new_state["current_line"] = next_line
+            new_state["completed"] = next_line == len(program) and not new_state.get("error")
+        except (TypeError, ValueError, ArithmeticError, KeyError):
+            new_state["error"] = "Unsupported or invalid expression in this teaching model."
         return new_state
 
     def public_view(self, state: Dict[str, Any]) -> Dict[str, Any]:
@@ -184,6 +206,7 @@ class ProgrammingStateEngine(SimulationEngine):
             "output": state.get("output", []),
             "completed": state.get("completed", False),
             "error": state.get("error"),
+            "frame": len(state.get("history", [])),
         }
 
     def completion_condition(self, state: Dict[str, Any]) -> bool:
@@ -194,10 +217,10 @@ class ProgrammingStateEngine(SimulationEngine):
         submission: Dict[str, Any],
         private_context: Dict[str, Any],
     ) -> InteractionResult:
-        predicted = submission.get("predicted_variables") or submission.get("predicted_value")
+        predicted = submission.get("predicted_variables") if submission.get("predicted_variables") is not None else submission.get("predicted_value")
         expected = private_context.get("expected_answer")
 
-        if predicted is None or expected is None:
+        if predicted is None or expected in (None, ""):
             return InteractionResult(
                 correct=None,
                 score=0.0,
@@ -211,7 +234,7 @@ class ProgrammingStateEngine(SimulationEngine):
             correct=correct,
             score=1.0 if correct else 0.0,
             max_score=1.0,
-            feedback="Correct prediction." if correct else f"Not quite. Expected: {expected}",
+            feedback="Correct prediction." if correct else "Not quite. Revisit the model and try again.",
             misconception_id=None if correct else "prediction_mismatch",
             next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK,
         )
@@ -794,3 +817,141 @@ REGISTERED_ENGINES = [
     "java_dispatch_v1",
     "cpp_polymorphism_v1",
 ]
+
+
+# Formative-only deterministic models. They use the existing durable session writer;
+# displayed values, clue feedback and completion never create independent evidence.
+class MathematicalEngine(SimulationEngine):
+    engine_id = "mathematical_v1"
+    label = "Changing base"
+    subject = "aptitude"
+
+    def initialize(self, parameters, seed):
+        base = parameters.get("base_value", 100)
+        if not isinstance(base, (int, float)) or isinstance(base, bool) or not math.isfinite(base) or not 0 < base <= 1e12:
+            raise ValueError("Invalid base")
+        if parameters.get("problem_type", "percentage") not in {"percentage", "successive_percentage", "ratio"}:
+            raise ValueError("Unsupported relationship")
+        return {"base_value": base, "current_value": base, "history": []}
+
+    def allowed_actions(self, state):
+        return ["apply_percentage", "apply_ratio", "undo", "reset"]
+
+    def transition(self, state, action, payload):
+        out = deepcopy(state)
+        history = out["history"]
+        if action == "reset":
+            out["history"] = []
+            out["current_value"] = out["base_value"]
+        elif action == "undo":
+            if history:
+                out["current_value"] = history.pop()["before"]
+        elif action in {"apply_percentage", "apply_ratio"}:
+            value = payload.get("percentage" if action == "apply_percentage" else "ratio")
+            if type(value) not in {int, float} or not math.isfinite(value):
+                raise ValueError("Invalid change")
+            factor = 1 + value/100 if action == "apply_percentage" else value
+            before = out["current_value"]
+            after = before * factor
+            if not 0 <= factor <= 10 or not math.isfinite(after) or not 0 <= after <= 1e12 or len(history) >= 40:
+                raise ValueError("Model limit reached")
+            label = f"{value:+g}%" if action == "apply_percentage" else f"× {value:g}"
+            history.append({"before": before, "after": after, "factor": factor, "label": label})
+            out["current_value"] = after
+        return out
+
+    def public_view(self, state):
+        return {key: deepcopy(state[key]) for key in ("base_value", "current_value", "history")}
+
+    def completion_condition(self, state):
+        return bool(state["history"])
+
+    def evaluate_submission(self, submission, private_context):
+        expected = private_context.get("expected_value")
+        try:
+            value, target = float(submission.get("predicted_value")), float(expected)
+            if not math.isfinite(value) or not math.isfinite(target):
+                raise ValueError()
+        except (ValueError, TypeError):
+            return InteractionResult(feedback="A reviewed numeric grading key is required.", next_state=LessonState.FEEDBACK)
+        correct = math.isclose(value, target, rel_tol=1e-9, abs_tol=1e-8)
+        return InteractionResult(correct=correct, score=float(correct), feedback="Correct formative response." if correct else "Reconsider the base and units.", next_state=LessonState.TRANSITIONING if correct else LessonState.FEEDBACK)
+
+
+class ConstraintEngine(SimulationEngine):
+    engine_id = "constraint_v1"
+    label = "Constraint arrangement"
+    subject = "reasoning"
+
+    def initialize(self, parameters, seed):
+        entities, positions, clues = (parameters.get(name) for name in ("entities", "positions", "constraints"))
+        if (not isinstance(entities, list) or not 1 <= len(entities) <= 20 or
+            not all(isinstance(e, str) and e and e not in {"__proto__", "constructor", "prototype"} for e in entities) or len(set(entities)) != len(entities) or
+            not isinstance(positions, list) or not len(entities) <= len(positions) <= 20 or
+            not all(type(p) is int for p in positions) or len(set(positions)) != len(positions) or
+            not isinstance(clues, list) or not 1 <= len(clues) <= 100):
+            raise ValueError("Invalid arrangement")
+        for clue in clues:
+            if not isinstance(clue, dict) or clue.get("type") not in {"before", "adjacent", "not_adjacent"} or clue.get("entity1") not in entities or clue.get("entity2") not in entities or clue.get("entity1") == clue.get("entity2"):
+                raise ValueError("Unsupported clue")
+        return {"entities": entities, "positions": positions, "constraints": clues, "assignment": {}, "history": []}
+
+    def allowed_actions(self, state):
+        return ["assign_entity", "unassign_entity", "undo", "reset"]
+
+    def transition(self, state, action, payload):
+        out = deepcopy(state)
+        assignment, history = out["assignment"], out["history"]
+        entity = payload.get("entity")
+        if action == "reset":
+            out["assignment"], out["history"] = {}, []
+        elif action == "undo":
+            if history:
+                out["assignment"] = history.pop()
+        elif action == "assign_entity" or action == "unassign_entity":
+            if entity not in out["entities"]:
+                raise ValueError("Invalid entity")
+            position = payload.get("position")
+            if action == "assign_entity" and (type(position) is not int or position not in out["positions"] or position in assignment.values() or entity in assignment):
+                raise ValueError("Invalid placement")
+            if action == "unassign_entity" and entity not in assignment:
+                raise ValueError("Entity is not placed")
+            history.append(dict(assignment))
+            out["history"] = history[-100:]
+            if action == "assign_entity":
+                assignment[entity] = position
+            else:
+                del assignment[entity]
+        return out
+
+    def _statuses(self, state):
+        assignment = state["assignment"]
+        statuses = []
+        for clue in state["constraints"]:
+            x, y = clue["entity1"], clue["entity2"]
+            if x not in assignment or y not in assignment:
+                statuses.append("pending")
+                continue
+            a, b = assignment[x], assignment[y]
+            valid = a < b if clue["type"] == "before" else abs(a-b) == 1 if clue["type"] == "adjacent" else abs(a-b) != 1
+            statuses.append("satisfied" if valid else "violated")
+        return statuses
+
+    def completion_condition(self, state):
+        return len(state["assignment"]) == len(state["entities"]) and all(s == "satisfied" for s in self._statuses(state))
+
+    def public_view(self, state):
+        return {"assignment": dict(state["assignment"]), "statuses": self._statuses(state), "can_complete": self.completion_condition(state), "can_undo": bool(state["history"])}
+
+    def evaluate_submission(self, submission, private_context):
+        state = private_context.get("state")
+        if not state or not self.completion_condition(state):
+            return InteractionResult(correct=False, feedback="Place all entities and satisfy each clue.", next_state=LessonState.FEEDBACK)
+        proposed = submission.get("submitted_assignment")
+        if proposed is not None and proposed != state["assignment"]:
+            return InteractionResult(feedback="The response does not match the saved board.", next_state=LessonState.FEEDBACK)
+        return InteractionResult(correct=True, score=1, feedback="This is a valid formative arrangement.", next_state=LessonState.TRANSITIONING)
+
+
+register_simulation_engine(MathematicalEngine())
+register_simulation_engine(ConstraintEngine())

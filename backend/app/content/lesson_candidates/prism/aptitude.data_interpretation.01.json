@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.data_interpretation.01",
+  "content_version": 2,
+  "skill_id": "aptitude.data_interpretation",
+  "title": "Row vs column percentages",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does 30 passes mean 30% of the North group?",
+      "parameters": {
+        "prompt": "Does 30 passes mean 30% of the North group?",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Does 30 passes mean 30% of the North group?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "A count is already a percent"
+          },
+          {
+            "id": "option_2",
+            "text": "Need the relevant population denominator"
+          },
+          {
+            "id": "option_3",
+            "text": "Always divide by 100"
+          }
+        ],
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Inspect row totals and column totals; highlight which population the denominator describes.",
+      "parameters": {
+        "prompt": "Inspect row totals and column totals; highlight which population the denominator describes.",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Row vs column percentages",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find North pass percentage from row [30,10].",
+      "parameters": {
+        "prompt": "Find North pass percentage from row [30,10].",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "Find North pass percentage from row [30,10].",
+        "unit": "percent",
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Divide North pass count by North row total; compare against North share of all passes.",
+      "parameters": {
+        "prompt": "Divide North pass count by North row total; compare against North share of all passes.",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Row vs column percentages",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast row-normalized rate and column-normalized share; both valid for different questions.",
+      "parameters": {
+        "prompt": "Contrast row-normalized rate and column-normalized share; both valid for different questions.",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Row vs column percentages",
+        "base_value": 1,
+        "unit": "percent",
+        "model_key": "table",
+        "contrast_inputs": {
+          "counts": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Table East [24,6], West [16,14]. Compare pass rates.",
+      "parameters": {
+        "prompt": "Table East [24,6], West [16,14]. Compare pass rates.",
+        "model_inputs": {
+          "rows": [
+            "East",
+            "West"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              24,
+              6
+            ],
+            [
+              16,
+              14
+            ]
+          ]
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Row vs column percentages",
+        "stimulus": "Table East [24,6], West [16,14]. Compare pass rates.",
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "What does a zero denominator mean?",
+      "parameters": {
+        "prompt": "What does a zero denominator mean?",
+        "model_inputs": {
+          "rows": [
+            "North",
+            "South"
+          ],
+          "columns": [
+            "Pass",
+            "Fail"
+          ],
+          "counts": [
+            [
+              30,
+              10
+            ],
+            [
+              20,
+              40
+            ]
+          ],
+          "model_name": "Row vs column percentages",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "table"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Row vs column percentages",
+        "model_key": "table"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Choose the population named in the question, never assume denominator is grand total."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.data_interpretation",
+    "objective_hint": "Row vs column percentages",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.23",
+      "named_model": "Row vs column percentages",
+      "proposed_canonical_skill": "aptitude.data_interpretation",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Choose the population named in the question, never assume denominator is grand total.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "table"
+    }
+  },
+  "prerequisites": []
+}

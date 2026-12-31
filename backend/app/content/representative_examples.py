@@ -352,9 +352,10 @@ EXAMPLE_TRACE = LessonDefinition(
                 "program": [
                     {"op": "assign", "variable": "sum", "expression": {"kind": "literal", "value": 0}},
                     {"op": "assign", "variable": "i", "expression": {"kind": "literal", "value": 1}},
-                    {"op": "while", "condition": {"kind": "binary_op", "left": {"kind": "variable", "name": "i"}, "operator": "<", "right": {"kind": "literal", "value": 4}}},
+                    {"op": "while", "condition": {"kind": "binary_op", "left": {"kind": "variable", "name": "i"}, "operator": "<", "right": {"kind": "literal", "value": 4}}, "exit_line": 6},
                     {"op": "assign", "variable": "sum", "expression": {"kind": "binary_op", "left": {"kind": "variable", "name": "sum"}, "operator": "+", "right": {"kind": "variable", "name": "i"}}},
                     {"op": "assign", "variable": "i", "expression": {"kind": "binary_op", "left": {"kind": "variable", "name": "i"}, "operator": "+", "right": {"kind": "literal", "value": 1}}},
+                    {"op": "jump", "target": 2},
                 ]
             },
             prompt="Trace: i=1, sum=0+1=1; i=2, sum=1+2=3; i=3, sum=3+3=6",

@@ -1,391 +1,89 @@
-import React, { useState, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, XCircle, Plus, Minus, Terminal, Database, Play, RefreshCw } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
-import api from "@/services/api";
 
-/**
- * ConstraintArranger — Logical reasoning arrangement laboratory.
- *
- * Students assign entities to positions under explicit constraints.
- * Shows which constraints are satisfied or violated.
- *
- * Connects to backend: constraint_v1 simulation engine.
- */
-
-interface ConstraintArrangerProps {
+type Constraint = { type: string; entity1: string; entity2: string };
+type Assignment = Record<string, number>;
+type Props = {
   skillId?: string;
-  sessionId?: string;
-  sessionStudentId?: string;
+  sessionId?: string | null;
+  sessionStudentId?: string | null;
   entities?: string[];
   positions?: number[];
-  constraints?: Array<{ type: string; entity1: string; entity2: string }>;
+  constraints?: Constraint[];
+  parameters?: Record<string, unknown>;
+  view?: Record<string, unknown> | null;
+  busy?: boolean;
   onAction?: (action: string, payload: Record<string, unknown>) => void;
+};
+const DEFAULT_CONSTRAINTS = [{ type: "before", entity1: "A", entity2: "B" }];
+export function constraintStatus(clue: Constraint, assignment: Assignment): "satisfied" | "violated" | "pending" | "unsupported" {
+  if (!["before", "adjacent", "not_adjacent"].includes(clue.type)) return "unsupported";
+  if (!Object.hasOwn(assignment, clue.entity1) || !Object.hasOwn(assignment, clue.entity2)) return "pending";
+  const a = assignment[clue.entity1], b = assignment[clue.entity2];
+  const valid = clue.type === "before" ? a < b : clue.type === "adjacent" ? Math.abs(a - b) === 1 : Math.abs(a - b) !== 1;
+  return valid ? "satisfied" : "violated";
 }
 
-export default function ConstraintArranger({
-  skillId = "reasoning.constraint_satisfaction",
-  sessionId,
-  sessionStudentId,
-  entities = ["A", "B", "C"],
-  positions = [0, 1, 2],
-  constraints = [{ type: "before", entity1: "A", entity2: "B" }],
-  onAction,
-}: ConstraintArrangerProps) {
-  const [assignment, setAssignment] = useState<Record<string, number>>({});
-  const [usedPositions, setUsedPositions] = useState<Set<number>>(new Set());
-  const [completed, setCompleted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const [localSession,setLocalSession] = useState<{id:string;student:string}|null>(null);
-  const sid = sessionId || localSession?.id;
-  const student = sessionStudentId || localSession?.student;
-  useEffect(() => {
-    const init = async () => {
-      try {
-        if (sessionId && sessionStudentId) return;
-        const started = await api.lessonRuntime.startSession(skillId);
-        setLocalSession({id:started.session_id,student:started.student_id});
-        const view = await api.lessonRuntime.getSimulationView(
-          started.session_id,
-          started.student_id,
-          `${skillId}_step_0`
-        );
-        if (view.view.assignment && typeof view.view.assignment === "object" && !Array.isArray(view.view.assignment) && Object.values(view.view.assignment).every(v => typeof v === "number" && Number.isInteger(v))) {
-          setAssignment(view.view.assignment as Record<string, number>);
-        }
-        if (Array.isArray(view.view.used_positions) && view.view.used_positions.every(v => typeof v === "number")) {
-          setUsedPositions(new Set(view.view.used_positions));
-        }
-        if (view.view.completed) {
-          setCompleted(true);
-        }
-      } catch {
-        // Local fallback
-      }
-    };
-    init();
-  }, [skillId, sessionId, sessionStudentId]);
-
-  const handleAssign = useCallback(
-    async (entity: string, position: number) => {
-      if (!sid || !student) {
-        // Local handling
-        if (usedPositions.has(position) || entity in assignment || !entities.includes(entity) || !positions.includes(position)) return;
-        setError(null);
-        const newAssignment = { ...assignment, [entity]: position };
-        const newUsedPositions = new Set(usedPositions);
-        newUsedPositions.add(position);
-        setAssignment(newAssignment);
-        setUsedPositions(newUsedPositions);
-        checkCompletion(newAssignment, newUsedPositions);
-        onAction?.("assign_entity", { entity, position });
-        return;
-      }
-
-      setError(null);
-      try {
-        const result = await api.lessonRuntime.submitInteraction(
-          sid,
-          student,
-          "assign_entity",
-          {
-            submission_id: `ca_${Date.now()}`,
-            entity,
-            position,
-          }
-        );
-
-        const view = await api.lessonRuntime.getSimulationView(
-          sid,
-          student,
-          `${skillId}_step_0`
-        );
-
-        if (view.view.assignment && typeof view.view.assignment === "object" && !Array.isArray(view.view.assignment) && Object.values(view.view.assignment).every(v => typeof v === "number" && Number.isInteger(v))) {
-          setAssignment(view.view.assignment as Record<string, number>);
-        }
-        if (Array.isArray(view.view.used_positions) && view.view.used_positions.every(v => typeof v === "number")) {
-          setUsedPositions(new Set(view.view.used_positions));
-        }
-        if (view.view.completed) {
-          setCompleted(true);
-          onAction?.("exploration_complete", {});
-        }
-        if (view.view.valid === false) {
-          setError("Constraint violated — adjust your arrangement");
-        }
-      } catch (err: any) {
-        setError(err?.message || "Assignment failed");
-      }
-    },
-    [sid, student, skillId, assignment, usedPositions, onAction]
-  );
-
-  const handleUnassign = useCallback(
-    async (entity: string) => {
-      if (!sid || !student) {
-        setError(null);
-        const newAssignment = { ...assignment };
-        delete newAssignment[entity];
-        const newUsedPositions = new Set(usedPositions);
-        // Remove the position this entity was assigned to
-        // We need to find which position this entity was at
-        // Actually, we should just recalculate used positions from newAssignment
-        const updatedUsedPositions = new Set(Object.values(newAssignment));
-        setAssignment(newAssignment);
-        setUsedPositions(updatedUsedPositions);
-        onAction?.("unassign_entity", { entity });
-        return;
-      }
-
-      setError(null);
-      try {
-        const result = await api.lessonRuntime.submitInteraction(
-          sid,
-          student,
-          "unassign_entity",
-          { submission_id: `ca_un_${Date.now()}`, entity }
-        );
-
-        const view = await api.lessonRuntime.getSimulationView(
-          sid,
-          student,
-          `${skillId}_step_0`
-        );
-
-        if (view.view.assignment && typeof view.view.assignment === "object" && !Array.isArray(view.view.assignment) && Object.values(view.view.assignment).every(v => typeof v === "number" && Number.isInteger(v))) {
-          setAssignment(view.view.assignment as Record<string, number>);
-        }
-        if (Array.isArray(view.view.used_positions) && view.view.used_positions.every(v => typeof v === "number")) {
-          setUsedPositions(new Set(view.view.used_positions));
-        }
-      } catch (err: any) {
-        setError(err?.message || "Unassign failed");
-      }
-    },
-    [sid, student, skillId, assignment, usedPositions, onAction]
-  );
-
-  const checkCompletion = (
-    assignment: Record<string, number>,
-    usedPositions: Set<number>
-  ) => {
-    const allAssigned = Object.keys(assignment).length === entities.length;
-    const allConstraintsSatisfied = constraints.every((c) => {
-      if (c.type === "before") {
-        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-          ? assignment[c.entity1] < assignment[c.entity2]
-          : true;
-      }
-      if (c.type === "adjacent") {
-        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-          ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) === 1
-          : true;
-      }
-      if (c.type === "not_adjacent") {
-        return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-          ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) !== 1
-          : true;
-      }
-      return true;
-    });
-
-    if (allAssigned && allConstraintsSatisfied) {
-      setCompleted(true);
-      onAction?.("exploration_complete", {});
-    }
+export default function ConstraintArranger({ entities: suppliedEntities, positions: suppliedPositions, constraints: suppliedConstraints, parameters = {}, view, busy = false, onAction }: Props) {
+  const entities = suppliedEntities ?? parameters.entities ?? ["A", "B", "C"];
+  const positions = suppliedPositions ?? parameters.positions ?? [0, 1, 2];
+  const clues = suppliedConstraints ?? parameters.constraints ?? DEFAULT_CONSTRAINTS;
+  const [history, setHistory] = useState<Assignment[]>([{}]);
+  const [selected, setSelected] = useState<string | null>(null);
+  const connected = !!onAction;
+  const assignment: Assignment = connected ? (view?.assignment as Assignment ?? {}) : history.at(-1) ?? {};
+  if (!Array.isArray(entities) || !entities.length || entities.length > 20 || !entities.every(e => typeof e === "string" && e && !["__proto__", "constructor", "prototype"].includes(e)) ||
+      new Set(entities).size !== entities.length || !Array.isArray(positions) || positions.length < entities.length || positions.length > 20 ||
+      !positions.every(Number.isInteger) || new Set(positions).size !== positions.length || !Array.isArray(clues) || !clues.length ||
+      !clues.every(c => c && entities.includes(c.entity1) && entities.includes(c.entity2) && c.entity1 !== c.entity2 && constraintStatus(c, {}) !== "unsupported")) {
+    return <p role="status" className="rounded-xl border border-border p-4">This arrangement has unsupported or invalid model parameters.</p>;
+  }
+  const statuses = clues.map(clue => constraintStatus(clue, assignment));
+  const complete = entities.every(e => Object.hasOwn(assignment, e)) && statuses.every(status => status === "satisfied");
+  const change = (next: Assignment) => setHistory(h => [...h.slice(-99), next]);
+  const place = (position: number) => {
+    if (!selected || Object.values(assignment).includes(position)) return;
+    if (connected) onAction?.("assign_entity", { entity: selected, position }); else change({ ...assignment, [selected]: position }); setSelected(null);
   };
-
-  const allAssigned = Object.keys(assignment).length === entities.length;
-  const allConstraintsSatisfied = constraints.every((c) => {
-    if (c.type === "before") {
-      return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-        ? assignment[c.entity1] < assignment[c.entity2]
-        : true;
-    }
-    if (c.type === "adjacent") {
-      return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-        ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) === 1
-        : true;
-    }
-    if (c.type === "not_adjacent") {
-      return assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-        ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) !== 1
-        : true;
-    }
-    return true;
-  });
-
-  const canComplete = allAssigned && allConstraintsSatisfied;
-
   return (
-    <Card tone="reasoning" interactive={false} className="max-w-2xl mx-auto">
-      <div className="px-6 py-4 border-b border-border bg-surface-elevated">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="font-bold text-text-primary text-sm">Constraint Arranger</h3>
-            <p className="text-xs text-text-muted">
-              Place entities in positions satisfying all constraints
-            </p>
-          </div>
-          {completed && (
-            <span className="text-xs font-bold text-emerald-600 flex items-center gap-1">
-              <CheckCircle size={12} /> Complete
-            </span>
-          )}
-        </div>
+    <Card hover={false} aria-busy={busy} className="space-y-5 !p-4 sm:!p-6">
+      <div>
+        <h3 className="text-lg font-semibold">Arrangement board</h3>
+        <p className="text-sm text-text-secondary">Select an entity, then an empty position. Remove an entity to move it. {connected ? "Your board is saved in the current teaching session." : "Clue feedback is local teaching feedback, not an independent grade."}</p>
       </div>
-
-      <div className="p-6">
-        {/* Constraints panel */}
-        <div className="mb-6 rounded-xl border border-border p-4 bg-surface">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-            Constraints
-          </p>
-          <div className="space-y-2">
-            {constraints.map((c, i) => {
-              const satisfied =
-                assignment[c.entity1] !== undefined && assignment[c.entity2] !== undefined
-                  ? c.type === "before"
-                    ? assignment[c.entity1] < assignment[c.entity2]
-                    : c.type === "adjacent"
-                    ? Math.abs(assignment[c.entity1] - assignment[c.entity2]) === 1
-                    : Math.abs(assignment[c.entity1] - assignment[c.entity2]) !== 1
-                  : true;
-              return (
-                <div key={i} className="flex items-center gap-2 text-xs">
-                  <span className={`text-text-muted ${satisfied ? "text-emerald-600" : "text-rose-600"}`}>
-                    {satisfied ? "✓" : "✗"}
-                  </span>
-                  <span className="text-text-primary">{c.entity1}</span>{" "}
-                  <span className="text-text-muted">
-                    {c.type === "before" ? "before" : c.type === "adjacent" ? "adjacent to" : "not adjacent to"}
-                  </span>
-                  <span className="font-mono text-text-primary">{c.entity2}</span>
-                </div>
-              );
-            })}
-          </div>
+      <section aria-label="Clues" className="space-y-2">
+        <h4 className="font-semibold">Clues</h4>
+        {clues.map((c, index) => <div key={index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-3 text-sm">
+          <span>{c.entity1} {c.type === "before" ? "is before" : c.type === "adjacent" ? "is next to" : "is not next to"} {c.entity2}</span>
+          <strong className={statuses[index] === "violated" ? "text-rose-700" : statuses[index] === "satisfied" ? "text-emerald-700" : "text-text-secondary"}>{statuses[index]}</strong>
+        </div>)}
+      </section>
+      <section aria-label="Entities" className="space-y-2">
+        <h4 className="font-semibold">Choose an entity</h4>
+        <div className="flex flex-wrap gap-2">
+          {entities.map(e => <Button key={e} variant={selected === e ? "primary" : "outline"} aria-pressed={selected === e} disabled={busy || (connected && !view) || Object.hasOwn(assignment, e)} onClick={() => setSelected(e)}>{e}{Object.hasOwn(assignment, e) ? " (placed)" : ""}</Button>)}
         </div>
-
-        {/* Arrangement grid */}
-        <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-            Positions
-          </p>
-          <div className="flex gap-4">
-            {positions.map((pos) => {
-              const entityAtPos = Object.entries(assignment).find(
-                ([, p]) => p === pos
-              )?.[0];
-              const entity = entityAtPos ? entities.find((e) => e === entityAtPos) : null;
-              return (
-                <div
-                  key={pos}
-                  className={`flex flex-col items-center gap-2 cursor-pointer rounded-xl border p-4 transition-colors ${
-                    entity
-                      ? "bg-primary/10 border-primary/30"
-                      : usedPositions.has(pos)
-                      ? "bg-rose-500/10 border-rose-400/30"
-                      : "bg-white border-slate-200 hover:border-primary/50 hover:bg-primary/5"
-                  }`}
-                  onClick={() => {
-                    if (entity) {
-                      handleUnassign(entity);
-                    } else {
-                      const unassigned = entities.find((e) => !(e in assignment));
-                      if (unassigned) {
-                        handleAssign(unassigned, pos);
-                      }
-                    }
-                  }}
-                >
-                  <span className="text-[10px] text-text-muted font-mono">Pos {pos}</span>
-                  {entity ? (
-                    <span className="text-lg font-bold text-text-primary bg-primary/20 px-2 py-1 rounded-md">
-                      {entity}
-                    </span>
-                  ) : (
-                    <span className="text-xs text-text-muted">Empty</span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+        <p role="status" className="text-sm">{selected ? `Selected ${selected}. Choose an empty position.` : "Choose an unplaced entity."}</p>
+      </section>
+      <section aria-label="Positions" className="space-y-2">
+        <h4 className="font-semibold">Positions</h4>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {[...positions].sort((a, b) => a - b).map(pos => {
+            const entity = Object.entries(assignment).find(([, p]) => p === pos)?.[0];
+            return <div key={pos} className="min-w-0 rounded-xl border border-border p-3 text-center">
+              <div className="text-sm text-text-secondary">Position {pos}</div>
+              {entity ? <><strong className="block break-words text-lg">{entity}</strong><Button variant="ghost" size="sm" disabled={busy} onClick={() => { if (connected) onAction?.("unassign_entity", { entity }); else { const next = { ...assignment }; delete next[entity]; change(next); } setSelected(entity); }} aria-label={`Remove ${entity} from position ${pos}`}>Remove</Button></> :
+                <Button fullWidth variant="outline" disabled={busy || !selected || (connected && !view)} onClick={() => place(pos)} aria-label={`Place ${selected ?? "entity"} in position ${pos}`}>Place here</Button>}
+            </div>;
+          })}
         </div>
-
-        {/* Entity selection */}
-        <div className="mb-6">
-          <p className="text-xs font-bold text-text-muted mb-2 uppercase tracking-wider">
-            Entities
-          </p>
-          <div className="flex gap-2">
-            {entities.map((entity) => {
-              const isAssigned = entity in assignment;
-              return (
-                <Button
-                  key={entity}
-                  variant={isAssigned ? "outline" : "primary"}
-                  size="sm"
-                  disabled={isAssigned}
-                  onClick={() => {
-                    if (!isAssigned) {
-                      const emptyPos = positions.find((p) => !usedPositions.has(p));
-                      if (emptyPos !== undefined) {
-                        handleAssign(entity, emptyPos);
-                      }
-                    }
-                  }}
-                >
-                  {entity}
-                </Button>
-              );
-            })}
-          </div>
-        </div>
-
-        {error && (
-          <div className="mt-3 rounded-lg border border-rose-400/30 p-3 bg-rose-500/5">
-            <span className="text-xs text-rose-600">{error}</span>
-          </div>
-        )}
-
-        <div className="flex justify-between">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setAssignment({});
-              setUsedPositions(new Set());
-              setError(null);
-              setCompleted(false);
-            }}
-          >
-            <RefreshCw size={14} /> Reset
-          </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            disabled={!canComplete || completed}
-            onClick={() => {
-              setCompleted(true);
-              onAction?.("exploration_complete", {});
-            }}
-          >
-            <Play size={14} /> Submit Arrangement
-          </Button>
-        </div>
-
-        {canComplete && !completed && (
-          <div className="mt-3 p-3 rounded-lg bg-emerald-50/10 border border-emerald-500/20">
-            <span className="text-xs font-bold text-emerald-600">
-              All constraints satisfied — submit to complete
-            </span>
-          </div>
-        )}
+      </section>
+      <div className="flex gap-2 flex-wrap">
+        <Button variant="outline" disabled={busy || (connected ? view?.can_undo !== true : history.length <= 1)} onClick={() => { if (connected) onAction?.("undo", {}); else setHistory(h => h.slice(0, -1)); setSelected(null); }}>Undo</Button>
+        <Button disabled={busy || (connected && !view)} variant="ghost" onClick={() => { if (connected) onAction?.("reset", {}); else setHistory([{}]); setSelected(null); }}>Reset board</Button>
       </div>
+      <p role="status" className="text-sm font-medium">{complete ? "All clues are satisfied in this arrangement. There may be other valid arrangements." : `${Object.keys(assignment).length} of ${entities.length} entities placed.`}</p>
     </Card>
   );
 }

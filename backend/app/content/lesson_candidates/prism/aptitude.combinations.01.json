@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "lesson_id": "aptitude.combinations.01",
+  "content_version": 2,
+  "skill_id": "aptitude.permutations_combinations",
+  "title": "Combinations nCr",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does choosing two people differ from assigning first and second roles?",
+      "parameters": {
+        "prompt": "Does choosing two people differ from assigning first and second roles?",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "select_and_explain",
+        "question": "Does choosing two people differ from assigning first and second roles?",
+        "options": [
+          {
+            "id": "option_1",
+            "text": "Same outcome count"
+          },
+          {
+            "id": "option_2",
+            "text": "Different because order matters"
+          },
+          {
+            "id": "option_3",
+            "text": "Always impossible"
+          }
+        ],
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "List unordered pairs and trace how two ordered permutations correspond to each pair.",
+      "parameters": {
+        "prompt": "List unordered pairs and trace how two ordered permutations correspond to each pair.",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combinations nCr",
+        "base_value": 5,
+        "unit": "count",
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "numerical_entry",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How many two-person groups can be chosen from five distinct people?",
+      "parameters": {
+        "prompt": "How many two-person groups can be chosen from five distinct people?",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "numeric",
+        "question": "How many two-person groups can be chosen from five distinct people?",
+        "unit": "count",
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "enter_value",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Count ordered selections then divide by 2! because within-pair order is irrelevant.",
+      "parameters": {
+        "prompt": "Count ordered selections then divide by 2! because within-pair order is irrelevant.",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combinations nCr",
+        "base_value": 5,
+        "unit": "count",
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "math_slider",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast combinations with ordered assignments; check r=0 and r>n.",
+      "parameters": {
+        "prompt": "Contrast combinations with ordered assignments; check r=0 and r>n.",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "step_model",
+        "problem_type": "Combinations nCr",
+        "base_value": 5,
+        "unit": "count",
+        "model_key": "combinations",
+        "contrast_inputs": {
+          "n": 5,
+          "r": 0
+        }
+      },
+      "allowed_actions": [
+        "step_forward",
+        "step_backward",
+        "reset",
+        "hint"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "How many committees of 3 from 7 distinct people?",
+      "parameters": {
+        "prompt": "How many committees of 3 from 7 distinct people?",
+        "model_inputs": {
+          "n": 7,
+          "r": 3
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Combinations nCr",
+        "stimulus": "How many committees of 3 from 7 distinct people?",
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "When does dividing by r! make sense?",
+      "parameters": {
+        "prompt": "When does dividing by r! make sense?",
+        "model_inputs": {
+          "n": 5,
+          "r": 2,
+          "model_name": "Combinations nCr",
+          "presentation_recipe": "quantitative_state",
+          "model_key": "combinations"
+        },
+        "presentation_recipe": "quantitative_state",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Combinations nCr",
+        "model_key": "combinations"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "No replacement and no distinct roles; 0≤r≤n."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "aptitude.permutations_combinations",
+    "objective_hint": "Combinations nCr",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "quant",
+      "prd_section": "G3.21",
+      "named_model": "Combinations nCr",
+      "proposed_canonical_skill": "aptitude.permutations_combinations",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "No replacement and no distinct roles; 0≤r≤n.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.quantitative_model",
+      "model_key": "combinations"
+    }
+  },
+  "prerequisites": []
+}

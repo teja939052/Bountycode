@@ -58,6 +58,31 @@ def _choice(item: dict, number: int, prefix: str) -> dict:
         "hints": [x for x in item.get("hints", []) if isinstance(x, str)],
     }
 
+def project_sql_labs(raw: Any, lesson_id: str, start: int) -> list[dict]:
+    """Bounded server-owned public-fixture exercises; never independent items."""
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or not 1 <= len(raw) <= 3:
+        raise ValueError("Invalid SQL teaching labs")
+    fields = ("title", "prompt", "schema_preview", "sample_data", "schema_ddl",
+              "seed_inserts", "expected_query", "explanation")
+    result = []
+    for index, lab in enumerate(raw):
+        if not isinstance(lab, dict) or lab.get("sql_dialect") != "sqlite":
+            raise ValueError("Unsupported SQL teaching dialect")
+        if any(not isinstance(lab.get(key), str) or not lab[key].strip() or
+               len(lab[key]) > 16000 for key in fields):
+            raise ValueError("Invalid SQL teaching fixture")
+        if type(lab.get("enforce_order")) is not bool:
+            raise ValueError("Declare SQL ordering contract")
+        result.append({**{key: lab[key] for key in fields},
+                       "step_id": f"{lesson_id}:sql:{index+1}",
+                       "step_number": start + index, "step_type": "sql_lab",
+                       "sql_dialect": "sqlite", "enforce_order": lab["enforce_order"],
+                       "language": "sql", "answer_placeholder": "SELECT ..."})
+    return result
+
+
 def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValueError("Invalid lesson")
@@ -114,6 +139,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         steps[-1]["language_lenses"] = lenses
     for item in raw.get("interactive_practice", []):
         steps.append(_choice(item, len(steps)+1, "practice"))
+    steps.extend(project_sql_labs(raw.get("formative_sql_labs"), lesson_id, len(steps)+1))
     if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
         if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):

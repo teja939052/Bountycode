@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "lesson_id": "english.para_jumbles.01",
+  "content_version": 2,
+  "skill_id": "verbal.para_jumbles",
+  "title": "Paragraph coherence with exception",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Can a coherent paragraph have more than one valid order?",
+      "parameters": {
+        "prompt": "Can a coherent paragraph have more than one valid order?",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Can a coherent paragraph have more than one valid order?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Find antecedent for 'This system' and reason for contrast connector.",
+      "parameters": {
+        "prompt": "Find antecedent for 'This system' and reason for contrast connector.",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Propose a coherent order and explain the antecedent and exception.",
+      "parameters": {
+        "prompt": "Propose a coherent order and explain the antecedent and exception.",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Compare candidate orders using discourse links; avoid assuming a unique order without sufficient constraints.",
+      "parameters": {
+        "prompt": "Compare candidate orders using discourse links; avoid assuming a unique order without sufficient constraints.",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Test whether moving the ordinary-process sentence preserves coherence; admit alternate valid order.",
+      "parameters": {
+        "prompt": "Test whether moving the ordinary-process sentence preserves coherence; admit alternate valid order.",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
+      "parameters": {
+        "prompt": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
+        "model_inputs": {},
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception",
+        "stimulus": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which coherence clues actually force order versus suggest it?",
+      "parameters": {
+        "prompt": "Which coherence clues actually force order versus suggest it?",
+        "model_inputs": {
+          "sentences": {
+            "A": "The office introduced a booking system.",
+            "B": "This system lets staff reserve desks.",
+            "C": "However, emergency requests bypass booking.",
+            "D": "Staff submit ordinary requests through the portal."
+          },
+          "constraints": [
+            "A precedes B (antecedent)",
+            "B precedes C (contrast)",
+            "D elaborates ordinary process; alternate coherent orders may exist"
+          ],
+          "model_name": "Paragraph coherence with exception",
+          "presentation_recipe": "language_evidence"
+        },
+        "presentation_recipe": "language_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Paragraph coherence with exception"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Resolve references and logical relations; mark nonunique if alternatives remain."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "verbal.para_jumbles",
+    "objective_hint": "Paragraph coherence with exception",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "verbal",
+      "prd_section": "H3.4/I3.4/J1",
+      "named_model": "Paragraph coherence with exception",
+      "proposed_canonical_skill": "verbal.para_jumbles",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Resolve references and logical relations; mark nonunique if alternatives remain.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": []
+    }
+  },
+  "prerequisites": []
+}

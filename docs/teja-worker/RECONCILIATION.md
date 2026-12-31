@@ -1,0 +1,5 @@
+# Reconciliation sources
+Base: 42949716036075058cdd0f8dd462b92b86c61ba2. Full pinned archive: https://github.com/teja939052/Bountycode/archive/42949716036075058cdd0f8dd462b92b86c61ba2.zip
+Legacy Teja source: feature/final-sprint-teja at f906a7dc9ce6b90528a55a1a4dbbdbe21136e5b5; 698 commits ahead/114 behind main when inspected. Pinned archive: https://github.com/teja939052/Bountycode/archive/f906a7dc9ce6b90528a55a1a4dbbdbe21136e5b5.zip
+Other relevant branches: integration/final-sprint-20261228, integration/bountycode-p0e, feature/final-sprint-questions and relevant runtime/content branches. Inspect current branch heads and compare source paths before reusing. No wholesale merge, no branch deletion. Treat historical drafts as candidates. Preserve original notebook and audited release controls. Source-lock.json contains a selected source context, not a full repo inventory or proof of eligibility. 
+Coordinator note: existing variables lesson is legacy and incompatible with adapter, approvals manifest was empty at the inspected baseline, official independent single-choice path is not proof of executable grading; live database question supply unverified. 

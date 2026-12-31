@@ -1,0 +1,23 @@
+/* The pinned Java Foundations Notebook's paper, ink, teal, typography and sequential rail. */
+.prism-notebook{--pn-paper:#faf9f5;--pn-ink:#202b33;--pn-muted:#69777b;--pn-line:#e4e4dc;--pn-teal:#087b70;background:var(--pn-paper);color:var(--pn-ink);min-height:100dvh;font:15px/1.55 system-ui,sans-serif}
+.prism-notebook *{box-sizing:border-box}
+.prism-top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:white;border-bottom:1px solid var(--pn-line);padding:12px max(18px,calc((100vw - 1180px)/2));}
+.prism-top a{font-weight:700;color:var(--pn-teal);text-decoration:none}
+.prism-layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:192px minmax(0,1fr);gap:36px;padding:30px 22px}
+.prism-rail{position:sticky;top:85px;align-self:start}
+.prism-rail ol{display:grid;gap:6px;list-style:none;padding:0;margin:12px 0}
+.prism-rail li{border-radius:9px;padding:10px 8px;display:flex;align-items:center;gap:10px;color:var(--pn-muted);font-size:13px}
+.prism-rail li[aria-current=step]{color:#075f57;background:#e0eee8;font-weight:700}
+.prism-rail li span:first-child{display:grid;place-items:center;height:25px;width:25px;flex-shrink:0;border:1px solid #cdd6d1;border-radius:50%;font-size:11px}
+.prism-rail li[aria-current=step] span:first-child{background:var(--pn-teal);color:white;border-color:var(--pn-teal)}
+.prism-main{min-width:0}.prism-main h1{font:500 clamp(30px,4.4vw,49px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:10px 0 16px}
+.prism-progress{height:4px;border-radius:10px;overflow:hidden;background:#e5e7de;margin-bottom:26px}.prism-progress div{background:var(--pn-teal);height:100%;transition:width .35s}
+.prism-kicker{color:var(--pn-teal);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.prism-paper{background:white;border:1px solid var(--pn-line);border-radius:14px;padding:clamp(12px,2vw,22px);min-width:0;}
+.prism-workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.prism-coach{display:flex;align-items:center;gap:12px;background:#f5f6ef;border:1px solid #e6e9df;border-radius:12px;padding:12px;color:#344b42}
+.prism-coach svg{width:62px;height:62px;flex-shrink:0}
+.prism-notebook button:focus-visible,.prism-notebook textarea:focus-visible,.prism-notebook input:focus-visible,.prism-notebook a:focus-visible{outline:3px solid #be8b30;outline-offset:3px}
+.prism-notebook button{min-height:40px}.prism-evidence-mark{background:#dcefe6;color:#075f57;border-radius:4px;padding:2px 3px}
+@media(max-width:850px){.prism-layout{grid-template-columns:1fr;gap:14px;padding:16px 14px}.prism-rail{position:static;overflow:hidden}.prism-rail ol{display:flex;overflow-x:auto;gap:5px;padding-bottom:6px}.prism-rail li{white-space:nowrap;padding:7px}.prism-rail li span:first-child{height:22px;width:22px}.prism-workspace{grid-template-columns:1fr}.prism-top{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.prism-progress div{transition:none}}

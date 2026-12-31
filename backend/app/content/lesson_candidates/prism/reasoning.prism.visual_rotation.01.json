@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.prism.visual_rotation.01",
+  "content_version": 1,
+  "skill_id": "reasoning.visual_reasoning",
+  "title": "Shape rotation sequence",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does rotation change the shape's identity or only its orientation?",
+      "parameters": {
+        "prompt": "Does rotation change the shape's identity or only its orientation?",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "select_and_explain",
+        "question": "Does rotation change the shape's identity or only its orientation?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Track an arrow on a compass with four quarter-turn orientations; label degrees in text.",
+      "parameters": {
+        "prompt": "Track an arrow on a compass with four quarter-turn orientations; label degrees in text.",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Given the explicit clockwise-quarter-turn rule, predict orientation after the third turn.",
+      "parameters": {
+        "prompt": "Given the explicit clockwise-quarter-turn rule, predict orientation after the third turn.",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Apply addition modulo 360; check direction and step count.",
+      "parameters": {
+        "prompt": "Apply addition modulo 360; check direction and step count.",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Contrast clockwise rotation with reflection; a symmetric shape may hide an orientation difference.",
+      "parameters": {
+        "prompt": "Contrast clockwise rotation with reflection; a symmetric shape may hide an orientation difference.",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Start arrow facing left; rotate clockwise twice. State final direction.",
+      "parameters": {
+        "prompt": "Start arrow facing left; rotate clockwise twice. State final direction.",
+        "model_inputs": {},
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence",
+        "stimulus": "Start arrow facing left; rotate clockwise twice. State final direction."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Which convention defines zero and positive angle?",
+      "parameters": {
+        "prompt": "Which convention defines zero and positive angle?",
+        "model_inputs": {
+          "shape": "arrow",
+          "orientations_degrees": [
+            0,
+            90,
+            180
+          ],
+          "rotation": "clockwise 90 each step",
+          "zero_orientation": "up",
+          "model_name": "Shape rotation sequence",
+          "presentation_recipe": "reasoning_evidence"
+        },
+        "presentation_recipe": "reasoning_evidence",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Shape rotation sequence"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Use textual alternatives, not color or image-only meaning."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.visual_reasoning",
+    "objective_hint": "Shape rotation sequence",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Shape rotation sequence",
+      "proposed_canonical_skill": "reasoning.visual_reasoning",
+      "previous_version": null,
+      "existing_skill_preserved": false,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Use textual alternatives, not color or image-only meaning.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED"
+    }
+  },
+  "prerequisites": []
+}

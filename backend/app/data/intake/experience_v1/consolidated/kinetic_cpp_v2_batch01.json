@@ -3,7 +3,7 @@
     "slug": "kinetic.cpp.002.v2",
     "lesson_id": "kinetic.cpp.002.v2",
     "planning_id": "plan.cpp.002",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "cpp.encapsulation",
     "srs_concept_tag": "cpp.encapsulation",
     "title": "Const correctness",
@@ -23,7 +23,7 @@
     ],
     "concept_explanation": {
       "title": "Const correctness",
-      "text": "Const correctness makes read-only access explicit. A const reference avoids copying while forbidding modification through that reference. A const member function can be called on a const object and cannot ordinarily modify its non-mutable data members."
+      "text": "Const correctness makes read-only access explicit. A const reference avoids copying while forbidding modification through that reference. A const member function can be called on a const object and cannot ordinarily modify its non-mutable data members. A const reference aliases an existing object but forbids modification through that reference. It does not imply that other nonconst aliases cannot change the object. A const member function also cannot ordinarily change non-mutable members. On a const Score, call get(); do not remove const merely to make invalid code compile."
     },
     "worked_example": {
       "title": "Run and trace a complete C++17 program",
@@ -31,7 +31,21 @@
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the qualified names, argument binding and return values. Expected stdout: 8.",
       "expected_stdout": "8\n",
-      "compile_standard": "c++17"
+      "compile_standard": "c++17",
+      "teaching_cases": [
+        {
+          "label": "Read a const Score",
+          "code": "#include <iostream>\nstruct Score { int value; int get() const { return value; } };\nint main(){\n    const Score s{8}; std::cout << s.get() << '\\n';\n    return 0;\n}\n",
+          "illustrative_output": "8\n",
+          "reasoning": "get() const reads the value without mutating the const object."
+        },
+        {
+          "label": "Read through a const reference",
+          "code": "#include <iostream>\nstruct Score { int value; int get() const { return value; } };\nint main(){\n    Score s{5}; const Score& view = s; s.value = 12; std::cout << view.get() << '\\n';\n    return 0;\n}\n",
+          "illustrative_output": "12\n",
+          "reasoning": "view aliases s and cannot modify through that reference; mutable s can still change the underlying object."
+        }
+      ]
     },
     "interactive_practice": [
       {
@@ -71,10 +85,11 @@
     ],
     "transfer_task": {
       "title": "Apply the mechanism independently",
-      "problem": "Write a const member function that computes the total of two fields and a nonconst mutator."
+      "problem": "Build Score with two integer fields, total() const and a nonconst setter. Call total() on const Score{3,4} and on a mutable Score before and after its setter. Expected totals 7, 7, then 12 after changing 3 to 8. Explain why calling the setter on the const object should fail compilation; do not run invalid code as a successful example."
     },
     "source_provenance": {
-      "source": "Original authored C++17 placement preparation; not employer-attributed"
+      "source": "Original authored C++17 placement preparation; not employer-attributed",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },

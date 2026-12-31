@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "lesson_id": "reasoning.seating.circular.01",
+  "content_version": 2,
+  "skill_id": "reasoning.seating_arrangements",
+  "title": "Circular arrangement with opposite seats",
+  "estimated_minutes": 20,
+  "experience": "discovery_lab",
+  "activities": [
+    {
+      "id": "feel",
+      "intent": "discover",
+      "widget_id": "decision_card",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Does rotating everyone around a circular table change relative order?",
+      "parameters": {
+        "prompt": "Does rotating everyone around a circular table change relative order?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "select_and_explain",
+        "question": "Does rotating everyone around a circular table change relative order?",
+        "options": [
+          {
+            "id": "yes",
+            "text": "Yes"
+          },
+          {
+            "id": "no",
+            "text": "No"
+          },
+          {
+            "id": "uncertain",
+            "text": "Not enough information / unsure"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "select_option"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Feel",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "discover",
+      "intent": "discover",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Anchor A at seat zero; trace opposite and clockwise adjacency modulo four.",
+      "parameters": {
+        "prompt": "Anchor A at seat zero; trace opposite and clockwise adjacency modulo four.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "A",
+            "seat": 0
+          },
+          {
+            "kind": "opposite",
+            "left": "A",
+            "right": "C"
+          },
+          {
+            "kind": "clockwise_next",
+            "left": "B",
+            "right": "C"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Discover",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "predict",
+      "intent": "predict",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Who is opposite B under the stated clues?",
+      "parameters": {
+        "prompt": "Who is opposite B under the stated clues?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Circular arrangement with opposite seats"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Predict",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "construct",
+      "intent": "construct",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Enumerate anchored seatings and apply modular offsets.",
+      "parameters": {
+        "prompt": "Enumerate anchored seatings and apply modular offsets.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "A",
+            "seat": 0
+          },
+          {
+            "kind": "opposite",
+            "left": "A",
+            "right": "C"
+          },
+          {
+            "kind": "clockwise_next",
+            "left": "B",
+            "right": "C"
+          }
+        ]
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Build",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "break",
+      "intent": "compare",
+      "widget_id": "constraint_puzzle",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Remove the clockwise clue and show that multiple boards can satisfy opposite relation.",
+      "parameters": {
+        "prompt": "Remove the clockwise clue and show that multiple boards can satisfy opposite relation.",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "arrange_and_explain",
+        "entities": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "seats": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "constraints": [
+          {
+            "kind": "fixed",
+            "entity": "A",
+            "seat": 0
+          },
+          {
+            "kind": "opposite",
+            "left": "A",
+            "right": "C"
+          },
+          {
+            "kind": "clockwise_next",
+            "left": "B",
+            "right": "C"
+          }
+        ],
+        "contrast_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        }
+      },
+      "allowed_actions": [
+        "assign",
+        "unassign",
+        "reset",
+        "submit"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Break",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "transfer",
+      "intent": "transfer",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Six-seat circle anchored P at zero; Q opposite P; R immediately clockwise of Q. Locate R.",
+      "parameters": {
+        "prompt": "Six-seat circle anchored P at zero; Q opposite P; R immediately clockwise of Q. Locate R.",
+        "model_inputs": {
+          "entities": [
+            "P",
+            "Q",
+            "R",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "P",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "P",
+              "right": "Q"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "Q",
+              "right": "R"
+            }
+          ]
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Circular arrangement with opposite seats",
+        "stimulus": "Six-seat circle anchored P at zero; Q opposite P; R immediately clockwise of Q. Locate R."
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Transfer",
+        "evidence_mode": "formative_only"
+      }
+    },
+    {
+      "id": "return",
+      "intent": "retrieve",
+      "widget_id": "language_lab",
+      "simulation_engine_id": null,
+      "scored": false,
+      "objective": "Why anchor one person when rotation is irrelevant?",
+      "parameters": {
+        "prompt": "Why anchor one person when rotation is irrelevant?",
+        "model_inputs": {
+          "entities": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "seats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "constraints": [
+            {
+              "kind": "fixed",
+              "entity": "A",
+              "seat": 0
+            },
+            {
+              "kind": "opposite",
+              "left": "A",
+              "right": "C"
+            },
+            {
+              "kind": "clockwise_next",
+              "left": "B",
+              "right": "C"
+            }
+          ],
+          "model_name": "Circular arrangement with opposite seats",
+          "presentation_recipe": "constraint_board"
+        },
+        "presentation_recipe": "constraint_board",
+        "response_mode": "explain",
+        "mode": "sentence_construction",
+        "title": "Circular arrangement with opposite seats"
+      },
+      "allowed_actions": [
+        "submit",
+        "reset"
+      ],
+      "assessment_ref": null,
+      "hints": [
+        "Opposite requires even seat count; distinguish clockwise from facing-relative right."
+      ],
+      "misconception_ids": [],
+      "completion_condition": "student_action_required",
+      "personalization_metadata": {
+        "golden_stage": "Return",
+        "evidence_mode": "formative_only"
+      }
+    }
+  ],
+  "hints": [],
+  "misconception_ids": [],
+  "completion_condition": "all_activities_complete",
+  "personalization_metadata": {
+    "canonical_skill": "reasoning.seating_arrangements",
+    "objective_hint": "Circular arrangement with opposite seats",
+    "independent_assessment_eligible": false,
+    "repair_suitable": false,
+    "transfer_suitable": true,
+    "prism_candidate": {
+      "status": "CANDIDATE_UNPUBLISHED",
+      "domain": "reasoning",
+      "prd_section": "H3.3/I3.3/J1",
+      "named_model": "Circular arrangement with opposite seats",
+      "proposed_canonical_skill": "reasoning.seating_arrangements",
+      "previous_version": 1,
+      "existing_skill_preserved": true,
+      "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
+      "learning_mode": "formative_only",
+      "model_conditions": "Opposite requires even seat count; distinguish clockwise from facing-relative right.",
+      "probe_policy": "Do not diagnose from wrong response alone; use review-approved competing-hypothesis probes. Unknown is permitted.",
+      "repair_plan": "Use the Break contrast to isolate the wrong model, then a distinct formative example. No independent closure from guided work.",
+      "fresh_family_status": "BLOCKED_PENDING_REVIEWED_INDEPENDENT_BINDING",
+      "retention_status": "BLOCKED_PENDING_SRS_BINDING",
+      "rendering_status": "BLOCKED_SHARED_PARAMETERS_AND_STAGE_GUARDS",
+      "accessibility_requirements": "Keyboard operability, textual state/units, readable focus, no reliance on color or motion; reduced-motion equivalent.",
+      "resume_requirements": [
+        "content_version",
+        "activity_id",
+        "authored_model_inputs",
+        "server_owned_cursor",
+        "formative_attempt_state"
+      ],
+      "release_status": "NOT_APPROVED",
+      "prior_prerequisites": [],
+      "model_function": "app.content.curriculum.prism_models.valid_arrangements"
+    }
+  },
+  "prerequisites": []
+}

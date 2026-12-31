@@ -748,7 +748,7 @@
     "lesson_id": "kinetic.python.010.v2",
     "planning_id": "plan.python.010",
     "title": "Aliasing",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "skill_id": "python.object_references",
     "srs_concept_tag": "python.object_references",
     "domain": "python",
@@ -767,24 +767,24 @@
     ],
     "concept_explanation": {
       "title": "Aliasing",
-      "text": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged."
+      "text": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. Trace name-to-object arrows after each statement. In Case A, both names reach one outer list; in Case B, there are two outer lists. A shallow copy does not recursively copy nested mutable objects. Rebinding b to a new list is not mutation. Do not infer a diagnosis from one mistaken prediction."
     },
     "worked_example": {
       "title": "Compare two Python examples",
-      "problem": "Select a case, predict output and compare.",
+      "problem": "Before reveal, draw each name and list identity; predict the changed slot in both lists. Compare authored output, then repeat in the actual Python compiler.",
       "code": "a = [1, 2]\nb = a\nb[0] = 8\nprint(a, b)\n",
       "expected_stdout": "[8, 2] [8, 2]\n",
       "explanation": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged.",
       "compile_standard": "python3",
       "teaching_cases": [
         {
-          "label": "Case A: a",
+          "label": "Alias the outer list",
           "code": "a = [1, 2]\nb = a\nb[0] = 8\nprint(a, b)\n",
           "illustrative_output": "[8, 2] [8, 2]\n",
           "reasoning": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. This case prints \"[8, 2] [8, 2]\"."
         },
         {
-          "label": "Case B: a.copy()",
+          "label": "Copy the outer list",
           "code": "a = [1, 2]\nb = a.copy()\nb[0] = 8\nprint(a, b)\n",
           "illustrative_output": "[1, 2] [8, 2]\n",
           "reasoning": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. This case prints \"[1, 2] [8, 2]\"."
@@ -829,10 +829,11 @@
     ],
     "transfer_task": {
       "title": "Apply independently",
-      "problem": "Draw an object-reference diagram for two aliases and a third copy."
+      "problem": "Create a nested grid with two independently created rows, set the first cell of the first row to 9 and print the grid. Contrast [[0,0]] * 2 (shared row) with [[0,0] for _ in range(2)] (distinct rows). Expected contrast [[9,0],[9,0]] versus [[9,0],[0,0]]. Explain why copying only the outer list would not repair shared inner rows."
     },
     "source_provenance": {
-      "source": "Original Python placement-oriented teaching; no employer attribution"
+      "source": "Original Python placement-oriented teaching; no employer attribution",
+      "reconciliation_note": "FORGE programming-only candidate revision against pinned 42949716036075058cdd0f8dd462b92b86c61ba2; no release authorization."
     },
     "review_state": "unverified"
   },
