@@ -62,4 +62,32 @@ const rejects=[['scan',{values:'',target:'1'}],['binary',{values:'2,1',target:'2
 test('sort engines agree with numeric order on many deterministic arrays',()=>{let x=123456789;for(let i=0;i<80;i++){const a=Array.from({length:i%12+1},()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x%21-10});const expected=[...a].sort((a,b)=>a-b);for(const name of ['insertion','mergeSort','quickSort'])assert.deepEqual(r(name,{values:a.join(',')}),expected)}});
 test('Kadane agrees with brute force across deterministic cases',()=>{let x=123;for(let i=0;i<60;i++){const a=Array.from({length:i%8+1},()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x%17-8});let best=-Infinity;for(let l=0;l<a.length;l++){let s=0;for(let j=l;j<a.length;j++){s+=a[j];best=Math.max(best,s)}}assert.equal(r('kadane',{values:a.join(',')}),best)}});
 test('frame snapshots remain unchanged after later steps',()=>{const out=runLab('insertion',{values:'3,2,1'});assert.deepEqual(out.frames[0].cells.map(c=>c.value),[3,2,1]);assert.deepEqual(out.result,[1,2,3])});
+test('fixed window shows removal before addition, without updating the best on an incomplete window',()=>{
+ const out=runLab('fixedWindow',{values:'-8,-1,-3',k:'2'});
+ assert.equal(out.result,-4);
+ assert.equal(out.frames.length,3);
+ assert.match(out.frames[0].detail,/sum -9; best -9/i);
+ assert.match(out.frames[1].detail,/-9 - \(-8\) = -1/);
+ assert.match(out.frames[1].detail,/incomplete; best remains -9/i);
+ assert.deepEqual(out.frames[1].cells.filter(c=>c.active).map(c=>c.label),['1']);
+ assert.match(out.frames[2].detail,/-1 \+ \(-3\) = -4/);
+ assert.deepEqual(out.frames[2].cells.filter(c=>c.active).map(c=>c.label),['1','2']);
+});
+test('fixed-window results and transitions match brute force for bounded signed inputs',()=>{
+ let seed=21;
+ for(let length=1;length<=12;length++){
+  const values=Array.from({length},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%21-10});
+  for(let k=1;k<=length;k++){
+   const out=runLab('fixedWindow',{values:values.join(','),k:String(k)});
+   const sums=Array.from({length:length-k+1},(_,i)=>values.slice(i,i+k).reduce((sum,v)=>sum+v,0));
+   assert.equal(out.result,Math.max(...sums));
+   assert.equal(out.frames.length,1+2*(length-k));
+   for(let i=0;i<sums.length;i++){
+    const frame=out.frames[i===0?0:2*i];
+    assert.equal(frame.cells.filter(c=>c.active).length,k);
+    assert.ok(frame.detail.includes(`= ${sums[i]}`)||i===0&&frame.detail.includes(`sum ${sums[i]}`));
+   }
+  }
+ }
+});
 test('trace/reconstruction controls are deterministic and unscored',()=>{assert.equal(traceFrames({trace:['A','B']}).length,2);const order=reconstructionOrder(4,'plan.c.001');assert.deepEqual([...order].sort(),[0,1,2,3]);assert.equal(evaluateReconstruction(order,4),false);assert.equal(evaluateReconstruction([0,1,2,3],4),true)});

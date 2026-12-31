@@ -18,7 +18,21 @@ prefix(v){const a=csv(v.values),p=[0],f=[fr('Start with sentinel','P[0] = 0.',p)
 difference(v){const n=num(v.n,1,MAX),d=Array(n+1).fill(0),f=[fr('Initialize','Difference array includes a sentinel.',[...d])];const updates=String(v.updates).trim()?String(v.updates).split(','):[];if(updates.length>16)throw Error('Use at most 16 updates.');for(const s of updates){const q=s.split(':');if(q.length!==3)throw Error('Use left:right:delta.');const l=num(q[0],0,n-1),r=num(q[1],l,n-1),x=num(q[2],-1000,1000);d[l]+=x;d[r+1]-=x;f.push(fr(`Range ${l}..${r}`,`Add ${x} at ${l}; subtract it at ${r+1}.`,[...d],[l,r+1]))}let sum=0;const a=[];for(let i=0;i<n;i++){sum+=d[i];a.push(sum);f.push(fr(`Reconstruct ${i}`,`Running sum = ${sum}.`,[...a],[i]))}return done(f,a)},
 twoSum(v){const a=csv(v.values),target=num(v.target),f=[],m=new Map();for(let i=0;i<a.length;i++){const need=target-a[i];f.push(fr(`Find complement ${need}`,m.has(need)?'Complement already seen.':'Store current value after lookup.',a,[i],{headers:['Seen','Index'],rows:[...m]}));if(m.has(need))return done(f,[m.get(need),i]);if(!m.has(a[i]))m.set(a[i],i)}return done(f,null)},
 twoPointers(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<r){const s=a[l]+a[r];f.push(fr(`Compare ${l} and ${r}`,`${a[l]} + ${a[r]} = ${s}. ${s===target?'Found.':s<target?'Move left rightward.':'Move right leftward.'}`,a,[l,r]));if(s===target)return done(f,[l,r]);s<target?l++:r--}return done(f,null)},
-fixedWindow(v){const a=csv(v.values),k=num(v.k,1,a.length),f=[];let sum=0,best=-Infinity;for(let i=0;i<a.length;i++){sum+=a[i];if(i>=k)sum-=a[i-k];if(i>=k-1){best=Math.max(best,sum);f.push(fr(`Window ${i-k+1}..${i}`,`Sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>i-k+1+j)))}}return done(f,best)},
+fixedWindow(v){
+ const a=csv(v.values),k=num(v.k,1,a.length),f=[];
+ let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum;
+ f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j)));
+ for(let i=k;i<a.length;i++){
+  const outgoing=i-k,previous=sum;
+  sum-=a[outgoing];
+  f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j)));
+  const remaining=sum;
+  sum+=a[i];
+  best=Math.max(best,sum);
+  f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
+ }
+ return done(f,best);
+},
 variableWindow(v){const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];let l=0,sum=0,best=0;for(let r=0;r<a.length;r++){sum+=a[r];f.push(fr('Expand',`Add ${a[r]}; sum ${sum}.`,a,[r]));while(l<=r&&sum>k){sum-=a[l++];f.push(fr('Shrink',`New left ${l}; sum ${sum}.`,a,l<=r?[l,r]:[]))}best=Math.max(best,r-l+1);f.push(fr('Valid window',`Length ${r-l+1}; best ${best}.`,a,Array.from({length:r-l+1},(_,j)=>l+j)))}return done(f,best)},
 kadane(v){const a=csv(v.values),f=[];let cur=a[0],best=cur;for(let i=0;i<a.length;i++){if(i)cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);f.push(fr(`End at ${i}`,`Best ending here: ${cur}; global best: ${best}.`,a,[i]))}return done(f,best)},
 binary(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<=r){const m=l+Math.floor((r-l)/2),x=a[m];f.push(fr(`Inspect midpoint ${m}`,`Search bounds ${l}..${r}; ${x===target?'match':x<target?'discard left half':'discard right half'}.`,a,[m]));if(x===target)return done(f,m);x<target?l=m+1:r=m-1}return done(f,-1)},
