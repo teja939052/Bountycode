@@ -4,9 +4,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
 import { setAuthToken } from "../services/api/request";
 import { compilerApi } from "../services/api/coding";
-import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, runBrowserVisualTrace, type PracticeResult } from "../services/browserCompiler";
+import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
 
-vi.mock("@monaco-editor/react", () => ({ default: () => null }));
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
   canBackgroundCompile: vi.fn(() => false),
@@ -15,11 +14,9 @@ vi.mock("../services/browserCompiler", () => ({
   prepareBrowserRuntime: vi.fn(),
   precompileBrowserCode: vi.fn(),
   runBrowserCode: vi.fn(),
-  runBrowserVisualTrace: vi.fn(),
 }));
 
 const runMock = vi.mocked(runBrowserCode);
-const visualTraceMock = vi.mocked(runBrowserVisualTrace);
 const result = (stdout: string): PracticeResult => ({
   stdout, stderr: "", success: true, exit_code: 0, execution_time: 1,
   source: "browser-practice", verified: false,
@@ -37,7 +34,6 @@ function workspace() {
 
 describe("public compiler execution lifecycle", () => {
   beforeEach(() => runMock.mockReset());
-  beforeEach(() => visualTraceMock.mockReset());
   afterEach(()=>{cleanup(); setAuthToken(null); localStorage.clear(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs();});
 
   it.each([
@@ -60,26 +56,28 @@ describe("public compiler execution lifecycle", () => {
     expect(runMock).not.toHaveBeenCalled();
   });
 
-  it("keeps the visualizer off the initial execution path", () => {
+  it("only exposes the essential workspace and puts Run before the editor", () => {
     workspace();
-    expect(screen.queryByRole("region", {name: "BountyForge visual lens"})).not.toBeInTheDocument();
-    expect(screen.getByRole("button", {name: "Open BountyForge visual lens"})).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("navigation", {name:"Compiler languages"})).toBeInTheDocument();
+    const run = screen.getByRole("button", {name:"Run code"});
+    const source = screen.getByRole("textbox", {name:"Source code"});
+    expect(run).toBeEnabled();
+    expect(run.compareDocumentPosition(source) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toBeInTheDocument();
+    expect(screen.getByRole("region", {name:"Program output"})).toBeInTheDocument();
+    expect(screen.queryByRole("button", {name:/visual|trace|upload|download|fullscreen/i})).not.toBeInTheDocument();
     expect(runMock).not.toHaveBeenCalled();
-    expect(visualTraceMock).not.toHaveBeenCalled();
   });
 
-  it("aborts a captured trace when its source is edited", async () => {
-    let resolve!: (value: any) => void;
-    visualTraceMock.mockImplementationOnce(() => new Promise(r => { resolve = r; }));
+  it("runs edited source and input directly from the simple workspace", async () => {
+    vi.mocked(canBackgroundCompile).mockReturnValue(false);
+    runMock.mockResolvedValueOnce(result("42"));
     workspace();
-    fireEvent.click(screen.getByRole("button", {name: "Open BountyForge visual lens"}));
-    fireEvent.click(screen.getByRole("button", {name: "Capture actual runtime trace"}));
-    const signal = visualTraceMock.mock.calls[0][3];
-    fireEvent.click(screen.getByRole("button", {name: "Light editor"}));
-    fireEvent.change(screen.getByRole("textbox", {name: "Source code"}), {target: {value: "print(42)"}});
-    expect(signal?.aborted).toBe(true);
-    await act(async () => resolve({version:"bountyforge-runtime-v1", evidence:"runtime-trace", complete:true, truncated:false, events:[], executionMs:1, language:"python"}));
-    expect(screen.queryByText("runtime-1")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print(int(input()) + 1)"}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"41"}});
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(runMock.mock.calls[0].slice(0,3)).toEqual(["python","print(int(input()) + 1)","41"]);
+    expect(screen.getByText("42")).toBeInTheDocument();
   });
 
   it("runs the full isolated compiler even when the legacy Quick flag is enabled", async () => {
@@ -102,13 +100,13 @@ describe("public compiler execution lifecycle", () => {
     workspace();
     const terminal = screen.getByRole("complementary", {name:"Input and output chamber"});
     expect(within(terminal).getByText("Idle")).toBeInTheDocument();
-    fireEvent.click(within(terminal).getByRole("button", {name:"Run code"}));
+    fireEvent.click(screen.getByRole("button", {name:"Run code"}));
     expect(within(terminal).getByText("Running")).toBeInTheDocument();
     await act(async () => pending.resolve({...result("partial stdout"), success:false, exit_code:1, stderr:"runtime error"}));
     expect(within(terminal).getByText("Error")).toBeInTheDocument();
     expect(within(terminal).getByText("partial stdout")).toBeInTheDocument();
     expect(within(terminal).getByText("runtime error")).toBeInTheDocument();
-    fireEvent.click(within(terminal).getByRole("button", {name:"Reset code"}));
+    fireEvent.click(screen.getByRole("button", {name:"Reset code"}));
     expect(within(terminal).getByText("Idle")).toBeInTheDocument();
     expect(within(terminal).queryByText("runtime error")).not.toBeInTheDocument();
   });
@@ -147,43 +145,6 @@ describe("public compiler execution lifecycle", () => {
     vi.mocked(canBackgroundCompile).mockReturnValue(false);
     workspace();
     expect(prepareBrowserRuntime).not.toHaveBeenCalled();
-  });
-
-  it("opens the visual lens without starting or blocking execution", async () => {
-    vi.stubEnv("VITE_BOUNTYFORGE_QUICK", "true");
-    workspace();
-    fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
-    expect(runMock).not.toHaveBeenCalled();
-    expect(screen.getByText("Building a visual replay off the execution path…")).toBeInTheDocument();
-    await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
-    expect(screen.getByText("Static code lens")).toBeInTheDocument();
-    expect(runMock).not.toHaveBeenCalled();
-  });
-
-  it("plays actual runtime evidence independently from the static replay", async () => {
-    vi.stubEnv("VITE_BOUNTYFORGE_QUICK", "true");
-    visualTraceMock.mockResolvedValue({
-      version: "bountyforge-runtime-v1",
-      evidence: "runtime-trace",
-      complete: true,
-      truncated: false,
-      executionMs: 1,
-      language: "python",
-      events: [
-        { id: "runtime-0", kind: "operation", label: "constant instruction", evidence: "runtime-trace", payload: { op_index: 0 } },
-        { id: "runtime-1", kind: "output", label: "Write value", evidence: "runtime-trace", payload: { value: 2 } },
-      ],
-    });
-    workspace();
-    fireEvent.click(screen.getByRole("button", { name: "Open BountyForge visual lens" }));
-    await act(async () => new Promise((resolve) => setTimeout(resolve, 5)));
-    fireEvent.click(screen.getByRole("button", { name: "Capture actual runtime trace" }));
-    const runtimeTheatre = await screen.findByRole("region", { name: "BountyForge runtime theatre" });
-    expect(within(runtimeTheatre).getByText("Step 1 / 2")).toBeInTheDocument();
-    expect(within(runtimeTheatre).getByText("constant instruction")).toBeInTheDocument();
-    fireEvent.click(within(runtimeTheatre).getByRole("button", { name: "Next runtime event" }));
-    expect(await within(runtimeTheatre).findByText("Step 2 / 2")).toBeInTheDocument();
-    expect(within(runtimeTheatre).getByText("Write value")).toBeInTheDocument();
   });
 
   it("requests an empty Python runtime on eligible editor visits and cancels on exit", () => {
