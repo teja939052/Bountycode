@@ -6,7 +6,7 @@ from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
 from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
-from app.services.compiler_result import normalize_piston_response
+from app.services.compiler_result import normalize_piston_response, case_projection, aggregate_cases
 
 
 # ─── Multi-language helper functions ────────────────────────────────
@@ -551,83 +551,41 @@ int main() {
         language: str,
         test_cases: List[Dict[str, str]],
         function_name: str = "",
+        *,
+        timeout: int = 5,
+        execute_case=None,
     ) -> Dict[str, Any]:
-        """
-        Execute code against multiple test cases in parallel using asyncio.gather.
-        Returns pass/fail for each test case at lightning speed.
-        """
-        if not test_cases:
-            return {"success": False, "all_passed": False, "passed_count": 0, "total_count": 0, "score": 0, "error": "No grading test cases configured"}
-        if len(test_cases) > self.MAX_TEST_CASES:
-            return {
-                "success": False,
-                "error": f"Too many test cases. Maximum allowed is {self.MAX_TEST_CASES}.",
-            }
+        """Grade stdin/stdout cases using one aggregation path for sync and queued runs."""
+        if not test_cases or len(test_cases) > self.MAX_TEST_CASES:
+            return {"success": False, "all_passed": False, "error": "Invalid grading case count"}
+        if any(not isinstance(case, dict) for case in test_cases):
+            return {"success": False, "all_passed": False, "error": "Invalid grading case"}
+        if language.lower() not in self.SUPPORTED_LANGUAGES:
+            return {"success": False, "error": "Unsupported grading language"}
+        # The old local function-call oracle is disabled. A stdin/stdout run
+        # must never be presented as an invoked function's test result.
+        if function_name:
+            return {"success": False, "all_passed": False,
+                    "error": "Function-based grading unavailable on this runtime."}
 
-        lang = language.lower()
-        if lang not in self.SUPPORTED_LANGUAGES:
-            return {
-                "success": False,
-                "error": f"Language '{language}' is not supported",
-                "supported_languages": list(self.SUPPORTED_LANGUAGES.keys()),
-            }
-
-        # ── Oracle path: batch ALL test cases into ONE local sandbox run ──
-        # Zero Piston API calls for Python submissions (the default language).
-        if lang == "python":
-            oracle = await self._grade_python_batched(
-                source_code, test_cases, function_name=function_name or ""
-            )
-            if oracle is not None:
-                return oracle
-            # Oracle unavailable (no local interpreter etc.) → legacy per-case path.
-
+        timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
+        runner = execute_case or self.execute_code
         tc_semaphore = asyncio.Semaphore(6)
 
-        async def run_single_test(idx: int, case: Dict[str, str]):
+        async def run_single_test(idx, case):
             async with tc_semaphore:
                 stdin = case.get("input", "")
                 if not isinstance(stdin, str):
-                    stdin = CodeExecutionEngine._normalize_text(stdin)
-                expected = case.get("expected", case.get("expected_output", ""))
-                is_hidden = case.get("is_hidden", False)
+                    stdin = self._normalize_text(stdin)
+                try:
+                    execution = await runner(source_code, language, stdin, timeout)
+                    return case_projection(idx, case, execution, self._normalize_text)
+                except Exception:
+                    # No provider exception text, hidden input or partial score.
+                    return None
 
-                execution = await self.execute_code(source_code, language, stdin)
-                passed = False
-                actual = ""
-
-                if execution["success"]:
-                    actual = self._normalize_text(execution["stdout"])
-                    passed = actual == self._normalize_text(expected)
-                else:
-                    actual = execution.get("error", "Execution failed")
-
-                return {
-                    "test_case_index": idx + 1,
-                    "passed": passed,
-                    "is_hidden": is_hidden,
-                    "input": stdin if not is_hidden else "[HIDDEN]",
-                    "expected": expected if not is_hidden else "[HIDDEN]",
-                    "actual": actual if not is_hidden else "[HIDDEN]",
-                    "error": execution.get("error") if not execution["success"] else None,
-                    "execution_time": execution.get("execution_time", 0),
-                }
-
-        tasks = [run_single_test(idx, case) for idx, case in enumerate(test_cases)]
-        results = await asyncio.gather(*tasks)
-
-        passed_count = sum(1 for r in results if r["passed"])
-        all_passed = passed_count == len(test_cases)
-
-        return {
-            "success": True,
-            "all_passed": all_passed,
-            "passed_count": passed_count,
-            "total_count": len(test_cases),
-            "score": round(passed_count / len(test_cases) * 100, 1) if test_cases else 0,
-            "summary": f"{passed_count}/{len(test_cases)} Test Cases Passed",
-            "results": list(results),
-        }
+        results = await asyncio.gather(*(run_single_test(idx, case) for idx, case in enumerate(test_cases)))
+        return aggregate_cases(results, len(test_cases))
 
     async def generate_execution_trace(
         self, code: str, language: str, stdin: str = "",

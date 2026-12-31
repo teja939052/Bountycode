@@ -169,7 +169,7 @@ class DockerSandbox:
 
         # Generate unique filenames
         job_id = str(uuid.uuid4())[:8]
-        filename = f"main.{config['file_ext']}"
+        filename = "Main.java" if lang == "java" else f"main.{config['file_ext']}"
         output_name = f"main_{job_id}"
 
         # Prepare code file
@@ -178,13 +178,8 @@ class DockerSandbox:
             with open(code_path, "w") as f:
                 f.write(code)
 
-            # For Java, ensure class name matches filename
-            if lang == "java":
-                # Extract or enforce class name
-                if "public class" not in code:
-                    code = f"public class Main {{\n    public static void main(String[] args) {{\n        // Your code here\n    }}\n}}"
-                    with open(code_path, "w") as f:
-                        f.write(code)
+            # Compile the exact submitted Java source; never replace a learner's
+            # program with a successful empty Main class.
 
             client = await self._get_client()
             started = time.perf_counter()
@@ -312,8 +307,8 @@ class DockerSandbox:
                     sock._sock.shutdown(1)  # SHUT_WR
 
                 result = container.wait(timeout=timeout)
-                logs = container.logs(stdout=True, stderr=True).decode("utf-8", errors="replace")
-                stdout, stderr = self._split_logs(logs)
+                stdout = container.logs(stdout=True, stderr=False).decode("utf-8", errors="replace")
+                stderr = container.logs(stdout=False, stderr=True).decode("utf-8", errors="replace")
                 return result, stdout, stderr
 
             result, stdout, stderr = await asyncio.wait_for(

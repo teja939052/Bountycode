@@ -1,3 +1,4 @@
+import asyncio
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional, Dict, Any
 from pydantic import BaseModel
@@ -228,7 +229,7 @@ async def static_analysis(
         raise HTTPException(status_code=404, detail="Problem not found")
     
     static_judge = StaticJudge()
-    result = static_judge.analyze(submission.code, submission.language)
+    result = await asyncio.to_thread(static_judge.analyze, submission.code, submission.language)
     
     return {
         "problem_id": problem_id,

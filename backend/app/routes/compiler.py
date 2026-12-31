@@ -185,6 +185,7 @@ async def execute_test_cases(req: ExecuteTestCasesRequest, user=Depends(get_curr
             language=req.language,
             test_cases=req.test_cases,
             function_name=getattr(req, "function_name", "") or "",
+            timeout=timeout,
         )
 
 

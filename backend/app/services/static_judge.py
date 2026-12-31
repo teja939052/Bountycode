@@ -1,4 +1,5 @@
 import ast
+import os
 import re
 from typing import Dict, List, Any, Optional, Tuple
 from dataclasses import dataclass
@@ -53,6 +54,8 @@ class StaticJudge:
             result.update(self._analyze_python(code))
         elif language == "javascript":
             result.update(self._analyze_javascript(code))
+        elif language == "java" and os.environ.get("BOUNTYCODE_JAVA_AST_ENABLED") == "1":
+            result.update(self._analyze_java_ast(code))
         elif language in ("cpp", "c", "java"):
             result.update(self._analyze_c_family(code, language))
         else:
@@ -142,6 +145,29 @@ class StaticJudge:
         out["conditionals"].sort(key=lambda item: item["lineno"])
         # Syntax alone cannot establish asymptotic complexity, execution order,
         # variable values or a learner's misconception. Leave complexity unknown.
+        return out
+
+    def _analyze_java_ast(self, code: str) -> Dict[str, Any]:
+        from app.services.java_ast_adapter import analyze_java_syntax
+
+        out = analyze_java_syntax(code)
+        if not out["ast_valid"]:
+            return out
+        nodes = out["ast_nodes"]
+        kinds = {node["kind"] for node in nodes}
+        out["patterns"] = {
+            "has_for_loop": bool(kinds & {"FOR_LOOP", "ENHANCED_FOR_LOOP"}),
+            "has_while_loop": bool(kinds & {"WHILE_LOOP", "DO_WHILE_LOOP"}),
+            "has_if": "IF" in kinds,
+            "has_switch": bool(kinds & {"SWITCH", "SWITCH_EXPRESSION"}),
+            "has_function": "METHOD" in kinds,
+        }
+        out["loops"] = [
+            {"type": "for" if node["kind"] in {"FOR_LOOP", "ENHANCED_FOR_LOOP"} else "while",
+             "lineno": node["lineno"]}
+            for node in nodes if node["kind"] in {"FOR_LOOP", "ENHANCED_FOR_LOOP", "WHILE_LOOP", "DO_WHILE_LOOP"}
+        ]
+        out["conditionals"] = [{"lineno": node["lineno"]} for node in nodes if node["kind"] == "IF"]
         return out
 
     def _analyze_javascript(self, code: str) -> Dict[str, Any]:

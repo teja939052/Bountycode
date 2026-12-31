@@ -1060,30 +1060,25 @@ def _score_text(item: SubmitOAItem, qdef: dict) -> float:
 
 
 async def _score_code(item: SubmitOAItem, qdef: dict, function_name: str = ""):
-    """Grade coding via existing CodeExecutionEngine (hidden test cases) when available."""
+    """Grade only server-owned cases; never turn infrastructure failure into a zero."""
     from app.services.code_executor import CodeExecutionEngine
-    engine = CodeExecutionEngine()
-    tcs = item.test_cases or qdef.get("test_cases", [])
-    if not tcs:
-        return 0.0, {"note": "no test cases"}
+    tcs = qdef.get("test_cases", [])
+    if not isinstance(tcs, list) or not tcs:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if not isinstance(item.answer, str):
+        raise HTTPException(422, "Code answer required")
     try:
-        result = await engine.execute_against_test_cases(
+        result = await CodeExecutionEngine().execute_against_test_cases(
             source_code=item.answer,
             language=item.language or qdef.get("language", "python"),
             test_cases=tcs,
             function_name=function_name or qdef.get("function_name", "") or "",
         )
-    except Exception as e:
-        return 0.0, {"error": str(e)}
-    if not result.get("success"):
-        return 0.0, result
-    cases = result.get("results", [])
-    if not cases:
-        passed = result.get("passed", 0)
-        total = result.get("total", len(tcs))
-        return round(100.0 * passed / max(total, 1), 1), result
-    passed = sum(1 for c in cases if c.get("passed"))
-    return round(100.0 * passed / max(len(cases), 1), 1), result
+    except Exception:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if not result.get("success") or result.get("total_count") != len(tcs):
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    return result["score"], result
 
 
 # ---------------------------------------------------------------------------

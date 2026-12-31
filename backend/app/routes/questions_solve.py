@@ -35,7 +35,7 @@ async def submit_answer(payload: SubmitAnswer, question_id: Optional[str] = None
         raise HTTPException(422, "Function-based grading requires an owned assessment session")
     hidden = question.get("hidden_test_cases") or question.get("hidden_testcases")
     visible = question.get("visible_test_cases") or []
-    if not isinstance(hidden, list) or not hidden or not isinstance(visible, list):
+    if not isinstance(hidden, list) or len(hidden) < 2 or not isinstance(visible, list) or not visible:
         raise HTTPException(422, "Validated grading cases required")
     cases = []
     for case in visible + hidden:

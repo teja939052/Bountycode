@@ -69,3 +69,52 @@ def normalize_piston_response(payload, language):
         # A signal alone is not proof of an infinite loop or misconception.
         result["error"] = "Execution terminated by the runtime."
     return result, True
+
+
+def case_projection(index, case, execution, normalize):
+    """Project a completed case, or None when a grade cannot be trusted.
+
+    Provider/transport errors (including ambiguous termination) must not be
+    assigned a score. Do not copy provider error text into hidden case DTOs.
+    """
+    if not isinstance(execution, dict) or type(execution.get("success")) is not bool:
+        return None
+    success = execution["success"]
+    exit_code = execution.get("exit_code")
+    if execution.get("error"):
+        return None
+    if success:
+        if (exit_code is not None and (type(exit_code) is not int or exit_code != 0)
+                or not isinstance(execution.get("stdout"), str)):
+            return None
+        actual = normalize(execution["stdout"])
+        passed = actual == normalize(case.get("expected", case.get("expected_output", "")))
+        error = None
+    else:
+        if not execution.get("compile_error") and (type(exit_code) is not int or exit_code == 0):
+            return None
+        actual = ""
+        passed = False
+        error = "Compilation failed." if execution.get("compile_error") else "Runtime failed."
+    hidden = bool(case.get("is_hidden", False))
+    return {
+        "test_case_index": index + 1, "passed": passed, "is_hidden": hidden,
+        "input": "[HIDDEN]" if hidden else case.get("input", ""),
+        "expected": "[HIDDEN]" if hidden else case.get("expected", case.get("expected_output", "")),
+        "actual": "[HIDDEN]" if hidden else actual,
+        "error": "Execution failed on hidden case." if hidden and error else error,
+        "execution_time": 0 if hidden else _metric(execution.get("execution_time")),
+    }
+
+
+def aggregate_cases(results, total):
+    """Only complete authoritative case results may receive a numeric score."""
+    if total <= 0 or len(results) != total or any(row is None for row in results):
+        return {"success": False, "all_passed": False, "total_count": total,
+                "error": "Grading unavailable; no score recorded. Please retry."}
+    passed = sum(row["passed"] is True for row in results)
+    return {
+        "success": True, "all_passed": passed == total, "passed_count": passed,
+        "total_count": total, "score": round(passed / total * 100, 1),
+        "summary": f"{passed}/{total} Test Cases Passed", "results": results,
+    }
