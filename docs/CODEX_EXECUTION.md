@@ -1,5 +1,7 @@
 # BountyCode — two Codex cloud sessions
 
+**Required build handbook:** [Module implementation handbook](MODULE_IMPLEMENTATION_HANDBOOK.md) and [1,359-row design index and work queue](final-sprint/module-design/README.md). Read before coding. Work the actual existing mapped source and missing gaps, using the founder-selected live Java reference alongside the pinned notebook. The handbook specifies visual recipes, Cresnel, hints, question linkage, diagnostics, repair, retest, revision and complete flow acceptance.
+
 Execution guide only. The sole product authority is [Final PRD v1.6](BOUNTYCODE_FINAL_PRD.md), especially §0A, D–J and J8. [AGENTS.md](../AGENTS.md) is binding. This guide cannot change scope, release gates or target counts. Two owners use separate GitHub branches from a verified main baseline; isolated cloud checkouts, no Windows package copies required. Never reset a branch with existing work. Each session must read the complete PRD, inspect current code and inventory, and actually open the [original Java Foundations Notebook](final-sprint/references/java-foundations-notebook.html) (blob f979bf996579f291968d8d9cf2b37ead097a6415). Use the existing implementation, no rewrite from scratch. Each owner has A–Z responsibility for their assigned slice and must collaborate on shared contracts rather than building disconnected apps.
 
 

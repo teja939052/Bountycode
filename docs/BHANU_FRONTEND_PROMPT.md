@@ -1,5 +1,7 @@
 # Bhanu Teja — Final frontend, visual learning, curriculum and question architecture
 
+**Required build handbook:** [Module implementation handbook](MODULE_IMPLEMENTATION_HANDBOOK.md) and [1,359-row design index and work queue](final-sprint/module-design/README.md). Read before coding. Work the actual existing mapped source and missing gaps, using the founder-selected live Java reference alongside the pinned notebook. The handbook specifies visual recipes, Cresnel, hints, question linkage, diagnostics, repair, retest, revision and complete flow acceptance.
+
 Branch: `codex/final-teja`. Workstreams A+B; sole related owner Jagadeesh on `codex/final-jagadeesh`. This is the final detailed execution prompt. Read AGENTS.md, [Final PRD v1.6](BOUNTYCODE_FINAL_PRD.md) in full (including D–J and J8), [Connected Learning Architecture](CONNECTED_LEARNING_ARCHITECTURE.md), [Execution Guide](CODEX_EXECUTION.md), [Jagadeesh's contract](JAGADEESH_BACKEND_PROMPT.md), and actually open [Java Foundations Notebook 01–05](final-sprint/references/java-foundations-notebook.html) (original hash f979bf996579f291968d8d9cf2b37ead097a6415). These files collectively are the task, not just context. Do not restart the platform or change its purpose. The Java preview is reference for depth, teaching, interactive quality and motion; other subjects need their own semantic layouts and palettes.
 
 ## 1. Baseline and ownership

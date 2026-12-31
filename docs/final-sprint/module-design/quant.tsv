@@ -1,0 +1,339 @@
+design_ref	priority	model	recipe	subgroup	teaching_brief	verification_or_trap	mapping_status
+G3.1-L1146	C	Place value and signed number comparison	NUM		Read digit × 10^position, use ordered number line	Compare decimals with different precision and negative values, not digit count.	UNMAPPED_DESIGN
+G3.1-L1147	C	Integer addition and subtraction	NUM		Decompose signed changes and regroup	Compute a net change across zero.	UNMAPPED_DESIGN
+G3.1-L1148	C	Integer multiplication and division	NUM		Distributivity	Divide with remainder and check dividend = divisor × quotient + remainder.	UNMAPPED_DESIGN
+G3.1-L1149	C	BODMAS and nested brackets	NUM		Evaluate grouped expressions, exponents, multiplicative then additive left-to-right	Contrast two expressions with same tokens but different grouping.	UNMAPPED_DESIGN
+G3.1-L1150	C	Fraction addition and subtraction	NUM		Common denominator, equivalent numerator	Combine unlike fractions without adding denominators.	UNMAPPED_DESIGN
+G3.1-L1151	C	Fraction multiplication and cancellation	NUM		Multiply numerators and denominators, cancel common nonzero factors	Work with nested products and verify result magnitude.	UNMAPPED_DESIGN
+G3.1-L1152	C	Fraction division and reciprocal	NUM		Divide by nonzero fraction = multiply reciprocal	Choose reciprocal of divisor, not dividend.	UNMAPPED_DESIGN
+G3.1-L1153	C	Mixed numbers and improper fractions	NUM		Whole × denominator + numerator	Translate between representations and compute remaining amount.	UNMAPPED_DESIGN
+G3.1-L1154	C	Decimal operations and unit scaling	NUM		Align place values, multiply/divide powers of ten	Find decimal arithmetic error and check decimal placement.	UNMAPPED_DESIGN
+G3.1-L1155	C	Fractions to decimals and recurring fractions	NUM		Long division and place-value equation for repeating block	Distinguish terminating and repeating, recover rational fraction.	UNMAPPED_DESIGN
+G3.1-L1156	C	Fraction-decimal-percentage equivalence	NUM		Fraction × 100%	Recognition and exact conversion of benchmark fractions without rounding.	UNMAPPED_DESIGN
+G3.1-L1157	C	Fast multiplication using distributivity	NUM		Near-base product (a+b)(a−b)=a²−b²	Choose decomposition only if easier, verify exact answer.	UNMAPPED_DESIGN
+G3.1-L1158	C	Mental addition/subtraction compensation	NUM		Add and subtract same offset	Correct compensation direction on price totals.	UNMAPPED_DESIGN
+G3.1-L1159	C	Mental squares and square roots	NUM		Square identity, integer bounding	Estimate root between consecutive squares, no unjustified shortcut.	UNMAPPED_DESIGN
+G3.1-L1160	C	Division estimation and approximation	NUM		Bound quotient by rounded values	Choose safe option when nearby values risk ambiguity.	UNMAPPED_DESIGN
+G3.1-L1161	C	Rounding, significant digits and error	NUM		Round at final step unless asked	Use nearest unit and quantify error, don't round intermediate values blindly.	UNMAPPED_DESIGN
+G3.1-L1162	C	Order of magnitude and dimensional check	NUM		Compare powers of ten and units	Reject implausible large result, derive bound.	UNMAPPED_DESIGN
+G3.1-L1163	A	Compound rational expressions	NUM		Simplify numerator/denominator respecting order/nonzero	Identify zero denominator and valid simplification.	UNMAPPED_DESIGN
+G3.2-L1169	C	Odd/even and sign rules	FACT		Parity under addition and multiplication	Determine parity without computing large values.	UNMAPPED_DESIGN
+G3.2-L1170	C	Prime/composite and prime factorization	FACT		Factor into primes	Reject treating 1 as prime.	UNMAPPED_DESIGN
+G3.2-L1171	C	Divisibility by 2, 5, 10	FACT		Inspect last digit	Infer permissible missing digits.	UNMAPPED_DESIGN
+G3.2-L1172	C	Divisibility by 3 and 9	FACT		Digit sum modulo 3/9	Find digit satisfying both stated conditions.	UNMAPPED_DESIGN
+G3.2-L1173	C	Divisibility by 4 and 8	FACT		Check last two/three digits	Use correct positions not whole digit sum.	UNMAPPED_DESIGN
+G3.2-L1174	A	Divisibility by 6, 12, 15	FACT		Combine coprime divisibility rules	Avoid testing only one factor.	UNMAPPED_DESIGN
+G3.2-L1175	A	Divisibility by 11	FACT		Alternating digit sum divisible by 11	Recover missing digit.	UNMAPPED_DESIGN
+G3.2-L1176	A	Divisibility with unknown digit or constraints	FACT		Combine residues and candidate enumeration	Report all valid digits if multiple.	UNMAPPED_DESIGN
+G3.2-L1177	C	HCF via prime exponents or Euclidean algorithm	FACT		Minimum shared exponent, gcd(a,b)	Choose largest equal grouping.	UNMAPPED_DESIGN
+G3.2-L1178	C	LCM via prime exponents	FACT		Maximum exponent, least common multiple	Synchronize cycles at first common time.	UNMAPPED_DESIGN
+G3.2-L1179	C	HCF-LCM relationship	FACT		gcd(a,b) × lcm(a,b) = absolute product for positive integers	Find missing value with consistency check.	UNMAPPED_DESIGN
+G3.2-L1180	A	HCF/LCM of fractions	FACT		For reduced positive rationals under integer-quotient divisibility: HCF=gcd(numerators)/lcm(denominators), LCM=lcm(numerators)/gcd(denominators)	Do not apply to unreduced terms or a different divisibility convention.	UNMAPPED_DESIGN
+G3.2-L1181	A	Number of divisors	FACT		If n=product p^e then product(e+1)	Count positive factors, distinguish odd/even factors.	UNMAPPED_DESIGN
+G3.2-L1182	A	Sum of divisors	FACT		Product of geometric sums for factorization	Exclude or include n according to stem.	UNMAPPED_DESIGN
+G3.2-L1183	A	Perfect squares and cubes from factors	FACT		All prime exponents multiples of 2 or 3	Find smallest multiply/divide factor.	UNMAPPED_DESIGN
+G3.2-L1184	A	Trailing zero count in factorials	FACT		Sum floor(n/5^k) for base ten	Avoid counting only multiples of five.	UNMAPPED_DESIGN
+G3.2-L1185	A	Highest power of prime in factorial	FACT		Sum floor(n/p^k)	Compute valuation and compare requested factors.	UNMAPPED_DESIGN
+G3.2-L1186	C	Remainder after arithmetic	FACT		Reduce modulo m > 0	Combine addition/multiplication with nonnegative remainder.	UNMAPPED_DESIGN
+G3.2-L1187	A	Unit digits of powers	FACT		Residue cycle mod 10	Handle exponent multiple of period and zero exponent.	UNMAPPED_DESIGN
+G3.2-L1188	A	Last two digits and periodicity	FACT		Work modulo 100, verify cycle	Avoid using unit-digit cycle for two digits.	UNMAPPED_DESIGN
+G3.2-L1189	A	Remainder when divisor changes	FACT		Express n=dq+r	Recognize missing quotient information.	UNMAPPED_DESIGN
+G3.2-L1190	A	Same remainder / different remainder constraints	FACT		Use gcd of differences or shifted integers	Reject candidates violating remainder < divisor.	UNMAPPED_DESIGN
+G3.2-L1191	A	Consecutive numbers and divisibility	FACT		Express n,n+1,...	Show divisibility by product-factor pattern where justified.	UNMAPPED_DESIGN
+G3.2-L1192	E	Chinese remainder style small systems	FACT		Enumerate or combine congruences using compatible moduli	Check solution existence, not assumed coprime.	UNMAPPED_DESIGN
+G3.2-L1193	E	Number base conversions	FACT		Positional expansion and repeated division	Convert and check digit validity.	UNMAPPED_DESIGN
+G3.3-L1199	C	Exponent basics and repeated multiplication	FACT		For integer powers, a^m means repeated product	Distinguish a^2 from 2a.	UNMAPPED_DESIGN
+G3.3-L1200	C	Product and quotient of like bases	FACT		a^m × a^n = a^(m+n);  a^m/a^n = a^(m−n) for a≠0	Reject applying to addition or different bases.	UNMAPPED_DESIGN
+G3.3-L1201	C	Power of a power and products	FACT		(a^m)^n=a^(mn), (ab)^n=a^n b^n where defined	Distinguish nested power and multiplication.	UNMAPPED_DESIGN
+G3.3-L1202	C	Zero and negative exponents	FACT		a^0=1 and a^−n=1/a^n for nonzero a	Handle sign, zero base restrictions.	UNMAPPED_DESIGN
+G3.3-L1203	A	Fractional exponents and radical conversion	FACT		a^(1/n)=nth root on valid real domain	Respect nonnegative base for even root.	UNMAPPED_DESIGN
+G3.3-L1204	A	Compare exponentials	FACT		For base >1 increasing, 0<base<1 decreasing	Compare without gigantic computation.	UNMAPPED_DESIGN
+G3.3-L1205	A	Scientific notation products and ratios	FACT		(a×10^m)(b×10^n)=(ab)×10^(m+n)	Normalize coefficient and exponent.	UNMAPPED_DESIGN
+G3.3-L1206	A	Square root and cube root simplification	FACT		Extract perfect square/cube factors from valid radicals	Distinguish √(a+b) from √a+√b.	UNMAPPED_DESIGN
+G3.3-L1207	A	Surd arithmetic and conjugate	FACT		Like radicals combine, (a+b√c)(a−b√c)=a²−b²	Simplify safely, handle denominator nonzero.	UNMAPPED_DESIGN
+G3.3-L1208	A	Rationalizing denominators	FACT		Multiply valid conjugate factor / itself	Recover equivalent expression without rounding.	UNMAPPED_DESIGN
+G3.3-L1209	A	Logarithm meaning and domain	FACT		log_b x=y iff b^y=x, x>0,b>0,b≠1	Identify invalid argument/base.	UNMAPPED_DESIGN
+G3.3-L1210	A	Log product, quotient and power	FACT		log_b(xy)=log_b x+log_b y, log_b(x/y)=difference, log_b(x^k)=k log_b x valid individually	Reject log(x+y) splitting.	UNMAPPED_DESIGN
+G3.3-L1211	A	Log change of base	FACT		log_b x=log_c x/log_c b with valid bases	Choose easier equivalent expression.	UNMAPPED_DESIGN
+G3.3-L1212	A	Simple exponential and log equations	FACT		Match bases or apply valid log/inverse	Check original domain and candidate roots.	UNMAPPED_DESIGN
+G3.3-L1213	E	Exponential growth versus linear growth	FACT		a×r^t versus a+dt; Identify trend and model limits	not all growth is exponential.	UNMAPPED_DESIGN
+G3.4-L1219	C	Simplest ratio and common units	RATIO		Divide both terms by shared factor	Convert different units before ratio.	UNMAPPED_DESIGN
+G3.4-L1220	C	Equivalent ratios and missing term	RATIO		a/b=c/d with nonzero denominators	Find missing value with cross-product.	UNMAPPED_DESIGN
+G3.4-L1221	C	Part-to-part versus part-to-whole	RATIO		a:b means a/(a+b) share of first of two	Choose correct denominator.	UNMAPPED_DESIGN
+G3.4-L1222	C	Divide a total in ratio	RATIO		Share = total × part weight/sum weights	Reconcile whole and shares.	UNMAPPED_DESIGN
+G3.4-L1223	C	Three-part ratio with common term	RATIO		Scale to same shared component	Merge two ratios without adding ratio terms.	UNMAPPED_DESIGN
+G3.4-L1224	C	Direct proportion	RATIO		y=kx	Predict scaling while fixed factor held.	UNMAPPED_DESIGN
+G3.4-L1225	C	Inverse proportion	RATIO		y=k/x for x nonzero	Distinguish inverse from direct.	UNMAPPED_DESIGN
+G3.4-L1226	C	Unitary method and unit rates	RATIO		Total/unit count, then desired count×unit rate	Do not invert units.	UNMAPPED_DESIGN
+G3.4-L1227	A	Compound ratios	RATIO		Multiply individual comparable ratios	State which quantities remain constant.	UNMAPPED_DESIGN
+G3.4-L1228	A	Joint variation	RATIO		y=kxz or kx/z	Find missing output with dimensions and calibration.	UNMAPPED_DESIGN
+G3.4-L1229	A	Changing ratio after additions/removals	RATIO		Translate original shares to k weights then update	Avoid ratio addition.	UNMAPPED_DESIGN
+G3.4-L1230	A	Ratio from differences or totals	RATIO		k=known difference/(weight difference) or total/sum	Check feasible positivity.	UNMAPPED_DESIGN
+G3.4-L1231	A	Proportional distribution with constraints	RATIO		Use weights plus upper/lower restrictions	Do not allocate fractional persons unless permitted.	UNMAPPED_DESIGN
+G3.5-L1237	C	Percentage of quantity	RATIO		Part=(p/100)base	Calculate amount and distinguish percent from absolute value.	UNMAPPED_DESIGN
+G3.5-L1238	C	What percent one quantity is of another	RATIO		p=100 part/base with positive base	Use referenced comparison base, not larger value.	UNMAPPED_DESIGN
+G3.5-L1239	C	Recover original from percentage	RATIO		Base=part/(p/100) for nonzero rate	Reject multiplying when inverse required.	UNMAPPED_DESIGN
+G3.5-L1240	C	Percentage increase and decrease	RATIO		Change=100(new−old)/old for old>0	Identify sign and original base.	UNMAPPED_DESIGN
+G3.5-L1241	C	Reverse a percent increase	RATIO		Old=new/(1+r)	Avoid subtracting r% of final.	UNMAPPED_DESIGN
+G3.5-L1242	C	Reverse a percent decrease	RATIO		Old=new/(1−r), r<1	Avoid adding r% to final.	UNMAPPED_DESIGN
+G3.5-L1243	C	Successive percentage changes	RATIO		Final=old product(1+signed rates)	Reject direct addition.	UNMAPPED_DESIGN
+G3.5-L1244	C	Equal increase and decrease	RATIO		r then −r gives factor 1−r²	Explain loss: two different bases.	UNMAPPED_DESIGN
+G3.5-L1245	C	Percentage points versus relative change	RATIO		Subtract percentage values for points, divide by original for relative	Contrast two reported proportions.	UNMAPPED_DESIGN
+G3.5-L1246	C	Fractions and percentage comparisons	RATIO		Convert or cross-multiply positive denominators	Rank different bases fairly.	UNMAPPED_DESIGN
+G3.5-L1247	C	Percent equivalence x% of a=y% of b	RATIO		a/b=y/x for nonzero proper quantities	Translate relation and apply to fresh comparison.	UNMAPPED_DESIGN
+G3.5-L1248	A	More-than/less-than reciprocal comparison	RATIO		If A=(1+r)B then B/A=1/(1+r)	Derive reverse percent relative to A.	UNMAPPED_DESIGN
+G3.5-L1249	A	Fixed expenditure price/consumption	RATIO		Quantity ratio = inverse price ratio when budget fixed	Use consumption change with correct base.	UNMAPPED_DESIGN
+G3.5-L1250	A	Population with constant or varying growth	RATIO		P_t=P_0 product factors	Distinguish annual rate and multi-year total.	UNMAPPED_DESIGN
+G3.5-L1251	A	Salary and allowances/deductions	RATIO		Apply each explicitly stated base	Avoid treating all allowances as same base.	UNMAPPED_DESIGN
+G3.5-L1252	A	Marks: aggregate, pass threshold, percentage gap	RATIO		Marks = fraction × maximum	Use different subject weights and threshold.	UNMAPPED_DESIGN
+G3.5-L1253	A	Election vote share and margin	RATIO		Valid votes × share, margin difference between candidates	Include invalid/nonvoters only with stated base.	UNMAPPED_DESIGN
+G3.5-L1254	A	Category shares after total changes	RATIO		New share=new count/new total	Share may rise while count falls, or vice versa.	UNMAPPED_DESIGN
+G3.5-L1255	A	Product of changing factors	RATIO		Area/revenue etc. = product of constituent factors	Compute exact total effect under simultaneous changes.	UNMAPPED_DESIGN
+G3.5-L1256	A	Multi-stage expenditure and balance	RATIO		Remaining = initial product(1−r_i) for successive shares of remainder	Distinguish original-base spending from remainder-base.	UNMAPPED_DESIGN
+G3.6-L1262	C	Cost, sale price and profit/loss	RATIO		Profit=SP−CP, loss=CP−SP	Identify true cost including stated expenses.	UNMAPPED_DESIGN
+G3.6-L1263	C	Profit/loss percentage on cost	RATIO		100(SP−CP)/CP	Never use SP unless margin asked.	UNMAPPED_DESIGN
+G3.6-L1264	C	Selling price from profit or loss	RATIO		SP=CP(1+r)	Use signed r.	UNMAPPED_DESIGN
+G3.6-L1265	C	Cost price from target selling price	RATIO		CP=SP/(1+r)	Recover cost, not subtract percent.	UNMAPPED_DESIGN
+G3.6-L1266	C	Marked price and single discount	RATIO		SP=MP(1−d)	Differentiate marked and cost prices.	UNMAPPED_DESIGN
+G3.6-L1267	C	Marked price from discount and final price	RATIO		MP=SP/(1−d)	Check discount below 100%.	UNMAPPED_DESIGN
+G3.6-L1268	C	Successive discounts	RATIO		SP=MP(1−d1)(1−d2)	Calculate equivalent discount not sum.	UNMAPPED_DESIGN
+G3.6-L1269	A	Markup vs margin	RATIO		Markup=profit/CP, margin=profit/SP	Translate target margin to required markup.	UNMAPPED_DESIGN
+G3.6-L1270	A	Discount and desired profit combined	RATIO		MP=CP(1+r)/(1−d)	Recover label price under a profit target.	UNMAPPED_DESIGN
+G3.6-L1271	A	Tax/service charges after or before discount	RATIO		Apply each explicitly specified taxable base	Distinguish tax on listed vs reduced price (abstract problem, not tax law).	UNMAPPED_DESIGN
+G3.6-L1272	A	Two sales with equal cost	RATIO		Combined profit% = mean of equal-cost rates	Show when simple average valid.	UNMAPPED_DESIGN
+G3.6-L1273	A	Two sales with equal selling price	RATIO		Total profit via recovered respective costs	Reject averaging percentages on unequal costs.	UNMAPPED_DESIGN
+G3.6-L1274	A	Mixed purchases/sale rates	RATIO		Sum costs and revenue across batches	Compute weighted profit, account unsold stock only if specified.	UNMAPPED_DESIGN
+G3.6-L1275	A	False weight/quantity and unit price	RATIO		Compare stated and delivered amount via actual unit cost in an abstract exam scenario	Solve discrepancy and identify denominator.	UNMAPPED_DESIGN
+G3.6-L1276	A	Break-even and contribution	RATIO		Units= fixed cost/(price−variable cost) if positive	Round up for minimum integer units, detect impossible.	UNMAPPED_DESIGN
+G3.6-L1277	A	Multi-item package/deal comparison	RATIO		Effective price/unit and eligibility conditions	Compare actual quantity rather than advertising percentage.	UNMAPPED_DESIGN
+G3.7-L1283	C	Simple interest amount	RATIO		SI=Prt with r per time period	Convert percent and years/months.	UNMAPPED_DESIGN
+G3.7-L1284	C	Recover principal/rate/time in SI	RATIO		Rearrange SI=Prt	Check zero rate/time and given amount vs interest.	UNMAPPED_DESIGN
+G3.7-L1285	C	Compound interest annual	RATIO		A=P(1+r)^n, CI=A−P	Separate interest from total.	UNMAPPED_DESIGN
+G3.7-L1286	C	Compound interest with fractional periodic rates	RATIO		A=P(1+r/m)^(mt) when nominal r and m periods/year	State compounding assumptions, convert periods.	UNMAPPED_DESIGN
+G3.7-L1287	A	Find original principal from future amount	RATIO		P=A/(1+r)^n	Discount using inverse growth.	UNMAPPED_DESIGN
+G3.7-L1288	A	Changing interest rates	RATIO		A=P product(1+r_i)	Don't average rates as substitute.	UNMAPPED_DESIGN
+G3.7-L1289	A	Difference SI and CI for two periods	RATIO		CI−SI=Pr² for equal r and two full periods	Derive, not apply blindly to other durations.	UNMAPPED_DESIGN
+G3.7-L1290	A	Depreciation or decaying balance	RATIO		A=P(1−d)^n	Use decreasing base and valid rates.	UNMAPPED_DESIGN
+G3.7-L1291	A	Compare two offers on common horizon	RATIO		Normalize compounding and terms	Compare amounts, not nominal rates alone.	UNMAPPED_DESIGN
+G3.7-L1292	A	Installments and cash-flow timeline	RATIO		Sum discounted payments under stated equal periods	Avoid treating repayment as compound growth with no cash-out.	UNMAPPED_DESIGN
+G3.7-L1293	E	Effective annual rate and inverse horizon	RATIO		Effective=(1+r/m)^m−1; Solve n=log(A/P)/log(1+r) with domain	Validate feasibility.	UNMAPPED_DESIGN
+G3.8-L1299	C	Simple mean and total	DATA		Mean=sum/n	Infer total when count given.	UNMAPPED_DESIGN
+G3.8-L1300	C	Find missing value from average	DATA		Unknown=n mean−known sum	Check count includes unknown.	UNMAPPED_DESIGN
+G3.8-L1301	C	Combine groups	DATA		Mean=(n1m1+n2m2)/(n1+n2)	Reject averaging group means with unequal sizes.	UNMAPPED_DESIGN
+G3.8-L1302	C	Add an item and updated mean	DATA		New sum=old sum+x	Update denominator.	UNMAPPED_DESIGN
+G3.8-L1303	C	Remove an item and updated mean	DATA		New sum=old sum−x	Avoid retaining old count.	UNMAPPED_DESIGN
+G3.8-L1304	C	Replace an item	DATA		Change in mean=(new−old)/n	Find replaced value.	UNMAPPED_DESIGN
+G3.8-L1305	A	Weighted mean for scores/prices	DATA		Sum(w x)/sum w	Use actual weights not equal subjects.	UNMAPPED_DESIGN
+G3.8-L1306	A	Consecutive values average	DATA		Arithmetic progression midpoint	Check equal spacing before using.	UNMAPPED_DESIGN
+G3.8-L1307	A	Average of rates	DATA		Total quantity/total time or cost/quantity	Distinguish from average of rates.	UNMAPPED_DESIGN
+G3.8-L1308	A	Group mean constraints and ratios	DATA		Translate totals before comparing	Identify insufficient information.	UNMAPPED_DESIGN
+G3.8-L1309	C	Median in ordered data	DATA		Middle or average two central values	Sort first.	UNMAPPED_DESIGN
+G3.8-L1310	C	Mode and range	DATA		Most frequent, max−min	Handle multiple/no unique mode.	UNMAPPED_DESIGN
+G3.8-L1311	A	Median and mean under outlier change	DATA		Recompute from data	Choose measure appropriate to scenario.	UNMAPPED_DESIGN
+G3.8-L1312	A	Frequency distribution and mean	DATA		Sum(f×x)/sum f	Handle grouped midpoint as approximation only.	UNMAPPED_DESIGN
+G3.8-L1313	A	Weighted group statistics and missing frequency	DATA		Solve sum and count equations	Use nonnegative integer feasibility.	UNMAPPED_DESIGN
+G3.8-L1314	E	Quartiles, IQR and boxplots	DATA		Declare quartile convention, IQR=Q3−Q1	Interpret dispersion without assuming exact individual values.	UNMAPPED_DESIGN
+G3.8-L1315	E	Variance and standard deviation	DATA		Population average squared deviation, sample n−1 where intended	Use correct denominator and units.	UNMAPPED_DESIGN
+G3.8-L1316	E	Linear transform of mean and spread	DATA		Mean(aX+b)=a mean+b, SD scales abs(a)	Show shifting vs scaling.	UNMAPPED_DESIGN
+G3.9-L1322	C	Present and future ages	RATIO		Age at t years from now = current+t	Both people age equally.	UNMAPPED_DESIGN
+G3.9-L1323	C	Past age and differences	RATIO		Difference constant through time	Avoid applying current ratio to past.	UNMAPPED_DESIGN
+G3.9-L1324	C	Present ages in ratio	RATIO		q_i=k×weight	Use totals/differences to find k.	UNMAPPED_DESIGN
+G3.9-L1325	C	Age ratio at a past or future date	RATIO		Write equations with same time offset	Check no negative ages.	UNMAPPED_DESIGN
+G3.9-L1326	A	Two time conditions on two ages	RATIO		Solve simultaneous linear system	Check every stated condition.	UNMAPPED_DESIGN
+G3.9-L1327	A	Family combined age and new member	RATIO		Sum ages with explicit membership counts	Distinguish time passage from membership change.	UNMAPPED_DESIGN
+G3.9-L1328	A	Age after/before repeated interval	RATIO		Timeline translation, solve offset	Avoid reversing "years ago" condition.	UNMAPPED_DESIGN
+G3.9-L1329	A	Age feasibility/underdetermination	RATIO		Check ages nonnegative and equations independent	Give range/insufficient info rather than guessed age.	UNMAPPED_DESIGN
+G3.9-L1330	C	Consecutive number word problems	RATIO		Represent n,n+1,... or even/odd step 2	Verify integer and parity.	UNMAPPED_DESIGN
+G3.9-L1331	C	Convert word relationships to equation	RATIO		Define unknown with unit, equation from condition	Check answer refers to requested quantity.	UNMAPPED_DESIGN
+G3.9-L1332	C	Linear equation one variable	RATIO		Equivalent operations both sides	Avoid dropping sign when transposing.	UNMAPPED_DESIGN
+G3.9-L1333	A	Two unknowns via substitution/elimination	RATIO		Reconcile independent equations	Detect impossible or multiple solutions.	UNMAPPED_DESIGN
+G3.9-L1334	A	Digits and reversed number	RATIO		Two-digit number=10a+b with valid digits	Solve sum/difference constraints and no leading zero.	UNMAPPED_DESIGN
+G3.9-L1335	A	Coin and denomination totals	RATIO		Count and value equations	Enforce nonnegative integer counts.	UNMAPPED_DESIGN
+G3.9-L1336	A	Ticket/pricing/count mixed word problems	RATIO		Revenue=sum price×count	Separate quantity and currency units.	UNMAPPED_DESIGN
+G3.10-L1342	C	Weighted blend with two quantities	RATIO		Concentration=(q1c1+q2c2)/(q1+q2)	Conserve amount of solute/ingredient.	UNMAPPED_DESIGN
+G3.10-L1343	C	Target concentration/alligation ratio	RATIO		q1:q2=(c2−target):(target−c1) for c1≤target≤c2	Check feasibility and ordering.	UNMAPPED_DESIGN
+G3.10-L1344	C	Dilution by pure solvent	RATIO		Solute unchanged, total increases	Find required addition.	UNMAPPED_DESIGN
+G3.10-L1345	A	Concentration by adding pure material	RATIO		Increase numerator and total together	Use mass balance not simple percentage change.	UNMAPPED_DESIGN
+G3.10-L1346	A	Replace a portion once	RATIO		Remaining original=q(1−removed/total) after perfect mixing	Use constant total only when justified.	UNMAPPED_DESIGN
+G3.10-L1347	A	Repeated equal replacement	RATIO		Original fraction left=(1−d/V)^n	Account changed concentration each step.	UNMAPPED_DESIGN
+G3.10-L1348	A	Repeated unequal replacement	RATIO		Multiply remaining factors for each step	Handle volume changes explicitly.	UNMAPPED_DESIGN
+G3.10-L1349	A	Evaporation or loss of solvent	RATIO		Solute unchanged if specified	Check what evaporates and concentration bounds.	UNMAPPED_DESIGN
+G3.10-L1350	A	Mixture with three components	RATIO		Weighted totals plus constraints	Recognize underdetermined blend.	UNMAPPED_DESIGN
+G3.10-L1351	A	Mixing prices and profit	RATIO		Weighted cost per unit then SP relation	No average of rates with different amounts.	UNMAPPED_DESIGN
+G3.11-L1357	C	Equal duration unequal capital	RATIO		Share proportional to invested capital	Reconcile total profit.	UNMAPPED_DESIGN
+G3.11-L1358	C	Equal capital unequal duration	RATIO		Weight capital×time	Use consistent units.	UNMAPPED_DESIGN
+G3.11-L1359	A	Capital changes mid-period	RATIO		Exposure=sum capital×duration segments	Do not use only final capital.	UNMAPPED_DESIGN
+G3.11-L1360	A	Late entry/early exit	RATIO		Weight active period only	Interpret dates with specified convention.	UNMAPPED_DESIGN
+G3.11-L1361	A	Fixed management fee plus profit share	RATIO		Deduct/allocate fee as specified then divide	Don't split total twice.	UNMAPPED_DESIGN
+G3.11-L1362	A	Work-based wage sharing	RATIO		Share proportional to completed work under agreed condition	Distinguish people counts and actual contribution.	UNMAPPED_DESIGN
+G3.12-L1368	C	One worker rate and time	RATE		Rate=1/T full jobs per time	Find fraction done in partial time.	UNMAPPED_DESIGN
+G3.12-L1369	C	Two workers together	RATE		Rates add, T=1/(1/T1+1/T2)	Do not average times.	UNMAPPED_DESIGN
+G3.12-L1370	C	Recover unknown worker time	RATE		Subtract known rate from combined	Check positive feasible rate.	UNMAPPED_DESIGN
+G3.12-L1371	C	Efficiency ratio and time ratio	RATE		For equal fixed task, times inverse to rates	Compare more efficient worker.	UNMAPPED_DESIGN
+G3.12-L1372	C	Work completed and remaining	RATE		Remaining=1−sum rate×time	Handle incomplete job and stop condition.	UNMAPPED_DESIGN
+G3.12-L1373	C	Workers-day-hours scaling	RATE		Work proportional to workers×hours×days×equal productivity	State equal independent productivity assumption.	UNMAPPED_DESIGN
+G3.12-L1374	A	Different worker groups/productivity	RATE		Total rate=sum count×individual rate	Don't swap people categories.	UNMAPPED_DESIGN
+G3.12-L1375	A	Joining or leaving partway	RATE		Piecewise work then remaining/rate	Change rate at actual event.	UNMAPPED_DESIGN
+G3.12-L1376	A	Alternate day work	RATE		Cycle work and leftover partial day	Don't assume final cycle complete.	UNMAPPED_DESIGN
+G3.12-L1377	A	Work schedules and shifts	RATE		Sum active intervals, overlapping rates	Avoid double count and capacity exceeding job.	UNMAPPED_DESIGN
+G3.12-L1378	A	Efficiency changes after learning/breakdown	RATE		Piecewise rates	Calculate time with altered rate and remaining work.	UNMAPPED_DESIGN
+G3.12-L1379	A	Complete by deadline with added workers	RATE		Required rate=remaining/time	Ceiling for integer workers and feasibility.	UNMAPPED_DESIGN
+G3.12-L1380	A	Wages based on contribution	RATE		Worker share=total wage×work fraction under agreed terms	Do not use attendance alone.	UNMAPPED_DESIGN
+G3.12-L1381	A	Work with reverse/undo process	RATE		Net progress=positive rate−negative rate	Detect nonpositive rate and impossibility.	UNMAPPED_DESIGN
+G3.12-L1382	A	Constrained productivity or setup time	RATE		Remove setup/idle time before rate product	Find minimum feasible completion.	UNMAPPED_DESIGN
+G3.13-L1388	C	Single filling/draining rate	RATE		Rate=capacity/time	Use same volume units.	UNMAPPED_DESIGN
+G3.13-L1389	C	Multiple inlet pipes	RATE		Net inflow=sum positive rates	Find time capacity/net rate.	UNMAPPED_DESIGN
+G3.13-L1390	C	Inlet and outlet	RATE		Net rate=sum inlet−sum outlet	Detect no fill for nonpositive net rate.	UNMAPPED_DESIGN
+G3.13-L1391	A	Leak inferred from filling time	RATE		Leak=ideal inlet rate−actual net fill	Check compatible capacities.	UNMAPPED_DESIGN
+G3.13-L1392	A	Delayed pipe start or stop	RATE		Piecewise volume with bounds	Finish before scheduled change if valid.	UNMAPPED_DESIGN
+G3.13-L1393	A	Tank partial fill or drain	RATE		Remaining capacity/current volume divided by rate	Don't fill full capacity twice.	UNMAPPED_DESIGN
+G3.13-L1394	A	Alternating pipe schedules	RATE		Cycle volume then leftover	Check intermediate tank level.	UNMAPPED_DESIGN
+G3.13-L1395	A	Different capacities and rates	RATE		Use actual volume, not equal fractions of different tanks	Convert capacity and time consistently.	UNMAPPED_DESIGN
+G3.13-L1396	A	Area-based flow-rate assumptions	RATE		Flow rate=area×speed or given per-area rate	Do not infer flow from circumference linearly unless stated.	UNMAPPED_DESIGN
+G3.14-L1402	C	Distance-speed-time relationship	RATE		d=vt for constant speed	Choose correct unknown and units.	UNMAPPED_DESIGN
+G3.14-L1403	C	Convert km/h and m/s	RATE		1 km/h=5/18 m/s	Use reciprocal conversion correctly.	UNMAPPED_DESIGN
+G3.14-L1404	C	Travel time with stops	RATE		Elapsed total=movement durations+stops	Distinguish moving vs overall average.	UNMAPPED_DESIGN
+G3.14-L1405	C	Average speed equal time	RATE		(u+v)/2 for equal positive durations	Verify equal-time condition.	UNMAPPED_DESIGN
+G3.14-L1406	C	Average speed equal distance	RATE		2uv/(u+v) for equal distances, positive speeds	Reject ordinary average.	UNMAPPED_DESIGN
+G3.14-L1407	C	Unequal segments and average speed	RATE		Total distance/total elapsed time	Include stated halts.	UNMAPPED_DESIGN
+G3.14-L1408	C	Relative speed opposite direction	RATE		Sum speeds for approaching along line	Use separation and start positions.	UNMAPPED_DESIGN
+G3.14-L1409	C	Relative speed same direction	RATE		Difference of speeds under alignment	Check catch-up requires faster rear object.	UNMAPPED_DESIGN
+G3.14-L1410	A	Delayed departure and head start	RATE		Compute head-start distance then relative motion	No negative meeting time.	UNMAPPED_DESIGN
+G3.14-L1411	A	Meet then continue/onward travel	RATE		Segment timeline and remaining distances	Use time/distance conservation.	UNMAPPED_DESIGN
+G3.14-L1412	A	Trip with speed needed to meet deadline	RATE		Required speed=remaining distance/remaining time	Detect no feasible time.	UNMAPPED_DESIGN
+G3.14-L1413	A	Speed change and time saved	RATE		For fixed d, time reciprocal of speed	Compare bases, not direct %.	UNMAPPED_DESIGN
+G3.14-L1414	A	Race head starts or lead lengths	RATE		Compare finish times/winner gap with common distance	Distinguish time advantage from distance.	UNMAPPED_DESIGN
+G3.14-L1415	A	Circular track same/opposite direction	RATE		Meet when relative distance=integer track length	First meeting depends initial gap.	UNMAPPED_DESIGN
+G3.14-L1416	A	Multi-lap/round trip	RATE		Track total laps, direction changes and elapsed time	Avoid assuming all legs equal distance.	UNMAPPED_DESIGN
+G3.15-L1422	C	Train passing stationary pole/person	RATE		Time=train length/speed	Use distance in correct units.	UNMAPPED_DESIGN
+G3.15-L1423	C	Train crossing platform/bridge	RATE		Distance=train length+platform length	Do not omit train length.	UNMAPPED_DESIGN
+G3.15-L1424	A	Two trains opposite direction	RATE		Total lengths/sum speeds	Check signs.	UNMAPPED_DESIGN
+G3.15-L1425	A	Two trains same direction	RATE		Total lengths/relative speed	Confirm overtaking condition.	UNMAPPED_DESIGN
+G3.15-L1426	A	Train lengths from different crossing times	RATE		Use equations with consistent speed	Recover both unknowns if sufficient.	UNMAPPED_DESIGN
+G3.15-L1427	C	Downstream/upstream speed	RATE		v_down=b+c, v_up=b−c, b>c for upstream progress	Distinguish water vs bank reference.	UNMAPPED_DESIGN
+G3.15-L1428	A	Find still-water and current speed	RATE		b=(down+up)/2, c=(down−up)/2	Check units and nonnegative current.	UNMAPPED_DESIGN
+G3.15-L1429	A	Boat round trip	RATE		Add downstream/upstream travel times	Don't average speeds for equal distances.	UNMAPPED_DESIGN
+G3.15-L1430	A	Moving walkway/escalator steps	RATE		Net speed relative ground from component rates and step count assumptions	Avoid mixing physical steps with elapsed walking steps.	UNMAPPED_DESIGN
+G3.16-L1436	C	Arithmetic progression nth term	ALG		a_n=a+(n−1)d	Handle n indexing and negative difference.	UNMAPPED_DESIGN
+G3.16-L1437	C	Arithmetic progression sum	ALG		S_n=n(a+l)/2	Use correct number of terms.	UNMAPPED_DESIGN
+G3.16-L1438	C	Sum first natural/even/odd numbers	ALG		n(n+1)/2, n(n+1), n² respectively	Check whether n counts terms or endpoint.	UNMAPPED_DESIGN
+G3.16-L1439	A	Sum of squares and cubes	ALG		n(n+1)(2n+1)/6 and [n(n+1)/2]²	Set correct range.	UNMAPPED_DESIGN
+G3.16-L1440	A	Geometric progression nth term	ALG		a_n=a r^(n−1)	Distinguish difference and ratio.	UNMAPPED_DESIGN
+G3.16-L1441	A	Finite GP sum	ALG		S_n=a(1−r^n)/(1−r) for r≠1	Use n a when r=1.	UNMAPPED_DESIGN
+G3.16-L1442	E	Infinite GP sum	ALG		a/(1−r) for abs(r)<1	Reject divergent series.	UNMAPPED_DESIGN
+G3.16-L1443	A	Insert arithmetic/geometric means	ALG		Use equal differences/ratios on allowed domain	Check signs and zero cases.	UNMAPPED_DESIGN
+G3.16-L1444	A	Missing term or wrong term with explicit unique rule	ALG		Test arithmetic, alternating, powers, difference layers	Avoid ambiguous sequence questions.	UNMAPPED_DESIGN
+G3.16-L1445	A	Interleaved numeric sequences	ALG		Separate odd/even positions	Verify enough evidence.	UNMAPPED_DESIGN
+G3.16-L1446	E	Telescoping summation	ALG		Rewrite terms as differences and cancel adjacent terms	Verify endpoints.	UNMAPPED_DESIGN
+G3.17-L1452	C	Simplify expressions by like terms	ALG		Apply distributivity and combine comparable terms	Do not combine x and x².	UNMAPPED_DESIGN
+G3.17-L1453	C	Algebraic identities and expansions	ALG		(a±b)²=a²±2ab+b²	Distinguish square of sum from sum of squares.	UNMAPPED_DESIGN
+G3.17-L1454	A	Difference of squares and factorization	ALG		a²−b²=(a−b)(a+b)	Apply to efficient evaluation, retain sign.	UNMAPPED_DESIGN
+G3.17-L1455	A	Factor quadratic and solve	ALG		ab=0 implies factor zero	Check all roots.	UNMAPPED_DESIGN
+G3.17-L1456	A	Quadratic formula and discriminant	ALG		x=(−b±√(b²−4ac))/(2a), a≠0	Interpret number of real roots and feasibility.	UNMAPPED_DESIGN
+G3.17-L1457	A	Sum/product of roots	ALG		For ax²+bx+c, sum=−b/a, product=c/a	Use equation coefficients with correct signs.	UNMAPPED_DESIGN
+G3.17-L1458	A	Inequality one variable	ALG		Reverse sign when multiplying/dividing by negative	Represent endpoints/open interval.	UNMAPPED_DESIGN
+G3.17-L1459	A	Absolute value and distance	ALG		abs(x−a) represents nonnegative distance	Solve two branches with bounds.	UNMAPPED_DESIGN
+G3.17-L1460	A	Rational equation and domain	ALG		Clear denominators after excluding zero	Check extraneous roots.	UNMAPPED_DESIGN
+G3.17-L1461	A	Function evaluation and composition	ALG		f(g(x)) evaluate inner first	Distinguish f(g(x)) vs g(f(x)).	UNMAPPED_DESIGN
+G3.17-L1462	E	Inverse function basics	ALG		Swap input/output only if one-to-one on chosen domain	Check domain/range.	UNMAPPED_DESIGN
+G3.17-L1463	A	Set union/intersection and inclusion-exclusion	ALG		For two sets n(A∪B)=n(A)+n(B)−n(A∩B)	Avoid double count.	UNMAPPED_DESIGN
+G3.17-L1464	A	Three-set inclusion-exclusion	ALG		Sum singles−sum pairs+triple	Distinguish exactly one, at least one, neither.	UNMAPPED_DESIGN
+G3.17-L1465	A	Numerical data sufficiency for equations	ALG		Compare solutions consistent with each statement	Two counterexamples prove insufficiency.	UNMAPPED_DESIGN
+G3.18-L1471	C	Angle pairs and line relationships	ALG		Straight line=180°, around point=360°, vertical angles equal	Don't infer parallelism from picture.	UNMAPPED_DESIGN
+G3.18-L1472	C	Transversal parallel lines	ALG		Alternate/corresponding angles under parallel condition	Use given relations only.	UNMAPPED_DESIGN
+G3.18-L1473	C	Triangle angles and external angle	ALG		Sum interior=180°, external equals sum remote interior	Check geometric feasibility.	UNMAPPED_DESIGN
+G3.18-L1474	C	Pythagorean theorem and triples	ALG		a²+b²=c² for right triangle	Identify hypotenuse opposite right angle.	UNMAPPED_DESIGN
+G3.18-L1475	A	Triangle inequality	ALG		Sum of any two sides greater than third	Reject degenerate triangles unless specified.	UNMAPPED_DESIGN
+G3.18-L1476	A	Similar triangles and scale	ALG		Corresponding sides proportional, areas scale k²	Use matched sides not any pair.	UNMAPPED_DESIGN
+G3.18-L1477	A	Congruence and properties	ALG		SSS/SAS/ASA etc. under appropriate conditions	Distinguish similarity and congruence.	UNMAPPED_DESIGN
+G3.18-L1478	A	Isosceles/equilateral properties	ALG		Equal sides imply equal opposite angles	Use symmetry conditions.	UNMAPPED_DESIGN
+G3.18-L1479	A	Area of triangle	ALG		A=bh/2	Height perpendicular to base, not sloping side.	UNMAPPED_DESIGN
+G3.18-L1480	A	Heron formula	ALG		s=(a+b+c)/2, A=sqrt[s(s−a)(s−b)(s−c)]	Check valid triangle.	UNMAPPED_DESIGN
+G3.18-L1481	A	Triangle area ratio and medians	ALG		Same height areas proportional bases; Median splits area equally	Verify shared height.	UNMAPPED_DESIGN
+G3.18-L1482	A	Polygon interior/exterior angles	ALG		Sum interior=(n−2)180°, exterior total 360° convex	Divide by n only regular.	UNMAPPED_DESIGN
+G3.18-L1483	A	Quadrilateral properties	ALG		Rectangle/parallelogram/trapezoid/rhombus definitions	Apply correct diagonal, parallel and angle constraints.	UNMAPPED_DESIGN
+G3.19-L1489	C	Rectangle and square perimeter/area	ALG		P=2(l+w), A=lw; Square A=s²	Separate linear and square units.	UNMAPPED_DESIGN
+G3.19-L1490	C	Circle circumference and area	ALG		C=2πr, A=πr²	Diameter=2r.	UNMAPPED_DESIGN
+G3.19-L1491	A	Parallelogram, trapezoid, rhombus areas	ALG		bh, (a+b)h/2, d1d2/2 for rhombus	Use correct perpendicular height or diagonals.	UNMAPPED_DESIGN
+G3.19-L1492	A	Arc and sector area	ALG		Fraction θ/360 of circumference/area for degrees	For radians use rθ and r²θ/2.	UNMAPPED_DESIGN
+G3.19-L1493	A	Chord, tangent and inscribed angle	ALG		Radius perpendicular to tangent at point of contact, inscribed angle half central angle subtending the same arc, perpendicular center-to-chord bisects chord	Check endpoints/arc.	UNMAPPED_DESIGN
+G3.19-L1494	A	Semicircle and composite perimeter	ALG		Sum exposed boundaries including diameter where applicable	Do not count shared/internal edges.	UNMAPPED_DESIGN
+G3.19-L1495	A	Composite area and shaded regions	ALG		Add/remove nonoverlapping pieces	Track overlap and exact units.	UNMAPPED_DESIGN
+G3.19-L1496	A	Scale area and percentage changes	ALG		Length scale k gives area k²	Distinguish length vs area change.	UNMAPPED_DESIGN
+G3.19-L1497	A	Cost of flooring, fencing and tiling	ALG		Rate×measured area or length	Use ceilings/waste only if requested.	UNMAPPED_DESIGN
+G3.19-L1498	A	Cube and cuboid surface/volume	ALG		Cube 6a²,a³;  cuboid 2(lw+lh+wh),lwh	Select area vs capacity.	UNMAPPED_DESIGN
+G3.19-L1499	A	Cylinder curved/total surface and volume	ALG		2πrh,2πr(r+h),πr²h	Include end caps only if specified.	UNMAPPED_DESIGN
+G3.19-L1500	A	Cone and frustum basics	ALG		Cone V=πr²h/3, lateral πrl, l²=r²+h² for right cone; Right circular frustum extension V=πh(R²+Rr+r²)/3, lateral area π(R+r)s, s²=h²+(R−r)²	Distinguish slant and vertical height.	UNMAPPED_DESIGN
+G3.19-L1501	A	Sphere and hemisphere	ALG		Sphere 4πr²,4πr³/3; Hemisphere curved 2πr², total 3πr², half volume	Choose open vs closed.	UNMAPPED_DESIGN
+G3.19-L1502	A	Scale volumes and surface area	ALG		k³ and k² for similar solids	Not percentage changes directly.	UNMAPPED_DESIGN
+G3.19-L1503	A	Displacement, density, capacity and conversion	ALG		Mass=density×volume, 1 L=1000 cm³	Apply conservation only when stated.	UNMAPPED_DESIGN
+G3.19-L1504	A	Painting/wrapping/cutting and material use	ALG		Compute exposed area and pieces	Account hidden faces and loss only as given.	UNMAPPED_DESIGN
+G3.20-L1510	A	Cartesian points and quadrants	ALG		Use signed x,y and axes	Identify boundary points.	UNMAPPED_DESIGN
+G3.20-L1511	A	Distance and midpoint	ALG		sqrt[(x2−x1)²+(y2−y1)²], coordinate average	Avoid Manhattan unless requested.	UNMAPPED_DESIGN
+G3.20-L1512	A	Slope and line equation	ALG		m=Δy/Δx;  y−y1=m(x−x1)	Vertical slope undefined.	UNMAPPED_DESIGN
+G3.20-L1513	A	Parallel/perpendicular lines	ALG		Equal finite slopes for parallel, product −1 for nonvertical/nonhorizontal perpendicular	Handle axis lines separately.	UNMAPPED_DESIGN
+G3.20-L1514	A	Intersection and collinearity	ALG		Solve line equations or determinants	Check coincident/parallel cases.	UNMAPPED_DESIGN
+G3.20-L1515	E	Triangle area from coordinates	ALG		Half absolute determinant	Check collinear zero.	UNMAPPED_DESIGN
+G3.20-L1516	E	Right triangle trig and heights/distances	ALG		sin=opposite/hypotenuse, cos=adjacent/hypotenuse, tan=opposite/adjacent	Declare angle and right triangle.	UNMAPPED_DESIGN
+G3.20-L1517	E	Basic trigonometric identities and standard angles	ALG		sin²θ+cos²θ=1, tan=sin/cos where defined	Avoid memorizing unsupported inverse signs.	UNMAPPED_DESIGN
+G3.21-L1523	C	Fundamental counting product/sum rule	COUNT		Multiply independent sequential choice counts, add disjoint alternatives	Check overlap.	UNMAPPED_DESIGN
+G3.21-L1524	A	Factorial and arrangement of distinct objects	COUNT		n!	Handle 0!=1 and allowed count.	UNMAPPED_DESIGN
+G3.21-L1525	A	Permutations nPr	COUNT		n!/(n−r)! for distinct items and order matters	Check valid 0≤r≤n.	UNMAPPED_DESIGN
+G3.21-L1526	A	Combinations nCr	COUNT		n!/[r!(n−r)!]; Order irrelevance	test against permutation count.	UNMAPPED_DESIGN
+G3.21-L1527	A	Combination symmetry and simple identities	COUNT		nCr=nC(n−r)	Use for complementary selection.	UNMAPPED_DESIGN
+G3.21-L1528	A	Arrangements with repeated identical objects	COUNT		n!/(n1!n2!...)	Avoid treating identical labels as distinct.	UNMAPPED_DESIGN
+G3.21-L1529	A	Digit numbers with repetition allowed/not allowed	COUNT		Position count with leading zero exclusion	Respect length and repetition conditions.	UNMAPPED_DESIGN
+G3.21-L1530	A	Restrictions: objects together/block method	COUNT		Treat required consecutive group as block and internal arrangements	Do not assume specified exact order unless given.	UNMAPPED_DESIGN
+G3.21-L1531	A	Restrictions: objects not together/complement	COUNT		Total−forbidden, with overlap if multiple constraints	Verify complement.	UNMAPPED_DESIGN
+G3.21-L1532	A	Circular permutations	COUNT		(n−1)! for distinct rotation-equivalent positions, reflections distinct unless stated	Do not confuse labeled seats with free rotations.	UNMAPPED_DESIGN
+G3.21-L1533	A	Selections with minimum/maximum category counts	COUNT		Sum disjoint valid combinations	Avoid double count for at least.	UNMAPPED_DESIGN
+G3.21-L1534	A	Distribute distinct objects to labeled groups	COUNT		Multinomial counts or product choices	State capacities and identities.	UNMAPPED_DESIGN
+G3.21-L1535	E	Distribute identical objects to labeled groups	COUNT		Stars-bars with appropriate nonnegative/positive constraints	Subtract lower bounds, check capacity conditions.	UNMAPPED_DESIGN
+G3.21-L1536	E	Inclusion-exclusion in counting	COUNT		Alternating overlap corrections	Check small exhaustive case.	UNMAPPED_DESIGN
+G3.22-L1542	C	Sample space and equally likely outcomes	COUNT		P=favorable/total only if equal likelihood	Define outcomes and weights.	UNMAPPED_DESIGN
+G3.22-L1543	C	Complement	COUNT		P(not A)=1−P(A)	Choose useful complement.	UNMAPPED_DESIGN
+G3.22-L1544	A	Union/intersection	COUNT		P(A∪B)=P(A)+P(B)−P(A∩B)	Avoid adding overlaps.	UNMAPPED_DESIGN
+G3.22-L1545	A	Mutually exclusive vs independent	COUNT		Disjoint intersection zero;  independence product	Distinguish concepts.	UNMAPPED_DESIGN
+G3.22-L1546	A	Independent trials	COUNT		P(A∩B)=P(A)P(B) when independent	Check assumptions.	UNMAPPED_DESIGN
+G3.22-L1547	A	Dependent draws without replacement	COUNT		Conditional product and changing denominator	Do not reuse same probability.	UNMAPPED_DESIGN
+G3.22-L1548	A	With replacement	COUNT		Restore composition each draw	Distinguish ordered event and count.	UNMAPPED_DESIGN
+G3.22-L1549	A	At least/at most/exactly	COUNT		Enumerate disjoint counts or complement	Avoid off-by-one bounds.	UNMAPPED_DESIGN
+G3.22-L1550	A	Conditional probability	COUNT		P(A given B)=P(A∩B)/P(B) if P(B)>0	Select new conditioned denominator.	UNMAPPED_DESIGN
+G3.22-L1551	A	Coins/dice and events	COUNT		Enumerate ordered outcomes with declared equal fairness	Avoid treating sums equally probable.	UNMAPPED_DESIGN
+G3.22-L1552	A	Card/urn events	COUNT		Count valid combinations/ordered draws under contract	Use stated deck/composition not hidden facts.	UNMAPPED_DESIGN
+G3.22-L1553	A	Probability with counting restrictions	COUNT		Suitable nCr or permutation	Cross-check sample space matches favorable method.	UNMAPPED_DESIGN
+G3.22-L1554	E	Binomial distribution basics	COUNT		nCk p^k(1−p)^(n−k) for iid Bernoulli trials	Reject when probability varies.	UNMAPPED_DESIGN
+G3.22-L1555	E	Total probability and Bayes	COUNT		Partition weighted likelihood; posterior=prior×likelihood/evidence	Avoid inverse-probability confusion.	UNMAPPED_DESIGN
+G3.22-L1556	E	Expected value	COUNT		Sum value×probability	Distinguish expected value from guaranteed outcome using finite reviewed scenarios.	UNMAPPED_DESIGN
+G3.23-L1562	C	Read tabular values and units	DATA		Match row, column, unit	Check header multipliers and missing values.	UNMAPPED_DESIGN
+G3.23-L1563	C	Find totals, subtotals and missing cells	DATA		Add valid disjoint categories	Avoid totals double-counted with components.	UNMAPPED_DESIGN
+G3.23-L1564	C	Row vs column percentages	DATA		Cell divided by stated row/column total	Use correct comparison population.	UNMAPPED_DESIGN
+G3.23-L1565	C	Compare ranks and differences	DATA		Sort values with tie policy, difference vs ratio	Handle ties without arbitrary key.	UNMAPPED_DESIGN
+G3.23-L1566	C	Grouped bar chart	DATA		Read category/year and axis values	Avoid swapping series and truncated axis bias.	UNMAPPED_DESIGN
+G3.23-L1567	C	Stacked bars	DATA		Read segment thickness/differences, not cumulative top alone	Separate share and overall total.	UNMAPPED_DESIGN
+G3.23-L1568	C	Line graph change and slope	DATA		Change in level vs time rate	Compare time units and intervals.	UNMAPPED_DESIGN
+G3.23-L1569	C	Pie chart angles/shares	DATA		Share=angle/360, count=total×share	Do not compare proportions without totals.	UNMAPPED_DESIGN
+G3.23-L1570	A	Two pies different totals	DATA		Calculate absolute share amounts separately	Detect rising share/falling amount.	UNMAPPED_DESIGN
+G3.23-L1571	A	Index/base-year data	DATA		Index=value/base×100, recover actual with base	Distinguish index points and percent change.	UNMAPPED_DESIGN
+G3.23-L1572	A	Data across multiple tables	DATA		Join on stated common key and unit	Handle missing or duplicated categories.	UNMAPPED_DESIGN
+G3.23-L1573	A	Caselet: convert prose to data table	DATA		Define variables, units, missing observations	No assumptions not in passage.	UNMAPPED_DESIGN
+G3.23-L1574	A	Caselet: weighted aggregate	DATA		Sum weighted quantities, divide valid total	Check population weights.	UNMAPPED_DESIGN
+G3.23-L1575	A	Missing data and inferability	DATA		Solve known constraints, test multiple feasible tables	Reject invented values.	UNMAPPED_DESIGN
+G3.23-L1576	A	Trend comparison and evidence-supported claims	DATA		Compute changes and denominators, state uncertainty	Avoid extrapolation without assumptions.	UNMAPPED_DESIGN
+G3.23-L1577	A	Charts with fractions and ratio cross-model	DATA		Choose model from read data	Test exact answer and meaningful estimation.	UNMAPPED_DESIGN
+G3.23-L1578	A	Business capacity/productivity data	DATA		Rate×time/capacity with stated constraints	Avoid mixing count and rate.	UNMAPPED_DESIGN
+G3.23-L1579	A	Budget and revenue caselet	DATA		Reconcile money components, margins and changes	Use correct tax/discount assumptions.	UNMAPPED_DESIGN
+G3.23-L1580	A	Ratio/percentage/statistics mixed DI	DATA		Normalize units, use weights, explicit base	Select method in unfamiliar multi-source dataset.	UNMAPPED_DESIGN
+G3.23-L1581	E	Scatter plot and correlation interpretation	DATA		Association not causation	Interpret pattern/outlier without unjustified model.	UNMAPPED_DESIGN
+G3.24-L1587	C	Translate wordy question to given/unknown	DATA		Identify quantities, unit and constraints before choosing method	Independent check with indirect wording and distractor facts.	UNMAPPED_DESIGN
+G3.24-L1588	C	Identify solvable vs missing information	DATA		Two possible outcomes under same givens demonstrate insufficiency	Do not fill gaps with typical assumptions.	UNMAPPED_DESIGN
+G3.24-L1589	C	Estimate before exact solving	DATA		Use bounds and unit checks	Reject mutually ambiguous options due to rounding.	UNMAPPED_DESIGN
+G3.24-L1590	C	Choose between alternative methods	DATA		Compare unitary, ratio bar, equation, exact arithmetic on same structure	Grade answer and justified applicability, no mandated trick.	UNMAPPED_DESIGN
+G3.24-L1591	A	Multi-concept percentage + ratio + averages	DATA		Use base and weighted totals	Novel scenario, no model hint.	UNMAPPED_DESIGN
+G3.24-L1592	A	Rate + time + percentage change	DATA		Piecewise timeline and correct relative change	Fresh case with multiple conditions.	UNMAPPED_DESIGN
+G3.24-L1593	A	Power/geometry + percentage scaling	DATA		Scale square/cube appropriately	Detect wrong linear approximation.	UNMAPPED_DESIGN
+G3.24-L1594	A	Probability + restrictions + set counting	DATA		Define sample space and inclusion rules	Cross-check by small enumeration.	UNMAPPED_DESIGN
+G3.24-L1595	A	Financial + chart interpretation	DATA		Compute amounts and weighted comparison	Novel tables and realistic wording, no real financial recommendation.	UNMAPPED_DESIGN
+G3.24-L1596	A	Mixed timed model-selection set	DATA		Paper-equivalent declared rules and fresh eligible items; Track accuracy, time and skips	never invent employer cutoff.	UNMAPPED_DESIGN
+G3.24-L1597	A	Timed multi-stage reading and calculations	DATA		Read scope, choose attempt/skip, solve within declared session	Compare independent accuracy before optimizing speed.	UNMAPPED_DESIGN
+G3.24-L1598	A	Post-assessment error triage	DATA		Separate reading, model, setup, arithmetic, units and time	Use related discriminating probe before diagnosis.	UNMAPPED_DESIGN
