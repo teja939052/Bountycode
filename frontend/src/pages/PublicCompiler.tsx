@@ -27,18 +27,15 @@ class EditorBoundary extends Component<
 import {
   Download,
   ExternalLink,
-  FileUp,
   Fullscreen,
   Keyboard,
   Play,
   RotateCcw,
-  ShieldCheck,
   Square,
   Terminal,
   Upload,
   X,
   Eye,
-  Sparkles,
   Pause,
   ChevronLeft,
   ChevronRight,
@@ -274,7 +271,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [runtimeProfile, setRuntimeProfile] = useState<RuntimeProfile | null>(
     null,
   );
-  const [visualOpen, setVisualOpen] = useState(true);
+  const [visualOpen, setVisualOpen] = useState(false);
   const [visualizing, setVisualizing] = useState(false);
   const [visualTrace, setVisualTrace] = useState<CompilerVisualTrace | null>(
     null,
@@ -282,7 +279,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [visualFrameIndex, setVisualFrameIndex] = useState(0);
   const [visualPlaying, setVisualPlaying] = useState(false);
   const [visualInterval, setVisualInterval] = useState(800);
-  const [studioTheme, setStudioTheme] = useState<"ink" | "paper">("ink");
+  const [studioTheme, setStudioTheme] = useState<"ink" | "paper">("paper");
   const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
   const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
   const [runtimeTraceError, setRuntimeTraceError] = useState("");
@@ -394,7 +391,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     return () => { window.clearTimeout(debounce); controller.abort(); };
   }, [code, language, visualOpen]);
   useEffect(() => {
-    if (!visualPlaying || !visualTrace?.frames.length) return;
+    if (!visualOpen || !visualPlaying || !visualTrace?.frames.length) return;
     const timer = window.setInterval(() => {
       setVisualFrameIndex((current) => {
         if (current >= visualTrace.frames.length - 1) {
@@ -405,7 +402,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       });
     }, visualInterval);
     return () => window.clearInterval(timer);
-  }, [visualPlaying, visualTrace, visualInterval]);
+  }, [visualOpen, visualPlaying, visualTrace, visualInterval]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -792,11 +789,11 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             : "Full compiler",
       );
       setOutput(result.stdout || (result.success ? "(program completed with no output)" : ""));
-      if (result.stderr || result.compile_error || result.exit_code !== 0)
+      if (!result.success || result.stderr || result.compile_error || result.exit_code !== 0)
         setError(
           result.compile_error ||
             result.stderr ||
-            `Program exited with code ${result.exit_code}.`,
+            (result.exit_code !== 0 ? `Program exited with code ${result.exit_code}.` : "Program execution failed."),
         );
       void compilerApi
         .recordTelemetry({
@@ -868,6 +865,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setLastEngine("");
     setOutput("");
     setError("");
+    setPhase("connecting");
     removeDraft(storageKey);
   };
   const download = () => {
@@ -909,7 +907,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   }, [code, stdin, running, preparing, storageKey]);
 
   return (
-    <div className="bf-studio min-h-screen bg-[#f7faf7] text-[#17211b]">
+    <div className="bf-studio min-h-screen" data-language={language}>
       {allowPrepare && isMeteredConnection() && (
         <p
           role="status"
@@ -917,20 +915,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         >
           Java’s browser runtime is about 31 MB. On metered data, run when you are ready to download.
         </p>
-      )}
-      {(language === "c" || language === "cpp") && prepareMessage && (
-        <p
-          role="status"
-          className="mx-auto max-w-7xl px-4 py-2 text-sm font-semibold text-[#1f7a5c]"
-        >
-          {prepareMessage} {running && "Your run will start automatically."}
-        </p>
-      )}
-      {error && !running && (
-        <div className="mx-auto mt-4 max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          Browser practice failed. Your source and input remain on this device.
-          Check your connection and select Run again to retry the isolated compiler.
-        </div>
       )}
       <div className="sr-only" aria-live="polite">
         Runtime phase:{" "}
@@ -948,7 +932,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               .join(", ")}`
           : ""}
       </div>
-      <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30">
+      <header className="bf-header">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a
             href="/"
@@ -990,57 +974,32 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
           </div>
         </div>
       </header>
-      <main className="bf-main mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
-        <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[#cfe2d4] bg-white px-4 py-3 text-sm text-[#36584c]">
-          <span className="flex-1 basis-72">
-            Full language tools run on this device. The first download may take a while.
-          </span>
-          <span role="status" className="font-bold">
-            {running ? "Using full compiler…" : lastEngine && "Last run · " + lastEngine}
-          </span>
-        </div>
-        <div className="bf-intro mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <main className="bf-main">
+        <div className="bf-intro">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">
-              Powered by BountyForge
-            </p>
-            <h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">
-              {hasLanguage ? meta.name : "Free"} online compiler
-            </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">
-              Write, compile and execute {meta.name} directly in your browser.
-              Your draft stays on this device; official assessment grading
-              remains server-verified.
-            </p>
+            <h1>{hasLanguage ? meta.name + " compiler" : "Online compiler"}</h1>
+            <p>Write and run code in your browser.</p>
           </div>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]">
-            <span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">
-              No installation
-            </span>
-            <span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">
-              No signup
-            </span>
-            <span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">
-              Four languages
-            </span>
-          </div>
+          <span className="bf-local"><span aria-hidden="true" /> Runs on your device</span>
         </div>
         <div
-          className="bf-languages mb-5 flex flex-wrap gap-2"
+          className="bf-languages"
           aria-label="Compiler languages"
         >
           {languageIds.map((id) => (
             <Link
               key={id}
               to={examplesPage ? `/compiler/${id}/examples` : `/compiler/${id}`}
-              className={`rounded-full border px-4 py-2 text-sm font-bold transition ${id === language && hasLanguage ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#cfe2d4] bg-white text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]"}`}
+              className="bf-language"
+              data-lang={id}
+              aria-current={id === language ? "page" : undefined}
             >
               {LANGUAGE_META[id].name}
             </Link>
           ))}
           <a
             href={`/compiler/${language}/examples`}
-            className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#d6e4da] bg-white px-4 py-2 text-sm font-bold text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]"
+            className="bf-examples"
           >
             Examples <ExternalLink size={15} />
           </a>
@@ -1076,16 +1035,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
           </section>
         )}
-        <div className={`bf-split ${visualOpen ? "" : "bf-split-closed"}`} data-studio-theme={studioTheme}>
+        <div className="bf-split" data-studio-theme={studioTheme}>
         <section
           ref={workspaceRef}
-          className={`bf-editor-pane overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-[0_24px_70px_rgba(30,79,54,0.12)] ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
+          className={`bf-editor-pane ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-4 py-3">
             <div className="flex items-center gap-3">
               <span
                 className="h-3 w-3 rounded-full"
-                style={{ background: meta.accent }}
+                style={{ background: "var(--bf-accent)" }}
               />
               <strong>{meta.filename}</strong>
               <button
@@ -1095,7 +1054,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               >
                 {plainEditor ? "Advanced editor" : "Light editor"}
               </button>
-              <span className="text-xs text-[#718077]">Local practice</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -1119,9 +1077,10 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
               </button>
               <button
                 type="button"
-                onClick={() => setVisualOpen(true)}
+                onClick={() => { if (visualOpen) { runtimeTraceControllerRef.current?.abort(); setVisualPlaying(false); } setVisualOpen(!visualOpen); }}
                 className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold ${visualOpen ? "bg-[#e7f4ea] text-[#1f7a5c]" : "text-[#526158] hover:bg-[#eef6f0]"}`}
-                aria-label="Open BountyForge visual lens"
+                aria-label={visualOpen ? "Hide BountyForge visual lens" : "Open BountyForge visual lens"}
+                aria-expanded={visualOpen}
               >
                 <Eye size={14} /> Visualize
               </button>
@@ -1199,14 +1158,65 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             </div>
           </div>
         </section>
+        <aside className="bf-console" aria-label="Input and output chamber">
+          <div className="bf-input-panel">
+            <div className="bf-panel-heading">
+              <label htmlFor="compiler-stdin">Standard input</label>
+              <button type="button" onClick={() => setStdin("")}>Clear</button>
+            </div>
+            <textarea
+              id="compiler-stdin"
+              value={stdin}
+              onChange={(e) => setStdin(e.target.value)}
+              placeholder="Enter program input…"
+              spellCheck={false}
+            />
+          </div>
+          <div className="bf-terminal">
+            <div className="bf-terminal-heading">
+              <span><Terminal size={16} aria-hidden="true" /> Output</span>
+              <span className="bf-terminal-status" data-state={running || preparing ? "busy" : error ? "error" : phase === "cancelled" ? "stopped" : lastEngine ? "done" : "idle"} role="status">
+                {running ? "Running" : preparing ? "Preparing" : error ? "Error" : phase === "cancelled" ? "Stopped" : lastEngine ? "Finished" : "Idle"}
+              </span>
+            </div>
+            {progress && progress.total > 0 && (
+              <div className="bf-download-progress">
+                <span>Loading runtime · {Math.min(100, Math.round(100 * progress.loaded / progress.total))}%</span>
+                <progress aria-label="Runtime loading" value={Math.min(progress.loaded, progress.total)} max={progress.total} />
+              </div>
+            )}
+            <pre aria-live="polite" className="bf-terminal-output">
+              {output && <span className="bf-output-result">{output}</span>}
+              {error && <span className="bf-output-error">{error}</span>}
+              {!output && !error && <span className="bf-output-idle">{running ? "Executing your program…" : phase === "cancelled" ? "Execution stopped." : "Run code to see the output."}</span>}
+            </pre>
+            <div className="bf-terminal-foot">
+              <span>{running ? "Using full compiler…" : lastEngine ? "Last run · " + lastEngine : "Browser runtime"}</span>
+              <span>stdout / stderr</span>
+            </div>
+          </div>
+          {prepareMessage && <p role="status" className="bf-preparation">{prepareMessage}</p>}
+          {allowPrepare && (
+            <button type="button" onClick={prepare} disabled={running || preparing} className="bf-prepare">
+              {preparing ? "Preparing Java…" : "Prepare Java while editing"}
+            </button>
+          )}
+          <div className="bf-actions">
+            <button onClick={run} disabled={running} className="bf-run">
+              {running ? <><RotateCcw size={16} className="bf-running-icon" /> Running…</> : <><Play size={16} fill="currentColor" /> Run code</>}
+            </button>
+            {(running || preparing) && <button onClick={stop} className="bf-stop" aria-label="Stop execution"><Square size={14} fill="currentColor" /> Stop</button>}
+            <button onClick={reset} className="bf-reset" aria-label="Reset code" title="Reset code"><RotateCcw size={16} /></button>
+          </div>
+        </aside>
         {visualOpen && (
           <section className="bf-visual-pane mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm" aria-label="BountyForge visual lens">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-5 py-4">
               <div className="bf-identity"><span className="bf-forge-mark" aria-hidden="true">⌁</span><div><p className="text-xs font-black uppercase tracking-[0.2em]">BountyForge</p><h2 className="mt-1 text-xl font-black">Follow the change.</h2></div></div>
-              <div className="flex items-center gap-2"><span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span><button type="button" onClick={() => setVisualOpen(false)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button></div>
+              <div className="flex items-center gap-2"><span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span><button type="button" onClick={() => { setVisualOpen(false); setVisualPlaying(false); runtimeTraceControllerRef.current?.abort(); }} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button></div>
             </div>
             <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.</div>
-            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Quick evidence covers the bounded subset; Full runs can expose bounded terminal evidence for C, C++, Python and Java. Variable and source-line tracing remains engine-specific.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
+            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Actual traces are bounded. Variable and source-line support varies by language.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
             {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
             {!visualizing && visualTrace && activeVisualFrame && (
               <div ref={visualStageRef} className="bf-visual-content grid gap-5 p-5">
@@ -1224,135 +1234,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             )}
           </section>
         )}
-        <aside className="bf-console flex flex-col bg-white" aria-label="Input and output chamber">
-              <div className="border-b border-[#e3ece5] p-4">
-                <div className="flex items-center justify-between">
-                  <label
-                    htmlFor="compiler-stdin"
-                    className="flex items-center gap-2 text-sm font-bold"
-                  >
-                    <Terminal size={16} className="text-[#1f7a5c]" /> Test input
-                  </label>
-                  <button
-                    onClick={() => setStdin("")}
-                    className="text-xs font-bold text-[#718077] hover:text-[#1f7a5c]"
-                  >
-                    Clear
-                  </button>
-                </div>
-                <textarea
-                  id="compiler-stdin"
-                  value={stdin}
-                  onChange={(e) => setStdin(e.target.value)}
-                  placeholder="Enter a test case as standard input…"
-                  className="mt-3 min-h-24 w-full resize-y rounded-xl border border-[#dbe9df] bg-[#fbfdfb] p-3 font-mono text-sm outline-none focus:border-[#1f7a5c]"
-                />
-              </div>
-              <div className="flex items-center justify-between border-b border-[#e3ece5] p-4">
-                <span className="text-sm font-bold">Output</span>
-                {progress && (
-                  <span className="text-xs font-semibold text-[#1f7a5c]">
-                    Loading{" "}
-                    {Math.round(
-                      (progress.loaded / Math.max(progress.total, 1)) * 100,
-                    )}
-                    %
-                  </span>
-                )}
-              </div>
-              <pre
-                aria-live="polite"
-                className="min-h-40 flex-1 whitespace-pre-wrap break-words bg-[#17211b] p-4 font-mono text-sm text-[#e8f5eb]"
-              >
-                {output ||
-                  (!error && (
-                    <span className="text-[#9eb3a5]">
-                      Run your program to see output here.
-                    </span>
-                  ))}
-                {error && <span className="block text-[#ffb4a8]">{error}</span>}
-              </pre>
-              <div>
-                {allowPrepare && (
-                  <div className="border-t border-[#e3ece5] px-4 py-2">
-                    <button
-                      type="button"
-                      onClick={prepare}
-                      disabled={running || preparing}
-                      className="text-xs font-bold text-[#1f7a5c] disabled:opacity-50"
-                    >
-                      {preparing
-                        ? "Preparing Java…"
-                        : "Prepare Java while editing"}
-                    </button>
-                    <p role="status" className="text-xs text-[#526158]">
-                      {prepareMessage}
-                    </p>
-                  </div>
-                )}
-              </div>
-              <div className="flex gap-2 border-t border-[#e3ece5] p-4">
-                <button
-                  onClick={run}
-                  disabled={running}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1f7a5c] px-4 py-3 text-sm font-bold text-white hover:bg-[#185d46] disabled:cursor-wait disabled:opacity-60"
-                >
-                  {running ? (
-                    <>
-                      <RotateCcw size={16} className="animate-spin" /> Running…
-                    </>
-                  ) : (
-                    <>
-                      <Play size={16} fill="currentColor" /> Run code
-                    </>
-                  )}
-                </button>
-                {(running || preparing) && (
-                  <button
-                    onClick={stop}
-                    className="rounded-xl border px-3"
-                    aria-label="Stop execution"
-                  >
-                    Stop
-                  </button>
-                )}
-                <button
-                  onClick={reset}
-                  className="rounded-xl border border-[#cfe2d4] px-3 text-[#526158] hover:bg-[#eef6f0]"
-                  aria-label="Reset code"
-                >
-                  <RotateCcw size={16} />
-                </button>
-              </div>
-          </aside>
-        </div>
-        <div className="bf-footer mt-5 grid gap-4 text-sm text-[#526158] sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">
-            <ShieldCheck size={18} className="text-[#1f7a5c]" />
-            <p className="mt-2 font-bold text-[#17211b]">Isolated practice</p>
-            <p className="mt-1">
-              Execution runs in a browser worker on a separate runtime origin.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">
-            <Terminal size={18} className="text-[#1f7a5c]" />
-            <p className="mt-2 font-bold text-[#17211b]">Useful feedback</p>
-            <p className="mt-1">
-              See stdout, compile errors, runtime errors and loading progress.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#dbe9df] bg-white p-4">
-            <ExternalLink size={18} className="text-[#1f7a5c]" />
-            <p className="mt-2 font-bold text-[#17211b]">Learn next</p>
-            <p className="mt-1">
-              <a
-                className="font-bold text-[#1f7a5c] hover:underline"
-                href="/prepare?area=practice"
-              >
-                Move from practice to placement preparation →
-              </a>
-            </p>
-          </div>
         </div>
       </main>
       {showShortcuts && (
