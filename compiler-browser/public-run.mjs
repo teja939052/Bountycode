@@ -6,6 +6,7 @@ assert(app && runtime && app !== runtime);
 const browser = await chromium.launch({executablePath:process.env.BOUNTYFORGE_EXECUTABLE_PATH});
 const repeats = Number(process.env.BOUNTYFORGE_PUBLIC_RUNS || 2);
 const editDelay = Number(process.env.BOUNTYFORGE_EDIT_PAUSE_MS || 0);
+const editSource = process.env.BOUNTYFORGE_EDIT_SOURCE === 'true';
 assert(Number.isInteger(repeats) && repeats >= 2 && repeats <= 100);
 assert(Number.isSafeInteger(editDelay) && editDelay >= 0 && editDelay <= 60000);
 const cases = { c:'42', cpp:'1 2 3 4', python:'[1, 2, 3, 4]', java:'42' };
@@ -69,7 +70,13 @@ try {
       }
       const beforeRunMs = Date.now() - start;
       const timings = [];
+      const originalSource = await page.locator('#compiler-source').inputValue();
       for (let i=0;i<repeats;i++) {
+        if (i && editSource) {
+          // A semantics-preserving edit forces a distinct compiler cache key.
+          const comment = lang === 'python' ? `# benchmark edit ${i}` : `// benchmark edit ${i}`;
+          await page.locator('#compiler-source').fill(`${originalSource}\n${comment}\n`);
+        }
         if (i && editDelay) await page.waitForTimeout(editDelay);
         const input = String(41+i);
         await page.locator('#compiler-stdin').fill(input);
@@ -84,12 +91,12 @@ try {
         const bodies = await Promise.all(transfers.slice(from));
         timings.push(runMs);
         const profile = await page.evaluate(()=>window.runtimeEvidence.filter(x=>x.phases).at(-1)?.phases);
-        console.log(JSON.stringify({lang,input,beforeRunMs,runMs,result,assets,bodies,violations,profile}));
+        console.log(JSON.stringify({lang,input,sourceChanged:i > 0 && editSource,beforeRunMs,runMs,result,assets,bodies,violations,profile}));
       }
       const warm = timings.slice(1).sort((a,b)=>a-b);
       const percentile = p => warm[Math.ceil(p*warm.length)-1];
-      console.log(JSON.stringify({lang,editDelay,first:timings[0],warmSamples:warm.length,
-        p50:percentile(.5),p95:percentile(.95),max:warm.at(-1)}));
+      console.log(JSON.stringify({lang,editDelay,editSource,first:timings[0],subsequentSamples:warm.length,
+        p50:percentile(.5),p95:warm.length >= 20 ? percentile(.95) : null,max:warm.at(-1)}));
       assert(assets > 0);
     }
     assert.deepEqual(violations, []);
