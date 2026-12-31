@@ -61,7 +61,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     await db.flush()
                     fixtures={}
                     for i in range(3):
-                        q={"id":f"fixture-{i}","type":"mcq","topic":"variables","difficulty":"medium",
+                        q={"id":f"fixture-{i}","type":"mcq","topic":"variables","difficulty":"medium", "language":"python",
                            "question":f"Which is an integer? {i}","options":["4","text"],"correct_index":0,
                            "assessment_only":True,"explanation":"4 is an integer."}
                         fixtures[q["id"]]=q
@@ -72,6 +72,17 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     monkeypatch.setattr(question_store,"get_source_question",lambda bank,qid:fixtures.get(qid))
                     assert await question_store.find(session=db)==[]
                     assert (await checks.catalog(db,user.id))[0]["available"]==3
+                    # Do not offer or start Python-only assessments to a learner
+                    # who selected Java unless Python is also selected.
+                    user.onboarding = {"preparation_preferences_v1": {"language": "java"}}
+                    await db.flush()
+                    assert await checks.catalog(db,user.id) == []
+                    with pytest.raises(HTTPException) as unavailable:
+                        await checks.start(db,user.id,skill.name)
+                    assert unavailable.value.status_code == 409
+                    user.onboarding = {"preparation_preferences_v1": {"language": "java", "additional_languages": ["python"]}}
+                    await db.flush()
+                    assert (await checks.catalog(db,user.id))[0]["available"] == 3
                     # Exercise the real HTTP route, using the isolated PostgreSQL schema.
                     # Published lesson and questions below are test fixtures, not live content.
                     lesson_slug = "fixture-variables"
@@ -194,7 +205,13 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
                     first=await checks.start(db,user.id,skill.name)
                     sid=__import__("uuid").UUID(first["session_id"])
+                    # Changing language must not strand an active assessment.
+                    user.onboarding = {"preparation_preferences_v1": {"language": "java"}}
+                    await db.flush()
+                    assert (await checks.catalog(db,user.id))[0]["available"] == 1
                     assert (await checks.start(db,user.id,skill.name))["session_id"]==first["session_id"]
+                    user.onboarding = {"preparation_preferences_v1": {"language": "java", "additional_languages": ["python"]}}
+                    await db.flush()
                     with pytest.raises(HTTPException) as exc:
                         await checks.view(db,other.id,sid)
                     assert exc.value.status_code==404

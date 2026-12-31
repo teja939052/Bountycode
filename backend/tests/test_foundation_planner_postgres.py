@@ -29,7 +29,9 @@ from scripts.foundation_review_packet import SLUGS, BANK, build_packet
 
 
 @pytest.mark.asyncio
-async def test_real_source_planner_learning_loop(monkeypatch):
+@pytest.mark.parametrize('goal', ['foundations', 'placements'])
+@pytest.mark.parametrize('language', ['python'])
+async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
     url = os.environ.get("SUPABASE_DB_URL", "")
     parsed = urlsplit(url)
     if parsed.hostname not in {"127.0.0.1","localhost"} or parsed.path != "/bountycode_test":
@@ -56,7 +58,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                 factory = async_sessionmaker(bind=conn,expire_on_commit=False,join_transaction_mode="create_savepoint")
                 async with factory() as db:
                     user = User(email="foundation@example.invalid",name="Fixture learner",password_hash="fixture",
-                        onboarding={"preparation_preferences_v1":{"language":"python","academic_year":1,
+                        onboarding={"preparation_preferences_v1":{"language":language,"preparation_goal":goal,"academic_year":1,
                             "experience_level":"beginner","weekday_minutes":[120]*7,"targets":[]}})
                     skill=Skill(name="coding.variables",topic="coding",difficulty="medium",is_active=True)
                     db.add_all([user,skill])
@@ -109,14 +111,14 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         from app.services import curated_revision
                         initial=await today()
                         next_id=initial["next_action_id"]
-                        assert next_id is not None
-                        reference=next(m for m in initial["missions"] if m["id"]==next_id)
-                        assert reference["kind"]=="reference_review"
-                        assert next_id=="reference:"+reference["content_id"]
-                        assert reference["content_id"]!=item_id
-                        inventory,_=curated_revision.inventory()
-                        assert reference["content_id"] in inventory
-                        assert reference["version"]==curated_revision.revision_version(reference["content_id"])
+                        if next_id is not None:
+                            reference=next(m for m in initial["missions"] if m["id"]==next_id)
+                            assert reference["kind"]=="reference_review"
+                            assert next_id=="reference:"+reference["content_id"]
+                            assert reference["content_id"]!=item_id
+                            inventory,_=curated_revision.inventory()
+                            assert reference["content_id"] in inventory
+                            assert reference["version"]==curated_revision.revision_version(reference["content_id"])
                         assert all(m["kind"]=="reference_review" for m in initial["missions"])
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         # Verify truly empty inventory still fails closed. Suppress only

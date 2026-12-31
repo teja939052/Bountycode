@@ -16,9 +16,19 @@ from app.services.skill_taxonomy import is_canonical
 from app.services.cognitive_evidence import record_exposure, observed_families, family_available
 from app.services.cognitive_checks import reservation, priority, check_mapping
 from app.services.cognitive_check_runtime import history as check_history
+from app.services.study_horizon import selected_languages
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
+
+async def _languages(session, uid):
+    user = await session.get(User, uid)
+    preferences = ((user.onboarding or {}).get("preparation_preferences_v1") or {}) if user else {}
+    return selected_languages(preferences)
+
+def _language_matches(question, languages):
+    language = question.get("language")
+    return language is None or language in languages
 
 async def _lock_user(session, uid):
     if (await session.execute(select(User.id).where(User.id == uid).with_for_update())).scalar_one_or_none() is None:
@@ -50,6 +60,7 @@ async def catalog(session, uid, skill_id=None):
     if not items:
         return []
     rows = await _sessions(session, uid)
+    languages = await _languages(session, uid)
     seen = await _seen(session, uid)
     families = await _seen_families(session, uid, rows)
     active = {r.simulation_states.get("skill_id"): r
@@ -68,6 +79,8 @@ async def catalog(session, uid, skill_id=None):
                 continue
             if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
                 continue
+        elif not _language_matches(q, languages):
+            continue
         elif q["id"] in seen or not family_available(q, families) or (
                 "cognitive_check" in q and reservation(q, history, families, now) is None):
             continue
@@ -133,13 +146,14 @@ async def start(session, uid, skill, *, repair_mission_id=None):
     seen = await _seen(session,uid)
     families = await _seen_families(session, uid, rows)
     reserved = await reserved_assessment_items(session, skill)
+    languages = await _languages(session, uid)
     history = await check_history(session, uid, installed) if any("cognitive_check" in q for q in reserved) else []
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     for candidate in sorted(reserved,key=lambda q:(priority(q),q["id"])):
-        if candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
+        if not _language_matches(candidate, languages) or candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True, allow_cognitive_check=True)
-        if not _valid(q,skill) or not family_available(q, families):
+        if not _valid(q,skill) or not _language_matches(q, languages) or not family_available(q, families):
             continue
         basis = None
         if "cognitive_check" in q:
