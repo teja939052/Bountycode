@@ -1,10 +1,15 @@
 """
 Code Trace Instrumentation — AST-level code instrumentation for real-time step capture.
-Parses user code, injects tracing hooks, executes, and returns step-by-step variable snapshots.
-Supports Python natively (AST). Other languages fall back to AI-generated traces.
+Parses Python code and injects tracing hooks for offline instrumentation.
+Runtime traces require verified isolated execution; never infer them from source.
 """
 import ast
 from typing import Dict, List, Any, Optional
+
+
+TRACE_UNAVAILABLE_MESSAGE = (
+    "Execution traces require a verified isolated runtime and are temporarily unavailable."
+)
 
 
 class CodeTracer(ast.NodeTransformer):
@@ -204,7 +209,7 @@ def execute_with_trace(code: str, stdin: str = "", timeout: int = 5) -> Dict[str
     return {
         "steps": [],
         "output": "",
-        "error": "Execution traces are unavailable until an isolated runtime is configured.",
+        "error": TRACE_UNAVAILABLE_MESSAGE,
         "instrumented_code": "",
     }
 

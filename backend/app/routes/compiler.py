@@ -7,6 +7,7 @@ from app.database import get_session
 from app.models.operations import AnalyticsEvent
 from app.middleware.auth import get_current_user, optional_get_current_user
 from app.services.code_executor import CodeExecutionEngine
+from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 from app.services.job_queue import get_job_queue, Job, JobType, JobStatus
 from app.services.websocket_manager import get_connection_manager, WSEvents
 from app.config import get_settings
@@ -258,31 +259,5 @@ class TraceCodeRequest(BaseModel):
 
 @router.post("/trace")
 async def trace_code_execution(req: TraceCodeRequest, user=Depends(get_current_user)):
-    """Generate an execution trace without running code in the API process."""
-    if req.language.lower() == "python":
-        # Both the synchronous AST tracer and queued trace worker previously
-        # reached in-process exec(). Do not route Python to either path.
-        raise HTTPException(
-            status_code=503,
-            detail="Python tracing is temporarily disabled until an isolated execution worker is available.",
-        )
-    if settings.DOCKER_SANDBOX_ENABLED:
-        job = Job(
-            type=JobType.EXECUTION_TRACE,
-            payload={
-                "code": req.code,
-                "language": req.language,
-                "stdin": req.stdin or "",
-            },
-            user_id=user["id"],
-            priority=3,
-        )
-        job_id = await job_queue.enqueue(job)
-        return {"job_id": job_id, "status": "queued", "message": "Trace generation queued."}
-    else:
-        return await engine.generate_execution_trace(
-            code=req.code,
-            language=req.language,
-            stdin=req.stdin or "",
-        )
-
+    """Reject unverified runtime tracing before any job is queued."""
+    raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)

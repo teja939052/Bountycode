@@ -5,7 +5,7 @@ import re
 from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
-from app.services.code_tracer import detect_algorithm_type
+from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 
 
 # ─── Multi-language helper functions ────────────────────────────────
@@ -644,191 +644,19 @@ int main() {
         }
 
     async def generate_execution_trace(
-        self,
-        code: str,
-        language: str,
-        stdin: str = "",
+        self, code: str, language: str, stdin: str = "",
     ) -> Dict[str, Any]:
+        """Do not claim execution until an isolated tracer returns observed steps.
+
+        This is also the queued worker's entry point. Never send submitted
+        source or stdin to an external model or synthesize execution state.
         """
-        Generate step-by-step execution trace for algorithm visualizer.
-        Returns line-by-line execution steps, variable state, data structure visualization, and output.
-        """
-        from app.services.ai_core import chat_completion, parse_json
-
-        lang = (language or "").lower()
-
-        def _infer_visualization_type(algo: str, steps: List[Dict[str, Any]]) -> str:
-            if not steps:
-                return "none"
-            if algo in {"binary_search", "sorting", "merge_sort", "quick_sort", "bubble_sort"}:
-                return "bars" if algo != "binary_search" else "array"
-            if algo in {"linked_list", "linked_list_reverse"}:
-                return "linked_list"
-            if algo in {"bfs", "dfs", "graph_traversal"}:
-                return "queue" if algo == "bfs" else "stack"
-            if algo == "binary_tree":
-                return "tree"
-            if algo == "dynamic_programming":
-                return "matrix"
-            return "array" if any(isinstance(step, dict) and step.get("array_data") for step in steps) else "none"
-
-        def _shape_ast_trace(trace_result: Dict[str, Any]) -> Dict[str, Any]:
-            raw_steps = trace_result.get("steps", []) or []
-            shaped_steps = []
-            if raw_steps:
-                for idx, step in enumerate(raw_steps, start=1):
-                    variables = step.get("vars", {}) if isinstance(step, dict) else {}
-                    shaped_steps.append({
-                        "step": step.get("step", idx) if isinstance(step, dict) else idx,
-                        "line": step.get("line", idx) if isinstance(step, dict) else idx,
-                        "code_snippet": step.get("code_snippet", "") if isinstance(step, dict) else "",
-                        "action": f"Line {step.get('line', idx)}" if isinstance(step, dict) else f"Line {idx}",
-                        "variables": variables,
-                        "pointers": {},
-                        "array_data": [],
-                        "active_indices": [],
-                        "data_structures": {
-                            "type": "runtime_state",
-                            "elements": [],
-                            "pointers": {},
-                        },
-                        "explanation": (
-                            f"Executed line {step.get('line', idx)} with state: "
-                            f"{', '.join(f'{k}={v}' for k, v in list(variables.items())[:6])}"
-                            if variables else f"Executed line {step.get('line', idx)}"
-                        ),
-                    })
-            else:
-                shaped_steps.append({
-                    "step": 1,
-                    "line": 1,
-                    "code_snippet": "Program start",
-                    "action": "Executed program",
-                    "variables": {},
-                    "pointers": {},
-                    "array_data": [],
-                    "active_indices": [],
-                    "data_structures": {
-                        "type": "runtime_state",
-                        "elements": [],
-                        "pointers": {},
-                    },
-                    "explanation": "No traceable state changes were captured, so this view shows the overall execution result.",
-                })
-
-            algo = detect_algorithm_type(code, raw_steps)
-            viz_type = _infer_visualization_type(algo, shaped_steps)
-            return {
-                "success": True,
-                "source": "ast_trace",
-                "language": lang,
-                "algorithm": algo,
-                "visualization_type": viz_type,
-                "stdout": trace_result.get("output", ""),
-                "steps": shaped_steps,
-                "time_complexity": "Detected from trace",
-                "space_complexity": "Detected from trace",
-                "key_insights": [
-                    f"Traced {len(shaped_steps)} execution steps via Python AST instrumentation",
-                    f"Detected algorithm pattern: {algo}",
-                ],
-            }
-
-        if lang == "python":
-            # Never run submitted Python inside the API process. AST tracing
-            # is not a sandbox, regardless of builtins filtering or timeout.
-            return {
-                "success": False,
-                "source": "disabled",
-                "language": "python",
-                "steps": [],
-                "error": "Python execution traces require an isolated runtime and are temporarily unavailable.",
-            }
-
-        prompt = f"""You are a master DSA execution visualizer and compiler judge.
-Analyze the following {language} code and input, and trace its line-by-line execution.
-
-Source Code ({language}):
-```
-{code}
-```
-
-Input (stdin):
-{stdin or "None"}
-
-Produce a detailed, highly accurate step-by-step execution trace JSON object matching this schema:
-{{
-  "language": "{language}",
-  "stdout": "overall program output",
-  "data_structure_type": "array|linked_list|tree|graph|stack|queue|hashmap|none",
-  "steps": [
-    {{
-      "step": 1,
-      "line": 4,
-      "code_snippet": "i = 0",
-      "action": "Initialize loop index i to 0",
-      "variables": {{"i": 0, "nums": [2, 7, 11, 15], "target": 9}},
-      "pointers": {{"left": 0, "right": 3, "mid": 1}},
-      "array_data": [2, 7, 11, 15],
-      "active_indices": [0, 3],
-      "data_structures": {{
-        "type": "array",
-        "elements": [2, 7, 11, 15],
-        "pointers": {{"left": 0, "right": 3}}
-      }},
-      "explanation": "Pointers initialized at the boundaries of the sorted array."
-    }}
-  ],
-  "time_complexity": "O(n)",
-  "space_complexity": "O(1)"
-}}
-
-Provide 4 to 12 meaningful, educational execution steps. Focus on loop iterations, variable changes, pointer updates, array access, and returned results."""
-
-        try:
-            result_str = await chat_completion(
-                messages=[{"role": "user", "content": prompt}],
-                use_cache=True,
-                max_tokens=2500,
-            )
-            trace_data = parse_json(result_str)
-            if isinstance(trace_data, dict) and "steps" in trace_data:
-                trace_data.setdefault("language", lang)
-                trace_data.setdefault("source", "ai_trace")
-                trace_data.setdefault("visualization_type", trace_data.get("data_structure_type", "none"))
-                trace_data.setdefault("algorithm", trace_data.get("algorithm", "unknown"))
-                trace_data["success"] = True
-                return trace_data
-        except Exception as e:
-            pass
-
-        # Fallback trace if AI is offline or parsing fails
-        lines = [l.strip() for l in code.strip().splitlines() if l.strip() and not l.strip().startswith("#")]
-        steps = []
-        for idx, line in enumerate(lines[:8]):
-            steps.append({
-                "step": idx + 1,
-                "line": idx + 1,
-                "code_snippet": line,
-                "action": f"Executing: {line}",
-                "variables": {"step": idx + 1},
-                "pointers": {},
-                "array_data": [],
-                "active_indices": [],
-                "explanation": f"Step {idx + 1}: Line execution"
-            })
-
         return {
-            "success": True,
-            "language": lang,
-            "source": "fallback_trace",
-            "algorithm": detect_algorithm_type(code, steps),
-            "visualization_type": "array",
-            "stdout": "Executed successfully",
-            "data_structure_type": "array",
-            "steps": steps,
-            "time_complexity": "O(N)",
-            "space_complexity": "O(1)"
+            "success": False,
+            "source": "disabled",
+            "language": (language or "").lower(),
+            "steps": [],
+            "error": TRACE_UNAVAILABLE_MESSAGE,
         }
 
     def get_boilerplate(self, language: str, problem_type: str = "general") -> str:

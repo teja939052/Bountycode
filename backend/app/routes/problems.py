@@ -202,36 +202,16 @@ async def run_full_problem(
     user=Depends(get_current_user),
     judge: UnifiedJudge = Depends(get_unified_judge),
 ):
-    """
-    Run the full problem (all test cases).
-    Uses local runtime (Pyodide/Worker) for actual execution.
+    """Fail closed until this legacy route has an authoritative grader.
+
+    No submitted source was executed here previously. Returning a fixed
+    success score or XP would misrepresent learner evidence.
     """
     if problem_id not in PROBLEMS_DB:
         raise HTTPException(status_code=404, detail="Problem not found")
-    
-    problem = PROBLEMS_DB[problem_id]
-    submission.problem_id = problem_id
-    student_id = user["id"]
-    
-    # In production: call local runtime service
-    # For now, return behavioral judgment against all test cases
-    
-    # Get visible + hidden test cases
-    test_cases = problem.test_cases
-    if not test_cases:
-        raise HTTPException(status_code=400, detail="No test cases defined for this problem")
-    
-    # This would actually execute code via local runtime
-    # Placeholder for now
-    return JudgeResult(
-        success=True,
-        mode="runtime",
-        message="Code executed successfully (placeholder - local runtime not yet connected)",
-        score=85.0,
-        passed_tests=len([tc for tc in test_cases if not tc.get("is_hidden")]),
-        total_tests=len(test_cases),
-        xp_awarded=problem.estimated_xp,
-        mastery_gain=problem.mastery_impact,
+    raise HTTPException(
+        status_code=503,
+        detail="Authoritative problem grading is not available on this route.",
     )
 
 
