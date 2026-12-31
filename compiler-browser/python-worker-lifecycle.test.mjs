@@ -28,7 +28,7 @@ function setup() {
     parent, Worker: FakeWorker, URL, performance,
     document:{hidden:false}, location:{ancestorOrigins:[origin]},
     allowedParents:[origin], allowedParentSuffixes:[], splitCc:true,
-    createProgramCache:()=>new Map(), validProgram:()=>true,
+    createProgramCache:()=>({get:()=>undefined,put:()=>{},clear:()=>{}}), validProgram:()=>true,
     terminalRuntimeTrace:()=>undefined,
     addEventListener:(type,fn)=>listeners.set(type,fn),
     setTimeout:(fn,ms)=>{const id=++nextId;timers.set(id,{fn,ms});return id;},
@@ -153,4 +153,25 @@ test("bounded reserve supplies two isolated Python runs and is discarded on disp
   send({type:"dispose",id:"dispose"});
   assert.equal(workers[2].terminated,true);
   assert.equal(workers[3].terminated,true);
+});
+
+test("native prewarm retains bounded empty guests and never reuses guest state", () => {
+  const {workers,send,messages} = setup();
+  send({type:"prefetch",id:"warm",language:"c",prepareNext:true});
+  const compiler=workers[0];
+  compiler.emit({type:"prefetch-ready"});
+  assert.equal(workers.length,3);
+  const firstGuest=workers[1], secondGuest=workers[2];
+  assert.equal(firstGuest.requests.length,0);
+  assert.equal(secondGuest.requests.length,0);
+  send({type:"run",id:"run",language:"c",code:"int main(){}",stdin:"private",prepareNext:true});
+  compiler.emit({type:"compiled-program",bytes:new Uint8Array([0,97,115,109,1,0,0,0])});
+  assert.equal(firstGuest.requests[0].stdin,"private");
+  firstGuest.emit({type:"running"});
+  assert.equal(secondGuest.requests.length,0);
+  firstGuest.emit({type:"result",result:{success:true,stdout:"ok",stderr:"",exit_code:0}});
+  assert.equal(firstGuest.terminated,true);
+  assert.equal(messages.at(-1).result.stdout,"ok");
+  send({type:"dispose",id:"dispose"});
+  assert.equal(secondGuest.terminated,true);
 });
