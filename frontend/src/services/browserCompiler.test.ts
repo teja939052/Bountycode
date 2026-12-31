@@ -196,3 +196,33 @@ describe("browser compiler trust boundary", () => {
     expect(visiblePracticeCases([{input:"",expected:""}])).toHaveLength(1);
   });
 });
+it.each([true,false])("Java draft compilation requires bridge capability: %s", async capable => {
+  const origin = "https://java-draft.example.net";
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
+  vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS", "true");
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,"sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",{configurable:true,value:{add:vi.fn()}});
+  try {
+    const draft = precompileBrowserCode("java", "public class Main { public static void main(String[] args) {} }");
+    const outcome = capable ? undefined : expect(draft).rejects.toThrow("unavailable");
+    await Promise.resolve();
+    const frame = document.querySelector<HTMLIFrameElement>(`iframe[src^="${origin}"]`)!;
+    const source=frame.contentWindow!;
+    const post=vi.spyOn(source,"postMessage").mockImplementation(()=>{});
+    const emit=(type:string,extra={})=>window.dispatchEvent(new MessageEvent("message",{origin,source,data:{protocol:"bountyforge-v1",type,...extra}}));
+    emit("ready",{javaSplitWorkers:true,javaPrecompile:capable});
+    if (capable) {
+      const request=post.mock.calls.at(-1)![0];
+      expect(request).toMatchObject({type:"precompile",language:"java",stdin:""});
+      emit("precompiled",{id:request.id});
+      await draft;
+    } else {
+      await outcome;
+      expect(post.mock.calls.some(([message])=>message.type==="precompile")).toBe(false);
+    }
+  } finally {
+    if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    vi.restoreAllMocks();vi.unstubAllEnvs();
+  }
+});
