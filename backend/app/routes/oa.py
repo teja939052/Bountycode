@@ -711,6 +711,8 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
         inp = t.get("input", [])
         if isinstance(inp, (list, tuple)) and len(inp) == 1 and isinstance(inp[0], (list, dict)):
             inp = inp[0]
+        if q.get("function_contract"):
+            return {"args":t.get("args"), "expected":t.get("expected")}
         return {"input": inp, "expected": t.get("expected")}
     starter_py = _starter_from(code)
     return {
@@ -727,7 +729,8 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
         "time_limit": meta["minutes"] * 60,
         "difficulty": q.get("difficulty", "medium"),
         "topic": q.get("topic", "arrays"),
-        "function_name": _fn_name_from_code(starter_py),
+        "function_name": q.get("function_name") or _fn_name_from_code(starter_py),
+        "function_contract": q.get("function_contract"),
         "trust_status": q.get("trust_status", "unverified"),
         "source_bank": q.get("source_bank", ""),
         "verification_version": q.get("verification_version"),
@@ -741,13 +744,13 @@ def _public_oa_question(q: dict) -> dict:
     """Never project private test definitions or grading keys."""
     allowed = ("question_uid", "section", "section_label", "kind", "question",
                "description", "starter_code", "language", "time_limit", "difficulty",
-               "topic", "function_name", "trust_status", "source_bank",
+               "topic", "function_name", "function_contract", "trust_status", "source_bank",
                "verification_version", "question_id", "stage", "verified_by_takers",
                "options", "hints")
     safe = {k: q[k] for k in allowed if k in q}
     if q.get("kind") == "code":
         safe["test_cases"] = [
-            {k: c[k] for k in ("input", "expected", "expected_output", "is_hidden") if k in c}
+            {k: c[k] for k in ("input", "args", "expected", "expected_output", "is_hidden") if k in c}
             for c in (q.get("test_cases") or []) if isinstance(c, dict) and c.get("is_hidden") is False
         ]
     return safe
@@ -1090,6 +1093,7 @@ async def _score_code(item: SubmitOAItem, qdef: dict, function_name: str = ""):
             language=item.language or qdef.get("language", "python"),
             test_cases=tcs,
             function_name=function_name or qdef.get("function_name", "") or "",
+            function_contract=qdef.get("function_contract"),
             protected=True,
         )
     except Exception:

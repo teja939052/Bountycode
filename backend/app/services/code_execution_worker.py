@@ -103,6 +103,7 @@ class CodeExecutionWorker:
             result = await self.engine.execute_against_test_cases(
                 payload.get("code", ""), language, payload.get("test_cases", []),
                 function_name=payload.get("function_name", ""),
+                function_contract=payload.get("function_contract"),
                 timeout=payload.get("timeout", 5),
             )
             if job.user_id:

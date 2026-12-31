@@ -36,7 +36,7 @@ def log_context(**kwargs) -> dict:
     """
     if "request_id" in kwargs:
         _request_id_var.set(kwargs["request_id"])
-    return dict(kwargs)
+    return redact_sensitive_data(kwargs)
 
 
 def get_logger(name: str) -> logging.Logger:
@@ -116,13 +116,17 @@ trace_id_var = _request_id_var
 
 def redact_sensitive_data(data: dict) -> dict:
     """Redact sensitive fields from a dict for logging."""
-    sensitive_keys = {"password", "token", "secret", "api_key", "access_token", "refresh_token"}
+    sensitive_keys = {"email", "password", "password_hash", "token", "secret", "api_key",
+                      "access_token", "refresh_token", "authorization", "cookie", "code",
+                      "source_code", "stdin", "stdout", "stderr", "hidden_test_cases"}
     redacted = {}
     for k, v in data.items():
         if k.lower() in sensitive_keys:
             redacted[k] = "[REDACTED]"
         elif isinstance(v, dict):
             redacted[k] = redact_sensitive_data(v)
+        elif isinstance(v,(list,tuple)):
+            redacted[k] = [redact_sensitive_data(item) if isinstance(item,dict) else item for item in v]
         else:
             redacted[k] = v
     return redacted

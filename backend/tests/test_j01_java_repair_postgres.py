@@ -16,7 +16,8 @@ from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import func, select
 from app.database import get_session
-from app.middleware.auth import get_current_user
+from app.middleware.auth import create_access_token
+from app.middleware import auth as auth_middleware
 from app.models.content import QuestionMetadata
 from app.models.identity import User
 from app.models.learning import LearningAttempt, LearningEvidence, BKTObservation, RepairMission, Skill
@@ -115,6 +116,7 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         }})
     monkeypatch.setenv("BOUNTYCODE_JAVA_AST_ENABLED", "1")
     monkeypatch.setattr(compiler_repair, "get_session_factory", lambda: factory)
+    monkeypatch.setattr(auth_middleware.settings,"AUTH_PROVIDER","legacy")
     monkeypatch.setattr(compiler, "is_feature_enabled", lambda name: True)
     monkeypatch.setattr(compiler.settings, "DOCKER_SANDBOX_ENABLED", False)
     monkeypatch.setattr(compiler.engine, "_check_circuit_breaker", AsyncMock(return_value=True))
@@ -137,11 +139,9 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     app.dependency_overrides[get_session] = isolated_session
 
     async def request(method, path, body=None, owner=uid, status=200):
-        async def owned():
-            return {"id": str(owner)}
-        app.dependency_overrides[get_current_user] = owned
+        headers = {"Authorization": "Bearer " + create_access_token(str(owner))} if owner is not None else {}
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            result = await client.request(method, path, **({"json": body} if body is not None else {}))
+            result = await client.request(method, path, headers=headers, **({"json": body} if body is not None else {}))
         assert result.status_code == status, result.text
         return result.json()
 
@@ -149,6 +149,7 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         async with factory() as db:
             return (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()
 
+    await request("GET", "/api/v1/lessons/" + slug + "/learning-context", owner=None, status=401)
     lesson = await request("GET", "/api/v1/lessons/" + slug)
     assert "correct_index" not in lesson["assessment"]["questions"][0]
     context = await request("GET", "/api/v1/lessons/" + slug + "/learning-context")

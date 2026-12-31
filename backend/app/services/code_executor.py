@@ -557,6 +557,7 @@ int main() {
         timeout: int = 5,
         execute_case=None,
         protected: bool = False,
+        function_contract: Optional[dict] = None,
     ) -> Dict[str, Any]:
         """Grade stdin/stdout cases using one aggregation path for sync and queued runs."""
         if not test_cases or len(test_cases) > self.MAX_TEST_CASES:
@@ -565,17 +566,18 @@ int main() {
             return {"success": False, "all_passed": False, "error": "Invalid grading case"}
         if language.lower() not in self.SUPPORTED_LANGUAGES:
             return {"success": False, "error": "Unsupported grading language"}
-        # The old local function-call oracle is disabled. A stdin/stdout run
-        # must never be presented as an invoked function's test result.
-        if function_name:
-            return {"success": False, "all_passed": False,
-                    "error": "Function-based grading unavailable on this runtime."}
-
-        # A batch must have an explicit input/output contract. Do not turn
-        # malformed content into an empty expected result or guess serialization.
-        if any(not isinstance(c.get("input"), str)
-               or not isinstance(c.get("expected", c.get("expected_output")), str)
-               or type(c.get("is_hidden", False)) is not bool for c in test_cases):
+        typed = function_name or function_contract is not None
+        if typed:
+            from app.services.function_grading import prepare_function_cases, build_function_source
+            try:
+                parameters, returns, test_cases = prepare_function_cases(
+                    language.lower(), function_name, function_contract, test_cases)
+            except (TypeError, ValueError):
+                return {"success": False, "all_passed": False,
+                        "error": "Unsupported or invalid typed function grading contract."}
+        elif any(not isinstance(c.get("input"), str)
+                 or not isinstance(c.get("expected", c.get("expected_output")), str)
+                 or type(c.get("is_hidden", False)) is not bool for c in test_cases):
             return {"success": False, "all_passed": False, "error": "Invalid stdin/stdout grading contract"}
         # Older protected callers did not reliably mark hidden cases. Only
         # explicit public cases may be projected; unknown visibility is hidden.
@@ -591,7 +593,7 @@ int main() {
         timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
         # Hidden/protected suites may never be sent to Piston/public fallback
         # providers, nor the development-only local subprocess runner.
-        private = protected or any(c.get("is_hidden") is True for c in test_cases)
+        private = bool(typed) or protected or any(c.get("is_hidden") is True for c in test_cases)
         config = get_settings()
         if execute_case is None and (private or config.DOCKER_SANDBOX_ENABLED):
             from app.services.docker_sandbox import get_docker_sandbox, LANGUAGE_CONFIGS
@@ -613,7 +615,11 @@ int main() {
             async with tc_semaphore:
                 stdin = case["input"]
                 try:
-                    execution = await runner(source_code, language, stdin, timeout)
+                    code = (build_function_source(source_code, language.lower(), function_name,
+                                parameters, returns, case["args"]) if typed else source_code)
+                    if len(code) > self.MAX_CODE_LENGTH:
+                        return None
+                    execution = await runner(code, language, "" if typed else stdin, timeout)
                     return case_projection(idx, case, execution, self._normalize_text)
                 except Exception:
                     # No provider exception text, hidden input or partial score.

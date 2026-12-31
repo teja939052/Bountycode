@@ -200,6 +200,7 @@ async def submit_coding_answer(
         test_results = await code_engine.execute_against_test_cases(
             req.code, submission.language, test_cases,
             function_name=challenge_content.get("function_name", "") or "",
+            function_contract=challenge_content.get("function_contract"),
             protected=True,
         )
     except Exception:

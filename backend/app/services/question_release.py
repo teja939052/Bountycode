@@ -82,6 +82,16 @@ def normalize_question(raw: dict) -> dict:
         q["format"] = "code"
         if not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
             raise ValueError("missing hidden coding cases")
+        if raw.get("function_name") or "function_contract" in raw:
+            from app.services.function_grading import prepare_function_cases
+            visible = raw.get("visible_test_cases")
+            hidden = raw.get("hidden_test_cases") or raw.get("hidden_testcases")
+            if not isinstance(visible,list) or not visible or not isinstance(hidden,list) or len(hidden)<2:
+                raise ValueError("missing reviewed function grading cases")
+            if any(not isinstance(c,dict) for c in visible+hidden):
+                raise ValueError("invalid function grading case")
+            prepare_function_cases(raw.get("language"), raw.get("function_name"),
+                                   raw.get("function_contract"), visible+hidden)
     elif kind == "sql":
         q["format"] = "sql"
         if not raw.get("sql_schema") or not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
@@ -111,6 +121,9 @@ def public_question(q: dict) -> dict:
     for key in ("sub_topic", "role", "language", "pattern"):
         if _text(q.get(key)):
             result[key] = q[key]
+    if q.get("format") == "code" and q.get("function_contract"):
+        result["function_name"] = q["function_name"]
+        result["function_contract"] = deepcopy(q["function_contract"])
     return result
 
 
