@@ -75,7 +75,14 @@ function page(route, language, examples = false) {
   const bridge = !examples && runtime
     ? `<iframe hidden data-bf-quick title="Isolated quick practice" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${runtime}/bountyforge/quick/"></iframe>`
     : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${bridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
+  // Load the selected runtime bridge in parallel with the editor bundle.
+  // The bridge cannot execute or prefetch a program without an explicit
+  // protocol message; the application validates its origin before reuse.
+  const selectedLanguage = language || "python";
+  const fullBridge = !examples && runtime && fullRuntime
+    ? `<iframe hidden data-bf-runtime="${selectedLanguage}" title="Isolated practice compiler" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="${fullRuntime}${selectedLanguage === "java" ? "/ristretto/bountyforge/" : "/bountyforge/"}"></iframe>`
+    : "";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}</head><body>${bridge}${fullBridge}${staticBody(language, examples)}${scriptTags}</body></html>`;
 }
 
 const routes = [

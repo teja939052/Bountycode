@@ -89,6 +89,23 @@ async function runtime() {
   const request = post.mock.calls.find(([message]) => message.type === "prefetch")![0];
   return {frame, post, emit:(type:string, extra = {}) => emit(type, {id:request.id, ...extra})};
 }
+it("adopts a language-matched preloaded runtime bridge", async () => {
+  const seeded = document.createElement("iframe");
+  seeded.dataset.bfRuntime = "java";
+  seeded.src = origin + "/ristretto/bountyforge/";
+  document.body.appendChild(seeded);
+  vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS", "true");
+  vi.stubEnv("VITE_BROWSER_JAVA_PREWARM", "true");
+  const warm = prepareBrowserRuntime("java");
+  await Promise.resolve();
+  expect(document.querySelectorAll("iframe")).toHaveLength(1);
+  const post = vi.spyOn(seeded.contentWindow!, "postMessage").mockImplementation(() => {});
+  window.dispatchEvent(new MessageEvent("message", {origin, source:seeded.contentWindow, data:{protocol:"bountyforge-v1",type:"ready",javaSplitWorkers:true}}));
+  const request = post.mock.calls.find(([message]) => message.type === "prefetch")?.[0];
+  expect(request).toMatchObject({type:"prefetch",language:"java"});
+  window.dispatchEvent(new MessageEvent("message", {origin, source:seeded.contentWindow, data:{protocol:"bountyforge-v1",type:"prefetch-ready",id:request.id}}));
+  await expect(warm).resolves.toBeUndefined();
+});
 it("reports invalid host configuration asynchronously so optional preparation cannot crash the editor",async()=>{
   vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN","");
   await expect(prepareBrowserRuntime("python")).rejects.toThrow("not configured");
