@@ -223,12 +223,22 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     assert verdict["result"]["correct"] is True
                     assert verdict["result"]["mastery_level"]=="level_1"
                     assert await checks.answer(db,user.id,sid,op,"0","v1")==verdict
+                    card = (await db.execute(select(ReviewCard))).scalar_one()
+                    initial_schedule = (card.next_review, card.interval, card.repetitions, card.ease_factor)
                     second=await checks.start(db,user.id,skill.name)
                     assert second["question"]["id"]!=first["question"]["id"]
                     await checks.answer(db,user.id,__import__("uuid").UUID(second["session_id"]),uuid4(),"1","v1")
                     await db.flush()
                     for model,n in [(LearningAttempt,2),(LearningEvidence,2),(BKTObservation,2),(ReviewCard,1),(RepairMission,1)]:
                         assert (await db.execute(select(func.count()).select_from(model))).scalar_one()==n
+                    await db.refresh(card)
+                    assert (card.next_review, card.interval, card.repetitions, card.ease_factor) == initial_schedule
+                    # Simulate an elapsed due date only in this disposable schema.
+                    # The upcoming ordinary repair follow-up must not consume it.
+                    from datetime import datetime, timedelta, timezone
+                    overdue = datetime.now(timezone.utc) - timedelta(days=1)
+                    card.next_review = overdue
+                    await db.flush()
                     state=(await db.execute(select(LearnerSkillState))).scalar_one()
                     assert state.total_attempts==2
                     assert state.mastery_level=="level_1"
@@ -267,6 +277,9 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert answered.status_code == 200, answered.text
                         assert answered.json()["result"]["correct"] is True
                         assert answered.json()["repair_resolution_verified"] is False
+                        await db.refresh(card)
+                        assert card.next_review == overdue
+                        assert card.repetitions == initial_schedule[2]
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
                         assert (await client.post(followup_path)).status_code == 409
@@ -359,3 +372,18 @@ async def test_owned_due_and_upcoming_cards_and_unverified_review_rejection(rele
         assert persisted.repetitions == 1
         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
         assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 0
+
+
+def test_review_schedule_transition_requires_elapsed_verified_retrieval():
+    from datetime import datetime, timedelta, timezone
+    from app.services.spaced_repetition import should_update_review_schedule
+
+    now = datetime(2026, 12, 31, 9, tzinfo=timezone.utc)
+    assert should_update_review_schedule(None, verified_retention=False, now=now)
+    for due in (now - timedelta(days=1), now, now + timedelta(days=1)):
+        assert not should_update_review_schedule(due, verified_retention=False, now=now)
+    assert not should_update_review_schedule(now + timedelta(seconds=1), verified_retention=True, now=now)
+    assert should_update_review_schedule(now, verified_retention=True, now=now)
+    assert should_update_review_schedule(now - timedelta(days=1), verified_retention=True, now=now)
+    with pytest.raises(ValueError):
+        should_update_review_schedule(now.replace(tzinfo=None), verified_retention=True, now=now)

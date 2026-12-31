@@ -3,6 +3,23 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
 
+def should_update_review_schedule(next_review: Optional[datetime], *,
+                                  verified_retention: bool, now: datetime) -> bool:
+    """First independent evidence starts a schedule; only due verified retrieval moves it.
+
+    Ordinary checks, transfer and repair retests are evidence in their respective
+    contexts, not completed delayed reviews. An overdue card remains due when
+    there is no eligible retention family.
+    """
+    if now.utcoffset() is None:
+        raise ValueError("Review clock must be timezone-aware")
+    if next_review is None:
+        return True
+    if next_review.utcoffset() is None:
+        raise ValueError("Persisted review date must be timezone-aware")
+    return verified_retention and next_review <= now
+
+
 class CardState:
     """Simple SM-2 card state."""
     def __init__(self, concept_id: str, user_id: str):
