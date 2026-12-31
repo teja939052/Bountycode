@@ -23,7 +23,9 @@ export default function IndependentAssessmentPage(){
  async function submit(answer:Answer,op:string):Promise<Result>{
    if(!view?.question||!("option_ids" in answer)||answer.option_ids.length!==1)throw Error("Select one option");
    const epoch=generation.current;
-   const v=await request<View>("/api/v1/questions/assessment/"+encodeURIComponent(view.session_id)+"/answer",{method:"POST",body:JSON.stringify({operation_id:op,option_id:answer.option_ids[0],version:view.question.version})},0);
+   let v:View;
+   try{v=await request<View>("/api/v1/questions/assessment/"+encodeURIComponent(view.session_id)+"/answer",{method:"POST",body:JSON.stringify({operation_id:op,option_id:answer.option_ids[0],version:view.question.version})},0)}
+   catch(e){if(generation.current===epoch&&(e as {status?:number})?.status===409){setConflict(true);setError("Your answer was not confirmed.")}throw e}
    if(!v.completed||!v.result)throw Error("No recorded result");
    if(generation.current===epoch)setView(v);
    return v.result;
