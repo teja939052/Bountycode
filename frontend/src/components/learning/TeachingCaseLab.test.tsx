@@ -157,3 +157,27 @@ it("shows exactly the missing boundary cells and clears the trace on repair",asy
  fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
  expect(screen.getByRole("cell",{name:"Pair (0,3): Pending"})).toBeTruthy();
 });
+
+it("shares the 1.5× clock and cancels a running trace when a case changes",async()=>{
+ const {boundaryCasesForLesson}=await import("./foundation-labs/boundaryCases");
+ vi.useFakeTimers();
+ try{
+  render(<TeachingCaseLab cases={boundaryCasesForLesson("java-l02-07")!.cases} language="java"/>);
+  fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
+  expect((screen.getByLabelText("Trace speed") as HTMLSelectElement).value).toBe("1.5");
+  fireEvent.click(screen.getByRole("button",{name:"Play trace"}));
+  act(()=>vi.advanceTimersByTime(799));
+  expect(screen.getByText("Step 1 of 4")).toBeTruthy();
+  act(()=>vi.advanceTimersByTime(1));
+  expect(screen.getByText("Step 2 of 4")).toBeTruthy();
+  fireEvent.change(screen.getByRole("slider",{name:"Jump to teaching state"}),{target:{value:"0"}});
+  act(()=>vi.advanceTimersByTime(2000));
+  expect(screen.getByText("Step 1 of 4")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Play trace"}));
+  fireEvent.click(screen.getByRole("button",{name:"Repair: consume separator"}));
+  act(()=>vi.advanceTimersByTime(2000));
+  fireEvent.click(screen.getByRole("button",{name:"Reveal teaching result"}));
+  expect(screen.getByText("Step 1 of 5")).toBeTruthy();
+  expect(screen.getByRole("button",{name:"Play trace"})).toBeTruthy();
+ }finally{vi.useRealTimers();}
+});

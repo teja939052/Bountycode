@@ -1,6 +1,7 @@
 import {useEffect, useId, useState} from "react";
 import type {PracticeFrame, VisualGraphic} from "../../services/api/releasedPractice";
 import "./visualReplay.css";
+import {DEFAULT_SCENE_SPEED,SCENE_SPEEDS,useScenePlayback} from "./useScenePlayback";
 
 function Graphic({visual}: {visual: VisualGraphic}) {
   const marker = useId().replace(/:/g, "");
@@ -47,7 +48,7 @@ type ReplayGroup={id:string;label:string;frames:PracticeFrame[]};
 /** Group IDs are original hint slots, not positions in the filtered tab list. */
 export default function VisualReplay({frames,title,source,extra=[]}:Props) {
   const [selected,setSelected]=useState("problem");
-  const [speed,setSpeed]=useState(1.5);
+  const [speed,setSpeed]=useState(DEFAULT_SCENE_SPEED);
   const groups:ReplayGroup[]=[{id:"problem",label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{id:"hint:"+i,label:"Hint "+(i+1),frames:f}]:[])];
   const active=groups.find(g=>g.id===selected)??groups[0];
   useEffect(()=>{
@@ -69,23 +70,12 @@ export default function VisualReplay({frames,title,source,extra=[]}:Props) {
 }
 
 function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void}) {
-  const [index,setStep]=useState(0);
-  const [playing,setPlaying]=useState(false);
+  const {index,playing,seek,toggle}=useScenePlayback(active.length,speed);
   const frame=active[index], previous=active[index-1];
   const changed=previous ? frame.cells.flatMap(cell=>{
     const before=previous.cells.find(item=>item.label===cell.label);
     return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
   }) : [];
-  const last=active.length-1;
-  // Playing is strictly presentation state; ticking never changes answers,
-  // evidence, grades, or server state.
-  useEffect(()=>{
-    if (!playing) return;
-    if (index>=last) {setPlaying(false);return;}
-    const timer=setTimeout(()=>setStep(i=>Math.min(i+1,last)),1200/speed);
-    return ()=>clearTimeout(timer);
-  },[playing,index,last,speed]);
-  function seek(i:number){setPlaying(false);setStep(Math.max(0,Math.min(last,i)));}
   return <>
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
     {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
@@ -104,10 +94,10 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
     </div>
     {active.length>1&&<nav className="vr-controls" aria-label="Illustration playback">
       <button type="button" disabled={index===0} onClick={()=>seek(index-1)}>Previous</button>
-      <button type="button" onClick={()=>{if(playing)setPlaying(false);else {if(index===active.length-1)setStep(0);setPlaying(true);}}}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
+      <button type="button" onClick={toggle}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
       <button type="button" disabled={index===active.length-1} onClick={()=>seek(index+1)}>Next</button>
       <button type="button" disabled={index===0&&!playing} onClick={()=>seek(0)}>Reset</button>
-      <label>Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
+      <label>Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{SCENE_SPEEDS.map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
       <span aria-live={playing?"off":"polite"}>{index+1} / {active.length}</span>
       <input aria-label="Jump to illustration step" type="range" min={0} max={active.length-1} value={index} onChange={e=>seek(Number(e.target.value))}/>
     </nav>}
