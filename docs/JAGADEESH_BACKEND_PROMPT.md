@@ -1,5 +1,7 @@
 # Jagadeesh — Final universal intelligence, backend, data, compiler, operations and integration architecture
 
+**Required build handbook:** [Module implementation handbook](MODULE_IMPLEMENTATION_HANDBOOK.md) and [1,359-row design index and work queue](final-sprint/module-design/README.md). Read before coding. Work the actual existing mapped source and missing gaps, using the founder-selected live Java reference alongside the pinned notebook. The handbook specifies visual recipes, Cresnel, hints, question linkage, diagnostics, repair, retest, revision and complete flow acceptance.
+
 Branch: `codex/final-jagadeesh`. Workstream C and interface steward; Bhanu owns frontend/content workstreams A+B on `codex/final-teja`. This is the final detailed execution prompt. Read AGENTS.md, [Final PRD v1.6](BOUNTYCODE_FINAL_PRD.md) in full (D–J/J8), [Connected Learning Architecture](CONNECTED_LEARNING_ARCHITECTURE.md), [Execution Guide](CODEX_EXECUTION.md), [Bhanu's contract](BHANU_FRONTEND_PROMPT.md), and actually open [Java Foundations Notebook 01–05](final-sprint/references/java-foundations-notebook.html) (original blob f979bf996579f291968d8d9cf2b37ead097a6415). Architecture is one deterministic mentor, not isolated endpoints. No dependency on an external AI API for core learning, diagnostic, grading, planning, revision, mock or mentor flow. Existing policies remain binding, no parallel engine.
 
 ## 1. Actual architecture inventory and boundaries
