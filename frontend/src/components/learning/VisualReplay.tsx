@@ -72,10 +72,14 @@ export default function VisualReplay({frames,title,source,extra=[],extraLabels=[
 function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void}) {
   const {index,playing,seek,toggle}=useScenePlayback(active.length,speed);
   const frame=active[index], previous=active[index-1];
-  const changed=previous ? frame.cells.flatMap(cell=>{
-    const before=previous.cells.find(item=>item.label===cell.label);
-    return before && before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
-  }) : [];
+  const changed=previous ? [
+    ...frame.cells.flatMap(cell=>{
+      const before=previous.cells.find(item=>item.label===cell.label);
+      if(!before)return [`${cell.label}: added ${cell.value}`];
+      return before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
+    }),
+    ...previous.cells.filter(cell=>!frame.cells.some(item=>item.label===cell.label)).map(cell=>`${cell.label}: removed ${cell.value}`),
+  ] : [];
   return <>
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
     {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>

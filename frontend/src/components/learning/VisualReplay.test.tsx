@@ -18,6 +18,18 @@ describe("VisualReplay",()=>{
     fireEvent.change(screen.getByRole("slider",{name:"Jump to illustration step"}),{target:{value:"0"}});
     expect(screen.getByText("Initial input")).toBeTruthy();
   });
+  it("announces added and removed values rather than claiming no change",()=>{
+    const changing=[
+      {layout:"array" as const,caption:"Before",cells:[{label:"old",value:"A"},{label:"same",value:"1"}]},
+      {layout:"array" as const,caption:"After",cells:[{label:"same",value:"1"},{label:"new",value:"B"}]},
+    ];
+    render(<VisualReplay frames={changing} title="Trace"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Next"}));
+    expect(screen.getByText(/new: added B/)).toHaveTextContent("old: removed A");
+    expect(screen.queryByText("No value changed in this step")).toBeNull();
+    fireEvent.click(screen.getByRole("button",{name:"Previous"}));
+    expect(screen.getByText("Starting state")).toBeTruthy();
+  });
   it("only offers hints supplied by the server",()=>{
     const {rerender}=render(<VisualReplay frames={frames} title="Problem"/>);
     expect(screen.queryByRole("button",{name:"Hint 1"})).toBeNull();
