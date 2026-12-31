@@ -48,7 +48,7 @@ it("primes Python without sending student data and hands the frame directly to R
   const flags = {pythonPrime:true,pythonSingleUse:true};
   emit("ready",flags);
   await warm;
-  expect(post).toHaveBeenCalledWith({protocol:"bountyforge-v1",type:"prime-python",id:expect.any(String),language:"python"},origin);
+  expect(post).toHaveBeenCalledWith({protocol:"bountyforge-v1",type:"prime-python",id:expect.any(String),language:"python",reserve:false},origin);
   expect(frame.isConnected).toBe(true);
   emit("ready",flags);
   const request = post.mock.calls.find(([message]) => message.type === "run")![0];
@@ -57,6 +57,16 @@ it("primes Python without sending student data and hands the frame directly to R
   emit("result",{id:request.id,result:{success:true,stdout:"42",stderr:"",exit_code:0,execution_time:0.01}});
   await expect(run).resolves.toMatchObject({stdout:"42",verified:false});
   expect(metrics).toHaveBeenCalledWith({language:"python",primed:true,reused:false,initializationCount:1});
+});
+it.each([[4, false], [8, true]])("uses a reserve only with sufficient reported memory (%i GB)", async (memory, reserve) => {
+  Object.defineProperty(navigator, "deviceMemory", {configurable:true, value:memory});
+  try {
+    const warm = prepareBrowserRuntime("python");
+    const {post,emit} = await frameBridge();
+    emit("ready",{pythonPrime:true,pythonSingleUse:true});
+    await warm;
+    expect(post.mock.calls.find(([message]) => message.type === "prime-python")?.[0].reserve).toBe(reserve);
+  } finally { Reflect.deleteProperty(navigator, "deviceMemory"); }
 });
 it("allows an explicit compiler page to prewarm Python on a constrained device", async () => {
   const warm = prepareBrowserRuntime("python", undefined, undefined, true);
