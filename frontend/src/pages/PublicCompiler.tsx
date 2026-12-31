@@ -1,74 +1,21 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  lazy,
-  Suspense,
-  Component,
-  type ReactNode,
-  type ChangeEvent,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import "./publicCompilerStudio.css";
 import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
-const Editor = lazy(() => import("@monaco-editor/react"));
-class EditorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-import {
-  Download,
-  ExternalLink,
-  Fullscreen,
-  Keyboard,
-  Play,
-  RotateCcw,
-  Square,
-  Terminal,
-  Upload,
-  X,
-  Eye,
-  Pause,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { canBackgroundCompile } from "../services/browserCompiler";
+import { Play, Square, RotateCcw, Terminal } from "lucide-react";
 import { usePythonWarmup } from "../hooks/usePythonWarmup";
 import {
   browserCompilerEnabled,
+  canBackgroundCompile,
   isStandaloneProgram,
   prepareBrowserRuntime,
   precompileBrowserCode,
   runBrowserCode,
-  runBrowserVisualTrace,
   type RuntimeMetrics,
   type RuntimePhase,
   type RuntimeProfile,
   type RuntimeProgress,
 } from "../services/browserCompiler";
 import { compilerApi } from "../services/api/coding";
-import { getAuthToken } from "../services/api/request";
-import { hasSupabaseSession } from "../services/auth/supabaseClient";
-import {
-  analyzeCompilerVisualTrace,
-  compilerVisualCodeHash,
-  type CompilerVisualTrace,
-} from "../services/compilerVisualization";
-import { getCachedVisualTrace, putCachedVisualTrace } from "../services/compilerVisualCache";
-import type { BrowserVisualRuntimeTrace } from "../services/browserCompiler";
-import { recordBountyForgeEvidence } from "../services/bountyForgeEvidence";
-const RuntimeTheatre = lazy(() => import("../components/bountyforge/RuntimeTheatre"));
-const ParallelUniverse = lazy(() => import("../components/bountyforge/ParallelUniverse"));
-const LearningBridge = lazy(() => import("../components/bountyforge/LearningBridge"));
-const AlgorithmArena = lazy(() => import("../components/bountyforge/AlgorithmArena"));
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = {
@@ -208,21 +155,6 @@ function removeDraft(key: string) {
     /* best effort */
   }
 }
-function hasServerCompilerSession() {
-  return Boolean(getAuthToken()) || hasSupabaseSession();
-}
-function isMeteredConnection() {
-  const connection = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
-  return (
-    connection?.saveData === true ||
-    ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "")
-  );
-}
-
 export default function PublicCompiler() {
   const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
   if (rawLanguage && !isLanguage(rawLanguage))
@@ -262,7 +194,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
   // Java’s full runtime is large enough that preparation should start early.
   // Start installing it as soon as the visible compiler page opens.
-  const allowPrepare = javaRuntimeConfigured;
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(
@@ -271,40 +202,14 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const [runtimeProfile, setRuntimeProfile] = useState<RuntimeProfile | null>(
     null,
   );
-  const [visualOpen, setVisualOpen] = useState(false);
-  const [visualizing, setVisualizing] = useState(false);
-  const [visualTrace, setVisualTrace] = useState<CompilerVisualTrace | null>(
-    null,
-  );
-  const [visualFrameIndex, setVisualFrameIndex] = useState(0);
-  const [visualPlaying, setVisualPlaying] = useState(false);
-  const [visualInterval, setVisualInterval] = useState(800);
-  const [studioTheme, setStudioTheme] = useState<"ink" | "paper">("paper");
-  const [runtimeVisualTrace, setRuntimeVisualTrace] = useState<BrowserVisualRuntimeTrace | null>(null);
-  const [runtimeTraceLoading, setRuntimeTraceLoading] = useState(false);
-  const [runtimeTraceError, setRuntimeTraceError] = useState("");
-  const [fullscreen, setFullscreen] = useState(false);
-  const [showShortcuts, setShowShortcuts] = useState(false);
-  const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
   const browserRunAbortRef = useRef<AbortController | null>(null);
   const runtimePrepareRef = useRef<AbortController | null>(null);
-  const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
-  const visualControllerRef = useRef<AbortController | null>(null);
-  const runtimeTraceControllerRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
-  const fileInput = useRef<HTMLInputElement>(null);
-  const workspaceRef = useRef<HTMLDivElement>(null);
-  const visualStageRef = useRef<HTMLDivElement>(null);
   const latestDraft = useRef(code);
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
-  );
-  const [plainEditor, setPlainEditor] = useState(
-    () =>
-      typeof matchMedia === "function" &&
-      matchMedia("(pointer: coarse)").matches,
   );
   const executionRef = useRef(0);
   const [runtimeReadyLanguage, setRuntimeReadyLanguage] =
@@ -315,12 +220,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
-    runtimeTraceControllerRef.current?.abort();
-    visualControllerRef.current?.abort();
-    setVisualTrace(null);
-    setVisualPlaying(false);
-    setRuntimeVisualTrace(null);
-    setRuntimeTraceError("");
     clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(
       () => writeDraft(storageKey, latestDraft.current),
@@ -340,69 +239,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       abortRef.current?.abort();
       browserRunAbortRef.current?.abort();
       runtimePrepareRef.current?.abort();
-      javaPrepareRef.current?.abort();
       precompileRef.current?.abort();
-      visualControllerRef.current?.abort();
-      runtimeTraceControllerRef.current?.abort();
     };
   }, [storageKey]);
-  // BountyForge's visual lens is advisory and asynchronous. It has its own
-  // cancellation boundary, so editing or pressing Run never waits for it.
-  useEffect(() => {
-    if (!visualOpen) return;
-    visualControllerRef.current?.abort();
-    const controller = new AbortController();
-    visualControllerRef.current = controller;
-    setVisualizing(true);
-    const analysisStartedAt = performance.now();
-    const codeHash = compilerVisualCodeHash(code);
-    const debounce = window.setTimeout(() => {
-    void getCachedVisualTrace("guest-public-compiler", language, codeHash)
-      .then((cached) => cached ?? analyzeCompilerVisualTrace({ language, source: code }, controller.signal))
-      .then((trace) => {
-        if (controller.signal.aborted) return;
-        setVisualTrace(trace);
-        setVisualFrameIndex(0);
-        setVisualPlaying(false);
-        void putCachedVisualTrace("guest-public-compiler", trace);
-        void recordBountyForgeEvidence({
-          runId: trace.runId,
-          language,
-          engine: "static",
-          evidence: trace.evidence,
-          eventCount: trace.events.length,
-          complete: trace.complete,
-          truncated: false,
-          analysisMs: performance.now() - analysisStartedAt,
-          unsupportedConstruct: trace.syntaxNodes.some((node) => node.kind === "unsupported"),
-        });
-      })
-      .catch((analysisError) => {
-        if (!controller.signal.aborted)
-          console.warn("BountyForge visual analysis failed", analysisError);
-      })
-      .finally(() => {
-        if (visualControllerRef.current === controller) {
-          visualControllerRef.current = null;
-          setVisualizing(false);
-        }
-      });
-    }, 180);
-    return () => { window.clearTimeout(debounce); controller.abort(); };
-  }, [code, language, visualOpen]);
-  useEffect(() => {
-    if (!visualOpen || !visualPlaying || !visualTrace?.frames.length) return;
-    const timer = window.setInterval(() => {
-      setVisualFrameIndex((current) => {
-        if (current >= visualTrace.frames.length - 1) {
-          setVisualPlaying(false);
-          return current;
-        }
-        return current + 1;
-      });
-    }, visualInterval);
-    return () => window.clearInterval(timer);
-  }, [visualOpen, visualPlaying, visualTrace, visualInterval]);
   // Keep runtime preparation alive while the student edits. The immutable
   // compiler assets are much more expensive to load than a draft compile.
   useEffect(() => {
@@ -613,104 +452,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     return () => document.getElementById(id)?.remove();
   }, [examplesPage, hasLanguage, language, meta.name]);
 
-  const currentExample = useMemo(() => meta.examples[0], [meta.examples]);
-  const activeVisualFrame = visualTrace?.frames[visualFrameIndex] ?? null;
-  useEffect(() => {
-    const stage = visualStageRef.current;
-    if (!stage || !activeVisualFrame || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let cancelled = false;
-    void import("gsap").then(({ gsap }) => {
-      if (cancelled || !visualStageRef.current) return;
-      gsap.fromTo(stage.querySelectorAll("[data-trace-cell]"), { y: 10, opacity: .45, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: .38, stagger: .045, ease: "power2.out", overwrite: true });
-      gsap.fromTo(stage.querySelector(".bf-event-strip"), { y: 6, opacity: .65 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out", overwrite: true });
-    });
-    return () => { cancelled = true; };
-  }, [activeVisualFrame]);
-  useEffect(() => {
-    if (!editor?.createDecorationsCollection || !activeVisualFrame?.line || !visualOpen) return;
-    const line = activeVisualFrame.line;
-    const decoration = editor.createDecorationsCollection([{
-      range: {startLineNumber: line, startColumn: 1, endLineNumber: line, endColumn: 1},
-      options: {isWholeLine: true, className: "bf-active-source", glyphMarginClassName: "bf-active-gutter"},
-    }]);
-    editor.revealLineInCenterIfOutsideViewport?.(line);
-    return () => decoration.clear();
-  }, [editor, activeVisualFrame?.line, visualOpen]);
-  const captureRuntimeTrace = async () => {
-    if (runtimeTraceLoading) return;
-    runtimeTraceControllerRef.current?.abort();
-    const controller = new AbortController();
-    runtimeTraceControllerRef.current = controller;
-    setRuntimeTraceLoading(true);
-    setRuntimeTraceError("");
-    try {
-      const trace = await runBrowserVisualTrace(language, code, stdin, controller.signal);
-      if (!controller.signal.aborted) {
-        setRuntimeVisualTrace(trace);
-        void recordBountyForgeEvidence({
-          runId: `runtime-${compilerVisualCodeHash(code)}`,
-          language,
-          engine: trace.engine ?? "quick",
-          evidence: trace.evidence,
-          eventCount: trace.events.length,
-          complete: trace.complete,
-          truncated: trace.truncated,
-          executionMs: trace.executionMs,
-          cacheHit: Boolean(trace.profile?.phases.programCacheHit || trace.profile?.phases.classCacheHit),
-        });
-      }
-    } catch (error) {
-      if (!controller.signal.aborted) {
-        setRuntimeTraceError(error instanceof Error ? error.message : "Runtime visual evidence is unavailable for this draft.");
-        void recordBountyForgeEvidence({
-          runId: `runtime-${compilerVisualCodeHash(code)}`,
-          language,
-          engine: "full",
-          evidence: "runtime-trace",
-          eventCount: 0,
-          complete: false,
-          truncated: false,
-          workerFailure: true,
-        });
-      }
-    } finally {
-      if (runtimeTraceControllerRef.current === controller) {
-        runtimeTraceControllerRef.current = null;
-        setRuntimeTraceLoading(false);
-      }
-    }
-  };
-  const prepare = async () => {
-    if (!allowPrepare || running || preparing || runtimePrepareRef.current)
-      return;
-    const executionId = ++executionRef.current;
-    javaPrepareRef.current?.abort();
-    const controller = new AbortController();
-    javaPrepareRef.current = controller;
-    setPreparing(true);
-    setPrepareMessage("Preparing Java locally. You can keep editing.");
-    try {
-      await prepareBrowserRuntime(
-        "java",
-        controller.signal,
-        ({ loaded, total }) => {
-          if (executionId === executionRef.current && total)
-            setProgress({ loaded, total });
-        },
-      );
-      if (executionId === executionRef.current)
-        setPrepareMessage("Java runtime preparation complete. Run when ready.");
-    } catch {
-      if (executionId === executionRef.current)
-        setPrepareMessage("Preparation did not finish. Run code to retry.");
-    } finally {
-      if (javaPrepareRef.current === controller) javaPrepareRef.current = null;
-      if (executionId === executionRef.current) {
-        setPreparing(false);
-        setProgress(null);
-      }
-    }
-  };
   const run = async () => {
     // React state is committed asynchronously; the controller is the
     // synchronous single-flight guard for both clicks and keyboard shortcuts.
@@ -835,8 +576,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   };
   const stop = () => {
     executionRef.current += 1;
-    visualControllerRef.current?.abort();
-    visualControllerRef.current = null;
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     abortRef.current?.abort();
@@ -845,8 +584,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     browserRunAbortRef.current = null;
     runtimePrepareRef.current?.abort();
     runtimePrepareRef.current = null;
-    javaPrepareRef.current?.abort();
-    javaPrepareRef.current = null;
     precompileRef.current?.abort();
     precompileRef.current = null;
     setRuntimeReadyLanguage(null);
@@ -868,27 +605,6 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     setPhase("connecting");
     removeDraft(storageKey);
   };
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([code], { type: "text/plain" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = meta.filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-  const upload = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    event.target.value = "";
-    if (file.size > 120000) {
-      setError("Source file exceeds the 120 KB upload limit.");
-      return;
-    }
-    const reader = new FileReader();
-    reader.onerror = () => setError("Could not read the source file.");
-    reader.onload = () => updateCode(String(reader.result || ""));
-    reader.readAsText(file);
-  };
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey)) return;
@@ -907,375 +623,83 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   }, [code, stdin, running, preparing, storageKey]);
 
   return (
-    <div className="bf-studio min-h-screen" data-language={language}>
-      {allowPrepare && isMeteredConnection() && (
-        <p
-          role="status"
-          className="mx-auto max-w-7xl px-4 py-2 text-xs font-semibold text-[#8a5a22]"
-        >
-          Java’s browser runtime is about 31 MB. On metered data, run when you are ready to download.
-        </p>
-      )}
+    <div className="bf-studio" data-language={language}>
       <div className="sr-only" aria-live="polite">
-        Runtime phase:{" "}
-        {preparing
-          ? "preparing"
-          : phase === "initializing" && !running
-            ? prepareMessage
-            : phase}
-        {runtimeMetrics
-          ? `; runtime initialization ${runtimeMetrics.primed ? "started in advance" : runtimeMetrics.reused ? "reused" : "cold"}`
-          : ""}
-        {runtimeProfile
-          ? `; profile ${Object.entries(runtimeProfile.phases)
-              .map(([name, ms]) => `${name} ${ms}ms`)
-              .join(", ")}`
-          : ""}
+        Runtime phase: {preparing ? "preparing" : phase}
+        {runtimeMetrics ? `; runtime initialization ${runtimeMetrics.primed ? "started in advance" : runtimeMetrics.reused ? "reused" : "cold"}` : ""}
+        {runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}
       </div>
       <header className="bf-header">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <a
-            href="/"
-            className="flex items-center gap-3"
-            aria-label="BountyCode home"
-          >
-            <img
-              src="/assets/logo/bountycode-icon.svg"
-              className="h-9 w-9"
-              alt=""
-            />
-            <span className="font-display text-lg font-extrabold tracking-tight">
-              bounty<span className="text-[#1f7a5c]">code</span>
-              <i className="text-[#d6a553]">.</i>
-            </span>
-          </a>
-          <nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex">
-            <a href="/#learning" className="hover:text-[#1f7a5c]">
-              Learn
-            </a>
-            <a href="/prepare" className="hover:text-[#1f7a5c]">
-              Prepare
-            </a>
-            <span className="text-[#1f7a5c]">Online Compiler</span>
-          </nav>
-          <div className="flex items-center gap-2">
-            <a
-              href="/login"
-              className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex"
-            >
-              Sign in
-            </a>
-            <a
-              href="/register"
-              className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]"
-            >
-              Start learning
-            </a>
-          </div>
-        </div>
+        <a href="/" aria-label="BountyCode home" className="bf-brand">
+          <img src="/assets/logo/bountycode-icon.svg" alt="" />
+          <strong>BountyCode</strong>
+        </a>
+        <h1>Compiler</h1>
       </header>
       <main className="bf-main">
-        <div className="bf-intro">
-          <div>
-            <h1>{hasLanguage ? meta.name + " compiler" : "Online compiler"}</h1>
-            <p>Write and run code in your browser.</p>
-          </div>
-          <span className="bf-local"><span aria-hidden="true" /> Runs on your device</span>
-        </div>
-        <div
-          className="bf-languages"
-          aria-label="Compiler languages"
-        >
-          {languageIds.map((id) => (
-            <Link
-              key={id}
-              to={examplesPage ? `/compiler/${id}/examples` : `/compiler/${id}`}
-              className="bf-language"
-              data-lang={id}
-              aria-current={id === language ? "page" : undefined}
-            >
-              {LANGUAGE_META[id].name}
-            </Link>
-          ))}
-          <a
-            href={`/compiler/${language}/examples`}
-            className="bf-examples"
-          >
-            Examples <ExternalLink size={15} />
-          </a>
-        </div>
-        {examplesPage && (
-          <section className="mb-6 rounded-3xl border border-[#dbe9df] bg-white p-5 shadow-sm">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b57b2d]">
-              {meta.name} examples
-            </p>
-            <h2 className="mt-2 text-2xl font-black">
-              Start with a small, working idea.
-            </h2>
-            <p className="mt-2 text-sm text-[#5f6e65]">
-              Read the example, change it, then run it. The same workspace
-              powers independent practice inside BountyCode.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="font-bold">{currentExample.title}</h3>
-                <p className="text-sm text-[#5f6e65]">
-                  {currentExample.description}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  updateCode(currentExample.code);
-                  setStdin(currentExample.stdin);
-                }}
-                className="rounded-full bg-[#eef6f0] px-4 py-2 text-sm font-bold text-[#1f7a5c]"
-              >
-                Open example
-              </button>
-            </div>
-          </section>
-        )}
-        <div className="bf-split" data-studio-theme={studioTheme}>
-        <section
-          ref={workspaceRef}
-          className={`bf-editor-pane ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-4 py-3">
-            <div className="flex items-center gap-3">
-              <span
-                className="h-3 w-3 rounded-full"
-                style={{ background: "var(--bf-accent)" }}
-              />
-              <strong>{meta.filename}</strong>
-              <button
-                type="button"
-                onClick={() => setPlainEditor((v) => !v)}
-                className="text-xs underline"
-              >
-                {plainEditor ? "Advanced editor" : "Light editor"}
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => fileInput.current?.click()}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-[#526158] hover:bg-[#eef6f0]"
-              >
-                <Upload size={14} /> Upload
-              </button>
-              <input
-                ref={fileInput}
-                type="file"
-                accept=".c,.h,.cpp,.cc,.py,.java,.txt"
-                onChange={upload}
-                className="hidden"
-              />
-              <button
-                onClick={download}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-[#526158] hover:bg-[#eef6f0]"
-              >
-                <Download size={14} /> Download
-              </button>
-              <button
-                type="button"
-                onClick={() => { if (visualOpen) { runtimeTraceControllerRef.current?.abort(); setVisualPlaying(false); } setVisualOpen(!visualOpen); }}
-                className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold ${visualOpen ? "bg-[#e7f4ea] text-[#1f7a5c]" : "text-[#526158] hover:bg-[#eef6f0]"}`}
-                aria-label={visualOpen ? "Hide BountyForge visual lens" : "Open BountyForge visual lens"}
-                aria-expanded={visualOpen}
-              >
-                <Eye size={14} /> Visualize
-              </button>
-              <button
-                onClick={() => setShowShortcuts(true)}
-                className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]"
-                aria-label="Keyboard shortcuts"
-              >
-                <Keyboard size={16} />
-              </button>
-              <button type="button" onClick={() => setStudioTheme((theme) => theme === "ink" ? "paper" : "ink")} aria-label="Change editor background" className="rounded-lg border border-[#64748b] px-2 py-1 text-xs font-bold">{studioTheme === "ink" ? "Paper" : "Ink"}</button>
-              <button
-                onClick={() => setFullscreen((v) => !v)}
-                className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]"
-                aria-label="Toggle fullscreen"
-              >
-                {fullscreen ? <Square size={16} /> : <Fullscreen size={16} />}
-              </button>
-            </div>
-          </div>
-          <div className={`bf-editor-stack grid min-h-[560px] ${fullscreen ? "flex-1" : ""}`}>
-            <div className="min-h-[420px] border-b border-[#e3ece5] bg-[#fbfdfb] lg:border-b-0 lg:border-r">
-              {plainEditor ? (
-                <textarea
-                  aria-label="Source code"
-                  spellCheck={false}
-                  autoCapitalize="off"
-                  value={code}
-                  onChange={(e) => updateCode(e.target.value)}
-                  className="min-h-[420px] h-full w-full resize-y bg-white p-4 font-mono text-sm outline-none"
-                />
-              ) : (
-                <EditorBoundary
-                  fallback={
-                    <textarea
-                      aria-label="Source code"
-                      spellCheck={false}
-                      value={code}
-                      onChange={(e) => updateCode(e.target.value)}
-                      className="min-h-[420px] w-full p-4 font-mono text-sm"
-                    />
-                  }
-                >
-                  <Suspense
-                    fallback={
-                      <textarea
-                        aria-label="Source code"
-                        spellCheck={false}
-                        value={code}
-                        onChange={(e) => updateCode(e.target.value)}
-                        className="min-h-[420px] w-full p-4 font-mono text-sm"
-                      />
-                    }
-                  >
-                    <Editor
-                      height={fullscreen ? "100%" : "560px"}
-                      language={language === "cpp" ? "cpp" : language}
-                      theme={studioTheme === "paper" ? "vs" : "vs-dark"}
-                      value={code}
-                      onChange={(value) => updateCode(value ?? "")}
-                      onMount={setEditor}
-                      options={{
-                        minimap: { enabled: false },
-                        fontSize: 14,
-                        padding: { top: 18 },
-                        automaticLayout: true,
-                        tabSize: 4,
-                        scrollBeyondLastLine: false,
-                        wordWrap: "on",
-                      }}
-                    />
-                  </Suspense>
-                </EditorBoundary>
-              )}
-            </div>
-          </div>
-        </section>
-        <aside className="bf-console" aria-label="Input and output chamber">
-          <div className="bf-input-panel">
-            <div className="bf-panel-heading">
-              <label htmlFor="compiler-stdin">Standard input</label>
-              <button type="button" onClick={() => setStdin("")}>Clear</button>
-            </div>
-            <textarea
-              id="compiler-stdin"
-              value={stdin}
-              onChange={(e) => setStdin(e.target.value)}
-              placeholder="Enter program input…"
-              spellCheck={false}
-            />
-          </div>
-          <div className="bf-terminal">
-            <div className="bf-terminal-heading">
-              <span><Terminal size={16} aria-hidden="true" /> Output</span>
-              <span className="bf-terminal-status" data-state={running || preparing ? "busy" : error ? "error" : phase === "cancelled" ? "stopped" : lastEngine ? "done" : "idle"} role="status">
-                {running ? "Running" : preparing ? "Preparing" : error ? "Error" : phase === "cancelled" ? "Stopped" : lastEngine ? "Finished" : "Idle"}
-              </span>
-            </div>
-            {progress && progress.total > 0 && (
-              <div className="bf-download-progress">
-                <span>Loading runtime · {Math.min(100, Math.round(100 * progress.loaded / progress.total))}%</span>
-                <progress aria-label="Runtime loading" value={Math.min(progress.loaded, progress.total)} max={progress.total} />
-              </div>
-            )}
-            <pre aria-live="polite" className="bf-terminal-output">
-              {output && <span className="bf-output-result">{output}</span>}
-              {error && <span className="bf-output-error">{error}</span>}
-              {!output && !error && <span className="bf-output-idle">{running ? "Executing your program…" : phase === "cancelled" ? "Execution stopped." : "Run code to see the output."}</span>}
-            </pre>
-            <div className="bf-terminal-foot">
-              <span>{running ? "Using full compiler…" : lastEngine ? "Last run · " + lastEngine : "Browser runtime"}</span>
-              <span>stdout / stderr</span>
-            </div>
-          </div>
-          {prepareMessage && <p role="status" className="bf-preparation">{prepareMessage}</p>}
-          {allowPrepare && (
-            <button type="button" onClick={prepare} disabled={running || preparing} className="bf-prepare">
-              {preparing ? "Preparing Java…" : "Prepare Java while editing"}
-            </button>
-          )}
+        <div className="bf-toolbar">
+          <nav className="bf-languages" aria-label="Compiler languages">
+            {languageIds.map((id) => (
+              <Link key={id} to={`/compiler/${id}`} className="bf-language" data-lang={id} aria-current={id === language ? "page" : undefined}>
+                {LANGUAGE_META[id].name}
+              </Link>
+            ))}
+          </nav>
           <div className="bf-actions">
-            <button onClick={run} disabled={running} className="bf-run">
+            <button type="button" className="bf-run" onClick={run} disabled={running}>
               {running ? <><RotateCcw size={16} className="bf-running-icon" /> Running…</> : <><Play size={16} fill="currentColor" /> Run code</>}
             </button>
-            {(running || preparing) && <button onClick={stop} className="bf-stop" aria-label="Stop execution"><Square size={14} fill="currentColor" /> Stop</button>}
-            <button onClick={reset} className="bf-reset" aria-label="Reset code" title="Reset code"><RotateCcw size={16} /></button>
+            {(running || preparing) && <button type="button" onClick={stop} className="bf-stop" aria-label="Stop execution"><Square size={13} fill="currentColor" /> Stop</button>}
+            <button type="button" onClick={reset} className="bf-reset" aria-label="Reset code" title="Reset code"><RotateCcw size={16} /> Reset</button>
           </div>
-        </aside>
-        {visualOpen && (
-          <section className="bf-visual-pane mt-5 overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-sm" aria-label="BountyForge visual lens">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-5 py-4">
-              <div className="bf-identity"><span className="bf-forge-mark" aria-hidden="true">⌁</span><div><p className="text-xs font-black uppercase tracking-[0.2em]">BountyForge</p><h2 className="mt-1 text-xl font-black">Follow the change.</h2></div></div>
-              <div className="flex items-center gap-2"><span className="rounded-full border border-[#d6a553]/40 bg-[#fff8e8] px-3 py-1 text-[11px] font-bold text-[#8a5a22]">Static code lens</span><button type="button" onClick={() => { setVisualOpen(false); setVisualPlaying(false); runtimeTraceControllerRef.current?.abort(); }} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Close BountyForge visual lens"><X size={17} /></button></div>
-            </div>
-            <div className="border-b border-[#e3ece5] bg-[#f7faf7] px-5 py-3 text-sm text-[#526158]">Run stays independent and fast. This lens is deterministic, bounded and advisory; it does not replace execution, hidden tests or server-authoritative grading.</div>
-            <div className="flex flex-wrap items-center gap-3 border-b border-[#e3ece5] px-5 py-3"><button type="button" onClick={() => void captureRuntimeTrace()} disabled={runtimeTraceLoading || !browserCompilerEnabled(language)} className="inline-flex items-center gap-2 rounded-lg border border-[#1f7a5c] px-3 py-2 text-xs font-bold text-[#1f7a5c] hover:bg-[#e7f4ea] disabled:cursor-not-allowed disabled:opacity-50">{runtimeTraceLoading ? "Capturing runtime evidence…" : "Capture actual runtime trace"}</button><span className="text-xs text-[#718077]">Actual traces are bounded. Variable and source-line support varies by language.</span>{runtimeTraceError && <span role="alert" className="text-xs font-semibold text-[#a33a2b]">{runtimeTraceError}</span>}</div>
-            {visualizing && <div className="px-5 py-8 text-sm font-semibold text-[#526158]" role="status">Building a visual replay off the execution path…</div>}
-            {!visualizing && visualTrace && activeVisualFrame && (
-              <div ref={visualStageRef} className="bf-visual-content grid gap-5 p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#718077]">Execution lens · {visualTrace.frames.length} bounded frames</p><h3 className="mt-1 text-lg font-black">{activeVisualFrame.title}</h3></div><span className={`rounded-full px-3 py-1 text-[11px] font-bold ${activeVisualFrame.kind === "error" ? "bg-[#fff0ed] text-[#a33a2b]" : "bg-[#e7f4ea] text-[#1f7a5c]"}`}>{activeVisualFrame.kind}</span></div>
-                  <p className="mt-2 text-sm leading-6 text-[#526158]">{activeVisualFrame.detail}</p>
-                  <div className="bf-source-ribbon"><span>{activeVisualFrame.line ? `L${activeVisualFrame.line}` : "SOURCE"}</span><code>{activeVisualFrame.line ? code.split("\n")[activeVisualFrame.line - 1] : "Select a supported trace to follow its source."}</code></div>
-                  <div className="bf-event-strip" aria-label="Execution event"><div><span>LINE</span><strong>{activeVisualFrame.line ?? "—"}</strong></div><div><span>OPERATION</span><strong>{activeVisualFrame.event?.label ?? activeVisualFrame.title}</strong></div><div><span>STATE</span><strong>{Object.keys(activeVisualFrame.variables).length ? `${Object.keys(activeVisualFrame.variables).length} values tracked` : "No state emitted"}</strong></div></div>
-                  <div className="mt-4 flex items-center gap-2" aria-label="Execution Cinema controls"><button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.max(0, index - 1)); }} className="rounded-lg border border-[#dbe9df] p-2" aria-label="Previous visual frame"><ChevronLeft size={15} /></button><button type="button" onClick={() => setVisualPlaying((playing) => !playing)} className="inline-flex items-center gap-2 rounded-lg bg-[#1f7a5c] px-3 py-2 text-xs font-bold text-white" aria-label={visualPlaying ? "Pause visual replay" : "Play visual replay"}>{visualPlaying ? <Pause size={14} /> : <Play size={14} />} {visualPlaying ? "Pause" : "Play"}</button><button type="button" onClick={() => { setVisualPlaying(false); setVisualFrameIndex((index) => Math.min(visualTrace.frames.length - 1, index + 1)); }} className="rounded-lg border border-[#dbe9df] p-2" aria-label="Next visual frame"><ChevronRight size={15} /></button><span className="text-xs">Frame {visualFrameIndex + 1} / {visualTrace.frames.length}</span></div>
-                  <div className="bf-timeline"><input aria-label="Visual replay position" type="range" min={0} max={Math.max(0, visualTrace.frames.length - 1)} value={visualFrameIndex} onChange={e => {setVisualPlaying(false); setVisualFrameIndex(Number(e.target.value));}} /><label>Speed <select aria-label="Visual replay speed" value={visualInterval} onChange={e => setVisualInterval(Number(e.target.value))}><option value={1600}>0.5×</option><option value={800}>1×</option><option value={400}>2×</option></select></label></div>
-                  <div className="mt-5 flex flex-wrap gap-2" aria-label="Visual replay frames">{visualTrace.frames.map((item, index) => <button key={item.id} type="button" onClick={() => setVisualFrameIndex(index)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${index === visualFrameIndex ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#dbe9df]"}`}>{index + 1}. {item.title}</button>)}</div>
-                </div>
-                <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4"><p className="text-xs font-black uppercase tracking-[0.18em]">Memory landscape</p>{activeVisualFrame.array ? <div className="bf-memory mt-4 flex flex-wrap gap-2">{activeVisualFrame.array.values.map((value, index) => <div key={index} data-active={activeVisualFrame.array?.activeIndex === index} data-trace-cell className="min-w-14 rounded-xl border p-2 text-center"><div className="font-mono text-xs">[{index}]</div><div className="mt-1 font-mono font-black">{value}</div></div>)}</div> : <p className="mt-4 text-sm">No memory structure is supported by this lens yet.</p>}{Object.entries(activeVisualFrame.variables).length > 0 && <div className="mt-4 grid gap-2 sm:grid-cols-2">{Object.entries(activeVisualFrame.variables).map(([name,value]) => <div key={name} data-trace-cell className="rounded-lg border border-[#456181] bg-[#253957] px-3 py-2 font-mono text-xs"><span className="text-[#9fb2d0]">{name}</span><strong className="ml-2 text-[#ffbf47]">{value}</strong></div>)}</div>}<details className="mt-5 border-t border-[#304866] pt-4"><summary className="cursor-pointer text-xs font-bold text-[#8fc8ff]">AST, error chain and deeper learning tools</summary><div className="mt-3 space-y-3">{visualTrace.diagnostics.length > 0 && <p className="text-sm">{visualTrace.diagnostics.join(" ")}</p>}{visualTrace.suggestion && <button type="button" onClick={() => updateCode(visualTrace.suggestion!.code)} className="rounded-lg bg-[#386bff] px-3 py-2 text-xs font-bold text-white">Apply: {visualTrace.suggestion.title}</button>}<div className="flex flex-wrap gap-2">{visualTrace.syntaxNodes.map(node => <button key={node.id} type="button" onClick={() => {const next=visualTrace.frames.findIndex(frame => frame.line === node.line); if(next>=0) setVisualFrameIndex(next);}} className="rounded-lg border border-[#456181] px-2 py-1 text-xs text-[#e8f0ff]">{node.kind} · L{node.line}</button>)}</div>{visualTrace.causalChain.map(cause => <p key={cause.id} className="text-xs">{cause.title}: {cause.detail}</p>)}<p className="text-xs">{visualTrace.evidence} · draft {visualTrace.codeHash}</p><EditorBoundary fallback={<p role="status">Additional visual tools are unavailable. The compiler is still ready to run.</p>}><Suspense fallback={<div role="status">Preparing visual layers…</div>}><ParallelUniverse trace={visualTrace} /><LearningBridge trace={visualTrace} authenticated={hasServerCompilerSession()} />{runtimeVisualTrace && <RuntimeTheatre trace={runtimeVisualTrace} />}<AlgorithmArena source={code} trace={visualTrace} runtimeTrace={runtimeVisualTrace} /></Suspense></EditorBoundary></div></details></div>
-              </div>
-            )}
-          </section>
+        </div>
+        {examplesPage && (
+          <div className="bf-example">
+            <span>{meta.examples[0].title}</span>
+            <button type="button" onClick={() => { updateCode(meta.examples[0].code); setStdin(meta.examples[0].stdin); }}>Load example</button>
+          </div>
         )}
+        <div className="bf-split">
+          <section className="bf-editor-pane" aria-label="Code editor">
+            <label htmlFor="compiler-source" className="bf-panel-heading">
+              <span className="bf-file-dot" aria-hidden="true" /> {meta.filename}
+            </label>
+            <textarea id="compiler-source" aria-label="Source code" spellCheck={false} autoCapitalize="off" autoCorrect="off" value={code} onChange={(event) => updateCode(event.target.value)} />
+          </section>
+          <aside className="bf-console" aria-label="Input and output chamber">
+            <section className="bf-input-panel">
+              <div className="bf-panel-heading">
+                <label htmlFor="compiler-stdin">Standard input</label>
+                <button type="button" onClick={() => setStdin("")}>Clear</button>
+              </div>
+              <textarea id="compiler-stdin" value={stdin} onChange={(e) => setStdin(e.target.value)} placeholder="Enter input if needed" spellCheck={false} />
+            </section>
+            <section className="bf-terminal" aria-label="Program output">
+              <div className="bf-terminal-heading">
+                <span><Terminal size={16} aria-hidden="true" /> Output</span>
+                <span className="bf-terminal-status" data-state={running || preparing ? "busy" : error ? "error" : phase === "cancelled" ? "stopped" : lastEngine ? "done" : "idle"} role="status">
+                  {running ? "Running" : preparing ? "Preparing" : error ? "Error" : phase === "cancelled" ? "Stopped" : lastEngine ? "Finished" : "Idle"}
+                </span>
+              </div>
+              {progress && progress.total > 0 && (
+                <div className="bf-download-progress">
+                  <span>Loading runtime · {Math.min(100, Math.round(100 * progress.loaded / progress.total))}%</span>
+                  <progress aria-label="Runtime loading" value={Math.min(progress.loaded, progress.total)} max={progress.total} />
+                </div>
+              )}
+              <pre aria-live="polite" className="bf-terminal-output">
+                {output && <span className="bf-output-result">{output}</span>}
+                {error && <span className="bf-output-error">{error}</span>}
+                {!output && !error && <span className="bf-output-idle">{running ? "Executing your program…" : phase === "cancelled" ? "Execution stopped." : "Click Run code."}</span>}
+              </pre>
+              <div className="bf-terminal-foot">
+                {running ? "Using full compiler…" : lastEngine ? "Last run · " + lastEngine : "Browser runtime"}
+              </div>
+            </section>
+            {prepareMessage && <p role="status" className="bf-preparation">{prepareMessage}</p>}
+          </aside>
         </div>
       </main>
-      {showShortcuts && (
-        <div
-          className="fixed inset-0 z-[60] grid place-items-center bg-[#17211b]/40 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Keyboard shortcuts"
-        >
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-black">Keyboard shortcuts</h2>
-              <button
-                onClick={() => setShowShortcuts(false)}
-                aria-label="Close shortcuts"
-              >
-                <X />
-              </button>
-            </div>
-            <div className="mt-5 space-y-3 text-sm">
-              <p className="flex justify-between">
-                <span>Run code</span>
-                <kbd className="rounded bg-[#eef6f0] px-2 py-1 font-mono">
-                  Ctrl / ⌘ + Enter
-                </kbd>
-              </p>
-              <p className="flex justify-between">
-                <span>Save draft</span>
-                <kbd className="rounded bg-[#eef6f0] px-2 py-1 font-mono">
-                  Ctrl / ⌘ + S
-                </kbd>
-              </p>
-              <p className="flex justify-between">
-                <span>Autocomplete</span>
-                <kbd className="rounded bg-[#eef6f0] px-2 py-1 font-mono">
-                  Ctrl / ⌘ + Space
-                </kbd>
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
