@@ -115,3 +115,23 @@ test("execution gets 20 seconds and a timed-out worker is replaced", () => {
   result(workers[1], "42");
   assert.equal(messages.at(-1).result.stdout, "42");
 });
+
+test("starts a clean Python spare during execution without sharing student data", () => {
+  const {workers, run, result} = setup();
+  run("first", "print(input())", "private input", true);
+  const current = workers[0];
+  current.emit({type:"running"});
+  assert.equal(workers.length, 2);
+  const spare = workers[1];
+  assert.deepEqual(Object.keys(spare.requests[0]).sort(), ["language", "type"]);
+  assert.equal(spare.requests[0].type, "prefetch");
+  current.emit({type:"running"});
+  assert.equal(workers.length, 2);
+  result(current, "private input");
+  assert.equal(current.terminated, true);
+  run("second", "print(input())", "new input", false);
+  assert.equal(workers.length, 2);
+  assert.equal(spare.requests[1].stdin, "new input");
+  result(spare, "new input");
+  assert.equal(spare.terminated, true);
+});
