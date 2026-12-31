@@ -462,7 +462,6 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
-    let ccSplitWorkers = false;
     let singleUsePython = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
@@ -486,7 +485,6 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (!message || message.protocol !== "bountyforge-v1") return;
       if (message.type === "ready" && !sent) {
         sent = true;
-        ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
         singleUsePython = language === "python" && message.pythonSingleUse === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
@@ -507,7 +505,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
           executionPhaseStarted = true;
           if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
           if (executionTimer !== undefined) clearTimeout(executionTimer);
-          executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), ccSplitWorkers ? 12000 : 10000);
+          executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 21_000);
         }
       } else if (sent && message.id === id && message.type === "runtime-progress" &&
           Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
