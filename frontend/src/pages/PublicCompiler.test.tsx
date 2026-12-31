@@ -9,7 +9,6 @@ import { canBackgroundCompile, prepareBrowserRuntime, precompileBrowserCode, run
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
   canBackgroundCompile: vi.fn(() => false),
-  warmQuickPractice: vi.fn(),
   isStandaloneProgram: () => true,
   prepareBrowserRuntime: vi.fn(),
   precompileBrowserCode: vi.fn(),
@@ -85,11 +84,11 @@ describe("public compiler execution lifecycle", () => {
     runMock.mockResolvedValueOnce(result("9")).mockResolvedValueOnce(result("10"));
     workspace();
     await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
-    expect(runMock.mock.calls[0][8]).toBe(false);
+    expect(runMock.mock.calls[0]).toHaveLength(8);
     expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
     expect(screen.queryByRole("checkbox", {name:"Always use full compiler"})).not.toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
-    expect(runMock.mock.calls[1][8]).toBe(false);
+    expect(runMock.mock.calls[1]).toHaveLength(8);
     expect(screen.getByText("10")).toBeInTheDocument();
   });
 
