@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
 import { setAuthToken } from "../services/api/request";
 import { compilerApi } from "../services/api/coding";
-import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
+import { canBackgroundCompile, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
 
 vi.mock("../services/browserCompiler", () => ({
   browserCompilerEnabled: () => true,
@@ -26,8 +26,8 @@ function deferred() {
   const promise = new Promise<PracticeResult>(r => { resolve = r; });
   return { promise, resolve };
 }
-function workspace() {
-  return render(<MemoryRouter initialEntries={["/compiler/python"]}>
+function workspace(language = "python") {
+  return render(<MemoryRouter initialEntries={["/compiler/" + language]}>
     <Routes><Route path="/compiler/:language" element={<PublicCompiler />} /></Routes>
   </MemoryRouter>);
 }
@@ -125,6 +125,52 @@ describe("public compiler execution lifecycle", () => {
     expect(runMock.mock.calls[1][3]?.aborted).toBe(false);
     expect(server).not.toHaveBeenCalled();
     expect(telemetry).toHaveBeenCalled();
+  });
+
+  it("joins a started native draft instead of discarding the compiler frame", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(canBackgroundCompile).mockReturnValue(true);
+      vi.mocked(prepareBrowserRuntime).mockResolvedValue(undefined);
+      let finishCompile!: () => void;
+      vi.mocked(precompileBrowserCode).mockImplementationOnce(() => new Promise<void>(resolve => { finishCompile = resolve; }));
+      const pending = deferred();
+      runMock.mockReturnValueOnce(pending.promise);
+      await act(async () => { workspace("cpp"); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(1200); });
+      const [language, source, signal] = vi.mocked(precompileBrowserCode).mock.calls[0];
+      expect(language).toBe("cpp");
+      fireEvent.click(screen.getByRole("button", {name:"Run code"}));
+      expect(runMock.mock.calls[0][1]).toBe(source);
+      expect(signal?.aborted).toBe(false);
+      fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"int main(){return 0;}"}});
+      expect(signal?.aborted).toBe(false);
+      await act(async () => { finishCompile(); pending.resolve(result("old snapshot output")); });
+      expect(screen.getByText("old snapshot output")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops a native compilation adopted by a foreground Run", async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(canBackgroundCompile).mockReturnValue(true);
+      vi.mocked(prepareBrowserRuntime).mockResolvedValue(undefined);
+      let finishCompile!: () => void;
+      vi.mocked(precompileBrowserCode).mockImplementationOnce(() => new Promise<void>(resolve => { finishCompile = resolve; }));
+      const pending = deferred();
+      runMock.mockReturnValueOnce(pending.promise);
+      await act(async () => { workspace("c"); });
+      await act(async () => { await vi.advanceTimersByTimeAsync(1200); });
+      const signal = vi.mocked(precompileBrowserCode).mock.calls[0][2];
+      fireEvent.click(screen.getByRole("button", {name:"Run code"}));
+      fireEvent.click(screen.getByRole("button", {name:"Stop execution"}));
+      expect(signal?.aborted).toBe(true);
+      expect(runMock.mock.calls[0][3]?.aborted).toBe(true);
+      await act(async () => { finishCompile(); pending.resolve(result("late result")); });
+      expect(screen.queryByText("late result")).not.toBeInTheDocument();
+    } finally { vi.useRealTimers(); }
   });
 
   it("never executes Java automatically after editing", async () => {
