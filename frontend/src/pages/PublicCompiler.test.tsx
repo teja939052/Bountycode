@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
+import { setAuthToken } from "../services/api/request";
+import { compilerApi } from "../services/api/coding";
 import { canBackgroundCompile, prepareBrowserRuntime, runBrowserCode, runBrowserVisualTrace, type PracticeResult } from "../services/browserCompiler";
 
 vi.mock("@monaco-editor/react", () => ({ default: () => null }));
@@ -36,7 +38,7 @@ function workspace() {
 describe("public compiler execution lifecycle", () => {
   beforeEach(() => runMock.mockReset());
   beforeEach(() => visualTraceMock.mockReset());
-  afterEach(()=>{cleanup(); localStorage.clear(); vi.clearAllMocks(); vi.unstubAllEnvs();});
+  afterEach(()=>{cleanup(); setAuthToken(null); localStorage.clear(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs();});
 
   it.each([
     ["python", "def f(x):\n    return x*x\nprint(f(3))"],
@@ -78,17 +80,46 @@ describe("public compiler execution lifecycle", () => {
     expect(screen.queryByText("runtime-1")).not.toBeInTheDocument();
   });
 
-  it("runs quick mode by default when available and respects an explicit full run",async()=>{
-    vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
-    runMock.mockResolvedValueOnce({...result("9"),engine:"quick"}).mockResolvedValueOnce(result("9"));
+  it("runs the full isolated compiler even when the legacy Quick flag is enabled", async () => {
+    vi.stubEnv("VITE_BOUNTYFORGE_QUICK", "true");
+    runMock.mockResolvedValueOnce(result("9")).mockResolvedValueOnce(result("10"));
     workspace();
-    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
-    expect(runMock.mock.calls[0][8]).toBe(true);
-    expect(screen.getByText("Last run · Quick mode")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox",{name:"Always use full compiler"}));
-    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
-    expect(runMock.mock.calls[1][8]).toBe(false);
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(runMock.mock.calls[0][8]).toBe(false);
     expect(screen.getByText("Last run · Full compiler")).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", {name:"Always use full compiler"})).not.toBeInTheDocument();
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(runMock.mock.calls[1][8]).toBe(false);
+    expect(screen.getByText("10")).toBeInTheDocument();
+  });
+
+  it("keeps signed-in practice local and retries after an infrastructure failure", async () => {
+    setAuthToken("test-session");
+    const server = vi.spyOn(compilerApi, "executeCode");
+    const telemetry = vi.spyOn(compilerApi, "recordTelemetry").mockResolvedValue(undefined as never);
+    runMock.mockRejectedValueOnce(new Error("Runtime unavailable")).mockResolvedValueOnce(result("42"));
+    workspace();
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(screen.getByText("Runtime unavailable")).toBeInTheDocument();
+    expect(server).not.toHaveBeenCalled();
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(screen.getByText("42")).toBeInTheDocument();
+    expect(runMock.mock.calls[1][3]?.aborted).toBe(false);
+    expect(server).not.toHaveBeenCalled();
+    expect(telemetry).toHaveBeenCalled();
+  });
+
+  it("never executes Java automatically after editing", async () => {
+    vi.useFakeTimers();
+    try {
+      render(<MemoryRouter initialEntries={["/compiler/java"]}>
+        <Routes><Route path="/compiler/:language" element={<PublicCompiler />} /></Routes>
+      </MemoryRouter>);
+      await act(async () => { await vi.advanceTimersByTimeAsync(1500); });
+      expect(runMock).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("does not prewarm the full runtime on a constrained Quick device", () => {
