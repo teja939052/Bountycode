@@ -277,7 +277,7 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
           return;
         }
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language,
-          prepareNext:language === "java" && (canBackgroundCompile() || force)}, origin);
+          prepareNext:canBackgroundCompile() || force}, origin);
         return;
       }
       if (!sent || event.data.id !== id) return;
@@ -301,13 +301,13 @@ function prepareBrowserRuntimeOnce(origin: string, language: BrowserLanguage, si
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
-// Compile the current native draft during an editor idle window. The runtime
+// Compile the current draft during an editor idle window. The runtime
 // stores only verified output bytes keyed by the exact source, so Run can skip
 // Clang/LLD when the student has paused editing. This is best-effort UX work:
 // An edit supersedes a draft. A posted compile must drain before we reuse
 // the frame, but a queued obsolete draft can be cancelled immediately.
 export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
-  if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
+  if ((language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true")) || !isStandaloneProgram(language, code)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
   const origin = fullCompilerOrigin(location.origin);
@@ -340,7 +340,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
     const receive = (event: MessageEvent) => {
       if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
       if (event.data.type === "ready" && !sent) {
-        if (event.data.ccSplitWorkers !== true) { finish(new Error("Native compiler split workers are unavailable.")); return; }
+        if (language === "java" ? event.data.javaPrecompile !== true : event.data.ccSplitWorkers !== true) { finish(new Error("Draft precompilation is unavailable.")); return; }
         sent = true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
@@ -453,7 +453,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin, trace,
-          prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
+          prepareNext: (singleUsePython || language === "java" || language === "c" || language === "cpp") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
