@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { canBackgroundCompile, precompileBrowserCode, runBrowserCode } from "./browserCompiler";
+import { canBackgroundCompile, precompileBrowserCode, prepareBrowserRuntime, runBrowserCode } from "./browserCompiler";
 
 it("defers speculative work on constrained devices and hidden tabs", () => {
   try {
@@ -85,6 +85,45 @@ it("cancels superseded draft compilation instead of blocking the next run", asyn
     vi.unstubAllEnvs();
   }
 });
+it("uses only the configured Full origin and retains an isolated Python frame across repeated runs", async () => {
+  const origin = "https://full-only.example.net";
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", "");
+  vi.stubEnv("VITE_BROWSER_COMPILER_FULL_ORIGIN", origin);
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", {configurable:true,value:{add:vi.fn()}});
+  try {
+    const warm = prepareBrowserRuntime("python", undefined, undefined, true);
+    await Promise.resolve();
+    const frame = document.querySelector<HTMLIFrameElement>(`iframe[src^="${origin}"]`)!;
+    const source = frame.contentWindow!;
+    const post = vi.spyOn(source, "postMessage").mockImplementation(() => {});
+    const receive = (type:string, extra = {}) => window.dispatchEvent(new MessageEvent("message", {
+      origin, source, data:{protocol:"bountyforge-v1", type, pythonSingleUse:true, pythonPrime:true, ...extra}
+    }));
+    receive("ready");
+    await warm;
+    expect(post.mock.calls.at(-1)![0].type).toBe("prime-python");
+    for (const [input, expected] of [["41","42"],["99","100"]]) {
+      const pending = runBrowserCode("python", "print(int(input()) + 1)", input);
+      await Promise.resolve();
+      receive("ready");
+      const run = post.mock.calls.at(-1)![0];
+      expect(run.type).toBe("run");
+      expect(run.stdin).toBe(input);
+      receive("result",{id:run.id,result:{success:true,stdout:expected,stderr:"",execution_time:0.01,exit_code:0}});
+      expect((await pending).stdout).toBe(expected);
+      expect(frame.isConnected).toBe(true);
+      expect(document.querySelectorAll(`iframe[src^="${origin}"]`)).toHaveLength(1);
+    }
+    expect(document.querySelectorAll(`link[rel="preconnect"][href^="${origin}"]`)).toHaveLength(1);
+  } finally {
+    if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  }
+});
+
 import { compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
   it("admits exactly the four curriculum languages", () => {
