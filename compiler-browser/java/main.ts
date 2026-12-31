@@ -85,7 +85,7 @@ addEventListener("message", async (event: MessageEvent) => {
         // give diagnostics a measured 120s window so valid programs are not
         // misclassified as compilation failures at the observed p95.
         if(phase==="compiling" && !compilationStarted && !executionStarted) { compilationStarted = true; deadline(120000); }
-        if(phase==="running" && !executionStarted) { executionStarted = true; deadline(10000); }
+        if(phase==="running" && !executionStarted) { executionStarted = true; deadline(20000); }
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
           stderr+="\nOutput limit exceeded"; finish("result",1); return;
