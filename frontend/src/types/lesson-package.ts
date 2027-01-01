@@ -251,7 +251,7 @@ function validateActivity(
   }
 
   const assessmentRef = act["assessment_ref"];
-  if (scored === true && !isString(assessmentRef)) {
+  if (scored === true && (!isString(assessmentRef) || assessmentRef.length === 0)) {
     errors.push({
       lesson_id: "",
       activity_id: id ?? String(index),
@@ -340,7 +340,7 @@ export function validateLessonPackage(raw: unknown): LessonPackage {
   }
 
   const schemaVersion = raw["schema_version"];
-  if (schemaVersion !== undefined && (!isNumber(schemaVersion) || schemaVersion < 1)) {
+  if (schemaVersion !== undefined && (!Number.isInteger(schemaVersion) || (schemaVersion as number) < 1)) {
     errors.push({
       lesson_id: "",
       activity_id: null,
@@ -366,7 +366,7 @@ export function validateLessonPackage(raw: unknown): LessonPackage {
   const contentVersion = raw["content_version"];
   if (
     contentVersion !== undefined &&
-    (!isNumber(contentVersion) || contentVersion < 1)
+    (!Number.isInteger(contentVersion) || (contentVersion as number) < 1)
   ) {
     errors.push({
       lesson_id: lessonId ?? "",
@@ -403,14 +403,14 @@ export function validateLessonPackage(raw: unknown): LessonPackage {
   }
 
   const estimatedMinutes = requiredNumber(raw, "estimated_minutes");
-  if (!estimatedMinutes || estimatedMinutes <= 0) {
+  if (!Number.isInteger(estimatedMinutes) || !estimatedMinutes || estimatedMinutes <= 0) {
     errors.push({
       lesson_id: lessonId ?? "",
       activity_id: null,
       field_path: "estimated_minutes",
       category: "schema",
-      message: "estimated_minutes must be a positive number",
-      expected: "number > 0",
+      message: "estimated_minutes must be a positive integer",
+      expected: "integer > 0",
     });
   }
 
@@ -450,6 +450,21 @@ export function validateLessonPackage(raw: unknown): LessonPackage {
     const result = validateActivity((activities as unknown[])[i], i);
     validatedActivities.push(result.ok);
     activityErrors.push(...result.errors);
+  }
+
+  const seenIds = new Set<string>();
+  for (const [index, activity] of validatedActivities.entries()) {
+    if (seenIds.has(activity.id)) {
+      activityErrors.push({
+        lesson_id: lessonId ?? "",
+        activity_id: activity.id,
+        field_path: `activities[${index}].id`,
+        category: "duplicate",
+        message: `duplicate activity id '${activity.id}'`,
+        expected: "a unique activity id within the lesson",
+      });
+    }
+    seenIds.add(activity.id);
   }
 
   const allErrors = [...errors, ...activityErrors].map((e) => ({

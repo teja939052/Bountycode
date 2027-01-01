@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Lesson package frontend boundary — 2027-01-01 IST
+
+On remote base `07ad20e13ece9df350e877f4326a9a7125e35c89`, aligned frontend validation with the existing backend for duplicate activity IDs, positive integer schema/content versions and estimated minutes, and nonempty scored assessment references. This guards against ambiguous activity state and invalid packages, without changing release status or grading. Focused frontend tests passed 16/16; backend package, generation and cache tests passed 24/24. A mechanical convenience sample of the first package from each of 20 distinct filename domains parsed 20/20; 12/20 cleared structural checks, none reported semantic errors and one reported semantic warnings. This is not the representative depth/recipe review, independent assessment verification, approval or a release count. Next: inspect the eight sample structural blockers, develop the locked schema v2/recipe/depth contract on the existing pipeline, and verify an authenticated connected journey. Roll back by reverting this batch.
+
 ## Integration verification — 2027-01-01 IST
 
 Started at `6997f7a517996a4de73177ea38b1797a92b92a5c` on `codex/final-teja`. Fixed the lesson package validator so explicitly empty widget, engine or intent registries reject those capabilities instead of silently falling back to the global registry. Omitted registries retain the existing defaults. Added a regression for each registry; no content or release status changed.
