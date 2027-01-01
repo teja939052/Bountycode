@@ -744,6 +744,10 @@
           "structurally_valid": 0,
           "invalid": 0,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -764,6 +768,10 @@
           "structurally_valid": 207,
           "invalid": 47,
           "schema_repair_proposals": 38,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 207,
           "missing_minutes": 207,
           "reserved_checks": 0,
@@ -777,7 +785,7 @@
             "answer text does not identify one option": 2
           }
         },
-        "proposal_set_sha256": "d7c98e0569989571c1f24850152dc280b7d657ccaa29af31f045e61411b164e5",
+        "proposal_set_sha256": "4879ce8c86af133079f8fcb6611aae1996d52c3378d3e554db628ed30c18cec9",
         "choice_position_review": {
           "total": 72,
           "positions": {
@@ -809,6 +817,10 @@
           "structurally_valid": 46,
           "invalid": 26,
           "schema_repair_proposals": 12,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 46,
           "missing_minutes": 46,
           "reserved_checks": 0,
@@ -820,7 +832,7 @@
             "options must be a list of 2–10 choices": 12
           }
         },
-        "proposal_set_sha256": "fa376bc0eb90aa67620fd5f74c4951496e097793757035eed805d21d2f3552ed",
+        "proposal_set_sha256": "dfed123026efd02664cdabd2369b488293379068dd900c1c5cfb57e16e944062",
         "choice_position_review": {
           "total": 46,
           "positions": {
@@ -848,6 +860,10 @@
           "structurally_valid": 0,
           "invalid": 100,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -856,7 +872,7 @@
             "missing interview rubric": 100
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -878,6 +894,10 @@
           "structurally_valid": 68,
           "invalid": 17,
           "schema_repair_proposals": 16,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 68,
           "missing_minutes": 68,
           "reserved_checks": 0,
@@ -891,7 +911,7 @@
             "unsupported question type": 4
           }
         },
-        "proposal_set_sha256": "10e7882cf977f2d238fe851134c3cd498b11bafe658ab63e07427015a21dad02",
+        "proposal_set_sha256": "5e191acc114f72ab7e6301cddd4a91656843e7fd47a0af23427f813415405d58",
         "choice_position_review": {
           "total": 25,
           "positions": {
@@ -923,6 +943,10 @@
           "structurally_valid": 3,
           "invalid": 0,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -931,7 +955,7 @@
           },
           "validation_errors": {}
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 3,
           "positions": {
@@ -956,6 +980,10 @@
           "structurally_valid": 12,
           "invalid": 0,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 10,
@@ -964,7 +992,7 @@
           },
           "validation_errors": {}
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 12,
           "positions": {
@@ -990,7 +1018,11 @@
           "source_count": 11776,
           "structurally_valid": 6671,
           "invalid": 5105,
-          "schema_repair_proposals": 2215,
+          "schema_repair_proposals": 42,
+          "placeholder_choice_failures": 2173,
+          "deterministic_content_repair_proposals": 853,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 6671,
           "missing_minutes": 6671,
           "reserved_checks": 0,
@@ -1000,14 +1032,15 @@
             "interview": 148
           },
           "validation_errors": {
-            "options must be a list of 2–10 choices": 2487,
+            "placeholder choices cannot be used as a grading contract": 2173,
             "unsupported question type": 361,
             "answer text does not identify one option": 14,
             "missing SQL schema or hidden cases": 54,
-            "missing hidden coding cases": 2189
+            "missing hidden coding cases": 2189,
+            "options must be a list of 2–10 choices": 314
           }
         },
-        "proposal_set_sha256": "81ef2957d70c30c1541a5339253aa8251519b5dc92dfb770548c228ade768801",
+        "proposal_set_sha256": "4f9dd8d58e62b07b4aed58b9c292557ff97560eb0af1937a0f0f7a3189996821",
         "choice_position_review": {
           "total": 864,
           "positions": {
@@ -1019,14 +1052,14 @@
           "concentration_review_required": false
         },
         "proposed_choice_position_review": {
-          "total": 2215,
+          "total": 42,
           "positions": {
-            "0": 2190,
+            "0": 17,
             "1": 14,
             "2": 7,
             "3": 4
           },
-          "concentration_review_required": true
+          "concentration_review_required": false
         }
       },
       {
@@ -1039,6 +1072,10 @@
           "structurally_valid": 45,
           "invalid": 0,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 45,
           "missing_minutes": 45,
           "reserved_checks": 0,
@@ -1047,7 +1084,7 @@
           },
           "validation_errors": {}
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1069,6 +1106,10 @@
           "structurally_valid": 600,
           "invalid": 0,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 600,
           "missing_minutes": 600,
           "reserved_checks": 0,
@@ -1077,7 +1118,7 @@
           },
           "validation_errors": {}
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1099,6 +1140,10 @@
           "structurally_valid": 50,
           "invalid": 400,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 50,
           "missing_minutes": 50,
           "reserved_checks": 0,
@@ -1110,7 +1155,7 @@
             "unsupported question type": 70
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1132,6 +1177,10 @@
           "structurally_valid": 40,
           "invalid": 300,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 40,
           "missing_minutes": 40,
           "reserved_checks": 0,
@@ -1143,7 +1192,7 @@
             "unsupported question type": 60
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1165,6 +1214,10 @@
           "structurally_valid": 868,
           "invalid": 2011,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 868,
           "missing_minutes": 868,
           "reserved_checks": 0,
@@ -1175,7 +1228,7 @@
             "missing hidden coding cases": 2011
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1197,6 +1250,10 @@
           "structurally_valid": 0,
           "invalid": 589,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -1206,7 +1263,7 @@
             "missing prompt": 23
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1228,6 +1285,10 @@
           "structurally_valid": 0,
           "invalid": 158,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -1236,7 +1297,7 @@
             "missing hidden coding cases": 158
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1258,6 +1319,10 @@
           "structurally_valid": 0,
           "invalid": 61,
           "schema_repair_proposals": 0,
+          "placeholder_choice_failures": 0,
+          "deterministic_content_repair_proposals": 0,
+          "source_exact_oracle_passes": 0,
+          "source_exact_oracle_mismatches": 0,
           "missing_skill": 0,
           "missing_minutes": 0,
           "reserved_checks": 0,
@@ -1266,7 +1331,7 @@
             "missing hidden coding cases": 61
           }
         },
-        "proposal_set_sha256": null,
+        "proposal_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
         "choice_position_review": {
           "total": 0,
           "positions": {},
@@ -1283,26 +1348,32 @@
       "source_count": 17424,
       "structurally_valid": 8610,
       "invalid": 8814,
-      "schema_repair_proposals": 2281,
+      "schema_repair_proposals": 108,
+      "placeholder_choice_failures": 2173,
+      "deterministic_content_repair_proposals": 853,
+      "source_exact_oracle_passes": 0,
+      "source_exact_oracle_mismatches": 0,
       "missing_skill": 8595,
       "missing_minutes": 8595,
       "reserved_checks": 10
     },
-    "remaining_invalid_after_proposals": 6533,
+    "remaining_invalid_after_proposals": 7853,
     "exact_choice_family_collisions": 77,
     "notes": [
       "All 15 readable declared banks reconstructed and verified byte-for-byte against the inspected Git tree. The missing tranche_promoted.json is not fabricated.",
       "Schema proposals are reproducible operator drafts, not applied source mutations. They do not establish execution, canonical mapping, correctness, independent assessment, or publication. The legacy preflight is not the newer backend-owner grading validator.",
-      "The main bank contains 2,173 legacy letter-index rows with both explicit labels equal to A; assessment position concentration is a review blocker, not an excuse to shuffle away substantive issues."
+      "The main bank contains 2,173 legacy letter-index rows with both explicit labels equal to A; assessment position concentration is a review blocker, not an excuse to shuffle away substantive issues.",
+      "Supersedes former 2,281 schema proposals: 2,173 records have placeholder options; 853 exact deterministic content proposals and 108 genuine schema-only proposals. No proposal is approval. Proposal-set hashes cover ordered ID/index/source hash and both proposal metadata forms."
     ]
   },
   "release_authorized_by_recovery": 0,
   "remaining": [
     "Missing tranche_promoted.json requires source provenance check. Do not recreate from guesswork.",
-    "Review 2,281 source-hash-bound schema proposals and resolve 6,533 other structural failures; verify grading and metadata using current backend-owner contracts.",
+    "Review 108 schema proposals and 853 deterministic content repairs; resolve 7,853 other structural failures, including 1,320 unresolved placeholder-choice records. Verify existing solutions, tests, provenance and grading before promotion.",
     "Resolve 3,699 repeated standalone IDs and 77 exact standalone choice families; 145 embedded assessment lessons reuse formative choice families and require repair with fresh independent questions.",
     "Bind current 2,200 teaching slots to exact approved source/runtime outcomes; do not mistake 2,394 draft records or 2,050 old plan matches for this coverage.",
-    "Complete independent assessment purpose/family, canonical skills, compiler/SQL execution, genuine review, authorized release and end-to-end learner verification."
+    "Complete independent assessment purpose/family, canonical skills, compiler/SQL execution, genuine review, authorized release and end-to-end learner verification.",
+    "Close review shortlist deficits: programming 154 formative and 145 independent; reasoning 2 formative and 2 independent. Resolve 171 raw cohort slot shortages and 189 missing explicit lesson skill mappings."
   ],
   "additional_question_source_candidates": [
     {
@@ -1536,20 +1607,26 @@
   "current_allocation": {
     "source_snapshot": "05280a7b3a6868b429972265b511b9cffe69b949",
     "summary": {
+      "historical_lesson_fragment_sources": 334,
+      "historical_fragments_linked_to_gap_review": 8,
+      "teja_missing_skill_review_tasks": 189,
+      "teja_unmatched_fragment_review_tasks": 326,
       "teaching_slot_target": 2200,
       "formative_target": 7950,
       "independent_target": 7550,
       "lesson_source_ids": 2394,
       "question_source_ids": 17848,
-      "all_question_review_ids": 26767,
-      "historical_source_records": 11158,
+      "all_question_review_ids": 28161,
+      "historical_source_records": 12957,
       "historical_missing_question_ids": 0,
-      "historical_only_question_ids": 8919,
+      "historical_only_question_ids": 10313,
       "historical_only_groups": {
-        "coding_unallocated": {
-          "unassigned": 769,
-          "source_ids": 769,
-          "flagged_ids": 769
+        "dsa": {
+          "unassigned": 871,
+          "source_ids": 1039,
+          "flagged_ids": 1039,
+          "suggested_route_ids": 669,
+          "formative_candidate": 168
         },
         "quantitative": {
           "unassigned": 796,
@@ -1575,12 +1652,6 @@
           "flagged_ids": 1316,
           "formative_candidate": 98
         },
-        "dsa": {
-          "unassigned": 202,
-          "source_ids": 370,
-          "flagged_ids": 370,
-          "formative_candidate": 168
-        },
         "sql_dbms": {
           "unassigned": 96,
           "source_ids": 180,
@@ -1588,9 +1659,15 @@
           "formative_candidate": 84
         },
         "programming_ct_pseudocode": {
-          "unassigned": 215,
-          "source_ids": 215,
-          "flagged_ids": 215
+          "unassigned": 1407,
+          "source_ids": 1609,
+          "flagged_ids": 1609,
+          "independent_candidate": 202
+        },
+        "coding_unallocated": {
+          "unassigned": 100,
+          "source_ids": 100,
+          "flagged_ids": 100
         }
       },
       "lesson_cohorts": {
@@ -1715,19 +1792,23 @@
         "programming_ct_pseudocode": {
           "formative_target": 1840,
           "independent_target": 1740,
+          "unassigned": 399,
+          "source_ids": 2279,
+          "flagged_ids": 489,
+          "suggested_route_ids": 399,
           "independent_candidate": 944,
-          "source_ids": 1880,
           "formative_candidate": 936,
-          "flagged_ids": 90,
           "formative_intent_shortfall": 904,
           "independent_intent_shortfall": 796
         },
         "dsa": {
           "formative_target": 1650,
           "independent_target": 1550,
+          "unassigned": 7574,
+          "source_ids": 8530,
+          "flagged_ids": 7712,
+          "suggested_route_ids": 7574,
           "independent_candidate": 478,
-          "source_ids": 956,
-          "flagged_ids": 138,
           "formative_candidate": 478,
           "formative_intent_shortfall": 1172,
           "independent_intent_shortfall": 1072
@@ -1777,11 +1858,85 @@
           "independent_intent_shortfall": 720
         }
       },
+      "purpose_review_plan": {
+        "quantitative": {
+          "formative_target": 1200,
+          "independent_target": 1200,
+          "formative_review_shortlist": 1200,
+          "independent_review_shortlist": 1200,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
+          "held_conflicts": 50,
+          "reserve_ids": 505
+        },
+        "programming_ct_pseudocode": {
+          "formative_target": 1840,
+          "independent_target": 1740,
+          "formative_review_shortlist": 1686,
+          "independent_review_shortlist": 1595,
+          "formative_shortfall": 154,
+          "independent_shortfall": 145,
+          "held_conflicts": 0,
+          "reserve_ids": 607
+        },
+        "dsa": {
+          "formative_target": 1650,
+          "independent_target": 1550,
+          "formative_review_shortlist": 1650,
+          "independent_review_shortlist": 1550,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
+          "held_conflicts": 109,
+          "reserve_ids": 6260
+        },
+        "reasoning": {
+          "formative_target": 785,
+          "independent_target": 685,
+          "formative_review_shortlist": 783,
+          "independent_review_shortlist": 683,
+          "formative_shortfall": 2,
+          "independent_shortfall": 2,
+          "held_conflicts": 30,
+          "reserve_ids": 48
+        },
+        "verbal_communication": {
+          "formative_target": 735,
+          "independent_target": 635,
+          "formative_review_shortlist": 735,
+          "independent_review_shortlist": 635,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
+          "held_conflicts": 20,
+          "reserve_ids": 451
+        },
+        "sql_dbms": {
+          "formative_target": 640,
+          "independent_target": 640,
+          "formative_review_shortlist": 640,
+          "independent_review_shortlist": 640,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
+          "held_conflicts": 30,
+          "reserve_ids": 205
+        },
+        "cs_career": {
+          "formative_target": 1100,
+          "independent_target": 1100,
+          "formative_review_shortlist": 1100,
+          "independent_review_shortlist": 1100,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
+          "held_conflicts": 53,
+          "reserve_ids": 3633
+        }
+      },
+      "purpose_review_shortlist_ids": 15197,
+      "purpose_review_shortlist_is_not_release": true,
       "unallocated_question_groups": {
         "coding_unallocated": {
-          "unassigned": 8680,
-          "source_ids": 8680,
-          "flagged_ids": 8680
+          "unassigned": 707,
+          "source_ids": 707,
+          "flagged_ids": 707
         },
         "unallocated": {
           "unassigned": 23,
@@ -2626,423 +2781,661 @@
           "sha256": "4ea9f9dadee2168f8dbd865233e89cbd953d63627dded4228253003c55ddc126"
         },
         {
+          "owner": "teja",
+          "group": "gap_aptitude",
+          "path": "teja/gap_aptitude-001.jsonl",
+          "records": 7,
+          "sha256": "b45faf5d0a95b086ac0bd8f5dfb99306a94482a851f8a7569ac411a32b80c040"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_architecture",
+          "path": "teja/gap_architecture-001.jsonl",
+          "records": 7,
+          "sha256": "1814410dcfbb94c4cd09b914208dae94ee0ab76a3cb3a59cbbd8f88c35f38241"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_behavioral",
+          "path": "teja/gap_behavioral-001.jsonl",
+          "records": 10,
+          "sha256": "7c58dcec3d397ca0bc28e88d3be12ea1c45ab3527f0091fa5972100e4291421a"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_behavioral_interview",
+          "path": "teja/gap_behavioral_interview-001.jsonl",
+          "records": 1,
+          "sha256": "712ab551a69c6afd2b045048b994fa406af9c25510460d41f0182cec98c13041"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_c",
+          "path": "teja/gap_c-001.jsonl",
+          "records": 6,
+          "sha256": "d514fe88f298ec5c7195091065e5a847e3d3253b2d6cdcce8ffca238e22d0469"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_coding",
+          "path": "teja/gap_coding-001.jsonl",
+          "records": 7,
+          "sha256": "6b14af5b26955ee577e208e1643e9c921485c3af69191237e33768c0d1578138"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_communication",
+          "path": "teja/gap_communication-001.jsonl",
+          "records": 12,
+          "sha256": "b150d5985a4165d85fa6808c205f7c2dc67459bffc4586300a73a746974f61d1"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_computational_thinking",
+          "path": "teja/gap_computational_thinking-001.jsonl",
+          "records": 15,
+          "sha256": "e90895fd5ae6300e6aa8b6b8bb1d0791124341d53ded2355e868b831fb4ccf3e"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_cs_fundamentals",
+          "path": "teja/gap_cs_fundamentals-001.jsonl",
+          "records": 4,
+          "sha256": "d37718b6eb2c91168f72a615f5aa239f658b65cd3336a82330cf8962821f74bb"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_dsa",
+          "path": "teja/gap_dsa-001.jsonl",
+          "records": 18,
+          "sha256": "86ad79a9a303fefb7f0c14f21a276658a3d0c80b5bc1d88700888732e6bf0ba0"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_internet",
+          "path": "teja/gap_internet-001.jsonl",
+          "records": 9,
+          "sha256": "83a9c07b4826b2d7fc4c3d834ba0503c80228b50f0e0930c3126e7ce733020aa"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_interview",
+          "path": "teja/gap_interview-001.jsonl",
+          "records": 4,
+          "sha256": "9a6e921cd4c2c166a2df1758098ac632618d0ad27989f0ee2e87f51cdba7daef"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_java",
+          "path": "teja/gap_java-001.jsonl",
+          "records": 4,
+          "sha256": "3610a0f38a47b69992a05350923948aebdc5f2dc8c1e99adff0f28546fd1f779"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_networking",
+          "path": "teja/gap_networking-001.jsonl",
+          "records": 2,
+          "sha256": "bd5d0f305b56112500a3ac65f97ccfbc0ba988e535c26f400bd52d6a0e15e889"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_os",
+          "path": "teja/gap_os-001.jsonl",
+          "records": 1,
+          "sha256": "b0e5ed7cedd6cf87ec0ca57b90e21c750f68e3e5405cacbb50182c5034d11535"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_projects",
+          "path": "teja/gap_projects-001.jsonl",
+          "records": 5,
+          "sha256": "8cb28f58296a16d939aa3438b93d1a9e5aac42b41953a5c940f6ec14ed635ab1"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_pseudocode",
+          "path": "teja/gap_pseudocode-001.jsonl",
+          "records": 8,
+          "sha256": "acf321e2d2fbbd0e518e20a3c1c182cbe179561a41cf15b1b77650c30fa22539"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_python",
+          "path": "teja/gap_python-001.jsonl",
+          "records": 30,
+          "sha256": "f464aaf32d7b576135eb37c849dd26f65a4e3b659769a9719e5238afd7cc2d68"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_reasoning",
+          "path": "teja/gap_reasoning-001.jsonl",
+          "records": 4,
+          "sha256": "73e33345b3496d6e32410074e913acd47598698496e9143b66aac10d1fdc5d4e"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_resume",
+          "path": "teja/gap_resume-001.jsonl",
+          "records": 5,
+          "sha256": "ad129910dece1f5bd54f5c5573cd9de6663aaff67973c35b08e55934207a5c4f"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_sdlc",
+          "path": "teja/gap_sdlc-001.jsonl",
+          "records": 8,
+          "sha256": "391a01507f45df62d3f4546ecb4a31cdcdef4ea6494e22629652500f4dd38ce1"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_software_engineering",
+          "path": "teja/gap_software_engineering-001.jsonl",
+          "records": 3,
+          "sha256": "83add48d0fcddfb6d9d47ec3a34126a77d45141c5cee48bbb3b68967250da59c"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_sql",
+          "path": "teja/gap_sql-001.jsonl",
+          "records": 3,
+          "sha256": "997411e657b1435dd9e818c85812ad9efda3adb3b9d15a22376d6a2f882375f2"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_system_design",
+          "path": "teja/gap_system_design-001.jsonl",
+          "records": 12,
+          "sha256": "8b808c5b2dcc750087b0a78ff8a6d0e84448d4c7f93ab3bad9c5ffceb484ef50"
+        },
+        {
+          "owner": "teja",
+          "group": "gap_technical_interview",
+          "path": "teja/gap_technical_interview-001.jsonl",
+          "records": 4,
+          "sha256": "25a8f097e9b6f6d0a389c59ae4e78421427b0e91a0e39b06b14f3bade9755e07"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_cs",
+          "path": "teja/legacy_cs-001.jsonl",
+          "records": 37,
+          "sha256": "0a11b780983de3bf01f4632f7ac9cb3a8c515b7390f105198e9bead77fe5aff1"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_dsa",
+          "path": "teja/legacy_dsa-001.jsonl",
+          "records": 65,
+          "sha256": "4740eb5686910d0f7a73b96da776a66a3eacf517b9fd99032efe8d143593b823"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_quantitative_aptitude",
+          "path": "teja/legacy_quantitative_aptitude-001.jsonl",
+          "records": 94,
+          "sha256": "860b87df4d193c64d55a95fab92157628b9cf7b574f8ddbb670a0e1a16ff9314"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_reasoning",
+          "path": "teja/legacy_reasoning-001.jsonl",
+          "records": 51,
+          "sha256": "00d7780e57e619215f22611d8101bb36e1002430a4d998218393366ab0f6844e"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_sql",
+          "path": "teja/legacy_sql-001.jsonl",
+          "records": 37,
+          "sha256": "bb5d880c2885e6e3b2ebae6137f84012f70cfe7e9489da035020a945a80d2e76"
+        },
+        {
+          "owner": "teja",
+          "group": "legacy_verbal",
+          "path": "teja/legacy_verbal-001.jsonl",
+          "records": 42,
+          "sha256": "50b57b6ed602c2183bcede724e76f5ba5e822afa4d2150b80a963a42bb3cd975"
+        },
+        {
           "owner": "jagadeesh",
           "group": "coding_unallocated",
           "path": "jagadeesh/coding_unallocated-001.jsonl",
           "records": 500,
-          "sha256": "208178388fdbc165275febb5c0137edb11f75b52280a15e1f5def3dcc053cbe5"
+          "sha256": "bcb3a68ea5362538a4a165b12fb4bd4020496d04226e34e021b633f822f51cce"
         },
         {
           "owner": "jagadeesh",
           "group": "coding_unallocated",
           "path": "jagadeesh/coding_unallocated-002.jsonl",
-          "records": 500,
-          "sha256": "452d7363dd438821719ce25e459aa04391e13244e79178fd9ebf12f1b134d1c9"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-003.jsonl",
-          "records": 500,
-          "sha256": "48c5047c2d290793eec4cd32bf2f39231cc0c0600a643f77e68345d3776f25e9"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-004.jsonl",
-          "records": 500,
-          "sha256": "ae80e16a331c01d8aff45102868e842e6c8eb42f56af3e52b222ebc580ce973c"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-005.jsonl",
-          "records": 500,
-          "sha256": "d7aadc8026f59b1524de1d19dd4436795a7ff63cc557fc0ce03abae7e6f29c36"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-006.jsonl",
-          "records": 500,
-          "sha256": "48c0dbb60e82afa09ce314050b2cae0a0617684c3a9a3d128c9d5abd190a4479"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-007.jsonl",
-          "records": 500,
-          "sha256": "7e324b779252421433d8069d100ccf4163ceccca18782bef8e8400afd017fa48"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-008.jsonl",
-          "records": 500,
-          "sha256": "ec04ae123ff3e7016c268d1fdbee858322f7de479ec2cc1eac05dc0e2224ef52"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-009.jsonl",
-          "records": 500,
-          "sha256": "2b7a4501e7f540bd5677c96ca9637f9269506fb526edb49f0cbabef894a461b7"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-010.jsonl",
-          "records": 500,
-          "sha256": "68ad75b039f797dc57f6c99bac5bd06649ac8385f2982779046f5687717fd216"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-011.jsonl",
-          "records": 500,
-          "sha256": "ffdd0868015d6cef66c9a9d298944eb765a1e2ef9f361f1c275d00c26fc7a20c"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-012.jsonl",
-          "records": 500,
-          "sha256": "a1b5bb5e9e873889be8144acd9a1752abdc25f4979abf324c893aa6b61d8ca80"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-013.jsonl",
-          "records": 500,
-          "sha256": "12babeb284c2c8241e8f08c752845bb63a70667dd0013fcec8bbc6f4307abc00"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-014.jsonl",
-          "records": 500,
-          "sha256": "a0b69ab1751052763e5d918b4118c09a87c52e4598d6ace4cc8e965734cd47f0"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-015.jsonl",
-          "records": 500,
-          "sha256": "569e4155fdabc2bd2cc1c8d3824b473a0853922483c69d7f4d3dd2fc82e36be0"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-016.jsonl",
-          "records": 500,
-          "sha256": "4a74a01feca06f294dcbf8d416c9d3af03352745f0636ffeb3921c27301360ce"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-017.jsonl",
-          "records": 500,
-          "sha256": "41fafd1bd54547dce96f6d3bd22d22185ea112cebc1a9bfa33cedbeda8d70426"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-018.jsonl",
-          "records": 500,
-          "sha256": "b0151bfcc3979ac566cb8192445f7ba516a28dd3f2b0e98d32de079d74363efc"
-        },
-        {
-          "owner": "jagadeesh",
-          "group": "coding_unallocated",
-          "path": "jagadeesh/coding_unallocated-019.jsonl",
-          "records": 449,
-          "sha256": "1f430ffa0de5360031fbbbb9bba3133379e7642d19d79d04b4f52ebf2f1f535c"
+          "records": 307,
+          "sha256": "0aa3322e7f707920fac60801a9042c206d6250090aed31df95219777f3914987"
         },
         {
           "owner": "jagadeesh",
           "group": "cross_stream_unallocated",
           "path": "jagadeesh/cross_stream_unallocated-001.jsonl",
           "records": 133,
-          "sha256": "47d6f2954dceea7d25dcb9e0a49a0a1b408ad7f42c93565fa3d03772b290fd9e"
+          "sha256": "7ffe43ef2a2504881f79fb291048b86a3b040dc036025926a483907d86e93776"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-001.jsonl",
           "records": 500,
-          "sha256": "c589d4d6320b0dc9aef0a95656eaee776381ab3cae98134891b09087f155cd3f"
+          "sha256": "3f89f295e8427d804c99cb1ff121b1e5cd7fff863fd1ad1bb86916115bebe366"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-002.jsonl",
           "records": 500,
-          "sha256": "13033820963713eb29759444fa4879c6493ede1a64082b963999030cddd26d35"
+          "sha256": "b8204f30dbd15b3cfc8f08e78f23bbfe4ce19db06f8bf14ac24df2c8437dcfa3"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-003.jsonl",
           "records": 500,
-          "sha256": "0bae8eff6ae0e20613ea5cfe4c9dfde5270089e11e949dd9e634c1abd4a360f5"
+          "sha256": "657865f1116ae49bc23a9208635509f0767a5910619a01fd9dd9ef2914bb2f57"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-004.jsonl",
           "records": 500,
-          "sha256": "aa16e9494bfdf76a8abc2892febcbb88939b5e0af355b644336251b3f6999e37"
+          "sha256": "685f1e322c4969f536561a64d4df1d0b24669b3261bfd53790b5992fa724a250"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-005.jsonl",
           "records": 500,
-          "sha256": "fc2f9b66a769d88f0ff08f110b866f9ff0ab90e1fb6f4db59d9890e749218f59"
+          "sha256": "ff37f119033adb1211eeba58b624b7b1058fc10b1c24941aac4789ba26f9f1e1"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-006.jsonl",
           "records": 500,
-          "sha256": "b1c0e50175395374c8152c2f785731e6ca06e0985122655ccc337df1028abee4"
+          "sha256": "ad50fa0aab73c367a3af62b49a61d7264e150778251ba903637d96a6656a3d91"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-007.jsonl",
           "records": 500,
-          "sha256": "0a38c85d67ad1acd5d2f64927b50e458a87e3aee72d6c95756a729af8ea028c1"
+          "sha256": "fe2d5a400615df5d817311d2d37f1524e830ffd6e830becac03c5eec66aae460"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-008.jsonl",
           "records": 500,
-          "sha256": "01eca68a23f09d985285c985adeaa7c4051510de2d48664bffd9007a2ea82df5"
+          "sha256": "37dcb119acf69165c64bc399f8a90fa81325003cb6aefe6bfc71668c205544fa"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-009.jsonl",
           "records": 500,
-          "sha256": "839e4945438be57fba248cc041496ed1ced95ff33ecbfe4b55e9e0618a4bec11"
+          "sha256": "4ef4d62fa191240144530cb36b3c57166ffd205a3a2a520c3ee6ecd8a73ece20"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-010.jsonl",
           "records": 500,
-          "sha256": "909f80abfd16f59a1b673df5ad871b68c9ea53b5a9c1c2902e8bd4626daecb83"
+          "sha256": "778077d7a773d7c3066452b0fa6637f47b0ab6d8d111da884ffe73e7135448f2"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-011.jsonl",
           "records": 500,
-          "sha256": "dae65b0487a7a1c77cbd03b5170664a94c88c1a0e85206799d97c083af3d82fd"
+          "sha256": "dc7d2435c3eeb9e4f084b483728ba58ba33fb72b8c21bcdeea4fb991d8a88228"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-012.jsonl",
           "records": 386,
-          "sha256": "4bd9597dc351f2067c545e51d331ab071abc23103accbe8b32d1b3aeb4b9ea43"
+          "sha256": "9b9662cabe8795b9028b4497aea95cc432281056fc8476fc4645fa02d76dcc10"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-001.jsonl",
           "records": 500,
-          "sha256": "40ac1b66ecdff3b3cade85bf50c12bf7ed7c380e12a20af838354a796aec4211"
+          "sha256": "d2d0699d49c9da3a44039e1af4868fcb987f01472682e2ec25a8e8e0dd941f7c"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-002.jsonl",
           "records": 500,
-          "sha256": "1ea2503d175a93551447ed1144027afea14de73786625cd680b0d435a6f3d4ad"
+          "sha256": "6ff4d1a5a91f2cc15b723434f435208396d026c4aabe415f5a67c8295348af7b"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-003.jsonl",
-          "records": 326,
-          "sha256": "101a2ba6be7eb906558e5cf20b2a87ba829d89995df7d54e645897f8dabf8bbe"
+          "records": 500,
+          "sha256": "f1cd33e0329b931c14da5f88106a6f9d538c02990c63fff52009f582547ac9e4"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-004.jsonl",
+          "records": 500,
+          "sha256": "f230d95f17157ffad4f790d2a8e29b31132f3eeb8cfd5d16b1c3175a10408207"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-005.jsonl",
+          "records": 500,
+          "sha256": "767d1087415662837bd97d85469088b509fb9af1b99e576f6954b5d22ec7a3a5"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-006.jsonl",
+          "records": 500,
+          "sha256": "2bf450c33dbdab5c616940408950230830127bf86fbb3969c7807de5b5d42be2"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-007.jsonl",
+          "records": 500,
+          "sha256": "eff04364640420c1c79a6428ac2642c5c152c5ebff6bf9ffe4c5f040f9ade245"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-008.jsonl",
+          "records": 500,
+          "sha256": "042906aa62a5a39dc021c5a0880ebeaa463b937a21b6a97cd80de811b264c8e5"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-009.jsonl",
+          "records": 500,
+          "sha256": "c0bc792a89ed96810aa4fb64e736dbe40fc1443ef36c0eb075d030959ea118db"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-010.jsonl",
+          "records": 500,
+          "sha256": "d209888f754a4003606d34b0e7f48bc73a87dff457067fcf9e5441374cca3399"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-011.jsonl",
+          "records": 500,
+          "sha256": "4e318c88c98ec2debe410a8554899ff9c5ce0b203acd927f519b04f95ee98655"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-012.jsonl",
+          "records": 500,
+          "sha256": "66afa848ddecde9de2c9353eb9dcb7ce682cb508009116206817156c476cfcbe"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-013.jsonl",
+          "records": 500,
+          "sha256": "946a1baf196008d74c40e99db8c355d05c2f2d5fae0e8d7bdac881c1400ed2ea"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-014.jsonl",
+          "records": 500,
+          "sha256": "d1db86fc501e0f17791cda794d30d23bcc6d591667792e42b83c63b246206571"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-015.jsonl",
+          "records": 500,
+          "sha256": "db293b19017209b7e16a7ffc7dbb9e46d2a2fdf17ce5858fa59dd90db1794521"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-016.jsonl",
+          "records": 500,
+          "sha256": "e4351c5a4a4a70403f7fa07f51c5c21c725552c81ecee8caa864aa578cdd5b96"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-017.jsonl",
+          "records": 500,
+          "sha256": "ad0bdc1a174a2dad051f48537e71ee2c7f36660959abd38d9bef8e62bc7874d2"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-018.jsonl",
+          "records": 500,
+          "sha256": "369dca318cd8c2458ca97282f8d4f2679f6bb43faf5ac75be12e2a293dff9ce6"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-019.jsonl",
+          "records": 500,
+          "sha256": "49ba335dbb94462e278d04eecc1425d358fde6c1f01c5248367a76e276ad40bf"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "dsa",
+          "path": "jagadeesh/dsa-020.jsonl",
+          "records": 69,
+          "sha256": "f712d323d0366e8c8f7c995c7a5d82f69011f6b7aaf5162801b087f48669e2b4"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-001.jsonl",
           "records": 500,
-          "sha256": "a092fa27a95e9e97d2c89d0a865d16e2a82c06a7c90c7ddbf93b52a360ec8483"
+          "sha256": "b80f47eb0e4c084d00bf634942c92d146e5d1283d1ea8d7c3dae1a7989579a3d"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-002.jsonl",
           "records": 500,
-          "sha256": "bb997ff2550c1ca69caa9976fc25fe89c0d6688ab434fef2c0682dd53460113b"
+          "sha256": "ff12872eff0870658fe45a401f18b8b0ec0c858847ec8f7b3e9c139644c6a98c"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-003.jsonl",
           "records": 500,
-          "sha256": "1bb1aef627f4d227303c9062548bf8c84a12f7c233df56048f805a5b2c5eed05"
+          "sha256": "59e4ade6c22032c308cd1a631f36c0691f87cec67f1f45b4b6cecb785c5c5796"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-004.jsonl",
           "records": 500,
-          "sha256": "4965b8c02a567ce2c771f2862c21c76fedd1edc24b9eab95b017ce343ef046ec"
+          "sha256": "5a0bea85479933ecb6bcbaf545b5fe607d8051dcc62e93d8f2cf91a995135ecd"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-005.jsonl",
-          "records": 95,
-          "sha256": "fddbf312dc2bb5ff1b682932aca57474e91004232314a1bc0a5ee6485e912051"
+          "records": 500,
+          "sha256": "5650074c7af74b7aa53a60698398c2b40b88b0ff8f486b45036346372e03d32e"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-006.jsonl",
+          "records": 500,
+          "sha256": "bef2dada51eda3073cb9f3ebc50b4242889e3a2805fbfc158f28ff0c0970cd01"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-007.jsonl",
+          "records": 500,
+          "sha256": "c4ab6ca365389f682a992489bcb48959daaf4eceeff4fbf7cf5076a7120df58f"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-008.jsonl",
+          "records": 388,
+          "sha256": "ff73a06d762a9f6375e3ccdfc529037a44f7ab2e04a396ce3a39562004947c15"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-001.jsonl",
           "records": 500,
-          "sha256": "fb5e7c5de745bc34549f88b9cae44e2a0695df0acad0fbc9a8d3e0ea225974f3"
+          "sha256": "d9caff836fc4bca8d66ca3ce3d957f18161648e945323f5fd7fc2826e074a3a1"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-002.jsonl",
           "records": 500,
-          "sha256": "eaf2f674d15c77e0cdd8cb671cc788c0f7e896cb848946a0fcaf292a82ce2b38"
+          "sha256": "f80d70ee7927a6d3c6dbb6f2862ba1043cbb2883a70ce3e4950f9ad6e9ea4f92"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-003.jsonl",
           "records": 500,
-          "sha256": "90ae76115a7fe995b1d6f67f025fed1d13d99068cddeca1d80e90b6ac188c3bd"
+          "sha256": "2c8e3ecfbaa2f65b01059f959a67e84d8cf31024346bc1cc28f3871d4f629aba"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-004.jsonl",
           "records": 500,
-          "sha256": "a2e6ded903f1340e7564aedd22c6e67842179c85518d6c645b5e69d6bbf617ce"
+          "sha256": "eec0fab7dd8d67eb96910e953e46f39d6708eeeee0be733c79731fdbe0dbe20b"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-005.jsonl",
           "records": 500,
-          "sha256": "b894e84ccac652a0cf16decb7e2c24dbbd96a21af38798a203d4479d1726f4db"
+          "sha256": "da548b72290ab651ea69dcbee4467968a75f4b3339aca523a2c6a9f0a39e4ce2"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-006.jsonl",
           "records": 455,
-          "sha256": "48f5e90de3c53f46c85065e6345ee29905499f3c6643b385ca6d6f96b3d6efbb"
+          "sha256": "75d7b0f2bd6cf49a5bee57aa335d1ef4dde5be9f236f9ed735ee379923cf31a8"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-001.jsonl",
           "records": 500,
-          "sha256": "83ff9e67a81a1f174c5346b7c9ebd581e6694bc8ed58a93f203a12992f682045"
+          "sha256": "fabbf32138b6ae0fccf4212db42467e654b04e18f92c542d34c74fe4c025a49b"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-002.jsonl",
           "records": 500,
-          "sha256": "8140704ecd0a73d42e8f2162fbb0a45849c9510b0b306e3c11c4b922b3d63e48"
+          "sha256": "6cb56320e04e258c8a77b53e886dbd213dab0f59ae7ce98cc3e769d45271e8b7"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-003.jsonl",
           "records": 500,
-          "sha256": "ef14df3d498e9a5e10b17fee66c6673c8516d1e9f704680e5b3efa1c911d778b"
+          "sha256": "14e7f26381ef6a81631da5042263a9a49c4e7b1b663d6f0bcd6ec47370a0d954"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-004.jsonl",
           "records": 44,
-          "sha256": "2dbae23a2bf8ce69c730771407a4061cdbcc4ba8a590e5028fae69c584d81fe4"
+          "sha256": "61b7678efe02d4e966e28138ef9a6db3e6ae9ad5c33b48afa96a071274ea7fff"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-001.jsonl",
           "records": 500,
-          "sha256": "bc7fa46d5aa1e2d585fdf8bcaeaa756c2fef2035db405e396c27c5c0a3a08329"
+          "sha256": "ac9c87c0c930cf3660608527ad26725e5bbaf5babb85edebedffd52f808acac8"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-002.jsonl",
           "records": 500,
-          "sha256": "adaec028d46a7134279f3b494e8683458155b629ef5594ed095d2bfad6e4ace5"
+          "sha256": "3f23888673506ad0652f94375108d8ad72ebb946a9be0a7435f2c7bf5921abee"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-003.jsonl",
           "records": 500,
-          "sha256": "85463d325cc4fa262b8a68e2a39adad77f0c36aa882ade2f00806d816ecbc234"
+          "sha256": "4a7717e562b5d33764aa0eb57bf6277cd28add99a8cf349d0062bc4904d8a193"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-004.jsonl",
           "records": 15,
-          "sha256": "92b300f3750a697b770a1302cb3dda3443486642b0456723e6470b10df5fc6f7"
+          "sha256": "4b800b1663f40a34d83d97a27edef36621e06d69684b46a1cd1636a6717f15e1"
         },
         {
           "owner": "jagadeesh",
           "group": "unallocated",
           "path": "jagadeesh/unallocated-001.jsonl",
           "records": 23,
-          "sha256": "7b85a17fa4d84c785b672bb77e15443d80be99b533fee2728e3ce44ccc3d9ea1"
+          "sha256": "277d905d11174edcce9ec810b1930f9cc68a0dae78e5efd3a16834dfbd0d0d10"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-001.jsonl",
           "records": 500,
-          "sha256": "21e822f257ce4f8164bdfd6156b26d4c9e3b11a6a844846eb0a3a07a2389f41a"
+          "sha256": "d1ba461bc0100314d5199b67fc89592ecd4ce9531ca561da9506d7a1c5adcde0"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-002.jsonl",
           "records": 500,
-          "sha256": "3879c79eaf6302cff1011a2b90b352b498ca461ff38296246f3d23d3c0610e21"
+          "sha256": "b159c68c93dd678c7eb561f0940aa744009a3da2aa9203d36352265d260c5745"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-003.jsonl",
           "records": 500,
-          "sha256": "02ba7846d4ef035e93d3ffee34764739bb37b9a865f36cffaebe74249c1f7d00"
+          "sha256": "72b4ce8cc88fb83ee3639bff802fc32c6c581d6c79a7a1b514f3a4337f2a5e11"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-004.jsonl",
           "records": 341,
-          "sha256": "611e09c7d26d9ea0d0fba270d0682714ca19a8fb2095b1600da76c33620035aa"
+          "sha256": "a03ad85c34874d2bf2e42e3322cabaf624741ef3c5fc6056452baa16bdf36733"
         }
       ],
       "generated_output_not_committed": true,
       "counts": {
-        "teja": 2394,
-        "jagadeesh": 26767
+        "teja": 2909,
+        "jagadeesh": 28161
       }
     },
     "historical_files": [
@@ -4065,12 +4458,84 @@
         "git_blob_sha": "4a0800cebc0f1ebe714bbc0b3affbfe1cd8ef66b",
         "bytes": 17991,
         "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/c_questions.py",
+        "git_blob_sha": "68b5a76941884bd9d2ff9f2f42838e05487c3df5",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/cpp_questions.py",
+        "git_blob_sha": "4fb57b07617d10fda8025830d06358e1c2c9ca34",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/java_questions.py",
+        "git_blob_sha": "b1e4312b9e52240e68de19a901ca3aefd2f2f5a3",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/python_questions.py",
+        "git_blob_sha": "0c37d6f6fb5b656cd0eccb6517daac798ef4bdc0",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/pseudocode_bank.py",
+        "git_blob_sha": "a32ede03f0fa3031cc02bcc9b28df1fbefc86f00",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/pseudocode_questions.py",
+        "git_blob_sha": "9e0170816e7ec23770545fd6cd488470adcb5d2e",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/python_preparation_bank.py",
+        "git_blob_sha": "043c5d4b781920e3717bc5678886933248069ca9",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/ct_questions.py",
+        "git_blob_sha": "9ed2fd7a204a5408dc116a4cbedfa170cc8e0d33",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/all_campus_questions.json",
+        "git_blob_sha": "78bf349fbf9902f9fa4072c9a5bc6876b419a452",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/infosys_infytq_verified.json",
+        "git_blob_sha": "aea9c0b148336f6cbe571658bbc9e30c941357e4",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/tcs_nqt_mcq_verified.json",
+        "git_blob_sha": "bfcfedc10587dfdf71825e41c8a7579e58d59299",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/parametric_practice_bank.json",
+        "git_blob_sha": "eef5adbe6a1a0336334fb54aa602a824db85c040",
+        "status": "git_blob_verified_operator_candidate_only",
+        "scope": "selected programming records; see content_allocation.py"
       }
     ],
     "notes": [
-      "The new 8,919 historical-only IDs are not declared runtime question bank records. Existing topic archives and literal Python assignments were read without executing source code.",
-      "The user-requested 7,500 formative/7,000 independent lower figures are treated as interim minimums; final PRD remains 7,950/7,550.",
-      "Scope is raw source triage and exact IDs, so no task, question or lesson is counted as released. The 189 missing existing canonical skills are a direct-source gap, not an assertion that no older asset teaches them."
+      "Latest review-only allocation: 15,197 shortlisted IDs against locked 15,500; 303 short. Exact choice-family representative selection does not establish near-duplicate independence or correctness. Prior allocation snapshot superseded.",
+      "334 historical lesson fragments discovered; 8 linked to missing canonical skill review, 326 unmatched. No lesson completion credit.",
+      "Missing tranche remains a hard failure; 36 focused unit tests passed; no live application or database release checks."
     ]
   },
   "cleanup": {

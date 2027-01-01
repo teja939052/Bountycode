@@ -11,20 +11,21 @@ This is a source recovery and operator review handoff, not a second curriculum, 
 
 ## Concrete repair batch
 
-The existing read-only `scripts.release_preflight` now proposes exact, lossless legacy option/index normalization, numeric-choice conversion, and explicit CS multiple-choice representation. It never modifies raw sources or emits answer keys. Source and proposed payload digests, changed field names and source indexes are recorded.
+The existing read-only `scripts.release_preflight` now proposes exact, lossless legacy option/index normalization, numeric-choice conversion, and explicit CS multiple-choice representation. It never modifies raw sources or emits answer keys in shared reports. Explicit private repair output can contain proposed choices and grading data and must stay outside the checkout. Source and proposed payload digests, changed field names and source indexes are recorded.
 
 | Legacy preflight result | Count |
 | --- | ---: |
 | Structurally valid as-is | 8,610 |
 | Structural failures | 8,814 |
-| Reproducible schema repair proposals (subset of failures) | 2,281 |
-| Other structural failures | 6,533 |
+| Genuine schema-only proposals | 108 |
+| Deterministic content repair proposals (quarantined) | 853 |
+| Other structural failures | 7,853 |
 | Repeated standalone IDs | 3,699 |
 | Exact standalone choice-family collisions | 77 |
 | Embedded cross-role exact choice families | 145 |
 | Releases authorized by recovery | 0 |
 
-The main bank's 2,173 explicit letter-index records all declare option A. Do not treat this as valid independent evidence. The preflight now reports aggregate position concentration, and the lesson release audit identifies and blocks embedded assessment families repeated in formative material. The JSON report contains the 145 affected lesson IDs and per-bank proposal-set hashes. An existing source or structurally valid representation is not an approved question. No content source, metadata, or production database was mutated.
+The main bank's 2,173 letter-index records contain literal placeholder choices and all declare option A. 853 now have source-bound exact-oracle content repair proposals; 1,320 remain blocked. Existing solution, test and provenance fields must be reconciled before promotion. The preflight now reports aggregate position concentration, and the lesson release audit identifies and blocks embedded assessment families repeated in formative material. The JSON report contains the 145 affected lesson IDs and per-bank proposal-set hashes. An existing source or structurally valid representation is not an approved question. No content source, metadata, or production database was mutated.
 
 ## Continue from a real checkout
 
@@ -48,35 +49,39 @@ Eight executable unittest checks passed for the repair proposals, conflicting ke
 
 See `EXISTING_CONTENT_RECOVERY.json` for per-file source hashes, exact repair-set hashes, historical bank candidates and visual packet references.
 
-## Final allocation and owner split
+## Current allocation and owner split
 
-The locked Final PRD §3/J1 target remains **2,200 teaching slots; 7,950 formative and 7,550 independent questions**. Do not count drafts, archived records, or a group label as completion. A fresh operator scan now generates the two existing-owner queues, with no overlapping task identities, source IDs, hashes and explicit holds. The 170 extra archive files were verified against their original Git blobs (164 topic/expanded files and six additional JSON/static Python sources). Python bank assignments are parsed as literals; no historical code is executed. The nonliteral behavioral bank remains preserved, not evaluated.
+Locked Final PRD target: **2,200 teaching slots; 7,950 formative and 7,550 independent questions.** The interim 7,500 / 7,000 review shortlist count is exceeded, but neither role is released. Source labels and exact-family separation are review signals, not approval.
 
-| PRD question group | Formative | Independent | Primary candidate IDs | Additional historical-only IDs |
-| --- | ---: | ---: | ---: | ---: |
-| Quantitative | 1,200 | 1,200 | 1,935 | 1,020 |
-| Programming / CT / pseudocode | 1,840 | 1,740 | 1,880 | 215 |
-| DSA | 1,650 | 1,550 | 956 | 370 |
-| Reasoning | 785 | 685 | 1,073 | 471 |
-| Verbal / communication | 735 | 635 | 525 | 1,316 |
-| SQL / DBMS | 640 | 640 | 1,335 | 180 |
-| CS / career | 1,100 | 1,100 | 1,308 | 4,578 |
+| Question group | Formative shortlist / target | Independent shortlist / target |
+| --- | ---: | ---: |
+| quantitative | 1200 / 1200 | 1200 / 1200 |
+| programming ct pseudocode | 1686 / 1840 | 1595 / 1740 |
+| dsa | 1650 / 1650 | 1550 / 1550 |
+| reasoning | 783 / 785 | 683 / 685 |
+| verbal communication | 735 / 735 | 635 / 635 |
+| sql dbms | 640 / 640 | 640 / 640 |
+| cs career | 1100 / 1100 | 1100 / 1100 |
+| **Total** | **7,794 / 7,950** | **7,403 / 7,550** |
 
-There are **26,767 unique review IDs**, of which 17,848 are primary standalone/embedded IDs and 8,919 historical-only IDs. Another **9,449 coding IDs** have unresolved programming/DSA allocation. The 3,359 raw count shortfall across programming and DSA could be supplied from that pool only after exact skill and purpose review. CS/career archival volume is heavily interview-oriented and is not proof of OS/OOP/CN depth. Only 2,404 identities currently declare independent candidate intent, 3,176 formative candidate intent, and 21,187 remain purpose-unassigned. No independent gate can be satisfied by raw totals.
+28,161 distinct review IDs: 17,848 primary, 10,313 historical-only. 15,197 selected review IDs, 303 short of the locked target (programming 154 formative + 145 independent; reasoning 2 + 2). 757 exact-family aliases remain in reserve and 292 conflicting identities are held. No near-duplicate, canonical skill, compiler, or human review gate is waived.
 
-**Teja `codex/final-teja`:** 2,394 exact lesson source tasks. Prioritize the raw-count cohort shortages: quantitative 158, reasoning 6, verbal 4, OOP 1, interview 2. The 196 shared-programming drafts and other cohort surpluses remain cross-coverage candidates, not automatic replacements. 315/504 canonical skills have explicit lesson source IDs; review the 189 absent exact mappings and all current design outcomes, retaining the unique notebook behaviors, visual engine and connected repair/retest/revision flow. Use the existing design workpack exporter for actual choreography, not wholesale new lesson generation.
+**Teja — codex/final-teja:** 2,394 exact lesson source tasks; 189 missing canonical skill review tasks; 326 unmatched historical fragment tasks. Of 334 historical fragments, 8 link to one missing skill review candidate. The current cohort still has 171 raw slot shortages: quantitative 158, reasoning 6, verbal 4, OOP 1, interview 2. Reconcile against the existing current outcome contract and Java notebook quality bar, then verify shared visual trace, prediction, diagnosis, repair, independent retest, mindmap/retrieval and persistence. Fragments and duplicate drafts are not completed modules.
 
-**Jagadeesh `codex/final-jagadeesh`:** one deduplicated source-review task per 26,767 candidate IDs, with duplicate occurrences and historical-only intake held, not counted as released. Triage by the seven target groups, exact skills, purpose and independent family separation, then close correctness, compiler/SQL, hidden cases, hints, grading, persistence and Today/weekly/OA/company evidence. A raw source label is not company provenance.
+**Jagadeesh — codex/final-jagadeesh:** 28,161 unique source-review tasks. Prioritize the 15,197 shortlist, programming/reasoning shortage, 853 source-bound exact-oracle proposed content repairs, 108 schema proposals and 145 embedded assessment families requiring a fresh retest. Review actual answers, hidden cases, canonical skills, purpose, cross-role near-duplicate leakage, company provenance, and privacy. Use existing grade/XP/Today/weekly/OA contracts; never expose grading keys or award mastery from a draft.
 
-### Generate the 77 owner packets
+### Generate the 111 owner packets
 
-From the repository `backend/` directory:
+From the repository backend directory, with fresh operator-only output paths outside the checkout:
 
 ```sh
-python -m scripts.release_preflight --include-unverified --allocation --output ../content-review.json --queue-dir ../content-review-packets
+python -m scripts.release_preflight --include-unverified --allocation --output /tmp/bountycode-review.json --queue-dir /tmp/bountycode-packets --private-repair-dir /tmp/bountycode-repair-patches
+python -m unittest discover -s tests -p test_question_independent_verifier.py
+python -m unittest discover -s tests -p test_content_allocation.py
+python -m unittest discover -s tests -p test_release_preflight_repairs.py
 ```
 
-Choose a new writable packet directory for each run. One JSONL packet contains at most 500 tasks; `index.json` contains per-packet counts and SHA-256 hashes. The generated reports/packets must remain operator-only, not committed or served to students. The full run generated and verified 77 packets, 2,394 Teja rows and 26,767 Jagadeesh rows. The absent declared tranche still causes the expected nonzero preflight exit after reports are written. Review the outputs rather than fabricating the missing file. All 10 allocation and 8 schema-repair unittest checks passed. Full application/DB release tests remain unexecuted.
+36 focused tests passed. Full real-source scan produced and verified 111 packet hashes (2,909 Teja tasks, 28,161 Jagadeesh tasks), maximum 500 tasks per packet, and 961 private repair patches with matching source and proposed hashes. Do not commit or publish the private output. Missing tranche causes the expected nonzero preflight exit. The full application, server compiler, database, and release gates were not run. Source records were not modified. No release authority is asserted.
 
 ### Safe cleanup
 

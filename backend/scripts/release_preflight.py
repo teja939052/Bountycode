@@ -8,13 +8,16 @@ import argparse
 from collections import Counter, defaultdict
 from copy import deepcopy
 import math
+import os
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 
 from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_release import digest, normalize_question
+from app.services.question_independent_verifier import placeholder_choices, propose_placeholder_patch, verify_payload
 from app.services.skill_taxonomy import graph_skill_id
+from scripts.content_allocation import source_skill_review
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,7 +45,7 @@ def propose_schema_repair(raw):
     if kind == "coding":
         return None
     options = raw.get("options")
-    if not isinstance(options, (list, dict)) or not options:
+    if not isinstance(options, (list, dict)) or not options or placeholder_choices(options):
         return None
     try:
         if isinstance(options, dict):
@@ -144,11 +147,16 @@ def scan_bank(bank, payload):
             row["source_hash"] = digest(raw)
             if not isinstance(qid, str) or ids[qid] != 1:
                 raise ValueError("missing or duplicate question ID")
+            if placeholder_choices(raw.get("options")):
+                raise ValueError("placeholder choices cannot be used as a grading contract")
             q = normalize_question(raw)
             row["hash"] = row["source_hash"]
             row["choice_fingerprint"] = _choice_fingerprint(q)
             if q["format"] == "single":
                 choice_positions[q["correct_index"]] += 1
+                v = verify_payload(qid, q)
+                if v.get("oracle_kind") or v["status"] == "passed":
+                    row["independent_verification"] = {**v, "source_hash": row["source_hash"]}
             row["format"] = q["format"]
             row["topic"] = q["topic"]
             minutes = raw.get("estimated_minutes")
@@ -163,6 +171,25 @@ def scan_bank(bank, payload):
         except (ValueError, TypeError, KeyError) as error:
             row["error"] = str(error)
             if "source_hash" in row and isinstance(qid, str) and ids[qid] == 1:
+                if placeholder_choices(raw.get("options")):
+                    row["placeholder_choice_blocker"] = True
+                    patch = propose_placeholder_patch(raw)
+                    if patch is not None:
+                        repaired_payload = {**raw, **patch}
+                        evidence = verify_payload(qid, repaired_payload)
+                        row["content_repair"] = {
+                            "status": "PROPOSED_CONTENT_REPAIR_REVIEW_REQUIRED",
+                            "source_hash": row["source_hash"],
+                            "patch_sha256": digest(patch),
+                            "proposed_payload_hash": digest(repaired_payload),
+                            "changed_fields": sorted(k for k, v in patch.items() if raw.get(k) != v),
+                            "oracle_kind": evidence.get("oracle_kind"),
+                            "candidate_exact_oracle_pass": evidence["status"] == "passed",
+                            "reconcile_existing_fields": [k for k in ("solution", "test_cases", "testcases",
+                                "hidden_testcases", "hidden_test_cases", "reasoning_steps", "trick",
+                                "dsa_guide", "trust_report", "verification_version") if k in raw],
+                            "publication_authorized": False,
+                        }
                 proposal = propose_schema_repair(raw)
                 if proposal is not None:
                     row["schema_repair"] = {
@@ -175,6 +202,13 @@ def scan_bank(bank, payload):
                     repaired = normalize_question(proposal)
                     row["choice_fingerprint"] = _choice_fingerprint(repaired)
                     proposed_positions[repaired["correct_index"]] += 1
+                    v = verify_payload(qid, repaired)
+                    if v.get("oracle_kind") or v["status"] == "passed":
+                        row["schema_repair"]["candidate_verification"] = v
+        suggestion = source_skill_review(raw, row.get("content_repair", {}).get("oracle_kind")
+                                         or row.get("independent_verification", {}).get("oracle_kind"))
+        if suggestion:
+            row["source_skill_review"] = suggestion
         entries.append(row)
     def position_summary(counts):
         total = sum(counts.values())
@@ -227,6 +261,10 @@ def build_report(*, include_unverified=False):
         bank["summary"] = {"source_count": bank.get("source_count", 0), "structurally_valid": len(valid),
                            "invalid": sum("error" in r for r in bank["items"]),
                            "schema_repair_proposals": sum("schema_repair" in r for r in bank["items"]),
+                           "placeholder_choice_failures": sum(r.get("placeholder_choice_blocker", False) for r in bank["items"]),
+                           "deterministic_content_repair_proposals": sum("content_repair" in r for r in bank["items"]),
+                           "source_exact_oracle_passes": sum(r.get("independent_verification", {}).get("status") == "passed" for r in bank["items"]),
+                           "source_exact_oracle_mismatches": sum(r.get("independent_verification", {}).get("blocked_reason") == "declared_answer_disagrees_with_oracle" for r in bank["items"]),
                            "missing_skill": sum(not r.get("canonical_skill") for r in valid),
                            "missing_minutes": sum(r.get("estimated_minutes") is None for r in valid),
                            "reserved_checks": sum(r.get("assessment_only", False) for r in valid),
@@ -239,6 +277,65 @@ def build_report(*, include_unverified=False):
             "duplicate_choice_families": duplicate_choices}
 
 
+def write_private_repair_patches(report, destination):
+    """Materialize reproducible review patches outside the source checkout.
+
+    Contains private answer material. Never writes a question bank, promotes
+    trust, imports to a judge or overwrites an existing patch directory.
+    """
+    destination = Path(destination).resolve()
+    if destination.is_relative_to(BACKEND_ROOT.resolve().parent):
+        raise ValueError("Private answer patch directory must be outside the checkout")
+    destination.mkdir(parents=True, exist_ok=False, mode=0o700)
+    index = []
+    for bank in report["banks"]:
+        proposals = [row for row in bank["items"] if "content_repair" in row or "schema_repair" in row]
+        if not proposals:
+            continue
+        source = (BACKEND_ROOT / bank["bank"]).resolve()
+        if not source.is_relative_to(BACKEND_ROOT.resolve()):
+            raise ValueError("Invalid patch source path")
+        raw = json.loads(source.read_text(encoding="utf-8-sig"))
+        rows = raw.get("questions") if isinstance(raw, dict) else raw
+        materialized = []
+        for row in proposals:
+            original = rows[row["source_index"]]
+            if original.get("id") != row["id"] or digest(original) != row["source_hash"]:
+                raise ValueError("Source changed after preflight")
+            if "content_repair" in row:
+                metadata = row["content_repair"]
+                patch = propose_placeholder_patch(original)
+                if patch is None or digest(patch) != metadata["patch_sha256"] or digest({**original, **patch}) != metadata["proposed_payload_hash"]:
+                    raise ValueError("Content repair changed after preflight")
+                proposed_hash = metadata["proposed_payload_hash"]
+                kind = "content_repair"
+            else:
+                metadata = row["schema_repair"]
+                proposed = propose_schema_repair(original)
+                if proposed is None or digest(proposed) != metadata["proposed_hash"]:
+                    raise ValueError("Schema repair changed after preflight")
+                patch = {k: v for k, v in proposed.items() if k not in original or original[k] != v}
+                proposed_hash = metadata["proposed_hash"]
+                kind = "schema_repair"
+            materialized.append({"bank": bank["bank"], "source_index": row["source_index"], "id": row["id"],
+                                 "source_hash": row["source_hash"], "proposed_hash": proposed_hash,
+                                 "kind": kind, "set_fields": patch, "review_required": True,
+                                 "publication_authorized": False,
+                                 "reconcile_existing_fields": metadata.get("reconcile_existing_fields", [])})
+        for offset in range(0, len(materialized), 500):
+            filename = f"bank-{len(index)+1:03d}.jsonl"
+            path = destination / filename
+            packet = materialized[offset:offset+500]
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                for entry in packet:
+                    f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            index.append({"file": filename, "bank": bank["bank"], "records": len(packet)})
+    (destination / "index.json").write_text(json.dumps({"operator_only": True, "packets": index}, indent=2)+"\n",
+                                              encoding="utf-8")
+    return index
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
@@ -248,18 +345,26 @@ def main():
                         help="Add the PRD allocation and one source-bound review task per question/lesson")
     parser.add_argument("--queue-dir", type=Path,
                         help="Write new operator-only owner/group JSONL work packets (requires --allocation)")
+    parser.add_argument("--private-repair-dir", type=Path,
+                        help="Operator-only answer patches outside checkout (requires --include-unverified and --output)")
     args = parser.parse_args()
+    if args.private_repair_dir and (not args.include_unverified or not args.output):
+        parser.error("--private-repair-dir requires --include-unverified and --output")
     if args.queue_dir and not args.allocation:
         parser.error("--queue-dir requires --allocation")
     if args.allocation and (not args.include_unverified or not args.output):
         parser.error("--allocation requires --include-unverified and --output")
     report = build_report(include_unverified=args.include_unverified)
     if args.allocation:
-        from scripts.content_allocation import build_allocation, load_lesson_sources, load_historical_sources
-        report["allocation"] = build_allocation(report, load_lesson_sources(), load_historical_sources())
+        from scripts.content_allocation import (build_allocation, load_lesson_sources, load_historical_sources,
+                                                load_historical_lesson_fragments)
+        report["allocation"] = build_allocation(report, load_lesson_sources(), load_historical_sources(),
+                                                load_historical_lesson_fragments())
         if args.queue_dir:
             from scripts.content_allocation import write_owner_queues
             write_owner_queues(report["allocation"], args.queue_dir)
+    if args.private_repair_dir:
+        write_private_repair_patches(report, args.private_repair_dir)
     if args.output:
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     summary = {k: v for k, v in report.items() if k != "allocation"}
