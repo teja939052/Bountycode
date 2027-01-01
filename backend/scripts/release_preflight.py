@@ -13,6 +13,7 @@ from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_store import BACKEND_ROOT
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import graph_skill_id
+from app.services.cognitive_evidence import mapping_snapshot
 
 
 def scan_bank(bank, payload):
@@ -42,6 +43,11 @@ def scan_bank(bank, payload):
                                             if (sid := graph_skill_id(raw.get(name))) is not None), None)
             minutes = raw.get("estimated_minutes")
             row["estimated_minutes"] = minutes if type(minutes) is int and 1 <= minutes <= 120 else None
+            mapping = mapping_snapshot({**q, "skill_id": row["canonical_skill"]}) if row["canonical_skill"] else None
+            row["family_metadata_status"] = ("source_review_label_and_shape_valid" if mapping else
+                "invalid_claim" if "cognitive_mapping" in raw else "absent")
+            if mapping:
+                row["declared_family"] = mapping["family"]  # Source metadata, not approval.
             row["blockers"] = ["independent review and explicit release authorization required"]
             if not row["canonical_skill"]:
                 row["blockers"].append("explicit canonical skill binding required")
@@ -49,6 +55,8 @@ def scan_bank(bank, payload):
                 row["blockers"].append("explicit estimated minutes required")
             if raw.get("assessment_only") is not True:
                 row["blockers"].append("not a reserved independent check")
+            elif mapping is None:
+                row["blockers"].append("reviewed family mapping required for independent publication")
         except (ValueError, TypeError, KeyError) as error:
             row["error"] = str(error)
         entries.append(row)
@@ -73,20 +81,31 @@ def build_report():
             if item.get("id"):
                 locations[item["id"]].append(bank["bank"])
     duplicate_ids = {qid: sorted(set(loc)) for qid, loc in locations.items() if len(loc) > 1}
+    family_roles = defaultdict(set)
+    for bank in banks:
+        for item in bank["items"]:
+            if item.get("declared_family"):
+                family_roles[item["declared_family"]].add(item["assessment_only"])
+    family_conflicts = sorted(k for k, roles in family_roles.items() if len(roles) > 1)
     for bank in banks:
         for item in bank["items"]:
             if item.get("id") in duplicate_ids:
                 item.setdefault("blockers", []).append("question ID shared across source records; choose a unique binding")
+            if item.get("declared_family") in family_conflicts:
+                item.setdefault("blockers", []).append("declared family spans reserved and formative sources; verify separation")
         valid = [r for r in bank["items"] if "hash" in r]
         bank["summary"] = {"source_count": bank.get("source_count", 0), "structurally_valid": len(valid),
                            "invalid": sum("error" in r for r in bank["items"]),
                            "missing_skill": sum(not r.get("canonical_skill") for r in valid),
                            "missing_minutes": sum(r.get("estimated_minutes") is None for r in valid),
                            "reserved_checks": sum(r.get("assessment_only", False) for r in valid),
+                           "reserved_without_declared_reviewed_family": sum(
+                               r.get("assessment_only") is True and not r.get("declared_family") for r in valid),
                            "formats": dict(Counter(r["format"] for r in valid)),
                            "validation_errors": dict(Counter(r["error"] for r in bank["items"] if "error" in r))}
     return {"mode": "read_only_review_preflight", "published_by_this_script": 0,
-            "banks": banks, "duplicate_question_ids": duplicate_ids}
+            "banks": banks, "duplicate_question_ids": duplicate_ids,
+            "source_family_role_conflicts": family_conflicts}
 
 
 def main():

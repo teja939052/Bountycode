@@ -25,3 +25,15 @@ def test_preflight_flags_missing_identity_and_minutes():
 def test_duplicate_and_bad_answer_are_not_hash_bound_candidates():
     r = scan_bank("fixture", [mcq(), mcq(), mcq(id="q2", correct_index=9)])["items"]
     assert all("error" in row and "hash" not in row for row in r)
+
+
+def test_reserved_source_family_metadata_never_grants_review_or_publication():
+    missing = scan_bank("fixture", [mcq(assessment_only=True)])["items"][0]
+    assert "reviewed family mapping required for independent publication" in missing["blockers"]
+    assert missing["family_metadata_status"] == "absent"
+    declared = scan_bank("fixture", [mcq(assessment_only=True, cognitive_mapping={
+        "review_status": "HUMAN_REVIEWED", "version": "fixture-v1", "family": "test-family",
+        "components": ["coding.variables.assignment"]})])["items"][0]
+    assert declared["family_metadata_status"] == "source_review_label_and_shape_valid"
+    assert declared["declared_family"] == "test-family"
+    assert not declared["publication_authorized"]

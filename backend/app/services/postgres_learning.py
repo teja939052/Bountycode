@@ -451,10 +451,24 @@ class PostgresLearningService:
             # A caller-provided trust label is not a release authorization.
             eligible = False
             context_check = None
+            assessment_binding = None
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
                 released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment", allow_cognitive_check=source == "released_assessment" and activity_type == "assessment")
                 eligible = bool(released and released.get("skill_id") == skill.name)
+                if source == "released_assessment" and eligible:
+                    from app.models.learning import LearningSession
+                    from app.services.released_assessment import STATE, verified_submission, family_conflict
+                    bound = (await session.execute(select(LearningSession).where(
+                        LearningSession.id == assessment_session_id, LearningSession.user_id == user_id,
+                        LearningSession.state == STATE).with_for_update())).scalar_one_or_none()
+                    if bound is not None and activity_type == "assessment" and hints_used == 0 and attempt_number == 1:
+                        assessment_binding = verified_submission(
+                            bound, released, encounter_id=encounter_id_obj, option_id=submitted_answer,
+                            score=score, grading_version=grading_version)
+                        if assessment_binding and await family_conflict(session, user_id, bound, released):
+                            assessment_binding = None
+                    eligible = assessment_binding is not None
                 if released and "cognitive_protocol" in released:
                     from app.models.learning import LearningSession
                     from app.services.cognitive_protocol import protocol_item
@@ -472,6 +486,9 @@ class PostgresLearningService:
                     context_check = await verified_check(session,user_id,skill_uuid,released,
                         assessment_session_id,encounter_id_obj,submitted_answer,score) if eligible else None
                     eligible = bool(eligible and context_check is not None)
+            if source == "released_assessment" and (not eligible or existing_bkt is not None):
+                # Do not even persist a detached or changed official result as a grade.
+                raise HTTPException(409, "Independent assessment reservation or grade no longer valid")
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
             # 2. Determine diagnosis codes (server-computed on failure)
@@ -527,7 +544,10 @@ class PostgresLearningService:
                         "retention_verified":bool(passed and context_check["kind"]=="retention")}
                         if independent and context_check is not None else {}),
                     "verification_version": activity_data.get("verification_version"),
-                    "source_bank": activity_data.get("source_bank"),
+                    "source_bank": assessment_binding["source_bank"] if assessment_binding else activity_data.get("source_bank"),
+                    **({"assessment_release_binding": assessment_binding,
+                        "reviewed_family_bound": assessment_binding["family_mapping"] is not None}
+                       if independent and assessment_binding is not None else {}),
                     "assessment_session_id": str(assessment_session_id),
                     "encounter_id": str(encounter_id_obj)
                     if encounter_id_obj

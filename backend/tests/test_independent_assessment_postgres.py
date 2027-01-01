@@ -63,8 +63,15 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     fixtures={}
                     for i in range(3):
                         q={"id":f"fixture-{i}","type":"mcq","topic":"variables","difficulty":"medium", "language":"python",
-                           "question":f"Which is an integer? {i}","options":["4","text"],"correct_index":0,
-                           "assessment_only":True,"explanation":"4 is an integer."}
+                           "question":("Fixture: choose the numeric value assigned to a count.",
+                                       "Fixture: choose the value of a variable after assignment.",
+                                       "Fixture: choose a valid integer-valued loop counter.")[i],
+                           "options":["4","text"],"correct_index":0,
+                           "assessment_only":True,"explanation":"4 is an integer.",
+                           # Synthetic test-only family identities; never canonical bank promotion.
+                           "cognitive_mapping":{"review_status":"HUMAN_REVIEWED","version":"fixture-v1",
+                                                "family":f"fixture-family-{i}",
+                                                "components":[skill.name+".fixture_assignment"]}}
                         fixtures[q["id"]]=q
                         db.add(QuestionMetadata(question_id=q["id"],topic=q["topic"],difficulty=q["difficulty"],
                             trust_status="TRUSTED",serving_status="PUBLISHED",is_active=True,content_bank="fixture",

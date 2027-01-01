@@ -176,3 +176,30 @@ def resolve_release(raw: dict, metadata: dict) -> dict | None:
 def matches_skill_domain(skill_id, domain):
     """A catalog subject is the exact canonical skill namespace, not a loose tag."""
     return isinstance(skill_id, str) and isinstance(domain, str) and skill_id.partition(".")[0] == domain and "." in skill_id
+
+
+def family_publication_blocker(candidate, published=()):
+    """Check reviewed family identity and reserved/formative separation.
+
+    This is a release prerequisite, never a human-review substitute. Existing
+    accepted grades remain immutable; the operator gates *new* publications.
+    """
+    from app.services.cognitive_evidence import mapping_snapshot
+    mapping = mapping_snapshot(candidate)
+    if mapping is None:
+        if candidate.get("assessment_only") is True:
+            return "Reserved independent publication requires reviewed family mapping"
+        if "cognitive_mapping" in candidate:
+            return "Claimed family mapping is invalid"
+        return None  # Existing ordinary formative source policy remains in force.
+    reserved = candidate.get("assessment_only") is True
+    for other in published:
+        if other is None:
+            return "Active published source cannot be verified for family separation"
+        if other.get("id") == candidate.get("id"):
+            continue
+        existing = mapping_snapshot(other)
+        if existing and existing["family"] == mapping["family"]:
+            if (other.get("assessment_only") is True) != reserved:
+                return "Reviewed family overlaps reserved and formative release"
+    return None

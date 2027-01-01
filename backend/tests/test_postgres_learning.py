@@ -104,7 +104,7 @@ async def owned_check(session, user, skill, monkeypatch, choices):
              "difficulty":"easy", "question":f"Fixture concept {i}",
              "options":["A", "B"], "correct_index":0, "assessment_only":True,
              "cognitive_mapping":{"version":"v1","review_status":"HUMAN_REVIEWED",
-                                  "family":f"fixture-family-{i}","components":[skill.name]}}
+                                  "family":f"fixture-family-{i}","components":[skill.name+".fixture_assignment"]}}
         sources[q["id"]] = q
         session.add(QuestionMetadata(question_id=q["id"], topic="variables", difficulty="easy",
             trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True,

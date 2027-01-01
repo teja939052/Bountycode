@@ -396,3 +396,50 @@ class TestTrustIntegrityAudit:
 if __name__ == "__main__":
     import pytest
     sys.exit(pytest.main([__file__, "-v"]))
+
+
+@pytest.mark.asyncio
+async def test_reserved_publication_without_reviewed_family_remains_unpublished(release_operator):
+    op = release_operator
+    op.q["assessment_only"] = True  # synthetic fixture only
+    for action in ("register", "automated_checked", "human_reviewed", "trust"):
+        await op.act(action)
+    with pytest.raises(ValueError, match="requires reviewed family"):
+        await op.act("publish")
+    assert (await op.state())[:3] == ("TRUSTED", "UNPUBLISHED", True)
+    assert await op.serving() is None
+
+
+@pytest.mark.asyncio
+async def test_reserved_publication_with_exact_reviewed_family_can_follow_existing_operator(release_operator):
+    op = release_operator
+    op.q["assessment_only"] = True
+    op.q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "family": "fixture-family",
+        "version": "fixture-v1", "components": ["coding.input_output.fixture"]}
+    await _publish_fixture(op)
+    assert (await op.state())[:3] == ("TRUSTED", "PUBLISHED", True)
+    # Reserved content is still not a normal public grading item.
+    assert await op.serving() is None
+
+
+@pytest.mark.asyncio
+async def test_family_overlap_operator_rejects_reserved_variant_of_published_formative(release_operator, monkeypatch):
+    op = release_operator
+    op.q["assessment_only"] = True
+    op.q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "family": "fixture-shared-family",
+        "version": "fixture-v1", "components": ["coding.input_output.fixture"]}
+    # Simulated released fixture in the isolated schema, not canonical bank content.
+    formative = {**op.q, "id": "fixture-formative-sibling", "assessment_only": False}
+    sources = {op.q["id"]: op.q, formative["id"]: formative}
+    monkeypatch.setattr(operator, "get_source_question", lambda bank, qid: sources.get(qid))
+    monkeypatch.setattr(question_store, "get_source_question", lambda bank, qid: sources.get(qid))
+    async with op.factory.begin() as db:
+        db.add(QuestionMetadata(question_id=formative["id"], topic=formative["topic"],
+            difficulty=formative["difficulty"], trust_status="TRUSTED", serving_status="PUBLISHED",
+            is_active=True, content_bank="isolated-fixture", content_hash=digest(formative),
+            content_version="v1", canonical_skill_id="coding.input_output", estimated_minutes=3))
+    for action in ("register", "automated_checked", "human_reviewed", "trust"):
+        await op.act(action)
+    with pytest.raises(ValueError, match="overlaps reserved and formative"):
+        await op.act("publish")
+    assert (await op.state())[:3] == ("TRUSTED", "UNPUBLISHED", True)

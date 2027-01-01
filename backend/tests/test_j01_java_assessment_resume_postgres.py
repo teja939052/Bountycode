@@ -94,6 +94,25 @@ async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg, c
     async with factory() as db:
         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
 
+    # Synthetic stale deployment: same public version but another source hash.
+    # Even trusted metadata for the changed item must not rewrite the active
+    # reservation or award evidence. Restore the original fixture afterwards.
+    original_prompt = source["question"]
+    original_hash = digest(source)
+    source["question"] += " Changed fixture."
+    async with factory.begin() as db:
+        meta = (await db.execute(select(QuestionMetadata).where(
+            QuestionMetadata.question_id == source["id"]))).scalar_one()
+        meta.content_hash = digest(source)
+    assert (await request(uid, "GET", path)).status_code == 409
+    assert (await request(uid, "POST", path + "/answer", json=payload)).status_code == 409
+    async with factory.begin() as db:
+        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
+        meta = (await db.execute(select(QuestionMetadata).where(
+            QuestionMetadata.question_id == source["id"]))).scalar_one()
+        meta.content_hash = original_hash
+    source["question"] = original_prompt
+
     graded = await request(uid, "POST", path + "/answer", json=payload)
     assert graded.status_code == 200, graded.text
     outcome = graded.json()
@@ -130,6 +149,11 @@ async def test_java_check_resume_replay_and_ownership(monkeypatch, release_pg, c
             assert missions[0].status in {"open", "in_progress"}
         for model in (LearningAttempt, LearningEvidence, BKTObservation):
             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 1
+        attempt = (await db.execute(select(LearningAttempt))).scalar_one()
+        binding = attempt.attempt_metadata["assessment_release_binding"]
+        assert binding["source_sha256"] == original_hash
+        assert binding["source_bank"] == "j01_fixture" and binding["grading_version"] == "reserved-mcq-v1"
+        assert attempt.attempt_metadata["reviewed_family_bound"] is False
         state = (await db.execute(select(LearnerSkillState))).scalar_one()
         assert state.user_id == uid and state.total_attempts == 1
         assert state.mastery_level == outcome["result"]["mastery_level"]

@@ -125,3 +125,37 @@ def test_coding_release_requires_distinct_executable_cases_and_visibility():
     ):
         with pytest.raises(ValueError):
             normalize_question({**source, **patch})
+
+
+def test_resolved_source_hash_is_authoritative_and_private(monkeypatch):
+    from app.services import question_store
+    raw = raw_question()
+    # A malicious or stale authored private metadata field cannot override
+    # the trusted metadata binding; the real exact raw source remains hashed.
+    raw["_release_source"] = {"bank": "fake", "sha256": "fake"}
+    row = SimpleNamespace(**metadata(raw), content_bank="fixture-bank", quality_score=1)
+    monkeypatch.setattr(question_store, "get_source_question", lambda *_: raw)
+    q = question_store._resolve(row)
+    assert q["_release_source"] == {"bank": "fixture-bank", "sha256": digest(raw)}
+    assert "_release_source" not in public_question(q)
+    raw["correct_index"] = 1
+    assert question_store._resolve(row) is None
+
+
+def test_source_family_publication_policy_requires_review_and_role_separation():
+    from app.services.question_release import family_publication_blocker
+    candidate = {"id": "fixture", "skill_id": "coding.variables", "assessment_only": True}
+    assert "requires reviewed family" in family_publication_blocker(candidate)
+    mapping = {"review_status": "HUMAN_REVIEWED", "family": "synthetic-fixture-family",
+               "version": "fixture-v1", "components": ["coding.variables.assignment"]}
+    candidate["cognitive_mapping"] = mapping
+    assert family_publication_blocker(candidate) is None
+    assert family_publication_blocker(candidate, [
+        {**candidate, "id": "variant", "assessment_only": True}]) is None
+    public = {**candidate, "id": "formative", "assessment_only": False}
+    assert "overlaps" in family_publication_blocker(candidate, [public])
+    assert "overlaps" in family_publication_blocker(public, [candidate])
+    assert "cannot be verified" in family_publication_blocker(candidate, [None])
+    assert "invalid" in family_publication_blocker(
+        {**public, "cognitive_mapping": {**mapping, "review_status": "DRAFT"}})
+    assert family_publication_blocker({"id": "ordinary", "skill_id": "coding.variables"}) is None

@@ -15,12 +15,14 @@ independent review or grant trust automatically. No bulk promotion.
 import argparse
 import asyncio
 import json
-from sqlalchemy import select
+import hashlib
+from sqlalchemy import select, func, cast, BigInteger
 from app.database import get_session_factory
 from app.models.content import QuestionMetadata, TrustRecord
 from app.models.learning import Skill
-from app.services.question_store import get_source_question
-from app.services.question_release import digest, normalize_question, resolve_release
+from app.services.question_store import get_source_question, _resolve, _release_query
+from app.services.question_release import digest, normalize_question, resolve_release, family_publication_blocker
+from app.services.cognitive_evidence import mapping_snapshot
 from app.services.skill_taxonomy import is_canonical
 
 STAGES = {
@@ -100,8 +102,24 @@ async def run(args):
                     "question_id", "trust_status", "is_active", "content_hash",
                     "content_version", "canonical_skill_id", "estimated_minutes")}
                 metadata["serving_status"] = "PUBLISHED"
-                if resolve_release(raw, metadata) is None:
+                candidate = resolve_release(raw, metadata)
+                if candidate is None:
                     await reject_transition("Source or release metadata is not eligible")
+                blocker = family_publication_blocker(candidate)
+                if blocker:
+                    await reject_transition(blocker)
+                mapping = mapping_snapshot(candidate)
+                if mapping is not None:
+                    # Different source rows can claim the same family; serialize
+                    # publication of that family, not just the selected row.
+                    lock_key = int.from_bytes(hashlib.sha256(
+                        ("question-family:" + mapping["family"]).encode()).digest()[:8],
+                        byteorder="big", signed=True)
+                    await session.execute(select(func.pg_advisory_xact_lock(cast(lock_key, BigInteger))))
+                    published = (await session.execute(_release_query())).scalars().all()
+                    blocker = family_publication_blocker(candidate, (_resolve(item) for item in published))
+                    if blocker:
+                        await reject_transition(blocker)
                 row.serving_status = "PUBLISHED"
                 after = before
             elif args.action == "revoke":

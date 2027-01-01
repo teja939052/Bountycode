@@ -91,6 +91,9 @@ def _resolve(row):
     q = resolve_release(raw, _metadata(row))
     if q is not None:
         q["quality_score"] = row.quality_score
+        # Private resolver provenance. Student DTOs use explicit allowlists;
+        # never accept this binding from a client or source-authored field.
+        q["_release_source"] = {"bank": row.content_bank, "sha256": row.content_hash}
     return q
 
 
