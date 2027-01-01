@@ -152,7 +152,7 @@ Supersedes earlier allocation count snapshots above, not the actual journey sour
 | programming_ct_pseudocode | 3580 | 2419 | 1532 |
 | sql_dbms | 1280 | 395 | 915 |
 
-10,336 selected IDs have a skill review link (not confirmed mapping); 914 lack both a source topic label and a skill link. 172/504 canonical skills have both separate review roles; **332 skill-role gaps remain**. 1,279/2,394 existing lesson rows have both separate skill review pools; 1,115 lack independent supply. All 4,788 embedded questions remain excluded from the independent shortlist.
+10,201 selected IDs have a skill review link (not confirmed mapping); 914 lack both a source topic label and a skill link. 172/504 canonical skills have both separate review roles; **332 skill-role gaps remain**. 1,279/2,394 existing lesson rows have both separate skill review pools; 1,115 lack independent supply. All 4,788 embedded questions remain excluded from the independent shortlist.
 
 ### Company lenses (review only)
 
