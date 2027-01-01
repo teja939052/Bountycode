@@ -17,6 +17,20 @@ def digest(question: dict) -> str:
                                      ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
 
 
+def release_identity(q):
+    """Private exact identity from a resolved release, never from a client."""
+    if not isinstance(q, dict):
+        return None
+    source = q.get("_release_source")
+    if (not isinstance(source, dict) or not isinstance(source.get("bank"), str)
+            or not source["bank"] or not isinstance(source.get("sha256"), str)
+            or re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) is None
+            or not all(isinstance(q.get(k), str) and q[k] for k in ("id", "version", "skill_id"))):
+        return None
+    return {"question_id": q["id"], "version": q["version"], "skill_id": q["skill_id"],
+            "source_bank": source["bank"], "source_sha256": source["sha256"]}
+
+
 def normalize_tag(value: str) -> str:
     return re.sub(r"[\s-]+", "_", value.strip().lower())
 

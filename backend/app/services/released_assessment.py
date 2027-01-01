@@ -4,13 +4,13 @@ No client-selected question, grading key, hint, score or transfer flag.
 Reserved releases are reviewed separately from formative practice.
 """
 from datetime import datetime, timezone
-import re
 from uuid import UUID
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.identity import User
 from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission
 from app.services.question_store import reserved_assessment_items, get_grading_question
+from app.services.question_release import release_identity
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
@@ -59,21 +59,13 @@ async def _seen_families(session, uid, assessment_rows):
 
 def reservation_binding(q):
     """Pin a resolved private release, not just a client-supplied version."""
-    if not isinstance(q, dict):
-        return None
-    source = q.get("_release_source")
-    if (not isinstance(source, dict) or not isinstance(source.get("bank"), str)
-            or not source["bank"] or not isinstance(source.get("sha256"), str)
-            or re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) is None
-            or not all(isinstance(q.get(k), str) and q[k] for k in ("id", "version", "skill_id"))
-            or q.get("assessment_only") is not True or q.get("format") != "single"):
+    identity = release_identity(q)
+    if not identity or q.get("assessment_only") is not True or q.get("format") != "single":
         return None
     mapping = mapping_snapshot(q)
     if "cognitive_mapping" in q and mapping is None:
         return None  # Malformed claimed family metadata must not become ordinary.
-    return {"question_id": q["id"], "version": q["version"], "skill_id": q["skill_id"],
-            "source_bank": source["bank"], "source_sha256": source["sha256"],
-            "grading_version": GRADING_VERSION, "family_mapping": mapping}
+    return {**identity, "grading_version": GRADING_VERSION, "family_mapping": mapping}
 
 
 def reservation_matches(row, q):

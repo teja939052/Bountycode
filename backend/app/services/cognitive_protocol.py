@@ -5,6 +5,7 @@ can enter this protocol. Diagnosis is a candidate, not a calibrated probability.
 """
 from .cognitive_evidence import mapping_snapshot
 from .cognitive_lab import validate_lab
+from .question_release import release_identity
 
 PROTOCOL_VERSION="cognitive-repair-v1"
 COMPILER_HYPOTHESES=frozenset({"array_bounds","index_initialization"})
@@ -46,6 +47,69 @@ def protocol_item(q):
             **({"compiler_hypotheses":sorted(compiler)} if compiler else {}),
             **({"instruction":instruction} if instruction else {}),
             **({"lab":lab} if lab is not None else {})}
+
+def protocol_binding(q):
+    """Pin the exact resolved source, reviewed family, and protocol policy."""
+    identity = release_identity(q)
+    if not identity:
+        return None
+    mapping = protocol_item(q)
+    if not mapping:
+        return None
+    return {**identity, "grading_version": PROTOCOL_VERSION,
+            "family_mapping": mapping_snapshot(q), "protocol_mapping": mapping}
+
+
+def current_matches(row, q):
+    state = row.simulation_states or {}
+    current = state.get("current") or {}
+    binding = protocol_binding(q)
+    return bool(binding and row.state == "cognitive_repair_protocol"
+                and row.lesson_id.startswith("cognitive-repair:")
+                and row.content_version == PROTOCOL_VERSION and row.completed is False
+                and state.get("skill_id") == binding["skill_id"]
+                and current.get("item") == binding["question_id"]
+                and current.get("version") == binding["version"]
+                and current.get("mapping") == binding["protocol_mapping"]
+                and state.get("cognitive_mapping") == binding["family_mapping"]
+                and current.get("release_binding") == binding)
+
+
+def history_item_matches(entry, q, skill):
+    binding = protocol_binding(q)
+    if not binding or entry.get("release_binding") != binding or binding["skill_id"] != skill:
+        return False
+    mapping = binding["protocol_mapping"]
+    option = entry.get("option")
+    return bool(entry.get("item") == binding["question_id"]
+                and entry.get("version") == binding["version"]
+                and (entry.get("role"), entry.get("family"), entry.get("discriminator"))
+                    == (mapping["role"], mapping["family"], mapping["discriminator"])
+                and option in {str(i) for i in range(len(q["options"]))}
+                and (option == str(q["correct_index"])) is entry.get("correct")
+                and mapping["signals"].get(option) == entry.get("signal"))
+
+
+def verified_retest(row, q, *, encounter_id, option_id, score, grading_version):
+    """Recheck the official retest at the canonical evidence boundary."""
+    if (not current_matches(row, q) or grading_version != PROTOCOL_VERSION
+            or (row.hints_used or {}).get("count", 0) != 0):
+        return None
+    state = row.simulation_states
+    current = state["current"]
+    history = (row.step_results or {}).get("history", [])
+    if not validate_history(history):
+        return None
+    stage, target = next_stage(history)
+    mapping = current["mapping"]
+    if (stage != "retest" or mapping["role"] != stage or mapping["discriminator"] != target
+            or current.get("encounter") != str(encounter_id)
+            or any(h.get("item") == q["id"] or h.get("family") == mapping["family"] for h in history)
+            or option_id not in {str(i) for i in range(len(q["options"]))}
+            or score != (10 if option_id == str(q["correct_index"]) else 0)):
+        return None
+    return protocol_binding(q)
+
 
 MAX_DIAGNOSTIC_PROBES=8
 
@@ -128,6 +192,8 @@ def select_item(items, history, seen_ids, seen_families, *, preferred=None, comp
 def validate_history(history):
     """Validate every recorded transition, not merely the final two successes."""
     from datetime import datetime
+    if not isinstance(history, (list, tuple)) or len(history) > 32 or any(not isinstance(h, dict) for h in history):
+        return False
     used_items,used_families,used_encounters,used_operations=set(),set(),set(),set()
     prefix=[]
     previous=None

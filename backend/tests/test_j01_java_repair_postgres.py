@@ -20,7 +20,7 @@ from app.middleware.auth import create_access_token
 from app.middleware import auth as auth_middleware
 from app.models.content import QuestionMetadata
 from app.models.identity import User
-from app.models.learning import LearningAttempt, LearningEvidence, BKTObservation, RepairMission, Skill
+from app.models.learning import LearningAttempt, LearningEvidence, BKTObservation, RepairMission, Skill, LearningSession
 from app.routes import compiler, lessons, questions, repair, study
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content import lesson_release
@@ -225,6 +225,13 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     assert queued_result["repair"]["view"] == first_probe
     assert worker.ws_manager.send_personal.await_args.args[0] == str(uid)
     assert await attempts() == 1
+    async def change_source(item_id, new_source):
+        async with factory.begin() as db:
+            metadata = (await db.execute(select(QuestionMetadata).where(
+                QuestionMetadata.question_id == item_id))).scalar_one()
+            metadata.content_hash = digest(new_source)
+        sources[item_id] = new_source
+
     seen = {initial["question"]["id"]}
     for index, (stage, option, next_stage) in enumerate((
         ("diagnostic", "1", "diagnostic"),
@@ -233,6 +240,17 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         ("retest", "0", "retest"),
         ("retest", "0", "complete"),
     )):
+        if index == 1:
+            # Even an earlier accepted probe cannot route later repair after
+            # its source changes while retaining the same content version.
+            previous_id = first_probe["question"]["id"]
+            original = sources[previous_id]
+            await change_source(previous_id, {**original, "question": "TEST ONLY changed probe"})
+            await request("POST", path + "/cognitive/advance", status=409)
+            async with factory() as db:
+                assert not await available_repair_steps(db, uid)
+            assert await attempts() == 1
+            await change_source(previous_id, original)
         view = await request("POST", path + "/cognitive/advance")
         assert view["stage"] == stage
         if index == 0:
@@ -248,6 +266,14 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
                    "option_id": option, "version": q["version"]}
         if index == 0:
             await request("POST", path + "/cognitive/answer", {**payload, "version": "stale"}, status=409)
+        if index in {0, 3}:
+            original = sources[q["id"]]
+            before_attempts = await attempts()
+            await change_source(q["id"], {**original, "question": "TEST ONLY same-version revision"})
+            await request("POST", path + "/cognitive/advance", status=409)
+            await request("POST", path + "/cognitive/answer", payload, status=409)
+            assert await attempts() == before_attempts
+            await change_source(q["id"], original)
         result = await request("POST", path + "/cognitive/answer", payload)
         assert result["stage"] == next_stage
         assert result["verified"] is (next_stage == "complete")
@@ -269,6 +295,14 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
     async with factory() as db:
         mission = (await db.execute(select(RepairMission))).scalar_one()
         assert mission.status == "completed"
+        row = (await db.execute(select(LearningSession).where(
+            LearningSession.state == "cognitive_repair_protocol"))).scalar_one()
+        for entry in row.step_results["history"]:
+            assert entry["release_binding"]["source_sha256"] == digest(sources[entry["item"]])
+            if entry["role"] == "retest":
+                from uuid import UUID
+                attempt = await db.get(LearningAttempt, UUID(entry["attempt_id"]))
+                assert attempt.attempt_metadata["repair_release_binding"] == entry["release_binding"]
         for model in (LearningAttempt, LearningEvidence, BKTObservation):
             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3
         assert not await available_repair_steps(db, uid)

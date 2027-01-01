@@ -452,6 +452,7 @@ class PostgresLearningService:
             eligible = False
             context_check = None
             assessment_binding = None
+            repair_binding = None
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
                 released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment", allow_cognitive_check=source == "released_assessment" and activity_type == "assessment")
@@ -469,24 +470,29 @@ class PostgresLearningService:
                         if assessment_binding and await family_conflict(session, user_id, bound, released):
                             assessment_binding = None
                     eligible = assessment_binding is not None
-                if released and "cognitive_protocol" in released:
+                if source == "cognitive_repair_retest":
                     from app.models.learning import LearningSession
-                    from app.services.cognitive_protocol import protocol_item
+                    from app.services.cognitive_protocol import verified_retest
+                    from app.services.cognitive_repair_runtime import history_verified
+                    from app.services.released_assessment import family_conflict
                     protocol_row = (await session.execute(select(LearningSession).where(
                         LearningSession.id == assessment_session_id, LearningSession.user_id == user_id,
-                        LearningSession.state == "cognitive_repair_protocol"))).scalar_one_or_none()
-                    current = (protocol_row.simulation_states or {}).get("current", {}) if protocol_row else {}
-                    mapping = protocol_item(released)
-                    eligible = bool(eligible and mapping and mapping["role"] == "retest"
-                        and current.get("item") == question_id and current.get("version") == content_version
-                        and current.get("encounter") == str(encounter_id_obj) and current.get("mapping") == mapping
-                        and (str(submitted_answer) == str(released["correct_index"])) == (score >= 7))
+                        LearningSession.state == "cognitive_repair_protocol").with_for_update())).scalar_one_or_none()
+                    if (eligible and protocol_row is not None and activity_type == "assessment"
+                            and hints_used == 0 and attempt_number == 1):
+                        repair_binding = verified_retest(protocol_row, released, encounter_id=encounter_id_obj,
+                            option_id=submitted_answer, score=score, grading_version=grading_version)
+                        if repair_binding and (await family_conflict(session, user_id, protocol_row, released)
+                                or not await history_verified(session, (protocol_row.step_results or {}).get("history", []),
+                                                              skill.name, lock=True)):
+                            repair_binding = None
+                    eligible = repair_binding is not None
                 if released and "cognitive_check" in released:
                     from app.services.cognitive_check_runtime import verified_check
                     context_check = await verified_check(session,user_id,skill_uuid,released,
                         assessment_session_id,encounter_id_obj,submitted_answer,score) if eligible else None
                     eligible = bool(eligible and context_check is not None)
-            if source == "released_assessment" and (not eligible or existing_bkt is not None):
+            if source in {"released_assessment", "cognitive_repair_retest"} and (not eligible or existing_bkt is not None):
                 # Do not even persist a detached or changed official result as a grade.
                 raise HTTPException(409, "Independent assessment reservation or grade no longer valid")
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
@@ -544,7 +550,9 @@ class PostgresLearningService:
                         "retention_verified":bool(passed and context_check["kind"]=="retention")}
                         if independent and context_check is not None else {}),
                     "verification_version": activity_data.get("verification_version"),
-                    "source_bank": assessment_binding["source_bank"] if assessment_binding else activity_data.get("source_bank"),
+                    "source_bank": (assessment_binding or repair_binding or {}).get("source_bank", activity_data.get("source_bank")),
+                    **({"repair_release_binding": repair_binding}
+                       if independent and repair_binding is not None else {}),
                     **({"assessment_release_binding": assessment_binding,
                         "reviewed_family_bound": assessment_binding["family_mapping"] is not None}
                        if independent and assessment_binding is not None else {}),
@@ -780,10 +788,9 @@ class PostgresLearningService:
     async def close_cognitive_repair(self, user_id, mission_id, session_id):
         """Canonical repair closure. Re-read owned durable evidence in the same transaction."""
         from app.models.learning import LearningSession, Skill
-        from app.services.cognitive_protocol import next_stage, validate_history, PROTOCOL_VERSION
+        from app.services.cognitive_protocol import next_stage, PROTOCOL_VERSION
         from app.services.cognitive_tutoring import RetestProof, evaluate_repair
-        from app.services.question_store import get_grading_question
-        from app.services.cognitive_protocol import protocol_item
+        from app.services.cognitive_repair_runtime import history_verified
         await self.session.execute(select(User.id).where(User.id == user_id).with_for_update())
         pair=(await self.session.execute(select(RepairMission,Skill.name).join(Skill,Skill.id==RepairMission.skill_id).where(
             RepairMission.id==mission_id,RepairMission.user_id==user_id,
@@ -798,21 +805,12 @@ class PostgresLearningService:
         if row is None:
             raise HTTPException(409,"Owned protocol required")
         history=(row.step_results or {}).get("history",[])
-        if not validate_history(history):
-            raise HTTPException(409,"Repair history failed validation")
+        if not await history_verified(self.session, history, skill, lock=True):
+            raise HTTPException(409,"Repair history or release failed validation")
         stage,target=next_stage(history)
         if stage!="complete":
             raise HTTPException(409,"Repair proof incomplete")
         review_index=max(i for i,h in enumerate(history) if h["role"]=="intervention" and h["correct"] is True)
-        # Revalidate the content versions, role, family and discriminator for the complete route.
-        for h in history:
-            q=await get_grading_question(h["item"],session=self.session,version=h["version"],
-                lock=True,allow_reserved=True,allow_protocol=True)
-            m=protocol_item(q) if q else None
-            if not m or q["skill_id"]!=skill or (m["role"],m["family"],m["discriminator"])!=(h["role"],h["family"],h["discriminator"]):
-                raise HTTPException(409,"Repair proof release changed")
-            if (h["option"] == str(q["correct_index"])) != h["correct"] or m["signals"].get(h["option"]) != h.get("signal"):
-                raise HTTPException(409,"Repair proof response mismatch")
         proofs=[]
         for h in history[review_index+1:]:
             if h["role"]!="retest" or not h.get("attempt_id"):
@@ -824,7 +822,10 @@ class PostgresLearningService:
                 LearningAttempt.evidence_type=="independent",LearningAttempt.attempt_number==1
             ))).scalar_one_or_none()
             meta=attempt.attempt_metadata or {} if attempt else {}
-            if not attempt or meta.get("server_graded") is not True or meta.get("source")!="cognitive_repair_retest" or meta.get("content_version")!=h["version"]:
+            if (not attempt or meta.get("server_graded") is not True
+                    or meta.get("source")!="cognitive_repair_retest" or meta.get("content_version")!=h["version"]
+                    or meta.get("grading_version")!=PROTOCOL_VERSION
+                    or meta.get("repair_release_binding")!=h["release_binding"] or attempt.passed is not h["correct"]):
                 raise HTTPException(409,"Canonical retest evidence missing")
             proofs.append(RetestProof(str(user_id),str(mission_id),skill,h["discriminator"],
                 h["item"],h["family"],h["version"],str(attempt.id),datetime.fromisoformat(h["at"]),

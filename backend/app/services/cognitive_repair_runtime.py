@@ -4,9 +4,10 @@ from uuid import UUID
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.learning import LearningSession, RepairMission, Skill, QuestionEncounter
-from app.services.released_assessment import _lock_user, _seen
+from app.services.released_assessment import _lock_user, _seen, family_conflict, reservation_matches
 from app.services.question_store import cognitive_protocol_items, get_grading_question
-from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor
+from app.services.cognitive_protocol import (PROTOCOL_VERSION, protocol_item, protocol_binding, current_matches,
+    history_item_matches, validate_history, select_item, next_stage, diagnostic_state, reviewed_distractor)
 from app.services.cognitive_evidence import observed_families, record_exposure
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -48,11 +49,23 @@ def _dto(row,mission,skill,q=None):
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
     return result
 
+async def history_verified(session, history, skill, *, lock=False):
+    """Revalidate the exact accepted sources before an open mission progresses."""
+    if not validate_history(history):
+        return False
+    for entry in history:
+        q = await get_grading_question(entry["item"], session=session, version=entry["version"],
+                                       lock=lock, allow_reserved=True, allow_protocol=True)
+        if not history_item_matches(entry, q, skill):
+            return False
+    return True
+
+
 async def _question(session,row,skill):
     current=(row.simulation_states or {}).get("current")
     q=await get_grading_question(current["item"],session=session,version=current["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+    if not current_matches(row, q) or q["skill_id"]!=skill or await family_conflict(session, row.user_id, row, q):
         raise HTTPException(409,"The reviewed release changed; this repair remains open.")
     return q
 
@@ -72,7 +85,7 @@ async def _preferred_discriminator(session,uid,mission_id,skill):
             continue
         q=await get_grading_question(row.lesson_id.removeprefix("released-assessment:"),
             session=session,version=row.content_version,allow_reserved=True,allow_cognitive_check=True)
-        if q and q["skill_id"]==skill:
+        if q and q["skill_id"]==skill and reservation_matches(row, q):
             target=reviewed_distractor(q,submission.get("option_id"))
             if target:
                 return target
@@ -85,6 +98,8 @@ async def advance(session,uid,mission_id,*,compiler_hypotheses=()):
     history=_history(row)
     if compiler_hypotheses and history:
         return None
+    if not await history_verified(session, history, skill, lock=True):
+        raise HTTPException(409, "Repair history release changed; this mission remains open.")
     if row and (row.simulation_states or {}).get("current"):
         q=await _question(session,row,skill)
         if compiler_hypotheses and not set(protocol_item(q).get("compiler_hypotheses",())) & set(compiler_hypotheses):
@@ -100,16 +115,18 @@ async def advance(session,uid,mission_id,*,compiler_hypotheses=()):
     seen=await _seen(session,uid)
     families=observed_families(states)
     preferred=await _preferred_discriminator(session,uid,mission_id,skill) if not history else None
-    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families,preferred=preferred,compiler_hypotheses=compiler_hypotheses)
+    items = [item for item in await cognitive_protocol_items(session,skill) if protocol_binding(item)]
+    q=select_item(items,history,seen,families,preferred=preferred,compiler_hypotheses=compiler_hypotheses)
     if not q:
         if compiler_hypotheses:
             return None
         if stage=="diagnostic" and diagnostic_state(history)[1] and not diagnostic_state(history)[3]:
             return {**_dto(row,mission,skill),"stage":"uncertain","message":"The available probes did not establish a specific gap. Your mission stays open."}
         return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}
+    binding = protocol_binding(q)
     q=await get_grading_question(q["id"],session=session,version=q["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
-    if not q or q["skill_id"]!=skill or not protocol_item(q):
+    if not binding or protocol_binding(q) != binding or q["skill_id"]!=skill:
         raise HTTPException(409,"Repair release unavailable")
     if row is None:
         row=LearningSession(user_id=uid,lesson_id=PREFIX+str(mission.id),content_version=PROTOCOL_VERSION,
@@ -121,7 +138,7 @@ async def advance(session,uid,mission_id,*,compiler_hypotheses=()):
     session.add(encounter)
     await session.flush()
     row.simulation_states={**record_exposure(row.simulation_states,q),
-        "current":{"item":q["id"],"version":q["version"],"encounter":str(encounter.id),"mapping":protocol_item(q)}}
+        "current":{"item":q["id"],"version":q["version"],"encounter":str(encounter.id),"mapping":protocol_item(q),"release_binding":binding}}
     await session.flush()
     return _dto(row,mission,skill,q)
 
@@ -139,6 +156,8 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
     current=(row.simulation_states or {}).get("current")
     if mission.status not in {"open","in_progress"} or not current or current["encounter"]!=str(encounter_id) or current["version"]!=version:
         raise HTTPException(409,"Reload the current repair step")
+    if not await history_verified(session, history, skill, lock=True):
+        raise HTTPException(409, "Repair history release changed; this mission remains open.")
     q=await _question(session,row,skill)
     meta=current["mapping"]
     stage,target=next_stage(history)
@@ -165,6 +184,7 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
            "item":q["id"],"version":version,"encounter":str(encounter_id),"operation_id":str(operation_id),
            "option":option_id,"correct":verdict["correct"],"signal":meta["signals"].get(option_id),
            "attempt_id":attempt_id,"at":datetime.now(timezone.utc).isoformat(),"feedback":feedback,
+           "release_binding":current["release_binding"],
            "estimated_minutes":q["estimated_minutes"]}
     row.step_results={"history":history+[entry]}
     row.simulation_states={k:v for k,v in row.simulation_states.items() if k!="current"}
@@ -200,6 +220,8 @@ async def available_repair_steps(session,uid):
         if row and row.completed:
             continue
         history=_history(row)
+        if not await history_verified(session, history, skill):
+            continue
         stage,_=next_stage(history)
         if stage not in {"diagnostic","intervention","retest"} or len(history)>=32:
             continue
@@ -207,11 +229,11 @@ async def available_repair_steps(session,uid):
         if current:
             q=await get_grading_question(current["item"],session=session,version=current["version"],
                 allow_reserved=True,allow_protocol=True)
-            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+            if not current_matches(row, q) or q["skill_id"]!=skill or await family_conflict(session, uid, row, q):
                 continue
         else:
             if skill not in inventory:
-                inventory[skill]=await cognitive_protocol_items(session,skill)
+                inventory[skill]=[item for item in await cognitive_protocol_items(session,skill) if protocol_binding(item)]
             preferred=await _preferred_discriminator(session,uid,mission.id,skill) if not history else None
             q=select_item(inventory[skill],history,seen,families,preferred=preferred)
         if q and q["skill_id"]==skill:
