@@ -4,12 +4,12 @@ name: Java compiler research
   workflow_dispatch:
     inputs:
       sdk_sha256:
-        description: Independently verified SHA-256 of the generated Java 21 SDK (leave blank for preflight only)
+        description: Expected Java 21 SDK SHA-256 (leave blank to use the reproducible pinned digest)
         required: false
         type: string
   push:
     branches: [main]
-    paths: [.github/workflows/java-compiler-research.yml]
+    paths: [.github/workflows/java-compiler-research.yml, compiler-browser/alternatives/verify-java21-sdk.py, compiler-browser/alternatives/test_verify_java21_sdk.py]
 
 permissions:
   contents: read
@@ -44,9 +44,18 @@ jobs:
           # The SDK builder checks the exact Corretto release; do not weaken it.
           python3 compiler-browser/alternatives/build-java21-sdk.py "$JAVA_HOME" "$RUNNER_TEMP/java-research/sdk.bin"
           node compiler-browser/java/java-parity-native.mjs "$RUNNER_TEMP/java-research/oracle.json"
-          echo 'Preflight only. A matching independently verified SDK SHA-256 is required for candidate testing.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Independently verify every SDK class
+        shell: bash
+        env:
+          REQUESTED_SDK_SHA: ${{ inputs.sdk_sha256 }}
+        run: |
+          set -euo pipefail
+          expected="${REQUESTED_SDK_SHA:-166a94a31b37df93761635bba67c854e8851e27ac7553bc81419bef7c29ada56}"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          python3 compiler-browser/alternatives/test_verify_java21_sdk.py
+          python3 compiler-browser/alternatives/verify-java21-sdk.py "$JAVA_HOME/jmods/java.base.jmod" "$RUNNER_TEMP/java-research/sdk.bin" "$expected"
+          echo "BOUNTYFORGE_TEAVM_SDK_SHA256=$expected" >> "$GITHUB_ENV"
       - name: Check out pinned TeaVM
-        if: ${{ inputs.sdk_sha256 != '' }}
         uses: actions/checkout@v4
         with:
           repository: konsoletyper/teavm-javac
@@ -54,16 +63,13 @@ jobs:
           path: teavm-research
           persist-credentials: false
       - name: Install browser test dependencies
-        if: ${{ inputs.sdk_sha256 != '' }}
         run: |
           npm ci --prefix compiler-browser
           ln -s compiler-browser/node_modules node_modules
           npx --prefix compiler-browser playwright install --with-deps chromium
       - name: Build and test experimental compiler
-        if: ${{ inputs.sdk_sha256 != '' }}
         shell: bash
         env:
-          BOUNTYFORGE_TEAVM_SDK_SHA256: ${{ inputs.sdk_sha256 }}
           BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB: '2048'
           BOUNTYFORGE_TEAVM_JS_PROFILE: weak-reference-dependency
         run: |
