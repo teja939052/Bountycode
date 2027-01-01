@@ -6,9 +6,13 @@ import {sqlExperiments} from "./sqlExperiments";
 import {representationExperiments} from "./representationExperiments";
 import {oopExperiments} from "./oopExperiments";
 import {dbmsExperiments} from "./dbmsExperiments";
+import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
+import {translationUnitExperiments} from "./translationUnitExperiment";
+import {successivePercentageExperiments} from "./successivePercentageExperiment";
+import {fixedWindowExperiments} from "./fixedWindowCapability";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments];
+  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){

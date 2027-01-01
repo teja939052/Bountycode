@@ -28,6 +28,15 @@ test("LAG and ROWS/RANGE match SQLite with ties, signed values and partitions",(
   }finally{db.close()}
 });
 
+test("SQL window frames preserve ordered, nullable result columns for the shared renderer",()=>{
+  const lag=runLab("sqlLag",{rows:"A:1:20,A:2:35",inspect:2}).frames.at(-1);
+  assert.deepEqual(lag.headers,["Row","Partition","Ordering key","Value","Previous value","LAG change"]);
+  assert.deepEqual(lag.rows,[[1,"A",1,20,null,null],[2,"A",2,35,20,15]]);
+  assert.deepEqual(lag.rowIds,["row-1","row-2"]);
+  const range=runLab("sqlWindowFrame",{rows:"A:10:2,A:10:3,A:20:4",inspect:1,mode:"RANGE"}).frames.at(-1);
+  assert.equal(range.rows[0].at(-1),5);
+});
+
 test("ROW_NUMBER and DENSE_RANK selected counts match SQLite",()=>{
   const db=new DatabaseSync(":memory:");
   try{

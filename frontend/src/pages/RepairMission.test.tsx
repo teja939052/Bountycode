@@ -36,6 +36,12 @@ it('keeps the recorded repair accessible when the lesson catalog is unavailable'
  expect(screen.getByText('Guided repair available')).toBeInTheDocument();
  expect(screen.queryByText('No lesson is currently available for this skill.')).not.toBeInTheDocument();
 });
+it('explains when the backend has not enabled a repair-specific verified retest',async()=>{
+ request.mockImplementation(async(url:string)=>url==='/api/v1/repair/missions'?{missions:[{mission_id:'m1',skill_id:'java.loops',title:'Loop repair',description:null,status:'open',estimated_minutes:10}],verified_retest_enabled:false}:{lessons:[]});
+ render(<MemoryRouter initialEntries={['/repair/java.loops']}><Routes><Route path="/repair/:skillId" element={<RepairMission/>}/></Routes></MemoryRouter>);
+ expect(await screen.findByRole('note')).toHaveTextContent('A repair-specific verified retest is not enabled.');
+ expect(screen.getByRole('button',{name:'Start independent follow-up'})).toBeEnabled();
+});
 it('does not report an empty lesson catalog while it is still loading',async()=>{
  request.mockImplementation((url:string)=>url==='/api/v1/repair/missions'?Promise.resolve({missions:[],verified_retest_enabled:false}):new Promise(()=>{}));
  render(<MemoryRouter initialEntries={['/repair/java.loops']}><Routes><Route path="/repair/:skillId" element={<RepairMission/>}/></Routes></MemoryRouter>);

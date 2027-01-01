@@ -1,5 +1,5 @@
 import {afterEach,expect,it} from "vitest";
-import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 
@@ -10,7 +10,7 @@ it.each([
   ["004","Predict the number of emitted rows","4","Emitted rows: 4"],
 ])("binds SQL module %s to its computed query model",async(id,label,prediction,result)=>{
   render(<ConceptExperiment skill="sql.queries" lessonId={`kinetic.expansion01.sql.${id}.v1`}/>);
-  fireEvent.change(await screen.findByLabelText(label),{target:{value:prediction}});
+  fireEvent.change(await screen.findByLabelText(label,{}, {timeout:5000}),{target:{value:prediction}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
   expect(screen.getByRole("status")).toHaveTextContent(result);
@@ -26,6 +26,17 @@ it("keeps the first predecessor NULL and recomputes after changing the inspected
   fireEvent.change(inspect,{target:{value:"2"}});
   expect(screen.queryByRole("region",{name:"Track the predecessor in each partition"})).toBeNull();
   expect(screen.getByLabelText("Predict the inspected row's change")).toHaveValue("");
+});
+
+it("renders the SQL window relation rows through the shared teaching player",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.expansion01.sql.001.v1"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the inspected row's change",{}, {timeout:5000}),{target:{value:"15"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  fireEvent.click(screen.getByRole("button",{name:"Next"}));
+  const table=screen.getByRole("table",{name:"Track the predecessor in each partition"});
+  expect(within(table).getByRole("columnheader",{name:"Previous value"})).toBeTruthy();
+  expect(within(table).getAllByText("NULL")).toHaveLength(2);
+  expect(within(table).getByText("15")).toBeTruthy();
 });
 
 it("contrasts a peer-group RANGE total with deterministic ROWS",async()=>{

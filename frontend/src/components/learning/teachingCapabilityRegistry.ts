@@ -4,6 +4,10 @@ import {sqlExperiments} from "./sqlExperiments";
 import {representationExperiments} from "./representationExperiments";
 import {oopExperiments} from "./oopExperiments";
 import {dbmsExperiments} from "./dbmsExperiments";
+import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
+import {translationUnitExperiments} from "./translationUnitExperiment";
+import {successivePercentageExperiments} from "./successivePercentageExperiment";
+import {fixedWindowExperiments} from "./fixedWindowCapability";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -17,7 +21,8 @@ export type TeachingCapabilityBinding={
 };
 const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
-  ...oopExperiments,...dbmsExperiments,
+  ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
+  ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -25,6 +30,10 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(representationExperiments).map(id=>[id,"programming"])),
   ...Object.fromEntries(Object.keys(oopExperiments).map(id=>[id,"oop"])),
   ...Object.fromEntries(Object.keys(dbmsExperiments).map(id=>[id,"dbms"])),
+  ...Object.fromEntries(Object.keys(weightedGrowthExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(translationUnitExperiments).map(id=>[id,"c"])),
+  ...Object.fromEntries(Object.keys(successivePercentageExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(fixedWindowExperiments).map(id=>[id,"dsa"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

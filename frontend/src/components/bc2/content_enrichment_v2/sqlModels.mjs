@@ -17,11 +17,13 @@ function records(text,named=false){
   });
 }
 function frame(title,detail,rows){
+  const columns=Object.keys(rows[0]??{}).filter(key=>key!=="id");
+  const names={group:"Partition",key:"Ordering key",value:"Value",previous:"Previous value",change:"LAG change",total:"Window total",ordinal:"Rank",selected:"Selected",n:"n"};
   return {title,detail,cells:rows.map(row=>({
     label:`Row ${row.id}`,
     value:Object.entries(row).filter(([key])=>key!=="id").map(([key,value])=>`${key}=${value??"NULL"}`).join(" · "),
     active:false,
-  }))};
+  })),headers:["Row",...columns.map(key=>names[key]??key)],rows:rows.map(row=>[row.id,...columns.map(key=>row[key]??null)]),rowIds:rows.map(row=>`row-${row.id}`),stage:title};
 }
 function inspected(value,count){return whole(value,1,count)-1}
 
