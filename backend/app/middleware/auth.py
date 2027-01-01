@@ -399,7 +399,9 @@ async def get_current_user(
                 pass
         if use_supabase:
             authenticated_user = await current_app_user(session, supplied)
-            return _finalize_user(authenticated_user)
+            user_dict = _finalize_user(authenticated_user)
+            request.state.audit_actor_id = user_dict.get("id")
+            return user_dict
 
     try:
         token = _extract_token(request, credentials)
@@ -425,6 +427,7 @@ async def get_current_user(
                 (owner_id is not None and str(owner_id) == str(cached_user.get("id")))
                 or str(cached_user.get("email") or "").strip().lower() in _admin_emails()
             )
+            request.state.audit_actor_id = cached_user.get("id")
             return {**cached_user, "is_admin": allowed,
                     "role": "admin" if allowed else None}
 
@@ -433,6 +436,7 @@ async def get_current_user(
 
         # Cache the sanitized user dict
         await cache.set("auth", cache_key, user_dict, ttl=USER_CACHE_TTL)
+        request.state.audit_actor_id = user_dict.get("id")
         return user_dict
 
     except HTTPException:

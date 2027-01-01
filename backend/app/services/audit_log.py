@@ -1,13 +1,11 @@
 """Audit logging service for admin actions. PostgreSQL-backed."""
 
 import logging
-from datetime import datetime, timezone
-from typing import Any, Dict, Optional, List
+from typing import Any, Dict, Optional
 
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import get_session, RepositoryBase
+from app.database import get_session_factory, RepositoryBase
 from app.models.operations import AuditLog
 
 logger = logging.getLogger(__name__)
@@ -26,8 +24,7 @@ class AuditLogRepository(RepositoryBase):
             resource=resource,
             resource_id=resource_id,
             details=details or {},
-            ip_address=ip_address or "unknown",
-            timestamp=datetime.now(timezone.utc),
+            ip_address=ip_address,
         )
         self.session.add(doc)
         await self.flush()
@@ -37,7 +34,7 @@ class AuditLogRepository(RepositoryBase):
         result = await self.session.execute(
             select(AuditLog)
             .where(AuditLog.user_id == user_id)
-            .order_by(AuditLog.timestamp.desc())
+            .order_by(AuditLog.created_at.desc())
             .limit(limit)
             .offset(offset)
         )
@@ -47,7 +44,7 @@ class AuditLogRepository(RepositoryBase):
         result = await self.session.execute(
             select(AuditLog)
             .where(AuditLog.action == action)
-            .order_by(AuditLog.timestamp.desc())
+            .order_by(AuditLog.created_at.desc())
             .limit(limit)
             .offset(offset)
         )
@@ -56,7 +53,7 @@ class AuditLogRepository(RepositoryBase):
     async def get_recent(self, limit: int = 50) -> list:
         result = await self.session.execute(
             select(AuditLog)
-            .order_by(AuditLog.timestamp.desc())
+            .order_by(AuditLog.created_at.desc())
             .limit(limit)
         )
         return result.scalars().all()
@@ -73,7 +70,7 @@ async def log_audit(
 ) -> None:
     """Log an admin action to the audit logs."""
     try:
-        async with get_session() as session:
+        async with get_session_factory().begin() as session:
             repo = AuditLogRepository(session)
             await repo.create(user_id, action, resource, resource_id, details, ip_address)
     except Exception as e:
@@ -87,8 +84,7 @@ async def get_audit_logs(
     offset: int = 0,
 ) -> list:
     """Retrieve audit logs with optional filtering."""
-    async with get_session() as session:
-        repo = AuditLogRepository(session)
+    async with get_session_factory()() as session:
         query = select(AuditLog)
 
         if user_id:
@@ -97,7 +93,7 @@ async def get_audit_logs(
             query = query.where(AuditLog.action == action)
 
         result = await session.execute(
-            query.order_by(AuditLog.timestamp.desc())
+            query.order_by(AuditLog.created_at.desc())
             .limit(limit)
             .offset(offset)
         )

@@ -9,10 +9,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
-from app.middleware.auth import get_current_user
-from app.services import question_store as _qs
+from app.middleware.auth import get_current_user, require_admin
 from app.services.audit_log import log_audit
-from app.services.response_cache import invalidate_questions_cache
 
 router = APIRouter(prefix="/api/v1/admin/content", tags=["admin-content"])
 
@@ -20,7 +18,6 @@ router = APIRouter(prefix="/api/v1/admin/content", tags=["admin-content"])
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 TRANCHE_LOG = BACKEND_ROOT / "app" / "data" / "tranche_log.json"
 TRANCHE_STAGE_DIR = BACKEND_ROOT / "app" / "data" / "tranche_staging"
-TRANCHE_PROMOTED = BACKEND_ROOT / "app" / "data" / "tranche_promoted.json"
 TRANCHE_SOURCES = [
     BACKEND_ROOT / "app" / "data" / "parametric_practice_bank.json",
     BACKEND_ROOT / "app" / "data" / "auto_checked_from_bank.json",
@@ -57,7 +54,7 @@ def _iso(value):
 # ── Content module routes ────────────────────────────────────────────────
 
 @router.post("")
-async def create_content(body: dict, admin=Depends(lambda: None)):
+async def create_content(body: dict, admin=Depends(require_admin)):
     if not body.get("title"):
         raise HTTPException(status_code=400, detail="Missing required field: title")
     if not body.get("body"):
@@ -85,7 +82,7 @@ async def list_content(
     search: Optional[str] = Query(None),
     page: int = Query(1, ge=1),
     limit: int = Query(50, ge=1, le=100),
-    admin=Depends(lambda: None),
+    admin=Depends(require_admin),
 ):
     async with get_session() as session:
         repo = ContentModuleRepository(session)
@@ -100,7 +97,7 @@ async def list_content(
 
 
 @router.get("/tranches")
-async def list_tranches(admin=Depends(lambda: None)):
+async def list_tranches(admin=Depends(require_admin)):
     log = _load_tranche_log()
     out = []
     for t in log.get("tranches", []):
@@ -131,7 +128,7 @@ async def list_tranches(admin=Depends(lambda: None)):
 
 
 @router.get("/tranches/{tranche_id}")
-async def get_tranche(tranche_id: str, admin=Depends(lambda: None)):
+async def get_tranche(tranche_id: str, admin=Depends(require_admin)):
     stage = await _load_stage(tranche_id)
     index = _source_index()
     sample_ids = stage.get("staged", [])[:20]
@@ -163,98 +160,17 @@ async def get_tranche(tranche_id: str, admin=Depends(lambda: None)):
 
 
 @router.post("/tranches/{tranche_id}/approve")
-async def approve_tranche(tranche_id: str, body: dict, admin=Depends(lambda: None)):
-    signoff_name = str(body.get("signoff_name", "")).strip()
-    if not body.get("confirm") is True or not signoff_name:
-        raise HTTPException(status_code=400, detail="confirm:true and signoff_name are required")
-    stage = await _load_stage(tranche_id)
-    if stage.get("status") == "merged":
-        return {"tranche": tranche_id, "status": "merged", "merged": 0,
-                "merged_at": stage.get("merged_at"), "note": "already merged (idempotent)"}
-    if stage.get("status") == "rejected":
-        raise HTTPException(status_code=409, detail="Tranche was rejected; un-reject before approving")
-
-    import sys as _sys2
-    if str(BACKEND_ROOT) not in _sys2.path:
-        _sys2.path.insert(0, str(BACKEND_ROOT))
-    from scripts.auto_promote import run_gates, _norm_title as _nt
-    from app.services import question_store as _qs
-    _qs.load_all()
-    _served = _qs.find().only_verified().to_list()
-    _sids = {str(q.get("id")) for q in _served}
-    _stitles = {_nt(q.get("question")) for q in _served}
-
-    index = _source_index()
-    now = datetime.now(timezone.utc)
-    reviewer = f"{signoff_name} <admin>:"
-    promoted, failures = [], []
-    for qid in stage.get("staged", []):
-        item = index.get(str(qid))
-        if not item:
-            failures.append({"id": qid, "reason": "missing_from_source"})
-            continue
-        res = run_gates(dict(item), _sids, _stitles)
-        if not res["all_pass"]:
-            failures.append({"id": qid, "reason": {k: v["detail"] for k, v in res["gates"].items() if not v["pass"]}})
-            continue
-        item = dict(item)
-        item["verification_hash"] = res["verification_hash"]
-        doc = dict(item)
-        doc["trust_status"] = "reviewed"
-        doc["review_method"] = "oracle_recompute_plus_sampling_v1"
-        doc["reviewed_by"] = reviewer
-        doc["reviewed_at"] = now.isoformat()
-        doc["review_version"] = "2.0"
-        if not doc.get("source_bank"):
-            doc["source_bank"] = "tranche_promoted.json"
-        promoted.append(doc)
-
-    if failures:
-        raise HTTPException(status_code=422, detail={
-            "message": f"{len(failures)} staged items failed re-verification; nothing merged (rollback-safe)",
-            "failures": failures[:50],
-        })
-
-    existing = []
-    if TRANCHE_PROMOTED.exists():
-        try:
-            existing = json.loads(TRANCHE_PROMOTED.read_text(encoding="utf-8"))
-        except Exception:
-            existing = []
-    have = {str(q.get("id")) for q in existing if isinstance(q, dict)}
-    added = 0
-    for doc in promoted:
-        if str(doc["id"]) not in have:
-            existing.append(doc)
-            have.add(str(doc["id"]))
-            added += 1
-    TRANCHE_PROMOTED.write_text(json.dumps(existing, indent=1), encoding="utf-8")
-
-    stage["status"] = "merged"
-    stage["reviewed_by"] = reviewer
-    stage["merged_at"] = now.isoformat()
-    stage["merged_count"] = added
-    await _save_stage(tranche_id, stage)
-    try:
-        from app.services.audit_log import log_audit
-        await log_audit(user_id="admin", action="tranche.approve",
-                        resource=f"tranche:{tranche_id}",
-                        details={"reviewed_by": reviewer, "merged": added,
-                                 "total_promoted": len(existing)})
-    except Exception:
-        pass
-    try:
-        from app.services.response_cache import invalidate_questions_cache
-        await invalidate_questions_cache()
-    except Exception:
-        pass
-    return {"tranche": tranche_id, "status": "merged", "merged": added,
-            "total_promoted": len(existing), "reviewed_by": reviewer,
-            "note": "Served after backend restart (in-memory bank reloads from file)."}
+async def approve_tranche(tranche_id: str, body: dict, admin=Depends(require_admin)):
+    # A typed signoff name and mechanical gates cannot authorize canonical
+    # release. Preserve the staged source and use the hash-bound review path.
+    raise HTTPException(
+        status_code=409,
+        detail="Legacy tranche promotion is disabled; use canonical source-hash-bound human review and release governance.",
+    )
 
 
 @router.post("/tranches/{tranche_id}/auto-promote")
-async def auto_promote_tranche(tranche_id: str, admin=Depends(lambda: None)):
+async def auto_promote_tranche(tranche_id: str, admin=Depends(require_admin)):
     import sys as _sys
     if str(BACKEND_ROOT) not in _sys.path:
         _sys.path.insert(0, str(BACKEND_ROOT))
@@ -272,7 +188,7 @@ async def auto_promote_tranche(tranche_id: str, admin=Depends(lambda: None)):
     await _save_stage(tranche_id, stage)
     try:
         from app.services.audit_log import log_audit
-        await log_audit(user_id="admin", action="tranche.auto_promote",
+        await log_audit(user_id=admin["id"], action="tranche.auto_promote",
                         resource=f"tranche:{tranche_id}",
                         details={"gates_passed": len(res["passed"]),
                                  "gates_failed": len(res["failed"])})
@@ -291,7 +207,7 @@ async def auto_promote_tranche(tranche_id: str, admin=Depends(lambda: None)):
 
 
 @router.post("/tranches/{tranche_id}/audit-result")
-async def submit_tranche_audit(tranche_id: str, body: dict, admin=Depends(lambda: None)):
+async def submit_tranche_audit(tranche_id: str, body: dict, admin=Depends(require_admin)):
     try:
         failures = int(body.get("failures", 0))
     except (TypeError, ValueError):
@@ -302,7 +218,7 @@ async def submit_tranche_audit(tranche_id: str, body: dict, admin=Depends(lambda
         raise HTTPException(status_code=409, detail="Already merged; use served_quarantine for post-merge issues")
     today = datetime.now(timezone.utc).date().isoformat()
     for prior in stage.get("audits", []):
-        if (prior.get("by") == "admin" and prior.get("failures") == failures
+        if (prior.get("by") == admin["id"] and prior.get("failures") == failures
                 and str(prior.get("at", ""))[:10] == today):
             return {"tranche": tranche_id, "status": stage.get("status"),
                     "audit_accepted": True, "duplicate_retry": True,
@@ -310,47 +226,47 @@ async def submit_tranche_audit(tranche_id: str, body: dict, admin=Depends(lambda
     if failures >= 2:
         stage["status"] = "rejected"
         stage["reject_reason"] = f"spot-audit failed ({failures}): {notes}"[:500]
-        stage["rejected_by"] = "admin"
+        stage["rejected_by"] = admin["id"]
         stage["rejected_at"] = datetime.now(timezone.utc).isoformat()
         await _save_stage(tranche_id, stage)
         try:
             from app.services.audit_log import log_audit
-            await log_audit(user_id="admin", action="tranche.audit_rollback",
+            await log_audit(user_id=admin["id"], action="tranche.audit_rollback",
                             resource=f"tranche:{tranche_id}",
                             details={"failures": failures, "notes": notes[:200]})
         except Exception:
             pass
         return {"tranche": tranche_id, "status": "rolled_back", "failures": failures}
     audits = stage.get("audits", [])
-    audits.append({"by": "admin", "failures": failures,
+    audits.append({"by": admin["id"], "failures": failures,
                    "notes": notes, "at": datetime.now(timezone.utc).isoformat()})
     stage["audits"] = audits
     await _save_stage(tranche_id, stage)
     try:
         from app.services.audit_log import log_audit
-        await log_audit(user_id="admin", action="tranche.audit_accept",
+        await log_audit(user_id=admin["id"], action="tranche.audit_accept",
                         resource=f"tranche:{tranche_id}",
                         details={"failures": failures, "notes": notes[:200]})
     except Exception:
         pass
     return {"tranche": tranche_id, "status": stage.get("status"), "audit_accepted": True,
-            "note": "Audit recorded. Merge still requires approve (human sign-off)."}
+            "note": "Audit recorded. Stage remains quarantined; canonical hash-bound review is required for release."}
 
 
 @router.post("/tranches/{tranche_id}/reject")
-async def reject_tranche(tranche_id: str, body: dict, admin=Depends(lambda: None)):
+async def reject_tranche(tranche_id: str, body: dict, admin=Depends(require_admin)):
     reason = str(body.get("reason", "")).strip()
     if not reason:
         raise HTTPException(status_code=400, detail="reason is required")
     stage = await _load_stage(tranche_id)
     stage["status"] = "rejected"
     stage["reject_reason"] = reason
-    stage["rejected_by"] = "admin"
+    stage["rejected_by"] = admin["id"]
     stage["rejected_at"] = datetime.now(timezone.utc).isoformat()
     await _save_stage(tranche_id, stage)
     try:
         from app.services.audit_log import log_audit
-        await log_audit(user_id="admin", action="tranche.reject",
+        await log_audit(user_id=admin["id"], action="tranche.reject",
                         resource=f"tranche:{tranche_id}", details={"reason": reason[:200]})
     except Exception:
         pass
@@ -358,7 +274,7 @@ async def reject_tranche(tranche_id: str, body: dict, admin=Depends(lambda: None
 
 
 @router.get("/{content_id}")
-async def get_content(content_id: str, admin=Depends(lambda: None)):
+async def get_content(content_id: str, admin=Depends(require_admin)):
     content = await _get_content_repo(session).get_by_id(content_id)
     if not content:
         raise HTTPException(status_code=404, detail="Content module not found")
@@ -366,7 +282,7 @@ async def get_content(content_id: str, admin=Depends(lambda: None)):
 
 
 @router.put("/{content_id}")
-async def update_content(content_id: str, body: dict, admin=Depends(lambda: None)):
+async def update_content(content_id: str, body: dict, admin=Depends(require_admin)):
     content = await _get_content_repo(session).get_by_id(content_id)
     if not content:
         raise HTTPException(status_code=404, detail="Content module not found")
@@ -386,7 +302,7 @@ async def update_content(content_id: str, body: dict, admin=Depends(lambda: None
 
 
 @router.delete("/{content_id}")
-async def delete_content(content_id: str, admin=Depends(lambda: None)):
+async def delete_content(content_id: str, admin=Depends(require_admin)):
     async with get_session() as session:
         await _get_content_repo(session).delete(session, content_id)
     return {"success": True}
@@ -395,7 +311,7 @@ async def delete_content(content_id: str, admin=Depends(lambda: None)):
 # ── Assignment routes ────────────────────────────────────────────────────
 
 @router.post("/assignments")
-async def create_assignment(body: dict, admin=Depends(lambda: None)):
+async def create_assignment(body: dict, admin=Depends(require_admin)):
     if not body.get("title"):
         raise HTTPException(status_code=400, detail="Missing required field: title")
 
@@ -475,7 +391,7 @@ async def my_assignments(user=Depends(get_current_user)):
 
 
 @router.get("/assignments/admin")
-async def admin_assignments(admin=Depends(lambda: None)):
+async def admin_assignments(admin=Depends(require_admin)):
     async with get_session() as session:
         repo = AssignmentRepository(session)
         assignments = await repo.list_all()
@@ -533,7 +449,7 @@ async def submit_assignment(assignment_id: str, body: dict, user=Depends(get_cur
 
 
 @router.post("/assignments/{assignment_id}/review")
-async def review_submission(assignment_id: str, body: dict, admin=Depends(lambda: None)):
+async def review_submission(assignment_id: str, body: dict, admin=Depends(require_admin)):
     user_id = body.get("user_id")
     if not user_id:
         raise HTTPException(status_code=400, detail="user_id is required")
@@ -552,7 +468,7 @@ async def review_submission(assignment_id: str, body: dict, admin=Depends(lambda
 @router.get("/assignments/submissions")
 async def all_submissions(
     assignment_id: Optional[str] = Query(None),
-    admin=Depends(lambda: None),
+    admin=Depends(require_admin),
 ):
     async with get_session() as session:
         repo = AssignmentSubmissionRepository(session)

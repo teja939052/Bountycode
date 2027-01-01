@@ -488,22 +488,18 @@ class AuditLogMiddleware(BaseHTTPMiddleware):
         if not is_admin:
             return await call_next(request)
 
-        user = getattr(request.state, "user", None)
-        if user is None:
-            try:
-                from app.middleware.auth import get_current_user
-                user = await get_current_user(request)
-            except Exception:
-                user = None
-
         response = await call_next(request)
 
-        if user:
+        # Only the canonical authentication dependency sets this identity;
+        # never call a FastAPI dependency without its injected session.
+        actor = getattr(request.state, "audit_actor_id", None)
+        if actor:
             await log_audit(
-                user_id=user.get("id", ""),
+                user_id=actor,
                 action=request.method,
                 resource=path,
-                ip_address=request.client.host if request.client else "unknown",
+                details={"status_code": response.status_code},
+                ip_address=request.client.host if request.client else None,
             )
 
         return response

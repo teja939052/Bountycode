@@ -17,9 +17,10 @@ from app.services.skill_taxonomy import all_canonical_ids
 
 CORE = ("users", "skills", "learning_attempts", "learning_evidence",
         "question_encounters", "bkt_observations", "learning_sessions",
-        "diagnostic_sessions", "retest_attempts", "learner_skill_state")
+        "diagnostic_sessions", "retest_attempts", "learner_skill_state",
+        "audit_logs", "resume_metadata")
 PRIVATE = ("question_encounters", "bkt_observations", "learning_sessions",
-           "diagnostic_sessions", "retest_attempts")
+           "diagnostic_sessions", "retest_attempts", "audit_logs", "resume_metadata")
 
 
 def local_dsn(url: str) -> str:
@@ -63,6 +64,15 @@ async def verify(url: str) -> dict:
             uid, subject, session_id = uuid4(), uuid4(), uuid4()
             await db.execute("""INSERT INTO public.users(id,email,password_hash,name,supabase_auth_user_id)
                 VALUES($1,$2,'fixture','Migration test',$3)""", uid, f"{uid}@example.invalid", subject)
+            # New records use canonical ORM columns; legacy unknowns remain null.
+            audit = await db.fetchrow("""INSERT INTO public.audit_logs(user_id,action,resource,details)
+                VALUES($1,'migration-fixture','test','{"synthetic":true}'::jsonb)
+                RETURNING resource,created_at,details->>'synthetic' AS synthetic""", uid)
+            assert audit["resource"] == "test" and audit["created_at"] and audit["synthetic"] == "true"
+            resume = await db.fetchrow("""INSERT INTO public.resume_metadata(user_id,storage_path,file_name)
+                VALUES($1,'fixture','fixture') RETURNING original_text,source,analysis::text,optimization_details::text""", uid)
+            assert all(resume[key] is None for key in ("original_text", "source"))
+            assert resume["analysis"] == resume["optimization_details"] == "{}"
             skill_id = await db.fetchval("SELECT id FROM public.skills WHERE name='coding.variables'")
             encounter = await db.fetchval("""INSERT INTO public.question_encounters(user_id,assessment_session_id,question_id)
                 VALUES($1,$2,'migration-fixture') RETURNING id""", uid, session_id)
