@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 export const SCENE_SPEEDS=[0.5,1,1.5,2] as const;
 export const DEFAULT_SCENE_SPEED=1.5;
 
-/** One discrete clock for authored replays. No progression or evidence writes.
+/** One discrete clock for immutable teaching or observed-event replays. No progression or evidence writes.
  * Callers reset on semantic sequence changes, never reuse a cursor for new content.
  */
 export function useScenePlayback(length:number,speed:number,enabled=true){

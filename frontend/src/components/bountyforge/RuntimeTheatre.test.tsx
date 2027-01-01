@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import RuntimeTheatre from "./RuntimeTheatre";
 import type { CompilerRuntimeTrace } from "../../services/compilerVisualization";
 
@@ -17,6 +17,7 @@ const trace: CompilerRuntimeTrace = {
 };
 
 describe("BountyForge Runtime Theatre", () => {
+  afterEach(() => {cleanup(); vi.useRealTimers();});
   it("renders semantic memory, variable and output scenes from runtime events", () => {
     render(<RuntimeTheatre trace={trace} />);
 
@@ -39,5 +40,66 @@ describe("BountyForge Runtime Theatre", () => {
     expect(screen.getByRole("region", { name: "Observed runtime failure chain" })).toBeInTheDocument();
     expect(screen.getAllByText("Division or remainder by zero is not defined for this program.")).toHaveLength(2);
     expect(screen.getByText(/Source line 4/)).toBeInTheDocument();
+  });
+
+  it("uses adjustable notebook speed and resets semantic state when replaying", () => {
+    vi.useFakeTimers();
+    render(<RuntimeTheatre trace={trace} />);
+    expect(screen.getByRole("combobox", {name:"Playback speed"})).toHaveValue("1.5");
+    fireEvent.click(screen.getByRole("button", {name:"Play runtime evidence"}));
+    act(() => vi.advanceTimersByTime(800));
+    expect(screen.getByText("Step 2 / 3")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", {name:"Playback speed"}), {target:{value:"2"}});
+    act(() => vi.advanceTimersByTime(599));
+    expect(screen.getByText("Step 2 / 3")).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByRole("button", {name:"Replay runtime evidence"})).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", {name:"Replay runtime evidence"}));
+    expect(screen.getByText("Step 1 / 3")).toBeInTheDocument();
+    expect(screen.getByText("No variable writes have occurred in this scene.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"Pause runtime evidence"}));
+    act(() => vi.advanceTimersByTime(5000));
+    expect(screen.getByText("Step 1 / 3")).toBeInTheDocument();
+  });
+
+  it("steps with the keyboard without capturing child input navigation", () => {
+    render(<RuntimeTheatre trace={trace} />);
+    const region = screen.getByRole("region", {name:"BountyForge runtime theatre"});
+    fireEvent.keyDown(region, {key:"End"});
+    expect(screen.getByText("7", {selector:"pre"})).toBeInTheDocument();
+    fireEvent.keyDown(region, {key:"ArrowLeft"});
+    expect(screen.getByText("Waiting for output…")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("combobox", {name:"Playback speed"}), {key:"Home"});
+    expect(screen.getByText("Step 2 / 3")).toBeInTheDocument();
+    fireEvent.keyDown(region, {key:"Home"});
+    expect(screen.queryByText("total", {selector:"span"})).not.toBeInTheDocument();
+    expect(screen.getByRole("button", {name:"Previous runtime event"})).toBeDisabled();
+  });
+
+  it("cancels old playback on replacement but preserves a semantically identical rerender", () => {
+    vi.useFakeTimers();
+    const view = render(<RuntimeTheatre trace={trace} />);
+    fireEvent.click(screen.getByRole("button", {name:"Next runtime event"}));
+    view.rerender(<RuntimeTheatre trace={structuredClone(trace)} />);
+    expect(screen.getByText("Step 2 / 3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"Play runtime evidence"}));
+    view.rerender(<RuntimeTheatre trace={{...trace,events:trace.events.map(event=>({...event,id:event.id+"-new",label:"New run"}))}} />);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(screen.getByText("Step 1 / 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", {name:"Play runtime evidence"})).toBeInTheDocument();
+  });
+
+  it("reports calls as history without inventing returns or live stack frames", () => {
+    render(<RuntimeTheatre trace={{...trace,events:[
+      {id:"call-1",kind:"call",label:"Observed f",evidence:"runtime-trace"},
+      {id:"call-2",kind:"call",label:"Observed g",evidence:"runtime-trace"},
+    ]}} />);
+    fireEvent.click(screen.getByRole("button", {name:"Next runtime event"}));
+    expect(screen.getByText("Observed call history")).toBeInTheDocument();
+    expect(screen.getByText("1. f")).toBeInTheDocument();
+    expect(screen.getByText("2. g")).toBeInTheDocument();
+    expect(screen.queryByText(/call stack|call frames/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"Reset runtime replay"}));
+    expect(screen.queryByText("2. g")).not.toBeInTheDocument();
   });
 });
