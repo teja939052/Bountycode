@@ -1,0 +1,133 @@
+import csv
+import json
+from pathlib import Path
+
+import pytest
+
+from app.scripts import audit_sprint_coverage as audit
+
+
+def design_fixture(tmp_path, rows=None):
+    source = b"# Chapter\nA model: read input.\nAnother model: sum inputs.\n"
+    source_path = tmp_path / audit.PRD
+    source_path.parent.mkdir(parents=True)
+    source_path.write_bytes(source)
+    ledger = tmp_path / audit.LEDGER_DIR
+    ledger.mkdir(parents=True)
+    default = {"design_ref": "H3.1-L2", "priority": "C", "model": "read input",
+               "recipe": "CODE", "subgroup": "", "teaching_brief": "Read a token.",
+               "verification_or_trap": "Whitespace", "mapping_status": "UNMAPPED_DESIGN"}
+    rows = rows or [default]
+    with (ledger / "programming.tsv").open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, delimiter="\t", fieldnames=audit.FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+    return audit.git_blob(source), {"programming": len(rows)}, default
+
+
+def test_valid_design_locator_does_not_assert_runtime_mapping(tmp_path):
+    pin, counts, _ = design_fixture(tmp_path)
+    report = audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned=counts)
+    assert report["validated_design_locators"] == report["blocked_for_verified_mapping"] == 1
+    assert report["verified_runtime_mappings"] == 0
+    assert report["outcome_released"] is None
+    assert len(report["rows"][0]["ledger_row_sha256"]) == 64
+
+
+def test_changed_pinned_source_fails_closed(tmp_path):
+    pin, counts, _ = design_fixture(tmp_path)
+    (tmp_path / audit.PRD).write_text("changed")
+    with pytest.raises(ValueError, match="PRD source changed"):
+        audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned=counts)
+
+
+def test_unverified_mapping_status_is_not_review(tmp_path):
+    pin, counts, _ = design_fixture(tmp_path)
+    path = tmp_path / audit.LEDGER_DIR / "programming.tsv"
+    path.write_text(path.read_text().replace("UNMAPPED_DESIGN", "PUBLISHED"))
+    result = audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned=counts)
+    assert result["verified_runtime_mappings"] == 0
+    assert not result["rows"][0]["verified_runtime_mapping"]
+
+
+def test_wrong_line_duplicate_and_count_rejected(tmp_path):
+    pin, counts, _ = design_fixture(tmp_path)
+    path = tmp_path / audit.LEDGER_DIR / "programming.tsv"
+    original = path.read_text()
+    path.write_text(original.replace("H3.1-L2", "H3.1-L3"))
+    with pytest.raises(ValueError, match="does not match"):
+        audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned=counts)
+    path.write_text(original + original.splitlines()[1] + "\n")
+    with pytest.raises(ValueError, match="expected 1"):
+        audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned=counts)
+    with pytest.raises(ValueError, match="duplicate"):
+        audit.scan_design_ledgers(tmp_path, prd_pin=pin, planned={"programming": 2})
+
+
+def test_real_ledgers_pinned_and_all_design_refs_unique():
+    report = audit.scan_design_ledgers(audit.ROOT)
+    assert report["validated_design_locators"] == 1359
+    assert report["by_stream"] == audit.PLANNED
+    assert len({r["design_ref"] for r in report["rows"]}) == 1359
+    assert report["blocked_for_verified_mapping"] == 1359
+
+
+def test_renderer_registry_duplicate_rejected_without_js_execution(tmp_path):
+    path = tmp_path / "registry.js"
+    path.write_text('export const registry={"a":{},"a":{}};\n')
+    with pytest.raises(ValueError, match="duplicate"):
+        audit.read_renderer_registry(path)
+    path.write_text('export const registry={"a":{"renderer":"base"}};\n')
+    assert audit.read_renderer_registry(path) == {"a": {"renderer": "base"}}
+
+
+def test_graph_coverage_distinguishes_missing_explicit_nodes_from_roots():
+    result = audit.graph_inventory(["a.x", "a.y", "a.x"], {"a.x": {}, "b.z": {}}, ["cycle"])
+    assert result["canonical_skill_ids"] == 2
+    assert result["duplicate_skill_ids"] == ["a.x"]
+    assert result["skills_without_explicit_node"] == ["a.y"]
+    assert result["noncanonical_graph_nodes"] == ["b.z"]
+    assert result["reference_or_cycle_errors"] == ["cycle"]
+
+
+def test_actual_renderer_alignment_does_not_certify_semantic_coverage():
+    report = audit.capability_inventory(audit.engine.FAMILIES, audit.read_renderer_registry(audit.ROOT / audit.REGISTRY))
+    assert report["backend_families"] == report["renderer_registry_entries"] == len(audit.engine.FAMILIES)
+    assert not report["missing_renderer_ids"] and not report["renderer_only_ids"]
+    assert report["initial_projection_smoke_passed"] == report["backend_families"]
+    assert not report["behavior_or_review_coverage_certified"]
+
+
+def test_dependency_fingerprint_changes_on_content_change(tmp_path, monkeypatch):
+    path = tmp_path / "engine.py"
+    path.write_text("a")
+    monkeypatch.setattr(audit, "DEPENDENCIES", {"engine": ["engine.py"]})
+    report = {"banks": []}
+    first = audit.dependency_inventory(tmp_path, report)
+    assert first == audit.dependency_inventory(tmp_path, report)
+    path.write_text("b")
+    second = audit.dependency_inventory(tmp_path, report)
+    assert first["engine"]["sha256"] != second["engine"]["sha256"]
+    path.unlink()
+    assert audit.dependency_inventory(tmp_path, report)["engine"]["unresolved_patterns"] == ["engine.py"]
+
+
+def test_question_preflight_never_turns_source_flags_into_release_count():
+    report = audit.question_inventory({"banks": [{"bank": "a", "source_count": 3, "items": [
+        {"id": "x", "hash": "hash", "assessment_only": True}, {"id": "x"}, {"id": "y"}]}],
+        "duplicate_question_ids": {"x": ["a"]}, "published_by_this_script": 0})
+    assert report["distinct_nonempty_source_ids"] == 2
+    assert report["duplicate_source_ids"] == 1
+    assert report["live_reviewed_or_released_count"] is None
+    assert report["independent_family_eligibility_count"] is None
+
+
+def test_package_inventory_rejects_unknown_skill_or_mismatched_identity(tmp_path):
+    source = audit.ROOT / "backend/app/content/lesson_packages/c.arrays.01.json"
+    data = json.loads(source.read_text())
+    data["skill_id"] = "fictional.skill"
+    (tmp_path / "wrong-name.json").write_text(json.dumps(data))
+    result = audit.package_inventory(tmp_path, set(audit.all_canonical_ids()))
+    assert result["structural_checks_clear"] == 0
+    assert result["structural_blockers"] == {"filename_identity_conflict": 1, "skill": 1}
+    assert not result["reviewed_or_released_certified"]

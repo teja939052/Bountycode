@@ -1,0 +1,306 @@
+"""Read-only sprint inventory, augmenting the existing lesson and bank audits.
+
+Run from backend: python -m app.scripts.audit_sprint_coverage --output ../scratch-report.json
+This is operator evidence, not a curriculum registry, content author, cache of
+human approvals, or release decision. A design locator is never a runtime ID.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from pydantic import ValidationError
+
+from app.content.curriculum.registry import LESSON_SLUGS
+from app.content.lesson_package import LessonPackage, validate_lesson_package
+from app.content.lesson_release import load_approvals
+from app.tools.validate_curriculum_semantic import validate_semantic
+from app.scripts.audit_learning_release import build_report as lesson_audit
+from app.services.company_lens import directory
+from app.services.learning_studio import engine
+from app.services.prerequisite_graph import SKILL_PREREQUISITES, validate_prerequisite_graph
+from app.services.skill_taxonomy import all_canonical_ids, graph_skill_id
+from scripts.release_preflight import build_report as question_preflight
+
+ROOT = Path(__file__).resolve().parents[3]
+PRD = "docs/BOUNTYCODE_FINAL_PRD.md"
+PINNED_PRD = "7984ae3ea62b6d0406022b4fe4d47986433b0c1e"
+LEDGER_DIR = "docs/final-sprint/module-design"
+PLANNED = {"cs-career": 188, "dsa": 240, "programming": 223, "quant": 338,
+           "reasoning": 139, "sql-dbms": 100, "verbal": 131}
+FIELDS = ["design_ref", "priority", "model", "recipe", "subgroup", "teaching_brief",
+          "verification_or_trap", "mapping_status"]
+REF = re.compile(r"(?:[GHI]\d+\.\d+|J\d+)-L([1-9]\d*)\Z")
+REGISTRY = "frontend/src/components/learning/studio/registry.js"
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def git_blob(data: bytes) -> str:
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+
+
+def scan_design_ledgers(root: Path, *, prd_pin: str = PINNED_PRD,
+                        planned: dict[str, int] = PLANNED) -> dict:
+    """Mechanically validate source locators, never infer lesson equivalence."""
+    source = (root / PRD).read_bytes()
+    actual_pin = git_blob(source)
+    if actual_pin != prd_pin:
+        raise ValueError("PRD source changed; verify and update pinned ledger references before mapping")
+    lines = source.decode("utf-8").splitlines()
+    found = {p.stem for p in (root / LEDGER_DIR).glob("*.tsv")}
+    if found != set(planned):
+        raise ValueError(f"design ledger set mismatch: missing={sorted(set(planned)-found)}, extra={sorted(found-set(planned))}")
+    seen = set()
+    rows = []
+    counts = {}
+    for stream, count in sorted(planned.items()):
+        path = root / LEDGER_DIR / f"{stream}.tsv"
+        with path.open(encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh, delimiter="\t")
+            if reader.fieldnames != FIELDS:
+                raise ValueError(f"{stream}: unexpected ledger header")
+            stream_rows = list(reader)
+        if len(stream_rows) != count:
+            raise ValueError(f"{stream}: expected {count} source rows, found {len(stream_rows)}")
+        counts[stream] = len(stream_rows)
+        for raw in stream_rows:
+            if set(raw) != set(FIELDS) or any(not isinstance(raw[k], str) or
+                    (k != "subgroup" and not raw[k].strip()) for k in FIELDS):
+                raise ValueError(f"{stream}: malformed design row")
+            ref = raw["design_ref"]
+            match = REF.fullmatch(ref)
+            if ref in seen or not match:
+                raise ValueError(f"duplicate or malformed design locator: {ref}")
+            line = int(match[1])
+            if line > len(lines) or raw["model"].casefold() not in lines[line - 1].casefold():
+                raise ValueError(f"{ref}: design model does not match the pinned source line")
+            seen.add(ref)
+            rows.append({"design_ref": ref, "stream": stream, "recipe_hint": raw["recipe"],
+                         "source_line": line, "source_line_sha256": sha256_bytes(lines[line-1].encode()),
+                         "ledger_row_sha256": sha256_bytes(json.dumps(raw, sort_keys=True, ensure_ascii=False,
+                                                                     separators=(",", ":")).encode()),
+                         "ledger_status": raw["mapping_status"],
+                         # No reviewed source-bound mapping artifact is accepted by this scan.
+                         # A changed label is NOT proof of an outcome/skill/lesson binding.
+                         "verified_runtime_mapping": False,
+                         "blocking_dependency": "verified_source_bound_runtime_mapping"})
+    return {"source_git_blob": actual_pin, "source_sha256": sha256_bytes(source),
+            "planned": sum(planned.values()), "validated_design_locators": len(rows),
+            "by_stream": counts, "ledger_status_counts": dict(Counter(r["ledger_status"] for r in rows)),
+            "recipe_hint_counts": dict(Counter(r["recipe_hint"] for r in rows)),
+            "verified_runtime_mappings": 0, "blocked_for_verified_mapping": len(rows),
+            "outcome_composed": None, "outcome_validated": None, "outcome_human_reviewed": None,
+            "outcome_released": None,
+            "composition_validation_review_release": "unverified at design-outcome level; audited separately by lesson/package identity",
+            "rows": rows}
+
+
+def read_renderer_registry(path: Path) -> dict:
+    # This file is generated JSON assigned to a JS export; never execute JS.
+    match = re.search(r"^export const registry=(\{.*\});\s*\Z", path.read_text(encoding="utf-8"), re.M)
+    if not match:
+        raise ValueError("renderer registry is not the expected generated JSON export")
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate renderer registry key: {key}")
+            result[key] = value
+        return result
+    return json.loads(match[1], object_pairs_hook=unique)
+
+
+def graph_inventory(skills, graph, errors) -> dict:
+    counts = Counter(skills)
+    ids = set(counts)
+    nodes = set(graph)
+    return {"canonical_skill_ids": len(ids), "domains": len({s.split('.', 1)[0] for s in ids}),
+            "duplicate_skill_ids": sorted(k for k, v in counts.items() if v > 1),
+            "explicit_prerequisite_nodes": len(nodes), "skills_without_explicit_node": sorted(ids - nodes),
+            "noncanonical_graph_nodes": sorted(nodes - ids), "reference_or_cycle_errors": sorted(errors)}
+
+
+def capability_inventory(families: dict, renderer: dict) -> dict:
+    rows = []
+    for family, metadata in sorted(families.items()):
+        # The third metadata field is only a declared reference; resolving it
+        # does not establish equivalent knowledge or authored outcome coverage.
+        sid = graph_skill_id(metadata[2])
+        smoke = "passed"
+        try:
+            first = engine.public(engine.initial(family, seed=7))
+            second = engine.public(engine.initial(family, seed=7))
+            if first != second:
+                smoke = "nondeterministic_initial_projection"
+        except Exception as exc:  # Inventory must retain exceptions as blockers.
+            smoke = f"initial_projection_failed:{type(exc).__name__}"
+        rows.append({"capability_id": family, "declared_skill_ref": metadata[2],
+                     "resolved_graph_skill_id": sid, "renderer_registry_entry": family in renderer,
+                     "initial_projection_smoke": smoke})
+    return {"backend_families": len(families), "renderer_registry_entries": len(renderer),
+            "missing_renderer_ids": sorted(families.keys() - renderer.keys()),
+            "renderer_only_ids": sorted(renderer.keys() - families.keys()),
+            "resolvable_declared_skill_refs": sum(r["resolved_graph_skill_id"] is not None for r in rows),
+            "initial_projection_smoke_passed": sum(r["initial_projection_smoke"] == "passed" for r in rows),
+            "behavior_or_review_coverage_certified": False, "families": rows}
+
+
+def package_inventory(directory: Path, skill_ids: set[str]) -> dict:
+    """Reuse actual structural and capability validators; do not certify content."""
+    if not skill_ids:
+        raise ValueError("canonical skill set unavailable")
+    rows = []
+    for path in sorted(directory.glob("*.json")):
+        row = {"file": path.name, "sha256": sha256_file(path), "structural_errors": [],
+               "semantic_error_count": 0, "semantic_warning_count": 0}
+        try:
+            package = LessonPackage.model_validate_json(path.read_bytes())
+        except (OSError, ValidationError, ValueError):
+            row["structural_errors"] = ["schema_rejected"]
+            rows.append(row)
+            continue
+        row["lesson_id"] = package.lesson_id
+        if path.stem != package.lesson_id:
+            row["structural_errors"].append("filename_identity_conflict")
+        row["structural_errors"].extend(sorted({e.category for e in validate_lesson_package(
+            package, skill_ids=skill_ids, prerequisite_skills=skill_ids)}))
+        try:
+            semantic = validate_semantic(package)
+            row["semantic_error_count"] = sum(e.severity == "error" for e in semantic)
+            row["semantic_warning_count"] = sum(e.severity == "warning" for e in semantic)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError, ArithmeticError):
+            row["structural_errors"].append("semantic_validator_rejected")
+        rows.append(row)
+    ids = Counter(r["lesson_id"] for r in rows if "lesson_id" in r)
+    duplicates = sorted(k for k, n in ids.items() if n > 1)
+    for row in rows:
+        if row.get("lesson_id") in duplicates:
+            row["structural_errors"].append("duplicate_package_identity")
+    return {"package_files": len(rows), "unique_parsed_package_ids": len(ids),
+            "duplicate_package_ids": duplicates,
+            "structural_checks_clear": sum(not r["structural_errors"] for r in rows),
+            "structural_and_semantic_checks_clear": sum(not r["structural_errors"] and
+                not r["semantic_error_count"] and not r["semantic_warning_count"] for r in rows),
+            "structural_blockers": dict(Counter(e for r in rows for e in r["structural_errors"])),
+            "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
+            "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
+            "reviewed_or_released_certified": False, "packages": rows}
+
+
+def question_inventory(report: dict) -> dict:
+    rows = [r for bank in report["banks"] for r in bank["items"]]
+    return {"scope": "existing candidate/trusted owner preflight; not all historic banks or live question_metadata",
+            "banks_in_scope": len(report["banks"]), "bank_read_failures": sorted(b["bank"] for b in report["banks"] if "error" in b),
+            "source_records": sum(b.get("source_count", 0) for b in report["banks"]),
+            "distinct_nonempty_source_ids": len({r["id"] for r in rows if r.get("id")}),
+            "duplicate_source_ids": len(report["duplicate_question_ids"]),
+            "normalization_passed_records": sum("hash" in r for r in rows),
+            "reserved_flag_records": sum(r.get("assessment_only") is True for r in rows),
+            "published_by_audit": report["published_by_this_script"],
+            "live_reviewed_or_released_count": None,
+            "independent_family_eligibility_count": None}
+
+
+# Explicit version inputs for the report, not yet a complete cache dependency
+# closure for composition or approval. Hash contents, not mtimes or labels.
+DEPENDENCIES = {
+    "design": [PRD, f"{LEDGER_DIR}/*.tsv", "docs/prd/*.md"],
+    "graph_and_lesson": ["backend/app/content/**/*.py", "backend/app/content/**/*.json",
+                        "backend/app/services/skill_taxonomy.py", "backend/app/services/prerequisite_graph.py",
+                        "backend/app/data/releases/*.json"],
+    "behavior_and_renderer": ["backend/app/services/learning_studio/*.py", "backend/app/services/learning_studio/*.json",
+                             "frontend/src/components/learning/**/*.ts", "frontend/src/components/learning/**/*.tsx",
+                             "frontend/src/components/learning/**/*.js"],
+    "browser_runtime": ["compiler-browser/package*.json", "compiler-browser/host/**/*.mjs",
+                        "compiler-browser/host/**/*.js", "frontend/src/services/browserCompiler.ts",
+                        "frontend/src/services/compilerVisualization*.ts", "docs/bountyforge-integration-inventory.json"],
+    "composer_and_validation": ["backend/app/tools/*lesson*.py", "backend/app/tools/validate_curriculum*.py",
+                               "backend/app/scripts/audit_learning_release.py", "backend/app/scripts/audit_sprint_coverage.py",
+                               "backend/scripts/release_preflight.py"],
+    "judge_and_evidence": ["backend/app/services/*judge*.py", "backend/app/services/interview_evaluator.py",
+                           "backend/app/services/interview_progression.py", "backend/app/services/sql_test_runner.py",
+                           "backend/app/services/*compiler*.py", "backend/app/services/*evidence*.py",
+                           "backend/app/services/*assessment*.py", "backend/app/services/question*.py",
+                           "backend/app/services/code_executor.py", "backend/app/services/docker_sandbox.py",
+                           "backend/app/services/java_ast/*.java", "backend/compiler-service/*.py",
+                           "backend/app/data/assessment_definitions.json", "backend/requirements.txt"],
+}
+
+
+def dependency_inventory(root: Path, question_report: dict) -> dict:
+    groups = {name: list(patterns) for name, patterns in DEPENDENCIES.items()}
+    groups["candidate_bank_sources"] = [f"backend/{b['bank']}" for b in question_report["banks"]]
+    result = {}
+    for name, patterns in groups.items():
+        paths = set()
+        unresolved = []
+        for pattern in patterns:
+            matches = {p for p in root.glob(pattern) if p.is_file() and p.resolve().is_relative_to(root.resolve())}
+            if not matches:
+                unresolved.append(pattern)
+            paths.update(matches)
+        hashes = {p.relative_to(root).as_posix(): sha256_file(p) for p in sorted(paths)}
+        fingerprint = sha256_bytes(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode())
+        result[name] = {"sha256": fingerprint, "files": hashes, "unresolved_patterns": sorted(unresolved)}
+    return result
+
+
+def build_report(root: Path = ROOT) -> dict:
+    design = scan_design_ledgers(root)
+    lessons = lesson_audit()
+    questions = question_preflight()
+    graph = graph_inventory(all_canonical_ids(), SKILL_PREREQUISITES, validate_prerequisite_graph())
+    capabilities = capability_inventory(engine.FAMILIES, read_renderer_registry(root / REGISTRY))
+    slug_counts = Counter(LESSON_SLUGS)
+    return {"schema_version": 1, "mode": "read_only_sprint_inventory",
+            "planning_targets": {"teaching_slots": 2200, "named_outcomes": 1359, "skills": 504,
+                                 "domains": 27, "units": 36, "unique_questions": 15500,
+                                 "formative_questions": 7950, "independent_questions": 7550, "company_lenses": 20},
+            "design": design,
+            "graph": graph, "capabilities": capabilities,
+            "lessons": {**{k: v for k, v in lessons.items() if k != "lessons"},
+                        "duplicate_registered_slugs": sorted(k for k, n in slug_counts.items() if n > 1),
+                        "loaded_approval_manifest_entries": len(load_approvals())},
+            "lesson_packages": package_inventory(root / "backend/app/content/lesson_packages", set(all_canonical_ids())),
+            "questions": question_inventory(questions),
+            "company_lenses": dict(Counter(c["status"] for c in directory())),
+            "dependency_inventory": dependency_inventory(root, questions),
+            "cache_eligible": False, "release_authorized": False}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    report = build_report()
+    # The full report contains only metadata/IDs/hashes, never answer keys or learner data.
+    with args.output.open("x", encoding="utf-8") as output:
+        json.dump(report, output, ensure_ascii=False, indent=2, sort_keys=True)
+        output.write("\n")
+    print(json.dumps({**report, "design": {k: v for k, v in report["design"].items() if k != "rows"},
+                      "graph": {**report["graph"], "skills_without_explicit_node": len(report["graph"]["skills_without_explicit_node"])},
+                      "capabilities": {k: v for k, v in report["capabilities"].items() if k != "families"},
+                      "lesson_packages": {k: v for k, v in report["lesson_packages"].items() if k != "packages"},
+                      "dependency_inventory": {k: {"sha256": v["sha256"], "files": len(v["files"]),
+                                                   "unresolved_patterns": v["unresolved_patterns"]}
+                                               for k, v in report["dependency_inventory"].items()}}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
