@@ -1,22 +1,27 @@
 import {useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import type {PracticeFrame} from "../../services/api/releasedPractice";
-import type {BacktrackingProfile} from "./backtrackingExperiments";
 import VisualReplay from "./VisualReplay";
 
 type ModelResult = {
   frames:{title:string;detail:string;cells:{label:string;value:string}[];board?:{
     rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][];
   }}[];
-  result:number;
+  result:number|string|null;
 };
-export default function BacktrackingExperiment({profile}:{profile:BacktrackingProfile}) {
+type ComputedProfile = {
+  engine:string;title:string;predictionLabel?:string;resultLabel?:string;
+  fields:{key:string;label:string;initial:string;help:string}[];
+};
+export default function ComputedModelExperiment({profile}:{profile:ComputedProfile}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const [inputs,setInputs]=useState(initial);
   const [prediction,setPrediction]=useState("");
   const [run,setRun]=useState<ModelResult|null>(null);
   const [error,setError]=useState("");
+  const result=run?.result===null?"NULL":String(run?.result);
+  const matches=run?.result===null?prediction.trim().toUpperCase()==="NULL":Number(prediction)===Number(run?.result);
   function clear(){setRun(null);setError("")}
   function execute(){
     clear();
@@ -35,8 +40,8 @@ export default function BacktrackingExperiment({profile}:{profile:BacktrackingPr
           onChange={event=>{setInputs(old=>({...old,[field.key]:event.target.value}));clear();setPrediction("")}}/>
         <span className="mt-1 block text-xs font-normal text-slate-600" id={id+"-"+field.key}>{field.help}</span>
       </label>)}
-      <label className="block text-sm font-medium">Predict the number of solutions
-        <input type="number" required min={0} step={1} value={prediction} className="mt-1 block w-full rounded-lg border bg-white p-3"
+      <label className="block text-sm font-medium">{profile.predictionLabel??"Predict the number of solutions"}
+        <input type={profile.resultLabel?"text":"number"} required min={profile.resultLabel?undefined:0} step={1} value={prediction} className="mt-1 block w-full rounded-lg border bg-white p-3"
           onChange={event=>{setPrediction(event.target.value);clear()}}/>
       </label>
       <div className="flex flex-wrap gap-3">
@@ -46,7 +51,7 @@ export default function BacktrackingExperiment({profile}:{profile:BacktrackingPr
     </form>
     {error&&<p role="alert" className="text-sm text-red-800">{error}</p>}
     {run&&<><p role="status" className="text-sm font-semibold">
-      {Number(prediction)===run.result?"Prediction matched.":`You predicted ${prediction}.`} The model found {run.result} solution(s).
+      {matches?"Prediction matched.":`You predicted ${prediction}.`} {profile.resultLabel?`${profile.resultLabel}: ${result}`:`The model found ${result} solution(s).`}
     </p><VisualReplay title={profile.title} frames={frames}/></>}
     <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect how each branch restores its state.</p>
   </div>;

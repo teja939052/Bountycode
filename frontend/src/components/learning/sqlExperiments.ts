@@ -1,0 +1,20 @@
+const orderedRows={key:"rows",label:"Group, ordering key and value",initial:"A:1:20,A:2:35,A:3:25",help:"Use group:key:value rows separated by commas, up to 12. Input position breaks tied ordering keys."};
+export const sqlExperiments={
+  "kinetic.expansion01.sql.001.v1":{
+    engine:"sqlLag",title:"Track the predecessor in each partition",predictionLabel:"Predict the inspected row's change",resultLabel:"Inspected change",
+    fields:[orderedRows,{key:"inspect",label:"Inspect sorted result row",initial:"3",help:"Choose a row from 1 to the number of input rows. Predict NULL for a row without a predecessor."}],
+  },
+  "kinetic.expansion01.sql.002.v1":{
+    engine:"sqlWindowFrame",title:"Compare ROWS with RANGE peers",predictionLabel:"Predict the inspected running total",resultLabel:"Inspected total",
+    fields:[{...orderedRows,initial:"A:10:2,A:10:3,A:20:4"},{key:"mode",label:"Window frame",initial:"RANGE",help:"Enter ROWS or RANGE. ROWS orders by key and input position. RANGE orders by key."},{key:"inspect",label:"Inspect sorted result row",initial:"1",help:"Choose a result row from 1 to the number of input rows."}],
+  },
+  "kinetic.expansion01.sql.003.v1":{
+    engine:"sqlTopN",title:"Choose people or salary levels",predictionLabel:"Predict the number of selected people",resultLabel:"Selected people",
+    fields:[{key:"rows",label:"Group, name and salary",initial:"X:Ada:100,X:Ben:100,X:Chen:80",help:"Use group:name:salary rows separated by commas, up to 12."},{key:"mode",label:"Ranking function",initial:"ROW_NUMBER",help:"Enter ROW_NUMBER for distinct positions or DENSE_RANK for salary levels."},{key:"n",label:"Top N",initial:"1",help:"Choose 1–12. Ranking restarts in every group."}],
+  },
+  "kinetic.expansion01.sql.004.v1":{
+    engine:"sqlRecursiveNumbers",title:"Stop the recursive member",predictionLabel:"Predict the number of emitted rows",resultLabel:"Emitted rows",
+    fields:[{key:"start",label:"Anchor value",initial:"1",help:"Choose a whole number from −32 to 32."},{key:"limit",label:"Recursive upper limit",initial:"4",help:"Each row with n < limit emits n + 1. The anchor always appears once. Choose −32 to 32."}],
+  },
+};
+export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

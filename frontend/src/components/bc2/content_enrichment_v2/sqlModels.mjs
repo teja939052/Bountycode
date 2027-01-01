@@ -1,0 +1,89 @@
+// These model specific public query shapes. Arbitrary SQL uses the isolated runner.
+function whole(value,min=-10000,max=10000){
+  const n=Number(value);
+  if(!String(value).trim()||!Number.isSafeInteger(n)||n<min||n>max)throw Error(`Use whole numbers from ${min} to ${max}.`);
+  return n;
+}
+function compare(a,b){return a<b?-1:a>b?1:0}
+function records(text,named=false){
+  const entries=String(text).trim()?String(text).split(","):[];
+  if(!entries.length||entries.length>12)throw Error("Use 1–12 rows.");
+  return entries.map((entry,index)=>{
+    const parts=entry.trim().split(":");
+    if(parts.length!==3||!/[A-Za-z]/.test(parts[0])||!/^\w{1,12}$/.test(parts[0]))throw Error("Use group:key:value rows separated by commas.");
+    const key=named?parts[1].trim():whole(parts[1]);
+    if(named&&!/^[A-Za-z ]{1,20}$/.test(key))throw Error("Names must contain 1–20 letters or spaces.");
+    return {id:index+1,group:parts[0],key,value:whole(parts[2])};
+  });
+}
+function frame(title,detail,rows){
+  return {title,detail,cells:rows.map(row=>({
+    label:`Row ${row.id}`,
+    value:Object.entries(row).filter(([key])=>key!=="id").map(([key,value])=>`${key}=${value??"NULL"}`).join(" · "),
+    active:false,
+  }))};
+}
+function inspected(value,count){return whole(value,1,count)-1}
+
+function sqlLag(input){
+  const rows=records(input.rows).sort((a,b)=>compare(a.group,b.group)||a.key-b.key||a.id-b.id);
+  const index=inspected(input.inspect,rows.length),output=[],frames=[];
+  let previous=null,group=null;
+  for(const row of rows){
+    if(row.group!==group){previous=null;group=row.group}
+    const change=previous===null?null:row.value-previous;
+    output.push({...row,previous,change});
+    frames.push(frame("Read predecessor", "LAG reads the previous sales value in this partition. Input position breaks equal-day ties.",structuredClone(output)));
+    previous=row.value;
+  }
+  return {frames,result:output[index].change,rows:output};
+}
+
+function sqlWindowFrame(input){
+  const rows=records(input.rows).sort((a,b)=>compare(a.group,b.group)||a.key-b.key||a.id-b.id);
+  const index=inspected(input.inspect,rows.length),mode=String(input.mode).trim().toUpperCase();
+  if(!["ROWS","RANGE"].includes(mode))throw Error("Choose ROWS or RANGE.");
+  const output=[],frames=[];
+  for(let i=0;i<rows.length;i++){
+    const row=rows[i];
+    const included=rows.filter((candidate,j)=>candidate.group===row.group&&(mode==="ROWS"?j<=i:candidate.key<=row.key));
+    const total=included.reduce((sum,candidate)=>sum+candidate.value,0);
+    output.push({...row,total});
+    frames.push(frame("Accumulate window",mode==="RANGE"?"RANGE includes every peer with the same ordering key.":"ROWS includes positions through this row, ordered by key and input position.",structuredClone(output)));
+  }
+  return {frames,result:output[index].total,rows:output};
+}
+
+function sqlTopN(input){
+  const rows=records(input.rows,true).sort((a,b)=>compare(a.group,b.group)||b.value-a.value||compare(a.key,b.key)||a.id-b.id);
+  const n=whole(input.n,1,12),mode=String(input.mode).trim().toUpperCase();
+  if(!["ROW_NUMBER","DENSE_RANK"].includes(mode))throw Error("Choose ROW_NUMBER or DENSE_RANK.");
+  const output=[],frames=[];
+  let group=null,position=0,rank=0,previous=null;
+  for(const row of rows){
+    if(row.group!==group){group=row.group;position=0;rank=0;previous=null}
+    position++;
+    if(previous===null||previous!==row.value)rank++;
+    const ordinal=mode==="ROW_NUMBER"?position:rank;
+    output.push({...row,ordinal,selected:ordinal<=n});
+    frames.push(frame("Rank within partition",mode==="ROW_NUMBER"?"Salary descending, then name and input position, gives each person a distinct row number.":"Equal salaries share a dense rank. The next distinct salary advances the rank by one.",structuredClone(output)));
+    previous=row.value;
+  }
+  frames.push(frame("Filter ranked rows",`Keep only ordinals at most ${n} in an outer query.`,output.filter(row=>row.selected)));
+  return {frames,result:output.filter(row=>row.selected).length,rows:output};
+}
+
+function sqlRecursiveNumbers(input){
+  const start=whole(input.start,-32,32),limit=whole(input.limit,-32,32);
+  const rows=[{id:1,n:start}],frames=[frame("Anchor row","The anchor is emitted once, even when its value already exceeds the recursive limit.",rows)];
+  let current=start;
+  while(current<limit){
+    current++;
+    rows.push({id:rows.length+1,n:current});
+    frames.push(frame("Recursive member","The previous row passed n < limit, so it produces n + 1.",structuredClone(rows)));
+  }
+  frames.push(frame("Stop recursion","The last value fails n < limit and produces no child.",structuredClone(rows)));
+  return {frames,result:rows.length,rows};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers};

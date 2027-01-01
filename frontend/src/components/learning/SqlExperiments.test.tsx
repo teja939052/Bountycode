@@ -1,0 +1,54 @@
+import {afterEach,expect,it} from "vitest";
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import ConceptExperiment from "./ConceptExperiment";
+afterEach(cleanup);
+
+it.each([
+  ["001","Predict the inspected row's change","-10","Inspected change: -10"],
+  ["002","Predict the inspected running total","5","Inspected total: 5"],
+  ["003","Predict the number of selected people","1","Selected people: 1"],
+  ["004","Predict the number of emitted rows","4","Emitted rows: 4"],
+])("binds SQL module %s to its computed query model",async(id,label,prediction,result)=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId={`kinetic.expansion01.sql.${id}.v1`}/>);
+  fireEvent.change(await screen.findByLabelText(label),{target:{value:prediction}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+  expect(screen.getByRole("status")).toHaveTextContent(result);
+});
+
+it("keeps the first predecessor NULL and recomputes after changing the inspected row",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.expansion01.sql.001.v1"/>);
+  const inspect=await screen.findByLabelText("Inspect sorted result row");
+  fireEvent.change(inspect,{target:{value:"1"}});
+  fireEvent.change(screen.getByLabelText("Predict the inspected row's change"),{target:{value:"NULL"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Inspected change: NULL");
+  fireEvent.change(inspect,{target:{value:"2"}});
+  expect(screen.queryByRole("region",{name:"Track the predecessor in each partition"})).toBeNull();
+  expect(screen.getByLabelText("Predict the inspected row's change")).toHaveValue("");
+});
+
+it("contrasts a peer-group RANGE total with deterministic ROWS",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.expansion01.sql.002.v1"/>);
+  const mode=await screen.findByLabelText("Window frame");
+  fireEvent.change(screen.getByLabelText("Predict the inspected running total"),{target:{value:"5"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Inspected total: 5");
+  fireEvent.change(mode,{target:{value:"ROWS"}});
+  fireEvent.change(screen.getByLabelText("Predict the inspected running total"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Inspected total: 2");
+});
+
+it("preserves a query input error for correction without showing stale rows",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.expansion01.sql.003.v1"/>);
+  fireEvent.change(await screen.findByLabelText("Ranking function"),{target:{value:"RANK"}});
+  fireEvent.change(screen.getByLabelText("Predict the number of selected people"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("alert")).toHaveTextContent("Choose ROW_NUMBER or DENSE_RANK");
+  expect(screen.queryByRole("region",{name:"Choose people or salary levels"})).toBeNull();
+  fireEvent.change(screen.getByLabelText("Ranking function"),{target:{value:"DENSE_RANK"}});
+  fireEvent.change(screen.getByLabelText("Predict the number of selected people"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected people: 2");
+});
