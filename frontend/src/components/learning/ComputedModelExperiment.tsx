@@ -2,6 +2,7 @@ import {useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import type {PracticeFrame,VisualGraphic} from "../../services/api/releasedPractice";
 import VisualReplay from "./VisualReplay";
+import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 type ModelResult = {
   frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string}[];board?:{
@@ -10,11 +11,7 @@ type ModelResult = {
   result:number|string|null;
   source?:string;
 };
-type ComputedProfile = {
-  engine:string;title:string;predictionLabel?:string;resultLabel?:string;
-  fields:{key:string;label:string;initial:string;help:string}[];
-};
-export default function ComputedModelExperiment({profile}:{profile:ComputedProfile}) {
+export default function ComputedModelExperiment({profile}:{profile:TeachingCapabilityProfile}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const [inputs,setInputs]=useState(initial);
@@ -29,11 +26,9 @@ export default function ComputedModelExperiment({profile}:{profile:ComputedProfi
     try {setRun(runLab(profile.engine,inputs) as ModelResult)}
     catch(reason){setError(reason instanceof Error?reason.message:"Unable to build this trace.")}
   }
-  const frames:PracticeFrame[]=run?.frames.map(frame=>({
-    layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,
-    ...(frame.visual?{visual:frame.visual}:{}),
-    ...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{}),
-  }))??[];
+  const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
+    ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
+  }))):[];
   return <div className="space-y-4">
     <form className="space-y-4" onSubmit={event=>{event.preventDefault();execute()}}>
       {profile.fields.map(field=><label className="block text-sm font-medium" key={field.key}>
