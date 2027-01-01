@@ -3,6 +3,7 @@ import {backtracking} from './backtracking.mjs';
 import {sqlModels} from './sqlModels.mjs';
 import {representation} from './representation.mjs';
 import {oopModels} from './oopModels.mjs';
+import {dbmsModels} from './dbmsModels.mjs';
 // BountyCode teaching-only deterministic lab runtime. Never a source of assessment evidence.
 const MAX=32;
 function num(v,min=-100000,max=100000){if(typeof v==='string'&&!v.trim())throw Error('Enter a number.');const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)throw Error(`Use whole numbers from ${min} to ${max}.`);return x}
@@ -123,5 +124,6 @@ Object.assign(E,backtracking);
 Object.assign(E,sqlModels);
 Object.assign(E,representation);
 Object.assign(E,oopModels);
+Object.assign(E,dbmsModels);
 export const engineNames=Object.freeze(Object.keys(E).filter(x=>!['graphTraversal','stringDP'].includes(x)));
 export function runLab(name,values){if(!engineNames.includes(name))throw Error('Unknown teaching engine.');const result=E[name](values);if(result.frames.length>600)throw Error('Too many animation frames.');return result}

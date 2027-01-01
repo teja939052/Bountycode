@@ -1,0 +1,37 @@
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {afterEach,expect,it} from "vitest";
+import ConceptExperiment from "./ConceptExperiment";
+afterEach(cleanup);
+it.each([
+  ["kinetic.dbms.002.v1","Predict candidate, superkey or neither","superkey","Key classification: superkey"],
+  ["kinetic.dbms.004.v1","Predict conflicting student IDs count","1","Dependency conflicts: 1"],
+  ["kinetic.dbms.014.v1","Predict what T2 reads","100","T2 observed balance: 100"],
+  ["kinetic.dbms.extension.014.v3","Predict final schema column count","2","Schema columns: 2"],
+  ["kinetic.dbms.extension.015.v3","Predict final tuple count","3","Current tuples: 3"],
+])("binds %s to its own relational interaction",async(lessonId,label,prediction,result)=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId={lessonId}/>);
+  fireEvent.change(await screen.findByLabelText(label),{target:{value:prediction}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+  expect(screen.getByRole("status")).toHaveTextContent(result);
+});
+it("lets the learner repair an update anomaly by changing storage design",async()=>{
+  render(<ConceptExperiment skill="sql.normalization" lessonId="kinetic.dbms.004.v1"/>);
+  fireEvent.change(await screen.findByLabelText("Predict conflicting student IDs count"),{target:{value:"1"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  fireEvent.change(screen.getByLabelText("Storage design"),{target:{value:"normalized"}});
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Predict conflicting student IDs count"),{target:{value:"0"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Dependency conflicts: 0");
+  expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("UPDATE Student SET name");
+});
+it("does not silently present a hypothetical dirty read as PostgreSQL behavior",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.dbms.014.v1"/>);
+  fireEvent.change(await screen.findByLabelText("Visibility model"),{target:{value:"hypothetical dirty"}});
+  fireEvent.change(screen.getByLabelText("Predict what T2 reads"),{target:{value:"70"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  fireEvent.click(screen.getByRole("button",{name:"Next"}));
+  fireEvent.click(screen.getByRole("button",{name:"Next"}));
+  expect(screen.getByText(/It is not PostgreSQL behavior/)).toBeInTheDocument();
+});

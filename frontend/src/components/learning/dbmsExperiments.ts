@@ -1,0 +1,29 @@
+const relationFields=[
+  {key:"rows",label:"Initial students",initial:"1:Anu,2:Dev",help:"Up to 8 id:name rows, separated by commas. Empty input means an empty relation."},
+  {key:"action",label:"Data operation",initial:"insert",help:"Enter insert or delete. These change tuples, not the declared schema."},
+  {key:"id",label:"Target student ID",initial:"3",help:"Whole number from 0 to 9999."},
+  {key:"name",label:"Inserted name",initial:"Mira",help:"Used for insert only. Start with a letter; up to 40 simple text characters."},
+];
+export const dbmsExperiments={
+  "kinetic.dbms.002.v1":{engine:"declaredKeys",title:"Test declared keys against legal rows",predictionLabel:"Predict candidate, superkey or neither",resultLabel:"Key classification",fields:[
+    {key:"rows",label:"Student rows",initial:"1:anu@example.org:Anu,2:dev@example.org:Dev",help:"Use id:email:name rows separated by commas. At most 8 rows."},
+    {key:"emailKey",label:"Declare unique non-null email",initial:"1",help:"1 enforces email as a key, 0 permits duplicate emails. id is always the primary key."},
+    {key:"key",label:"Attributes to classify",initial:"id+email",help:"Choose id, email, name, id+email, id+name or email+name."},
+  ]},
+  "kinetic.dbms.004.v1":{engine:"dependencyUpdate",title:"Locate an update anomaly, then normalize",predictionLabel:"Predict conflicting student IDs count",resultLabel:"Dependency conflicts",fields:[
+    {key:"rows",label:"Enrollment rows",initial:"1:10:Anu,1:20:Anu,2:10:Dev",help:"Use student:course:name rows. Start consistent with StudentID determining StudentName."},
+    {key:"row",label:"Enrollment row to edit",initial:"1",help:"One-based position in the input rows."},
+    {key:"name",label:"Replacement student name",initial:"Mira",help:"Start with a letter; up to 40 simple text characters."},
+    {key:"mode",label:"Storage design",initial:"repeated",help:"Choose repeated for copied names or normalized for Student and Enrollment tables."},
+  ]},
+  "kinetic.dbms.014.v1":{engine:"transactionVisibility",title:"Follow visibility before a rollback",predictionLabel:"Predict what T2 reads",resultLabel:"T2 observed balance",fields:[
+    {key:"committed",label:"Committed balance",initial:"100",help:"Whole number from 0 to 1000."},
+    {key:"pending",label:"T1 uncommitted balance",initial:"70",help:"Whole number from 0 to 1000. T1 later rolls back."},
+    {key:"mode",label:"Visibility model",initial:"postgres uncommitted",help:"Choose postgres committed, postgres uncommitted or hypothetical dirty. PostgreSQL never permits the hypothetical dirty read."},
+  ]},
+  "kinetic.dbms.extension.014.v3":{engine:"schemaChange",title:"Separate a schema change from a data change",predictionLabel:"Predict final schema column count",resultLabel:"Schema columns",fields:[...relationFields,
+    {key:"addEmail",label:"Add an email column",initial:"0",help:"0 keeps the schema. 1 applies ALTER TABLE after the data operation, adding a nullable email column."},
+  ]},
+  "kinetic.dbms.extension.015.v3":{engine:"relationChange",title:"Inspect the current relation after a change",predictionLabel:"Predict final tuple count",resultLabel:"Current tuples",fields:relationFields},
+};
+export function dbmsProfile(lessonId:string){return dbmsExperiments[lessonId as keyof typeof dbmsExperiments];}

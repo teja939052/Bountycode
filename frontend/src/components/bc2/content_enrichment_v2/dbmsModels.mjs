@@ -1,0 +1,109 @@
+// Public relational teaching models. SQL is illustrative; reference tests use real databases.
+const cell=(label,value)=>({label,value:String(value)});
+function integer(value,min=0,max=9999){
+  if(!["string","number"].includes(typeof value)||!String(value).trim()||!Number.isSafeInteger(Number(value))||Number(value)<min||Number(value)>max)throw Error(`Use a whole number from ${min} to ${max}.`);
+  return Number(value);
+}
+function name(value){const text=String(value).trim();if(!/^[A-Za-z][A-Za-z0-9_ @.\-]{0,39}$/.test(text))throw Error("Use 1–40 letters, digits, spaces, _, @, . or -; start with a letter.");return text;}
+function rows(value,width){
+  if(!String(value).trim())return [];
+  const data=String(value).split(",").map(row=>row.split(":"));
+  if(data.length>8||data.some(row=>row.length!==width))throw Error(`Use at most 8 rows, each with ${width} colon-separated fields.`);
+  return data;
+}
+function option(value,options){const text=String(value).trim().toLowerCase();if(!options.includes(text))throw Error(`Choose ${options.join(" or ")}.`);return text;}
+const quote=text=>"'"+text.replaceAll("'","''")+"'";
+const frame=(title,detail,cells)=>({title,detail,cells});
+
+function declaredKeys(input){
+  const emailKey=integer(input.emailKey,0,1)===1;
+  const selected=option(input.key,["id","email","name","id+email","id+name","email+name"]);
+  const incoming=rows(input.rows,3).map(([id,email,label])=>({id:integer(id),email:name(email),name:name(label)}));
+  const accepted=[],schema=`CREATE TABLE Student (id INTEGER NOT NULL PRIMARY KEY, email TEXT NOT NULL${emailKey?" UNIQUE":""}, name TEXT NOT NULL);`;
+  const source=[schema];
+  const cells=()=>[cell("Declared candidate keys",emailKey?"{id}, {email}":"{id}"),cell("Current rows",accepted.length),...accepted.map(row=>cell(`id ${row.id}`,`${row.email} · ${row.name}`))];
+  const frames=[frame("Declare keys before rows","A candidate key is minimal and unique in all legal states. Name is not declared unique, even if current names differ.",cells())];
+  for(const row of incoming){
+    const conflict=accepted.some(old=>old.id===row.id||(emailKey&&old.email===row.email));
+    source.push(`INSERT INTO Student VALUES (${row.id}, ${quote(row.email)}, ${quote(row.name)});`);
+    if(!conflict)accepted.push(row);
+    frames.push({...frame(conflict?"Reject a key conflict":"Insert a legal row",conflict?"The declared uniqueness constraint rejects this row. Existing rows are unchanged.":"The row satisfies the primary key and any declared email uniqueness constraint.",cells()),source_line:source.length});
+  }
+  const attributes=selected.split("+"),containsKey=attributes.includes("id")||(emailKey&&attributes.includes("email"));
+  const result=containsKey?(attributes.length===1?"candidate":"superkey"):"neither";
+  frames.push(frame("Test minimality",`${selected} is ${result}. This follows the declared constraints, not accidental uniqueness in the sample.`,[...cells(),cell("Selected attributes",selected),cell("Classification",result)]));
+  return {frames,result,rows:accepted,source:source.join("\n")};
+}
+
+function dependencyUpdate(input){
+  const records=rows(input.rows,3).map(([student,course,label])=>({student:integer(student),course:integer(course),name:name(label)}));
+  if(!records.length)throw Error("Enter at least one enrollment row.");
+  const seen=new Set(),studentNames=new Map();
+  for(const row of records){
+    const key=`${row.student}:${row.course}`;
+    if(seen.has(key))throw Error("Each student/course pair must be unique.");seen.add(key);
+    if(studentNames.has(row.student)&&studentNames.get(row.student)!==row.name)throw Error("Start with rows satisfying StudentID → StudentName, then change one name.");
+    studentNames.set(row.student,row.name);
+  }
+  const index=integer(input.row,1,records.length)-1,newName=name(input.name),mode=option(input.mode,["repeated","normalized"]),target=records[index];
+  const cells=()=>records.map(row=>cell(`Student ${row.student} · course ${row.course}`,row.name));
+  const frames=[frame("Start with a consistent relation","StudentID → StudentName is a declared rule about all legal data, not a conclusion inferred from this sample.",cells())];
+  let source;
+  if(mode==="normalized"){
+    source=["CREATE TABLE Student (id INTEGER PRIMARY KEY, name TEXT NOT NULL);","CREATE TABLE Enrollment (student INTEGER, course INTEGER, PRIMARY KEY(student, course), FOREIGN KEY(student) REFERENCES Student(id));",
+      ...[...studentNames].map(([id,label])=>`INSERT INTO Student VALUES (${id}, ${quote(label)});`),
+      ...records.map(row=>`INSERT INTO Enrollment VALUES (${row.student}, ${row.course});`),
+      `UPDATE Student SET name = ${quote(newName)} WHERE id = ${target.student};`,
+      "SELECT student, course, name FROM Enrollment JOIN Student ON student = id ORDER BY student, course;"];
+    for(const row of records)if(row.student===target.student)row.name=newName;
+  }else{
+    source=["CREATE TABLE Enrollment (student INTEGER, course INTEGER, name TEXT NOT NULL, PRIMARY KEY(student, course));",...records.map(row=>`INSERT INTO Enrollment VALUES (${row.student}, ${row.course}, ${quote(row.name)});`),
+      `UPDATE Enrollment SET name = ${quote(newName)} WHERE student = ${target.student} AND course = ${target.course};`,"SELECT student, course, name FROM Enrollment ORDER BY student, course;"];
+    records[index]={...target,name:newName};
+  }
+  frames.push({...frame("Apply one update",mode==="normalized"?"Update one Student tuple. Every joined enrollment reads the same name.":"Update one repeated copy. Other rows for the same student keep their earlier name.",cells()),source_line:source.length-1});
+  const groups=new Map();
+  for(const row of records){if(!groups.has(row.student))groups.set(row.student,new Set());groups.get(row.student).add(row.name);}
+  const conflicts=[...groups].filter(([,names])=>names.size>1).map(([id])=>id);
+  frames.push(frame("Check the dependency",conflicts.length?"Equal StudentID values now disagree on StudentName. This is an update anomaly.":"Every pair agreeing on StudentID still agrees on StudentName.",[...cells(),cell("Conflicting student IDs",conflicts.join(",")||"none")]));
+  return {frames,result:conflicts.length,rows:records,source:source.join("\n")};
+}
+
+function relationChange(input,schemaQuestion){
+  const incoming=rows(input.rows,2).map(([id,label])=>({id:integer(id),name:name(label)}));
+  if(new Set(incoming.map(row=>row.id)).size!==incoming.length)throw Error("Initial student IDs must be unique.");
+  const action=option(input.action,["insert","delete"]),id=integer(input.id),label=action==="insert"?name(input.name):"",addEmail=schemaQuestion&&integer(input.addEmail,0,1)===1;
+  const current=incoming.map(row=>({...row})),columns=["id","name"];
+  const source=["CREATE TABLE Student (id INTEGER NOT NULL PRIMARY KEY, name TEXT NOT NULL);",...current.map(row=>`INSERT INTO Student VALUES (${row.id}, ${quote(row.name)});`)];
+  const cells=()=>[cell("Schema columns",columns.join(", ")),cell("Declared key","id"),cell("Current tuples",current.length),...current.map(row=>cell(`id ${row.id}`,row.name+(columns.includes("email")?" · email NULL":"")))];
+  const frames=[frame("Inspect schema and instance","The schema exists even when the current instance is empty.",cells())];
+  let conflict=false;
+  if(action==="insert"){
+    conflict=current.some(row=>row.id===id);
+    source.push(`INSERT INTO Student VALUES (${id}, ${quote(label)});`);
+    if(!conflict)current.push({id,name:label});
+  }else{
+    source.push(`DELETE FROM Student WHERE id = ${id};`);
+    const position=current.findIndex(row=>row.id===id);if(position>=0)current.splice(position,1);
+  }
+  frames.push({...frame(conflict?"Reject duplicate key":"Apply a data change",conflict?"The key constraint preserves the existing instance.":"INSERT and DELETE affect current tuples, not the declared columns or key.",cells()),source_line:source.length});
+  if(addEmail){
+    columns.push("email");source.push("ALTER TABLE Student ADD COLUMN email TEXT;");
+    frames.push({...frame("Change the schema","ALTER TABLE adds a nullable column. Existing tuple count stays the same and each existing email is NULL.",cells()),source_line:source.length});
+  }
+  return {frames,result:schemaQuestion?columns.length:current.length,rows:current,columns,source:source.join("\n")};
+}
+
+function transactionVisibility(input){
+  const committed=integer(input.committed,0,1000),pending=integer(input.pending,0,1000);
+  const mode=option(input.mode,["postgres committed","postgres uncommitted","hypothetical dirty"]);
+  const dirty=mode==="hypothetical dirty",observed=dirty?pending:committed;
+  const frames=[
+    frame("Committed starting value","Both transactions begin from the committed value.",[cell("Committed balance",committed),cell("T1 pending write","none")]),
+    frame("T1 writes without committing","The writer has a pending version, not a new committed value.",[cell("Committed balance",committed),cell("T1 pending write",pending)]),
+    frame("T2 reads",dirty?"This hypothetical weak-isolation schedule permits a dirty read. It is not PostgreSQL behavior.":"PostgreSQL does not permit dirty reads. READ UNCOMMITTED behaves as READ COMMITTED here.",[cell("T2 observed balance",observed),cell("Visibility model",mode)]),
+    frame("T1 rolls back","Rollback discards the pending write. A dirty read can depend on a change that is later rolled back.",[cell("Committed balance",committed),cell("T1 pending write","discarded"),cell("Earlier T2 observation",observed)]),
+  ];
+  return {frames,result:observed};
+}
+export const dbmsModels={declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility};
