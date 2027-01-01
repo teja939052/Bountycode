@@ -8,6 +8,8 @@ import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
 import {translationUnitExperiments} from "./translationUnitExperiment";
 import {successivePercentageExperiments} from "./successivePercentageExperiment";
 import {fixedWindowExperiments} from "./fixedWindowCapability";
+import {cppObjectLifetimeExperiments} from "./cppObjectLifetimeExperiment";
+import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -23,6 +25,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -34,6 +37,8 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(translationUnitExperiments).map(id=>[id,"c"])),
   ...Object.fromEntries(Object.keys(successivePercentageExperiments).map(id=>[id,"quant"])),
   ...Object.fromEntries(Object.keys(fixedWindowExperiments).map(id=>[id,"dsa"])),
+  ...Object.fromEntries(Object.keys(cppObjectLifetimeExperiments).map(id=>[id,"cpp"])),
+  ...Object.fromEntries(Object.keys(dnsResolutionExperiments).map(id=>[id,"cn"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {
