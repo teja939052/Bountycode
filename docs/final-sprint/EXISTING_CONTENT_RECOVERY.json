@@ -1373,7 +1373,8 @@
     "Resolve 3,699 repeated standalone IDs and 77 exact standalone choice families; 145 embedded assessment lessons reuse formative choice families and require repair with fresh independent questions.",
     "Bind current 2,200 teaching slots to exact approved source/runtime outcomes; do not mistake 2,394 draft records or 2,050 old plan matches for this coverage.",
     "Complete independent assessment purpose/family, canonical skills, compiler/SQL execution, genuine review, authorized release and end-to-end learner verification.",
-    "All 15,500 review shortlist slots filled; resolve actual correctness, content equivalence, role exposure and review. Resolve 171 raw lesson cohort slot shortages and 189 missing explicit lesson skill mappings."
+    "All 15,500 review shortlist slots filled; resolve actual correctness, content equivalence, role exposure and review. Resolve 171 raw lesson cohort slot shortages and 189 missing explicit lesson skill mappings.",
+    "Review 5,960 shortlisted items without a unique source-backed skill link; 162 canonical skill gap tasks require missing formative/independent material, and 604 historical check pairs need exact objective and skill reconciliation. Source field presence is not evidence of quality or engine integration."
   ],
   "additional_question_source_candidates": [
     {
@@ -1877,8 +1878,8 @@
           "independent_review_shortlist": 1740,
           "formative_shortfall": 0,
           "independent_shortfall": 0,
-          "held_conflicts": 0,
-          "reserve_ids": 1808
+          "held_conflicts": 302,
+          "reserve_ids": 1506
         },
         "dsa": {
           "formative_target": 1650,
@@ -2650,6 +2651,527 @@
           "verbal.vocabulary"
         ]
       },
+      "module_question_link_coverage": {
+        "question_link_status": {
+          "ambiguous_metadata": 3262,
+          "unique_metadata_suggestion_review": 7802,
+          "missing_skill": 13800,
+          "source_hash_bound_gap_suggestion_review": 5,
+          "explicit_source_skill_review": 5052,
+          "hold_conflicting_skill": 403
+        },
+        "shortlist_link_status": {
+          "missing_skill": 5824,
+          "unique_metadata_suggestion_review": 4850,
+          "source_hash_bound_gap_suggestion_review": 5,
+          "explicit_source_skill_review": 4685,
+          "ambiguous_metadata": 136
+        },
+        "shortlist_source_feature_presence_only": {
+          "hint_material": 10321,
+          "explanation_material": 12808,
+          "misconception_material": 2108,
+          "repair_material": 0,
+          "visual_reference": 0,
+          "visible_case_material": 4542,
+          "hidden_case_material": 2605,
+          "provenance_material": 8926
+        },
+        "module_coverage": {
+          "lesson_rows": 2394,
+          "lesson_rows_with_both_skill_pools": 2394,
+          "lesson_rows_with_both_direct_shortlisted": 2176,
+          "lesson_rows_missing_formative_pool": 0,
+          "lesson_rows_missing_independent_pool": 0
+        },
+        "skill_count": 504,
+        "skills_with_both_review_roles": 342,
+        "skills_with_both_explicit_roles": 319,
+        "missing_formative_skill_ids": [
+          "aptitude.simplification",
+          "architecture.assembly_basics",
+          "architecture.cpu_components",
+          "architecture.io_devices",
+          "architecture.parallelism",
+          "architecture.registers",
+          "architecture.simd_misd",
+          "architecture.von_neumann_architecture",
+          "behavioral.adaptability",
+          "behavioral.bias_for_action",
+          "behavioral.conflict_resolution",
+          "behavioral.customer_focus",
+          "behavioral.innovation",
+          "behavioral.leadership",
+          "behavioral.ownership",
+          "behavioral.problem_solving",
+          "behavioral.teamwork",
+          "behavioral.time_management",
+          "behavioral_interview.stress_management",
+          "c.conditionals",
+          "c.loops",
+          "c.undefined_behavior",
+          "c.variables",
+          "coding.apis",
+          "coding.boolean",
+          "coding.data_organization",
+          "coding.git",
+          "coding.http",
+          "coding.naming",
+          "coding.return",
+          "communication.business_communication",
+          "communication.cover_letter",
+          "communication.email_etiquette",
+          "communication.grammar_fundamentals",
+          "communication.group_discussion",
+          "communication.para_jumbles",
+          "communication.presentation_skills",
+          "communication.reading_comprehension",
+          "communication.resume_writing",
+          "communication.sentence_correction",
+          "communication.verbal_reasoning",
+          "communication.vocabulary_building",
+          "computational_thinking.applying_to_unfamiliar",
+          "cs_fundamentals.caching",
+          "cs_fundamentals.distributed_systems_basics",
+          "cs_fundamentals.sql",
+          "dsa.big_o",
+          "dsa.binary_heap",
+          "dsa.binary_tree",
+          "dsa.deque",
+          "dsa.graph_traversal",
+          "dsa.invariants",
+          "dsa.linked_list_circular",
+          "dsa.linked_list_doubly",
+          "dsa.linked_list_singly",
+          "dsa.mathematical",
+          "dsa.mixed_problems",
+          "dsa.shortest_path",
+          "dsa.sorting_basic",
+          "dsa.sorting_efficient",
+          "internet.cdn",
+          "internet.dns",
+          "internet.http_https",
+          "internet.load_balancing",
+          "internet.network_security_basics",
+          "internet.rest_api",
+          "internet.sockets",
+          "internet.ssl_tls",
+          "internet.tcp_ip",
+          "interview.depth",
+          "interview.explanation",
+          "interview.problem_solving",
+          "interview.system_design",
+          "java.arrays",
+          "java.jre_jdk",
+          "java.packages",
+          "java.strings",
+          "networking.cdn",
+          "networking.graphql",
+          "os.containerization_basics",
+          "projects.architecture",
+          "projects.deployment",
+          "projects.design",
+          "projects.documentation",
+          "projects.testing",
+          "pseudocode.algorithm_correctness",
+          "pseudocode.bug_identification",
+          "pseudocode.comparisons_conditions",
+          "pseudocode.complexity",
+          "pseudocode.dry_running",
+          "pseudocode.recursion",
+          "pseudocode.strings",
+          "pseudocode.variables_state",
+          "python.boolean",
+          "python.branching",
+          "python.comparisons",
+          "python.composition",
+          "python.conditionals",
+          "python.data_organization",
+          "python.dictionaries",
+          "python.expressions",
+          "python.for_loops",
+          "python.garbage_collection",
+          "python.gil",
+          "python.inheritance",
+          "python.lists",
+          "python.loop_control",
+          "python.loops",
+          "python.nested_loops",
+          "python.oop_classes",
+          "python.recursion",
+          "python.return_values",
+          "python.scope",
+          "python.sets",
+          "python.variables",
+          "python.while",
+          "reasoning.input_output",
+          "reasoning.logical_puzzles",
+          "reasoning.nonverbal_reasoning",
+          "resume.ats_optimization",
+          "resume.formatting",
+          "resume.impact_statements",
+          "resume.keyword_usage",
+          "resume.tailoring",
+          "sdlc.agile",
+          "sdlc.deployment",
+          "sdlc.maintenance",
+          "sdlc.requirements",
+          "sdlc.scrum",
+          "sdlc.sdlc_phases",
+          "sdlc.testing",
+          "sdlc.waterfall",
+          "software_engineering.documentation",
+          "software_engineering.scalability_patterns",
+          "software_engineering.system_design_basics",
+          "sql.cross_join",
+          "system_design.caching",
+          "system_design.databases",
+          "system_design.detailed_design",
+          "system_design.high_level_design",
+          "system_design.load_balancing",
+          "system_design.message_queues",
+          "system_design.microservices",
+          "system_design.nosql",
+          "system_design.requirements_gathering",
+          "system_design.scalability",
+          "system_design.sql",
+          "system_design.trade_offs",
+          "technical_interview.coding_interview_patterns",
+          "technical_interview.pair_programming_interview",
+          "technical_interview.system_design_interview",
+          "technical_interview.whiteboard_coding"
+        ],
+        "missing_independent_skill_ids": [
+          "aptitude.simplification",
+          "architecture.assembly_basics",
+          "architecture.cpu_components",
+          "architecture.io_devices",
+          "architecture.parallelism",
+          "architecture.registers",
+          "architecture.simd_misd",
+          "architecture.von_neumann_architecture",
+          "behavioral.adaptability",
+          "behavioral.bias_for_action",
+          "behavioral.conflict_resolution",
+          "behavioral.customer_focus",
+          "behavioral.innovation",
+          "behavioral.leadership",
+          "behavioral.ownership",
+          "behavioral.problem_solving",
+          "behavioral.teamwork",
+          "behavioral.time_management",
+          "behavioral_interview.stress_management",
+          "coding.apis",
+          "coding.boolean",
+          "coding.data_organization",
+          "coding.git",
+          "coding.http",
+          "coding.naming",
+          "coding.return",
+          "communication.business_communication",
+          "communication.cover_letter",
+          "communication.email_etiquette",
+          "communication.grammar_fundamentals",
+          "communication.group_discussion",
+          "communication.para_jumbles",
+          "communication.presentation_skills",
+          "communication.reading_comprehension",
+          "communication.resume_writing",
+          "communication.sentence_correction",
+          "communication.verbal_reasoning",
+          "communication.vocabulary_building",
+          "computational_thinking.arithmetic_expressions",
+          "computational_thinking.comparisons_conditions",
+          "computational_thinking.debugging",
+          "computational_thinking.dry_running",
+          "computational_thinking.iteration",
+          "computational_thinking.logical_operators",
+          "computational_thinking.parameters_return",
+          "computational_thinking.pseudocode",
+          "cs_fundamentals.caching",
+          "cs_fundamentals.distributed_systems_basics",
+          "cs_fundamentals.sql",
+          "cs_fundamentals.virtual_memory",
+          "dsa.big_o",
+          "dsa.binary_heap",
+          "dsa.binary_tree",
+          "dsa.deque",
+          "dsa.graph_traversal",
+          "dsa.invariants",
+          "dsa.linked_list_circular",
+          "dsa.linked_list_doubly",
+          "dsa.linked_list_singly",
+          "dsa.mathematical",
+          "dsa.mixed_problems",
+          "dsa.shortest_path",
+          "dsa.sorting_basic",
+          "dsa.sorting_efficient",
+          "internet.cdn",
+          "internet.dns",
+          "internet.http_https",
+          "internet.load_balancing",
+          "internet.network_security_basics",
+          "internet.rest_api",
+          "internet.sockets",
+          "internet.ssl_tls",
+          "internet.tcp_ip",
+          "interview.depth",
+          "interview.explanation",
+          "interview.problem_solving",
+          "interview.system_design",
+          "networking.cdn",
+          "networking.graphql",
+          "os.containerization_basics",
+          "projects.architecture",
+          "projects.deployment",
+          "projects.design",
+          "projects.documentation",
+          "projects.testing",
+          "pseudocode.algorithm_correctness",
+          "pseudocode.bug_identification",
+          "pseudocode.complexity",
+          "pseudocode.dry_running",
+          "pseudocode.recursion",
+          "pseudocode.strings",
+          "python.conditionals",
+          "python.expressions",
+          "reasoning.input_output",
+          "reasoning.logical_puzzles",
+          "reasoning.nonverbal_reasoning",
+          "resume.ats_optimization",
+          "resume.formatting",
+          "resume.impact_statements",
+          "resume.keyword_usage",
+          "resume.tailoring",
+          "sdlc.agile",
+          "sdlc.deployment",
+          "sdlc.maintenance",
+          "sdlc.requirements",
+          "sdlc.scrum",
+          "sdlc.sdlc_phases",
+          "sdlc.testing",
+          "sdlc.waterfall",
+          "software_engineering.documentation",
+          "software_engineering.scalability_patterns",
+          "software_engineering.system_design_basics",
+          "sql.correlated_subqueries",
+          "sql.cross_join",
+          "system_design.caching",
+          "system_design.databases",
+          "system_design.detailed_design",
+          "system_design.high_level_design",
+          "system_design.load_balancing",
+          "system_design.message_queues",
+          "system_design.microservices",
+          "system_design.nosql",
+          "system_design.requirements_gathering",
+          "system_design.scalability",
+          "system_design.sql",
+          "system_design.trade_offs",
+          "technical_interview.coding_interview_patterns",
+          "technical_interview.pair_programming_interview",
+          "technical_interview.system_design_interview",
+          "technical_interview.whiteboard_coding"
+        ],
+        "missing_lesson_skill_ids": [
+          "aptitude.ages",
+          "aptitude.geometry",
+          "aptitude.mensuration",
+          "aptitude.ratio_proportion",
+          "aptitude.simplification",
+          "aptitude.speed_time_distance",
+          "aptitude.time_work",
+          "architecture.assembly_basics",
+          "architecture.cpu_components",
+          "architecture.io_devices",
+          "architecture.parallelism",
+          "architecture.registers",
+          "architecture.simd_misd",
+          "architecture.von_neumann_architecture",
+          "behavioral.adaptability",
+          "behavioral.bias_for_action",
+          "behavioral.conflict_resolution",
+          "behavioral.customer_focus",
+          "behavioral.innovation",
+          "behavioral.leadership",
+          "behavioral.ownership",
+          "behavioral.problem_solving",
+          "behavioral.teamwork",
+          "behavioral.time_management",
+          "behavioral_interview.stress_management",
+          "c.conditionals",
+          "c.functions",
+          "c.loops",
+          "c.operators",
+          "c.undefined_behavior",
+          "c.variables",
+          "coding.apis",
+          "coding.boolean",
+          "coding.data_organization",
+          "coding.git",
+          "coding.http",
+          "coding.naming",
+          "coding.return",
+          "communication.business_communication",
+          "communication.cover_letter",
+          "communication.email_etiquette",
+          "communication.grammar_fundamentals",
+          "communication.group_discussion",
+          "communication.para_jumbles",
+          "communication.presentation_skills",
+          "communication.reading_comprehension",
+          "communication.resume_writing",
+          "communication.sentence_correction",
+          "communication.verbal_reasoning",
+          "communication.vocabulary_building",
+          "computational_thinking.applying_to_unfamiliar",
+          "computational_thinking.arithmetic_expressions",
+          "computational_thinking.boolean_logic",
+          "computational_thinking.comparisons_conditions",
+          "computational_thinking.counters_accumulators",
+          "computational_thinking.debugging",
+          "computational_thinking.dry_running",
+          "computational_thinking.iteration",
+          "computational_thinking.logical_operators",
+          "computational_thinking.loop_boundaries",
+          "computational_thinking.nested_iteration",
+          "computational_thinking.parameters_return",
+          "computational_thinking.pseudocode",
+          "computational_thinking.short_circuit",
+          "computational_thinking.understanding_problems",
+          "cs_fundamentals.caching",
+          "cs_fundamentals.distributed_systems_basics",
+          "cs_fundamentals.sql",
+          "cs_fundamentals.virtual_memory",
+          "dsa.big_o",
+          "dsa.binary_heap",
+          "dsa.binary_tree",
+          "dsa.complexity",
+          "dsa.deque",
+          "dsa.graph_traversal",
+          "dsa.invariants",
+          "dsa.linear_search",
+          "dsa.linked_list_circular",
+          "dsa.linked_list_doubly",
+          "dsa.linked_list_singly",
+          "dsa.mathematical",
+          "dsa.mixed_problems",
+          "dsa.monotonic_stack",
+          "dsa.queue",
+          "dsa.shortest_path",
+          "dsa.sorting_basic",
+          "dsa.sorting_efficient",
+          "internet.cdn",
+          "internet.dns",
+          "internet.http_https",
+          "internet.load_balancing",
+          "internet.network_security_basics",
+          "internet.rest_api",
+          "internet.sockets",
+          "internet.ssl_tls",
+          "internet.tcp_ip",
+          "interview.depth",
+          "interview.explanation",
+          "interview.problem_solving",
+          "interview.system_design",
+          "java.arrays",
+          "java.jre_jdk",
+          "java.packages",
+          "java.strings",
+          "networking.cdn",
+          "networking.graphql",
+          "os.containerization_basics",
+          "projects.architecture",
+          "projects.deployment",
+          "projects.design",
+          "projects.documentation",
+          "projects.testing",
+          "pseudocode.algorithm_correctness",
+          "pseudocode.bug_identification",
+          "pseudocode.comparisons_conditions",
+          "pseudocode.complexity",
+          "pseudocode.dry_running",
+          "pseudocode.recursion",
+          "pseudocode.strings",
+          "pseudocode.variables_state",
+          "python.arrays",
+          "python.boolean",
+          "python.branching",
+          "python.collections",
+          "python.comparisons",
+          "python.composition",
+          "python.conditionals",
+          "python.data_organization",
+          "python.debugging",
+          "python.dictionaries",
+          "python.expressions",
+          "python.for_loops",
+          "python.functions",
+          "python.garbage_collection",
+          "python.gil",
+          "python.inheritance",
+          "python.iterators",
+          "python.lists",
+          "python.loop_control",
+          "python.loops",
+          "python.nested_loops",
+          "python.oop",
+          "python.oop_classes",
+          "python.recursion",
+          "python.return_values",
+          "python.scope",
+          "python.sets",
+          "python.strings",
+          "python.variables",
+          "python.while",
+          "reasoning.classification",
+          "reasoning.input_output",
+          "reasoning.logical_puzzles",
+          "reasoning.nonverbal_reasoning",
+          "resume.ats_optimization",
+          "resume.formatting",
+          "resume.impact_statements",
+          "resume.keyword_usage",
+          "resume.tailoring",
+          "sdlc.agile",
+          "sdlc.deployment",
+          "sdlc.maintenance",
+          "sdlc.requirements",
+          "sdlc.scrum",
+          "sdlc.sdlc_phases",
+          "sdlc.testing",
+          "sdlc.waterfall",
+          "software_engineering.documentation",
+          "software_engineering.scalability_patterns",
+          "software_engineering.system_design_basics",
+          "sql.correlated_subqueries",
+          "sql.cross_join",
+          "sql.stored_procedures",
+          "system_design.caching",
+          "system_design.databases",
+          "system_design.detailed_design",
+          "system_design.high_level_design",
+          "system_design.load_balancing",
+          "system_design.message_queues",
+          "system_design.microservices",
+          "system_design.nosql",
+          "system_design.requirements_gathering",
+          "system_design.scalability",
+          "system_design.sql",
+          "system_design.trade_offs",
+          "technical_interview.coding_interview_patterns",
+          "technical_interview.pair_programming_interview",
+          "technical_interview.system_design_interview",
+          "technical_interview.whiteboard_coding"
+        ],
+        "publication_authorized": false,
+        "skill_gap_tasks": 162,
+        "historical_check_pairs": {
+          "source_pairs": 604,
+          "planning_id_only_skill_unverified": 413,
+          "planning_id_not_in_current_intake": 191
+        }
+      },
       "approved_by_this_report": 0
     },
     "owner_packets": {
@@ -2660,126 +3182,126 @@
           "group": "c",
           "path": "teja/c-001.jsonl",
           "records": 101,
-          "sha256": "c83d723c3fa383bf991bb0e4a4ce710813092a220a8eb705de9630cb2b0765c3"
+          "sha256": "203b92109fc3fe4e2efb0349d53bf92167d0bf891e3776f56416018722f96963"
         },
         {
           "owner": "teja",
           "group": "cn",
           "path": "teja/cn-001.jsonl",
           "records": 75,
-          "sha256": "12426520e399369a79f7a40a73c2cad9a87ad50a965e73ba3e4b76b3f0741809"
+          "sha256": "5101e9ff2bd0b0f29ca123e48243d8b90b75380a385dc0b43d15df14108163fd"
         },
         {
           "owner": "teja",
           "group": "cpp",
           "path": "teja/cpp-001.jsonl",
           "records": 121,
-          "sha256": "9993f72e993f0117fe8128b42fdd5a727a5c4e6d8d66dae27d46b2cc37996ae8"
+          "sha256": "ccf3e9c2cbe99bbafa3f72247142fe63fc96133e1b5774668d68c67444053e9e"
         },
         {
           "owner": "teja",
           "group": "ct",
           "path": "teja/ct-001.jsonl",
           "records": 152,
-          "sha256": "97cce395ce1a828d26ef2e49172a6c6a46916b51273d1b7d8bf8ea4255041314"
+          "sha256": "910f8e185b6667392a61c47e6ce4d83eb773420d1a90c72d91d427b507f77b19"
         },
         {
           "owner": "teja",
           "group": "dbms",
           "path": "teja/dbms-001.jsonl",
           "records": 85,
-          "sha256": "3f2ab9f5165a726c349587b3a2dc08f6d2a81fc891ebab0db39b7fa6becc660d"
+          "sha256": "3d7338e5a94aa88d2d8e576fae268dc810661c2c594029e7ac2305c0e5d07267"
         },
         {
           "owner": "teja",
           "group": "dsa",
           "path": "teja/dsa-001.jsonl",
           "records": 478,
-          "sha256": "86ae1462ddeb8d434e7caf11277493d7abfd7920063a3e42a3fa381b2662cbe2"
+          "sha256": "4d49c8e2f599f69ce105d75687a0c8628c88252d3563e39b4b725e4e6a05caf3"
         },
         {
           "owner": "teja",
           "group": "git_se",
           "path": "teja/git_se-001.jsonl",
           "records": 64,
-          "sha256": "1ad5ea314b9e968a0039ad46c7c43e06bb835bfbeb02608f0a794f0ffd3715e2"
+          "sha256": "ccb5ec4d2d0e248f3a5b1a1996337797b764fce17d45bc5b6533063532c333f3"
         },
         {
           "owner": "teja",
           "group": "interview",
           "path": "teja/interview-001.jsonl",
           "records": 90,
-          "sha256": "2641088125ce2edfb9b069167e07f8d1a771956eaa1719b405520b0cea043328"
+          "sha256": "1985fac6ef7f445695ce984ec82587ed0eeb9bf4f5bae18000b8be1b04ccd855"
         },
         {
           "owner": "teja",
           "group": "java",
           "path": "teja/java-001.jsonl",
           "records": 131,
-          "sha256": "9badb7d466326ad0a8509900e994871eae38311a79336ba50f49d1a9304b21e2"
+          "sha256": "4769f11d0d88447518238a63f5e2fa5494f58ad1e7a23d8e32e42bb20c23fec8"
         },
         {
           "owner": "teja",
           "group": "oop",
           "path": "teja/oop-001.jsonl",
           "records": 60,
-          "sha256": "dbf29af1ebcd1492873147c79151e96a75e7f9e1ea52f29b6d32fd0c871bd846"
+          "sha256": "db768816b2fc85a76226811eaee1c58e87e9c68a7c91a34bec930429d146059e"
         },
         {
           "owner": "teja",
           "group": "os",
           "path": "teja/os-001.jsonl",
           "records": 91,
-          "sha256": "8f7fdb198ab0e1d4a49b33e99c5b9b207c5d14c3a97cfd287c076b1b7b2e7854"
+          "sha256": "fa5a97182abc11248dd4c8a18244a553b86505d3ba69497da237a479137119f5"
         },
         {
           "owner": "teja",
           "group": "pseudocode",
           "path": "teja/pseudocode-001.jsonl",
           "records": 122,
-          "sha256": "6ccb3bd7a8846436cae73bb440186775e4c56d76d557861cecb5dc94e8a5d6fc"
+          "sha256": "ba02387c77682de4250499d3d8a4a6fefb39ef445b0b9ff2e32f69ddd2384493"
         },
         {
           "owner": "teja",
           "group": "python",
           "path": "teja/python-001.jsonl",
           "records": 111,
-          "sha256": "19a8c53db2cd3f2d4980c3ff3037403dff13483d860cc60004d67d06ad3e3ab3"
+          "sha256": "bd1c8eee137656ba1fe6fdef148a06fb5bb5c06ef300f4d9ae9d317b4cf405fc"
         },
         {
           "owner": "teja",
           "group": "quant",
           "path": "teja/quant-001.jsonl",
           "records": 180,
-          "sha256": "fc603221bb1d242d5f14beac62f4ad9218b5d7311802896277bd87ec3cfe7ef5"
+          "sha256": "79f8dbea623bcf1c5618e12f7cf3aaff30d02aa0193930d839cfd5e6e602a47d"
         },
         {
           "owner": "teja",
           "group": "reasoning",
           "path": "teja/reasoning-001.jsonl",
           "records": 140,
-          "sha256": "e1df611612c1c0e843160d58645cbe84a26a75da11a274d73b6c9f5176e6767c"
+          "sha256": "d03cef79497d5136c6e16f8727c5bf34b3b943404c319a88cbce8a007643a1cc"
         },
         {
           "owner": "teja",
           "group": "shared_programming",
           "path": "teja/shared_programming-001.jsonl",
           "records": 196,
-          "sha256": "466bed85d62bb400481f25d220c3813df2948c74f2fe88776f860b06ef9ac663"
+          "sha256": "3398d9f5220b4b7e428bb489d9771c31c9d92b305a955d0cda695046b4c268d6"
         },
         {
           "owner": "teja",
           "group": "sql",
           "path": "teja/sql-001.jsonl",
           "records": 105,
-          "sha256": "107e4e40188281f1fba944d4dfe1e8cb58cc13e54cdd2e204c4e72ad0baa486d"
+          "sha256": "c2da4e56e41bba6755255d27cca707c40e96d8c54e8b7b6367e078ef9b445043"
         },
         {
           "owner": "teja",
           "group": "verbal",
           "path": "teja/verbal-001.jsonl",
           "records": 92,
-          "sha256": "4ea9f9dadee2168f8dbd865233e89cbd953d63627dded4228253003c55ddc126"
+          "sha256": "de99fdf60fa6a9ed1d12a4587074998c66befe741a567c5110160a40c5b7f8f4"
         },
         {
           "owner": "teja",
@@ -3003,469 +3525,646 @@
           "group": "coding_unallocated",
           "path": "jagadeesh/coding_unallocated-001.jsonl",
           "records": 500,
-          "sha256": "bcb3a68ea5362538a4a165b12fb4bd4020496d04226e34e021b633f822f51cce"
+          "sha256": "156eb44929412a3216ac9daffe40ed9f870f701e6ce6306ebf917e2d99636068"
         },
         {
           "owner": "jagadeesh",
           "group": "coding_unallocated",
           "path": "jagadeesh/coding_unallocated-002.jsonl",
           "records": 307,
-          "sha256": "0aa3322e7f707920fac60801a9042c206d6250090aed31df95219777f3914987"
+          "sha256": "b9613b8dd35b2549dfe99ff7b622099df96c0e0cbb095e69a39aa66093818353"
         },
         {
           "owner": "jagadeesh",
           "group": "cross_stream_unallocated",
           "path": "jagadeesh/cross_stream_unallocated-001.jsonl",
           "records": 133,
-          "sha256": "7ffe43ef2a2504881f79fb291048b86a3b040dc036025926a483907d86e93776"
+          "sha256": "ed49273b16098bd6b2a9a24ea483ff94326ca46764fddfa43651646b8028eeda"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-001.jsonl",
           "records": 500,
-          "sha256": "3f89f295e8427d804c99cb1ff121b1e5cd7fff863fd1ad1bb86916115bebe366"
+          "sha256": "cb0353261fa63793e5330819ee8bb456c4ef29fb9e2c24453bde8f7fb9670976"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-002.jsonl",
           "records": 500,
-          "sha256": "b8204f30dbd15b3cfc8f08e78f23bbfe4ce19db06f8bf14ac24df2c8437dcfa3"
+          "sha256": "9f18c0cc70d1a5a8a410edffcc730f5f87b71dbb68aded57d1f8331ca2e77e16"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-003.jsonl",
           "records": 500,
-          "sha256": "657865f1116ae49bc23a9208635509f0767a5910619a01fd9dd9ef2914bb2f57"
+          "sha256": "1a09ad3518e91befd0b47299341d7f6cf8f8afbf7b4d1bb6fe222c379713f0ab"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-004.jsonl",
           "records": 500,
-          "sha256": "685f1e322c4969f536561a64d4df1d0b24669b3261bfd53790b5992fa724a250"
+          "sha256": "9fef8571f0478f0513b7bc7d87e6396fb413b75d2793650cf34a7662387a24d7"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-005.jsonl",
           "records": 500,
-          "sha256": "ff37f119033adb1211eeba58b624b7b1058fc10b1c24941aac4789ba26f9f1e1"
+          "sha256": "6c15cedaf5f2d02984b9fe8ada576e614f9cba0a1a5cc4bbe439210706728aa4"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-006.jsonl",
           "records": 500,
-          "sha256": "ad50fa0aab73c367a3af62b49a61d7264e150778251ba903637d96a6656a3d91"
+          "sha256": "6dc5951972a73ef9dbdb65e7ec0d90973c56047b46ee53a40efff5b61a36c7aa"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-007.jsonl",
           "records": 500,
-          "sha256": "fe2d5a400615df5d817311d2d37f1524e830ffd6e830becac03c5eec66aae460"
+          "sha256": "6df51e10aeb1359f95c8c8471407e530db00b69ddd2c7000bf86c54952d16520"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-008.jsonl",
           "records": 500,
-          "sha256": "37dcb119acf69165c64bc399f8a90fa81325003cb6aefe6bfc71668c205544fa"
+          "sha256": "2d6bd44d4e4f5f7baa16555fe5b9d3739730343d5224b4af01b69626259174f3"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-009.jsonl",
           "records": 500,
-          "sha256": "4ef4d62fa191240144530cb36b3c57166ffd205a3a2a520c3ee6ecd8a73ece20"
+          "sha256": "317cecd7e2e86f97c06f902375587d9afb6994bd78f6767dae036adcf98a3fa9"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-010.jsonl",
           "records": 500,
-          "sha256": "778077d7a773d7c3066452b0fa6637f47b0ab6d8d111da884ffe73e7135448f2"
+          "sha256": "3bdc024d321de54556244729d3de83be0a011617d98dd543b98dc9f5e9af2c3a"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-011.jsonl",
           "records": 500,
-          "sha256": "dc7d2435c3eeb9e4f084b483728ba58ba33fb72b8c21bcdeea4fb991d8a88228"
+          "sha256": "d1ae2687046c1f27bb46726169117c9d83cd3f62938897eeacd1e17eb055f16e"
         },
         {
           "owner": "jagadeesh",
           "group": "cs_career",
           "path": "jagadeesh/cs_career-012.jsonl",
           "records": 386,
-          "sha256": "9b9662cabe8795b9028b4497aea95cc432281056fc8476fc4645fa02d76dcc10"
+          "sha256": "86b4e4b24bab2c45859b288f3fac1b1bc22f5443eaddad2524b0dc3fc45414bf"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-001.jsonl",
           "records": 500,
-          "sha256": "d2d0699d49c9da3a44039e1af4868fcb987f01472682e2ec25a8e8e0dd941f7c"
+          "sha256": "1d9d7140d741f590999707c1d4f3dd97227658dbc8bc91a2abb8d83202559360"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-002.jsonl",
           "records": 500,
-          "sha256": "6ff4d1a5a91f2cc15b723434f435208396d026c4aabe415f5a67c8295348af7b"
+          "sha256": "61f51dfa1dbcde5c837c223aee890a468669dfa2defae8517409b52b0a153b52"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-003.jsonl",
           "records": 500,
-          "sha256": "f1cd33e0329b931c14da5f88106a6f9d538c02990c63fff52009f582547ac9e4"
+          "sha256": "d7449e7bd7724015ea532800faaca0f03941063f631d189949de9dacc2de0703"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-004.jsonl",
           "records": 500,
-          "sha256": "f230d95f17157ffad4f790d2a8e29b31132f3eeb8cfd5d16b1c3175a10408207"
+          "sha256": "fcf0845a5b61ca6afa611bb9b13b6ed473a92f1c8641a1a0e0955c8bf3b43237"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-005.jsonl",
           "records": 500,
-          "sha256": "767d1087415662837bd97d85469088b509fb9af1b99e576f6954b5d22ec7a3a5"
+          "sha256": "da887042925dbdb60e46529ec4c2a86e2c393d4f2e0987910ea8e880e3b055a8"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-006.jsonl",
           "records": 500,
-          "sha256": "2bf450c33dbdab5c616940408950230830127bf86fbb3969c7807de5b5d42be2"
+          "sha256": "754e0b7e32e0aab8ef58b33d00bb295ba5c9a7f018f6b6c3919aa851dd50fb24"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-007.jsonl",
           "records": 500,
-          "sha256": "eff04364640420c1c79a6428ac2642c5c152c5ebff6bf9ffe4c5f040f9ade245"
+          "sha256": "8978eb8235f128e170ae934078a7b5dfe327099f27266eba130afaacc57fb01b"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-008.jsonl",
           "records": 500,
-          "sha256": "042906aa62a5a39dc021c5a0880ebeaa463b937a21b6a97cd80de811b264c8e5"
+          "sha256": "c5f58fa4e87f79fee70b692ae0cb893483cb9aff371677bdc0f90766cc632855"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-009.jsonl",
           "records": 500,
-          "sha256": "c0bc792a89ed96810aa4fb64e736dbe40fc1443ef36c0eb075d030959ea118db"
+          "sha256": "ca2fbb596145ac78d7ffc4f003a9d2d14257a793b5e5aa14ec0652ba5d817789"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-010.jsonl",
           "records": 500,
-          "sha256": "d209888f754a4003606d34b0e7f48bc73a87dff457067fcf9e5441374cca3399"
+          "sha256": "ed75ebc60597ea3cb9dd130b8f262915ff6b7004cb4f03ec50bea8852d0af080"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-011.jsonl",
           "records": 500,
-          "sha256": "4e318c88c98ec2debe410a8554899ff9c5ce0b203acd927f519b04f95ee98655"
+          "sha256": "5c5c09d7b407bc6cf9c853b312bf9b17d3a1e04f0d92b266213bc53b45c6fd4c"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-012.jsonl",
           "records": 500,
-          "sha256": "66afa848ddecde9de2c9353eb9dcb7ce682cb508009116206817156c476cfcbe"
+          "sha256": "24206456a345bca14160cf3281d96109781d496d3f817ac20b3f3948273d2fbc"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-013.jsonl",
           "records": 500,
-          "sha256": "946a1baf196008d74c40e99db8c355d05c2f2d5fae0e8d7bdac881c1400ed2ea"
+          "sha256": "a77c5da17a4d91b8190a51b14db4dcba75b703a12cd604f9ba7f7d2327655dc6"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-014.jsonl",
           "records": 500,
-          "sha256": "d1db86fc501e0f17791cda794d30d23bcc6d591667792e42b83c63b246206571"
+          "sha256": "eff74f0887c0665bd07a06a554855c70f8be59b43967ba35205a4526d5feaa4e"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-015.jsonl",
           "records": 500,
-          "sha256": "db293b19017209b7e16a7ffc7dbb9e46d2a2fdf17ce5858fa59dd90db1794521"
+          "sha256": "e1d0f0bbf34db61c50f62f09cdb7ebad55bb402fe4d6e3c15db4c6114629369f"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-016.jsonl",
           "records": 500,
-          "sha256": "e4351c5a4a4a70403f7fa07f51c5c21c725552c81ecee8caa864aa578cdd5b96"
+          "sha256": "94c38bd1ace42840361d43bb22a5e7fba96899d6ae95e96aa37fe6537d28f75b"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-017.jsonl",
           "records": 500,
-          "sha256": "ad0bdc1a174a2dad051f48537e71ee2c7f36660959abd38d9bef8e62bc7874d2"
+          "sha256": "ea2594fbd4977f956422752c20039b4913851d2723a86ce07c924ae061a1d8d6"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-018.jsonl",
           "records": 500,
-          "sha256": "369dca318cd8c2458ca97282f8d4f2679f6bb43faf5ac75be12e2a293dff9ce6"
+          "sha256": "77b49d2c95d800b251039febd888174b0da7f1c4788c1ed7a95939fc55f033a9"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-019.jsonl",
           "records": 500,
-          "sha256": "49ba335dbb94462e278d04eecc1425d358fde6c1f01c5248367a76e276ad40bf"
+          "sha256": "c1eeea46f59dbc71ea1c5cfb7bd012f14bef9d040330f3a95f9486bfe111ab0d"
         },
         {
           "owner": "jagadeesh",
           "group": "dsa",
           "path": "jagadeesh/dsa-020.jsonl",
           "records": 69,
-          "sha256": "f712d323d0366e8c8f7c995c7a5d82f69011f6b7aaf5162801b087f48669e2b4"
+          "sha256": "71d3a411057a3bcb1e96c73b1d451a2bd3e15e7c27ac70a8f00727277f17b9c7"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-001.jsonl",
           "records": 500,
-          "sha256": "b80f47eb0e4c084d00bf634942c92d146e5d1283d1ea8d7c3dae1a7989579a3d"
+          "sha256": "34d0b3de55bf017380e31b152bdd3c9ca72dc5f1d976cde3d81dff525be2755f"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-002.jsonl",
           "records": 500,
-          "sha256": "ff12872eff0870658fe45a401f18b8b0ec0c858847ec8f7b3e9c139644c6a98c"
+          "sha256": "97fe782f5baa40f3a671c310456ff19dc89078118396e77c91a2653ff1d56eac"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-003.jsonl",
           "records": 500,
-          "sha256": "59e4ade6c22032c308cd1a631f36c0691f87cec67f1f45b4b6cecb785c5c5796"
+          "sha256": "598a3df83d0187c0c4a7de8c974ed7c13a987b73bb4681e9cdbefdb337e5e94e"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-004.jsonl",
           "records": 500,
-          "sha256": "5a0bea85479933ecb6bcbaf545b5fe607d8051dcc62e93d8f2cf91a995135ecd"
+          "sha256": "5270f82c6c2fc3b334573fbae958162e3e8d26e3779d7d61da72e9030ef792cf"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-005.jsonl",
           "records": 500,
-          "sha256": "be67808277aa95fbf76aba938c0671a4467733dd9c86092293a541ae73659aca"
+          "sha256": "9a2a6508882607005606d9f737fbcbb0378cc4d96cf76d8ebb35fc123bdd645f"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-006.jsonl",
           "records": 500,
-          "sha256": "f9b02e64d1a5796a689360c4ec2c90be9dbab7f9f5ffa2f1e7912b32059b934d"
+          "sha256": "eee0c3a58e577ce73ff30f03d7a7dd63762417d5fa9a37e9302e3ce5784ac35d"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-007.jsonl",
           "records": 500,
-          "sha256": "67de45a8b430b2e26854692d7fac4b07e5db50a532071059d39998df29c92351"
+          "sha256": "341678357a011a47e5fa480f602fa256e55b57d64e95656091237f4d735bde08"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-008.jsonl",
           "records": 500,
-          "sha256": "a7e532877763d9d20a749b8658f16fde35859c6b6ea382d4d4979a0422f89578"
+          "sha256": "c6cad13679c27461d44621fd5d6eda9f5a05e4546f205059dcbeb5df26bca621"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-009.jsonl",
           "records": 500,
-          "sha256": "369478d3c721e5644e21babbc0e9e779fea374f429a39935c27f48b59decf119"
+          "sha256": "63fe740256816dd32d183a61e2e82fb40600f55305515c3a92ffb70e494cc325"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-010.jsonl",
           "records": 500,
-          "sha256": "868284d5c7d49fe9ecf06fb5b41bfffd4783de452b0e6c4d217c8f9c49473f95"
+          "sha256": "4390834fb826697431ea7f70fe6f696c8e5b73835a1a87bd271444b2a06ebce4"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-011.jsonl",
           "records": 388,
-          "sha256": "f8223ffcc9b53b8651508c22a82688a4311b498321cfef16490d3078f3a33fad"
+          "sha256": "603f359134e5fe02e64abcf8bcef66432c18c7d0670dad8fc1ea247411a8b453"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-001.jsonl",
           "records": 500,
-          "sha256": "d9caff836fc4bca8d66ca3ce3d957f18161648e945323f5fd7fc2826e074a3a1"
+          "sha256": "bcd7622c2b6892b9636f148864a1347c6611756cb71fadd2b50dae535c887ee9"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-002.jsonl",
           "records": 500,
-          "sha256": "f80d70ee7927a6d3c6dbb6f2862ba1043cbb2883a70ce3e4950f9ad6e9ea4f92"
+          "sha256": "b8ba40c1787842c3f47dcae7f3e58c66c0e85b526b8d1f52c0058edc46deb56b"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-003.jsonl",
           "records": 500,
-          "sha256": "2c8e3ecfbaa2f65b01059f959a67e84d8cf31024346bc1cc28f3871d4f629aba"
+          "sha256": "286aa0937f7782588d4e3fb0d9a7cddcea336d62ce89712e997b4fd7c8428322"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-004.jsonl",
           "records": 500,
-          "sha256": "eec0fab7dd8d67eb96910e953e46f39d6708eeeee0be733c79731fdbe0dbe20b"
+          "sha256": "bb46b2385fefc900983d1f0e9612c99018cc950333a71c3de5931f945fee0e33"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-005.jsonl",
           "records": 500,
-          "sha256": "da548b72290ab651ea69dcbee4467968a75f4b3339aca523a2c6a9f0a39e4ce2"
+          "sha256": "3ae7fadbc2fa4281a3954e27dcbaa090ad819fe3326672e5f020285e228b1157"
         },
         {
           "owner": "jagadeesh",
           "group": "quantitative",
           "path": "jagadeesh/quantitative-006.jsonl",
           "records": 455,
-          "sha256": "75d7b0f2bd6cf49a5bee57aa335d1ef4dde5be9f236f9ed735ee379923cf31a8"
+          "sha256": "2461f2ceff36945bf11d33949c595d62cc161dcb3473c71ece7a7ab60db534d4"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-001.jsonl",
           "records": 500,
-          "sha256": "aab54023736d2c11b2645f5d168a3eea0aa7840e81641b6443c3428a279f67c6"
+          "sha256": "81c8dfe312c28dc8170a2337593c139e4fff06123ea12de556f007f7261279e3"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-002.jsonl",
           "records": 500,
-          "sha256": "3021152fcf2ffadc7fda24cea557ae9f10932cee9d666dbdbd9ab1871de34707"
+          "sha256": "f6347ca4a500ea245e4825c536d63b08bb4ad3dc747991166f4f80995e9c8e5e"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-003.jsonl",
           "records": 500,
-          "sha256": "25b24d3839fcacc4c6429cc4799ff41782466408e3e86a5ae743c551ab4e7e20"
+          "sha256": "4bd7b3eb7986b5409ba51721e08bb6e9ecf6b5188bcd1cb50fe0c9449db40a00"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-004.jsonl",
           "records": 500,
-          "sha256": "8e2e829ea8904a0ccccabb048ea0594eaacea0467401818b77f63e6365b68e74"
+          "sha256": "3fddeb498d231006e0f6ef791abc62f4680e660b06b00d52559d73900c705be8"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-005.jsonl",
           "records": 207,
-          "sha256": "1617d09dc926f626a118d5c42f0bc6e3a7419236d782f076e2f4b97ba91d357f"
+          "sha256": "e8984a25bc9b2e7513d28aadd394ad3c60917ed91cec92bef22ed9f3fb106a2c"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-001.jsonl",
           "records": 500,
-          "sha256": "ac9c87c0c930cf3660608527ad26725e5bbaf5babb85edebedffd52f808acac8"
+          "sha256": "2389eab4a43f6ec6a5f9bb227818bb8f0ee591ebeb7d53e599bf5308ca8a889b"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-002.jsonl",
           "records": 500,
-          "sha256": "3f23888673506ad0652f94375108d8ad72ebb946a9be0a7435f2c7bf5921abee"
+          "sha256": "87d587edcb0f4260419f170eeb26b7c6811790b68d01184a71b973a5cee5e72d"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-003.jsonl",
           "records": 500,
-          "sha256": "4a7717e562b5d33764aa0eb57bf6277cd28add99a8cf349d0062bc4904d8a193"
+          "sha256": "5265c2994b5cdd01b900f6dd64a9832c1c8bed996c86912d56795fb18e9d5363"
         },
         {
           "owner": "jagadeesh",
           "group": "sql_dbms",
           "path": "jagadeesh/sql_dbms-004.jsonl",
           "records": 15,
-          "sha256": "4b800b1663f40a34d83d97a27edef36621e06d69684b46a1cd1636a6717f15e1"
+          "sha256": "10e01c2678e45a5c41e2ce3e7544380c9ebf20bd66e4daa08c2a12e89468cb03"
         },
         {
           "owner": "jagadeesh",
           "group": "unallocated",
           "path": "jagadeesh/unallocated-001.jsonl",
           "records": 23,
-          "sha256": "277d905d11174edcce9ec810b1930f9cc68a0dae78e5efd3a16834dfbd0d0d10"
+          "sha256": "9c4598f984abfb1844b7d465e553eebf40f22c25c06106eb7b5450b14a153e47"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-001.jsonl",
           "records": 500,
-          "sha256": "d1ba461bc0100314d5199b67fc89592ecd4ce9531ca561da9506d7a1c5adcde0"
+          "sha256": "9b17512ff112fd4d5aab8ffb3c6a3732ab0bbaf193f878aff22503541cda4dc4"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-002.jsonl",
           "records": 500,
-          "sha256": "b159c68c93dd678c7eb561f0940aa744009a3da2aa9203d36352265d260c5745"
+          "sha256": "592592a0422f3c6c00f781a56b673249c0794d09f3de6fd977c78d723de1cc4e"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-003.jsonl",
           "records": 500,
-          "sha256": "72b4ce8cc88fb83ee3639bff802fc32c6c581d6c79a7a1b514f3a4337f2a5e11"
+          "sha256": "865ea68d4ee33bc9e14ac7946aafc22e0640c3a77c90ec18bd0c1500684d9dff"
         },
         {
           "owner": "jagadeesh",
           "group": "verbal_communication",
           "path": "jagadeesh/verbal_communication-004.jsonl",
           "records": 341,
-          "sha256": "a03ad85c34874d2bf2e42e3322cabaf624741ef3c5fc6056452baa16bdf36733"
+          "sha256": "b53251b348b5e94b6d8d999e72f49d0e2deac4e34e7c152de5c2e14085202bab"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_aptitude",
+          "path": "jagadeesh/gap_aptitude-001.jsonl",
+          "records": 1,
+          "sha256": "c3ec49be303ef1faffb9a4bbbf554bf55e4ae300677682887f34065325c47563"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_architecture",
+          "path": "jagadeesh/gap_architecture-001.jsonl",
+          "records": 7,
+          "sha256": "fb205423be14aee384afd35ab5337a58c4dcd61c9a41ca11d81328deabd2a979"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_behavioral",
+          "path": "jagadeesh/gap_behavioral-001.jsonl",
+          "records": 10,
+          "sha256": "8c1d1861266be3c39152a28b471e2d30be768d1182088b9e97d16203beddee6b"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_behavioral_interview",
+          "path": "jagadeesh/gap_behavioral_interview-001.jsonl",
+          "records": 1,
+          "sha256": "1fad39993cf448ce36a3ff4ff517d9516ca098b5d2ccc4b65c0b666b1eee13fc"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_c",
+          "path": "jagadeesh/gap_c-001.jsonl",
+          "records": 4,
+          "sha256": "ce1f81fa8ef4d0a256326ee6caa3b8db22ae6ec1166297518a49b8dbd7ff6740"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_coding",
+          "path": "jagadeesh/gap_coding-001.jsonl",
+          "records": 7,
+          "sha256": "098687670eb8b1e3b87115f8c99826ae8a55115fa99eec5f81aca26b1147dc1f"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_communication",
+          "path": "jagadeesh/gap_communication-001.jsonl",
+          "records": 12,
+          "sha256": "49289d9da55ad2d30213f44dffbc5806638164a59cfc5b8741c06a6c88794fa8"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_computational_thinking",
+          "path": "jagadeesh/gap_computational_thinking-001.jsonl",
+          "records": 9,
+          "sha256": "4009d6165d5cbd49c40b9343916e0306830f0b0a45e01292ebfe1dbf81395257"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_cs_fundamentals",
+          "path": "jagadeesh/gap_cs_fundamentals-001.jsonl",
+          "records": 4,
+          "sha256": "63b03a39237f37d9aae0247a44b1451b3e0a092665948e12b88a269cec13b566"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_dsa",
+          "path": "jagadeesh/gap_dsa-001.jsonl",
+          "records": 14,
+          "sha256": "c33e9c781c3693b472d55ae48a4d6a9f9bcbfae17e70196ca70714c3e0f16ccc"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_internet",
+          "path": "jagadeesh/gap_internet-001.jsonl",
+          "records": 9,
+          "sha256": "f8fbe4b841227a09fb88f846cd76cb008a7869d76225fb66e56757ba7811e796"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_interview",
+          "path": "jagadeesh/gap_interview-001.jsonl",
+          "records": 4,
+          "sha256": "06002e1d4d77c77a2399e7c5f218ebf8e4b6a832271206cc5bf9866d98e1c128"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_java",
+          "path": "jagadeesh/gap_java-001.jsonl",
+          "records": 4,
+          "sha256": "863352a55587d2f797875b02be5c2b4ccf130d06c733b4afca1bdc0584775be4"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_networking",
+          "path": "jagadeesh/gap_networking-001.jsonl",
+          "records": 2,
+          "sha256": "f10a48d8861f5d865259ba61b99a37c160b4d7810508a1ac0b90a3ecae0be11b"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_os",
+          "path": "jagadeesh/gap_os-001.jsonl",
+          "records": 1,
+          "sha256": "72c063e9fac13cb82c3b180be4887ca7bbc27613711997fa1298695b4df5d673"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_projects",
+          "path": "jagadeesh/gap_projects-001.jsonl",
+          "records": 5,
+          "sha256": "ce2216854236c19d93ad7e859b65a79850ccad985fb55426de0c342e3a42a019"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_pseudocode",
+          "path": "jagadeesh/gap_pseudocode-001.jsonl",
+          "records": 8,
+          "sha256": "549a2027e61efeb79402ca7767ab68b951161cb3b045eaad90a4c7abf327addc"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_python",
+          "path": "jagadeesh/gap_python-001.jsonl",
+          "records": 23,
+          "sha256": "7645184d701daae967e4487964623acb9c2f3a453041dbbef638d91b01e8cb85"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_reasoning",
+          "path": "jagadeesh/gap_reasoning-001.jsonl",
+          "records": 3,
+          "sha256": "9c34d782b730a09c8ee4f3b5df20f7d0c9ea6276100d199dc9a13e9552a5e349"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_resume",
+          "path": "jagadeesh/gap_resume-001.jsonl",
+          "records": 5,
+          "sha256": "b2ee0e5284fc9339c1f768d644f863237837e2bc5b91ada746f491f47d738f64"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_sdlc",
+          "path": "jagadeesh/gap_sdlc-001.jsonl",
+          "records": 8,
+          "sha256": "99030bc356381dee26d2f6e1ccecd2c660f1c40846e8844149d12f539587e289"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_software_engineering",
+          "path": "jagadeesh/gap_software_engineering-001.jsonl",
+          "records": 3,
+          "sha256": "be2787f901d23782ccc9508212970537a293627c8cf027f7bf025f0473bdd63d"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_sql",
+          "path": "jagadeesh/gap_sql-001.jsonl",
+          "records": 2,
+          "sha256": "c0f6b1931e5de8b29c9d1eea59b012f410ea31c95cc3bbbdc2300641f32b86db"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_system_design",
+          "path": "jagadeesh/gap_system_design-001.jsonl",
+          "records": 12,
+          "sha256": "503bda3da5ee6cd8971b64fb664628b2ea09f010fa55586413c3cf89600ef1c6"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "gap_technical_interview",
+          "path": "jagadeesh/gap_technical_interview-001.jsonl",
+          "records": 4,
+          "sha256": "d99ae8e6fd92c793bc3922ab08d543a3e092ae5faa2a8ea6bea62ef4552d6416"
         }
       ],
-      "generated_output_not_committed": true,
       "counts": {
         "teja": 2909,
-        "jagadeesh": 30324
-      }
+        "jagadeesh": 30486
+      },
+      "jagadeesh_question_tasks": 30324,
+      "jagadeesh_skill_gap_tasks": 162,
+      "generated_output_not_committed": true
     },
     "historical_files": [
       {
@@ -4604,9 +5303,204 @@
       }
     ],
     "notes": [
-      "Latest allocation: all 15,500 review shortlist slots filled (7,950 formative, 7,550 independent) across all seven PRD groups. Original authoring packs and reasoning sources recovered, not generated. Exact family separation is not near-duplicate independence, correctness or release.",
-      "334 historical lesson fragments discovered; 8 linked to missing canonical skill review, 326 unmatched. No lesson completion credit.",
-      "Missing tranche remains a hard failure; 37 focused unit tests passed; no live application or database release checks."
+      "15,500 review shortlist slots filled (7,950 formative, 7,550 independent); all 2,394 existing lesson draft rows now have both shared skill review pools. 9,540 selected items have explicit or suggested skill links, 5,960 require mapping; no canonical metadata was changed.",
+      "342/504 skills have both role pools, 319 both explicit-source roles; 162 uncovered skills have explicit gap tasks, none has a lesson in the currently registered 2,394 source rows. 189 canonical skills lack a registered lesson. Exact objective, release and exposure-family review remain required.",
+      "604 paired existing private check assets: 413 planning-ID-only candidates, 191 planning IDs outside current intake. None has a confirmed canonical skill in the source pair; do not bind as an approved assessment or count toward 15,500.",
+      "42 focused unit tests passed; 140 packet hashes verified. Missing tranche remains a hard failure; no live application/DB release checks."
+    ],
+    "historical_check_sources": [
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/c.json",
+        "git_blob_sha": "601123db26bcb762dc7c468652687c57dd6c38b6",
+        "bytes": 87902,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/cpp.json",
+        "git_blob_sha": "5d71aee50e20e6728b4c5fba1afb53d8728ca08e",
+        "bytes": 93568,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/ct.json",
+        "git_blob_sha": "0b0d0e35dd9758073b4cdbe99e866a1611d90a9f",
+        "bytes": 54017,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/dsa.json",
+        "git_blob_sha": "0cc4b1f7822932da9209f28c03d5f31fccc88870",
+        "bytes": 139399,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/java.json",
+        "git_blob_sha": "5982074973dc32fd8d2c53d27d1927cc36b17618",
+        "bytes": 76611,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/pseudocode.json",
+        "git_blob_sha": "28ccffb4877ce65400adcd2552cf0303cf9dd599",
+        "bytes": 34197,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/lessons/python.json",
+        "git_blob_sha": "f11df8c71c87864eb3b32b8d15338c180d06ccfb",
+        "bytes": 76810,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/c.assessments.json",
+        "git_blob_sha": "c9c2c89f44ffc791b598a2dbd67e992335dbcfbc",
+        "bytes": 39737,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/cpp.assessments.json",
+        "git_blob_sha": "487474012ac21b011e026bc9eef5e5702ae79eff",
+        "bytes": 42013,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/ct.assessments.json",
+        "git_blob_sha": "4428f7280d67f25deff80b840ef188e70ed7e6d1",
+        "bytes": 24035,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/dsa.assessments.json",
+        "git_blob_sha": "20411cedb7b4b11ee3abd22ea86439322eb30dfb",
+        "bytes": 55765,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/java.assessments.json",
+        "git_blob_sha": "cba96ee1b2410bca0dd50e1c9ae2210e798623df",
+        "bytes": 34920,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/pseudocode.assessments.json",
+        "git_blob_sha": "9f9e0b643aa6ecfbd4dc92b75102576687b3e887",
+        "bytes": 15574,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_a/private/python.assessments.json",
+        "git_blob_sha": "6f3893b56edaea3e779d6b8dd65498cd3d117e3f",
+        "bytes": 35628,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/cn.json",
+        "git_blob_sha": "9d55b45e38ffdc7097415f3d794369dd8e4a5155",
+        "bytes": 46435,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/dbms.json",
+        "git_blob_sha": "1173bbca2c17b0f9b40a6bb9852a8d574dc5f3c4",
+        "bytes": 47067,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/git_se.json",
+        "git_blob_sha": "75b7973465d0e2c58c49fb6a2928f1a85440c469",
+        "bytes": 45896,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/interview.json",
+        "git_blob_sha": "bafc19bcaf804626f8bad5165d5ab1828ec2b28b",
+        "bytes": 35563,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/os.json",
+        "git_blob_sha": "d9ef05866673517c60b7f0a341e51e85057bf845",
+        "bytes": 48224,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/quant.json",
+        "git_blob_sha": "ea016a319605cb3d4e898b1878f3a409c9f67f55",
+        "bytes": 70028,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/reasoning.json",
+        "git_blob_sha": "2705c76431ff4de7fdcfbb8e64c1c317d4705ed2",
+        "bytes": 40318,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/sql.json",
+        "git_blob_sha": "f0c8d17f14b8da6065dcf5dcd7050e99b55c851a",
+        "bytes": 61243,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/lessons/verbal.json",
+        "git_blob_sha": "0b3da0e50be1432507cf752926109e49da9d155c",
+        "bytes": 32886,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/cn.assessments.json",
+        "git_blob_sha": "740f3baf0ebb76a5a58f1e8919cd97096c2c2805",
+        "bytes": 19853,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/dbms.assessments.json",
+        "git_blob_sha": "1fff805fe49001021bbef422726ed581603a397b",
+        "bytes": 20249,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/git_se.assessments.json",
+        "git_blob_sha": "b8399c736ed1e902d92978b529031d0cb91d468d",
+        "bytes": 19856,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/interview.assessments.json",
+        "git_blob_sha": "7390f49fa21bdf8c6e11c484b40ff9f62940de1c",
+        "bytes": 14990,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/os.assessments.json",
+        "git_blob_sha": "e5d07cec2c61c1b3ac8ce113acedf2fb1bef1e86",
+        "bytes": 20023,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/quant.assessments.json",
+        "git_blob_sha": "a5740e276b93466aac2a1018895e28fa847b06f8",
+        "bytes": 29264,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/reasoning.assessments.json",
+        "git_blob_sha": "0cb300bdfcc2d36854ebfd5da646128e66eeee4c",
+        "bytes": 17781,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/sql.assessments.json",
+        "git_blob_sha": "23c7c67b6f2b0c3a4f684a324ce1a10ffd28b563",
+        "bytes": 26161,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      },
+      {
+        "path": "backend/app/data/intake/experience_v1/content_enrichment_v2_b/private/verbal.assessments.json",
+        "git_blob_sha": "ce7f05e016a3b00bbc146f2755c13bcb540b3e37",
+        "bytes": 14501,
+        "status": "git_blob_verified_private_check_pair_review_only"
+      }
     ]
   },
   "cleanup": {

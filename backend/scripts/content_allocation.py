@@ -98,19 +98,25 @@ _LANGUAGE_TOPICS = {"python_basics", "java_basics", "c_basics", "c++_basics",
                     "cpp_basics", "programming"}
 
 
-def source_skill_review(raw, oracle_kind=None):
+def source_skill_review(raw, oracle_kind=None, source_subject=None):
     """Suggest exact existing skill IDs from source tags or a proven oracle.
 
     This is a review hint, never a canonical assignment. Conflicting tags
     remain visible and no question title, prose, or fuzzy similarity is used.
     """
     kind = raw.get("type") or raw.get("question_type")
+    subject = source_subject or raw.get("subject") or raw.get("domain")
+    scoped = {"c_programming": "c", "cpp_programming": "cpp",
+              "Pseudocode and Programming Logic": "pseudocode",
+              "Logical Reasoning": "reasoning", "Quantitative Aptitude": "aptitude",
+              "quantitative_aptitude": "aptitude", "computational_thinking": "computational_thinking"}
+    subject = scoped.get(subject, subject) if isinstance(subject, str) else None
     if not isinstance(kind, str):
-        return None
-    domains = _TYPE_DOMAINS.get(kind, set())
+        kind = ""
+    domains = {subject} if subject in CANONICAL_SKILL_DOMAINS else _TYPE_DOMAINS.get(kind, set())
     languages = kind == "coding" and _label(raw.get("topic")) in _LANGUAGE_TOPICS
     found = defaultdict(set)
-    for field in ("skill", "skill_id", "canonical_skill_id", "topic", "sub_topic", "pattern"):
+    for field in ("skill", "skill_id", "canonical_skill_id", "skill_id_candidate", "topic", "sub_topic", "subtopic", "pattern"):
         value = raw.get(field)
         if not isinstance(value, str) or not value.strip():
             continue
@@ -123,7 +129,7 @@ def source_skill_review(raw, oracle_kind=None):
         direct = graph_skill_id(value)
         if direct:
             candidates.add(direct)
-        if kind == "coding":
+        if kind == "coding" and subject not in CANONICAL_SKILL_DOMAINS:
             suggested = _DSA_ALIASES.get(normalized)
             if suggested:
                 candidates.add(suggested)
@@ -150,6 +156,27 @@ def source_skill_review(raw, oracle_kind=None):
                 {"skill_id": skill, "evidence_fields": sorted(fields)} for skill, fields in sorted(found.items())],
             "suggested_group": next(iter(groups)) if len(groups) == 1 else None,
             "group_conflict": len(groups) > 1}
+
+
+def source_feature_presence(raw):
+    """Presence only, not validity or readiness. Never export field values."""
+    def present(*keys):
+        for key in keys:
+            value = raw.get(key)
+            if ((isinstance(value, str) and value.strip())
+                    or (isinstance(value, (list, dict)) and value)):
+                return True
+        return False
+    return {
+        "hint_material": present("hints", "progressive_hints", "hint"),
+        "explanation_material": present("explanation", "worked_solution", "reasoning_steps"),
+        "misconception_material": present("misconception", "misconception_tags", "misconception_signals", "common_mistakes"),
+        "repair_material": present("repair", "repair_task", "repair_mission"),
+        "visual_reference": present("visual", "visual_binding", "visual_id", "visualization", "solution_trace"),
+        "visible_case_material": present("test_cases", "testcases", "visible_test_cases"),
+        "hidden_case_material": present("hidden_test_cases", "hidden_testcases"),
+        "provenance_material": present("provenance", "source_provenance", "source"),
+    }
 
 
 def load_lesson_sources():
@@ -456,6 +483,200 @@ def _mark_family_review_representatives(tasks, families):
             task["family_review_representative_id"] = representative["question_id"]
 
 
+def load_private_check_pairs(root=None):
+    """Reference only the existing paired check contracts; never export keys."""
+    root = root or Path(__file__).resolve().parents[1]
+    intake = root / "app/data/intake/experience_v1"
+    for version in ("content_enrichment_v2_a", "content_enrichment_v2_b"):
+        directory = intake / version
+        for public_path in sorted((directory / "lessons").glob("*.json")):
+            private_path = directory / "private" / f"{public_path.stem}.assessments.json"
+            if not private_path.is_file():
+                raise ValueError(f"Missing paired private check source: {public_path.name}")
+            public = json.loads(public_path.read_text(encoding="utf-8-sig"))
+            private = json.loads(private_path.read_text(encoding="utf-8-sig"))
+            by_id = {row["assessment_id"]: (index, row) for index, row in enumerate(private)}
+            if len(by_id) != len(private):
+                raise ValueError("Duplicate private assessment ID")
+            seen = set()
+            for index, row in enumerate(public):
+                aid = row["assessment_id"]
+                if aid in seen or aid not in by_id:
+                    raise ValueError("Missing or duplicate public check reference")
+                seen.add(aid)
+                private_index, key = by_id[aid]
+                check = row.get("check") or {}
+                if (key.get("planning_id") != row.get("planning_id") or check.get("id") != aid
+                        or check.get("response_type") != key.get("response_type")
+                        or not isinstance(check.get("prompt"), str) or not check["prompt"].strip()):
+                    raise ValueError(f"Inconsistent check pair: {aid}")
+                yield {"assessment_id": aid, "planning_id": row["planning_id"],
+                       "canonical_skill": graph_skill_id(row.get("canonical_skill_id")),
+                       "public_source": public_path.relative_to(root).as_posix(),
+                       "public_index": index, "public_hash": digest(row),
+                       "private_source": private_path.relative_to(root).as_posix(),
+                       "private_index": private_index, "private_hash": digest(key)}
+            if seen != set(by_id):
+                raise ValueError("Unpaired private assessment reference")
+
+
+def _link_private_check_pairs(lessons, pairs):
+    """Planning references are review candidates; a matching ID alone is not alignment."""
+    by_plan = defaultdict(list)
+    for lesson in lessons:
+        if lesson.get("planning_id"):
+            by_plan[lesson["planning_id"]].append(lesson)
+    counts = Counter()
+    holds = []
+    for pair in pairs:
+        candidates = by_plan[pair["planning_id"]]
+        counts["source_pairs"] += 1
+        if len(candidates) == 1:
+            lesson = candidates[0]
+            same = bool(pair["canonical_skill"] and pair["canonical_skill"] == lesson["canonical_skill"])
+            status = "exact_skill_and_plan_review" if same else "planning_id_only_skill_unverified"
+            lesson.setdefault("historical_check_review", []).append({
+                **pair, "status": status, "publication_authorized": False})
+        else:
+            status = "ambiguous_planning_id" if candidates else "planning_id_not_in_current_intake"
+            holds.append({**pair, "status": status, "publication_authorized": False})
+        counts[status] += 1
+    return dict(counts), holds
+
+
+# Narrow source-hash-bound operator suggestions for the last existing lesson
+# pool gaps. These are not canonical tags or approvals; re-review on change.
+# C-031 asks the address-of operation; C-042..045 ask specific C file APIs.
+_C_INTAKE_GAP_SUGGESTIONS = {
+    "C-031": ("d38c08017b6a2b168a680fa1ccb9d87f13df3d0dba76bb272b61db1a0a147456", "c.memory_addresses"),
+    "C-042": ("38c421ff85ac541f1c502a86bac2e1aad0dbbe445b30a6c9e2c83238451ecc3e", "c.file_io_c"),
+    "C-043": ("9f2450d2c9abd785695b418370cab029789de94fb1604fe32385da813abb31f7", "c.file_io_c"),
+    "C-044": ("b9b4c4fb1028b5a01a362de90df0190a2442bbb5126dc499b86fefc9f28ab1ea", "c.file_io_c"),
+    "C-045": ("19a49d7c22a5a4ec4fada6b177694ed5b3fc2c450c7ac411447f036b405d3894", "c.file_io_c"),
+}
+
+
+def _question_skill_link(task):
+    """Source-backed review link, not canonical approval or outcome alignment.
+
+    Primary references determine the candidate; inconsistent archival explicit IDs
+    are held rather than overwriting them. A unique label is only a suggestion.
+    """
+    occurrences = task["occurrences"]
+    primary = [o for o in occurrences if o["kind"] != "historical_candidate"]
+    sources = primary or occurrences
+    explicit = {o["canonical_skill"] for o in occurrences if o.get("canonical_skill")}
+    if (len(explicit) > 1 or any(o.get("skill_metadata_conflict") for o in sources)
+            or "source_metadata_group_conflict" in task["flags"]):
+        return {"status": "hold_conflicting_skill", "skill_id": None}
+    authoritative = {o["canonical_skill"] for o in sources if o.get("canonical_skill")}
+    suggestions = {c["skill_id"] for o in sources for c in
+                   (o.get("source_skill_review") or {}).get("candidate_skills", [])}
+    targeted = _C_INTAKE_GAP_SUGGESTIONS.get(task["question_id"])
+    if authoritative:
+        skill = next(iter(authoritative))
+        status = "explicit_source_skill_review"
+    elif (targeted and not primary and not explicit and len(sources) == 1
+          and sources[0]["source"] == "app/data/intake/questions _json_files/BountyCode_C_300.json"
+          and sources[0]["source_hash"] == targeted[0]):
+        skill = targeted[1]
+        status = "source_hash_bound_gap_suggestion_review"
+    elif len(suggestions) == 1 and (not explicit or explicit == suggestions):
+        skill = next(iter(suggestions))
+        status = "unique_metadata_suggestion_review"
+    else:
+        return {"status": "ambiguous_metadata" if suggestions else "missing_skill",
+                "skill_id": None}
+    if SKILL_GROUP.get(skill.partition(".")[0]) != task["review_group"]:
+        # A registered lesson can intentionally teach a skill in another
+        # cohort (e.g. shared Java OOP in placement prep). Preserve that
+        # exact parent linkage; never use the exception for standalone tags.
+        if not (authoritative and primary and all(
+                o["kind"] == "embedded" and o.get("canonical_skill") == skill for o in primary)):
+            return {"status": "hold_skill_group_mismatch", "skill_id": None}
+        return {"status": status, "skill_id": skill, "cross_cohort_explicit_parent": True}
+    return {"status": status, "skill_id": skill}
+
+
+def _link_lesson_question_coverage(lessons, questions):
+    """Join exact source lesson parents and skill pools; report every taxonomy gap.
+
+    Skill matches express shared review supply, never a verified objective/
+    misconception link. Direct embedded links retain role and source hash.
+    The mapping stays in the operator report, outside learner DTOs.
+    """
+    skills = {skill: {"skill_id": skill, "lesson_ids": [], "formative_review_ids": [],
+                      "independent_review_ids": [], "formative_explicit_ids": [],
+                      "independent_explicit_ids": []} for skill in all_canonical_ids()}
+    by_lesson = defaultdict(list)
+    for task in questions:
+        plan = task["purpose_plan"]
+        link = task["skill_link"]
+        skill = link["skill_id"]
+        if plan in {"formative_candidate_review", "independent_candidate_review"} and skill in skills:
+            role = plan.split("_", 1)[0]
+            skills[skill][role + "_review_ids"].append(task["question_id"])
+            if link["status"] == "explicit_source_skill_review":
+                skills[skill][role + "_explicit_ids"].append(task["question_id"])
+        for occ in task["occurrences"]:
+            if occ["kind"] == "embedded":
+                by_lesson[occ["lesson_id"]].append({
+                    "question_id": task["question_id"], "role": occ["role"],
+                    "source_hash": occ["source_hash"], "purpose_plan": plan,
+                    "family_status": task.get("family_review_status", "unique_or_unchecked"),
+                    "conflict_hold": plan == "hold_conflict_review",
+                })
+    module_counts = Counter()
+    for lesson in lessons:
+        skill = lesson["canonical_skill"]
+        pool = skills.get(skill)
+        if pool is not None:
+            pool["lesson_ids"].append(lesson["lesson_id"])
+        direct = sorted(by_lesson[lesson["lesson_id"]], key=lambda x: (x["role"], x["question_id"]))
+        direct_roles = {x["role"] for x in direct if not x["conflict_hold"]
+                        and x["purpose_plan"] == x["role"] + "_review"}
+        formative = len(pool["formative_review_ids"]) if pool else 0
+        independent = len(pool["independent_review_ids"]) if pool else 0
+        lesson["question_links"] = {
+            "status": "source_link_review_only", "direct_embedded": direct,
+            "shared_skill_pool": skill, "formative_review_count": formative,
+            "independent_review_count": independent,
+            "direct_formative_shortlisted": "formative_candidate" in direct_roles,
+            "direct_independent_shortlisted": "independent_candidate" in direct_roles,
+            "objective_alignment_verified": False, "publication_authorized": False,
+        }
+        module_counts["lesson_rows"] += 1
+        module_counts["lesson_rows_with_both_skill_pools"] += bool(formative and independent)
+        module_counts["lesson_rows_with_both_direct_shortlisted"] += (
+            {"formative_candidate", "independent_candidate"} <= direct_roles)
+        module_counts["lesson_rows_missing_formative_pool"] += not formative
+        module_counts["lesson_rows_missing_independent_pool"] += not independent
+    counts = Counter(task["skill_link"]["status"] for task in questions)
+    selected = Counter(task["skill_link"]["status"] for task in questions
+                       if task["purpose_plan"].endswith("_candidate_review"))
+    # Count one selected question once; do not combine fields from unrelated
+    # alternate sources to claim it contains a complete learning experience.
+    feature_counts = Counter()
+    for task in questions:
+        if not task["purpose_plan"].endswith("_candidate_review"):
+            continue
+        for key in source_feature_presence({}):
+            if any(o.get("feature_presence", {}).get(key) for o in task["occurrences"]):
+                feature_counts[key] += 1
+    summary = {"question_link_status": dict(counts), "shortlist_link_status": dict(selected),
+               "shortlist_source_feature_presence_only": {k: feature_counts[k] for k in source_feature_presence({})},
+               "module_coverage": dict(module_counts), "skill_count": len(skills),
+               "skills_with_both_review_roles": sum(bool(x["formative_review_ids"] and x["independent_review_ids"])
+                                                   for x in skills.values()),
+               "skills_with_both_explicit_roles": sum(bool(x["formative_explicit_ids"] and x["independent_explicit_ids"])
+                                                     for x in skills.values()),
+               "missing_formative_skill_ids": sorted(k for k, x in skills.items() if not x["formative_review_ids"]),
+               "missing_independent_skill_ids": sorted(k for k, x in skills.items() if not x["independent_review_ids"]),
+               "missing_lesson_skill_ids": sorted(k for k, x in skills.items() if not x["lesson_ids"]),
+               "publication_authorized": False}
+    return summary, skills
+
+
 def _plan_review_purposes(tasks):
     """Non-authoritative shortlist for the frozen PRD purpose budget.
 
@@ -474,6 +695,8 @@ def _plan_review_purposes(tasks):
         selected = Counter()
         held = Counter()
         flexible = []
+        fixed = defaultdict(list)
+        covered = defaultdict(set)
         rows = sorted(by_group[group], key=lambda t: (t["review_priority"], t["question_id"]))
         for task in rows:
             observed = {o["role"] for o in task["occurrences"] if o["role"] != "unassigned"}
@@ -485,7 +708,8 @@ def _plan_review_purposes(tasks):
                 observed.add(task["family_role_constraint"])
             if (len(observed) > 1 or "formative_independent_family_collision" in flags
                     or task.get("family_review_status") == "hold_conflicting_family"
-                    or "source_metadata_group_conflict" in flags):
+                    or "source_metadata_group_conflict" in flags
+                    or task.get("skill_link", {}).get("status", "").startswith("hold_")):
                 task["purpose_plan"] = "hold_conflict_review"
                 held["conflict_review"] += 1
                 continue
@@ -493,25 +717,61 @@ def _plan_review_purposes(tasks):
                 flexible.append(task)
                 continue
             role = next(iter(observed))
-            if role not in targets or selected[role] >= targets[role]:
+            if role not in targets:
                 task["purpose_plan"] = "reserve_declared_role"
                 continue
+            fixed[role].append(task)
+        def select(task, role):
             selected[role] += 1
             task["purpose_plan"] = role + "_review"
+            if task.get("skill_link", {}).get("skill_id"):
+                covered[role].add(task["skill_link"]["skill_id"])
+        for role, candidates in fixed.items():
+            # Reserve one source-backed candidate per skill before repeated
+            # coverage, then defer fixed-role surplus until flexible breadth.
+            for task in candidates:
+                skill = task.get("skill_link", {}).get("skill_id")
+                if skill and skill not in covered[role] and selected[role] < targets[role]:
+                    select(task, role)
+        # Cover missing skill/role cells from the flexible pool before filling
+        # aggregate budgets. Explicit ID links are preferred to label hints.
+        flexible.sort(key=lambda t: (
+            t.get("skill_link", {}).get("status") != "explicit_source_skill_review",
+            not bool(t.get("skill_link", {}).get("skill_id")), t["review_priority"], t["question_id"]))
         for task in flexible:
-            eligible = [role for role, target in targets.items() if selected[role] < target]
-            if not eligible:
-                continue
-            # Keep proportional balance, using integer comparisons; never
-            # exceed either target to compensate for the other.
-            if len(eligible) == 2:
-                role = ("formative_candidate" if selected["formative_candidate"]*independent
-                        <= selected["independent_candidate"]*formative else "independent_candidate")
-            else:
-                role = eligible[0]
-            selected[role] += 1
-            task["purpose_plan"] = role + "_review"
-            task["flags"].append("proposed_purpose_requires_review")
+            skill = task.get("skill_link", {}).get("skill_id")
+            missing = [r for r in targets if skill and skill not in covered[r] and selected[r] < targets[r]]
+            if missing:
+                role = min(missing, key=lambda r: (selected[r] * (independent if r == "formative_candidate" else formative), r))
+                select(task, role)
+                task["flags"].append("proposed_purpose_requires_review")
+        def fill_flexible(linked_only):
+            for task in flexible:
+                if task["purpose_plan"].endswith("_candidate_review"):
+                    continue
+                if linked_only and not task.get("skill_link", {}).get("skill_id"):
+                    continue
+                eligible = [role for role, target in targets.items() if selected[role] < target]
+                if not eligible:
+                    continue
+                role = min(eligible, key=lambda r: (selected[r] * (independent if r == "formative_candidate" else formative), r))
+                select(task, role)
+                task["flags"].append("proposed_purpose_requires_review")
+        for role, candidates in fixed.items():
+            for task in candidates:
+                if (not task["purpose_plan"].endswith("_candidate_review")
+                        and task.get("skill_link", {}).get("skill_id") and selected[role] < targets[role]):
+                    select(task, role)
+        fill_flexible(True)
+        for role, candidates in fixed.items():
+            for task in candidates:
+                if task["purpose_plan"].endswith("_candidate_review"):
+                    continue
+                if selected[role] >= targets[role]:
+                    task["purpose_plan"] = "reserve_declared_role"
+                else:
+                    select(task, role)
+        fill_flexible(False)
         for task in rows:
             if task["purpose_plan"] == "independent_candidate_review":
                 task["flags"].append("independent_exposure_family_and_grade_evidence_required")
@@ -527,7 +787,7 @@ def _plan_review_purposes(tasks):
     return result
 
 
-def build_allocation(report, lesson_sources, historical_sources=(), historical_lesson_fragments=None):
+def build_allocation(report, lesson_sources, historical_sources=(), historical_lesson_fragments=None, private_check_pairs=()):
     """Generate two disjoint owner review queues, deduplicated by identity.
 
     Standalone collisions are held together, never deleted or selected by
@@ -550,6 +810,8 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                 "kind": "standalone", "bank": bank["bank"], "source_index": item.get("source_index"),
                 "source_hash": item.get("source_hash"), "group": group, "role": role,
                 "canonical_skill": item.get("canonical_skill"), "source_skill_review": item.get("source_skill_review"),
+                "skill_metadata_conflict": item.get("skill_metadata_conflict", False),
+                "feature_presence": item.get("feature_presence", {}),
                 "structural_status": ("legacy_structural_pass" if "hash" in item else
                                       "schema_proposal" if "schema_repair" in item else
                                       "content_proposal" if "content_repair" in item else "blocked"),
@@ -590,6 +852,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                     "source": source, "source_index": index, "question_index": question_index,
                     "source_hash": digest(q), "group": group, "role": role,
                     "canonical_skill": skill, "structural_status": "embedded_source_review",
+                    "feature_presence": source_feature_presence(q),
                 })
                 if (family := _choice_family(q)) is not None:
                     family_roles[family].add(role)
@@ -605,7 +868,10 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
         qid = raw["id"]
         explicit_subject = subject if isinstance(subject, str) else raw.get("domain")
         source_type = raw.get("type") or raw.get("question_type")
-        skill = graph_skill_id(raw.get("skill_id") or raw.get("canonical_skill_id"))
+        explicit = [raw.get(k) for k in ("skill_id", "canonical_skill_id", "canonical_skill") if raw.get(k) is not None]
+        mapped = {graph_skill_id(value) for value in explicit}
+        skill = next(iter(mapped)) if len(mapped) == 1 and None not in mapped else None
+        skill_conflict = bool(explicit) and skill is None
         routed = _standalone_group({"canonical_skill": skill, "source_type": source_type})
         group = ARCHIVE_SUBJECT_GROUP.get(explicit_subject, routed) if isinstance(explicit_subject, str) else routed
         purpose = raw.get("purpose")
@@ -620,7 +886,9 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
             "source_index": index, "source_hash": digest(raw), "group": group,
             "role": role, "declared_source_purpose": purpose,
             "canonical_skill": skill, "structural_status": "archive_not_declared_review",
-            "source_skill_review": source_skill_review(raw),
+            "source_skill_review": source_skill_review(raw, source_subject=explicit_subject),
+            "skill_metadata_conflict": skill_conflict,
+            "feature_presence": source_feature_presence(raw),
             "source_subject": explicit_subject, "source_type": source_type,
             "source_type_subject_disagreement": routed in QUESTION_TARGETS and group != routed,
         })
@@ -698,7 +966,21 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                                "occurrences": occurrences, "flags": flags, "historical_only": not bool(primary),
                                "review_priority": priority, "routing_status": routing_status, "publication_authorized": False})
     _mark_family_review_representatives(question_queue, family_questions)
+    for task in question_queue:
+        task["skill_link"] = _question_skill_link(task)
     purpose_plan = _plan_review_purposes(question_queue)
+    link_summary, skill_pools = _link_lesson_question_coverage(lesson_queue, question_queue)
+    check_summary, held_checks = _link_private_check_pairs(lesson_queue, private_check_pairs)
+    skill_gaps = []
+    for skill, pool in sorted(skill_pools.items()):
+        missing = [role for role in ("formative", "independent") if not pool[role + "_review_ids"]]
+        if missing:
+            skill_gaps.append({"task_id": "skill_question_gap:" + skill, "skill_id": skill,
+                               "domain": skill.partition(".")[0], "lesson_ids": sorted(pool["lesson_ids"]),
+                               "missing_roles": missing, "status": "review_source_or_author_distinct_draft",
+                               "publication_authorized": False})
+    link_summary["skill_gap_tasks"] = len(skill_gaps)
+    link_summary["historical_check_pairs"] = check_summary
     lesson_summary = {
         cohort: {"target": target, "source_drafts": cohort_counts[cohort],
                  "raw_count_shortfall": max(0, target - cohort_counts[cohort]),
@@ -761,8 +1043,12 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                 "lesson_missing_skill_ids": sorted(all_skills - lesson_skills),
                 "standalone_missing_skill_ids": sorted(all_skills - standalone_skills),
             },
+            "module_question_link_coverage": link_summary,
             "approved_by_this_report": 0,
         },
+        "skill_question_review_pools": skill_pools,
+        "jagadeesh_skill_gap_review_queue": skill_gaps,
+        "held_private_check_review": held_checks,
         "teja_lesson_review_queue": sorted(lesson_queue, key=lambda x: (
             x["review_priority"] != "raw_cohort_shortfall", x["cohort"], x["lesson_id"])),
         "teja_missing_skill_review_queue": gap_work["skill_gap_tasks"],
@@ -790,6 +1076,8 @@ def write_owner_queues(allocation, destination):
          {"quantitative_aptitude", "reasoning", "verbal", "cs", "sql", "dsa"}),
         ("jagadeesh", allocation["jagadeesh_question_review_queue"], "review_group",
          set(QUESTION_TARGETS) | {"coding_unallocated", "cross_stream_unallocated", "mapping_conflict"}),
+        ("jagadeesh", allocation.get("jagadeesh_skill_gap_review_queue", []), "domain",
+         set(CANONICAL_SKILL_DOMAINS)),
     )
     for owner, tasks, field, known in lanes:
         by_group = defaultdict(list)

@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from tempfile import TemporaryDirectory
 
-from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family, _intake_programming_sources
+from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family, _intake_programming_sources, load_private_check_pairs, source_feature_presence
 from scripts.release_preflight import scan_bank
 
 
@@ -28,6 +28,66 @@ class AllocationTests(TestCase):
             target.write_text(json.dumps({"questions": [{**row, "subject": "other"}]}))
             with self.assertRaises(ValueError):
                 list(_intake_programming_sources(root))
+
+    def test_question_links_keep_direct_and_skill_pool_distinct(self):
+        skill = "aptitude.successive_percentage"
+        f = raw("f", question="Formative distinct", options=["1", "2"])
+        a = raw("a", question="Independent distinct", options=["2", "3"])
+        result = build_allocation({"banks": []}, [("lesson", 0, {
+            "lesson_id": "l", "planning_id": "p", "domain": "quant", "skill_id": skill,
+            "interactive_practice": [f], "assessment": [a]})])
+        pool = result["skill_question_review_pools"][skill]
+        self.assertEqual(pool["formative_review_ids"], ["f"])
+        self.assertEqual(pool["independent_review_ids"], ["a"])
+        link = result["teja_lesson_review_queue"][0]["question_links"]
+        self.assertTrue(link["direct_independent_shortlisted"])
+        self.assertFalse(link["objective_alignment_verified"])
+        self.assertNotIn("correct_index", str(link))
+
+    def test_cross_cohort_explicit_parent_keeps_shared_skill(self):
+        result = build_allocation({"banks": []}, [("lesson", 0, {
+            "lesson_id": "l", "domain": "oop", "skill_id": "coding.oop",
+            "interactive_practice": [raw("f")]})])
+        task = result["jagadeesh_question_review_queue"][0]
+        self.assertTrue(task["skill_link"]["cross_cohort_explicit_parent"])
+        self.assertEqual(task["skill_link"]["skill_id"], "coding.oop")
+
+    def test_conflicting_skills_are_not_selected(self):
+        data = [raw("same", skill_id="aptitude.successive_percentage"),
+                raw("same", skill_id="aptitude.averages")]
+        result = build_allocation({"banks": [scan_bank("a", data[:1]), scan_bank("b", data[1:])]}, [])
+        task = result["jagadeesh_question_review_queue"][0]
+        self.assertEqual(task["skill_link"]["status"], "hold_conflicting_skill")
+        self.assertEqual(task["purpose_plan"], "hold_conflict_review")
+
+    def test_private_check_pairs_only_expose_hashes_and_hold_unknown_skill(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / "app/data/intake/experience_v1/content_enrichment_v2_a"
+            public = base / "lessons/c.json"
+            private = base / "private/c.assessments.json"
+            public.parent.mkdir(parents=True)
+            private.parent.mkdir()
+            public.write_text(json.dumps([{"assessment_id": "a", "planning_id": "p",
+                "canonical_skill_id": None, "check": {"id": "a", "prompt": "A question", "response_type": "integer"}}]))
+            private.write_text(json.dumps([{"assessment_id": "a", "planning_id": "p",
+                "response_type": "integer", "reference_answer": "PRIVATE_KEY"}]))
+            pairs = list(load_private_check_pairs(root))
+            self.assertNotIn("PRIVATE_KEY", str(pairs))
+            result = build_allocation({"banks": []}, [("lesson", 0, {"lesson_id": "l",
+                "planning_id": "p", "domain": "c", "skill_id": "coding.variables"})], private_check_pairs=pairs)
+            check = result["teja_lesson_review_queue"][0]["historical_check_review"][0]
+            self.assertEqual(check["status"], "planning_id_only_skill_unverified")
+            self.assertFalse(check["publication_authorized"])
+
+    def test_feature_presence_does_not_export_private_values(self):
+        fields = source_feature_presence({"hints": ["PRIVATE_HINT"], "hidden_test_cases": [{"output": "PRIVATE"}],
+                                          "explanation": " ", "misconception_tags": []})
+        self.assertTrue(fields["hint_material"])
+        self.assertTrue(fields["hidden_case_material"])
+        self.assertFalse(fields["explanation_material"])
+        self.assertFalse(fields["misconception_material"])
+        self.assertNotIn("PRIVATE", str(fields))
 
     def test_locked_totals(self):
         self.assertEqual(sum(LESSON_TARGETS.values()), 2200)
@@ -115,7 +175,7 @@ class AllocationTests(TestCase):
             destination = Path(tmp) / "packets"
             index = write_owner_queues(a, destination)
             self.assertEqual({p["owner"] for p in index["packets"]}, {"teja", "jagadeesh"})
-            self.assertEqual(sum(p["records"] for p in index["packets"]), 2)
+            self.assertEqual(sum(p["records"] for p in index["packets"]), 2 + len(a["jagadeesh_skill_gap_review_queue"]))
             self.assertTrue((destination / "index.json").is_file())
             with self.assertRaises(FileExistsError):
                 write_owner_queues(a, destination)

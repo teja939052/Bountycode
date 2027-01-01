@@ -17,7 +17,7 @@ from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_release import digest, normalize_question
 from app.services.question_independent_verifier import placeholder_choices, propose_placeholder_patch, verify_payload
 from app.services.skill_taxonomy import graph_skill_id
-from scripts.content_allocation import source_skill_review
+from scripts.content_allocation import source_skill_review, source_feature_presence
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 
@@ -138,6 +138,7 @@ def scan_bank(bank, payload):
                                  else "unassigned"),
                "assessment_only": raw.get("assessment_only") is True,
                "publication_authorized": False}
+        row["feature_presence"] = source_feature_presence(raw)
         explicit = [raw.get(name) for name in ("canonical_skill_id", "skill_id", "canonical_skill")
                     if raw.get(name) is not None]
         mapped = {graph_skill_id(value) for value in explicit}
@@ -357,9 +358,9 @@ def main():
     report = build_report(include_unverified=args.include_unverified)
     if args.allocation:
         from scripts.content_allocation import (build_allocation, load_lesson_sources, load_historical_sources,
-                                                load_historical_lesson_fragments)
+                                                load_historical_lesson_fragments, load_private_check_pairs)
         report["allocation"] = build_allocation(report, load_lesson_sources(), load_historical_sources(),
-                                                load_historical_lesson_fragments())
+                                                load_historical_lesson_fragments(), load_private_check_pairs())
         if args.queue_dir:
             from scripts.content_allocation import write_owner_queues
             write_owner_queues(report["allocation"], args.queue_dir)
