@@ -25,10 +25,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - uses: actions/setup-java@v4
-        with:
-          distribution: corretto
-          java-version: '21.0.12+12.1'
+      - name: Install pinned Corretto
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/corretto.tar.gz"
+          curl --fail --location --retry 3 --output "$archive" 'https://corretto.aws/downloads/resources/21.0.12.12.1/amazon-corretto-21.0.12.12.1-linux-x64.tar.gz'
+          echo "8785082c2fb999c024c8821e4a7c5391bda28f1667cceadafd78e2965b7669d2  $archive" | sha256sum --check --status
+          mkdir -p "$RUNNER_TEMP/corretto"
+          tar -xzf "$archive" --strip-components=1 -C "$RUNNER_TEMP/corretto"
+          echo "JAVA_HOME=$RUNNER_TEMP/corretto" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/corretto/bin" >> "$GITHUB_PATH"
       - name: Create reference and SDK manifest
         shell: bash
         run: |
