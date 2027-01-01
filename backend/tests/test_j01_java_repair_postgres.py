@@ -34,6 +34,7 @@ from tests.pg_release_fixture import release_pg
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("runtime", ["java", "python"])
+@pytest.mark.parametrize("release_pg", [False, True], indirect=True, ids=["orm", "migrations"])
 async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release_pg, tmp_path, runtime):
     factory, uid = release_pg
     skill = "coding.loops"
@@ -66,7 +67,10 @@ async def test_java_repair_two_probes_and_two_fresh_retests(monkeypatch, release
         user = await db.get(User, uid)
         user.onboarding = {"preparation_preferences_v1": {"language": "java", "preparation_goal": "placements"}}
         other = User(email=uuid4().hex + "@example.invalid", name="Other fixture", password_hash="fixture")
-        db.add_all([other, Skill(name=skill, topic="coding", difficulty="medium", is_active=True)])
+        db.add(other)
+        # Migration-only schema already contains the canonical skill identity.
+        if (await db.execute(select(Skill).where(Skill.name == skill))).scalar_one_or_none() is None:
+            db.add(Skill(name=skill, topic="coding", difficulty="medium", is_active=True))
         await db.flush()
         other_id = other.id
         for raw in sources.values():
