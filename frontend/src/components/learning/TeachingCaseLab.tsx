@@ -1,14 +1,13 @@
 import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {DEFAULT_SCENE_SPEED,SCENE_SPEEDS,useScenePlayback} from "./useScenePlayback";
 import {browserCompilerEnabled,isStandaloneProgram,runBrowserCode,supportsBrowserLanguage,type PracticeResult} from "../../services/browserCompiler";
+import TeachingOutputComparison,{normalizeTeachingOutput} from "./TeachingOutputComparison";
+export {normalizeTeachingOutput} from "./TeachingOutputComparison";
 
 const RuntimeTheatre=lazy(()=>import("../bountyforge/RuntimeTheatre"));
 
 export type TeachingTraceFrame = {line:number;title:string;explanation:string;state:{label:string;value:string}[];input?:{text:string;cursor:number};pairs?:{size:number;visited:string[];missing:string[];active?:string}};
 export type TeachingCase = {label:string;code:string;illustrative_output:string;reasoning:string;stdin?:string;trace?:TeachingTraceFrame[];exactOutput?:boolean};
-export function normalizeTeachingOutput(value:string){
- return value.replace(/\r\n/g,"\n").trim().split(/\n/).map(line=>line.trim()).join("\n");
-}
 /** Java input trace cursors are UTF-16 offsets, including surrogate pairs. */
 export function inputCharacters(text:string,cursor:number){
  let offset=0;
@@ -97,7 +96,7 @@ function TeachingCaseSession({cases,language,title}:Props){
    <p className="text-xs">Predict before running if you want to check your first prediction. Running first is assisted exploration.</p>
    <div className="flex flex-wrap gap-2"><button type="button" disabled={running} onClick={()=>void execute()} className="min-h-11 rounded-lg border border-[var(--bc-border)] bg-[var(--bc-brand-soft)] px-4 py-2 text-sm font-semibold">{running?"Running example…":"Run actual example"}</button>{running&&!editableRun&&<button type="button" onClick={cancelRun} className="min-h-11 px-3 text-sm">Cancel run</button>}</div>
    {!editableRun&&runError&&<p role="alert" className="text-sm text-rose-700">{runError}</p>}
-   {!editableRun&&observed&&<div role="status" className="space-y-2"><p className="text-sm font-semibold">Observed compiler result</p><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-[#17231c] p-3 text-xs text-white">{observed.stdout||"(no stdout)"}</pre>{(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap text-xs text-rose-800">{observed.compile_error||observed.stderr}</pre>}<p className="text-sm">{!observed.success?"Execution failed.":observed.output_truncated?"Output truncated; comparison unavailable.":normalize(observed.stdout)===normalize(current.illustrative_output)?"Observed output matches the authored example.":"Observed output differs from the authored example."}</p></div>}
+   {!editableRun&&observed&&<div role="status" className="space-y-2"><p className="text-sm font-semibold">Observed compiler result</p><pre className="overflow-x-auto whitespace-pre-wrap rounded bg-[#17231c] p-3 text-xs text-white">{observed.stdout||"(no stdout)"}</pre>{(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap text-xs text-rose-800">{observed.compile_error||observed.stderr}</pre>}<TeachingOutputComparison expected={current.illustrative_output} actual={observed.stdout} exact={current.exactOutput} failed={!observed.success} truncated={observed.output_truncated}/></div>}
   </div>}
   {language&&supportsBrowserLanguage(language)&&<section aria-label="Run and modify the example" className="space-y-3 border-t border-[#d7e5dc] pt-4">
     <h4 className="font-semibold text-sm">Try the real compiler</h4>
@@ -112,6 +111,7 @@ function TeachingCaseSession({cases,language,title}:Props){
       {editableRun&&runError&&<p role="alert" className="text-sm text-red-700">{runError}</p>}
       {editableRun&&observed&&<div className="space-y-2" role="status"><p className="font-semibold text-sm">{observed.success?"Actual browser output":"Actual browser run did not succeed"}</p><pre className="whitespace-pre-wrap overflow-x-auto rounded bg-[#17231c] p-3 font-mono text-xs text-white">{observed.stdout||"(no standard output)"}</pre>
       {(observed.stderr||observed.compile_error)&&<pre className="whitespace-pre-wrap overflow-x-auto rounded bg-red-50 p-3 text-xs text-red-800">{[observed.compile_error,observed.stderr].filter(Boolean).join("\n")}</pre>}
+      {stdin===(current.stdin??"")?<TeachingOutputComparison expected={current.illustrative_output} actual={observed.stdout} exact={current.exactOutput} failed={!observed.success} truncated={observed.output_truncated}/>:<p className="text-xs">Input changed. The authored output applies to the original input; no reference comparison is available for this run.</p>}
       {observed.trace?.evidence==="runtime-trace"&&observed.trace.events.length>0?<Suspense fallback={<p>Loading runtime events…</p>}><RuntimeTheatre trace={observed.trace}/></Suspense>:<p className="text-xs">The runtime did not supply a supported event trace. Output is shown without invented events.</p>}</div>}
     </>:<p className="text-sm">The browser compiler is not configured here. You can still compare the authored example.</p>}
   </section>}

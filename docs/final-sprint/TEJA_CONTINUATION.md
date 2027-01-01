@@ -4,6 +4,14 @@ Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven
 
 ## Completed batches
 
+### Compiler output identity and teaching comparison (after `dd79bc1e`)
+
+Public compiler results retain the executed source/stdin snapshot. Editing during or after Run leaves the editor usable and labels the older output, with an inspectable snapshot. Successful stderr no longer falsely marks a run failed; compile errors and stderr are both visible, and runtime truncation is explicitly shown. Reset/tab/account changes clear this run-local state. Thirty public compiler interaction tests passed, including stale output, successful stderr, dual diagnostics and truncation. TypeScript passed for this batch.
+
+The teaching case runner now locates the first differing output line/Unicode character, with bounded side-by-side excerpts and space-sensitive Scanner handling. Failed/truncated runs are not judged as matches. Editable code uses the authored reference only with the original stdin; changed stdin explicitly has no applicable reference. Twenty-four teaching comparison/lab tests passed. An initial two-test failure came from JSX fixture attributes containing literal backslash escapes, corrected to actual newline/CRLF string expressions without weakening assertions.
+
+Full-suite status: the two-worker fork run passed 97 files / 681 tests with one skip, but exited 1 with two worker-start timeouts. It is not a passing release gate. A serial fork rerun is underway to resolve that infrastructure failure. Targeted tests above passed independently. No real browser/compiler performance or full 100-module release claim follows from these tests. Roll back each batch by reverting its implementation commit.
+
 ### Compiler draft ownership and restoration (after `769a00eb`)
 
 Draft ownership is pushed at `9251b6bd`. The following runtime replay batch reuses `useScenePlayback` for actual observed traces: adjustable 0.5–2× speed (1.5× default), pause/step/seek/replay/reset, keyboard navigation, boundary controls and cancellation on semantic trace replacement. Equal-content rerenders retain the cursor. Call events are now labelled observed history, because the current event contract has no return event and cannot reconstruct a live stack. Latest variable writes and allocation reports likewise do not claim live scope/heap occupancy. Fifteen focused replay/theatre tests and TypeScript passed. The full frontend unit run is in progress and will be recorded after completion. Revert the commit containing this paragraph to roll back this replay batch.

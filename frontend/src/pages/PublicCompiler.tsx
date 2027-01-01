@@ -222,6 +222,10 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
   const [stdin, setStdin] = useState(initialProgram.stdin);
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
+  const [stderr, setStderr] = useState("");
+  const [outputTruncated, setOutputTruncated] = useState(false);
+  const [runSnapshot, setRunSnapshot] = useState<{code:string;stdin:string}|null>(null);
+  const resultIsStale = runSnapshot !== null && (runSnapshot.code !== code || runSnapshot.stdin !== stdin);
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [prepareMessage, setPrepareMessage] = useState("");
@@ -576,6 +580,9 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     setRunning(true);
     setOutput("");
     setError("");
+    setStderr("");
+    setOutputTruncated(false);
+    setRunSnapshot({code,stdin});
     setProgress(null);
     setRuntimeMetrics(null);
     setRuntimeProfile(null);
@@ -627,10 +634,11 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
             : "Full compiler",
       );
       setOutput(result.stdout || (result.success ? "(program completed with no output)" : ""));
-      if (!result.success || result.stderr || result.compile_error || result.exit_code !== 0)
+      setStderr(result.stderr || "");
+      setOutputTruncated(Boolean(result.output_truncated));
+      if (!result.success || result.compile_error || result.exit_code !== 0)
         setError(
           result.compile_error ||
-            result.stderr ||
             (result.exit_code !== 0 ? `Program exited with code ${result.exit_code}.` : "Program execution failed."),
         );
       void compilerApi
@@ -705,6 +713,9 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     setLastEngine("");
     setOutput("");
     setError("");
+    setStderr("");
+    setOutputTruncated(false);
+    setRunSnapshot(null);
     setPhase("connecting");
     removeDraft(storageKey);
   };
@@ -731,7 +742,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     setStdin(nextProgram.stdin);
     setActiveTab(id);
     writeDraft(`${baseKey}:active`, id);
-    setOutput(""); setError(""); setLastEngine("");
+    setOutput(""); setError(""); setStderr(""); setOutputTruncated(false); setRunSnapshot(null); setLastEngine("");
     if (!preparing) setPhase("connecting");
   };
   const addTab = () => {
@@ -845,8 +856,17 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
               <pre aria-live="polite" className="bf-terminal-output">
                 {output && <span className="bf-output-result">{output}</span>}
                 {error && <span className="bf-output-error">{error}</span>}
-                {!output && !error && <span className="bf-output-idle">{running ? "Executing your program…" : phase === "cancelled" ? "Execution stopped." : "Click Run code."}</span>}
+                {stderr && <span className="bf-output-stderr" aria-label="Standard error">{stderr}</span>}
+                {!output && !error && !stderr && <span className="bf-output-idle">{running ? "Executing your program…" : phase === "cancelled" ? "Execution stopped." : "Click Run code."}</span>}
               </pre>
+              {outputTruncated && <p role="status" className="bf-output-notice">Output reached the runtime limit. Only the captured portion is shown.</p>}
+              {resultIsStale && <div className="bf-output-notice">
+                <p role="status">Source or input changed after Run. This output belongs to the earlier version.</p>
+                <details><summary>Inspect executed source and input</summary>
+                  <pre aria-label="Executed source">{runSnapshot.code}</pre>
+                  <pre aria-label="Executed standard input">{runSnapshot.stdin || "(empty input)"}</pre>
+                </details>
+              </div>}
               <div className="bf-terminal-foot">
                 {running ? "Using full compiler…" : lastEngine ? "Last run · " + lastEngine : "Browser runtime"}
               </div>

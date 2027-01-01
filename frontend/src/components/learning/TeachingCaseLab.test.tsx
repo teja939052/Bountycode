@@ -206,3 +206,17 @@ describe("Unicode input cursor",()=>{
   expect(screen.getByText("EOF")).toBeTruthy();
  });
 });
+
+it("compares an edited program against the authored output only for the same input",async()=>{
+ runtime.run.mockResolvedValue({success:true,stdout:"9\n",stderr:"",exit_code:0});
+ render(<TeachingCaseLab cases={cases} language="java"/>);
+ fireEvent.change(screen.getByLabelText("Editable teaching source"),{target:{value:"print(9)"}});
+ fireEvent.click(screen.getByRole("button",{name:"Run example"}));
+ expect(await screen.findByRole("region",{name:"First output difference"})).toHaveTextContent('"3"');
+ expect(screen.getByRole("region",{name:"First output difference"})).toHaveTextContent('"9"');
+ fireEvent.change(screen.getByLabelText("Teaching standard input"),{target:{value:"different input"}});
+ expect(screen.queryByRole("region",{name:"First output difference"})).not.toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Run example"}));
+ expect(await screen.findByText(/no reference comparison is available for this run/)).toBeInTheDocument();
+ expect(screen.queryByRole("region",{name:"First output difference"})).not.toBeInTheDocument();
+});

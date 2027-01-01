@@ -283,6 +283,48 @@ describe("public compiler execution lifecycle", () => {
     expect(telemetry).toHaveBeenCalled();
   });
 
+  it("shows stderr without treating a successful exit as a failure", async () => {
+    runMock.mockResolvedValueOnce({...result("42"),stderr:"diagnostic message"});
+    workspace();
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    const terminal = screen.getByRole("complementary", {name:"Input and output chamber"});
+    expect(within(terminal).getByText("Finished")).toBeInTheDocument();
+    expect(screen.getByLabelText("Standard error")).toHaveTextContent("diagnostic message");
+    expect(within(terminal).queryByText("Error")).not.toBeInTheDocument();
+  });
+
+  it("shows compiler errors and stderr together and reports truncation", async () => {
+    runMock.mockResolvedValueOnce({...result("partial"),success:false,exit_code:1,compile_error:"Compile failed",stderr:"source.c:2: invalid expression",output_truncated:true});
+    workspace("c");
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(screen.getByText("Compile failed")).toBeInTheDocument();
+    expect(screen.getByLabelText("Standard error")).toHaveTextContent("source.c:2: invalid expression");
+    expect(screen.getByText(/Only the captured portion/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:"Reset code"}));
+    expect(screen.queryByLabelText("Standard error")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Only the captured portion/)).not.toBeInTheDocument();
+  });
+
+  it("binds a pending run to its source and input while edits remain usable", async () => {
+    const pending = deferred();
+    runMock.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(result("new result"));
+    workspace();
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print(input())"}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"old input"}});
+    fireEvent.click(screen.getByRole("button", {name:"Run code"}));
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print('new result')"}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"new input"}});
+    await act(async () => pending.resolve(result("old output")));
+    expect(screen.getByText(/This output belongs to the earlier version/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Executed source")).toHaveTextContent("print(input())");
+    expect(screen.getByLabelText("Executed standard input")).toHaveTextContent("old input");
+    expect(screen.getByText("old output")).toBeInTheDocument();
+    await act(async () => fireEvent.click(screen.getByRole("button", {name:"Run code"})));
+    expect(runMock.mock.calls[1].slice(0,3)).toEqual(["python","print('new result')","new input"]);
+    expect(screen.queryByText(/This output belongs to the earlier version/)).not.toBeInTheDocument();
+    expect(screen.getByText("new result")).toBeInTheDocument();
+  });
+
   it("joins a started native draft instead of discarding the compiler frame", async () => {
     vi.useFakeTimers();
     try {
