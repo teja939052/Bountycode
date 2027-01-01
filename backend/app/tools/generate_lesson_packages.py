@@ -1,31 +1,34 @@
-"""Lesson package generator for BountyCode curriculum production.
+"""Lesson package candidate generator for BountyCode curriculum production.
 
 Authors define lessons as structured data (subject, concept, interaction family,
-parameters). This script emits validated versioned lesson-package JSON files.
-No TypeScript is touched: every package renders through the shared widget
-registry and lesson runtime.
+parameters). This script mechanically validates candidates against the existing
+canonical skill and widget registries. It writes only to isolated quarantine or
+an explicit external scratch directory; no generated artifact is approved,
+registered, or served. Source-bound outcome coverage and human review are separate.
 
 Usage:
-    python -m app.tools.generate_lesson_packages [--out lesson_packages] [--limit N]
+    python -m app.tools.generate_lesson_packages [--out /tmp/new-lesson-quarantine] [--limit N]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List
 
+from pydantic import ValidationError
+
 from app.content.lesson_package import LessonPackage, validate_lesson_package
+from app.services.skill_taxonomy import all_canonical_ids
+from app.tools.validate_curriculum_semantic import validate_semantic
 
 from app.content.curriculum_manifest import (
     INSTRUCTIONAL_INTENT,
     SIMULATION_ENGINE_TYPES,
     WIDGET_TYPES,
-)
-from app.content.lesson_package import (
-    EXPERIENCE_TEMPLATES,
-    LessonPackage,
-    validate_lesson_package,
 )
 
 # Canonical registries are imported above from curriculum_manifest (single
@@ -995,49 +998,104 @@ LESSONS += [
 # ════════════════════════════════════════════════════════════════════════════
 
 
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+QUARANTINE_ROOT = REPOSITORY_ROOT / "backend" / ".lesson-package-quarantine"
+SAFE_PACKAGE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,199}\Z")
+
+
+def candidate_directory(out_dir: Path) -> Path:
+    """Do not let --out or a symlink target live curriculum/release paths."""
+    requested = Path(os.path.abspath(out_dir))
+    target = requested.resolve()
+    # Check lexical and resolved locations: neither a path under the live tree
+    # that points out, nor an external alias into the live tree, is quarantine.
+    for location in (requested, target):
+        if location.is_relative_to(REPOSITORY_ROOT) and not location.is_relative_to(QUARANTINE_ROOT):
+            raise ValueError("candidate output must be in backend/.lesson-package-quarantine or external scratch")
+    return target
+
+
 def emit(lesson_def: Dict[str, Any], out_dir: Path) -> List[str]:
-    pkg = LessonPackage.model_validate(lesson_def)
+    """Emit a mechanically checked candidate only; never grant release eligibility."""
+    if not isinstance(lesson_def, dict):
+        return ["invalid candidate definition"]
+    lesson_id = lesson_def.get("lesson_id")
+    if not isinstance(lesson_id, str) or not SAFE_PACKAGE_ID.fullmatch(lesson_id):
+        return ["invalid candidate lesson_id"]
+    try:
+        target = candidate_directory(out_dir)
+        pkg = LessonPackage.model_validate(lesson_def)
+    except (ValueError, ValidationError):
+        return [f"{lesson_id}: invalid candidate schema or output location"]
+    skill_ids = set(all_canonical_ids())
+    if not skill_ids:
+        return [f"{lesson_id}: canonical skill registry unavailable"]
     errors = validate_lesson_package(
         pkg,
-        skill_ids=set(),  # skill reference validation is a separate concern
+        skill_ids=skill_ids,
+        prerequisite_skills=skill_ids,
         widget_ids=set(WIDGET_TYPES),
         engine_ids=set(SIMULATION_ENGINE_TYPES),
         intent_ids=set(INSTRUCTIONAL_INTENT),
     )
     if errors:
-        return [f"{lesson_def['lesson_id']}: " + "; ".join(e.message for e in errors)]
-    out_file = out_dir / f"{lesson_def['lesson_id']}.json"
-    out_file.write_text(json.dumps(pkg.model_dump(), indent=2), encoding="utf-8")
+        return [f"{lesson_id}: " + "; ".join(e.message for e in errors)]
+    try:
+        semantic = validate_semantic(pkg)
+        if semantic:
+            # A warning means the current validator could not establish the
+            # capability, not that a teaching object is safe to compose.
+            return [f"{lesson_id}: " + "; ".join(f"{e.severity}:{e.activity_id}:{e.field_path}" for e in semantic)]
+        data = json.dumps(pkg.model_dump(), indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError):
+        return [f"{lesson_id}: semantic validation or serialization rejected"]
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+        # Exclusive create: an identical or different candidate must be
+        # revalidated into a new run directory, never overwritten in place.
+        with (target / f"{lesson_id}.json").open("x", encoding="utf-8") as output:
+            output.write(data)
+    except FileExistsError:
+        return [f"{lesson_id}: candidate output already exists; use a new quarantine run directory"]
+    except OSError:
+        return [f"{lesson_id}: candidate output could not be written"]
     return []
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate BountyCode lesson packages")
-    parser.add_argument("--out", default="lesson_packages", help="Output directory")
-    parser.add_argument("--limit", type=int, default=None, help="Max lessons to emit")
+    parser = argparse.ArgumentParser(description="Generate quarantined BountyCode lesson candidates")
+    parser.add_argument("--out", type=Path, default=QUARANTINE_ROOT, help="Quarantine or external scratch directory")
+    parser.add_argument("--limit", type=int, default=None, help="Max lessons to check")
     args = parser.parse_args()
-
-    out_dir = Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    lessons = LESSONS[: args.limit] if args.limit else LESSONS
-    failures: List[str] = []
-    emitted = 0
-    for definition in lessons:
-        errs = emit(definition, out_dir)
-        if errs:
-            failures.extend(errs)
-        else:
-            emitted += 1
-
-    print(f"Emitted {emitted} lesson package(s) to {out_dir}")
-    if failures:
-        print("Failures:")
-        for f in failures:
-            print(f"  - {f}")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
+    try:
+        out_dir = candidate_directory(args.out)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        # Reserve a new run directory/report; do not mutate any prior run.
+        report_path = out_dir / "candidate-generation-report.json"
+        with report_path.open("x", encoding="utf-8") as output:
+            rows = []
+            lessons = LESSONS[:args.limit] if args.limit is not None else LESSONS
+            for definition in lessons:
+                errs = emit(definition, out_dir)
+                rows.append({"lesson_id": definition.get("lesson_id") if isinstance(definition, dict) else None,
+                             "status": "blocked" if errs else "composed_quarantine",
+                             "blockers": errs})
+            blocked = sum(row["status"] == "blocked" for row in rows)
+            report = {"schema_version": 1, "candidate_only": True,
+                      "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                      "definitions_checked": len(rows), "composed_quarantine": len(rows)-blocked,
+                      "blocked": blocked, "reviewed_by_generator": 0, "released_by_generator": 0,
+                      "source_bound_outcome_coverage_verified": False, "rows": rows}
+            json.dump(report, output, ensure_ascii=False, indent=2)
+            output.write("\n")
+    except (ValueError, OSError):
+        print("Cannot create a new isolated quarantine run; select an unused candidate directory.")
         return 1
-    print("All packages validated and emitted.")
-    return 0
+    print(f"Checked {len(rows)} definitions: {len(rows)-blocked} composed in quarantine, {blocked} blocked.")
+    print("Human review and release authorization: none. See candidate-generation-report.json.")
+    return 1 if blocked else 0
 
 
 if __name__ == "__main__":
