@@ -1,6 +1,7 @@
 import {requestWithRetry as request} from "./request";
 import type {QuestionView,Result} from "../../components/learning/QuestionRenderer";
 export type VisualGraphic =
+ | {kind:"board";label:string;rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][]}
  | {kind:"indexed_array";label:string;items:string[];changed:number[]}
  | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
  | {kind:"coordinates";x:number;y:number;extent:number}

@@ -892,7 +892,7 @@ export default function LessonPlayer() {
 
           {currentStep===0&&phase==="learn"&&(() => {
             const boundary=boundaryCasesForLesson(lesson.slug || lessonSlug);
-            return boundary ? <TeachingCaseLab key={lessonSlug+":boundary"} cases={boundary.cases} language="java" title={boundary.title}/> : lesson.skill_id ? <ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/> : null;
+            return boundary ? <TeachingCaseLab key={lessonSlug+":boundary"} cases={boundary.cases} language="java" title={boundary.title}/> : lesson.skill_id ? <ConceptExperiment key={lessonSlug} skill={lesson.skill_id} lessonId={lesson.slug || lessonSlug}/> : null;
           })()}
 
           {step.example && (

@@ -5,6 +5,20 @@ import {DEFAULT_SCENE_SPEED,SCENE_SPEEDS,useScenePlayback} from "./useScenePlayb
 
 function Graphic({visual}: {visual: VisualGraphic}) {
   const marker = useId().replace(/:/g, "");
+  if (visual.kind === "board") return <div className="vr-board-scroll">
+    <table className="vr-board" aria-label={visual.label}>
+      <thead><tr><th scope="col">Row / column</th>{visual.rows[0]?.map((_,column)=><th scope="col" key={column}>{column}</th>)}</tr></thead>
+      <tbody>{visual.rows.map((row,r)=><tr key={r}><th scope="row">{r}</th>{row.map((value,c)=>{
+        const position=visual.path?.findIndex(([pr,pc])=>pr===r&&pc===c)??-1;
+        const active=visual.active?.[0]===r&&visual.active[1]===c;
+        const selected=visual.selected?.some(([sr,sc])=>sr===r&&sc===c)??false;
+        return <td key={c} data-active={active} data-selected={position>=0||selected}
+          aria-label={`Row ${r}, column ${c}: ${value}${position>=0?", path step "+(position+1):""}${active?", checking":""}`}>
+          <strong>{value}</strong>{position>=0&&<small>{position+1}</small>}
+        </td>;
+      })}</tr>)}</tbody>
+    </table>
+  </div>;
   if (visual.kind === "indexed_array") return <div className="vr-array" role="group" aria-label={visual.label}>
     {visual.items.map((v,i)=><div key={i} className="vr-slot" data-changed={visual.changed.includes(i)}>
       <strong>{v}</strong><span>Index {i}</span>
