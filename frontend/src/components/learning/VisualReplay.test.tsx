@@ -8,6 +8,23 @@ const frames=[
   {layout:"array" as const,caption:"Update state",cells:[{label:"index 0",value:"7"}],source_line:2}
 ];
 describe("VisualReplay",()=>{
+  it("supports keyboard stepping, seeking and playback without capturing child controls",()=>{
+    render(<VisualReplay frames={frames} title="Trace"/>);
+    const player=screen.getByRole("group",{name:"Replay keyboard controls"});
+    fireEvent.keyDown(player,{key:"End"});
+    expect(screen.getByText("Update state")).toBeVisible();
+    fireEvent.keyDown(player,{key:"Home"});
+    expect(screen.getByText("Initial input")).toBeVisible();
+    fireEvent.keyDown(player,{key:"ArrowRight"});
+    expect(screen.getByText("Update state")).toBeVisible();
+    fireEvent.keyDown(player,{key:"ArrowLeft"});
+    fireEvent.keyDown(player,{key:" "});
+    expect(screen.getByRole("button",{name:"Pause"})).toBeVisible();
+    fireEvent.keyDown(player,{key:" "});
+    expect(screen.getByRole("button",{name:"Play"})).toBeVisible();
+    fireEvent.keyDown(screen.getByRole("slider"),{key:"End"});
+    expect(screen.getByText("Initial input")).toBeVisible();
+  });
   it("moves between source-linked states and supports jumping",()=>{
     render(<VisualReplay frames={frames} title="Trace" source={"x = 4\nx += 3"}/>);
     expect(screen.getByText("Initial input")).toBeTruthy();

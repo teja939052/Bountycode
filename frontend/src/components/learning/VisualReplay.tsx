@@ -80,12 +80,19 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
     }),
     ...previous.cells.filter(cell=>!frame.cells.some(item=>item.label===cell.label)).map(cell=>`${cell.label}: removed ${cell.value}`),
   ] : [];
-  return <>
+  return <div className="vr-player" role="group" aria-label="Replay keyboard controls" tabIndex={0}
+    onKeyDown={event=>{
+      if(event.target!==event.currentTarget||event.altKey||event.ctrlKey||event.metaKey)return;
+      const positions:Record<string,number>={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:active.length-1};
+      if(event.key in positions){event.preventDefault();seek(positions[event.key]);}
+      else if(event.key===" "){event.preventDefault();toggle();}
+    }}>
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
     {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
       <strong>Step {index+1} of {active.length}</strong>
       <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
     </p>}
+    <div className={source?"vr-workspace vr-workspace-code":"vr-workspace"}>
     {source&&<pre className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
     <div key={index} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
@@ -96,6 +103,7 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
         </div>)}
       </div>
     </div>
+    </div>
     {active.length>1&&<nav className="vr-controls" aria-label="Illustration playback">
       <button type="button" disabled={index===0} onClick={()=>seek(index-1)}>Previous</button>
       <button type="button" onClick={toggle}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
@@ -105,5 +113,6 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
       <span aria-live={playing?"off":"polite"}>{index+1} / {active.length}</span>
       <input aria-label="Jump to illustration step" type="range" min={0} max={active.length-1} value={index} onChange={e=>seek(Number(e.target.value))}/>
     </nav>}
-  </>;
+    <p className="vr-keyboard-help">Focus the replay to use ← / → to step, Home / End to seek, and Space to play or pause.</p>
+  </div>;
 }

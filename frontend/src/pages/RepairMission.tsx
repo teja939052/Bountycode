@@ -1,5 +1,5 @@
 import CognitiveRepair from '../components/learning/CognitiveRepair';
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {Link,useParams,useNavigate,useSearchParams} from "react-router-dom";
 import {requestWithRetry as request} from "../services/api/request";
 type Mission={mission_id:string;skill_id:string;title:string;description:string|null;status:string;estimated_minutes:number};
@@ -7,8 +7,13 @@ type Response={missions:Mission[];verified_retest_enabled:boolean};
 type Catalog={lessons:{slug:string;title:string;skill_id?:string}[]};
 export default function RepairMission(){
  const {skillId=""}=useParams();
- const navigate=useNavigate();
  const [params]=useSearchParams(); const selectedMission=params.get("mission");
+ return <RepairSession key={JSON.stringify([skillId,selectedMission])} skillId={skillId} selectedMission={selectedMission}/>;
+}
+function RepairSession({skillId,selectedMission}:{skillId:string;selectedMission:string|null}){
+ const navigate=useNavigate();
+ const activeSession=useRef(true),startLock=useRef(false);
+ useEffect(()=>{activeSession.current=true;return()=>{activeSession.current=false}},[]);
  const [starting,setStarting]=useState<string|null>(null),[startError,setStartError]=useState("");
  const [missions,setMissions]=useState<Mission[]|null>(null),[lessons,setLessons]=useState<Catalog["lessons"]|null>(null),[error,setError]=useState(false),[lessonsError,setLessonsError]=useState(false),[retry,setRetry]=useState(0);
  useEffect(()=>{let active=true;const controller=new AbortController();setMissions(null);setError(false);setLessonsError(false);setLessons(null);
@@ -21,14 +26,16 @@ export default function RepairMission(){
    return()=>{active=false;controller.abort()};
  },[skillId,selectedMission,retry]);
  async function startFollowup(m:Mission){
-   if(starting)return;
+   if(startLock.current)return;
+   startLock.current=true;
    setStarting(m.mission_id);setStartError("");
    try{
      const response=await request<{session_id:string;repair_mission_id:string}>("/api/v1/repair/missions/"+encodeURIComponent(m.mission_id)+"/follow-up",{method:"POST"},0);
      if(!response.session_id||response.repair_mission_id!==m.mission_id)throw Error("Invalid follow-up session");
+     if(!activeSession.current)return;
      navigate("/prepare/assessment/"+encodeURIComponent(m.skill_id)+"?session="+encodeURIComponent(response.session_id));
-   }catch(e){setStartError(e instanceof Error?e.message:"Could not start independent follow-up.")}
-   finally{setStarting(null)}
+   }catch(e){if(activeSession.current)setStartError(e instanceof Error?e.message:"Could not start independent follow-up.")}
+   finally{startLock.current=false;if(activeSession.current)setStarting(null)}
  }
  return <main className="mx-auto max-w-3xl space-y-4 p-4 text-[#17231c]">
  <Link to="/prepare?area=today" className="text-sm underline">Back to preparation</Link>
