@@ -1,0 +1,79 @@
+name: Java compiler research
+
+'on':
+  workflow_dispatch:
+    inputs:
+      sdk_sha256:
+        description: Independently verified SHA-256 of the generated Java 21 SDK (leave blank for preflight only)
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths: [.github/workflows/java-compiler-research.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+      - name: Create reference and SDK manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/java-research"
+          # The SDK builder checks the exact Corretto release; do not weaken it.
+          python3 compiler-browser/alternatives/build-java21-sdk.py "$JAVA_HOME" "$RUNNER_TEMP/java-research/sdk.bin"
+          node compiler-browser/java/java-parity-native.mjs "$RUNNER_TEMP/java-research/oracle.json"
+          echo 'Preflight only. A matching independently verified SDK SHA-256 is required for candidate testing.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check out pinned TeaVM
+        if: ${{ inputs.sdk_sha256 != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: konsoletyper/teavm-javac
+          ref: 87a3a42e47e593bf8f2e8dd5aea341df157a04df
+          path: teavm-research
+          persist-credentials: false
+      - name: Install browser test dependencies
+        if: ${{ inputs.sdk_sha256 != '' }}
+        run: |
+          npm ci --prefix compiler-browser
+          ln -s compiler-browser/node_modules node_modules
+          npx --prefix compiler-browser playwright install --with-deps chromium
+      - name: Build and test experimental compiler
+        if: ${{ inputs.sdk_sha256 != '' }}
+        shell: bash
+        env:
+          BOUNTYFORGE_TEAVM_SDK_SHA256: ${{ inputs.sdk_sha256 }}
+          BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB: '2048'
+        run: |
+          set -euo pipefail
+          [[ "$BOUNTYFORGE_TEAVM_SDK_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          bash compiler-browser/alternatives/run-static-js-candidate.sh "$GITHUB_WORKSPACE/teavm-research" "$RUNNER_TEMP/java-research/sdk.bin" "$RUNNER_TEMP/java-research/oracle.json" "$RUNNER_TEMP/java-research/results"
+      - name: Save research evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-compiler-research-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/java-research/sdk.bin.json
+            ${{ runner.temp }}/java-research/oracle.json
+            ${{ runner.temp }}/java-research/results/session.log
+            ${{ runner.temp }}/java-research/results/*-smoke.json
+            ${{ runner.temp }}/java-research/results/lambda-*.json
+            ${{ runner.temp }}/java-research/results/parity.json
+            ${{ runner.temp }}/java-research/results/summary.json
