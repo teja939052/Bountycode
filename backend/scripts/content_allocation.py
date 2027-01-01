@@ -196,6 +196,8 @@ def load_historical_sources():
         ("hr_question_bank.py", "HR_QUESTIONS", "hr"),
         ("interview_question_bank.py", "COMPANY_QUESTIONS", "interview"),
         ("ct_questions.py", "CT_QUESTIONS", "computational_thinking"),
+        ("reasoning_questions.py", "REASONING_QUESTIONS", "reasoning"),
+        ("tcs_nqt_reasoning.py", "TCS_NQT_REASONING", "reasoning"),
         ("c_questions.py", "C_QUESTIONS", "c"),
         ("cpp_questions.py", "CPP_QUESTIONS", "cpp"),
         ("java_questions.py", "JAVA_QUESTIONS", "java"),
@@ -244,10 +246,34 @@ def load_historical_sources():
                 yield path.relative_to(root).as_posix(), "records", index, "pseudocode", row
             elif filename == "tcs_nqt_mcq_verified.json" and topic == "Programming Logic":
                 yield path.relative_to(root).as_posix(), "records", index, "programming", row
+    yield from _intake_programming_sources(root)
     python_prep = data / "python_preparation_bank.py"
     if python_prep.is_file():
         for index, row in enumerate(_python_prep_literal_arguments(python_prep)):
             yield python_prep.relative_to(root).as_posix(), "PYTHON_PREP_QUESTIONS.extend", index, "python", row
+
+
+def _intake_programming_sources(root):
+    """Recover the original quarantined authoring packs, not a new bank."""
+    directory = root / "app" / "data" / "intake" / "questions _json_files"
+    for filename, subject, declared_subject in (
+        ("BountyCode_C_300.json", "c", "c_programming"),
+        ("BountyCode_CPP_300 (1).json", "cpp", "cpp_programming"),
+        ("BountyCode_Java_300.json", "java", "java"),
+        ("BountyCode_Python_300.json", "python", "python"),
+        ("BountyCode_Pseudocode_300.json", "pseudocode", "Pseudocode and Programming Logic"),
+    ):
+        path = directory / filename
+        if not path.is_file():
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8-sig"))
+        rows = doc.get("questions")
+        if not isinstance(rows, list):
+            raise ValueError(f"Expected original question envelope: {filename}")
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict) or row.get("subject") != declared_subject:
+                raise ValueError(f"Unexpected source subject: {filename}:{index}")
+            yield path.relative_to(root).as_posix(), "questions", index, subject, row
 
 
 def _python_prep_literal_arguments(path):
@@ -584,7 +610,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
         group = ARCHIVE_SUBJECT_GROUP.get(explicit_subject, routed) if isinstance(explicit_subject, str) else routed
         purpose = raw.get("purpose")
         role = "formative_candidate" if field == "practice" else "unassigned"
-        if field in {"CT_QUESTIONS", "C_QUESTIONS", "CPP_QUESTIONS", "JAVA_QUESTIONS", "PYTHON_QUESTIONS", "PSEUDOCODE_QUESTIONS"}:
+        if field in {"CT_QUESTIONS", "C_QUESTIONS", "CPP_QUESTIONS", "JAVA_QUESTIONS", "PYTHON_QUESTIONS", "PSEUDOCODE_QUESTIONS", "REASONING_QUESTIONS"}:
             if purpose in {"diagnostic", "retest", "transfer", "retention", "assessment"}:
                 role = "independent_candidate"
             elif purpose in {"formative", "practice"}:

@@ -56,21 +56,21 @@ Locked Final PRD target: **2,200 teaching slots; 7,950 formative and 7,550 indep
 | Question group | Formative shortlist / target | Independent shortlist / target |
 | --- | ---: | ---: |
 | quantitative | 1200 / 1200 | 1200 / 1200 |
-| programming ct pseudocode | 1686 / 1840 | 1595 / 1740 |
+| programming ct pseudocode | 1840 / 1840 | 1740 / 1740 |
 | dsa | 1650 / 1650 | 1550 / 1550 |
-| reasoning | 783 / 785 | 683 / 685 |
+| reasoning | 785 / 785 | 685 / 685 |
 | verbal communication | 735 / 735 | 635 / 635 |
 | sql dbms | 640 / 640 | 640 / 640 |
 | cs career | 1100 / 1100 | 1100 / 1100 |
-| **Total** | **7,794 / 7,950** | **7,403 / 7,550** |
+| **Total** | **7,950 / 7,950** | **7,550 / 7,550** |
 
-28,161 distinct review IDs: 17,848 primary, 10,313 historical-only. 15,197 selected review IDs, 303 short of the locked target (programming 154 formative + 145 independent; reasoning 2 + 2). 757 exact-family aliases remain in reserve and 292 conflicting identities are held. No near-duplicate, canonical skill, compiler, or human review gate is waived.
+30,324 distinct review IDs: 17,848 primary, 12,476 historical-only. All 15,500 review shortlist slots filled from original existing sources. Recovered five 300-question programming intake packs and two static reasoning banks, with all seven exact Git blob hashes verified. 757 exact-family aliases remain in reserve and 292 conflicting identities are held. No near-duplicate, canonical skill, compiler, or human review gate is waived.
 
 **Teja — codex/final-teja:** 2,394 exact lesson source tasks; 189 missing canonical skill review tasks; 326 unmatched historical fragment tasks. Of 334 historical fragments, 8 link to one missing skill review candidate. The current cohort still has 171 raw slot shortages: quantitative 158, reasoning 6, verbal 4, OOP 1, interview 2. Reconcile against the existing current outcome contract and Java notebook quality bar, then verify shared visual trace, prediction, diagnosis, repair, independent retest, mindmap/retrieval and persistence. Fragments and duplicate drafts are not completed modules.
 
-**Jagadeesh — codex/final-jagadeesh:** 28,161 unique source-review tasks. Prioritize the 15,197 shortlist, programming/reasoning shortage, 853 source-bound exact-oracle proposed content repairs, 108 schema proposals and 145 embedded assessment families requiring a fresh retest. Review actual answers, hidden cases, canonical skills, purpose, cross-role near-duplicate leakage, company provenance, and privacy. Use existing grade/XP/Today/weekly/OA contracts; never expose grading keys or award mastery from a draft.
+**Jagadeesh — codex/final-jagadeesh:** 30,324 unique source-review tasks. Prioritize the 15,500 shortlist, 853 source-bound exact-oracle proposed content repairs, 108 schema proposals and 145 embedded assessment families requiring a fresh retest. Review actual answers, hidden cases, canonical skills, purpose, cross-role near-duplicate leakage, company provenance, and privacy. Use existing grade/XP/Today/weekly/OA contracts; never expose grading keys or award mastery from a draft.
 
-### Generate the 111 owner packets
+### Generate the 115 owner packets
 
 From the repository backend directory, with fresh operator-only output paths outside the checkout:
 
@@ -81,7 +81,7 @@ python -m unittest discover -s tests -p test_content_allocation.py
 python -m unittest discover -s tests -p test_release_preflight_repairs.py
 ```
 
-36 focused tests passed. Full real-source scan produced and verified 111 packet hashes (2,909 Teja tasks, 28,161 Jagadeesh tasks), maximum 500 tasks per packet, and 961 private repair patches with matching source and proposed hashes. Do not commit or publish the private output. Missing tranche causes the expected nonzero preflight exit. The full application, server compiler, database, and release gates were not run. Source records were not modified. No release authority is asserted.
+37 focused tests passed. Full real-source scan produced and verified 115 packet hashes (2,909 Teja tasks, 30,324 Jagadeesh tasks), maximum 500 tasks per packet, and 961 private repair patches with matching source and proposed hashes. Do not commit or publish the private output. Missing tranche causes the expected nonzero preflight exit. The full application, server compiler, database, and release gates were not run. Source records were not modified. No release authority is asserted.
 
 ### Safe cleanup
 

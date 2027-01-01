@@ -1,9 +1,10 @@
 """Allocation is a review queue, never an authoritative release or a new bank."""
 from unittest import TestCase
 from pathlib import Path
+import json
 from tempfile import TemporaryDirectory
 
-from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family
+from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family, _intake_programming_sources
 from scripts.release_preflight import scan_bank
 
 
@@ -15,6 +16,19 @@ def raw(qid, **kw):
 
 
 class AllocationTests(TestCase):
+    def test_original_programming_intake_requires_explicit_subject(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "app/data/intake/questions _json_files/BountyCode_C_300.json"
+            target.parent.mkdir(parents=True)
+            row = {"id": "C-001", "subject": "c_programming", "question": "What is a pointer?"}
+            target.write_text(json.dumps({"questions": [row]}))
+            recovered = list(_intake_programming_sources(root))
+            self.assertEqual(recovered[0][1:], ("questions", 0, "c", row))
+            target.write_text(json.dumps({"questions": [{**row, "subject": "other"}]}))
+            with self.assertRaises(ValueError):
+                list(_intake_programming_sources(root))
+
     def test_locked_totals(self):
         self.assertEqual(sum(LESSON_TARGETS.values()), 2200)
         self.assertEqual(sum(n[0] for n in QUESTION_TARGETS.values()), 7950)

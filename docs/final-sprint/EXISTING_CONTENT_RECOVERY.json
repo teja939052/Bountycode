@@ -1373,7 +1373,7 @@
     "Resolve 3,699 repeated standalone IDs and 77 exact standalone choice families; 145 embedded assessment lessons reuse formative choice families and require repair with fresh independent questions.",
     "Bind current 2,200 teaching slots to exact approved source/runtime outcomes; do not mistake 2,394 draft records or 2,050 old plan matches for this coverage.",
     "Complete independent assessment purpose/family, canonical skills, compiler/SQL execution, genuine review, authorized release and end-to-end learner verification.",
-    "Close review shortlist deficits: programming 154 formative and 145 independent; reasoning 2 formative and 2 independent. Resolve 171 raw cohort slot shortages and 189 missing explicit lesson skill mappings."
+    "All 15,500 review shortlist slots filled; resolve actual correctness, content equivalence, role exposure and review. Resolve 171 raw lesson cohort slot shortages and 189 missing explicit lesson skill mappings."
   ],
   "additional_question_source_candidates": [
     {
@@ -1616,10 +1616,10 @@
       "independent_target": 7550,
       "lesson_source_ids": 2394,
       "question_source_ids": 17848,
-      "all_question_review_ids": 28161,
-      "historical_source_records": 12957,
+      "all_question_review_ids": 30324,
+      "historical_source_records": 15121,
       "historical_missing_question_ids": 0,
-      "historical_only_question_ids": 10313,
+      "historical_only_question_ids": 12476,
       "historical_only_groups": {
         "dsa": {
           "unassigned": 871,
@@ -1635,10 +1635,11 @@
           "formative_candidate": 224
         },
         "reasoning": {
-          "unassigned": 352,
-          "source_ids": 471,
-          "flagged_ids": 471,
-          "formative_candidate": 119
+          "unassigned": 1004,
+          "source_ids": 1134,
+          "flagged_ids": 1134,
+          "formative_candidate": 119,
+          "independent_candidate": 11
         },
         "cs_career": {
           "unassigned": 4494,
@@ -1652,17 +1653,17 @@
           "flagged_ids": 1316,
           "formative_candidate": 98
         },
+        "programming_ct_pseudocode": {
+          "unassigned": 2907,
+          "source_ids": 3109,
+          "flagged_ids": 3109,
+          "independent_candidate": 202
+        },
         "sql_dbms": {
           "unassigned": 96,
           "source_ids": 180,
           "flagged_ids": 180,
           "formative_candidate": 84
-        },
-        "programming_ct_pseudocode": {
-          "unassigned": 1407,
-          "source_ids": 1609,
-          "flagged_ids": 1609,
-          "independent_candidate": 202
         },
         "coding_unallocated": {
           "unassigned": 100,
@@ -1872,12 +1873,12 @@
         "programming_ct_pseudocode": {
           "formative_target": 1840,
           "independent_target": 1740,
-          "formative_review_shortlist": 1686,
-          "independent_review_shortlist": 1595,
-          "formative_shortfall": 154,
-          "independent_shortfall": 145,
+          "formative_review_shortlist": 1840,
+          "independent_review_shortlist": 1740,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
           "held_conflicts": 0,
-          "reserve_ids": 607
+          "reserve_ids": 1808
         },
         "dsa": {
           "formative_target": 1650,
@@ -1892,12 +1893,12 @@
         "reasoning": {
           "formative_target": 785,
           "independent_target": 685,
-          "formative_review_shortlist": 783,
-          "independent_review_shortlist": 683,
-          "formative_shortfall": 2,
-          "independent_shortfall": 2,
+          "formative_review_shortlist": 785,
+          "independent_review_shortlist": 685,
+          "formative_shortfall": 0,
+          "independent_shortfall": 0,
           "held_conflicts": 30,
-          "reserve_ids": 48
+          "reserve_ids": 707
         },
         "verbal_communication": {
           "formative_target": 735,
@@ -1930,7 +1931,7 @@
           "reserve_ids": 3633
         }
       },
-      "purpose_review_shortlist_ids": 15197,
+      "purpose_review_shortlist_ids": 15500,
       "purpose_review_shortlist_is_not_release": true,
       "unallocated_question_groups": {
         "coding_unallocated": {
@@ -3275,28 +3276,49 @@
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-005.jsonl",
           "records": 500,
-          "sha256": "5650074c7af74b7aa53a60698398c2b40b88b0ff8f486b45036346372e03d32e"
+          "sha256": "be67808277aa95fbf76aba938c0671a4467733dd9c86092293a541ae73659aca"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-006.jsonl",
           "records": 500,
-          "sha256": "bef2dada51eda3073cb9f3ebc50b4242889e3a2805fbfc158f28ff0c0970cd01"
+          "sha256": "f9b02e64d1a5796a689360c4ec2c90be9dbab7f9f5ffa2f1e7912b32059b934d"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-007.jsonl",
           "records": 500,
-          "sha256": "c4ab6ca365389f682a992489bcb48959daaf4eceeff4fbf7cf5076a7120df58f"
+          "sha256": "67de45a8b430b2e26854692d7fac4b07e5db50a532071059d39998df29c92351"
         },
         {
           "owner": "jagadeesh",
           "group": "programming_ct_pseudocode",
           "path": "jagadeesh/programming_ct_pseudocode-008.jsonl",
+          "records": 500,
+          "sha256": "a7e532877763d9d20a749b8658f16fde35859c6b6ea382d4d4979a0422f89578"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-009.jsonl",
+          "records": 500,
+          "sha256": "369478d3c721e5644e21babbc0e9e779fea374f429a39935c27f48b59decf119"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-010.jsonl",
+          "records": 500,
+          "sha256": "868284d5c7d49fe9ecf06fb5b41bfffd4783de452b0e6c4d217c8f9c49473f95"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "programming_ct_pseudocode",
+          "path": "jagadeesh/programming_ct_pseudocode-011.jsonl",
           "records": 388,
-          "sha256": "ff73a06d762a9f6375e3ccdfc529037a44f7ab2e04a396ce3a39562004947c15"
+          "sha256": "f8223ffcc9b53b8651508c22a82688a4311b498321cfef16490d3078f3a33fad"
         },
         {
           "owner": "jagadeesh",
@@ -3345,28 +3367,35 @@
           "group": "reasoning",
           "path": "jagadeesh/reasoning-001.jsonl",
           "records": 500,
-          "sha256": "fabbf32138b6ae0fccf4212db42467e654b04e18f92c542d34c74fe4c025a49b"
+          "sha256": "aab54023736d2c11b2645f5d168a3eea0aa7840e81641b6443c3428a279f67c6"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-002.jsonl",
           "records": 500,
-          "sha256": "6cb56320e04e258c8a77b53e886dbd213dab0f59ae7ce98cc3e769d45271e8b7"
+          "sha256": "3021152fcf2ffadc7fda24cea557ae9f10932cee9d666dbdbd9ab1871de34707"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-003.jsonl",
           "records": 500,
-          "sha256": "14e7f26381ef6a81631da5042263a9a49c4e7b1b663d6f0bcd6ec47370a0d954"
+          "sha256": "25b24d3839fcacc4c6429cc4799ff41782466408e3e86a5ae743c551ab4e7e20"
         },
         {
           "owner": "jagadeesh",
           "group": "reasoning",
           "path": "jagadeesh/reasoning-004.jsonl",
-          "records": 44,
-          "sha256": "61b7678efe02d4e966e28138ef9a6db3e6ae9ad5c33b48afa96a071274ea7fff"
+          "records": 500,
+          "sha256": "8e2e829ea8904a0ccccabb048ea0594eaacea0467401818b77f63e6365b68e74"
+        },
+        {
+          "owner": "jagadeesh",
+          "group": "reasoning",
+          "path": "jagadeesh/reasoning-005.jsonl",
+          "records": 207,
+          "sha256": "1617d09dc926f626a118d5c42f0bc6e3a7419236d782f076e2f4b97ba91d357f"
         },
         {
           "owner": "jagadeesh",
@@ -3435,7 +3464,7 @@
       "generated_output_not_committed": true,
       "counts": {
         "teja": 2909,
-        "jagadeesh": 28161
+        "jagadeesh": 30324
       }
     },
     "historical_files": [
@@ -4530,12 +4559,54 @@
         "git_blob_sha": "eef5adbe6a1a0336334fb54aa602a824db85c040",
         "status": "git_blob_verified_operator_candidate_only",
         "scope": "selected programming records; see content_allocation.py"
+      },
+      {
+        "path": "backend/app/data/intake/questions _json_files/BountyCode_CPP_300 (1).json",
+        "git_blob_sha": "58423028269e4f8e8a4b26d121265af2b52bb8de",
+        "bytes": 281296,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/intake/questions _json_files/BountyCode_C_300.json",
+        "git_blob_sha": "ed532407eac484ab5fcd79ca22bfb2e15b5d8cf2",
+        "bytes": 293667,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/intake/questions _json_files/BountyCode_Java_300.json",
+        "git_blob_sha": "88714421c1872676fea92a16e1f3536139973a29",
+        "bytes": 348468,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/intake/questions _json_files/BountyCode_Pseudocode_300.json",
+        "git_blob_sha": "c3f6e8498d9d9f77d335729adb599688d24eaee7",
+        "bytes": 494881,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/intake/questions _json_files/BountyCode_Python_300.json",
+        "git_blob_sha": "785fcbbf0516ca137a72fe28467ddbea31c23818",
+        "bytes": 239963,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/reasoning_questions.py",
+        "git_blob_sha": "4b7ad37aa7246363a145cfbe7aa82c7109ee94de",
+        "bytes": 16368,
+        "status": "git_blob_verified_operator_candidate_only"
+      },
+      {
+        "path": "backend/app/data/tcs_nqt_reasoning.py",
+        "git_blob_sha": "227b0bf16be369232559fa9e96c48b8377fc4231",
+        "bytes": 599404,
+        "status": "git_blob_verified_operator_candidate_only"
       }
     ],
     "notes": [
-      "Latest review-only allocation: 15,197 shortlisted IDs against locked 15,500; 303 short. Exact choice-family representative selection does not establish near-duplicate independence or correctness. Prior allocation snapshot superseded.",
+      "Latest allocation: all 15,500 review shortlist slots filled (7,950 formative, 7,550 independent) across all seven PRD groups. Original authoring packs and reasoning sources recovered, not generated. Exact family separation is not near-duplicate independence, correctness or release.",
       "334 historical lesson fragments discovered; 8 linked to missing canonical skill review, 326 unmatched. No lesson completion credit.",
-      "Missing tranche remains a hard failure; 36 focused unit tests passed; no live application or database release checks."
+      "Missing tranche remains a hard failure; 37 focused unit tests passed; no live application or database release checks."
     ]
   },
   "cleanup": {
