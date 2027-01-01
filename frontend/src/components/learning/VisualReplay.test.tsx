@@ -10,6 +10,7 @@ const frames=[
 describe("VisualReplay",()=>{
   it("supports keyboard stepping, seeking and playback without capturing child controls",()=>{
     render(<VisualReplay frames={frames} title="Trace"/>);
+    expect(document.querySelector('[role="tablist"][aria-label="Notebook view"]')).toBeNull();
     const player=screen.getByRole("group",{name:"Replay keyboard controls"});
     fireEvent.keyDown(player,{key:"End"});
     expect(screen.getByText("Update state")).toBeVisible();
@@ -27,11 +28,21 @@ describe("VisualReplay",()=>{
   });
   it("moves between source-linked states and supports jumping",()=>{
     render(<VisualReplay frames={frames} title="Trace" source={"x = 4\nx += 3"}/>);
+    expect(document.querySelector('[role="tablist"][aria-label="Notebook view"]')).toBeTruthy();
     expect(screen.getByText("Initial input")).toBeTruthy();
     fireEvent.click(screen.getByRole("button",{name:"Next"}));
     expect(screen.getByText("Update state")).toBeTruthy();
     expect(screen.getByText("Changed · index 0: 4 → 7")).toBeTruthy();
     expect(screen.getByText("x += 3").closest("span")?.getAttribute("data-active")).toBe("true");
+    fireEvent.click(screen.getByRole("tab",{name:"Source",hidden:true}));
+    expect(screen.getByRole("tab",{name:"Source",hidden:true}).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("Step 2 of 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("tab",{name:"State",hidden:true}));
+    expect(screen.getByRole("tab",{name:"State",hidden:true}).getAttribute("aria-selected")).toBe("true");
+    expect(screen.getByText("Step 2 of 2")).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("tab",{name:"State",hidden:true}),{key:"ArrowRight"});
+    expect(screen.getByRole("tab",{name:"Source",hidden:true}).getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(screen.getByRole("tab",{name:"Source",hidden:true}));
     fireEvent.change(screen.getByRole("slider",{name:"Jump to illustration step"}),{target:{value:"0"}});
     expect(screen.getByText("Initial input")).toBeTruthy();
   });

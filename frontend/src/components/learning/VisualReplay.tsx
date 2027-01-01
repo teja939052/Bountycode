@@ -1,4 +1,4 @@
-import {useEffect, useId, useState} from "react";
+import {useEffect, useId, useState,type KeyboardEvent} from "react";
 import type {PracticeFrame, VisualGraphic} from "../../services/api/releasedPractice";
 import "./visualReplay.css";
 import {DEFAULT_SCENE_SPEED,SCENE_SPEEDS,useScenePlayback} from "./useScenePlayback";
@@ -84,6 +84,13 @@ export default function VisualReplay({frames,title,source,extra=[],extraLabels=[
 }
 
 function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void}) {
+  const workspaceId=useId().replace(/:/g,"");
+  const [mobileView,setMobileView]=useState<"state"|"source">("state");
+  function moveMobileView(event:KeyboardEvent<HTMLButtonElement>,current:"state"|"source"){
+    const next=event.key==="Home"?"state":event.key==="End"?"source":event.key==="ArrowRight"?(current==="state"?"source":"state"):event.key==="ArrowLeft"?(current==="source"?"state":"source"):undefined;
+    if(!next||!source)return;
+    event.preventDefault();setMobileView(next);document.getElementById(workspaceId+"-"+next+"-tab")?.focus();
+  }
   const {index,playing,seek,toggle}=useScenePlayback(active.length,speed);
   const frame=active[index], previous=active[index-1];
   const changed=previous ? [
@@ -106,9 +113,13 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
       <strong>Step {index+1} of {active.length}</strong>
       <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
     </p>}
-    <div className={source?"vr-workspace vr-workspace-code":"vr-workspace"}>
-    {source&&<pre className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
-    <div key={index} className="vr-canvas" data-layout={frame.layout}>
+    {source&&<div className="vr-mobile-tabs" role="tablist" aria-label="Notebook view">
+      <button type="button" id={workspaceId+"-state-tab"} role="tab" tabIndex={mobileView==="state"?0:-1} aria-selected={mobileView==="state"} aria-controls={workspaceId+"-state"} onKeyDown={event=>moveMobileView(event,"state")} onClick={()=>setMobileView("state")}>State</button>
+      <button type="button" id={workspaceId+"-source-tab"} role="tab" tabIndex={mobileView==="source"?0:-1} aria-selected={mobileView==="source"} aria-controls={workspaceId+"-source"} onKeyDown={event=>moveMobileView(event,"source")} onClick={()=>setMobileView("source")}>Source</button>
+    </div>}
+    <div className={source?"vr-workspace vr-workspace-code":"vr-workspace"} data-mobile-view={mobileView}>
+    {source&&<pre id={workspaceId+"-source"} role="tabpanel" aria-labelledby={workspaceId+"-source-tab"} className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
+    <div id={workspaceId+"-state"} role={source?"tabpanel":undefined} aria-labelledby={source?workspaceId+"-state-tab":undefined} key={index} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
       <div className="vr-cells">
         {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
