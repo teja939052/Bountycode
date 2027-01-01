@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: corretto
-          java-version: '21'
+          java-version: '21.0.12+12.1'
       - name: Create reference and SDK manifest
         shell: bash
         run: |
