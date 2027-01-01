@@ -61,3 +61,36 @@ test("invalid relation inputs cannot fabricate a valid trace",()=>{
   assert.throws(()=>runLab("declaredKeys",{rows:"1:missing",emailKey:1,key:"id"}),/colon-separated/);
   assert.throws(()=>runLab("transactionVisibility",{committed:100,pending:70,mode:"serializable"}),/Choose/);
 });
+
+test("atomic upsert preserves an existing signup on a unique email conflict with DO NOTHING",()=>{
+  const model=runLab("atomicUpsert",{email1:"student@example.org",name1:"Anu",email2:"student@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 1",action:"do nothing"});
+  assert.equal(model.result,"1 row(s): 1 inserted, 1 conflict(s), 1 skipped, 0 updated.");
+  assert.deepEqual(model.stats,{inserted:1,conflicts:1,skipped:1,updated:0,uniqueEmails:true});
+  assert.match(model.source,/email TEXT NOT NULL UNIQUE/);
+  assert.match(model.source,/ON CONFLICT \(email\) DO NOTHING/);
+  assert.equal(model.frames[1].cells[0].value,"no row");
+  assert.equal(model.frames[1].cells[1].value,"no row");
+});
+
+test("atomic upsert updates only the permitted name field after the unique index resolves a conflict",()=>{
+  const model=runLab("atomicUpsert",{email1:"student@example.org",name1:"Anu",email2:"student@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 1",action:"do update"});
+  assert.equal(model.result,"1 row(s): 1 inserted, 1 conflict(s), 0 skipped, 1 updated.");
+  assert.deepEqual(model.stats,{inserted:1,conflicts:1,skipped:0,updated:1,uniqueEmails:true});
+  assert.match(model.source,/ON CONFLICT \(email\) DO UPDATE SET name = EXCLUDED\.name/);
+  assert.doesNotMatch(model.source,/SET (?:email|id)\s*=/);
+  assert.equal(model.rows.length,1);
+});
+
+test("atomic upsert order changes the DO NOTHING winner, while different emails do not conflict",()=>{
+  const reverse=runLab("atomicUpsert",{email1:"student@example.org",name1:"Anu",email2:"student@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 2",action:"do nothing"});
+  assert.equal(reverse.rows[0].name,"Mira");
+  const distinct=runLab("atomicUpsert",{email1:"anu@example.org",name1:"Anu",email2:"mira@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 1",action:"do update"});
+  assert.equal(distinct.stats.inserted,2);
+  assert.equal(distinct.stats.conflicts,0);
+  assert.equal(distinct.rows.length,2);
+});
+
+test("atomic upsert rejects invalid emails and unsupported conflict actions",()=>{
+  assert.throws(()=>runLab("atomicUpsert",{email1:"not-an-email",name1:"Anu",email2:"student@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 1",action:"do nothing"}),/valid email/);
+  assert.throws(()=>runLab("atomicUpsert",{email1:"student@example.org",name1:"Anu",email2:"student@example.org",name2:"Mira",bothPrecheck:1,firstRequest:"request 1",action:"replace"}),/Choose/);
+});

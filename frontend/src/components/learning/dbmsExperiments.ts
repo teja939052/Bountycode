@@ -25,5 +25,14 @@ export const dbmsExperiments={
     {key:"addEmail",label:"Add an email column",initial:"0",help:"0 keeps the schema. 1 applies ALTER TABLE after the data operation, adding a nullable email column."},
   ]},
   "kinetic.dbms.extension.015.v3":{engine:"relationChange",title:"Inspect the current relation after a change",predictionLabel:"Predict final tuple count",resultLabel:"Current tuples",fields:relationFields},
+  "kinetic.expansion01.sql.005.v1":{engine:"atomicUpsert",title:"Resolve a unique-key conflict atomically",predictionLabel:"Predict the stored signup row after both requests",resultLabel:"Rows after conflict handling",fields:[
+    {key:"email1",label:"Request 1 email",initial:"student@example.org",help:"Enter an email address. The database uniqueness rule applies to this column."},
+    {key:"name1",label:"Request 1 name",initial:"Anu",help:"Name inserted by request 1."},
+    {key:"email2",label:"Request 2 email",initial:"student@example.org",help:"Use the same address to create a unique-key conflict, or a different address to insert a second row."},
+    {key:"name2",label:"Request 2 name",initial:"Mira",help:"Name proposed by request 2. It changes the stored name only with DO UPDATE."},
+    {key:"bothPrecheck",label:"Run both SELECT checks first",initial:"1",help:"1 lets both requests observe no row before either insert; this does not reserve the email."},
+    {key:"firstRequest",label:"Request that reaches the unique index first",initial:"request 1",help:"Choose the ordering used by this deterministic trace. Real concurrent PostgreSQL scheduling may choose either request."},
+    {key:"action",label:"ON CONFLICT action",initial:"do nothing",help:"Choose do nothing or do update. The update example changes name only; email and id remain unchanged."},
+  ]},
 };
 export function dbmsProfile(lessonId:string){return dbmsExperiments[lessonId as keyof typeof dbmsExperiments];}

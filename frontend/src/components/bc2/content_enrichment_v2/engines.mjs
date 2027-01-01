@@ -7,6 +7,8 @@ import {dbmsModels} from './dbmsModels.mjs';
 import {translationUnits} from './translationUnits.mjs';
 import {cppObjectLifetime} from './cppObjectLifetime.mjs';
 import {dnsResolution} from './dnsResolution.mjs';
+import {cIntegerPromotions} from './cIntegerPromotions.mjs';
+import {breakEvenModels} from './breakEven.mjs';
 // BountyCode teaching-only deterministic lab runtime. Never a source of assessment evidence.
 const MAX=32;
 function num(v,min=-100000,max=100000){if(typeof v==='string'&&!v.trim())throw Error('Enter a number.');const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)throw Error(`Use whole numbers from ${min} to ${max}.`);return x}
@@ -79,6 +81,24 @@ work(v){const a=decimal(v.a,0.001),b=decimal(v.b,0.001),drain=String(v.mode)==='
 directions(v){let x=0,y=0;const f=[];const s=String(v.moves).split(',');if(s.length>16)throw Error('Use at most 16 movements.');for(const move of s){const tokens=move.trim().toUpperCase().split(':');if(tokens.length!==2)throw Error('Use direction:distance.');const [d,n]=tokens;const val=num(n,0,100);if(!['N','S','E','W'].includes(d))throw Error('Use N:3,E:4 etc.');if(d==='N')y+=val;if(d==='S')y-=val;if(d==='E')x+=val;if(d==='W')x-=val;f.push(fr(`Move ${d} ${val}`,`Position (${x}, ${y}).`,[x,y],[],{coordinate:{x,y}}))}return done(f,{x,y,distance:Math.hypot(x,y)})},
 truth(v){if(!['true','false'].includes(String(v.a))||!['true','false'].includes(String(v.b)))throw Error('Choose true or false.');const a=String(v.a)==='true',b=String(v.b)==='true',op=String(v.op);if(!['AND','OR','XOR'].includes(op))throw Error('Choose Boolean operator.');const r=op==='AND'?a&&b:op==='OR'?a||b:a!==b;return done([fr('Evaluate operands','Boolean values are true or false.',[a,b]),fr('Apply operator',`${a} ${op} ${b} = ${r}.`,[r],[0])],r)},
 loop(v){const start=num(v.start,-20,20),stop=num(v.stop,-20,40),step=num(v.step,-10,10),f=[],a=[];if(step===0)throw Error('Step cannot be zero.');for(let i=start;step>0?i<stop:i>stop;i+=step){a.push(i);if(a.length>MAX)throw Error('Use a range with at most 32 visits.');f.push(fr(`Visit ${i}`,`Exclusive stop ${stop}; next value ${i+step}.`,[...a],[a.length-1]))}return done(f,a)},
+pythonGenerator(v){
+ const values=csv(v.values,{min:-10000,max:10000,limit:MAX,empty:true}),requests=num(v.requests,0,64),mode=String(v.mode??'generator');
+ if(!['generator','list'].includes(mode))throw Error('Choose generator or list mode.');
+ const isGenerator=mode==='generator',yielded=[],frames=[];
+ frames.push(fr(isGenerator?'Call nums()':'Materialize list',isGenerator?'Calling a generator creates its iterator; the body has not run and no yield expression has been evaluated.':'A list evaluates and retains every item before the first request.',[],[],{headers:['State','Values evaluated','Materialized items'],rows:[[isGenerator?'not started':'list ready',isGenerator?0:values.length,isGenerator?0:values.length]]}));
+ let stopped=false;
+ for(let request=0;request<requests;request++){
+  if(request<values.length){
+   const value=values[request];yielded.push(value);
+   frames.push(fr(`Request next ${request+1}`,isGenerator?`Resume execution, yield ${value}, then suspend at the next yield point.`:`Read item ${request+1} from the already materialized list; no value is generated on demand.`,[],[],{headers:['Returned','Values evaluated','Retained list items','Iterator state'],rows:[[value,isGenerator?request+1:values.length,isGenerator?0:values.length,isGenerator?'suspended at yield':'reading list']]}));
+  }else{
+   stopped=true;
+   frames.push(fr(`Request next ${request+1}`,'No item remains. Python signals StopIteration; it does not return a value or restart automatically.',[],[],{headers:['Returned','Values evaluated','Retained list items','Iterator state'],rows:[['StopIteration',values.length,isGenerator?0:values.length,'exhausted']]}));
+  }
+ }
+ frames.push(fr('Inspect iteration',`${yielded.length} value(s) returned across ${requests} request(s).${stopped?' Further next calls remain exhausted.':''}`,[],[],{headers:['Strategy','Values returned','StopIteration observed','List items retained'],rows:[[mode,yielded.length,stopped?'yes':'no',isGenerator?0:values.length]]}));
+ return done(frames,{mode,requested:requests,yielded,stopIteration:stopped,retainedListItems:isGenerator?0:values.length});
+},
 aggregate(v){const a=csv(v.values),op=String(v.op),f=[];if(!['sum','product','count even','maximum'].includes(op))throw Error('Choose operation.');let total=op==='product'?1:op==='maximum'?-Infinity:0;for(let i=0;i<a.length;i++){const x=a[i];total=op==='product'?total*x:op==='maximum'?Math.max(total,x):op==='count even'?total+(x%2===0?1:0):total+x;if(!Number.isSafeInteger(total))throw Error('Use smaller numbers.');f.push(fr(`Process ${x}`,`Running ${op}: ${total}.`,a,[i],{headers:['Accumulator'],rows:[[total]]}))}return done(f,total)},
 sqlFilter(v){const a=pairs(v.rows,{min:-1000,max:100000}),threshold=num(v.threshold,-1000,100000),op=String(v.op);if(!['>','>=','='].includes(op))throw Error('Choose comparison.');const r=[],f=[];for(const [id,x] of a){const keep=op==='>'?x>threshold:op==='>='?x>=threshold:x===threshold;if(keep)r.push([id,x]);f.push(fr(`Row ${id}`,`${x} ${op} ${threshold}: ${keep?'TRUE; keep':'FALSE; discard'}.`,[],[],{headers:['ID','Value'],rows:r.map(x=>[...x])}))}return done(f,r)},
 sqlGroup(v){const a=pairs(v.rows,{min:-1000,max:100000}),m=new Map(),f=[],min=num(v.minCount,1,32);for(const [key,x] of a){const old=m.get(key)||[0,0];m.set(key,[old[0]+1,old[1]+x]);f.push(fr(`Group ${key}`,'Accumulate count and sum.',[],[],{headers:['Group','Count','Sum'],rows:[...m].map(([k,[n,s]])=>[k,n,s])}))}const r=[...m].filter(([,a])=>a[0]>=min).map(([k,[n,s]])=>[k,n,s]);f.push(fr('HAVING',`Keep groups with count at least ${min}.`,[],[],{headers:['Group','Count','Sum'],rows:r}));return done(f,r)},
@@ -131,5 +151,7 @@ Object.assign(E,dbmsModels);
 Object.assign(E,translationUnits);
 Object.assign(E,cppObjectLifetime);
 Object.assign(E,{dnsResolution});
+Object.assign(E,cIntegerPromotions);
+Object.assign(E,breakEvenModels);
 export const engineNames=Object.freeze(Object.keys(E).filter(x=>!['graphTraversal','stringDP'].includes(x)));
 export function runLab(name,values){if(!engineNames.includes(name))throw Error('Unknown teaching engine.');const result=E[name](values);if(result.frames.length>600)throw Error('Too many animation frames.');return result}
