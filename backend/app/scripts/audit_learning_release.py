@@ -130,7 +130,7 @@ def build_report():
     registered_files = {p.name for p in DRAFT_FILES}
     sources = {}
     staged = {}
-    for path in sorted(INTAKE.glob("kinetic*.json")):
+    for path in sorted(set(INTAKE.glob("kinetic*.json")) | set(INTAKE.glob("forge_prd*.json")) | {p for p in DRAFT_FILES if p.is_file()}):
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, list):
             continue
@@ -160,7 +160,7 @@ def build_report():
         if item["lesson_id"] in duplicate_ids:
             item["findings"] = sorted(set(item["findings"] + ["cross_lesson_exact_prompt_reuse"]))
     return {
-        "scope": "Canonical lesson registry/world slugs and consolidated Kinetic staged lesson JSON; not the entire question bank.",
+        "scope": "Canonical lesson registry/world slugs and consolidated Kinetic/Forge staged lesson JSON; not the entire question bank.",
         "registered_slugs": len(registered),
         "staged_kinetic_records": len(staged),
         "unregistered_staged_records": len(set(staged) - registered),

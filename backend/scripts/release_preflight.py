@@ -10,9 +10,10 @@ import json
 from pathlib import Path
 
 from app.services.question_governance import BANK_OWNERSHIP
-from app.services.question_store import BACKEND_ROOT
 from app.services.question_release import digest, normalize_question
 from app.services.skill_taxonomy import graph_skill_id
+
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
 
 
 def scan_bank(bank, payload):
@@ -55,18 +56,25 @@ def scan_bank(bank, payload):
     return {"bank": bank, "source_count": len(payload), "items": entries}
 
 
-def build_report():
+def build_report(*, include_unverified=False):
     banks = []
-    owners = [r for r in BANK_OWNERSHIP if r["trust"] in {"TRUSTED", "HUMAN_REVIEWED"} or r.get("release_candidate") == "yes"]
+    eligible = [r for r in BANK_OWNERSHIP if r["trust"] in {"TRUSTED", "HUMAN_REVIEWED"} or r.get("release_candidate") == "yes"]
+    owners = BANK_OWNERSHIP if include_unverified else eligible
     for owner in owners:
         name = owner["bank"]
         try:
             path = (BACKEND_ROOT / name).resolve()
             if not path.is_relative_to(BACKEND_ROOT.resolve()):
                 raise ValueError("invalid source path")
-            banks.append(scan_bank(name, json.loads(path.read_text(encoding="utf-8-sig"))))
+            bank = scan_bank(name, json.loads(path.read_text(encoding="utf-8-sig")))
+            banks.append(bank)
         except (OSError, ValueError) as error:
             banks.append({"bank": name, "error": str(error), "items": []})
+        banks[-1]["legacy_bank_trust"] = owner["trust"]
+        banks[-1]["in_default_review_scope"] = owner in eligible
+        if owner not in eligible:
+            for item in banks[-1]["items"]:
+                item.setdefault("blockers", []).append("source outside default review scope; explicit operator intake required")
     locations = defaultdict(list)
     for bank in banks:
         for item in bank["items"]:
@@ -86,6 +94,7 @@ def build_report():
                            "formats": dict(Counter(r["format"] for r in valid)),
                            "validation_errors": dict(Counter(r["error"] for r in bank["items"] if "error" in r))}
     return {"mode": "read_only_review_preflight", "published_by_this_script": 0,
+            "scope": "all_declared_banks" if include_unverified else "default_review_candidates",
             "complete_for_scope": all("error" not in bank for bank in banks),
             "banks": banks, "duplicate_question_ids": duplicate_ids}
 
@@ -93,8 +102,10 @@ def build_report():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--include-unverified", action="store_true",
+                        help="Inventory every declared bank, including excluded draft sources; never publishes")
     args = parser.parse_args()
-    report = build_report()
+    report = build_report(include_unverified=args.include_unverified)
     if args.output:
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({**report, "banks": [{k: v for k, v in b.items() if k != "items"} for b in report["banks"]],
