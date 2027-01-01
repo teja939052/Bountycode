@@ -1,28 +1,49 @@
-# Existing content recovery
+# Existing content recovery and gap closure
 
-This is a recovery handoff, not a new curriculum, question bank, runtime, or release attestation. Use the existing canonical sources and shared notebook runtime. Do not generate thousands of substitutes.
+This is a source recovery and operator review handoff, not a second curriculum, question bank, runtime or release attestation. Use the existing canonical sources and shared notebook runtime.
 
-- Exact inspected snapshot: `b2ba6e9f488a7044c060ab406303412ee9e2b6ce`.
-- 2,394 distinct draft lessons in 84 registered lesson-bearing files; 3 additional coverage/plan files examined. Every lesson's explicit skill ID passed the existing taxonomy; planning identities are distinct. 2,394 practice and 2,394 assessment records exist inside these lessons. This is not evidence of independent item families or model bindings.
-- 5,648 question source records across 14 declared banks; 4,863 distinct IDs (591 repeated IDs). Do not add overlapping counts to claim 15,500 questions. The 31 MB main bank remains unread in full via connector; one declared path is absent.
-- No release is authorized. All recovered lesson rows are UNVERIFIED/UNPUBLISHED.
+## Verified source recovery
+
+- 2,394 distinct draft lessons across 84 registered lesson-bearing files. All explicit skill IDs passed taxonomy validation; every planning identity is unique. The older Kinetic plan has 2,050 exact source matches (not the newer 2,200-slot contract).
+- All 15 readable declared standalone banks are now reconstructed and verified against their original Git blob SHA, including the 31 MB main bank: 17,424 records / 13,060 distinct IDs. One declared path is missing (`tranche_promoted.json`).
+- 4,788 distinct embedded lesson choice IDs (2,394 formative and 2,394 assessment), none overlapping the standalone IDs. Combined raw IDs: **17,848**. This is not proof of unique educational items, independent question allocation or release.
+- The existing visual manifest lists 10,000 bindings. The eight compressed source packets remain in Git; their packet bytes were not independently validated during this run.
+
+## Concrete repair batch
+
+The existing read-only `scripts.release_preflight` now proposes exact, lossless legacy option/index normalization, numeric-choice conversion, and explicit CS multiple-choice representation. It never modifies raw sources or emits answer keys. Source and proposed payload digests, changed field names and source indexes are recorded.
+
+| Legacy preflight result | Count |
+| --- | ---: |
+| Structurally valid as-is | 8,610 |
+| Structural failures | 8,814 |
+| Reproducible schema repair proposals (subset of failures) | 2,281 |
+| Other structural failures | 6,533 |
+| Repeated standalone IDs | 3,699 |
+| Exact standalone choice-family collisions | 77 |
+| Embedded cross-role exact choice families | 145 |
+| Releases authorized by recovery | 0 |
+
+The main bank's 2,173 explicit letter-index records all declare option A. Do not treat this as valid independent evidence. The preflight now reports aggregate position concentration, and the lesson release audit identifies and blocks embedded assessment families repeated in formative material. The JSON report contains the 145 affected lesson IDs and per-bank proposal-set hashes. An existing source or structurally valid representation is not an approved question. No content source, metadata, or production database was mutated.
 
 ## Continue from a real checkout
 
-From `backend/` run:
+From `backend/`:
 
 ```sh
 python -m scripts.release_preflight --include-unverified --output /tmp/bountycode-question-recovery.json
 python -m app.scripts.audit_learning_release --output /tmp/bountycode-lesson-recovery.json
-python -m pytest -q tests/test_release_preflight.py
-````
+python -m scripts.audit_visual_intake
+python -m unittest discover -s tests -p test_release_preflight_repairs.py
+python -m pytest -q tests/test_release_preflight.py tests/test_embedded_choice_recovery.py
+```
 
-On Windows replace /tmp paths with a writable local operator-only path. These reports contain source identity/evidence and are not public assets. The full question scan intentionally exits nonzero if any declared bank is missing or unreadable; review the report rather than inventing a replacement. Use existing release tooling and do not alter trust or publish on this basis.
+Use a writable operator-only report location (on Windows replace /tmp paths). The question preflight exits nonzero when any bank is missing; use the generated report rather than fabricating a file. The canonical grading/release resolver remains authoritative. Never publish these reports or promote source records based on a proposal.
 
-For Teja: use exact source IDs to reuse the existing notebook registry, with compare/predict/repair animation, compiler trace and accessibility. For Jagadeesh: use the existing canonical question store, verified assessment/session contracts, diagnostic and retrieval evidence, and correct duplicate identities by provenance. Both consume the same source IDs and hashes; do not add a parallel bank. Continue in verified batches without changing production until evidence gates pass.
+Teja: reuse the existing exact notebook source registry and reconcile the current 2,200-slot/outcome allocation; close the 145 independent family defects using reviewed fresh questions and integrated repair/retest. Jagadeesh: apply reviewed source-hash-bound corrections through existing operator/grade contracts, reconcile purpose/company/canonical skill, verify execution, privacy and DB evidence. The 15,500 item allocation (7,950 formative / 7,550 independent) is not achieved by raw counts.
 
-See `EXISTING_CONTENT_RECOVERY.json` for per-file Git blob references and counts. Full app/DB tests were not executed in the connector-only environment. The question preflight was checked using real source modules in a temporary local Python checkout with direct assertions; pytest is unavailable here.
+## Validation
 
-## Preserve question visual assets and alternative banks
+Eight executable unittest checks passed for the repair proposals, conflicting keys, family collisions, and position concentration. The dependency-free lesson audit functions ran on all 4,788 actual extracted embedded choice rows (145 cross-role family collisions). The full preflight completed across all 15 readable banks; the missing declared path is an intentional incomplete gate. Full app/DB, current owner grading/runtime integration, and the registry-imported lesson tests were not run here; pytest and a full checkout are unavailable.
 
-The existing Cresnel v2 manifest lists five batches of 2,000 bindings (10,000 total: 4,844 v1 and 5,156 v2). The compressed packets remain in Git; the manifest is not proof that their contents were independently checked here. Run `python -m scripts.audit_visual_intake` against the actual checkout to verify packet/source hashes, identity, and visual shapes before integration. The JSON report also identifies alternative and backup bank blobs; do not count them as unique records or copy them into student-facing storage. Resolve them against the canonical bank using provenance and exact IDs first.
+See `EXISTING_CONTENT_RECOVERY.json` for per-file source hashes, exact repair-set hashes, historical bank candidates and visual packet references.

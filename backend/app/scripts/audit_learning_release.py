@@ -49,6 +49,52 @@ def choice_groups(raw):
     return groups
 
 
+def embedded_choice_fingerprint(question):
+    """Exact choice family across roles, including reordered choices."""
+    prompt = question.get("question") or question.get("prompt")
+    options = question.get("options")
+    if (not isinstance(prompt, str) or not prompt.strip() or not isinstance(options, list)
+            or len(options) < 2 or any(not isinstance(o, str) or not o.strip() for o in options)):
+        return None
+    return digest({"prompt": prompt.strip(), "options": sorted(o.strip() for o in options)})
+
+
+def embedded_choice_evidence(lesson_rows):
+    """Review-only evidence from existing embedded questions; no key export."""
+    families = defaultdict(list)
+    identities = defaultdict(list)
+    counts = Counter()
+    for slug, row in lesson_rows:
+        if not isinstance(row, dict):
+            continue
+        for role, group in choice_groups(row).items():
+            for index, question in enumerate(group):
+                counts[role] += 1
+                if not isinstance(question, dict):
+                    continue
+                qid = question.get("id")
+                owner = {"lesson_id": slug, "role": role, "index": index,
+                         "question_id": qid if isinstance(qid, str) else None}
+                if isinstance(qid, str) and qid:
+                    identities[qid].append(owner)
+                if (family := embedded_choice_fingerprint(question)) is not None:
+                    families[family].append(owner)
+    repeated = {key: owners for key, owners in families.items() if len(owners) > 1}
+    cross_role = {key: owners for key, owners in repeated.items()
+                  if {o["role"] for o in owners} == {"interactive_practice", "assessment"}}
+    return {
+        "records_by_role": dict(counts),
+        "distinct_question_ids": len(identities),
+        "missing_question_ids": sum(counts.values()) - sum(len(x) for x in identities.values()),
+        "repeated_question_ids": {key: owners for key, owners in identities.items() if len(owners) > 1},
+        "repeated_exact_choice_families": len(repeated),
+        "cross_role_exact_choice_families": cross_role,
+        "affected_assessment_lesson_ids": sorted({o["lesson_id"] for owners in cross_role.values()
+                                                    for o in owners if o["role"] == "assessment"}),
+        "publication_authorized": False,
+    }
+
+
 def inspect_lesson(slug, row, *, registered, source):
     blockers = []
     findings = []
@@ -143,11 +189,13 @@ def build_report():
             staged[slug] = row
             sources[slug] = path.name
     all_ids = registered | set(staged)
+    lesson_rows = []
     for slug in sorted(all_ids):
         row = get_lesson_dict(slug) if slug in registered else staged[slug]
         item = inspect_lesson(slug, row, registered=slug in registered,
                               source=sources.get(slug, "registry_or_world"))
         entries.append(item)
+        lesson_rows.append((slug, staged.get(slug, row)))
         if isinstance(row, dict):
             for group in choice_groups(row).values():
                 for q in group:
@@ -156,7 +204,17 @@ def build_report():
                         if prompt:
                             owners[prompt].add(slug)
     duplicate_ids = {slug for ids in owners.values() if len(ids) > 1 for slug in ids}
+    choice_evidence = embedded_choice_evidence(lesson_rows)
+    cross_role_affected = set(choice_evidence["affected_assessment_lesson_ids"])
+    repeated_id_affected = {owner["lesson_id"] for owners in choice_evidence["repeated_question_ids"].values()
+                            for owner in owners}
     for item in entries:
+        if item["lesson_id"] in cross_role_affected:
+            item["blockers"] = sorted(set(item["blockers"] + ["assessment_choice_family_reused_in_formative"]))
+            item["automated_checks_clear"] = False
+        if item["lesson_id"] in repeated_id_affected:
+            item["blockers"] = sorted(set(item["blockers"] + ["embedded_question_id_reused"]))
+            item["automated_checks_clear"] = False
         if item["lesson_id"] in duplicate_ids:
             item["findings"] = sorted(set(item["findings"] + ["cross_lesson_exact_prompt_reuse"]))
     return {
@@ -167,6 +225,7 @@ def build_report():
         "registered_intake_files": len(registered_files),
         "missing_intake_files": sorted(p.name for p in DRAFT_FILES if not p.is_file()),
         "total_audited": len(entries),
+        "embedded_choice_evidence": choice_evidence,
         "production_gate_open": sum(bool(x.get("production_gate_open")) for x in entries),
         "automated_checks_clear": sum(bool(x.get("automated_checks_clear")) for x in entries),
         "release_candidates_certified": 0,
@@ -183,7 +242,16 @@ def main():
     report = build_report()
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8")
-    print(json.dumps({k: v for k, v in report.items() if k != "lessons"}, indent=2))
+    summary = {k: v for k, v in report.items() if k not in {"lessons", "embedded_choice_evidence"}}
+    evidence = report["embedded_choice_evidence"]
+    summary["embedded_choice_evidence"] = {
+        **{k: v for k, v in evidence.items()
+           if k not in {"repeated_question_ids", "cross_role_exact_choice_families", "affected_assessment_lesson_ids"}},
+        "repeated_question_ids": len(evidence["repeated_question_ids"]),
+        "cross_role_exact_choice_families": len(evidence["cross_role_exact_choice_families"]),
+        "affected_assessment_lessons": len(evidence["affected_assessment_lesson_ids"]),
+    }
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
