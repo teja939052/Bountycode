@@ -88,6 +88,8 @@ def test_history_validation_rejects_skipped_intervention_and_replay():
     assert not validate_history(rows[:-1]+[dict(rows[-1],family="r1")])
     assert not validate_history(rows[:-1]+[dict(rows[-1],operation_id="3")])
     assert not validate_history(rows[:-1]+[dict(rows[-1],discriminator="other")])
+    assert not validate_history([None])
+    assert not validate_history({})
 
 def test_protocol_events_count_saved_steps_before_mission_completion():
     from types import SimpleNamespace
@@ -176,3 +178,108 @@ def test_expanded_draft_inventory_matches_canonical_skills_and_does_not_serve():
                 candidate["cognitive_protocol"]["review_status"]="HUMAN_REVIEWED"
                 assert protocol_item(candidate) is not None
                 assert protocol_item(raw) is None
+
+
+def test_compiler_mapping_is_explicit_and_keeps_full_pathway_gate():
+    items=pool()
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("array_bounds",)) is None
+    items[1]["cognitive_protocol"]["compiler_hypotheses"]=["array_bounds"]
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("array_bounds",))["id"]=="d2"
+    assert select_item(items[:-1],[],set(),set(),compiler_hypotheses=("array_bounds",)) is None
+    assert select_item(items,[event("diagnostic","d1",signal="stall")],set(),set(),
+                       compiler_hypotheses=("array_bounds",)) is None
+    assert select_item(items,[],set(),set(),compiler_hypotheses=("index_initialization",)) is None
+    for invalid in ("array_bounds", [], ["array_bounds","array_bounds"], ["unknown"], [1]):
+        items[1]["cognitive_protocol"]["compiler_hypotheses"]=invalid
+        assert protocol_item(items[1]) is None
+    items[2]["cognitive_protocol"]["compiler_hypotheses"]=["array_bounds"]
+    assert protocol_item(items[2]) is None
+
+
+def _bound(item, sha="a" * 64):
+    """Synthetic fixtures only; the real release resolver controls this field."""
+    return {**item, "_release_source": {"bank": "fixture", "sha256": sha}}
+
+
+def _entry(item, option, index):
+    from app.services.cognitive_protocol import protocol_binding
+    meta = protocol_item(item)
+    return dict(role=meta["role"], family=meta["family"], discriminator=meta["discriminator"],
+                item=item["id"], version=item["version"], encounter=f"enc-{index}",
+                operation_id=f"op-{index}", option=option,
+                correct=option == str(item["correct_index"]), signal=meta["signals"].get(option),
+                attempt_id=f"attempt-{index}" if meta["role"] == "retest" else None,
+                at=f"2027-01-01T00:00:0{index}+00:00", release_binding=protocol_binding(item))
+
+
+def _retest_row(item, history):
+    from types import SimpleNamespace
+    from app.services.cognitive_protocol import protocol_binding
+    binding = protocol_binding(item)
+    return SimpleNamespace(state="cognitive_repair_protocol", lesson_id="cognitive-repair:fixture", content_version=PROTOCOL_VERSION,
+        completed=False, hints_used={}, step_results={"history": history},
+        simulation_states={"skill_id": SKILL, "cognitive_mapping": binding["family_mapping"],
+            "current": {"item": item["id"], "version": item["version"], "encounter": "next",
+                        "mapping": protocol_item(item), "release_binding": binding}})
+
+
+def test_source_bound_protocol_reservation_rejects_same_version_drift_and_legacy():
+    from app.services.cognitive_protocol import current_matches, protocol_binding
+    item = _bound(q("r1", "retest"))
+    row = _retest_row(item, [])
+    assert current_matches(row, item)
+    assert not current_matches(row, _bound(item, "b" * 64))
+    assert protocol_binding(q("r1", "retest")) is None
+    row.simulation_states["current"].pop("release_binding")
+    assert not current_matches(row, item)
+
+
+def test_history_release_binding_and_actual_response_are_required():
+    from app.services.cognitive_protocol import history_item_matches
+    item = _bound(q("d1", "diagnostic"))
+    entry = _entry(item, "1", 1)
+    assert history_item_matches(entry, item, SKILL)
+    assert not history_item_matches(entry, _bound(item, "b" * 64), SKILL)
+    assert not history_item_matches({**entry, "option": "99", "signal": None}, item, SKILL)
+    assert not history_item_matches({**entry, "correct": True}, item, SKILL)
+    assert not history_item_matches({**entry, "release_binding": None}, item, SKILL)
+
+
+def test_writer_retest_requires_exact_score_encounter_and_stage():
+    from app.services.cognitive_protocol import verified_retest, protocol_binding
+    items = [_bound(item) for item in pool()]
+    history = [_entry(items[0], "1", 1), _entry(items[1], "1", 2), _entry(items[2], "0", 3)]
+    item = items[3]
+    row = _retest_row(item, history)
+    args = dict(encounter_id="next", option_id="0", score=10, grading_version=PROTOCOL_VERSION)
+    assert verified_retest(row, item, **args) == protocol_binding(item)
+    for patch in ({"score": 7}, {"option_id": "99", "score": 0}, {"encounter_id": "old"},
+                  {"grading_version": "old"}, {"score": 0}):
+        assert verified_retest(row, item, **{**args, **patch}) is None
+    row.hints_used = {"count": 1}
+    assert verified_retest(row, item, **args) is None
+    row.hints_used = {}
+    row.step_results = {"history": history[:2]}
+    assert verified_retest(row, item, **args) is None
+    row.step_results = {"history": history + [_entry(item, "0", 4)]}
+    assert verified_retest(row, item, **args) is None
+
+
+async def _check_history(monkeypatch):
+    from unittest.mock import AsyncMock
+    from app.services import cognitive_repair_runtime as runtime
+    item = _bound(q("d1", "diagnostic"))
+    history = [_entry(item, "1", 1)]
+    resolve = AsyncMock(return_value=item)
+    monkeypatch.setattr(runtime, "get_grading_question", resolve)
+    assert await runtime.history_verified(None, history, SKILL, lock=True)
+    assert resolve.await_args.kwargs["lock"] is True
+    resolve.return_value = _bound(item, "b" * 64)
+    assert not await runtime.history_verified(None, history, SKILL)
+    resolve.return_value = None
+    assert not await runtime.history_verified(None, history, SKILL)
+
+
+def test_open_mission_history_revalidated_on_resolver_change(monkeypatch):
+    import asyncio
+    asyncio.run(_check_history(monkeypatch))

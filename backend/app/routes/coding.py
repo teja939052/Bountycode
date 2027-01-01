@@ -192,17 +192,22 @@ async def submit_coding_answer(
     challenge_content = execution_result.get("challenge", {})
     test_cases = challenge_content.get("test_cases", [])
 
-    test_results = None
-    score = 0
-    if test_cases and req.code.strip():
-        try:
-            test_results = await code_engine.execute_against_test_cases(
-                req.code, submission.language, test_cases,
-                function_name=challenge_content.get("function_name", "") or "",
-            )
-            score = test_results.get("score", 0)
-        except Exception:
-            test_results = None
+    if not req.code.strip():
+        raise HTTPException(status_code=422, detail="Code required")
+    if not test_cases:
+        raise HTTPException(status_code=503, detail="Grading unavailable")
+    try:
+        test_results = await code_engine.execute_against_test_cases(
+            req.code, submission.language, test_cases,
+            function_name=challenge_content.get("function_name", "") or "",
+            function_contract=challenge_content.get("function_contract"),
+            protected=True,
+        )
+    except Exception:
+        raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
+    if not test_results.get("success") or test_results.get("total_count") != len(test_cases):
+        raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
+    score = test_results["score"]
 
     interviewer_eval = None
     if req.code.strip() and challenge_content.get("company"):
@@ -375,7 +380,11 @@ async def get_solution(
         "title": challenge_data.get("title", ""),
         "description": challenge_data.get("description", ""),
         "examples": challenge_data.get("examples", []),
-        "test_cases": challenge_data.get("test_cases", []),
+        "test_cases": [
+            {k: c[k] for k in ("input", "expected", "expected_output", "is_hidden") if k in c}
+            for c in (challenge_data.get("test_cases") or [])
+            if isinstance(c, dict) and c.get("is_hidden") is False
+        ],
         "hints": challenge_data.get("hints", []),
         "follow_up": challenge_data.get("follow_up", ""),
         "solution_approach": challenge_data.get("solution_approach", ""),

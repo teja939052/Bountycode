@@ -76,7 +76,7 @@ async def _locked(session, user_id):
         uid = _uid(user_id)
     except (ValueError, TypeError, AttributeError):
         return None
-    return (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
+    return (await session.execute(select(User).where(User.id == uid).with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
 
 async def check_and_reset_monthly_usage(user_id):
     async with get_session_factory()() as session:
@@ -122,3 +122,29 @@ async def mark_feature_used(user_id, feature):
             else:
                 user.daily_usage = {**(user.daily_usage or {}), _KEY: {**_extra(user), key: _count(user, key) + 1}}
         await session.commit()
+
+
+async def consume_feature_in_transaction(session, user_id, feature):
+    """Atomically check and consume a feature in the caller's transaction.
+
+    A failed downstream write must roll back both the feature counter and
+    activity. Never rely on cached authentication plan/counter fields.
+    """
+    if feature not in _COUNTERS:
+        return False, "Unknown feature"
+    user = await _locked(session, user_id)
+    if user is None:
+        return False, "User not found"
+    _reset(user, datetime.now(timezone.utc))
+    if _premium(user):
+        return True, ""
+    key = _COUNTERS[feature]
+    count = _count(user, key)
+    if count >= _limits()[feature]:
+        return False, f"Free tier limit reached for {feature}."
+    if key in _COLUMNS:
+        setattr(user, key, count + 1)
+    else:
+        user.daily_usage = {**(user.daily_usage or {}), _KEY: {**_extra(user), key: count + 1}}
+    await session.flush()
+    return True, ""

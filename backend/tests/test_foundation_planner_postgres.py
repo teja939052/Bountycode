@@ -22,7 +22,7 @@ from app.models.content import QuestionMetadata
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content import lesson_release
 from app.services import daily_planner, skill_assessment, lesson_service, question_store
-from app.routes import lessons, questions, study, company_prep
+from app.routes import lessons, questions, study, company_prep, diagnostic, adaptive_learning
 from app.database import get_session
 from app.middleware.auth import get_current_user
 from scripts.foundation_review_packet import SLUGS, BANK, build_packet
@@ -34,7 +34,9 @@ from scripts.foundation_review_packet import SLUGS, BANK, build_packet
 async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
     url = os.environ.get("SUPABASE_DB_URL", "")
     parsed = urlsplit(url)
-    if parsed.hostname not in {"127.0.0.1","localhost"} or parsed.path != "/bountycode_test":
+    if (parsed.scheme != "postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path != "/bountycode_test" or parsed.username != "bountyops_test"
+            or parsed.query or parsed.fragment):
         pytest.fail("An isolated local bountycode_test database is mandatory")
     engine = create_async_engine(url)
     schema = "foundation_" + uuid4().hex
@@ -53,6 +55,7 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                         "SELECT current_setting('cluster_name')"
                     ))).scalar_one()
                     assert cluster == expected_cluster
+
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
@@ -82,7 +85,7 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                     for module in (daily_planner,skill_assessment,study,question_store):
                         monkeypatch.setattr(module,"get_session_factory",lambda:scope)
                     app=FastAPI()
-                    for route in (lessons,questions,study,company_prep):
+                    for route in (lessons,questions,study,company_prep,diagnostic,adaptive_learning):
                         app.include_router(route.router)
                     async def owned():
                         return {"id":str(user.id)}
@@ -181,6 +184,14 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                             response=await client.post("/api/v1/questions/assessment/start",json={"skill_id":skill.name})
                             assert response.status_code==200,response.text
                             check=response.json()
+                            if not used:
+                                resumed = await today()
+                                assert resumed["resume"]["session_id"] == check["session_id"]
+                                assert resumed["next_action_id"] == "resume:" + check["session_id"]
+                                assert any(m["session_id"] == check["session_id"] for m in resumed["missions"])
+                                same = await client.post("/api/v1/questions/assessment/start",json={"skill_id":skill.name})
+                                assert same.json()["session_id"] == check["session_id"]
+                                assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                             qid=check["question"]["id"]
                             assert qid not in used
                             used.add(qid)
@@ -195,7 +206,37 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                         state=(await db.execute(select(LearnerSkillState))).scalar_one()
                         assert state.total_attempts==8 and state.mastery_level=="level_3"
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==8
-                        assert (await today())["accounted_minutes"]>0
+                        final_plan = await today()
+                        assert final_plan["accounted_minutes"]>0
+                        assert final_plan["resume"] is None
+                        # Compatibility APIs must read the same durable learner
+                        # state, not fall back to an independent zero-score planner.
+                        horizon = await client.get("/api/v1/study/horizon")
+                        assert horizon.status_code == 200, horizon.text
+                        tracker = horizon.json()["tracker"]
+                        for prefix in ("diagnostic", "adaptive"):
+                            base = "/api/v1/" + prefix
+                            overview = await client.get(base + "/skills")
+                            assert overview.status_code == 200, overview.text
+                            assert overview.json()["summary"] == tracker["summary"]
+                            observed = overview.json()["skills"][skill.name]
+                            assert observed["independent_count"] == 8
+                            assert observed["status"] == "developing"
+                            alias_plan = await client.get(base + "/daily-plan")
+                            assert alias_plan.status_code == 200, alias_plan.text
+                            assert alias_plan.json()["missions"] == final_plan["missions"]
+                            forged = await client.post(base + "/activity", json={"correct": True, "score": 10})
+                            assert forged.status_code == 422
+                        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==8
+                        lens = await client.get("/api/v1/company-prep/lens/unified")
+                        assert lens.status_code == 200, lens.text
+                        readiness = lens.json()["readiness"]
+                        assert readiness["score"] is None
+                        coverage = readiness["coverage"]
+                        assert coverage["independently_observed_skills"] == 1
+                        assert coverage["demonstrated_skills"] == 1
+                        assert coverage["required_skills"] > coverage["demonstrated_skills"]
+                        assert coverage["skills_without_released_supply"] > 0
                         week=await client.get("/api/v1/study/week")
                         assert week.status_code==200,week.text
                         days=week.json()["days"]

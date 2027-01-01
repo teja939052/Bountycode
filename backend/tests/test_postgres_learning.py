@@ -19,7 +19,7 @@ Tests cover:
 16. Failure handling
 17. Database constraints (unique, foreign key, check)
 
-Uses local Supabase PostgreSQL (postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres).
+Uses an explicitly configured disposable PostgreSQL integration schema.
 """
 
 import asyncio
@@ -46,17 +46,14 @@ from app.repositories.learning import (
 )
 from app.repositories.gamification import GamificationProfileRepository, XPEventLedgerRepository
 
-DATABASE_URL = 'postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres'
-
+from tests.pg_release_fixture import isolated_pg_engine
 
 @pytest.fixture
-async def session():
-    """Create an async SQLAlchemy session for testing."""
-    engine = create_async_engine(DATABASE_URL)
-    async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    async with async_session() as session:
-        yield session
-    await engine.dispose()
+async def session(isolated_pg_engine):
+    factory = sessionmaker(isolated_pg_engine, class_=AsyncSession, expire_on_commit=False)
+    async with factory() as db:
+        yield db
+        await db.rollback()
 
 
 @pytest.fixture
@@ -77,7 +74,7 @@ async def test_user(session):
 async def test_skill(session):
     """Create a test skill."""
     skill = Skill(
-        name=f'test_skill_{uuid4().hex[:8]}',
+        name='coding.variables',
         topic='arrays',
         sub_topic=None,
         difficulty='easy',
@@ -94,6 +91,35 @@ async def test_skill(session):
 async def learning_service(session):
     """Create a PostgresLearningService instance."""
     return PostgresLearningService(session)
+
+
+async def owned_check(session, user, skill, monkeypatch, choices):
+    """Use source-hash-bound test-only releases and the actual assessment owner."""
+    from app.models.content import QuestionMetadata
+    from app.services import question_store, released_assessment
+    from app.services.question_release import digest
+    sources = {}
+    for i in range(len(choices)):
+        q = {"id": f"fixture-master-{i}", "type":"mcq", "topic":"variables",
+             "difficulty":"easy", "question":f"Fixture concept {i}",
+             "options":["A", "B"], "correct_index":0, "assessment_only":True,
+             "cognitive_mapping":{"version":"v1","review_status":"HUMAN_REVIEWED",
+                                  "family":f"fixture-family-{i}","components":[skill.name+".fixture_assignment"]}}
+        sources[q["id"]] = q
+        session.add(QuestionMetadata(question_id=q["id"], topic="variables", difficulty="easy",
+            trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True,
+            content_bank="fixture", content_version="v1", content_hash=digest(q),
+            canonical_skill_id=skill.name, estimated_minutes=2))
+    await session.flush()
+    monkeypatch.setattr(question_store, "get_source_question",
+                        lambda bank, qid: sources.get(qid) if bank == "fixture" else None)
+    results = []
+    for choice in choices:
+        view = await released_assessment.start(session,user.id,skill.name)
+        outcome = await released_assessment.answer(session,user.id,UUID(view["session_id"]),
+                                                    uuid4(),choice,"v1")
+        results.append(outcome["result"])
+    return results
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -295,29 +321,17 @@ async def test_duplicate_attempt_prevention(session, test_user, test_skill, lear
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_mastery_updates(session, test_user, test_skill, learning_service):
-    """Test mastery level updates based on score."""
-    # Record multiple attempts with increasing scores
+async def test_mastery_updates(session, test_user, test_skill, learning_service, monkeypatch):
+    """Only independent owned encounters update repeated mastery evidence."""
     for score in [3.0, 5.0, 7.0, 9.0]:
-        await learning_service.record_activity(
-            user_id=test_user.id,
-            activity_type='practice',
-            score=score,
-            activity_data={
-                'skill_id': str(test_skill.id),
-                'question_id': f'q_mastery_{score}',
-                'passed': score >= 7.0,
-                'source': 'test',
-            },
-            award_reward=False,
-        )
-
-    # Retrieve final state
+        await learning_service.record_activity(user_id=test_user.id, activity_type="practice",
+            score=score, activity_data={"skill_id":str(test_skill.id),"question_id":f"q_mastery_{score}",
+                                       "source":"test"}, award_reward=False)
     repo = LearnerSkillStateRepository(session)
-    state = await repo.get_by_user_and_skill(test_user.id, test_skill.id)
-    assert state is not None
-    assert state.total_attempts == 4
-    assert state.score > 0  # Should have accumulated score
+    assert await repo.get_by_user_and_skill(test_user.id,test_skill.id) is None
+    await owned_check(session,test_user,test_skill,monkeypatch,["1","1","0","0"])
+    state = await repo.get_by_user_and_skill(test_user.id,test_skill.id)
+    assert state is not None and state.total_attempts == 4 and state.score > 0
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -325,44 +339,16 @@ async def test_mastery_updates(session, test_user, test_skill, learning_service)
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_independent_versus_assisted_evidence(session, test_user, test_skill, learning_service):
-    """Test that independent and assisted evidence are tracked separately."""
-    # Independent pass
-    result1 = await learning_service.record_activity(
-        user_id=test_user.id,
-        activity_type='practice',
-        score=9.0,
-        activity_data={
-            'skill_id': str(test_skill.id),
-            'question_id': 'q_independent',
-            'passed': True,
-            'hints_used': 0,
-            'source': 'test',
-        },
-        award_reward=False,
-    )
-
-    # Assisted fail (used hints)
-    result2 = await learning_service.record_activity(
-        user_id=test_user.id,
-        activity_type='practice',
-        score=4.0,
-        activity_data={
-            'skill_id': str(test_skill.id),
-            'question_id': 'q_assisted',
-            'passed': False,
-            'hints_used': 3,
-            'source': 'test',
-        },
-        award_reward=False,
-    )
-
-    # Verify evidence types
-    evidence_repo = LearningEvidenceRepository(session)
-    evidence_list = await evidence_repo.get_by_user(test_user.id)
-    evidence_types = [e.evidence_type for e in evidence_list]
-    assert 'independent' in evidence_types
-    assert 'assisted' in evidence_types
+async def test_independent_versus_assisted_evidence(session, test_user, test_skill, learning_service, monkeypatch):
+    """Unbound claimed evidence, including hinted attempts, remains unverified."""
+    await owned_check(session,test_user,test_skill,monkeypatch,["0"])
+    await learning_service.record_activity(user_id=test_user.id,activity_type="practice",score=9,
+        activity_data={"skill_id":str(test_skill.id),"question_id":"q_assisted",
+                       "hints_used":3,"source":"test","server_graded":True}, award_reward=False)
+    evidence_list = await LearningEvidenceRepository(session).get_by_user(test_user.id)
+    assert sorted(e.evidence_type for e in evidence_list) == ["independent","unverified"]
+    state = await LearnerSkillStateRepository(session).get_by_user_and_skill(test_user.id,test_skill.id)
+    assert state.total_attempts == 1
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -370,28 +356,16 @@ async def test_independent_versus_assisted_evidence(session, test_user, test_ski
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_srs_scheduling(session, test_user, test_skill, learning_service):
-    """Test SRS card creation and scheduling."""
-    result = await learning_service.record_activity(
-        user_id=test_user.id,
-        activity_type='practice',
-        score=8.0,
-        activity_data={
-            'skill_id': str(test_skill.id),
-            'question_id': 'q_srs_1',
-            'passed': True,
-            'source': 'test',
-        },
-        award_reward=False,
-    )
-
-    # Check that a review card was created for this skill
+async def test_srs_scheduling(session, test_user, test_skill, learning_service, monkeypatch):
+    """Only owned independent evidence creates a review card."""
     repo = ReviewCardRepository(session)
-    card = await repo.get_by_user_and_problem(test_user.id, str(test_skill.id))
-    assert card is not None
-    assert card.next_review is not None
-    # next_review should be set (SM-2 schedules it)
-    assert card.next_review.tzinfo is not None
+    await learning_service.record_activity(user_id=test_user.id, activity_type="practice", score=8,
+        activity_data={"skill_id":str(test_skill.id),"question_id":"q_srs_1","source":"test"},
+        award_reward=False)
+    assert await repo.get_by_user_and_problem(test_user.id,str(test_skill.id)) is None
+    await owned_check(session,test_user,test_skill,monkeypatch,["0"])
+    card = await repo.get_by_user_and_problem(test_user.id,str(test_skill.id))
+    assert card is not None and card.next_review is not None and card.next_review.tzinfo is not None
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -425,30 +399,16 @@ async def test_due_review_retrieval(session, test_user, test_skill, learning_ser
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_repair_mission_creation(session, test_user, test_skill, learning_service):
-    """Test repair mission creation on failure."""
-    result = await learning_service.record_activity(
-        user_id=test_user.id,
-        activity_type='practice',
-        score=3.0,
-        activity_data={
-            'skill_id': str(test_skill.id),
-            'question_id': 'q_repair',
-            'passed': False,
-            'diagnosis_codes': ['CONCEPT_GAP'],
-            'source': 'test',
-        },
-        award_reward=False,
-    )
-    assert result['recorded'] is True
-    assert result['repair_id'] is not None
-
-    # Verify repair mission exists
-    repo = RepairMissionRepository(session)
-    mission = await repo.get_by_id(UUID(result['repair_id']))
-    assert mission is not None
-    assert mission.status == 'open'
-    assert mission.skill_id == test_skill.id
+async def test_repair_mission_creation(session, test_user, test_skill, learning_service, monkeypatch):
+    """A failed bound assessment creates repair; unverified practice cannot."""
+    result = await learning_service.record_activity(user_id=test_user.id, activity_type="practice",score=3,
+        activity_data={"skill_id":str(test_skill.id),"question_id":"q_repair","source":"test"},
+        award_reward=False)
+    assert result["recorded"] and result["repair_id"] is None
+    outcome = (await owned_check(session,test_user,test_skill,monkeypatch,["1"]))[0]
+    assert not outcome["correct"] and outcome["new_repair_mission_id"]
+    mission = await RepairMissionRepository(session).get_by_id(UUID(outcome["new_repair_mission_id"]))
+    assert mission is not None and mission.status == "open" and mission.skill_id == test_skill.id
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -597,7 +557,7 @@ async def test_xp_idempotency(session, test_user, test_skill, learning_service):
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_transaction_rollback(session, test_user, test_skill):
+async def test_transaction_rollback(session, test_user, test_skill, isolated_pg_engine):
     """Test transaction rollback behavior."""
     from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
     from sqlalchemy.orm import sessionmaker
@@ -620,7 +580,7 @@ async def test_transaction_rollback(session, test_user, test_skill):
 
     # Attempt a transaction that fails with skill2 — separate session
     skill2_name = f'test_rollback_skill_2_{uuid4().hex[:8]}'
-    engine = create_async_engine(DATABASE_URL)
+    engine = isolated_pg_engine
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     async with async_session() as tx_session:
         try:
@@ -638,7 +598,6 @@ async def test_transaction_rollback(session, test_user, test_skill):
                 raise Exception('Forced rollback')
         except Exception:
             pass
-    await engine.dispose()
 
     # skill2 should not exist (transaction rolled back)
     result = await session.execute(select(Skill).where(Skill.name == skill2_name))
@@ -745,7 +704,7 @@ async def test_database_schema_consistency(session):
 
     # Get actual table names from PostgreSQL
     result = await session.execute(text("""
-        SELECT tablename FROM pg_tables WHERE schemaname = 'public'
+        SELECT tablename FROM pg_tables WHERE schemaname = current_schema()
     """))
     db_tables = {row[0] for row in result}
 
@@ -760,7 +719,7 @@ async def test_database_schema_consistency(session):
     result = await session.execute(text("""
         SELECT column_name, data_type, is_nullable, column_default
         FROM information_schema.columns
-        WHERE table_schema = 'public' AND table_name = 'users'
+        WHERE table_schema = current_schema() AND table_name = 'users'
     """))
     user_columns = {row[0]: row for row in result}
     assert 'id' in user_columns
@@ -774,7 +733,7 @@ async def test_database_schema_consistency(session):
     # Check foreign keys exist
     result = await session.execute(text("""
         SELECT COUNT(*) FROM information_schema.table_constraints
-        WHERE table_schema = 'public' AND constraint_type = 'FOREIGN KEY'
+        WHERE table_schema = current_schema() AND constraint_type = 'FOREIGN KEY'
     """))
     fk_count = result.scalar()
     assert fk_count > 0, "No foreign keys found — schema may be incomplete"
@@ -785,32 +744,19 @@ async def test_database_schema_consistency(session):
 # ════════════════════════════════════════════════════════════════════════════════
 
 @pytest.mark.asyncio
-async def test_check_constraints(session):
-    """Test that check constraints are enforced."""
-    # Try to insert a negative XP award (should fail due to check constraint)
+async def test_check_constraints(session, test_user):
+    """Actual FK constraint and canonical reward input validation, not a skipped
+    or accidentally passing INSERT referencing a nonexistent column."""
+    from sqlalchemy.exc import IntegrityError
+    from app.services.postgres_gamification import PostgresGamificationService
     from app.models.gamification import XPEventLedger
-    from app.models.identity import User
-
-    # Get an existing user
-    result = await session.execute(select(User).limit(1))
-    user = result.scalar_one_or_none()
-    if user is None:
-        pytest.skip("No users in database for constraint test")
-
-    # Get or create gamification profile
-    from app.repositories.gamification import GamificationProfileRepository
-    profile_repo = GamificationProfileRepository(session)
-    profile = await profile_repo.get_or_create(user.id)
-
-    # Try to insert negative XP (check constraint: xp_awarded >= 0)
-    from sqlalchemy import text as sql_text
-    try:
-        await session.execute(sql_text("""
-            INSERT INTO xp_event_ledger (user_id, activity_type, score, xp_awarded, diamonds_awarded, metadata, reward_policy_version, created_at)
-            VALUES (:user_id, 'test', 0, -10, 0, '{}'::jsonb, 'v1', NOW())
-        """), {"user_id": user.id})
-        await session.flush()
-        pytest.fail("Should have raised check constraint violation")
-    except Exception:
-        await session.rollback()
-    # Constraint works — test passes
+    with pytest.raises(ValueError,match="Reward score"):
+        await PostgresGamificationService(session).record_practice(test_user.id,"assessment",-10)
+    assert (await session.execute(select(XPEventLedger).where(
+        XPEventLedger.user_id==test_user.id))).scalars().all() == []
+    bogus=XPEventLedger(user_id=uuid4(),activity_type="assessment",score=5,xp_awarded=1)
+    with pytest.raises(IntegrityError) as rejected:
+        async with session.begin_nested():
+            session.add(bogus)
+            await session.flush()
+    assert getattr(rejected.value.orig,"sqlstate",None)=="23503"

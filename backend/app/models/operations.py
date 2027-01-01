@@ -71,12 +71,12 @@ class AuditLog(Base):
     )
     user_id: Mapped[Optional[UUID]] = mapped_column(
         PG_UUID(as_uuid=True),
-        ForeignKey("users.id", ondelete="CASCADE"),
+        ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
     )
     action: Mapped[str] = mapped_column(String(100), nullable=False)
-    resource: Mapped[str] = mapped_column(String(100), nullable=False)
+    resource: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)  # Unknown on legacy rows
     resource_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     details: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     ip_address: Mapped[Optional[str]] = mapped_column(String(45), nullable=True)

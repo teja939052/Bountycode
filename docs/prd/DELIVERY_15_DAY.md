@@ -1,4 +1,7 @@
 # BountyCode — 15-day college production delivery contract
+
+**Solo ownership update:** Teja now owns every previously separate work lane on `codex/final-teja`. All lane names below are historical dependency groupings, not separate branches or people. Apply the [architecture lock](ARCHITECTURE_LOCK.md) founder update; continue immediately across unblocked gates. No scope or quality reduction, no release bypass.
+
 **Founder target: January 15, 2027 IST (Day 1 = January 1).** Two owners, one integrated production candidate, not a pilot/demo. Full existing PRD scope remains the target. This document supersedes earlier slow delivery schedules only; architecture, review, security, privacy, grading, Gamification Law and production approval gates are unchanged. Do not present January 15 as a verified release date; report actual blockers daily and never expose unapproved content. Do not quietly substitute an incomplete pilot for the promised launch. No BountyOps work.
 
 ## 1. Start and operate efficiently

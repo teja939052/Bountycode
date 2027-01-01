@@ -13,11 +13,14 @@ def mapping_snapshot(question):
     m = question.get("cognitive_mapping")
     if not isinstance(m,dict) or m.get("review_status")!="HUMAN_REVIEWED":
         return None
+    skill = question.get("skill_id")
+    if not isinstance(skill, str) or not skill:
+        return None
     family,version,components = m.get("family"),m.get("version"),m.get("components")
-    if not all(isinstance(v,str) and 0<len(v)<=200 for v in (family,version)):
+    if not all(isinstance(v,str) and 0<len(v)<=200 and v == v.strip() for v in (family,version)):
         return None
     if not isinstance(components,list) or not components or len(components)>32 or any(
-            not isinstance(c,str) or not c.startswith(question["skill_id"]+".") or len(c)>200 for c in components):
+            not isinstance(c,str) or not c.startswith(skill+".") or len(c)>200 for c in components):
         return None
     if len(set(components))!=len(components):
         return None

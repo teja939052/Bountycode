@@ -28,6 +28,7 @@ class SandboxResult:
     error: Optional[str] = None
     language: str = ""
     source: str = "docker_sandbox"
+    outcome: Optional[str] = None
 
 
 LANGUAGE_CONFIGS = {
@@ -50,10 +51,10 @@ LANGUAGE_CONFIGS = {
         "run_cmd": "node {filename}".replace(".ts", ".js"),
     },
     "java": {
-        "image": "openjdk:17-slim",
+        "image": "eclipse-temurin:17-jdk",
         "file_ext": "java",
-        "compile_cmd": "javac {filename}",
-        "run_cmd": "java {classname}",
+        "compile_cmd": "javac -J-Xmx96m -J-XX:+UseSerialGC -J-XX:ActiveProcessorCount=2 {filename}",
+        "run_cmd": "java -Xmx96m -XX:+UseSerialGC -XX:ActiveProcessorCount=2 {classname}",
     },
     "cpp": {
         "image": "gcc:13",
@@ -106,6 +107,27 @@ LANGUAGE_CONFIGS = {
 }
 
 
+MAX_CAPTURE_BYTES = 256 * 1024
+
+
+def _bounded_logs(container, *, stdout):
+    """Read at most the configured output budget, never materialize huge logs."""
+    stream = container.logs(stdout=stdout, stderr=not stdout, stream=True)
+    data = bytearray()
+    lines = 0
+    try:
+        for chunk in stream:
+            lines += chunk.count(b"\n")
+            if len(data) + len(chunk) > MAX_CAPTURE_BYTES or lines > 4096:
+                return "", True
+            data.extend(chunk)
+        return data.decode("utf-8", errors="replace"), False
+    finally:
+        close = getattr(stream, "close", None)
+        if close:
+            close()
+
+
 class DockerSandbox:
     """Secure Docker-based code execution sandbox."""
 
@@ -132,15 +154,15 @@ class DockerSandbox:
         if image_name in self._image_cache:
             return True
 
-        client = await self._get_client()
         try:
+            client = await self._get_client()
             loop = asyncio.get_event_loop()
             await loop.run_in_executor(None, lambda: client.images.pull(image_name))
             self._image_cache[image_name] = True
-            logger.info("Docker image pulled", image=image_name)
+            logger.info("Docker image pulled: %s", image_name)
             return True
         except Exception as e:
-            logger.error("Failed to pull image", image=image_name, error=str(e))
+            logger.error("Failed to prepare Docker image %s (%s)", image_name, type(e).__name__)
             return False
 
     async def execute(
@@ -164,32 +186,34 @@ class DockerSandbox:
             return SandboxResult(
                 success=False,
                 error=f"Failed to prepare execution environment for {language}",
+                outcome="infrastructure_failure",
                 language=language,
             )
 
         # Generate unique filenames
         job_id = str(uuid.uuid4())[:8]
-        filename = f"main.{config['file_ext']}"
+        filename = "Main.java" if lang == "java" else f"main.{config['file_ext']}"
         output_name = f"main_{job_id}"
 
         # Prepare code file
         with tempfile.TemporaryDirectory() as tmpdir:
             code_path = os.path.join(tmpdir, filename)
-            with open(code_path, "w") as f:
+            with open(code_path, "w", encoding="utf-8") as f:
                 f.write(code)
+            # A private 0700 bind mount must be writable by the non-root
+            # container compiler, including CI hosts whose UID is not 1000.
+            # Do not loosen its permissions to world-writable.
+            if os.name == "posix" and os.getuid() == 0:
+                os.chown(tmpdir, 1000, 1000)
+                os.chown(code_path, 1000, 1000)
 
-            # For Java, ensure class name matches filename
-            if lang == "java":
-                # Extract or enforce class name
-                if "public class" not in code:
-                    code = f"public class Main {{\n    public static void main(String[] args) {{\n        // Your code here\n    }}\n}}"
-                    with open(code_path, "w") as f:
-                        f.write(code)
+            # Compile the exact submitted Java source; never replace a learner's
+            # program with a successful empty Main class.
 
-            client = await self._get_client()
             started = time.perf_counter()
 
             try:
+                client = await self._get_client()
                 # Compile if needed
                 compile_error = None
                 if config["compile_cmd"]:
@@ -206,14 +230,18 @@ class DockerSandbox:
                         volumes={tmpdir: {"bind": "/workspace", "mode": "rw"}},
                         timeout=timeout,
                     )
+                    if compile_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown", "output_limit"}:
+                        return SandboxResult(success=False, error="Compilation could not complete.",
+                            outcome=compile_result["outcome"], language=language)
                     if compile_result["exit_code"] != 0:
-                        compile_error = compile_result["stderr"]
+                        compile_error = compile_result["stderr"] or "Compilation failed."
                         return SandboxResult(
                             success=False,
                             exit_code=compile_result["exit_code"],
                             stdout=compile_result["stdout"],
                             stderr=compile_result["stderr"],
                             compile_error=compile_error,
+                            outcome="compilation_failure",
                             execution_time=(time.perf_counter() - started) * 1000,
                             language=language,
                         )
@@ -235,6 +263,9 @@ class DockerSandbox:
                 )
 
                 execution_time = (time.perf_counter() - started) * 1000
+                if run_result.get("outcome") in {"infrastructure_failure", "resource_limit", "termination_unknown", "output_limit"}:
+                    return SandboxResult(success=False, error="Execution could not complete.",
+                        outcome=run_result["outcome"], language=language, execution_time=execution_time)
                 success = run_result["exit_code"] == 0
 
                 return SandboxResult(
@@ -243,6 +274,7 @@ class DockerSandbox:
                     stdout=run_result["stdout"].strip(),
                     stderr=run_result["stderr"].strip(),
                     compile_error=compile_error,
+                    outcome="success" if success else "runtime_failure",
                     execution_time=execution_time,
                     memory_usage=run_result.get("memory_usage", 0),
                     language=language,
@@ -252,14 +284,16 @@ class DockerSandbox:
                 return SandboxResult(
                     success=False,
                     error="Execution timed out",
+                    outcome="timeout",
                     execution_time=(time.perf_counter() - started) * 1000,
                     language=language,
                 )
             except Exception as e:
-                logger.error("Sandbox execution error", error=str(e))
+                logger.error("Sandbox execution failed (%s)", type(e).__name__)
                 return SandboxResult(
                     success=False,
-                    error=f"Sandbox error: {str(e)}",
+                    error="Sandbox unavailable; please retry.",
+                    outcome="infrastructure_failure",
                     execution_time=(time.perf_counter() - started) * 1000,
                     language=language,
                 )
@@ -284,6 +318,11 @@ class DockerSandbox:
             "volumes": volumes,
             "stdin_open": bool(stdin),
             "detach": True,
+            # Keep log storage bounded. Rotation threshold exceeds the captured
+            # output budget so a rotated stream cannot be accepted as complete.
+            "log_config": docker.types.LogConfig(type="json-file",
+                config={"max-size":"16m","max-file":"2"}),
+
             "cpu_quota": settings.DOCKER_SANDBOX_CPU_QUOTA,
             "cpu_period": 100000,
             "mem_limit": settings.DOCKER_SANDBOX_MEMORY_LIMIT,
@@ -294,34 +333,76 @@ class DockerSandbox:
             "tmpfs": {"/tmp": "noexec,nosuid,size=50m"} if settings.DOCKER_SANDBOX_TMPFS else None,
             "security_opt": ["no-new-privileges"],
             "cap_drop": ["ALL"],
-            "user": "1000:1000",  # Non-root user
+            "user": (f"{os.getuid()}:{os.getgid()}" if os.name == "posix" and os.getuid() != 0
+                     else "1000:1000"),  # Non-root, matches the private bind mount
         }
 
         # Filter None values
         container_config = {k: v for k, v in container_config.items() if v is not None}
 
-        container = await loop.run_in_executor(None, lambda: client.containers.run(**container_config))
+        # The blocking SDK call can create a live container after the awaiting
+        # request has been cancelled. Shield creation so we retain its handle
+        # and remove it before the caller's temporary workspace is destroyed.
+        creation = loop.run_in_executor(None, lambda: client.containers.run(**container_config))
+        try:
+            container = await asyncio.shield(creation)
+        except asyncio.CancelledError:
+            async def finish_cleanup(future):
+                # A second client cancellation must not orphan the SDK call.
+                while not future.done():
+                    try:
+                        await asyncio.shield(future)
+                    except asyncio.CancelledError:
+                        continue
+                return future.result()
+
+            try:
+                abandoned = await finish_cleanup(creation)
+                await finish_cleanup(loop.run_in_executor(None, lambda: abandoned.remove(force=True)))
+            except Exception as exc:
+                logger.warning("Cancelled sandbox launch cleanup failed (%s)", type(exc).__name__)
+            raise
 
         try:
             # Wait for container to finish with timeout
             def wait_with_stdin():
                 if stdin:
                     # Write stdin to container
-                    sock = container.attach_socket(params={"stdin": 1, "stdout": 1, "stderr": 1, "stream": 1})
-                    sock._sock.send(stdin.encode())
-                    sock._sock.shutdown(1)  # SHUT_WR
+                    sock = container.attach_socket(params={"stdin": 1, "stream": 1})
+                    try:
+                        sock._sock.sendall(stdin.encode("utf-8"))
+                        sock._sock.shutdown(1)  # SHUT_WR
+                    finally:
+                        sock.close()
 
-                result = container.wait(timeout=timeout)
-                logs = container.logs(stdout=True, stderr=True).decode("utf-8", errors="replace")
-                stdout, stderr = self._split_logs(logs)
-                return result, stdout, stderr
+                result = container.wait(timeout=timeout + 5)
+                stdout, out_limited = _bounded_logs(container, stdout=True)
+                stderr, err_limited = _bounded_logs(container, stdout=False)
+                return result, stdout, stderr, out_limited or err_limited
 
-            result, stdout, stderr = await asyncio.wait_for(
+            result, stdout, stderr, limited = await asyncio.wait_for(
                 loop.run_in_executor(None, wait_with_stdin),
                 timeout=timeout + 2,  # Extra buffer for container startup
             )
 
-            exit_code = result.get("StatusCode", 1)
+            exit_code = result.get("StatusCode")
+            # Docker status, not output text, distinguishes sandbox failure.
+            # Shell-reserved and signal-shaped exit values are ambiguous.
+            container.reload()
+            state = container.attrs.get("State", {})
+            wait_error = result.get("Error")
+            if isinstance(wait_error, dict):
+                wait_error = wait_error.get("Message")
+            if state.get("OOMKilled") is True:
+                outcome = "resource_limit"
+            elif wait_error or state.get("Error") or type(exit_code) is not int:
+                outcome = "infrastructure_failure"
+            elif limited:
+                outcome = "output_limit"
+            elif exit_code in {125, 126, 127} or exit_code >= 128 or exit_code < 0:
+                outcome = "termination_unknown"
+            else:
+                outcome = None
             memory_usage = 0
             try:
                 stats = container.stats(stream=False)
@@ -331,6 +412,7 @@ class DockerSandbox:
 
             return {
                 "exit_code": exit_code,
+                "outcome": outcome,
                 "stdout": stdout,
                 "stderr": stderr,
                 "memory_usage": memory_usage,
@@ -338,15 +420,15 @@ class DockerSandbox:
 
         except asyncio.TimeoutError:
             try:
-                container.kill()
-            except Exception:
-                pass
+                await loop.run_in_executor(None, container.kill)
+            except Exception as exc:
+                logger.warning("Sandbox termination failed (%s)", type(exc).__name__)
             raise
         finally:
             try:
                 await loop.run_in_executor(None, lambda: container.remove(force=True))
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Sandbox cleanup failed (%s)", type(exc).__name__)
 
     def _split_logs(self, logs: str) -> tuple[str, str]:
         """Split mixed stdout/stderr logs (Docker doesn't separate by default in some configs)."""

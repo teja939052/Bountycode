@@ -17,6 +17,20 @@ def digest(question: dict) -> str:
                                      ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
 
 
+def release_identity(q):
+    """Private exact identity from a resolved release, never from a client."""
+    if not isinstance(q, dict):
+        return None
+    source = q.get("_release_source")
+    if (not isinstance(source, dict) or not isinstance(source.get("bank"), str)
+            or not source["bank"] or not isinstance(source.get("sha256"), str)
+            or re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) is None
+            or not all(isinstance(q.get(k), str) and q[k] for k in ("id", "version", "skill_id"))):
+        return None
+    return {"question_id": q["id"], "version": q["version"], "skill_id": q["skill_id"],
+            "source_bank": source["bank"], "source_sha256": source["sha256"]}
+
+
 def normalize_tag(value: str) -> str:
     return re.sub(r"[\s-]+", "_", value.strip().lower())
 
@@ -80,8 +94,34 @@ def normalize_question(raw: dict) -> dict:
         q.update(options=opts, correct_index=keys[0], format="single")
     elif kind == "coding":
         q["format"] = "code"
-        if not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
-            raise ValueError("missing hidden coding cases")
+        # A released item must have a complete, executable contract before
+        # it enters any catalog. A source trust label does not prove grading.
+        visible = raw.get("visible_test_cases")
+        hidden = raw.get("hidden_test_cases", raw.get("hidden_testcases"))
+        if (not isinstance(visible, list) or not visible or not isinstance(hidden, list)
+                or len(hidden) < 2 or len(visible) + len(hidden) > 50):
+            raise ValueError("missing reviewed visible and hidden grading cases")
+        cases = visible + hidden
+        if any(not isinstance(c, dict) for c in cases):
+            raise ValueError("invalid grading case")
+        if any("is_hidden" in c and c["is_hidden"] is not (i >= len(visible))
+               for i, c in enumerate(cases)):
+            raise ValueError("conflicting case visibility")
+        if raw.get("language") not in {"c", "cpp", "python", "java"}:
+            raise ValueError("missing or unsupported grading language")
+        if raw.get("function_name") or "function_contract" in raw:
+            from app.services.function_grading import prepare_function_cases
+            _, _, prepared = prepare_function_cases(raw["language"], raw.get("function_name"),
+                                                   raw.get("function_contract"), cases)
+            inputs = [case["input"] for case in prepared]
+        else:
+            if any(not isinstance(c.get("input"), str)
+                   or not isinstance(c.get("expected", c.get("expected_output")), str) for c in cases):
+                raise ValueError("invalid stdin/stdout grading contract")
+            inputs = [c["input"] for c in cases]
+        # Repeated visible inputs do not count as independent hidden checks.
+        if len(set(inputs)) != len(inputs):
+            raise ValueError("duplicate grading input")
     elif kind == "sql":
         q["format"] = "sql"
         if not raw.get("sql_schema") or not (raw.get("hidden_test_cases") or raw.get("hidden_testcases")):
@@ -111,6 +151,9 @@ def public_question(q: dict) -> dict:
     for key in ("sub_topic", "role", "language", "pattern"):
         if _text(q.get(key)):
             result[key] = q[key]
+    if q.get("format") == "code" and q.get("function_contract"):
+        result["function_name"] = q["function_name"]
+        result["function_contract"] = deepcopy(q["function_contract"])
     return result
 
 
@@ -147,3 +190,30 @@ def resolve_release(raw: dict, metadata: dict) -> dict | None:
 def matches_skill_domain(skill_id, domain):
     """A catalog subject is the exact canonical skill namespace, not a loose tag."""
     return isinstance(skill_id, str) and isinstance(domain, str) and skill_id.partition(".")[0] == domain and "." in skill_id
+
+
+def family_publication_blocker(candidate, published=()):
+    """Check reviewed family identity and reserved/formative separation.
+
+    This is a release prerequisite, never a human-review substitute. Existing
+    accepted grades remain immutable; the operator gates *new* publications.
+    """
+    from app.services.cognitive_evidence import mapping_snapshot
+    mapping = mapping_snapshot(candidate)
+    if mapping is None:
+        if candidate.get("assessment_only") is True:
+            return "Reserved independent publication requires reviewed family mapping"
+        if "cognitive_mapping" in candidate:
+            return "Claimed family mapping is invalid"
+        return None  # Existing ordinary formative source policy remains in force.
+    reserved = candidate.get("assessment_only") is True
+    for other in published:
+        if other is None:
+            return "Active published source cannot be verified for family separation"
+        if other.get("id") == candidate.get("id"):
+            continue
+        existing = mapping_snapshot(other)
+        if existing and existing["family"] == mapping["family"]:
+            if (other.get("assessment_only") is True) != reserved:
+                return "Reviewed family overlaps reserved and formative release"
+    return None

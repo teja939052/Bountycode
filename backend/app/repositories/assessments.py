@@ -792,9 +792,9 @@ class ResumeMetadataRepository(RepositoryBase):
     and extracted text/analysis results.
     """
 
-    async def get_by_id(self, resume_id: UUID) -> Optional[ResumeMetadata]:
+    async def get_by_id(self, resume_id: UUID, user_id: UUID) -> Optional[ResumeMetadata]:
         result = await self.session.execute(
-            select(ResumeMetadata).where(ResumeMetadata.id == resume_id)
+            select(ResumeMetadata).where(ResumeMetadata.id == resume_id, ResumeMetadata.user_id == user_id)
         )
         return result.scalar_one_or_none()
 
@@ -822,11 +822,12 @@ class ResumeMetadataRepository(RepositoryBase):
     async def update(
         self,
         resume_id: UUID,
+        user_id: UUID,
         updates: dict,
     ) -> Optional[ResumeMetadata]:
         result = await self.session.execute(
             update(ResumeMetadata)
-            .where(ResumeMetadata.id == resume_id)
+            .where(ResumeMetadata.id == resume_id, ResumeMetadata.user_id == user_id)
             .values(**updates)
             .returning(ResumeMetadata)
         )

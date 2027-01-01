@@ -5,7 +5,7 @@ import re
 from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
-from app.services.code_tracer import detect_algorithm_type
+from app.services.compiler_result import normalize_piston_response, case_projection, aggregate_cases
 
 
 # ─── Multi-language helper functions ────────────────────────────────
@@ -437,13 +437,15 @@ int main() {
 
         timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
         lang_config = self.SUPPORTED_LANGUAGES[lang]
-        filename = f"main.{lang_config['extension']}"
+        filename = "Main.java" if lang == "java" else f"main.{lang_config['extension']}"
 
         payload = {
             "language": lang_config["language"],
             "version": lang_config["version"],
             "files": [{"name": filename, "content": code}],
             "stdin": stdin,
+            "run_timeout": min(timeout * 1000, 3000),
+            "compile_timeout": min(timeout * 1000, 10000),
         }
 
         started = time.perf_counter()
@@ -494,41 +496,27 @@ int main() {
                         "error": "Piston API returned invalid JSON",
                     }
 
-            # Parse output
-            run_output = result.get("run", {})
-            compile_output = result.get("compile", {})
-
-            stdout = run_output.get("output", "")
-            stderr = run_output.get("stderr", "")
-            exit_code = run_output.get("code", 1)
-            success = exit_code == 0
-
-            if success:
-                await self._record_success()
-                await request_metrics.record(
-                    "compiler",
-                    "success",
-                    duration_ms=(time.perf_counter() - started) * 1000,
-                )
-            else:
+            normalized, provider_healthy = normalize_piston_response(result, language)
+            if not provider_healthy:
                 await self._record_failure()
                 await request_metrics.record(
-                    "compiler",
-                    "failure",
+                    "compiler", "failure",
                     duration_ms=(time.perf_counter() - started) * 1000,
-                    error=stderr or "Runtime error",
+                    error="Incomplete compiler result",
                 )
+                fallback = await self._try_fallback(language, code, stdin, timeout)
+                return fallback or normalized
 
-            return {
-                "success": success,
-                "exit_code": exit_code,
-                "stdout": stdout.strip(),
-                "stderr": stderr.strip(),
-                "compile_error": compile_output.get("stderr", "") if compile_output.get("code", 0) != 0 else None,
-                "language": language,
-                "execution_time": run_output.get("time", 0),
-                "memory_usage": run_output.get("memory", 0),
-            }
+            # A valid compiler response can be a failed student program.
+            # Do not open the infrastructure circuit breaker on normal code errors.
+            await self._record_success()
+            await request_metrics.record(
+                "compiler",
+                "success" if normalized["success"] else "failure",
+                duration_ms=(time.perf_counter() - started) * 1000,
+                error=None if normalized["success"] else "Program did not complete successfully",
+            )
+            return normalized
 
         except httpx.TimeoutException:
             await self._record_failure()
@@ -538,25 +526,24 @@ int main() {
                 return fallback
             return {
                 "success": False,
-                "error": "Code execution timed out (possible infinite loop)",
-                "hint": "Check for infinite loops or very long-running operations",
+                "error": "Compiler service did not respond in time. Please retry.",
             }
         except httpx.RequestError as e:
             await self._record_failure()
-            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error=str(e))
+            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error="Compiler network request failed")
             fallback = await self._try_fallback(language, code, stdin, timeout)
             if fallback:
                 return fallback
             return {
                 "success": False,
-                "error": f"Network error: {str(e)}",
+                "error": "Compiler network unavailable. Please retry.",
             }
         except Exception as e:
             await self._record_failure()
-            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error=str(e))
+            await request_metrics.record("compiler", "failure", duration_ms=(time.perf_counter() - started) * 1000, error="Compiler execution request failed")
             return {
                 "success": False,
-                "error": f"Execution failed: {str(e)}",
+                "error": "Compiler request failed. Please retry.",
             }
 
     async def execute_against_test_cases(
@@ -565,271 +552,91 @@ int main() {
         language: str,
         test_cases: List[Dict[str, str]],
         function_name: str = "",
+        *,
+        timeout: int = 5,
+        execute_case=None,
+        protected: bool = False,
+        function_contract: Optional[dict] = None,
     ) -> Dict[str, Any]:
-        """
-        Execute code against multiple test cases in parallel using asyncio.gather.
-        Returns pass/fail for each test case at lightning speed.
-        """
-        if not test_cases:
-            return {"success": False, "all_passed": False, "passed_count": 0, "total_count": 0, "score": 0, "error": "No grading test cases configured"}
-        if len(test_cases) > self.MAX_TEST_CASES:
-            return {
-                "success": False,
-                "error": f"Too many test cases. Maximum allowed is {self.MAX_TEST_CASES}.",
-            }
+        """Grade stdin/stdout cases using one aggregation path for sync and queued runs."""
+        if not test_cases or len(test_cases) > self.MAX_TEST_CASES:
+            return {"success": False, "all_passed": False, "error": "Invalid grading case count"}
+        if any(not isinstance(case, dict) for case in test_cases):
+            return {"success": False, "all_passed": False, "error": "Invalid grading case"}
+        if language.lower() not in self.SUPPORTED_LANGUAGES:
+            return {"success": False, "error": "Unsupported grading language"}
+        typed = function_name or function_contract is not None
+        if typed:
+            from app.services.function_grading import prepare_function_cases, build_function_source
+            try:
+                parameters, returns, test_cases = prepare_function_cases(
+                    language.lower(), function_name, function_contract, test_cases)
+            except (TypeError, ValueError):
+                return {"success": False, "all_passed": False,
+                        "error": "Unsupported or invalid typed function grading contract."}
+        elif any(not isinstance(c.get("input"), str)
+                 or not isinstance(c.get("expected", c.get("expected_output")), str)
+                 or type(c.get("is_hidden", False)) is not bool for c in test_cases):
+            return {"success": False, "all_passed": False, "error": "Invalid stdin/stdout grading contract"}
+        # Older protected callers did not reliably mark hidden cases. Only
+        # explicit public cases may be projected; unknown visibility is hidden.
+        if protected:
+            # At least one declared visible case and two explicitly private
+            # cases are required for official grading. Unknown visibility is
+            # redacted but cannot satisfy the private inventory requirement.
+            if (sum(c.get("is_hidden") is False for c in test_cases)<1
+                or sum(c.get("is_hidden") is True for c in test_cases)<2):
+                return {"success": False, "all_passed": False,
+                        "error": "Approved visible and hidden grading cases required."}
+            test_cases = [{**c, "is_hidden": c.get("is_hidden") is not False} for c in test_cases]
+        timeout = max(1, min(int(timeout or 5), self.MAX_TIMEOUT))
+        # Hidden/protected suites may never be sent to Piston/public fallback
+        # providers, nor the development-only local subprocess runner.
+        private = bool(typed) or protected or any(c.get("is_hidden") is True for c in test_cases)
+        config = get_settings()
+        if execute_case is None and (private or config.DOCKER_SANDBOX_ENABLED):
+            from app.services.docker_sandbox import get_docker_sandbox, LANGUAGE_CONFIGS
+            from dataclasses import asdict
+            if (not config.DOCKER_SANDBOX_ENABLED or not config.DOCKER_SANDBOX_NETWORK_DISABLED
+                or not config.DOCKER_SANDBOX_READ_ONLY_ROOTFS or language.lower() not in LANGUAGE_CONFIGS):
+                return {"success": False, "all_passed": False,
+                        "error": "Private isolated grading unavailable; no score recorded."}
+            sandbox = get_docker_sandbox()
+            async def runner(code, lang, stdin, timeout):
+                return asdict(await sandbox.execute(code, lang, stdin, timeout))
+            tc_semaphore = asyncio.Semaphore(1)
+        else:
+            # execute_case is a server-only dependency injection for trusted tests.
+            runner = execute_case or self.execute_code
+            tc_semaphore = asyncio.Semaphore(6)
 
-        lang = language.lower()
-        if lang not in self.SUPPORTED_LANGUAGES:
-            return {
-                "success": False,
-                "error": f"Language '{language}' is not supported",
-                "supported_languages": list(self.SUPPORTED_LANGUAGES.keys()),
-            }
-
-        # ── Oracle path: batch ALL test cases into ONE local sandbox run ──
-        # Zero Piston API calls for Python submissions (the default language).
-        if lang == "python":
-            oracle = await self._grade_python_batched(
-                source_code, test_cases, function_name=function_name or ""
-            )
-            if oracle is not None:
-                return oracle
-            # Oracle unavailable (no local interpreter etc.) → legacy per-case path.
-
-        tc_semaphore = asyncio.Semaphore(6)
-
-        async def run_single_test(idx: int, case: Dict[str, str]):
+        async def run_single_test(idx, case):
             async with tc_semaphore:
-                stdin = case.get("input", "")
-                if not isinstance(stdin, str):
-                    stdin = CodeExecutionEngine._normalize_text(stdin)
-                expected = case.get("expected", case.get("expected_output", ""))
-                is_hidden = case.get("is_hidden", False)
+                stdin = case["input"]
+                try:
+                    code = (build_function_source(source_code, language.lower(), function_name,
+                                parameters, returns, case["args"]) if typed else source_code)
+                    if len(code) > self.MAX_CODE_LENGTH:
+                        return None
+                    execution = await runner(code, language, "" if typed else stdin, timeout)
+                    return case_projection(idx, case, execution, self._normalize_text)
+                except Exception:
+                    # No provider exception text, hidden input or partial score.
+                    return None
 
-                execution = await self.execute_code(source_code, language, stdin)
-                passed = False
-                actual = ""
-
-                if execution["success"]:
-                    actual = self._normalize_text(execution["stdout"])
-                    passed = actual == self._normalize_text(expected)
-                else:
-                    actual = execution.get("error", "Execution failed")
-
-                return {
-                    "test_case_index": idx + 1,
-                    "passed": passed,
-                    "is_hidden": is_hidden,
-                    "input": stdin if not is_hidden else "[HIDDEN]",
-                    "expected": expected if not is_hidden else "[HIDDEN]",
-                    "actual": actual if not is_hidden else "[HIDDEN]",
-                    "error": execution.get("error") if not execution["success"] else None,
-                    "execution_time": execution.get("execution_time", 0),
-                }
-
-        tasks = [run_single_test(idx, case) for idx, case in enumerate(test_cases)]
-        results = await asyncio.gather(*tasks)
-
-        passed_count = sum(1 for r in results if r["passed"])
-        all_passed = passed_count == len(test_cases)
-
-        return {
-            "success": True,
-            "all_passed": all_passed,
-            "passed_count": passed_count,
-            "total_count": len(test_cases),
-            "score": round(passed_count / len(test_cases) * 100, 1) if test_cases else 0,
-            "summary": f"{passed_count}/{len(test_cases)} Test Cases Passed",
-            "results": list(results),
-        }
+        results = await asyncio.gather(*(run_single_test(idx, case) for idx, case in enumerate(test_cases)))
+        return aggregate_cases(results, len(test_cases))
 
     async def generate_execution_trace(
-        self,
-        code: str,
-        language: str,
-        stdin: str = "",
+        self, code: str, language: str, stdin: str = "",
     ) -> Dict[str, Any]:
+        """Do not claim execution until an isolated tracer returns observed steps.
+
+        This is also the queued worker's entry point. Never send submitted
+        source or stdin to an external model or synthesize execution state.
         """
-        Generate step-by-step execution trace for algorithm visualizer.
-        Returns line-by-line execution steps, variable state, data structure visualization, and output.
-        """
-        from app.services.ai_core import chat_completion, parse_json
-
-        lang = (language or "").lower()
-
-        def _infer_visualization_type(algo: str, steps: List[Dict[str, Any]]) -> str:
-            if not steps:
-                return "none"
-            if algo in {"binary_search", "sorting", "merge_sort", "quick_sort", "bubble_sort"}:
-                return "bars" if algo != "binary_search" else "array"
-            if algo in {"linked_list", "linked_list_reverse"}:
-                return "linked_list"
-            if algo in {"bfs", "dfs", "graph_traversal"}:
-                return "queue" if algo == "bfs" else "stack"
-            if algo == "binary_tree":
-                return "tree"
-            if algo == "dynamic_programming":
-                return "matrix"
-            return "array" if any(isinstance(step, dict) and step.get("array_data") for step in steps) else "none"
-
-        def _shape_ast_trace(trace_result: Dict[str, Any]) -> Dict[str, Any]:
-            raw_steps = trace_result.get("steps", []) or []
-            shaped_steps = []
-            if raw_steps:
-                for idx, step in enumerate(raw_steps, start=1):
-                    variables = step.get("vars", {}) if isinstance(step, dict) else {}
-                    shaped_steps.append({
-                        "step": step.get("step", idx) if isinstance(step, dict) else idx,
-                        "line": step.get("line", idx) if isinstance(step, dict) else idx,
-                        "code_snippet": step.get("code_snippet", "") if isinstance(step, dict) else "",
-                        "action": f"Line {step.get('line', idx)}" if isinstance(step, dict) else f"Line {idx}",
-                        "variables": variables,
-                        "pointers": {},
-                        "array_data": [],
-                        "active_indices": [],
-                        "data_structures": {
-                            "type": "runtime_state",
-                            "elements": [],
-                            "pointers": {},
-                        },
-                        "explanation": (
-                            f"Executed line {step.get('line', idx)} with state: "
-                            f"{', '.join(f'{k}={v}' for k, v in list(variables.items())[:6])}"
-                            if variables else f"Executed line {step.get('line', idx)}"
-                        ),
-                    })
-            else:
-                shaped_steps.append({
-                    "step": 1,
-                    "line": 1,
-                    "code_snippet": "Program start",
-                    "action": "Executed program",
-                    "variables": {},
-                    "pointers": {},
-                    "array_data": [],
-                    "active_indices": [],
-                    "data_structures": {
-                        "type": "runtime_state",
-                        "elements": [],
-                        "pointers": {},
-                    },
-                    "explanation": "No traceable state changes were captured, so this view shows the overall execution result.",
-                })
-
-            algo = detect_algorithm_type(code, raw_steps)
-            viz_type = _infer_visualization_type(algo, shaped_steps)
-            return {
-                "success": True,
-                "source": "ast_trace",
-                "language": lang,
-                "algorithm": algo,
-                "visualization_type": viz_type,
-                "stdout": trace_result.get("output", ""),
-                "steps": shaped_steps,
-                "time_complexity": "Detected from trace",
-                "space_complexity": "Detected from trace",
-                "key_insights": [
-                    f"Traced {len(shaped_steps)} execution steps via Python AST instrumentation",
-                    f"Detected algorithm pattern: {algo}",
-                ],
-            }
-
-        if lang == "python":
-            # Never run submitted Python inside the API process. AST tracing
-            # is not a sandbox, regardless of builtins filtering or timeout.
-            return {
-                "success": False,
-                "source": "disabled",
-                "language": "python",
-                "steps": [],
-                "error": "Python execution traces require an isolated runtime and are temporarily unavailable.",
-            }
-
-        prompt = f"""You are a master DSA execution visualizer and compiler judge.
-Analyze the following {language} code and input, and trace its line-by-line execution.
-
-Source Code ({language}):
-```
-{code}
-```
-
-Input (stdin):
-{stdin or "None"}
-
-Produce a detailed, highly accurate step-by-step execution trace JSON object matching this schema:
-{{
-  "language": "{language}",
-  "stdout": "overall program output",
-  "data_structure_type": "array|linked_list|tree|graph|stack|queue|hashmap|none",
-  "steps": [
-    {{
-      "step": 1,
-      "line": 4,
-      "code_snippet": "i = 0",
-      "action": "Initialize loop index i to 0",
-      "variables": {{"i": 0, "nums": [2, 7, 11, 15], "target": 9}},
-      "pointers": {{"left": 0, "right": 3, "mid": 1}},
-      "array_data": [2, 7, 11, 15],
-      "active_indices": [0, 3],
-      "data_structures": {{
-        "type": "array",
-        "elements": [2, 7, 11, 15],
-        "pointers": {{"left": 0, "right": 3}}
-      }},
-      "explanation": "Pointers initialized at the boundaries of the sorted array."
-    }}
-  ],
-  "time_complexity": "O(n)",
-  "space_complexity": "O(1)"
-}}
-
-Provide 4 to 12 meaningful, educational execution steps. Focus on loop iterations, variable changes, pointer updates, array access, and returned results."""
-
-        try:
-            result_str = await chat_completion(
-                messages=[{"role": "user", "content": prompt}],
-                use_cache=True,
-                max_tokens=2500,
-            )
-            trace_data = parse_json(result_str)
-            if isinstance(trace_data, dict) and "steps" in trace_data:
-                trace_data.setdefault("language", lang)
-                trace_data.setdefault("source", "ai_trace")
-                trace_data.setdefault("visualization_type", trace_data.get("data_structure_type", "none"))
-                trace_data.setdefault("algorithm", trace_data.get("algorithm", "unknown"))
-                trace_data["success"] = True
-                return trace_data
-        except Exception as e:
-            pass
-
-        # Fallback trace if AI is offline or parsing fails
-        lines = [l.strip() for l in code.strip().splitlines() if l.strip() and not l.strip().startswith("#")]
-        steps = []
-        for idx, line in enumerate(lines[:8]):
-            steps.append({
-                "step": idx + 1,
-                "line": idx + 1,
-                "code_snippet": line,
-                "action": f"Executing: {line}",
-                "variables": {"step": idx + 1},
-                "pointers": {},
-                "array_data": [],
-                "active_indices": [],
-                "explanation": f"Step {idx + 1}: Line execution"
-            })
-
-        return {
-            "success": True,
-            "language": lang,
-            "source": "fallback_trace",
-            "algorithm": detect_algorithm_type(code, steps),
-            "visualization_type": "array",
-            "stdout": "Executed successfully",
-            "data_structure_type": "array",
-            "steps": steps,
-            "time_complexity": "O(N)",
-            "space_complexity": "O(1)"
-        }
+        from app.services.code_tracer import isolated_execution_trace
+        return await isolated_execution_trace(code, language, stdin)
 
     def get_boilerplate(self, language: str, problem_type: str = "general") -> str:
         """Get starter code boilerplate for a language."""

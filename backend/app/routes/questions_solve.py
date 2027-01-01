@@ -30,32 +30,37 @@ async def submit_answer(payload: SubmitAnswer, question_id: Optional[str] = None
     language = question.get("language")
     if language and language != payload.language:
         raise HTTPException(422, "Language not supported by this question")
-    # This legacy route supports explicit stdin/stdout cases only.
-    if question.get("function_name"):
-        raise HTTPException(422, "Function-based grading requires an owned assessment session")
+    function_name = question.get("function_name") or ""
+    function_contract = question.get("function_contract")
+    typed = bool(function_name or function_contract is not None)
     hidden = question.get("hidden_test_cases") or question.get("hidden_testcases")
     visible = question.get("visible_test_cases") or []
-    if not isinstance(hidden, list) or not hidden or not isinstance(visible, list):
+    if not isinstance(hidden, list) or len(hidden) < 2 or not isinstance(visible, list) or not visible:
         raise HTTPException(422, "Validated grading cases required")
     cases = []
-    for case in visible + hidden:
-        if not isinstance(case, dict) or not isinstance(case.get("input"), str):
+    for index, case in enumerate(visible + hidden):
+        if not isinstance(case, dict):
             raise HTTPException(422, "Unsupported grading case")
-        expected = case.get("expected", case.get("expected_output"))
-        if not isinstance(expected, str):
-            raise HTTPException(422, "Unsupported expected output")
-        cases.append({"input": case["input"], "expected": expected, "is_hidden": True})
+        if typed:
+            cases.append({"args":case.get("args"), "expected":case.get("expected"),
+                          "is_hidden":index >= len(visible)})
+        else:
+            expected = case.get("expected", case.get("expected_output"))
+            if not isinstance(case.get("input"), str) or not isinstance(expected, str):
+                raise HTTPException(422, "Unsupported stdin/stdout grading case")
+            cases.append({"input":case["input"], "expected":expected, "is_hidden":index >= len(visible)})
     if not payload.answer.strip():
         raise HTTPException(422, "Code required")
     result = await CodeExecutionEngine().execute_against_test_cases(
-        payload.answer, payload.language, cases)
+        payload.answer, payload.language, cases, protected=True,
+        function_name=function_name, function_contract=function_contract)
     if not result.get("success") or result.get("total_count") != len(cases):
         raise HTTPException(503, "Grading unavailable")
     passed = result.get("passed_count")
     if type(passed) is not int or not 0 <= passed <= len(cases):
         raise HTTPException(503, "Invalid grading result")
     # Recheck live release before returning the verdict.
-    if await get_grading_question(payload.question_id, version=question["version"]) is None:
+    if await get_grading_question(payload.question_id, version=question["version"]) != question:
         raise HTTPException(409, "Question release changed")
     return {"all_passed": passed == len(cases), "passed_count": passed,
             "total_cases": len(cases), "score": round(100 * passed / len(cases), 2),

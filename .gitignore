@@ -145,3 +145,9 @@ backend/app/data/backups/
 **/*.pgdump
 **/*.dump
 **/*.sql.gz
+
+# Local lesson composition artifacts (never published or committed)
+/backend/.lesson-package-quarantine/
+
+# Local mechanical validation cache (no review, grade or release authority)
+/backend/.sprint-validation-cache/

@@ -15,12 +15,14 @@ independent review or grant trust automatically. No bulk promotion.
 import argparse
 import asyncio
 import json
-from sqlalchemy import select
+import hashlib
+from sqlalchemy import select, func, cast, BigInteger
 from app.database import get_session_factory
 from app.models.content import QuestionMetadata, TrustRecord
 from app.models.learning import Skill
-from app.services.question_store import get_source_question
-from app.services.question_release import digest, normalize_question, resolve_release
+from app.services.question_store import get_source_question, _resolve, _release_query
+from app.services.question_release import digest, normalize_question, resolve_release, family_publication_blocker
+from app.services.cognitive_evidence import mapping_snapshot
 from app.services.skill_taxonomy import is_canonical
 
 STAGES = {
@@ -48,6 +50,16 @@ async def run(args):
     async with get_session_factory()() as session:
         row = (await session.execute(select(QuestionMetadata).where(
             QuestionMetadata.question_id == args.question_id).with_for_update())).scalar_one_or_none()
+        async def reject_transition(message):
+            # Rejections against a bound row are auditable but never mutate
+            # its release status, active flag, or source binding.
+            session.add(TrustRecord(question_id=row.question_id,
+                                    from_status=row.trust_status, to_status=row.trust_status,
+                                    reviewed_by=args.actor,
+                                    review_notes=f"REJECTED {args.action} | {args.hash} | {message}"))
+            await session.commit()
+            raise ValueError(message)
+
         if args.action == "register":
             if row is not None and (row.content_hash or row.serving_status != "UNPUBLISHED"):
                 raise ValueError("Existing release binding; replacement requires version migration")
@@ -76,22 +88,38 @@ async def run(args):
             if row is None or row.content_bank != args.bank or row.content_hash != args.hash:
                 raise ValueError("Release binding not found or hash mismatch")
             if row.serving_status in {"REVOKED", "QUARANTINED", "DEPRECATED"}:
-                raise ValueError("Terminal publication state")
+                await reject_transition("Terminal publication state")
             before = row.trust_status
             if args.action in STAGES:
                 expected, after = STAGES[args.action]
                 if before != expected or row.serving_status != "UNPUBLISHED":
-                    raise ValueError("Invalid trust transition")
+                    await reject_transition("Invalid trust transition")
                 row.trust_status = after
             elif args.action == "publish":
                 if before != "TRUSTED" or row.serving_status != "UNPUBLISHED":
-                    raise ValueError("Only independently reviewed TRUSTED content can publish")
+                    await reject_transition("Only independently reviewed TRUSTED content can publish")
                 metadata = {key: getattr(row, key) for key in (
                     "question_id", "trust_status", "is_active", "content_hash",
                     "content_version", "canonical_skill_id", "estimated_minutes")}
                 metadata["serving_status"] = "PUBLISHED"
-                if resolve_release(raw, metadata) is None:
-                    raise ValueError("Source or release metadata is not eligible")
+                candidate = resolve_release(raw, metadata)
+                if candidate is None:
+                    await reject_transition("Source or release metadata is not eligible")
+                blocker = family_publication_blocker(candidate)
+                if blocker:
+                    await reject_transition(blocker)
+                mapping = mapping_snapshot(candidate)
+                if mapping is not None:
+                    # Different source rows can claim the same family; serialize
+                    # publication of that family, not just the selected row.
+                    lock_key = int.from_bytes(hashlib.sha256(
+                        ("question-family:" + mapping["family"]).encode()).digest()[:8],
+                        byteorder="big", signed=True)
+                    await session.execute(select(func.pg_advisory_xact_lock(cast(lock_key, BigInteger))))
+                    published = (await session.execute(_release_query())).scalars().all()
+                    blocker = family_publication_blocker(candidate, (_resolve(item) for item in published))
+                    if blocker:
+                        await reject_transition(blocker)
                 row.serving_status = "PUBLISHED"
                 after = before
             elif args.action == "revoke":

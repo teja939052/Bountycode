@@ -335,30 +335,37 @@ async def start_company_mock(
     unsupported_rounds = []
     from app.services import question_store
 
-    company_bank = question_store.company_verified_bank(company_id)
+    company_bank = await question_store.company_verified_bank(company_id)
     tagged_ids = {q.get("id") for q in company_bank.get("items", [])}
     for round_config in rounds_to_run:
         if round_config.get("type") != "coding":
             unsupported_rounds.append(round_config["name"])
             continue
-        pool = question_store.find({
+        pool = await question_store.find({
             "type": "coding",
             "difficulty": round_config["difficulty"],
             "topic": {"$in": round_config["focus"]},
-        }).only_verified().to_list()
+        }, session=session)
         pool.sort(key=lambda q: (0 if q.get("id") in tagged_ids else 1,))
         selected = random.sample(pool, min(round_config["questions"], len(pool)))
         if not selected:
             unsupported_rounds.append(round_config["name"])
             continue
-        executable_rounds.append(round_config)
+        round_questions = []
         for q in selected:
-            doc = question_store.get_question_for_serving(q.get("id")) or dict(q)
+            doc = await question_store.get_grading_question(q["id"], session=session, version=q["version"])
+            if not doc or doc.get("format") != "code":
+                continue
             doc["id"] = q.get("id")
             doc["round"] = round_config["name"]
             doc.setdefault("topics", [doc.get("topic", "General")])
             doc.setdefault("company", company_id)
-            all_questions.append(doc)
+            round_questions.append(doc)
+        if round_questions:
+            executable_rounds.append(round_config)
+            all_questions.extend(round_questions)
+        else:
+            unsupported_rounds.append(round_config["name"])
 
     if not all_questions:
         raise HTTPException(
@@ -426,6 +433,7 @@ async def start_company_mock(
             "constraints": q.get("constraints", []),
             "starter_code": q.get("starter_code", {}),
             "function_name": q.get("function_name", ""),
+            "function_contract": q.get("function_contract"),
             "time_limit_seconds": q.get("time_limit_seconds", 10),
             "memory_limit_mb": q.get("memory_limit_mb", 256),
         }
@@ -456,6 +464,7 @@ def _safe_question_dict(q: dict) -> dict:
         "constraints": q.get("constraints", []),
         "starter_code": q.get("starter_code", {}),
         "function_name": q.get("function_name", ""),
+        "function_contract": q.get("function_contract"),
         "time_limit_seconds": q.get("time_limit_seconds", 10),
         "memory_limit_mb": q.get("memory_limit_mb", 256),
     }
@@ -521,12 +530,21 @@ async def submit_company_mock_answer(
         raise HTTPException(status_code=409, detail="Question already submitted")
 
     from app.services import question_store
-    trusted_question = question_store.get_question_for_serving(question_id)
+    trusted_question = await question_store.get_grading_question(
+        question_id, session=session, version=question.get("version"))
     if not trusted_question:
         raise HTTPException(status_code=404, detail="Question content is unavailable")
-    hidden_cases = trusted_question.get("hidden_test_cases") or []
-    if not hidden_cases:
-        raise HTTPException(status_code=409, detail="No hidden grading cases are available")
+    if not question.get("version") or trusted_question.get("version") != question["version"]:
+        raise HTTPException(409, "Question release changed")
+    if trusted_question.get("language") and trusted_question["language"] != language:
+        raise HTTPException(422, "Language not supported by this question")
+    hidden_cases = trusted_question.get("hidden_test_cases") or trusted_question.get("hidden_testcases") or []
+    visible_cases = trusted_question.get("visible_test_cases") or []
+    if not isinstance(hidden_cases,list) or len(hidden_cases)<2 or not isinstance(visible_cases,list) or not visible_cases:
+        raise HTTPException(status_code=503, detail="Validated visible and hidden grading cases required")
+    cases = visible_cases + hidden_cases
+    if any(not isinstance(case, dict) for case in cases):
+        raise HTTPException(status_code=503, detail="Invalid grading contract")
 
     engine = CodeExecutionEngine()
     execution = await engine.execute_against_test_cases(
@@ -534,19 +552,25 @@ async def submit_company_mock_answer(
         language=language,
         test_cases=[
             {
-                "input": case.get("input", ""),
-                "expected": case.get("expected", case.get("expected_output", "")),
-                "is_hidden": True,
+                "input": case.get("input"),
+                **({"args":case.get("args")} if trusted_question.get("function_contract") else {}),
+                "expected": case.get("expected", case.get("expected_output")),
+                "is_hidden": index >= len(visible_cases),
             }
-            for case in hidden_cases
+            for index, case in enumerate(cases)
         ],
         function_name=trusted_question.get("function_name", "") or "",
+        function_contract=trusted_question.get("function_contract"),
+        protected=True,
     )
-    if not execution.get("success", False):
-        raise HTTPException(status_code=422, detail=execution.get("error") or "Code execution failed")
+    if not execution.get("success", False) or execution.get("total_count") != len(cases):
+        raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
 
+    if await question_store.get_grading_question(question_id, session=session,
+            version=question["version"], lock=True) != trusted_question:
+        raise HTTPException(409, "Question release changed")
     passed_count = int(execution.get("passed_count", 0) or 0)
-    total_count = int(execution.get("total_count", len(hidden_cases)) or len(hidden_cases))
+    total_count = int(execution.get("total_count", len(cases)) or len(cases))
     score = float(execution.get("score", 0) or 0)
     all_passed = bool(execution.get("all_passed", False))
     answer = {

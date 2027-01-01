@@ -84,6 +84,7 @@ class Candidate:
     # Actual server-owned due review / repair / retest identity, not a label.
     obligation_id: str | None = None
     curriculum_priority: float = 0.0
+    prerequisite_mapping_known: bool = True
 
     def __post_init__(self):
         if not all((self.action_id, self.skill_id, self.domain, self.content_id, self.content_version)) or self.kind not in KINDS:
@@ -91,7 +92,8 @@ class Candidate:
         minutes(self.estimated_minutes, "estimated_minutes")
         for key in ("quality", "difficulty_fit", "novelty", "dependency_importance", "retention_urgency", "repair_urgency", "curriculum_priority"):
             unit(getattr(self, key), key)
-        if type(self.prerequisites_met) is not bool or type(self.available) is not bool:
+        if (type(self.prerequisites_met) is not bool or type(self.available) is not bool
+                or type(self.prerequisite_mapping_known) is not bool):
             raise ValueError("eligibility flags must be bool")
         if self.language is not None and self.language not in LANGUAGES:
             raise ValueError("unsupported language")
@@ -238,6 +240,36 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
              "novelty": c.novelty, "fatigue_penalty": 0.0}, tuple(reasons), urgency)
 
 
+def content_block_reason(c: Candidate, *, known: bool, language: str,
+                         additional_languages=(), taught_skills=(), completed_content=()):
+    """Common content eligibility for scheduling and read-only browsing.
+
+    Budget, existing reservations, scoring and ranking remain the planner's
+    responsibility; a company lens cannot override graph/evidence gates.
+    """
+    if c.trust_status.upper() != "TRUSTED" or c.serving_status.upper() != "PUBLISHED":
+        return "not_trusted_and_published"
+    if not c.available:
+        return "unavailable"
+    if not c.prerequisite_mapping_known:
+        return "prerequisite_mapping_unknown"
+    if not c.prerequisites_met and c.kind != "diagnostic":
+        return "prerequisites_not_met"
+    if c.language is not None and c.language not in (language, *additional_languages):
+        return "language_mismatch"
+    if c.kind in {"lesson", "practice"} and (c.content_id, c.content_version) in completed_content:
+        return "formative_activity_finished"
+    if (not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}
+            and not (c.kind in {"practice", "assessment"} and c.skill_id in taught_skills)):
+        return "independent_evidence_missing"
+    return None
+
+
+def requires_guided_practice(c, *, known, practice_ready, practiced_skills):
+    return (c.kind == "assessment" and not known and c.skill_id in practice_ready
+            and c.skill_id not in practiced_skills)
+
+
 def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, score_action):
     """Shared first-pass canonical eligibility and uncalibrated utility.
 
@@ -262,21 +294,12 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
         reason = None
         if c.action_id in used_ids or c.content_key in used_content or (c.obligation_id and c.obligation_id in used_obligations):
             reason = "already_accounted"
-        elif c.trust_status.upper() != "TRUSTED" or c.serving_status.upper() != "PUBLISHED":
-            reason = "not_trusted_and_published"
-        elif not c.available:
-            reason = "unavailable"
-        elif not c.prerequisites_met and c.kind != "diagnostic":
-            reason = "prerequisites_not_met"
-        elif c.language is not None and c.language not in (context.language, *context.additional_languages):
-            reason = "language_mismatch"
-        elif c.kind in {"lesson", "practice"} and (c.content_id, c.content_version) in context.completed_content:
-            reason = "formative_activity_finished"
-        elif (not known and c.kind not in {"diagnostic", "lesson", "review", "repair", "retest"}
-              and not (c.kind in {"practice", "assessment"} and c.skill_id in context.taught_skills)):
-            reason = "independent_evidence_missing"
-        elif c.estimated_minutes > remaining:
-            reason = "exceeds_remaining_budget"
+        else:
+            reason = content_block_reason(c, known=known, language=context.language,
+                additional_languages=context.additional_languages, taught_skills=context.taught_skills,
+                completed_content=context.completed_content)
+            if reason is None and c.estimated_minutes > remaining:
+                reason = "exceeds_remaining_budget"
         if reason:
             excluded[c.action_id] = reason
             continue
@@ -309,7 +332,7 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
     for c, utility, reasons, obligation in pool:
         ev = context.evidence.get(c.skill_id)
         known = ev is not None and ev.mastery_probability is not None
-        if c.kind == "assessment" and not known and c.skill_id in practice_ready and c.skill_id not in context.practiced_skills:
+        if requires_guided_practice(c, known=known, practice_ready=practice_ready, practiced_skills=context.practiced_skills):
             excluded[c.action_id] = "guided_practice_first"
             continue
         filtered.append((c, utility, reasons, obligation))

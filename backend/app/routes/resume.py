@@ -4,29 +4,32 @@ Actual resume file bytes live in Supabase Storage; this layer owns metadata,
 extracted text, ATS analysis results and optimization history.
 """
 
-from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Query
 from pydantic import BaseModel
 from typing import Optional
 from uuid import UUID, uuid4
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import update
 
 from app.models.resume import GenerateResume, OptimizeRequest
 from app.database import get_session
 from app.middleware.auth import get_current_user
-from app.models.identity import User
 from app.services.ai_resume import analyze_resume, optimize_ats, generate_resume_content
 from app.services.resume_parser import extract_text_from_pdf
 from app.services.export import export_to_docx, export_to_pdf
-from app.services.ats_enhanced import calculate_ats_score as keyword_ats_score
 from app.services.postgres_gamification import record_practice as pg_record_practice
+from app.services.usage import consume_feature_in_transaction
 from app.repositories.assessments import ResumeMetadataRepository
 from app.config import get_settings
 from fastapi.responses import StreamingResponse
 
 router = APIRouter(prefix="/api/v1/resume", tags=["resume"])
 settings = get_settings()
+
+
+async def _consume_resume(session, user_id):
+    allowed, reason = await consume_feature_in_transaction(session, user_id, "resume")
+    if not allowed:
+        raise HTTPException(status_code=403, detail=reason)
 
 
 def validate_pdf_content(content: bytes) -> bool:
@@ -76,16 +79,10 @@ async def upload_resume(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    if user.get("plan") == "free" and user.get("resumes_used", 0) >= settings.FREE_TIER_RESUME_LIMIT:
-        raise HTTPException(
-            status_code=403,
-            detail=f"Free tier limit reached ({settings.FREE_TIER_RESUME_LIMIT} resumes). Upgrade to Pro.",
-        )
-
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported")
 
-    content = await file.read()
+    content = await file.read(5 * 1024 * 1024 + 1)
     if len(content) > 5 * 1024 * 1024:
         raise HTTPException(status_code=400, detail="File too large (max 5MB)")
 
@@ -96,33 +93,26 @@ async def upload_resume(
     if not text.strip():
         raise HTTPException(status_code=400, detail="Could not extract text from PDF")
 
+    await _consume_resume(session, user["id"])
     analysis = await analyze_resume(text)
 
     resume_data = {
         "user_id": UUID(user["id"]),
-        "file_name": file.filename,
+        "file_name": file.filename[:255],
+        "file_size": len(content),
         "original_text": text,
         "analysis": analysis,
         "ats_score": None,
         "optimized_text": None,
-        "optimization_details": None,
+        "optimization_details": {},
         "source": "upload",
         "storage_path": "",  # file bytes not persisted to Supabase Storage in this flow
     }
     resume_repo = ResumeMetadataRepository(session)
     resume = await resume_repo.create(resume_data)
 
-    # Increment resumes_used counter
-    await session.execute(
-        update(User)
-        .where(User.id == UUID(user["id"]))
-        .values(resumes_used=(User.resumes_used or 0) + 1)
-    )
-
-    # Gamification Law: record resume activity through the canonical pipeline.
-    # A created resume carries no ATS score yet, so score 0 — the ats_master /
-    # ats_95 badges fire later from /optimize where the real ATS score exists.
-    await pg_record_practice(session, user["id"], "resume", 0, role=user.get("role") or user.get("target_role") or "sde")
+    await pg_record_practice(session, user["id"], "resume", 0,
+        role=user.get("target_role") or "sde", idempotency_key=f"resume:create:{resume.id}")
 
     return {
         "resume_id": str(resume.id),
@@ -137,38 +127,27 @@ async def generate_resume(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    if user.get("plan") == "free" and user.get("resumes_used", 0) >= settings.FREE_TIER_RESUME_LIMIT:
-        raise HTTPException(
-            status_code=403,
-            detail=f"Free tier limit reached ({settings.FREE_TIER_RESUME_LIMIT} resumes). Upgrade to Pro.",
-        )
-
+    await _consume_resume(session, user["id"])
     content = await generate_resume_content(
         req.name, req.email, req.target_role, req.experience, req.education, req.skills
     )
 
     resume_data = {
         "user_id": UUID(user["id"]),
-        "file_name": f"{req.name or 'resume'}.pdf",
+        "file_name": f"{(req.name or 'resume')[:251]}.pdf",
         "original_text": content,
-        "analysis": None,
+        "analysis": {},
         "ats_score": None,
         "optimized_text": None,
-        "optimization_details": None,
+        "optimization_details": {},
         "source": "generated",
         "storage_path": "",
     }
     resume_repo = ResumeMetadataRepository(session)
     resume = await resume_repo.create(resume_data)
 
-    # Same canonical resume counter as upload (no ATS score yet).
-    await session.execute(
-        update(User)
-        .where(User.id == UUID(user["id"]))
-        .values(resumes_used=(User.resumes_used or 0) + 1)
-    )
-
-    await pg_record_practice(session, user["id"], "resume", 0, role=user.get("role") or user.get("target_role") or "sde")
+    await pg_record_practice(session, user["id"], "resume", 0,
+        role=user.get("target_role") or "sde", idempotency_key=f"resume:create:{resume.id}")
 
     return {
         "resume_id": str(resume.id),
@@ -188,32 +167,34 @@ async def optimize_resume(
         raise HTTPException(status_code=400, detail="Invalid resume ID")
 
     resume_repo = ResumeMetadataRepository(session)
-    resume = await resume_repo.get_by_id(resume_id)
+    resume = await resume_repo.get_by_id(resume_id, UUID(user["id"]))
     if not resume:
         raise HTTPException(status_code=404, detail="Resume not found")
 
-    if str(resume.user_id) != user["id"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
-
     optimization = await optimize_ats(resume.original_text or "", req.job_description)
 
-    await resume_repo.update(
+    # AI feedback is advisory, not an independently verified skill grade.
+    score = optimization.get("ats_score")
+    optimization = {**optimization, "ats_score": score if type(score) is int and 0 <= score <= 100 else None,
+                    "score_provenance": "advisory_ai"}
+    updated = await resume_repo.update(
         resume_id,
+        UUID(user["id"]),
         {
-            "ats_score": optimization.get("ats_score", 0),
+            "ats_score": optimization["ats_score"],
             "optimized_text": optimization.get("optimized_resume", ""),
             "optimization_details": optimization,
         },
     )
 
-    # Real ATS score exists here — feeds ats_master (90+) / ats_95 (95+).
+    if updated is None:
+        raise HTTPException(status_code=404, detail="Resume not found")
+    # Completion only; retries cannot grant another award for this resume.
     await pg_record_practice(
-        session,
-        user["id"],
-        "resume",
-        optimization.get("ats_score", 0),
-        role=user.get("role") or user.get("target_role") or "sde",
+        session, user["id"], "resume", 0,
+        role=user.get("target_role") or "sde",
         metadata={"resume_id": req.resume_id, "action": "optimize_ats"},
+        idempotency_key=f"resume:optimize:{resume_id}",
     )
 
     return optimization
@@ -231,12 +212,9 @@ async def download_docx(
         raise HTTPException(status_code=400, detail="Invalid resume ID")
 
     resume_repo = ResumeMetadataRepository(session)
-    resume = await resume_repo.get_by_id(resume_uuid)
+    resume = await resume_repo.get_by_id(resume_uuid, UUID(user["id"]))
     if not resume:
         raise HTTPException(status_code=404, detail="Resume not found")
-
-    if str(resume.user_id) != user["id"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
 
     text = resume.optimized_text or resume.original_text or ""
     docx_bytes = export_to_docx(text)
@@ -260,12 +238,9 @@ async def download_pdf(
         raise HTTPException(status_code=400, detail="Invalid resume ID")
 
     resume_repo = ResumeMetadataRepository(session)
-    resume = await resume_repo.get_by_id(resume_uuid)
+    resume = await resume_repo.get_by_id(resume_uuid, UUID(user["id"]))
     if not resume:
         raise HTTPException(status_code=404, detail="Resume not found")
-
-    if str(resume.user_id) != user["id"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
 
     text = resume.optimized_text or resume.original_text or ""
     pdf_bytes = export_to_pdf(text)
@@ -289,7 +264,7 @@ async def get_resume_history(
         "resumes": [
             {
                 "id": str(r.id),
-                "source": r.source or "upload",
+                "source": r.source,
                 "ats_score": r.ats_score,
                 "created_at": r.created_at.isoformat() if r.created_at else None,
                 "file_name": r.file_name,

@@ -75,3 +75,24 @@ def ordered_questions(questions, company, weights, language, levels):
         rows.append({**q,"relevance":relation,"launchable":q.get("format")=="single"})
     return sorted(rows,key=lambda q:(not q["launchable"], q["relevance"]!="source_company_tag",
         levels.get(q["skill_id"],0),-weights[q["skill_id"]],q["id"]))
+
+
+def preparation_coverage(weights, records, skills, levels):
+    """Evidence counts within the configured pattern lens, not hiring readiness.
+
+    Never remove missing or unassessed skills from the denominator. Released
+    supply and observed independent outcomes are separate sets.
+    """
+    required = set(weights)
+    supplied = {r.skill_id for r in records if r.skill_id in required}
+    observed = {s["skill_id"] for s in skills if s.get("skill_id") in required
+                and s.get("distinct_questions", 0) > 0}
+    demonstrated = {sid for sid in observed if levels.get(sid, 0) >= 3}
+    mastered = {sid for sid in observed if levels.get(sid, 0) == 5}
+    return {"basis": "configured_pattern_scope_not_verified_employer_requirements",
+            "required_skills": len(required), "skills_with_released_supply": len(supplied),
+            "skills_without_released_supply": len(required - supplied),
+            "independently_observed_skills": len(observed),
+            "unassessed_skills": len(required - observed),
+            "demonstrated_skills": len(demonstrated), "mastered_skills": len(mastered),
+            "demonstrated_coverage": round(len(demonstrated) / len(required), 4) if required else None}

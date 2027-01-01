@@ -54,3 +54,36 @@ def test_present_bank_reports_complete_without_authorizing_publication(tmp_path,
     report = release_preflight.build_report()
     assert report["complete_for_scope"] is True
     assert report["banks"][0]["items"][0]["publication_authorized"] is False
+
+
+def test_reserved_source_family_metadata_never_grants_review_or_publication():
+    missing = scan_bank("fixture", [mcq(assessment_only=True)])["items"][0]
+    assert "reviewed family mapping required for independent publication" in missing["blockers"]
+    assert missing["family_metadata_status"] == "absent"
+    declared = scan_bank("fixture", [mcq(assessment_only=True, cognitive_mapping={
+        "review_status": "HUMAN_REVIEWED", "version": "fixture-v1", "family": "test-family",
+        "components": ["coding.variables.assignment"]})])["items"][0]
+    assert declared["family_metadata_status"] == "source_review_label_and_shape_valid"
+    assert declared["declared_family"] == "test-family"
+    assert not declared["publication_authorized"]
+
+
+def test_full_inventory_includes_quarantined_banks_without_promoting(tmp_path, monkeypatch):
+    (tmp_path / "trusted.json").write_text(json.dumps([mcq()]))
+    (tmp_path / "draft.json").write_text(json.dumps([mcq()]))
+    monkeypatch.setattr(release_preflight, "BACKEND_ROOT", tmp_path)
+    monkeypatch.setattr(release_preflight, "BANK_OWNERSHIP", [
+        {"bank": "trusted.json", "trust": "TRUSTED"},
+        {"bank": "draft.json", "trust": "UNVERIFIED"},
+    ])
+    default = release_preflight.build_report()
+    assert len(default["banks"]) == 1
+    full = release_preflight.build_report(include_unverified=True)
+    assert full["scope"] == "all_declared_banks"
+    assert full["complete_for_scope"] is True
+    assert full["duplicate_question_ids"] == {"q1": ["draft.json", "trusted.json"]}
+    draft = full["banks"][1]
+    assert draft["in_default_review_scope"] is False
+    assert draft["items"][0]["publication_authorized"] is False
+    assert "source outside default review scope; explicit operator intake required" in draft["items"][0]["blockers"]
+    assert full["published_by_this_script"] == 0

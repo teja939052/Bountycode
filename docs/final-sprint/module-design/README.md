@@ -25,3 +25,11 @@ The 2,200 teaching slots represent planned variants and activities, not a requir
 5. Preserve the named target list, planning totals and source provenance. Do not treat every index row as a separate module nor count generated metadata as release. Start with one vertical slice per recipe family, expand tested batches and commit to owner branch.
 
 Start now with the existing Java input/loops modules, SQL joins, DSA fixed-window and a real cross-entry OOP outcome. Then cover all recipes and remaining ledger rows. Report actual counts and test evidence, not completion claims based solely on this design index.
+
+### Candidate runtime crosswalk (operator-only)
+
+[`runtime-binding-candidates.json`](runtime-binding-candidates.json) pins initial source/ledger identities for candidate alignment review. It is not a new skill registry, runtime package, review manifest, or permission to promote an item. The sprint audit validates exact row/source/version/skill bindings against the existing Kinetic intake and registry; source changes invalidate the candidate identity. Every binding remains candidate-only until the actual semantic, graph, scene, independent family, recovery, review and release gates pass. Do not change the source ledger's `UNMAPPED_DESIGN` marker on the strength of this candidate file.
+
+**Local mechanical validation acceleration (operator only).** From `backend/`, run
+`python -m app.scripts.audit_sprint_coverage --cache-dir .sprint-validation-cache --output /tmp/bountycode-scan-new.json`.
+Use a unique output path and optionally `--previous-report /tmp/bountycode-scan-old.json` for affected dependency groups and focused test paths. Only exact-byte per-package shape and semantic validator results are cached; duplicate identity, release inventory, lesson gates, bank findings and graph checks are recomputed. The cache is excluded from Git, invalidated by package bytes, filename, canonical skill set, interpreter/validator versions and repository dependency hashes; missing relevant dependencies disable it. It neither stores nor transfers approvals, official grades, family eligibility or review evidence. The test-selection plan is advisory, not test execution or production acceptance.

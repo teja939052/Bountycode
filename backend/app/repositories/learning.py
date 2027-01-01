@@ -389,12 +389,22 @@ class ReviewCardRepository(RepositoryBase):
         )
         return result.scalar_one_or_none()
 
+    async def list_cards(self, user_id: UUID, limit: int = 20) -> List[ReviewCard]:
+        """List a bounded owner-scoped schedule, due cards first."""
+        result = await self.session.execute(
+            select(ReviewCard)
+            .where(ReviewCard.user_id == user_id)
+            .order_by(asc(ReviewCard.next_review), asc(ReviewCard.id))
+            .limit(limit)
+        )
+        return result.scalars().all()
+
     async def get_due_cards(self, user_id: UUID, limit: int = 20) -> List[ReviewCard]:
         now = datetime.now(timezone.utc)
         result = await self.session.execute(
             select(ReviewCard)
             .where(ReviewCard.user_id == user_id, ReviewCard.next_review <= now)
-            .order_by(asc(ReviewCard.next_review))
+            .order_by(asc(ReviewCard.next_review), asc(ReviewCard.id))
             .limit(limit)
         )
         return result.scalars().all()

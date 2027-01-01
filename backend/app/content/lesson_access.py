@@ -22,6 +22,12 @@ def lesson_available(raw, slug: str, *, preview: bool = False) -> bool:
     ids = [slug] + [raw.get(k) for k in ("id", "lesson_id", "slug")]
     if any(x is not None and (not isinstance(x, str) or not is_servable(x)) for x in ids):
         return False
+    # Lookup lazily to avoid importing the lesson registry during its own
+    # initialization. Even an explicitly supplied raw legacy row must not
+    # circumvent identity ambiguity through preview mode.
+    from app.content.curriculum.registry import AMBIGUOUS_LESSON_SLUGS
+    if any(x in AMBIGUOUS_LESSON_SLUGS for x in ids if isinstance(x, str)):
+        return False
     trust = str(raw.get("trust_status", "")).upper()
     publication = str(raw.get("serving_status", raw.get("publication_status", ""))).upper()
     if trust in {"REVOKED", "QUARANTINED", "REJECTED"} or publication in {"REVOKED", "QUARANTINED", "REJECTED", "RETIRED", "ARCHIVED"}:

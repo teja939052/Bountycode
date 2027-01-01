@@ -6,7 +6,7 @@ from datetime import date
 def item(skill, name, *, version="1", trust="TRUSTED", publication="PUBLISHED", language=None, prerequisites=()):
     return SimpleNamespace(skill_id=skill, content_id=name, version=version, kind="lesson",
                            minutes=15, available=True, trust=trust, publication=publication,
-                           language=language, prerequisites=prerequisites)
+                           language=language, prerequisites=prerequisites, prerequisite_mapping_known=True)
 
 
 def projection(**kwargs):

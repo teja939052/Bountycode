@@ -1,4 +1,7 @@
 # BountyCode — task router (2027-01-01 IST)
+
+**Current execution:** one developer (Teja), one active branch `codex/final-teja`. Read the founder update at the top of [ARCHITECTURE_LOCK.md](ARCHITECTURE_LOCK.md) first. Older Teja/Jagadeesh lanes are historical roles; both must now be implemented together. The Java previews are references, not compulsory styling. [Content recovery and company/topic mapping](../final-sprint/EXISTING_CONTENT_RECOVERY.md) is the current allocation handoff.
+
 Read this index and AGENTS.md once per task. Read the matching bounded sections, not the entire PRD or every historical document. The founder-authorized [architecture and delivery lock](ARCHITECTURE_LOCK.md) changes the execution/reading procedure only; the full [Final PRD](../BOUNTYCODE_FINAL_PRD.md) remains authoritative for product scope, behavior and safeguards. Its original blob is `7984ae3ea62b6d0406022b4fe4d47986433b0c1e`; all line ranges below refer to that version. If it changes, update and validate this map. Resolve contradictions explicitly; do not weaken trust/release rules. This index is not a second PRD.
 
 ## Active delivery

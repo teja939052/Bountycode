@@ -703,16 +703,29 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
     """Convert a verified coding question into an OA code question. Uses the
     verified testcases + hidden testcases and exposes starter code built from
     the verified signature."""
-    tc = q.get("testcases") or []
-    hidden = q.get("hidden_testcases") or []
-    code = (q.get("solution") or {}).get("code") or ""
+    tc = q.get("visible_test_cases") or q.get("testcases") or []
+    hidden = q.get("hidden_test_cases") or q.get("hidden_testcases") or []
     def _ser(t):
         """Serialize {'input': [...], 'expected': ...} for the execution engine."""
         inp = t.get("input", [])
         if isinstance(inp, (list, tuple)) and len(inp) == 1 and isinstance(inp[0], (list, dict)):
             inp = inp[0]
-        return {"input": inp, "expected": t.get("expected")}
-    starter_py = _starter_from(code)
+        if q.get("function_contract"):
+            return {"args":t.get("args"), "expected":t.get("expected")}
+        return {"input": inp, "expected": t.get("expected", t.get("expected_output"))}
+    # Never derive a starter from a private solution: one-line function
+    # definitions and defaults may themselves contain the entire answer.
+    import re
+    name = q.get("function_name")
+    contract = q.get("function_contract")
+    starter_py = ""
+    if (q.get("language", "python") == "python" and isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name)
+            and isinstance(contract, dict) and isinstance(contract.get("parameters"), list)
+            and len(contract["parameters"]) <= 8):
+        params = ", ".join("arg_" + str(i) for i in range(len(contract["parameters"])))
+        starter_py = f"def {name}({params}):\n    pass"
+    else:
+        starter_py = ("#" if q.get("language", "python") == "python" else "//") + " Implement the reviewed input/output contract here"
     return {
         "question_uid": f"{section}-{idx}",
         "section": section,
@@ -720,13 +733,16 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
         "kind": "code",
         "question": q.get("question") or q.get("title", ""),
         "description": q.get("question", ""),
-        "starter_code": {"python": starter_py},
-        "language": "python",
-        "test_cases": [_ser(t) for t in (tc + hidden)],
+        "starter_code": {q.get("language", "python"): starter_py},
+        "language": q.get("language", "python"),
+        "test_cases": [{**_ser(t), "is_hidden": False} for t in tc] +
+                      [{**_ser(t), "is_hidden": True} for t in hidden],
         "time_limit": meta["minutes"] * 60,
         "difficulty": q.get("difficulty", "medium"),
         "topic": q.get("topic", "arrays"),
-        "function_name": _fn_name_from_code(starter_py),
+        "function_name": q.get("function_name"),
+        "function_contract": q.get("function_contract"),
+        "version": q.get("version"),
         "trust_status": q.get("trust_status", "unverified"),
         "source_bank": q.get("source_bank", ""),
         "verification_version": q.get("verification_version"),
@@ -736,26 +752,20 @@ def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
     }
 
 
-def _starter_from(code: str) -> str:
-    """Strip the candidate solution body into a 'pass' skeleton for the
-    student, so we never leak the answer in the starter code."""
-    if not code:
-        return "def solve():\n    pass"
-    lines = [l for l in code.splitlines() if l.strip()]
-    if not lines:
-        return "def solve():\n    pass"
-    header = lines[0].rstrip(":")
-    return header + ":\n    # your implementation here\n    pass"
-
-
-def _fn_name_from_code(code: str) -> str:
-    """First top-level `def` name in a code string (the gradeable entry
-    point). Empty when none — caller keeps legacy stdin-mode behavior."""
-    import re as _re
-    if not code:
-        return ""
-    m = _re.search(r"^\s*def\s+([A-Za-z_]\w*)\s*\(", code, _re.MULTILINE)
-    return m.group(1) if m else ""
+def _public_oa_question(q: dict) -> dict:
+    """Never project private test definitions or grading keys."""
+    allowed = ("question_uid", "section", "section_label", "kind", "question",
+               "description", "starter_code", "language", "time_limit", "difficulty",
+               "topic", "function_name", "function_contract", "trust_status", "source_bank",
+               "verification_version", "question_id", "version", "stage", "verified_by_takers",
+               "options", "hints")
+    safe = {k: q[k] for k in allowed if k in q}
+    if q.get("kind") == "code":
+        safe["test_cases"] = [
+            {k: c[k] for k in ("input", "args", "expected", "expected_output", "is_hidden") if k in c}
+            for c in (q.get("test_cases") or []) if isinstance(c, dict) and c.get("is_hidden") is False
+        ]
+    return safe
 
 
 async def _build_questions(dist: Dict[str, int], verified_only: bool = True, company: str = None, section_durations: Dict[str, int] = None) -> List[dict]:
@@ -1059,31 +1069,43 @@ def _score_text(item: SubmitOAItem, qdef: dict) -> float:
     return round(min(100.0, (hits / len(markers)) * 70 + length_score * 30), 1)
 
 
-async def _score_code(item: SubmitOAItem, qdef: dict, function_name: str = ""):
-    """Grade coding via existing CodeExecutionEngine (hidden test cases) when available."""
+async def _score_code(item: SubmitOAItem, qdef: dict, *, session):
+    """Grade a current released, reserved question, not detached OA snapshots."""
     from app.services.code_executor import CodeExecutionEngine
-    engine = CodeExecutionEngine()
-    tcs = item.test_cases or qdef.get("test_cases", [])
-    if not tcs:
-        return 0.0, {"note": "no test cases"}
+    from app.services.question_store import get_grading_question
+
+    qid, version = qdef.get("question_id"), qdef.get("version")
+    if not qid or not version:
+        raise HTTPException(409, "Assessment question release unavailable")
+    question = await get_grading_question(qid, version=version, session=session, allow_reserved=True)
+    if not question or question.get("format") != "code" or question.get("assessment_only") is not True:
+        raise HTTPException(409, "Assessment question release unavailable")
+    if not isinstance(item.answer, str) or not item.answer.strip():
+        raise HTTPException(422, "Code answer required")
+    language = question.get("language")
+    if item.language and item.language != language:
+        raise HTTPException(422, "Language not supported by this question")
+    # Rebuild case visibility from the authoritative source, never client or
+    # detached session test definitions.
+    current = _to_oa_code(question, qdef.get("section", "coding"),
+                          {"label": "Coding", "minutes": 5}, 0)
+    tcs = current["test_cases"]
+    if len(tcs) < 3:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
     try:
-        result = await engine.execute_against_test_cases(
-            source_code=item.answer,
-            language=item.language or qdef.get("language", "python"),
-            test_cases=tcs,
-            function_name=function_name or qdef.get("function_name", "") or "",
+        result = await CodeExecutionEngine().execute_against_test_cases(
+            source_code=item.answer, language=language, test_cases=tcs,
+            function_name=question.get("function_name") or "",
+            function_contract=question.get("function_contract"), protected=True,
         )
-    except Exception as e:
-        return 0.0, {"error": str(e)}
-    if not result.get("success"):
-        return 0.0, result
-    cases = result.get("results", [])
-    if not cases:
-        passed = result.get("passed", 0)
-        total = result.get("total", len(tcs))
-        return round(100.0 * passed / max(total, 1), 1), result
-    passed = sum(1 for c in cases if c.get("passed"))
-    return round(100.0 * passed / max(len(cases), 1), 1), result
+    except Exception:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if not result.get("success") or result.get("total_count") != len(tcs):
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if await get_grading_question(qid, version=version, session=session,
+                                  allow_reserved=True, lock=True) != question:
+        raise HTTPException(409, "Assessment question release changed")
+    return result["score"], result
 
 
 # ---------------------------------------------------------------------------
@@ -1205,6 +1227,9 @@ async def start_oa(
     session: AsyncSession = Depends(get_session),
 ):
     """Start a company OA simulation. Returns the full question set + timer config."""
+    # A student-controlled flag cannot authorize unpublished assessment content.
+    if not req.verified_only:
+        raise HTTPException(422, "Only reviewed, published assessment content is eligible")
     if user.get("plan") == "free":
         # count this month's OA attempts
         start_month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -1315,6 +1340,7 @@ async def start_oa(
         "score_breakdown": {},
         "review_metadata": {},
     }
+    safe_questions = [_public_oa_question(q) for q in questions]
     # Store session in PostgreSQL via OASession
     assessment_service = PostgresAssessmentService(session)
     oa_session = await assessment_service.oa_session_repo.create({
@@ -1325,7 +1351,7 @@ async def start_oa(
         "mode": req.mode,
         "integrity_enabled": req.integrity,
         "status": "in_progress",
-        "questions": safe_questions,
+        "questions": questions,
     })
     session_id = str(oa_session.id)
     rid = request_id_var.get("")
@@ -1339,12 +1365,6 @@ async def start_oa(
             request_id=rid,
         ),
     )
-
-    # Build client-safe payload (no answer keys exposed)
-    safe_questions = []
-    for q in questions:
-        safe = {k: v for k, v in q.items() if not k.startswith("_")}
-        safe_questions.append(safe)
 
     scheme = _marking_for(company)
     struct = _EXAM_STRUCTURE_FOR.get(company.lower())
@@ -1581,16 +1601,6 @@ async def complete_oa(
             )
             marks, max_m = score, 100.0
         else:  # code
-            fname = qdef.get("function_name", "") or ""
-            if not fname:
-                # Sessions built before function_name was populated: infer
-                # from the starter signature when the submission defines it.
-                import re as _re2
-                starter = (qdef.get("starter_code") or {}).get("python", "")
-                cand = _fn_name_from_code(starter)
-                if cand and _re2.search(
-                        rf"^\s*def\s+{cand}\s*\(", ans.get("answer") or "", _re2.MULTILINE):
-                    fname = cand
             score, _ = await _score_code(
                 SubmitOAItem(
                     question_uid=uid,
@@ -1599,7 +1609,7 @@ async def complete_oa(
                     test_cases=ans.get("test_cases"),
                 ),
                 qdef,
-                function_name=fname,
+                session=session,
             )
             marks, max_m = score, 100.0
         sec = ans.get("section", "other")
