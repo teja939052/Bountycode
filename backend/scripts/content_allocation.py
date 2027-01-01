@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from app.services.question_release import digest
+from app.services.company_lens import directory as company_directory, company_id, BLUEPRINTS, role_weights
 from app.services.skill_taxonomy import (all_canonical_ids, graph_skill_id, CANONICAL_SKILL_DOMAINS,
                                          OA_SECTION_MAP, SPACED_REP_MAP)
 
@@ -116,7 +117,7 @@ def source_skill_review(raw, oracle_kind=None, source_subject=None):
     domains = {subject} if subject in CANONICAL_SKILL_DOMAINS else _TYPE_DOMAINS.get(kind, set())
     languages = kind == "coding" and _label(raw.get("topic")) in _LANGUAGE_TOPICS
     found = defaultdict(set)
-    for field in ("skill", "skill_id", "canonical_skill_id", "skill_id_candidate", "topic", "sub_topic", "subtopic", "pattern"):
+    for field in ("skill", "skill_id", "canonical_skill_id", "skill_id_candidate", "topic", "topic_slug", "sub_topic", "subtopic", "pattern"):
         value = raw.get(field)
         if not isinstance(value, str) or not value.strip():
             continue
@@ -156,6 +157,71 @@ def source_skill_review(raw, oracle_kind=None, source_subject=None):
                 {"skill_id": skill, "evidence_fields": sorted(fields)} for skill, fields in sorted(found.items())],
             "suggested_group": next(iter(groups)) if len(groups) == 1 else None,
             "group_conflict": len(groups) > 1}
+
+
+def source_company_topic_review(raw):
+    """Extract existing source labels only; never infer an employer claim."""
+    labels = set()
+    for field in ("company", "companies", "company_tags", "company_id"):
+        value = raw.get(field)
+        values = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+        labels.update(company_id(v) for v in values if isinstance(v, str) and v.strip() and len(v) <= 120)
+    associations = raw.get("company_associations")
+    if isinstance(associations, list):
+        labels.update(company_id(a["company"]) for a in associations if isinstance(a, dict)
+                      and isinstance(a.get("company"), str) and a["company"].strip() and len(a["company"]) <= 120)
+    known = {row["id"] for row in company_directory()}
+    topics = sorted({_label(raw[k]) for k in ("topic", "topic_slug", "sub_topic", "subtopic")
+                     if isinstance(raw.get(k), str) and raw[k].strip() and len(raw[k]) <= 160})
+    return {"source_company_tags": sorted(labels & known),
+            "unrecognized_company_tags": sorted(labels - known),
+            "topic_labels": topics}
+
+
+def _company_topic_review(questions):
+    """One shared identity, many read-only lenses; no release or provenance claims."""
+    directory = company_directory()
+    weights = {c["id"]: set(role_weights(BLUEPRINTS[c["id"]], company=c["id"]))
+               for c in directory if c["id"] in BLUEPRINTS}
+    rows = {c["id"]: {**c, "source_tagged_review_ids": 0, "selected_source_tagged_formative": 0,
+                      "selected_source_tagged_independent": 0, "selected_skill_pattern_formative": 0,
+                      "selected_skill_pattern_independent": 0, "publication_authorized": False}
+            for c in directory}
+    topic_counts = defaultdict(Counter)
+    missing_source_topics = 0
+    selected_tagged = 0
+    for task in questions:
+        metadata = [o.get("company_topic_review") or {} for o in task["occurrences"]]
+        tags = sorted({tag for m in metadata for tag in m.get("source_company_tags", [])})
+        topics = sorted({t for m in metadata for t in m.get("topic_labels", [])})
+        skill = task["skill_link"]["skill_id"]
+        selected = task["purpose_plan"].endswith("_candidate_review")
+        role = task["purpose_plan"].split("_", 1)[0]
+        pattern_ids = sorted(company for company, scope in weights.items() if skill in scope)
+        task["company_topic_review"] = {"source_tagged_company_ids": tags,
+            "configured_skill_pattern_company_ids": pattern_ids,
+            "source_topic_labels": topics, "canonical_skill_review_id": skill,
+            "source_company_tag_is_not_exam_provenance": True, "publication_authorized": False}
+        for c in tags:
+            rows[c]["source_tagged_review_ids"] += 1
+        if not selected:
+            continue
+        selected_tagged += bool(tags)
+        missing_source_topics += not bool(topics or skill)
+        for c in tags:
+            rows[c]["selected_source_tagged_" + role] += 1
+        for c in pattern_ids:
+            rows[c]["selected_skill_pattern_" + role] += 1
+        # The canonical skill is the authoritative review pool key. Source
+        # labels remain diagnostic, not a second taxonomy.
+        topic_counts[task["review_group"]]["selected"] += 1
+        topic_counts[task["review_group"]]["skill_linked"] += bool(skill)
+        topic_counts[task["review_group"]]["source_label_present"] += bool(topics)
+    return {"company_count": len(rows), "configured_blueprints": len(weights),
+            "pending_blueprints": len(rows) - len(weights), "selected_ids_with_source_company_tag": selected_tagged,
+            "selected_ids_without_skill_or_source_topic_label": missing_source_topics,
+            "company_lenses": list(rows.values()), "topic_review_by_group": {k: dict(v) for k, v in topic_counts.items()},
+            "publication_authorized": False}
 
 
 def source_feature_presence(raw):
@@ -274,10 +340,41 @@ def load_historical_sources():
             elif filename == "tcs_nqt_mcq_verified.json" and topic == "Programming Logic":
                 yield path.relative_to(root).as_posix(), "records", index, "programming", row
     yield from _intake_programming_sources(root)
+    yield from _intake_company_sources(root)
     python_prep = data / "python_preparation_bank.py"
     if python_prep.is_file():
         for index, row in enumerate(_python_prep_literal_arguments(python_prep)):
             yield python_prep.relative_to(root).as_posix(), "PYTHON_PREP_QUESTIONS.extend", index, "python", row
+
+
+def _intake_company_sources(root):
+    """Read named existing authoring packs as quarantined review sources."""
+    directory = root / "app/data/intake/New folder"
+    for filename, subject, declared in (
+        ("BountyCode_QA_451_1000.json", "quantitative_aptitude", None),
+        ("BountyCode_LR_351_1200.json", "reasoning", None),
+        ("BountyCode_VA_201_700.json", "verbal", None),
+        ("BountyCode_C_Additional_100.json", "c", "c_programming"),
+        ("BountyCode_CPP_Additional_100.json", "cpp", "cpp_programming"),
+        ("BountyCode_Java_Additional_100.json", "java", "java"),
+        ("BountyCode_Python_Additional_100.json", "python", "python"),
+        ("BountyCode_CN_Additional_150.json", "networking", "Computer Networks"),
+        ("BountyCode_OS_Additional_150.json", "os", "Operating Systems"),
+        ("BountyCode_DBMS_Additional_50.json", "sql", "DBMS"),
+        ("BountyCode_SQL_Additional_100.json", "sql", "SQL"),
+        ("BountyCode_SE_Additional_200.json", "software_engineering", "Software Engineering"),
+    ):
+        path = directory / filename
+        if not path.is_file():
+            continue
+        doc = json.loads(path.read_text(encoding="utf-8-sig"))
+        rows = doc.get("questions")
+        if not isinstance(rows, list):
+            raise ValueError(f"Expected original question envelope: {filename}")
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict) or (declared is not None and row.get("subject") != declared):
+                raise ValueError(f"Unexpected source subject: {filename}:{index}")
+            yield path.relative_to(root).as_posix(), "questions", index, subject, row
 
 
 def _intake_programming_sources(root):
@@ -397,6 +494,7 @@ ARCHIVE_SUBJECT_GROUP = {
     "c": "programming_ct_pseudocode", "cpp": "programming_ct_pseudocode",
     "java": "programming_ct_pseudocode", "python": "programming_ct_pseudocode",
     "pseudocode": "programming_ct_pseudocode",
+    "networking": "cs_career", "os": "cs_career", "software_engineering": "cs_career",
     "dsa": "dsa", "Pseudocode": "programming_ct_pseudocode",
     "Programming Logic": "programming_ct_pseudocode", "Coding": "coding_unallocated",
 }
@@ -814,6 +912,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                 "canonical_skill": item.get("canonical_skill"), "source_skill_review": item.get("source_skill_review"),
                 "skill_metadata_conflict": item.get("skill_metadata_conflict", False),
                 "feature_presence": item.get("feature_presence", {}),
+                "company_topic_review": item.get("company_topic_review", {}),
                 "structural_status": ("legacy_structural_pass" if "hash" in item else
                                       "schema_proposal" if "schema_repair" in item else
                                       "content_proposal" if "content_repair" in item else "blocked"),
@@ -861,6 +960,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                     "source_hash": digest(q), "group": group, "role": role,
                     "canonical_skill": skill, "structural_status": "embedded_source_review",
                     "feature_presence": source_feature_presence(q),
+                    "company_topic_review": source_company_topic_review(q),
                 })
                 if (family := _choice_family(q)) is not None:
                     family_roles[family].add(role)
@@ -897,6 +997,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
             "source_skill_review": source_skill_review(raw, source_subject=explicit_subject),
             "skill_metadata_conflict": skill_conflict,
             "feature_presence": source_feature_presence(raw),
+            "company_topic_review": source_company_topic_review(raw),
             "source_subject": explicit_subject, "source_type": source_type,
             "source_type_subject_disagreement": routed in QUESTION_TARGETS and group != routed,
         })
@@ -978,6 +1079,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
         task["skill_link"] = _question_skill_link(task)
     purpose_plan = _plan_review_purposes(question_queue)
     link_summary, skill_pools = _link_lesson_question_coverage(lesson_queue, question_queue)
+    company_topic_summary = _company_topic_review(question_queue)
     check_summary, held_checks = _link_private_check_pairs(lesson_queue, private_check_pairs)
     skill_gaps = []
     for skill, pool in sorted(skill_pools.items()):
@@ -1052,6 +1154,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                 "standalone_missing_skill_ids": sorted(all_skills - standalone_skills),
             },
             "module_question_link_coverage": link_summary,
+            "company_topic_review_coverage": company_topic_summary,
             "approved_by_this_report": 0,
         },
         "skill_question_review_pools": skill_pools,

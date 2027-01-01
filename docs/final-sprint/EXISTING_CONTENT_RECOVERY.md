@@ -137,3 +137,52 @@ The 4,788 embedded questions are formative-exposed. They cannot be selected for 
 - 46 focused backend unittest checks (24 allocation, 10 verifier, 8 schema repair, 4 lesson projection/family). Full 2,567-row actual source audit ran with 0 release candidates. 141 packet hashes verified. No full end-to-end learner journey certified, and no new approval, runtime registry, or bank.
 
 Generate the updated per-lesson audit with `python -m app.scripts.audit_learning_release --output /tmp/bountycode-journey-review.json` from backend. Review the generated operator files in the established owner lanes. The next release work is distinct independent supply for the 1,168 lesson rows, the actual objective-level compare/prediction/probe/repair/fresh retest/retrieval journey, and real authenticated persistence/browser tests. Do not promote source draft coverage or former embedded-check counts into independent evidence.
+
+## Latest content lock: company and topic coverage
+
+Supersedes earlier allocation count snapshots above, not the actual journey source audit. The PRD budgets remain **2,200 slots, 7,950 formative and 7,550 independent**. No new question generation. Twelve existing, exact Git-blob-verified intake packs (2,950 rows) are included in the source review; the review inventory is now **33,271 distinct IDs**, 15,500 selected. One question ID is reused across company, topic and learning views, never copied for each company.
+
+| Topic group | Selected | Skill review link | Source topic label |
+|---|---:|---:|---:|
+| quantitative | 2400 | 1387 | 1934 |
+| reasoning | 1470 | 1274 | 1114 |
+| cs_career | 2200 | 881 | 586 |
+| verbal_communication | 1370 | 645 | 1196 |
+| dsa | 3200 | 3200 | 2317 |
+| programming_ct_pseudocode | 3580 | 2419 | 1532 |
+| sql_dbms | 1280 | 395 | 915 |
+
+10,336 selected IDs have a skill review link (not confirmed mapping); 914 lack both a source topic label and a skill link. 172/504 canonical skills have both separate review roles; **332 skill-role gaps remain**. 1,279/2,394 existing lesson rows have both separate skill review pools; 1,115 lack independent supply. All 4,788 embedded questions remain excluded from the independent shortlist.
+
+### Company lenses (review only)
+
+Source-tagged means an explicit label in existing material, not verified employer provenance. Skill-pattern means a match to existing configured blueprint skills, not a company-authored question. Counts overlap between lenses. No duplicate question IDs, no inferred company origin, no publication. 3,560 selected IDs have at least one recognized source company tag.
+
+| Company | Blueprint | Source F | Source I | Pattern F | Pattern I |
+|---|---|---:|---:|---:|---:|
+| TCS NQT | configured_unverified | 1032 | 1244 | 6113 | 3890 |
+| Accenture | configured_unverified | 260 | 448 | 5239 | 3721 |
+| Infosys | configured_unverified | 948 | 935 | 5767 | 3591 |
+| Wipro NLTH | configured_unverified | 773 | 784 | 5239 | 3721 |
+| Capgemini | configured_unverified | 161 | 168 | 5239 | 3721 |
+| IBM | configured_unverified | 0 | 0 | 5239 | 3721 |
+| Cognizant | blueprint_pending | 307 | 240 | 0 | 0 |
+| HCLTech | blueprint_pending | 0 | 0 | 0 | 0 |
+| Tech Mahindra | blueprint_pending | 0 | 0 | 0 | 0 |
+| LTIMindtree | blueprint_pending | 70 | 65 | 0 | 0 |
+| Deloitte | blueprint_pending | 0 | 0 | 0 | 0 |
+| CGI | blueprint_pending | 0 | 0 | 0 | 0 |
+| Mphasis | blueprint_pending | 0 | 0 | 0 | 0 |
+| Hexaware | blueprint_pending | 0 | 0 | 0 | 0 |
+| Persistent | blueprint_pending | 0 | 0 | 0 | 0 |
+| Virtusa | blueprint_pending | 0 | 0 | 0 | 0 |
+| NTT DATA | blueprint_pending | 0 | 0 | 0 | 0 |
+| DXC | blueprint_pending | 0 | 0 | 0 | 0 |
+| Coforge | blueprint_pending | 0 | 0 | 0 | 0 |
+| Genpact | blueprint_pending | 0 | 0 | 0 | 0 |
+
+Six configured, unverified blueprints; fourteen pending. Thirteen companies lack selected source-tagged questions. Shared pattern counts are **not** evidence of exam readiness. Jagadeesh must review the source/role/round/provenance and blueprint before company-specific mock OA assembly. Teja uses the same question IDs and skill links for topic discovery, module follow-through, practice, repair and retrieval, and does not create separate company banks. Keep company preparation and general practice distinct in UI; independently assessed evidence remains server-owned.
+
+Latest owner packet run: 148 SHA-256 verified packets, 2,909 Teja tasks, 33,271 Jagadeesh question tasks + 332 gap tasks. 27 focused allocation tests passed. Full real-source scan and packet hash/length verification completed, no full runtime/app/DB/release gate. Private generated packets remain outside Git.
+
+Cleanup: removed the 25,031-byte `backend/app/data/served_quarantine.backup.pre_verify_backlog.json` exact alias of the retained `backend/app/data/served_quarantine.json` (blob `b414fb3b79377abb37a694f45478326883a4921b`). No direct path reference found in reconstructed source or default-branch search. Historical unique intake and visual assets retained; no Git object storage saving claimed. Do not delete unmatched sources or create another canonical bank.

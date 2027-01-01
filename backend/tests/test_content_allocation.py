@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from tempfile import TemporaryDirectory
 
-from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family, _intake_programming_sources, load_private_check_pairs, source_feature_presence
+from scripts.content_allocation import LESSON_TARGETS, QUESTION_TARGETS, build_allocation, _static_assignment, write_owner_queues, source_skill_review, _python_prep_literal_arguments, _choice_family, _intake_programming_sources, load_private_check_pairs, source_feature_presence, source_company_topic_review, _intake_company_sources
 from scripts.release_preflight import scan_bank
 
 
@@ -16,6 +16,40 @@ def raw(qid, **kw):
 
 
 class AllocationTests(TestCase):
+    def test_company_labels_are_source_only_and_normalized(self):
+        result = source_company_topic_review({"companies": ["TCS", "Wipro", "Unknown Employer"],
+            "company_associations": [{"company": "Cognizant", "source": "PRIVATE"}],
+            "topic_slug": "time_work", "answer": "PRIVATE"})
+        self.assertEqual(set(result["source_company_tags"]), {"tcs_nqt", "wipro_nlth", "cognizant"})
+        self.assertEqual(result["unrecognized_company_tags"], ["unknown_employer"])
+        self.assertEqual(result["topic_labels"], ["time_work"])
+        self.assertNotIn("PRIVATE", str(result))
+
+    def test_company_lenses_share_one_identity_and_do_not_publish(self):
+        item = raw("shared", company_tags=["TCS", "Cognizant"],
+                   skill_id="aptitude.successive_percentage")
+        result = build_allocation({"banks": [scan_bank("a", [item])]}, [])
+        self.assertEqual(len(result["jagadeesh_question_review_queue"]), 1)
+        task = result["jagadeesh_question_review_queue"][0]["company_topic_review"]
+        self.assertEqual(set(task["source_tagged_company_ids"]), {"tcs_nqt", "cognizant"})
+        self.assertNotIn("cognizant", task["configured_skill_pattern_company_ids"])
+        self.assertFalse(task["publication_authorized"])
+        coverage = result["summary"]["company_topic_review_coverage"]
+        self.assertEqual(coverage["company_count"], 20)
+        self.assertEqual(coverage["configured_blueprints"], 6)
+
+    def test_company_intake_rejects_wrong_declared_subject(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "app/data/intake/New folder/BountyCode_SQL_Additional_100.json"
+            target.parent.mkdir(parents=True)
+            row = {"id": "SQL-001", "subject": "SQL"}
+            target.write_text(json.dumps({"questions": [row]}))
+            self.assertEqual(list(_intake_company_sources(root))[0][1:], ("questions", 0, "sql", row))
+            target.write_text(json.dumps({"questions": [{**row, "subject": "wrong"}]}))
+            with self.assertRaises(ValueError):
+                list(_intake_company_sources(root))
+
     def test_original_programming_intake_requires_explicit_subject(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
