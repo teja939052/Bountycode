@@ -162,9 +162,11 @@ def validate_lesson_package(
     """
     errors: List[PackageValidationError] = []
     lid = package.lesson_id
-    widget_ids = widget_ids or set(WIDGET_TYPES)
-    engine_ids = engine_ids or set(SIMULATION_ENGINE_TYPES)
-    intent_ids = intent_ids or set(INSTRUCTIONAL_INTENT)
+    # An explicitly empty registry means no capabilities are supported.  Only
+    # an omitted registry should fall back to the global authoring registry.
+    widget_ids = set(WIDGET_TYPES) if widget_ids is None else widget_ids
+    engine_ids = set(SIMULATION_ENGINE_TYPES) if engine_ids is None else engine_ids
+    intent_ids = set(INSTRUCTIONAL_INTENT) if intent_ids is None else intent_ids
 
     # Skill reference (skipped when no canonical contract was supplied)
     if skill_ids and package.skill_id not in skill_ids:

@@ -1,5 +1,13 @@
 # Teja frontend continuation
 
+## Integration verification — 2027-01-01 IST
+
+Started at `6997f7a517996a4de73177ea38b1797a92b92a5c` on `codex/final-teja`. Fixed the lesson package validator so explicitly empty widget, engine or intent registries reject those capabilities instead of silently falling back to the global registry. Omitted registries retain the existing defaults. Added a regression for each registry; no content or release status changed.
+
+Verification: `npm run test:node` passed 315/315 and arcade smoke; focused registry, released-practice and independent-assessment Vitest passed 8/8, and Today passed 4/4. `npm run typecheck` and `npm run build` passed; nine compiler routes prerendered, with existing large-chunk and CuratedRevision dynamic-import warnings. In a fresh Python environment, `pytest -q tests/test_lesson_package_contract.py tests/test_teja_module_batch.py tests/test_released_practice.py` passed 120 tests. Release audit: 2,567 registered slugs, 2,394 staged Kinetic records, zero open production gates and zero certified candidates; this audit is not the whole question bank. It reports 128 missing/invalid skills, 47 adapter rejections, 2,412 unrecorded independent reviews and 146 lessons with assessment choice families reused in formative content. No authenticated end-to-end journey, PostgreSQL integration or browser review was performed. Roll back this narrow change by reverting its commit.
+
+Next: investigate the 20-package depth/recipe slice and real authenticated journey using existing contracts, then address audited blockers without promoting unreviewed material. The fresh checkout and dependencies are local to this session; re-establish them when resuming elsewhere.
+
 Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven-stream design queue. The branch fast-forward pull began at `089e44d8e820c70dbc837daedfcde7c316890128` with a clean working tree. The original Java notebook still matches blob `f979bf996579f291968d8d9cf2b37ead097a6415`. The older [worker merge checkpoint](TEJA_WORKER_MERGE_CHECKPOINT.md) records historical integration and PostgreSQL evidence.
 
 ## Connected journey audit — native Java source-file launch fix

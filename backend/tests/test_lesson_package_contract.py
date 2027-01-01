@@ -73,6 +73,16 @@ def test_valid_package_passes_validation():
     assert errors == []
 
 
+@pytest.mark.parametrize("registry,category", [
+    ("widget_ids", "widget"),
+    ("engine_ids", "engine"),
+    ("intent_ids", "intent"),
+])
+def test_explicitly_empty_registry_rejects_unsupported_capabilities(registry, category):
+    errors = validate_lesson_package(_base_package(), skill_ids=set(), **{registry: set()})
+    assert any(error.category == category for error in errors)
+
+
 def test_scored_activity_requires_assessment_ref():
     with pytest.raises(ValidationError):
         _base_package(activities=[
