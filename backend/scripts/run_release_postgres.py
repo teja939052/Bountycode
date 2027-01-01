@@ -4,6 +4,7 @@ Use a clean release worktree with backend dependencies installed. Requires
 Docker and the postgres:16 image. Never uses existing database credentials.
 """
 import argparse
+import ipaddress
 import os
 from pathlib import Path
 import secrets
@@ -46,9 +47,19 @@ def main():
                         "-p", "127.0.0.1:5432:5432",
                         "-e", "POSTGRES_USER=bountyops_test",
                         "-e", "POSTGRES_DB=bountycode_test",
-                        "-e", "POSTGRES_PASSWORD", "postgres:16"],
+                        "-e", "POSTGRES_PASSWORD", "postgres:16",
+                        "postgres", "-c", "cluster_name=" + name],
                        check=True, env=env, stdout=subprocess.DEVNULL)
         started = True
+        address = subprocess.check_output(
+            ["docker", "inspect", "--format",
+             "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", name],
+            text=True,
+        ).strip()
+        if not ipaddress.ip_address(address).is_private:
+            raise RuntimeError("Disposable database must use a private container address")
+        env["BOUNTYCODE_TEST_SERVER_ADDRESS"] = address
+        env["BOUNTYCODE_TEST_CLUSTER_NAME"] = name
         for _ in range(60):
             probe = subprocess.run(["docker", "exec", name, "pg_isready",
                                     "-h", "127.0.0.1", "-U", "bountyops_test",

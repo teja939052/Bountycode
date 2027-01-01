@@ -44,7 +44,15 @@ async def test_real_source_planner_learning_loop(monkeypatch, goal, language):
                 identity = (await conn.execute(text(
                     "SELECT current_database(), current_user, host(inet_server_addr())"
                 ))).one()
-                assert tuple(identity) == ("bountycode_test", "bountyops_test", "127.0.0.1")
+                expected_address = os.environ.get("BOUNTYCODE_TEST_SERVER_ADDRESS", "127.0.0.1")
+                assert tuple(identity) == ("bountycode_test", "bountyops_test", expected_address)
+                if expected_address != "127.0.0.1":
+                    expected_cluster = os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME", "")
+                    assert expected_cluster.startswith("bountycode-release-")
+                    cluster = (await conn.execute(text(
+                        "SELECT current_setting('cluster_name')"
+                    ))).scalar_one()
+                    assert cluster == expected_cluster
                 await conn.execute(text("CREATE SCHEMA "+schema))
                 await conn.execute(text("SET LOCAL search_path TO "+schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
