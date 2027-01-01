@@ -16,9 +16,11 @@ import re
 
 from pydantic import ValidationError
 
-from app.content.curriculum.registry import LESSON_SLUGS
+from app.content.curriculum.kinetic_intake import DRAFT_FILES
+from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_lesson_dict
+from app.content.lesson_access import lesson_available
 from app.content.lesson_package import LessonPackage, validate_lesson_package
-from app.content.lesson_release import load_approvals
+from app.content.lesson_release import lesson_digest, load_approvals
 from app.tools.validate_curriculum_semantic import validate_semantic
 from app.scripts.audit_learning_release import build_report as lesson_audit
 from app.services.company_lens import directory
@@ -37,6 +39,9 @@ FIELDS = ["design_ref", "priority", "model", "recipe", "subgroup", "teaching_bri
           "verification_or_trap", "mapping_status"]
 REF = re.compile(r"(?:[GHI]\d+\.\d+|J\d+)-L([1-9]\d*)\Z")
 REGISTRY = "frontend/src/components/learning/studio/registry.js"
+BINDING_CANDIDATES = f"{LEDGER_DIR}/runtime-binding-candidates.json"
+BINDING_FIELDS = {"design_ref", "ledger_row_sha256", "lesson_id", "lesson_source_path", "lesson_version",
+                  "lesson_source_sha256", "canonical_skill_id", "status", "mapping_note"}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -109,6 +114,86 @@ def scan_design_ledgers(root: Path, *, prd_pin: str = PINNED_PRD,
             "outcome_released": None,
             "composition_validation_review_release": "unverified at design-outcome level; audited separately by lesson/package identity",
             "rows": rows}
+
+
+def scan_binding_candidates(root: Path, design: dict, document: dict) -> dict:
+    """Validate explicit source-bound draft crosswalk identities, not teaching equivalence.
+
+    Only the existing registered Kinetic intake is accepted in v1. Never read a
+    caller-selected arbitrary source or accept a candidate label as approval.
+    No question mapping or canonical IDs are authored here.
+    """
+    if (not isinstance(document, dict) or type(document.get("schema_version")) is not int or document["schema_version"] != 1 or
+            document.get("source_prd_blob") != design["source_git_blob"] or
+            not isinstance(document.get("bindings"), list)):
+        raise ValueError("invalid or stale candidate binding envelope")
+    design_by_ref = {r["design_ref"]: r for r in design["rows"]}
+    allowed = {p.relative_to(root).as_posix(): p for p in DRAFT_FILES if p.is_relative_to(root) and p.resolve().is_relative_to(root.resolve())}
+    fetched = {}
+    seen = set()
+    rows = []
+    for binding in document["bindings"]:
+        if (not isinstance(binding, dict) or set(binding) != BINDING_FIELDS or
+                any(not isinstance(binding[k], str) or not binding[k].strip() for k in BINDING_FIELDS) or
+                binding["status"] != "CANDIDATE_NOT_REVIEWED" or len(binding["mapping_note"]) > 1200):
+            raise ValueError("candidate binding must contain exact candidate-only fields")
+        ref, slug, source = binding["design_ref"], binding["lesson_id"], binding["lesson_source_path"]
+        if (ref, slug) in seen:
+            raise ValueError(f"duplicated candidate binding: {ref}/{slug}")
+        seen.add((ref, slug))
+        blockers = []
+        ledger = design_by_ref.get(ref)
+        if ledger is None or ledger["ledger_row_sha256"] != binding["ledger_row_sha256"]:
+            blockers.append("unknown_or_changed_design_source")
+        if source not in allowed:
+            blockers.append("source_not_in_registered_intake")
+        else:
+            if source not in fetched:
+                try:
+                    payload = json.loads(allowed[source].read_text(encoding="utf-8"))
+                    fetched[source] = payload if isinstance(payload, list) else None
+                except (OSError, ValueError):
+                    fetched[source] = None
+            raw_rows = fetched[source]
+            matches = [r for r in (raw_rows or []) if isinstance(r, dict) and r.get("lesson_id") == slug]
+            if len(matches) != 1:
+                blockers.append("source_lesson_missing_or_ambiguous")
+            else:
+                raw = matches[0]
+                if raw.get("slug") != slug or str(raw.get("version")) != binding["lesson_version"]:
+                    blockers.append("source_identity_or_version_conflict")
+                try:
+                    current_hash = lesson_digest(raw)
+                    if current_hash != binding["lesson_source_sha256"]:
+                        blockers.append("changed_lesson_source_hash")
+                    if lesson_digest(LESSON_REGISTRY.get(slug)) != current_hash:
+                        blockers.append("runtime_registry_source_conflict")
+                except (ValueError, TypeError):
+                    blockers.append("source_hash_unavailable")
+                if (raw.get("skill_id") != binding["canonical_skill_id"] or
+                        graph_skill_id(binding["canonical_skill_id"]) != binding["canonical_skill_id"]):
+                    blockers.append("canonical_skill_identity_conflict")
+        identity_valid = not blockers
+        graph_defined = binding["canonical_skill_id"] in SKILL_PREREQUISITES
+        gate_open = identity_valid and lesson_available(get_lesson_dict(slug), slug, preview=False)
+        # The source draft may be mechanically bound; full semantic/language,
+        # seven-beat, private-family, repair/retest and revision acceptance is
+        # deliberately not inferred from a free-text alignment note.
+        pending = ["human_mapping_review", "source_license_and_teaching_review", "joint_semantic_capability_acceptance",
+                   "seven_beat_and_assessment_binding_verification", "independent_family_eligibility",
+                   "probe_repair_retest_revision_and_placement_verification"]
+        if not graph_defined:
+            pending.append("explicit_prerequisite_graph_node")
+        if not gate_open:
+            pending.append("lesson_release_gate_closed")
+        rows.append({"design_ref": ref, "lesson_id": slug, "canonical_skill_id": binding["canonical_skill_id"],
+                     "identity_valid": identity_valid, "identity_blockers": blockers,
+                     "graph_defined": graph_defined, "lesson_gate_open": bool(gate_open),
+                     "pending_review_dependencies": sorted(pending), "verified_runtime_mapping": False})
+    valid = [r for r in rows if r["identity_valid"]]
+    return {"candidate_bindings": len(rows), "source_identity_checks_passed": len(valid),
+            "candidate_outcomes_with_valid_source_identity": len({r["design_ref"] for r in valid}),
+            "verified_runtime_mappings": 0, "approved_or_released_by_scan": 0, "rows": rows}
 
 
 def read_renderer_registry(path: Path) -> dict:
@@ -254,7 +339,7 @@ def question_inventory(report: dict) -> dict:
 # Explicit version inputs for the report, not yet a complete cache dependency
 # closure for composition or approval. Hash contents, not mtimes or labels.
 DEPENDENCIES = {
-    "design": [PRD, f"{LEDGER_DIR}/*.tsv", "docs/prd/*.md"],
+    "design": [PRD, f"{LEDGER_DIR}/*.tsv", BINDING_CANDIDATES, "docs/prd/*.md"],
     "graph_and_lesson": ["backend/app/content/**/*.py", "backend/app/content/**/*.json",
                         "backend/app/services/skill_taxonomy.py", "backend/app/services/prerequisite_graph.py",
                         "backend/app/data/releases/*.json"],
@@ -303,6 +388,7 @@ def dependency_inventory(root: Path, question_report: dict) -> dict:
 
 def build_report(root: Path = ROOT) -> dict:
     design = scan_design_ledgers(root)
+    candidates = scan_binding_candidates(root, design, json.loads((root / BINDING_CANDIDATES).read_text(encoding="utf-8")))
     lessons = lesson_audit()
     questions = question_preflight()
     graph = graph_inventory(all_canonical_ids(), SKILL_PREREQUISITES, validate_prerequisite_graph())
@@ -312,7 +398,7 @@ def build_report(root: Path = ROOT) -> dict:
             "planning_targets": {"teaching_slots": 2200, "named_outcomes": 1359, "skills": 504,
                                  "domains": 27, "units": 36, "unique_questions": 15500,
                                  "formative_questions": 7950, "independent_questions": 7550, "company_lenses": 20},
-            "design": design,
+            "design": design, "binding_candidates": candidates,
             "graph": graph, "legacy_graph_reconciliation": legacy_graph_reconciliation(
                 root / "backend/app/content/skill_contract.json", all_canonical_ids(), SKILL_PREREQUISITES),
             "capabilities": capabilities,
@@ -337,6 +423,7 @@ def main() -> None:
         output.write("\n")
     print(json.dumps({**report, "design": {k: v for k, v in report["design"].items() if k != "rows"},
                       "graph": {**report["graph"], "skills_without_explicit_node": len(report["graph"]["skills_without_explicit_node"])},
+                      "binding_candidates": {k: v for k, v in report["binding_candidates"].items() if k != "rows"},
                       "capabilities": {k: v for k, v in report["capabilities"].items() if k != "families"},
                       "legacy_graph_reconciliation": {k: v for k, v in report["legacy_graph_reconciliation"].items() if k != "rows"},
                       "lesson_packages": {k: v for k, v in report["lesson_packages"].items() if k != "packages"},

@@ -144,3 +144,46 @@ def test_legacy_relationships_are_review_candidates_not_automatic_graph_mutation
                                  "missing_current_node": 1, "noncanonical_reference": 1}
     assert not report["graph_changes_authorized"]
     assert graph == original
+
+
+def actual_binding_fixture():
+    design = audit.scan_design_ledgers(audit.ROOT)
+    document = json.loads((audit.ROOT / audit.BINDING_CANDIDATES).read_text())
+    return design, document
+
+
+def test_candidate_crosswalk_checks_exact_sources_without_mapping_or_release_credit():
+    design, document = actual_binding_fixture()
+    report = audit.scan_binding_candidates(audit.ROOT, design, document)
+    assert report["candidate_bindings"] == report["source_identity_checks_passed"] == len(document["bindings"])
+    assert report["candidate_outcomes_with_valid_source_identity"] == len({r["design_ref"] for r in document["bindings"]})
+    assert report["verified_runtime_mappings"] == report["approved_or_released_by_scan"] == 0
+    rows = {r["design_ref"]: r for r in report["rows"]}
+    assert {"H3.1-L1827", "I3.1-L2495"} <= rows.keys()
+    for row in rows.values():
+        assert row["graph_defined"] == (row["canonical_skill_id"] in audit.SKILL_PREREQUISITES)
+        assert not row["verified_runtime_mapping"]
+        assert "human_mapping_review" in row["pending_review_dependencies"]
+
+
+def test_candidate_crosswalk_rejects_changed_hashes_unregistered_path_or_skill_identity():
+    design, document = actual_binding_fixture()
+    document["bindings"][0]["ledger_row_sha256"] = "0" * 64
+    document["bindings"][0]["lesson_source_sha256"] = "0" * 64
+    document["bindings"][0]["canonical_skill_id"] = "java.variables"
+    document["bindings"][1]["lesson_source_path"] = "../../unregistered/private.json"
+    report = audit.scan_binding_candidates(audit.ROOT, design, document)
+    assert report["source_identity_checks_passed"] == 0
+    assert set(report["rows"][0]["identity_blockers"]) == {"unknown_or_changed_design_source", "changed_lesson_source_hash", "canonical_skill_identity_conflict"}
+    assert report["rows"][1]["identity_blockers"] == ["source_not_in_registered_intake"]
+
+
+def test_candidate_crosswalk_does_not_accept_approval_labels_or_duplicate_bindings():
+    design, document = actual_binding_fixture()
+    document["bindings"].append(dict(document["bindings"][0]))
+    with pytest.raises(ValueError, match="duplicated candidate binding"):
+        audit.scan_binding_candidates(audit.ROOT, design, document)
+    document["bindings"].pop()
+    document["bindings"][0]["status"] = "APPROVED"
+    with pytest.raises(ValueError, match="candidate-only"):
+        audit.scan_binding_candidates(audit.ROOT, design, document)
