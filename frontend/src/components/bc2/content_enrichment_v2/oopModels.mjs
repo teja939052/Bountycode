@@ -87,7 +87,9 @@ function withdrawal(input) {
 }
 function accessBoundary(input) {
   const visibility=choice(input.visibility,["public","private"]),balance=integer(input.balance,0,1000);
-  const source=["class Account {",`  private int balance = ${balance};`,`  ${visibility} int getBalance() { return balance; }`,"}","public class Main {","  public static void main(String[] args) {","    Account a = new Account();","    System.out.println(a.getBalance());","  }","}"].join("\n");
+  // Java source-file launch executes the first top-level class. Keep Main
+  // first while preserving Account as a separate top-level class.
+  const source=["public class Main {","  public static void main(String[] args) {","    Account a = new Account();","    System.out.println(a.getBalance());","  }","}","class Account {",`  private int balance = ${balance};`,`  ${visibility} int getBalance() { return balance; }`,"}"].join("\n");
   const allowed=visibility==="public";
   const frames=[frame(source,`${visibility} int getBalance() { return balance; }`,"Declare the access boundary","These are separate top-level classes in the same unnamed package. The getter's modifier controls this client call.",[cell("Getter visibility",visibility),cell("Balance field","private")]),
     frame(source,"System.out.println(a.getBalance());","Check the external caller",allowed?"The public getter can be called here. Its body can read its own class's private field.":"Main cannot invoke this private getter. This source would be rejected at compile time, before printing.",[cell("Caller","Main"),cell("Modeled access decision",allowed?"allowed":"blocked"),cell("Modeled output",allowed?balance:"no execution")])];

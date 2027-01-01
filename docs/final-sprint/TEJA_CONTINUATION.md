@@ -2,6 +2,10 @@
 
 Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven-stream design queue. The branch fast-forward pull began at `089e44d8e820c70dbc837daedfcde7c316890128` with a clean working tree. The original Java notebook still matches blob `f979bf996579f291968d8d9cf2b37ead097a6415`. The older [worker merge checkpoint](TEJA_WORKER_MERGE_CHECKPOINT.md) records historical integration and PostgreSQL evidence.
 
+## Connected journey audit — native Java source-file launch fix
+
+At exact base `8088fac6f8d479303d3a06ae8bf8db12a037d8fb`, the shared OOP native test failed for the public getter sample because Java source launch starts the first top-level class (`Account`) rather than `Main`. Put `Main` first, preserving the two separate top-level classes and the private getter compile-time failure; source-line frames are still computed from the generated source. Native OOP suite 6/6; all 207 content-enrichment shared model Node tests passed with native Java and SQLite. This is a scoped runtime/model fix, not browser or release certification. The 100 candidate ledger still has 33 exact interactive-model bindings, all 100 scene/formative/independent/diagnostic-repair-retest/retrieval/release gates UNVERIFIED. No content, trust or DB writes. Roll back this narrow commit to restore prior source order.
+
 ## Latest checkpoint — shared C++ lifetime and DNS capabilities
 
 Added exact source-bound `kinetic.cpp.001.v1` (`cpp.object_lifetime`): `int x=3,y=8; int& r=x; r=y;` copies y's value into x and keeps r bound to x. Its reusable engine also traces automatic-resource destruction in reverse construction order for normal exit and ordinary exception unwinding. Added exact `kinetic.cn.012.v1` (`networking.dns`): A/AAAA answer validation, recursive-resolver cache hits, remaining TTL, expiry, root/TLD/authoritative miss stages, cache insertion and separate HTTP connection. These are deterministic teaching models on the existing shared engine and replay. DNS CNAME/MX/PTR behavior and some related C++ semantics remain outside these profiles.
