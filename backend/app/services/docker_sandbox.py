@@ -340,7 +340,28 @@ class DockerSandbox:
         # Filter None values
         container_config = {k: v for k, v in container_config.items() if v is not None}
 
-        container = await loop.run_in_executor(None, lambda: client.containers.run(**container_config))
+        # The blocking SDK call can create a live container after the awaiting
+        # request has been cancelled. Shield creation so we retain its handle
+        # and remove it before the caller's temporary workspace is destroyed.
+        creation = loop.run_in_executor(None, lambda: client.containers.run(**container_config))
+        try:
+            container = await asyncio.shield(creation)
+        except asyncio.CancelledError:
+            async def finish_cleanup(future):
+                # A second client cancellation must not orphan the SDK call.
+                while not future.done():
+                    try:
+                        await asyncio.shield(future)
+                    except asyncio.CancelledError:
+                        continue
+                return future.result()
+
+            try:
+                abandoned = await finish_cleanup(creation)
+                await finish_cleanup(loop.run_in_executor(None, lambda: abandoned.remove(force=True)))
+            except Exception as exc:
+                logger.warning("Cancelled sandbox launch cleanup failed (%s)", type(exc).__name__)
+            raise
 
         try:
             # Wait for container to finish with timeout
@@ -399,15 +420,15 @@ class DockerSandbox:
 
         except asyncio.TimeoutError:
             try:
-                container.kill()
-            except Exception:
-                pass
+                await loop.run_in_executor(None, container.kill)
+            except Exception as exc:
+                logger.warning("Sandbox termination failed (%s)", type(exc).__name__)
             raise
         finally:
             try:
                 await loop.run_in_executor(None, lambda: container.remove(force=True))
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Sandbox cleanup failed (%s)", type(exc).__name__)
 
     def _split_logs(self, logs: str) -> tuple[str, str]:
         """Split mixed stdout/stderr logs (Docker doesn't separate by default in some configs)."""
