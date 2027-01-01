@@ -37,10 +37,11 @@ class AllocationTests(TestCase):
             "lesson_id": "l", "planning_id": "p", "domain": "quant", "skill_id": skill,
             "interactive_practice": [f], "assessment": [a]})])
         pool = result["skill_question_review_pools"][skill]
-        self.assertEqual(pool["formative_review_ids"], ["f"])
-        self.assertEqual(pool["independent_review_ids"], ["a"])
+        self.assertEqual(set(pool["formative_review_ids"]), {"f", "a"})
+        self.assertEqual(pool["independent_review_ids"], [])
         link = result["teja_lesson_review_queue"][0]["question_links"]
-        self.assertTrue(link["direct_independent_shortlisted"])
+        self.assertTrue(link["direct_lesson_check_shortlisted"])
+        self.assertFalse(link["direct_independent_shortlisted"])
         self.assertFalse(link["objective_alignment_verified"])
         self.assertNotIn("correct_index", str(link))
 
@@ -111,13 +112,16 @@ class AllocationTests(TestCase):
         lesson = {"lesson_id": "l", "planning_id": "p", "domain": "quant",
                   "skill_id": "aptitude.successive_percentage",
                   "interactive_practice": [f], "assessment": [a]}
-        r = build_allocation({"banks": []}, [("source.json", 0, lesson)])
+        reserved = raw("reserved", assessment_only=True, skill_id="aptitude.successive_percentage")
+        r = build_allocation({"banks": [scan_bank("reserved", [reserved])]}, [("source.json", 0, lesson)])
         self.assertEqual(r["summary"]["lesson_source_ids"], 1)
-        self.assertEqual(r["summary"]["question_source_ids"], 2)
+        self.assertEqual(r["summary"]["question_source_ids"], 3)
         self.assertEqual(r["summary"]["approved_by_this_report"], 0)
         for q in r["jagadeesh_question_review_queue"]:
             self.assertIn("formative_independent_family_collision", q["flags"])
-            self.assertEqual(q["occurrences"][0]["lesson_id"], "l")
+            if q["question_id"] != "reserved":
+                self.assertEqual(q["occurrences"][0]["lesson_id"], "l")
+            self.assertEqual(q["purpose_plan"], "hold_conflict_review")
             self.assertNotIn("correct_index", q["occurrences"][0])
 
     def test_coding_without_explicit_skill_is_not_assigned_dsa(self):

@@ -95,6 +95,76 @@ def embedded_choice_evidence(lesson_rows):
     }
 
 
+def inspect_journey_projection(raw, public):
+    """Inspect real adapted learner content, not human review or browser evidence.
+
+    The current player renders embedded checks as formative; independent
+    eligibility, repair, retest, retrieval and persisted progress require the
+    authenticated server path. A source field cannot certify those stages.
+    """
+    steps = public.get("steps", []) if isinstance(public, dict) else []
+    steps = [step for step in steps if isinstance(step, dict)] if isinstance(steps, list) else []
+    def kind(step):
+        return step.get("step_type") or step.get("type")
+    step_ids = [step.get("step_id") or step.get("id") for step in steps]
+    assessment = public.get("assessment") if isinstance(public, dict) else None
+    checks = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
+    checks = checks if isinstance(checks, list) else []
+    replay = any(isinstance(step.get("example_visual"), dict) and
+                 len(step["example_visual"].get("frames", [])) >= 2 for step in steps)
+    comparisons = any(isinstance(step.get("teaching_cases"), list) and
+                      len(step["teaching_cases"]) >= 2 for step in steps)
+    explicit_prediction = any(kind(step) in {"predict", "predict_output"} for step in steps)
+    practice = [step for step in steps if kind(step) == "practice" and step.get("options")]
+    return {
+        "public_steps": len(steps),
+        "stable_unique_step_ids": bool(steps) and all(isinstance(i, str) and i for i in step_ids)
+                                 and len(set(step_ids)) == len(step_ids),
+        "structured_private_fields_absent": isinstance(public, dict) and not bool(list(private_paths(public))),
+        "concept_step_present": any(kind(step) in {"explain", "discover"} and step.get("content") for step in steps),
+        "worked_example_replay_present": replay,
+        "multiple_teaching_cases_present": comparisons,
+        "language_comparison_present": any(isinstance(step.get("language_lenses"), dict) and
+                                           len(step["language_lenses"]) >= 2 for step in steps),
+        "explicit_prediction_step_present": explicit_prediction,
+        "prediction_replay_or_cases_present": replay or comparisons or explicit_prediction,
+        "interactive_step_present": any(kind(step) in {"interactive", "ct_interactive", "manipulate",
+                                         "code_lab", "sql_lab", "debug_choice", "order_steps"} for step in steps),
+        "formative_quiz_steps": len(practice),
+        "formative_quiz_hints_present": bool(practice) and all(bool(step.get("hints")) for step in practice),
+        "embedded_check_questions": len(checks),
+        "embedded_check_role": "FORMATIVE_ONLY" if checks else "ABSENT",
+        "transfer_step_present": any(kind(step) == "transfer" or
+                                     str(step.get("step_id", "")).endswith(":transfer") for step in steps),
+        "source_srs_cards_present": bool(public.get("srs_cards")) if isinstance(public, dict) else False,
+        "runtime_evidence": {
+            "browser_interaction_and_compare": "NOT_EXECUTED_BY_SOURCE_AUDIT",
+            "independent_assessment": "REQUIRES_AUTHENTICATED_ELIGIBLE_ENCOUNTER",
+            "diagnostic_probe_repair_fresh_retest": "REQUIRES_AUTHENTICATED_EVIDENCE",
+            "retrieval_revision": "REQUIRES_DURABLE_RETRIEVAL_EVIDENCE",
+            "progress_overview_today_weekly_oa": "REQUIRES_DURABLE_LEARNER_JOURNEY",
+            "release": "NOT_CERTIFIED",
+        }
+    }
+
+
+def summarize_journey(entries):
+    projections = [row["journey_projection"] for row in entries if row.get("journey_projection")]
+    booleans = ("stable_unique_step_ids", "structured_private_fields_absent", "concept_step_present",
+                "worked_example_replay_present", "multiple_teaching_cases_present", "language_comparison_present",
+                "explicit_prediction_step_present", "prediction_replay_or_cases_present", "interactive_step_present",
+                "formative_quiz_hints_present", "transfer_step_present", "source_srs_cards_present")
+    return {
+        "projected_lesson_rows": len(projections),
+        "projection_rejected_or_missing": len(entries) - len(projections),
+        **{key: sum(bool(row[key]) for row in projections) for key in booleans},
+        "lessons_with_formative_quiz_steps": sum(row["formative_quiz_steps"] > 0 for row in projections),
+        "lessons_with_embedded_formative_check": sum(row["embedded_check_questions"] > 0 for row in projections),
+        "independent_assessment_certified_by_source_audit": 0,
+        "end_to_end_journeys_certified_by_source_audit": 0,
+    }
+
+
 def inspect_lesson(slug, row, *, registered, source):
     blockers = []
     findings = []
@@ -111,8 +181,10 @@ def inspect_lesson(slug, row, *, registered, source):
         blockers.append("production_gate_closed")
     if row.get("review_state") == "unverified" or row.get("trust_status") == "UNVERIFIED":
         blockers.append("independent_review_not_recorded")
+    journey = None
     try:
         public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        journey = inspect_journey_projection(row, public)
         if list(private_paths(public)):
             blockers.append("structured_private_data_in_public_projection")
     except (ValueError, TypeError, KeyError, AttributeError, IndexError):
@@ -162,7 +234,7 @@ def inspect_lesson(slug, row, *, registered, source):
         "lesson_id": slug, "source": source, "registered": registered,
         "domain": row.get("domain"), "skill_id": skill, "sha256": digest(row),
         "trust_status": row.get("trust_status"), "publication_status": row.get("publication_status"),
-        "production_gate_open": serving, "blockers": sorted(set(blockers)),
+        "production_gate_open": serving, "journey_projection": journey, "blockers": sorted(set(blockers)),
         "findings": sorted(set(findings)),
         "automated_checks_clear": not blockers,
         "release_candidate": False,  # Cannot establish human review, CI, deployment or semantic accuracy here.
@@ -226,6 +298,7 @@ def build_report():
         "missing_intake_files": sorted(p.name for p in DRAFT_FILES if not p.is_file()),
         "total_audited": len(entries),
         "embedded_choice_evidence": choice_evidence,
+        "connected_journey_projection": summarize_journey(entries),
         "production_gate_open": sum(bool(x.get("production_gate_open")) for x in entries),
         "automated_checks_clear": sum(bool(x.get("automated_checks_clear")) for x in entries),
         "release_candidates_certified": 0,

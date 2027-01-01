@@ -1,7 +1,9 @@
-"""Lesson source audit must reject repeated independent identity/family."""
+"""Lesson source audit distinguishes exposed practice/checks from independent evidence."""
 from unittest import TestCase
 
-from app.scripts.audit_learning_release import embedded_choice_evidence
+from app.scripts.audit_learning_release import embedded_choice_evidence, inspect_journey_projection, summarize_journey
+from app.content.lesson_player_adapter import adapt_for_lesson_player
+from app.content.lesson_public import public_lesson_content
 
 
 class EmbeddedChoiceEvidenceTests(TestCase):
@@ -28,3 +30,39 @@ class EmbeddedChoiceEvidenceTests(TestCase):
         self.assertEqual(evidence["missing_question_ids"], 1)
         self.assertEqual(len(evidence["repeated_question_ids"]["same"]), 2)
         self.assertEqual(evidence["cross_role_exact_choice_families"], {})
+
+    def test_actual_lesson_adapter_exposes_check_as_formative_only(self):
+        lesson = {"lesson_id": "kinetic.test", "skill_id": "coding.variables",
+                  "concept_explanation": {"text": "A variable holds state."},
+                  "interactive_practice": [{"id": "practice", "question": "Choose a variable",
+                    "options": ["x", "5"], "correct_index": 0, "hints": ["Look for a name."]}],
+                  "assessment": [{"id": "check", "question": "Choose a name",
+                    "options": ["sum", "3"], "correct_index": 0, "explanation": "Private feedback",
+                    "hints": ["Private hint"]}]}
+        adapted = adapt_for_lesson_player(lesson, "kinetic.test")
+        self.assertEqual(adapted["mode"], "formative")
+        public = public_lesson_content(adapted)
+        self.assertNotIn("correct_index", public["assessment"]["questions"][0])
+        self.assertNotIn("hints", public["assessment"]["questions"][0])
+        self.assertNotIn("Private feedback", str(public))
+        journey = inspect_journey_projection(lesson, public)
+        self.assertEqual(journey["embedded_check_role"], "FORMATIVE_ONLY")
+        self.assertEqual(journey["formative_quiz_steps"], 1)
+        self.assertTrue(journey["formative_quiz_hints_present"])
+        self.assertEqual(journey["runtime_evidence"]["release"], "NOT_CERTIFIED")
+        result = summarize_journey([{"journey_projection": journey}, {"journey_projection": None}])
+        self.assertEqual(result["projected_lesson_rows"], 1)
+        self.assertEqual(result["projection_rejected_or_missing"], 1)
+        self.assertEqual(result["independent_assessment_certified_by_source_audit"], 0)
+
+    def test_comparison_contract_and_prediction_are_structural_not_browser_certification(self):
+        public = {"steps": [{"step_id": "example", "step_type": "explain", "content": "Example",
+                            "teaching_cases": [{"label": "A"}, {"label": "B"}]},
+                           {"step_id": "prediction", "step_type": "predict_output"}]}
+        result = inspect_journey_projection({}, public)
+        self.assertTrue(result["multiple_teaching_cases_present"])
+        self.assertTrue(result["explicit_prediction_step_present"])
+        self.assertEqual(result["runtime_evidence"]["browser_interaction_and_compare"],
+                         "NOT_EXECUTED_BY_SOURCE_AUDIT")
+        self.assertFalse(result["source_srs_cards_present"])
+        self.assertEqual(result["embedded_check_role"], "ABSENT")

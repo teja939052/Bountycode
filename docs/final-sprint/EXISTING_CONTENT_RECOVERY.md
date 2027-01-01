@@ -6,7 +6,7 @@ This is a source recovery and operator review handoff, not a second curriculum, 
 
 - 2,394 distinct draft lessons across 84 registered lesson-bearing files. All explicit skill IDs passed taxonomy validation; every planning identity is unique. The older Kinetic plan has 2,050 exact source matches (not the newer 2,200-slot contract).
 - All 15 readable declared standalone banks are now reconstructed and verified against their original Git blob SHA, including the 31 MB main bank: 17,424 records / 13,060 distinct IDs. One declared path is missing (`tranche_promoted.json`).
-- 4,788 distinct embedded lesson choice IDs (2,394 formative and 2,394 assessment), none overlapping the standalone IDs. Combined raw IDs: **17,848**. This is not proof of unique educational items, independent question allocation or release.
+- 4,788 distinct embedded lesson choice IDs (2,394 practice and 2,394 end-of-lesson checks; both formative when served by the existing lesson player), none overlapping the standalone IDs. Combined raw IDs: **17,848**. This is not proof of unique educational items, independent question allocation or release.
 - The existing visual manifest lists 10,000 bindings. The eight compressed source packets remain in Git; their packet bytes were not independently validated during this run.
 
 ## Concrete repair batch
@@ -64,13 +64,13 @@ Locked Final PRD target: **2,200 teaching slots; 7,950 formative and 7,550 indep
 | cs career | 1100 / 1100 | 1100 / 1100 |
 | **Total** | **7,950 / 7,950** | **7,550 / 7,550** |
 
-30,324 distinct review IDs: 17,848 primary, 12,476 historical-only. All 15,500 review shortlist slots filled from original existing sources. Recovered five 300-question programming intake packs and two static reasoning banks, with all seven exact Git blob hashes verified. 757 exact-family aliases remain in reserve and 594 conflicting identities are held (including additional skill conflicts). No near-duplicate, canonical skill, compiler, or human review gate is waived.
+30,324 distinct review IDs: 17,848 primary, 12,476 historical-only. All 15,500 review shortlist slots filled from original existing sources. Recovered five 300-question programming intake packs and two static reasoning banks, with all seven exact Git blob hashes verified. 902 exact-family aliases remain in reserve and 304 conflicting identities are held. No near-duplicate, canonical skill, compiler, or human review gate is waived.
 
 **Teja — codex/final-teja:** 2,394 exact lesson source tasks; 189 missing canonical skill review tasks; 326 unmatched historical fragment tasks. Of 334 historical fragments, 8 link to one missing skill review candidate. The current cohort still has 171 raw slot shortages: quantitative 158, reasoning 6, verbal 4, OOP 1, interview 2. Reconcile against the existing current outcome contract and Java notebook quality bar, then verify shared visual trace, prediction, diagnosis, repair, independent retest, mindmap/retrieval and persistence. Fragments and duplicate drafts are not completed modules.
 
-**Jagadeesh — codex/final-jagadeesh:** 30,324 unique source-review tasks. Prioritize the 15,500 shortlist, 162 skill gap tasks, 853 source-bound exact-oracle proposed content repairs, 108 schema proposals and 145 embedded assessment families requiring a fresh retest. Review actual answers, hidden cases, canonical skills, purpose, cross-role near-duplicate leakage, company provenance, and privacy. Use existing grade/XP/Today/weekly/OA contracts; never expose grading keys or award mastery from a draft.
+**Jagadeesh — codex/final-jagadeesh:** 30,324 unique source-review tasks. Prioritize the 15,500 shortlist, 340 skill gap tasks, 853 source-bound exact-oracle proposed content repairs, 108 schema proposals and 145 embedded assessment families requiring a fresh retest. Review actual answers, hidden cases, canonical skills, purpose, cross-role near-duplicate leakage, company provenance, and privacy. Use existing grade/XP/Today/weekly/OA contracts; never expose grading keys or award mastery from a draft.
 
-### Generate the 140 owner packets
+### Generate the 141 owner packets
 
 From the repository backend directory, with fresh operator-only output paths outside the checkout:
 
@@ -81,35 +81,59 @@ python -m unittest discover -s tests -p test_content_allocation.py
 python -m unittest discover -s tests -p test_release_preflight_repairs.py
 ```
 
-42 focused tests passed. The latest full real-source scan produced and verified 140 packet hashes (2,909 Teja tasks, 30,324 Jagadeesh question tasks plus 162 skill gap tasks), maximum 500 tasks per packet. The preceding repair scan verified 961 private repair patches with matching source and proposed hashes. Do not commit or publish the private output. Missing tranche causes the expected nonzero preflight exit. The full application, server compiler, database, and release gates were not run. Source records were not modified. No release authority is asserted.
+46 focused tests passed. The latest full real-source scan produced and verified 141 packet hashes (2,909 Teja tasks, 30,324 Jagadeesh question tasks plus 340 skill gap tasks), maximum 500 tasks per packet. The preceding repair scan verified 961 private repair patches with matching source and proposed hashes. Do not commit or publish the private output. Missing tranche causes the expected nonzero preflight exit. The full application, server compiler, database, and release gates were not run. Source records were not modified. No release authority is asserted.
 
 ### Safe cleanup
 
 Removed only `questions_bank_pre_unification_backup.json` (12,285,697-byte worktree alias), which is byte-identical to the retained `questions_bank_backup.json` (Git blob `438d75a4845ea77bb1f5ad9652290656c5787f20`). Scoped review of 233 scripts, services, docs and workflows found no direct reference to the removed path; default-branch code search also found none. The retained copy is explicitly referenced by the recovery script. The identical blob is preserved in Git, so Git object storage is not reduced. Other distinct banks, module assets, visuals and BountyOps remain untouched until real source selection and dependencies are verified.
 
-## Module-to-question topic coverage — latest checkpoint
+## Connected learner journey — actual source and engine verification
 
-The existing allocation now builds a source-hash-bound review crosswalk: exact embedded parent reference → existing canonical skill → separate formative and independent candidate pools. It selects topic breadth before repeat volume and holds conflicting skill identities. Shared skills deliberately connect cross-entry lessons (such as coding OOP and placement OOP). No new bank, release resolver, public DTO or runtime was introduced.
+Pinned Teja `8088fac6f8d479303d3a06ae8bf8db12a037d8fb`, Jagadeesh `fa74af73c5f697b5d3ca02a3710c0eff2efbd528`, recovery `46dcee0302ed93edaafc45185ec2162fb546c6c8`. Verified the real lesson registry/adapter/public projection (108 exact Python source blobs reconstructed; Kinetic source files unchanged across recovery and Teja). The separate Teja Java fix is `54ef3e6a97311809efadbadfe829cf173afc3e14`. The current player calls the end-of-lesson assessment as a **formative check**; the read-only learning-context service exposes independent assessment availability only for a released lesson and an installed skill. The existing source pool report must not mislabel an exposed check as independent. This supersedes the earlier 2,394 dual-role coverage claim.
 
-| Actual source review metric | Count |
-| --- | ---: |
-| Existing lesson rows with both shared skill review pools | 2,394 / 2,394 |
-| Lesson rows with both original direct embedded questions shortlisted | 2,176 / 2,394 |
-| Direct embedded parent references retained | 4,788 |
-| Shortlisted questions with explicit source skill | 4,685 |
-| Shortlisted questions with unique source metadata suggestion | 4,850 |
-| Shortlisted questions with targeted source-hash-bound C gap suggestion | 5 |
-| Shortlisted questions needing unresolved skill review | 5,960 |
-| Canonical skills with both review roles | 342 / 504 |
-| Canonical skills with both explicit source roles | 319 / 504 |
-| Skills missing one or both role pools | 162 |
+| Actual full-registry source projection | Count |
+|---|---:|
+| Registered lesson slugs audited | 2,567 |
+| Real public lesson projection succeeded | 2,517 |
+| Legacy world lessons rejected by adapter | 50 |
+| Valid unique public step IDs and no structured private grading fields | 2,517 |
+| Source worked example replay | 1,441 |
+| Two or more authored teaching case variants | 831 |
+| Multilanguage comparison material | 475 |
+| Prediction step, replay or case input contract (union) | 2,326 |
+| Explicit interactive-step structure | 92 |
+| Formative quiz steps present | 2,461 |
+| Formative quiz steps with hints | 2,426 |
+| Embedded formative check present | 2,517 |
+| Transfer step present | 2,414 |
+| Inline SRS cards present | 0 |
+| Production gate open / fully verified journey | 0 / 0 |
 
-The five C suggestions refer to exact original item/hash combinations; they close memory-address and file-I/O pool gaps in three registered lesson rows. They are proposals only. A shared skill match is not an exact outcome alignment, reviewed misconception probe, independent retest, or release approval. 218 rows do not have both original direct embedded items shortlisted; use their shared pools for actual per-outcome review, not as automatic replacements. No current lesson row lacks either shared review pool; the 162 role-gap skill IDs are outside this registered lesson set.
+No automatic mastery or release credit follows from source projection. The source audit now writes per-lesson `journey_projection` fields and explicit NOT_EXECUTED / REQUIRES_AUTHENTICATED_EVIDENCE statuses. The 50 legacy world lessons lack compatible teaching content; 131 invalid/missing skill IDs, 150 spec-only activities, 146 assessment/practice family reuse rows, 795 cross-lesson prompt reuse findings and other existing gates remain. SRS uses backend state; zero inline cards does not prove no SRS implementation.
 
-Recovered 32 exact Git source files for 604 existing public/private check pairs. 413 match a single planning ID in the current intake but lack a verified source skill, and 191 do not match current planning IDs. Export only IDs, source paths/indexes and hashes, never answers or check prompts. These are separate review references, not additional counted questions.
+### Corrected role allocation
 
-The report includes `skill_question_review_pools`, lesson-level `question_links`, historical paired check references, and `jagadeesh_skill_gap_review_queue` (packet group prefix `gap_`). The original planning and source labels are unchanged. This is a regenerable operator artifact, not a new runtime registry. Teja uses the source/skill/parent references to integrate the actual notebook/visual/repair journey; Jagadeesh validates source and objective mappings and gates server-owned sessions, hints, grading, fresh independent families, weekly/OA/Today/revision/mastery.
+The 4,788 embedded questions are formative-exposed. They cannot be selected for independent review, even when authored as `assessment`. Exact family collision guards continue to protect external reserved candidates. A fresh full allocation still fills the 7,950 / 7,550 review budgets from existing sources, with zero embedded identities in the independent shortlist.
 
-Feature audit on 15,500 selected IDs records source field presence only: hints 10,321; explanation 12,808; misconception material 2,108; provenance 8,926; visible cases 4,542; hidden cases 2,605 (cases are applicable to coding/SQL, not every MCQ). No recognized inline repair or visual-reference field was found in the selected source records. The existing separate visual manifest and repair engine have not been cross-verified in this scan; zero inline fields is not proof those engines/assets are missing. Source presence does not certify correctness or student eligibility.
+| Actual corrected review metric | Count |
+|---|---:|
+| Existing lessons with formative pool | 2,394 |
+| Existing lessons with both separate pools | 1,226 |
+| Existing lessons missing distinct independent pool | 1,168 |
+| Existing lessons with practice and formative check shortlisted | 2,227 |
+| Selected source-backed skill links or suggestions | 9,631 |
+| Selected unresolved skills | 5,869 |
+| Canonical skills with both roles | 164 / 504 |
+| Canonical skills with both explicit-source roles | 83 / 504 |
+| Canonical skill role-gap tasks | 340 |
 
-Real-data checks confirmed 9,540 unique selected skill links, 4,788 direct parent/hash references, all 2,394 source module role pools and all 140 packet hashes. Focused tests: 24 allocation, 10 independent verifier, 8 schema repair. The missing tranche remains an expected incomplete gate. No release, compiler, database, runtime or production change.
+604 historical public/private check pairs remain separate review references (413 planning match without confirmed skill, 191 unmatched). No private values in packets. Exact objective, independent grade/eligibility and human review still required. Existing visual/repair bindings are not certified merely by a source field. Source feature presence among selected 15,500: hints 10,371; explanations 12,845; misconception material 2,087; provenance 8,806; visible case material 4,462; hidden case material 2,522. Inline repair and visual references recognized by scanner: 0; separate assets/engines remain outside this scan.
+
+### Teja and Jagadeesh runtime verification
+
+- Teja 100-row cohort: exact source hashes and public projections verified 100/100. 33 exact interactive-model ledger bindings, 67 unbound. Every one of the 100 still has all six scene/formative/independent/diagnosis-repair-retest/retrieval/release cells UNVERIFIED.
+- Shared-model test suite: reproduced native Java OOP source-file launch failure, repaired Main-first source order on Teja's branch, retained separate top-level Account and private-access compile rejection, and ran **207/207** Node tests (native Java and SQLite included). No browser test or full build in this source-only environment.
+- Jagadeesh's current actual server-owned assessment/reservation, family-bound cognitive repair protocol, Today/study horizon, and read-only lesson context routes exist. Teja's dedicated assessment and repair routes use those contracts; the generic StudentExperience adapter still marks unsupported adaptive interview, general submission and coaching unavailable. Source inspection is not authenticated API/DB verification. No live data or production change.
+- 46 focused backend unittest checks (24 allocation, 10 verifier, 8 schema repair, 4 lesson projection/family). Full 2,567-row actual source audit ran with 0 release candidates. 141 packet hashes verified. No full end-to-end learner journey certified, and no new approval, runtime registry, or bank.
+
+Generate the updated per-lesson audit with `python -m app.scripts.audit_learning_release --output /tmp/bountycode-journey-review.json` from backend. Review the generated operator files in the established owner lanes. The next release work is distinct independent supply for the 1,168 lesson rows, the actual objective-level compare/prediction/probe/repair/fresh retest/retrieval journey, and real authenticated persistence/browser tests. Do not promote source draft coverage or former embedded-check counts into independent evidence.

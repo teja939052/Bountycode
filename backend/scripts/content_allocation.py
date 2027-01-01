@@ -622,6 +622,7 @@ def _link_lesson_question_coverage(lessons, questions):
             if occ["kind"] == "embedded":
                 by_lesson[occ["lesson_id"]].append({
                     "question_id": task["question_id"], "role": occ["role"],
+                    "source_use": occ.get("source_use"),
                     "source_hash": occ["source_hash"], "purpose_plan": plan,
                     "family_status": task.get("family_review_status", "unique_or_unchecked"),
                     "conflict_hold": plan == "hold_conflict_review",
@@ -633,22 +634,23 @@ def _link_lesson_question_coverage(lessons, questions):
         if pool is not None:
             pool["lesson_ids"].append(lesson["lesson_id"])
         direct = sorted(by_lesson[lesson["lesson_id"]], key=lambda x: (x["role"], x["question_id"]))
-        direct_roles = {x["role"] for x in direct if not x["conflict_hold"]
-                        and x["purpose_plan"] == x["role"] + "_review"}
+        direct_uses = {x["source_use"] for x in direct if not x["conflict_hold"]
+                       and x["purpose_plan"] == "formative_candidate_review"}
         formative = len(pool["formative_review_ids"]) if pool else 0
         independent = len(pool["independent_review_ids"]) if pool else 0
         lesson["question_links"] = {
             "status": "source_link_review_only", "direct_embedded": direct,
             "shared_skill_pool": skill, "formative_review_count": formative,
             "independent_review_count": independent,
-            "direct_formative_shortlisted": "formative_candidate" in direct_roles,
-            "direct_independent_shortlisted": "independent_candidate" in direct_roles,
+            "direct_formative_shortlisted": "lesson_practice" in direct_uses,
+            "direct_lesson_check_shortlisted": "lesson_formative_check" in direct_uses,
+            "direct_independent_shortlisted": False,
             "objective_alignment_verified": False, "publication_authorized": False,
         }
         module_counts["lesson_rows"] += 1
         module_counts["lesson_rows_with_both_skill_pools"] += bool(formative and independent)
-        module_counts["lesson_rows_with_both_direct_shortlisted"] += (
-            {"formative_candidate", "independent_candidate"} <= direct_roles)
+        module_counts["lesson_rows_with_practice_and_formative_check_shortlisted"] += (
+            {"lesson_practice", "lesson_formative_check"} <= direct_uses)
         module_counts["lesson_rows_missing_formative_pool"] += not formative
         module_counts["lesson_rows_missing_independent_pool"] += not independent
     counts = Counter(task["skill_link"]["status"] for task in questions)
@@ -837,7 +839,12 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
             "canonical_skill": skill, "source": source, "source_index": index,
             "source_hash": src_hash, "status": "source_draft_review",
         })
-        for field, role in (("interactive_practice", "formative_candidate"), ("assessment", "independent_candidate")):
+        # The actual Kinetic lesson adapter exposes BOTH interactive practice
+        # and its end-of-lesson check through mode="formative". Neither can
+        # supply an unseen independent encounter, even if the source calls
+        # the second field "assessment".
+        for field in ("interactive_practice", "assessment"):
+            role = "formative_candidate"
             items = row.get(field, [])
             items = items.get("questions", []) if isinstance(items, dict) else items
             if not isinstance(items, list):
@@ -849,6 +856,7 @@ def build_allocation(report, lesson_sources, historical_sources=(), historical_l
                 qid = q["id"]
                 questions[qid].append({
                     "kind": "embedded", "lesson_id": slug, "lesson_source_hash": src_hash,
+                    "source_use": "lesson_practice" if field == "interactive_practice" else "lesson_formative_check",
                     "source": source, "source_index": index, "question_index": question_index,
                     "source_hash": digest(q), "group": group, "role": role,
                     "canonical_skill": skill, "structural_status": "embedded_source_review",
