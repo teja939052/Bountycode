@@ -23,6 +23,7 @@ from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.lesson_release import lesson_digest, load_approvals
 from app.tools.validate_curriculum_semantic import validate_semantic
 from app.scripts.audit_learning_release import build_report as lesson_audit
+from app.scripts.sprint_validation_cache import MechanicalValidationCache, validation_context
 from app.services.company_lens import directory
 from app.services.learning_studio import engine
 from app.services.prerequisite_graph import SKILL_PREREQUISITES, validate_prerequisite_graph
@@ -280,34 +281,45 @@ def capability_inventory(families: dict, renderer: dict) -> dict:
             "behavior_or_review_coverage_certified": False, "families": rows}
 
 
-def package_inventory(directory: Path, skill_ids: set[str]) -> dict:
+def package_inventory(directory: Path, skill_ids: set[str],
+                      cache: MechanicalValidationCache | None = None) -> dict:
     """Reuse actual structural and capability validators; do not certify content."""
     if not skill_ids:
         raise ValueError("canonical skill set unavailable")
     rows = []
     for path in sorted(directory.glob("*.json")):
-        row = {"file": path.name, "sha256": sha256_file(path), "structural_errors": [],
+        raw = path.read_bytes()
+        content_hash = sha256_bytes(raw)
+        if cache is not None:
+            cached = cache.get(path.name, content_hash)
+            if cached is not None:
+                rows.append(cached)
+                continue
+        row = {"file": path.name, "sha256": content_hash, "structural_errors": [],
                "semantic_error_count": 0, "semantic_warning_count": 0}
         try:
-            package = LessonPackage.model_validate_json(path.read_bytes())
-        except (OSError, ValidationError, ValueError):
+            package = LessonPackage.model_validate_json(raw)
+        except (ValidationError, ValueError):
             row["structural_errors"] = ["schema_rejected"]
-            rows.append(row)
-            continue
-        row["lesson_id"] = package.lesson_id
-        if path.stem != package.lesson_id:
-            row["structural_errors"].append("filename_identity_conflict")
-        row["structural_errors"].extend(sorted({e.category for e in validate_lesson_package(
-            package, skill_ids=skill_ids, prerequisite_skills=skill_ids)}))
-        try:
-            semantic = validate_semantic(package)
-            row["semantic_error_count"] = sum(e.severity == "error" for e in semantic)
-            row["semantic_warning_count"] = sum(e.severity == "warning" for e in semantic)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError, ArithmeticError):
-            row["structural_errors"].append("semantic_validator_rejected")
+        else:
+            row["lesson_id"] = package.lesson_id
+            if path.stem != package.lesson_id:
+                row["structural_errors"].append("filename_identity_conflict")
+            row["structural_errors"].extend(sorted({e.category for e in validate_lesson_package(
+                package, skill_ids=skill_ids, prerequisite_skills=skill_ids)}))
+            try:
+                semantic = validate_semantic(package)
+                row["semantic_error_count"] = sum(e.severity == "error" for e in semantic)
+                row["semantic_warning_count"] = sum(e.severity == "warning" for e in semantic)
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError, ArithmeticError):
+                row["structural_errors"].append("semantic_validator_rejected")
+        # Exceptions from the semantic validator require real re-execution.
+        if cache is not None and "semantic_validator_rejected" not in row["structural_errors"]:
+            cache.put(path.name, content_hash, row)
         rows.append(row)
     ids = Counter(r["lesson_id"] for r in rows if "lesson_id" in r)
     duplicates = sorted(k for k, n in ids.items() if n > 1)
+    # Always recompute collection-level identity, even for cache hits.
     for row in rows:
         if row.get("lesson_id") in duplicates:
             row["structural_errors"].append("duplicate_package_identity")
@@ -320,7 +332,6 @@ def package_inventory(directory: Path, skill_ids: set[str]) -> dict:
             "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
             "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
             "reviewed_or_released_certified": False, "packages": rows}
-
 
 def question_inventory(report: dict) -> dict:
     rows = [r for bank in report["banks"] for r in bank["items"]]
@@ -336,35 +347,42 @@ def question_inventory(report: dict) -> dict:
             "independent_family_eligibility_count": None}
 
 
-# Explicit version inputs for the report, not yet a complete cache dependency
-# closure for composition or approval. Hash contents, not mtimes or labels.
+# Explicit version inputs for the inventory and conservative offline mechanical
+# cache. This is NOT a complete closure for composition, approval or grading.
 DEPENDENCIES = {
     "design": [PRD, f"{LEDGER_DIR}/*.tsv", BINDING_CANDIDATES, "docs/prd/*.md"],
     "graph_and_lesson": ["backend/app/content/**/*.py", "backend/app/content/**/*.json",
                         "backend/app/services/skill_taxonomy.py", "backend/app/services/prerequisite_graph.py",
-                        "backend/app/data/releases/*.json"],
+                        "backend/app/data/releases/*.json", "backend/app/data/intake/experience_v1/**/*.json",
+                        "backend/app/__init__.py", "backend/app/services/__init__.py"],
     "behavior_and_renderer": ["backend/app/services/learning_studio/*.py", "backend/app/services/learning_studio/*.json",
                              "frontend/src/components/learning/**/*.ts", "frontend/src/components/learning/**/*.tsx",
-                             "frontend/src/components/learning/**/*.js"],
+                             "frontend/src/components/learning/**/*.js", "frontend/src/components/learning/**/*.css",
+                             "frontend/src/services/lessonPackage.ts",
+                             "frontend/package*.json"],
     "browser_runtime": ["compiler-browser/package*.json", "compiler-browser/host/**/*.mjs",
                         "compiler-browser/host/**/*.js", "frontend/src/services/browserCompiler.ts",
-                        "frontend/src/services/compilerVisualization*.ts", "docs/bountyforge-integration-inventory.json"],
+                        "frontend/src/services/compilerVisualization*.ts", "docs/bountyforge-integration-inventory.json",
+                        "compiler-browser/java/*.mjs", "compiler-browser/java/*.ts"],
     "planner_and_persistence": ["backend/app/services/daily_planner.py", "backend/app/services/candidate_catalog.py",
                                 "backend/app/services/preparation_schedule.py", "backend/app/services/study_horizon.py",
                                 "backend/app/services/curriculum_sequence.py", "backend/app/services/mastery_engine.py",
                                 "backend/app/services/learning_continuity.py", "backend/app/services/cognitive*.py",
                                 "backend/app/services/postgres_learning.py", "backend/app/services/postgres_assessments.py",
-                                "backend/app/routes/study.py", "backend/app/repositories/learning.py"],
+                                "backend/app/routes/study.py", "backend/app/repositories/learning.py",
+                                "backend/app/models/*.py", "backend/alembic/versions/*.py",
+                                "backend/app/repositories/assessments.py"],
     "composer_and_validation": ["backend/app/tools/*lesson*.py", "backend/app/tools/validate_curriculum*.py",
                                "backend/app/scripts/audit_learning_release.py", "backend/app/scripts/audit_sprint_coverage.py",
-                               "backend/scripts/release_preflight.py"],
+                               "backend/scripts/release_preflight.py", "backend/app/scripts/sprint_validation_cache.py"],
     "judge_and_evidence": ["backend/app/services/*judge*.py", "backend/app/services/interview_evaluator.py",
                            "backend/app/services/interview_progression.py", "backend/app/services/sql_test_runner.py",
                            "backend/app/services/*compiler*.py", "backend/app/services/*evidence*.py",
                            "backend/app/services/*assessment*.py", "backend/app/services/question*.py",
                            "backend/app/services/code_executor.py", "backend/app/services/docker_sandbox.py",
                            "backend/app/services/java_ast/*.java", "backend/compiler-service/*.py",
-                           "backend/app/data/assessment_definitions.json", "backend/requirements.txt"],
+                           "backend/app/data/assessment_definitions.json", "backend/requirements.txt",
+                           "backend/app/services/behavioral_judge.py", "backend/Dockerfile.sandbox"],
 }
 
 
@@ -381,12 +399,104 @@ def dependency_inventory(root: Path, question_report: dict) -> dict:
                 unresolved.append(pattern)
             paths.update(matches)
         hashes = {p.relative_to(root).as_posix(): sha256_file(p) for p in sorted(paths)}
-        fingerprint = sha256_bytes(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode())
+        fingerprint = sha256_bytes(json.dumps({"files": hashes, "unresolved_patterns": sorted(unresolved)},
+                                             sort_keys=True, separators=(",", ":")).encode())
         result[name] = {"sha256": fingerprint, "files": hashes, "unresolved_patterns": sorted(unresolved)}
     return result
 
 
-def build_report(root: Path = ROOT) -> dict:
+# Explicit focused regression routes; paths are verified on each scan. These
+# are starting points, never a replacement for the full integrated gates.
+FOCUSED_TESTS = {
+    "design": ("test_sprint_coverage_audit.py", "test_sprint_validation_cache.py"),
+    "graph_and_lesson": ("test_prerequisite_graph.py", "test_lesson_package_contract.py",
+                         "test_lesson_access.py", "test_ambiguous_lesson_identity.py",
+                         "test_lesson_package_candidate_generation.py", "test_curriculum_tracker.py"),
+    "behavior_and_renderer": ("test_learning_studio.py", "test_lesson_package_contract.py"),
+    "browser_runtime": ("test_j02_compiler_result.py", "test_j02_docker_evidence.py",
+                         "test_compiler_service.py", "test_compiler_sandbox_environment.py"),
+    "planner_and_persistence": ("test_planner_missing_prerequisite_mapping.py", "test_planner_progression.py",
+                                "test_study_horizon_consistency.py", "test_postgres_learning.py",
+                                "test_independent_assessment_postgres.py", "test_foundation_planner_postgres.py"),
+    "composer_and_validation": ("test_sprint_coverage_audit.py", "test_sprint_validation_cache.py",
+                                "test_lesson_package_candidate_generation.py", "test_lesson_package_contract.py"),
+    "judge_and_evidence": ("test_released_assessment.py", "test_quiz_session_integrity.py",
+                           "test_question_release_contract.py", "test_j02_docker_evidence.py",
+                           "test_independent_assessment_postgres.py"),
+    "candidate_bank_sources": ("test_question_release_contract.py", "test_release_preflight.py",
+                               "test_released_practice.py"),
+}
+
+
+def dependency_changes(root: Path, current: dict, prior: dict | None) -> dict:
+    """Produce a bounded repo map and deterministic affected-component briefs.
+
+    Compare actual file hashes, not commit count or timestamps. Missing inputs,
+    missing tests, and new/unknown groups are explicitly surfaced. A previous
+    audit is advisory; this never attests that a regression or review passed.
+    """
+    baseline = prior if prior is not None else {}
+    groups = {}
+    selected = set()
+    missing_tests = set()
+    for group in sorted(current.keys() | baseline.keys()):
+        before = baseline.get(group, {})
+        after = current.get(group, {})
+        previous_files = before.get("files", {})
+        files = after.get("files", {})
+        changed = sorted(p for p in previous_files.keys() | files.keys()
+                         if previous_files.get(p) != files.get(p))
+        missing = after.get("unresolved_patterns", [])
+        status = "affected" if (prior is None or changed or group not in current or
+                                 group not in baseline or missing or
+                                 before.get("unresolved_patterns") != missing) else "unchanged"
+        test_names = FOCUSED_TESTS.get(group, ())
+        tests = [f"backend/tests/{name}" for name in test_names]
+        absent = [p for p in tests if not (root / p).is_file()]
+        if status == "affected":
+            selected.update(p for p in tests if p not in absent)
+            missing_tests.update(absent)
+        groups[group] = {"status": status, "owner": "joint" if group in
+                         {"behavior_and_renderer", "browser_runtime"} else
+                         ("Jagadeesh" if group in FOCUSED_TESTS else "unassigned"),
+                         "current_files": len(files), "changed_files": len(changed),
+                         "changed_path_sample": changed[:20], "missing_inputs": sorted(missing),
+                         "focused_tests": tests, "missing_tests": absent,
+                         "frontend_or_runtime_acceptance_required": group in
+                         {"behavior_and_renderer", "browser_runtime"}}
+    return {"baseline_provided": prior is not None, "groups": groups,
+            "affected_test_paths": sorted(selected), "missing_test_paths": sorted(missing_tests),
+            "unrouted_affected_groups": sorted(k for k, v in groups.items() if
+                    v["status"] == "affected" and k not in FOCUSED_TESTS),
+            "full_integrated_release_checks_required": True,
+            "tests_executed_by_plan": False, "review_credit": False}
+
+
+def focused_briefs(report: dict) -> list[dict]:
+    """Only actual blockers and existing owners. No inferred coverage unlocks."""
+    graph = report["graph"]
+    candidates = report["binding_candidates"]
+    briefs = [{"task": "P02.graph", "owner": "Jagadeesh",
+               "blocker_count": len(graph["skills_without_explicit_node"]),
+               "owner_paths": ["backend/app/services/prerequisite_graph.py",
+                               "backend/app/services/skill_taxonomy.py",
+                               "backend/app/content/skill_contract.json"],
+               "acceptance": "exact authored identities and prerequisites reviewed; no guessed roots"},
+              {"task": "P02.source_bindings", "owner": "Jagadeesh + Teja",
+               "blocker_count": sum(not r["verified_runtime_mapping"] for r in candidates["rows"]),
+               "owner_paths": [BINDING_CANDIDATES, REGISTRY,
+                               "backend/app/tools/generate_lesson_packages.py"],
+               "acceptance": "reviewed outcome, scene/semantic contract and private family eligibility"},
+              {"task": "P07.question_authority", "owner": "Jagadeesh",
+               "blocker_count": len(report["questions"]["bank_read_failures"]),
+               "owner_paths": ["backend/scripts/release_preflight.py"],
+               "acceptance": "resolve missing candidate sources via actual provenance; no bank authoring or promotion"}]
+    # Quantities are dependency observations, not predicted release unlocks.
+    return briefs
+
+
+def build_report(root: Path = ROOT, *, cache_dir: Path | None = None,
+                 previous_dependencies: dict | None = None) -> dict:
     design = scan_design_ledgers(root)
     candidates = scan_binding_candidates(root, design, json.loads((root / BINDING_CANDIDATES).read_text(encoding="utf-8")))
     lessons = lesson_audit()
@@ -394,7 +504,12 @@ def build_report(root: Path = ROOT) -> dict:
     graph = graph_inventory(all_canonical_ids(), SKILL_PREREQUISITES, validate_prerequisite_graph())
     capabilities = capability_inventory(engine.FAMILIES, read_renderer_registry(root / REGISTRY))
     slug_counts = Counter(LESSON_SLUGS)
-    return {"schema_version": 1, "mode": "read_only_sprint_inventory",
+    dependencies = dependency_inventory(root, questions)
+    skills = set(all_canonical_ids())
+    context, unresolved = validation_context(dependencies, skills)
+    cache = MechanicalValidationCache(cache_dir, root, context) if cache_dir is not None and context else None
+    packages = package_inventory(root / "backend/app/content/lesson_packages", skills, cache)
+    report = {"schema_version": 1, "mode": "read_only_sprint_inventory",
             "planning_targets": {"teaching_slots": 2200, "named_outcomes": 1359, "skills": 504,
                                  "domains": 27, "units": 36, "unique_questions": 15500,
                                  "formative_questions": 7950, "independent_questions": 7550, "company_lenses": 20},
@@ -405,18 +520,33 @@ def build_report(root: Path = ROOT) -> dict:
             "lessons": {**{k: v for k, v in lessons.items() if k != "lessons"},
                         "duplicate_registered_slugs": sorted(k for k, n in slug_counts.items() if n > 1),
                         "loaded_approval_manifest_entries": len(load_approvals())},
-            "lesson_packages": package_inventory(root / "backend/app/content/lesson_packages", set(all_canonical_ids())),
+            "lesson_packages": packages,
             "questions": question_inventory(questions),
             "company_lenses": dict(Counter(c["status"] for c in directory())),
-            "dependency_inventory": dependency_inventory(root, questions),
+            "dependency_inventory": dependencies,
+            "mechanical_validation_cache": {"enabled": cache is not None, "context_sha256": context,
+                   "unresolved_dependencies": unresolved, "hits": cache.hits if cache else 0,
+                   "misses": cache.misses if cache else 0, "write_errors": cache.write_errors if cache else 0,
+                   "scope": "offline_package_shape_and_semantics_only", "release_or_grade_cache": False},
             "cache_eligible": False, "release_authorized": False}
+    report["affected_components"] = dependency_changes(root, dependencies, previous_dependencies)
+    report["focused_task_briefs"] = focused_briefs(report)
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cache-dir", type=Path, help="Optional local mechanical validation cache; never approvals")
+    parser.add_argument("--previous-report", type=Path, help="Compare prior audit dependency fingerprints")
     args = parser.parse_args()
-    report = build_report()
+    prior = None
+    if args.previous_report is not None:
+        previous = json.loads(args.previous_report.read_text(encoding="utf-8"))
+        if previous.get("schema_version") != 1 or previous.get("mode") != "read_only_sprint_inventory":
+            parser.error("previous report must be a sprint inventory")
+        prior = previous["dependency_inventory"]
+    report = build_report(cache_dir=args.cache_dir, previous_dependencies=prior)
     # The full report contains only metadata/IDs/hashes, never answer keys or learner data.
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(report, output, ensure_ascii=False, indent=2, sort_keys=True)
@@ -427,6 +557,7 @@ def main() -> None:
                       "capabilities": {k: v for k, v in report["capabilities"].items() if k != "families"},
                       "legacy_graph_reconciliation": {k: v for k, v in report["legacy_graph_reconciliation"].items() if k != "rows"},
                       "lesson_packages": {k: v for k, v in report["lesson_packages"].items() if k != "packages"},
+                      "affected_components": {**report["affected_components"], "groups": {k: {**v, "changed_path_sample": []} for k, v in report["affected_components"]["groups"].items()}},
                       "dependency_inventory": {k: {"sha256": v["sha256"], "files": len(v["files"]),
                                                    "unresolved_patterns": v["unresolved_patterns"]}
                                                for k, v in report["dependency_inventory"].items()}}, indent=2))

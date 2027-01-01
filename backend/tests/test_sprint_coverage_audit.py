@@ -187,3 +187,24 @@ def test_candidate_crosswalk_does_not_accept_approval_labels_or_duplicate_bindin
     document["bindings"][0]["status"] = "APPROVED"
     with pytest.raises(ValueError, match="candidate-only"):
         audit.scan_binding_candidates(audit.ROOT, design, document)
+
+
+def test_affected_components_detect_add_delete_missing_and_route_only_existing_tests():
+    prior = {"design": {"files": {"a": "1", "b": "1"}, "unresolved_patterns": []},
+             "graph_and_lesson": {"files": {"graph": "1"}, "unresolved_patterns": []},
+             "browser_runtime": {"files": {"runtime": "1"}, "unresolved_patterns": []}}
+    current = {"design": {"files": {"a": "2", "c": "1"}, "unresolved_patterns": []},
+               "graph_and_lesson": prior["graph_and_lesson"],
+               "browser_runtime": {"files": {"runtime": "1"}, "unresolved_patterns": ["artifact"]},
+               "new_group": {"files": {"new": "1"}, "unresolved_patterns": []}}
+    result = audit.dependency_changes(audit.ROOT, current, prior)
+    assert result["groups"]["design"]["changed_path_sample"] == ["a", "b", "c"]
+    assert result["groups"]["graph_and_lesson"]["status"] == "unchanged"
+    assert result["groups"]["browser_runtime"]["missing_inputs"] == ["artifact"]
+    assert result["groups"]["browser_runtime"]["frontend_or_runtime_acceptance_required"]
+    assert result["unrouted_affected_groups"] == ["new_group"]
+    assert "backend/tests/test_sprint_coverage_audit.py" in result["affected_test_paths"]
+    assert "backend/tests/test_prerequisite_graph.py" not in result["affected_test_paths"]
+    assert not result["missing_test_paths"]
+    assert result["full_integrated_release_checks_required"]
+    assert not result["tests_executed_by_plan"] and not result["review_credit"]
