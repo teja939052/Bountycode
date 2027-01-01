@@ -65,6 +65,7 @@ jobs:
         env:
           BOUNTYFORGE_TEAVM_SDK_SHA256: ${{ inputs.sdk_sha256 }}
           BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB: '2048'
+          BOUNTYFORGE_TEAVM_JS_PROFILE: weak-reference-dependency
         run: |
           set -euo pipefail
           [[ "$BOUNTYFORGE_TEAVM_SDK_SHA256" =~ ^[0-9a-f]{64}$ ]]
