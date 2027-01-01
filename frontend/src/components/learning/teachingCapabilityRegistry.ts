@@ -13,6 +13,7 @@ import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
 import {cppRAIIExperiments} from "./cppRAIIExperiment";
 import {dnsSiblingExperiments} from "./dnsSiblingExperiments";
 import {kahnGraphExperiments} from "./kahnGraphExperiments";
+import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -28,7 +29,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
-  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -45,6 +46,7 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(cppRAIIExperiments).map(id=>[id,"cpp"])),
   ...Object.fromEntries(Object.keys(dnsSiblingExperiments).map(id=>[id,"cn"])),
   ...Object.fromEntries(Object.keys(kahnGraphExperiments).map(id=>[id,"dsa"])),
+  ...Object.fromEntries(Object.keys(sqlGroupCountExperiments).map(id=>[id,"sql"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

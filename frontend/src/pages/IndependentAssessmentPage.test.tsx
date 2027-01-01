@@ -24,3 +24,12 @@ it('returns to the plan when submitting a stale encounter conflicts',async()=>{
  expect(screen.getByRole('link',{name:'Refresh your plan'})).toHaveAttribute('href','/dashboard');
  expect(request).toHaveBeenCalledTimes(2);
 });
+
+it('moves keyboard focus to the server-recorded result after an assessment loads complete',async()=>{
+ request.mockResolvedValue({session_id:'reserved',completed:true,result:{status:'accepted',correct:true,feedback:'Recorded by the assessment service.',can_retry:false,mastery_level:'developing',attempt_id:'attempt-1'}});
+ render(<MemoryRouter initialEntries={['/prepare/assessment/java.loops?session=reserved']}><Routes><Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage/>}/></Routes></MemoryRouter>);
+ const result=await screen.findByRole('region',{name:'Correct'});
+ expect(result).toHaveFocus();
+ expect(result).toHaveAttribute('tabindex','-1');
+ expect(request).toHaveBeenCalledWith('/api/v1/questions/assessment/reserved',{cache:'no-store'});
+});
