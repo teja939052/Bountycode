@@ -1,10 +1,11 @@
 import GuideCreature from './GuideCreature';
 import {lazy,Suspense,useState} from 'react';
 const FixedWindowExperiment=lazy(()=>import('./FixedWindowExperiment'));
+const LeftJoinExperiment=lazy(()=>import('./LeftJoinExperiment'));
 import {RotateCcw} from 'lucide-react';
 import {motion,useReducedMotion} from 'framer-motion';
 const searchValues=[2,5,8,12,16,23,38,45];
-export const experimentSkills=['dsa.binary_search','dsa.prefix_sum','dsa.two_pointers','dsa.fixed_sliding_window','coding.variables','c.variables','python.variables','java.variables','cpp.variables'] as const;
+export const experimentSkills=['dsa.binary_search','dsa.prefix_sum','dsa.two_pointers','dsa.fixed_sliding_window','sql.left_join','coding.variables','c.variables','python.variables','java.variables','cpp.variables'] as const;
 export function searchDecision(values:number[],lo:number,hi:number,target:number){
  if(lo>hi)return null;
  const mid=Math.floor((lo+hi)/2);
@@ -49,5 +50,5 @@ function Feedback({text}:{text:string}){return text?<div role="status" className
 function Reset({onClick}:{onClick:()=>void}){return <button type="button" onClick={onClick} className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-emerald-900"><RotateCcw size={14}/> Start again</button>}
 export default function ConceptExperiment({skill}:{skill:string}){
  if(!experimentSkills.some(s=>s===skill))return null;
- return <section aria-label="Concept experiment" className="my-5 rounded-2xl border border-[#d7e5dc] bg-[#f4f8f4] p-4 sm:p-6"><div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-emerald-800"><span className="w-12 shrink-0"><GuideCreature state="thinking"/></span> KESTREL'S EXPERIMENT</div><h3 className="mb-2 text-xl font-semibold tracking-tight">{skill==='dsa.binary_search'?'Eliminate half':skill==='dsa.prefix_sum'?'Build a range sum':skill==='dsa.two_pointers'?'Move toward the target':skill==='dsa.fixed_sliding_window'?'Slide a fixed window':'Watch memory change'}</h3>{skill==='dsa.binary_search'?<BinarySearch/>:skill==='dsa.prefix_sum'?<PrefixSum/>:skill==='dsa.two_pointers'?<TwoPointers/>:skill==='dsa.fixed_sliding_window'?<Suspense fallback={<p role="status">Loading the window experiment.</p>}><FixedWindowExperiment/></Suspense>:<VariableLab/>}<p className="mt-4 text-xs text-slate-600">Exploration only. Your independent assessment is what records mastery.</p></section>
+ return <section aria-label="Concept experiment" className="my-5 rounded-2xl border border-[#d7e5dc] bg-[#f4f8f4] p-4 sm:p-6"><div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-emerald-800"><span className="w-12 shrink-0"><GuideCreature state="thinking"/></span> CRESNEL'S EXPERIMENT</div><h3 className="mb-2 text-xl font-semibold tracking-tight">{skill==='dsa.binary_search'?'Eliminate half':skill==='dsa.prefix_sum'?'Build a range sum':skill==='dsa.two_pointers'?'Move toward the target':skill==='dsa.fixed_sliding_window'?'Slide a fixed window':skill==='sql.left_join'?'Preserve unmatched rows':'Watch memory change'}</h3>{skill==='dsa.binary_search'?<BinarySearch/>:skill==='dsa.prefix_sum'?<PrefixSum/>:skill==='dsa.two_pointers'?<TwoPointers/>:skill==='dsa.fixed_sliding_window'?<Suspense fallback={<p role="status">Loading the window experiment.</p>}><FixedWindowExperiment/></Suspense>:skill==='sql.left_join'?<Suspense fallback={<p role="status">Loading the join experiment.</p>}><LeftJoinExperiment/></Suspense>:<VariableLab/>}<p className="mt-4 text-xs text-slate-600">Exploration only. Your independent assessment is what records mastery.</p></section>
 }

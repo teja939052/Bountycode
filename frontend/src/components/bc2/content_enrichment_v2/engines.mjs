@@ -74,7 +74,44 @@ loop(v){const start=num(v.start,-20,20),stop=num(v.stop,-20,40),step=num(v.step,
 aggregate(v){const a=csv(v.values),op=String(v.op),f=[];if(!['sum','product','count even','maximum'].includes(op))throw Error('Choose operation.');let total=op==='product'?1:op==='maximum'?-Infinity:0;for(let i=0;i<a.length;i++){const x=a[i];total=op==='product'?total*x:op==='maximum'?Math.max(total,x):op==='count even'?total+(x%2===0?1:0):total+x;if(!Number.isSafeInteger(total))throw Error('Use smaller numbers.');f.push(fr(`Process ${x}`,`Running ${op}: ${total}.`,a,[i],{headers:['Accumulator'],rows:[[total]]}))}return done(f,total)},
 sqlFilter(v){const a=pairs(v.rows,{min:-1000,max:100000}),threshold=num(v.threshold,-1000,100000),op=String(v.op);if(!['>','>=','='].includes(op))throw Error('Choose comparison.');const r=[],f=[];for(const [id,x] of a){const keep=op==='>'?x>threshold:op==='>='?x>=threshold:x===threshold;if(keep)r.push([id,x]);f.push(fr(`Row ${id}`,`${x} ${op} ${threshold}: ${keep?'TRUE; keep':'FALSE; discard'}.`,[],[],{headers:['ID','Value'],rows:r.map(x=>[...x])}))}return done(f,r)},
 sqlGroup(v){const a=pairs(v.rows,{min:-1000,max:100000}),m=new Map(),f=[],min=num(v.minCount,1,32);for(const [key,x] of a){const old=m.get(key)||[0,0];m.set(key,[old[0]+1,old[1]+x]);f.push(fr(`Group ${key}`,'Accumulate count and sum.',[],[],{headers:['Group','Count','Sum'],rows:[...m].map(([k,[n,s]])=>[k,n,s])}))}const r=[...m].filter(([,a])=>a[0]>=min).map(([k,[n,s]])=>[k,n,s]);f.push(fr('HAVING',`Keep groups with count at least ${min}.`,[],[],{headers:['Group','Count','Sum'],rows:r}));return done(f,r)},
-sqlJoin(v){const a=csv(v.left,{empty:true,limit:12}),b=csv(v.right,{empty:true,limit:12}),mode=String(v.mode);if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');const r=[],f=[],used=new Set();for(const x of a){let match=false;b.forEach((y,j)=>{if(mode==='CROSS'||x===y){r.push([x,y]);used.add(j);match=true}});if(!match&&['LEFT','FULL'].includes(mode))r.push([x,null]);f.push(fr(`Process left key ${x}`,match?'Emit matching row combinations.':'No right match.',[],[],{headers:['Left key','Right key'],rows:r.map(x=>[...x])}))}if(['RIGHT','FULL'].includes(mode))b.forEach((y,j)=>{if(!used.has(j))r.push([null,y])});f.push(fr('Join result',`${r.length} row(s).`,[],[],{headers:['Left key','Right key'],rows:r}));return done(f,r)},
+sqlJoin(v){
+ const left=csv(v.left,{empty:true,limit:12}),right=csv(v.right,{empty:true,limit:12}),mode=String(v.mode);
+ if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
+ const placement=v.filterPlacement;
+ if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
+ const minimum=placement===undefined?0:num(v.minimumRightKey,-10000,10000);
+ const frames=[],usedRight=new Set();
+ let joined=[];
+ const emit=(leftIndex,rightIndex)=>joined.push({
+  id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
+  values:[leftIndex===null?null:left[leftIndex],rightIndex===null?null:right[rightIndex]],
+ });
+ const frame=(title,detail,stage)=>fr(title,detail,[],[],{
+  headers:['Left key','Right key'],rows:joined.map(row=>row.values),rowIds:joined.map(row=>row.id),stage,
+ });
+ left.forEach((key,leftIndex)=>{
+  const start=joined.length;
+  right.forEach((rightKey,rightIndex)=>{
+   if((mode==='CROSS'||key===rightKey)&&(placement!=='ON'||rightKey>=minimum)){
+    emit(leftIndex,rightIndex);
+    usedRight.add(rightIndex);
+   }
+  });
+  const count=joined.length-start;
+  const preserved=count===0&&['LEFT','FULL'].includes(mode);
+  if(preserved)emit(leftIndex,null);
+  const detail=count>0?`Emit ${count} matching row(s).`:preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
+  frames.push(frame(`Process L${leftIndex+1} (key ${key})`,detail,'join'));
+ });
+ if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
+ if(placement==='WHERE'){
+  const before=joined.length;
+  joined=joined.filter(({values:[,rightKey]})=>rightKey!==null&&rightKey>=minimum);
+  frames.push(frame('Apply WHERE',`Remove ${before-joined.length} row(s). WHERE keeps only TRUE. Comparing NULL to ${minimum} yields UNKNOWN.`,'filter'));
+ }
+ frames.push(frame('Join result',`${joined.length} row(s).`,'result'));
+ return done(frames,joined.map(row=>row.values));
+},
 };
 E.bfs=v=>E.graphTraversal(v,false);E.dfs=v=>E.graphTraversal(v,true);E.lcs=v=>E.stringDP(v,false);E.edit=v=>E.stringDP(v,true);
 Object.assign(E,advanced);
