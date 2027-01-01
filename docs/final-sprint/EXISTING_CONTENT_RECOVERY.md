@@ -22,3 +22,7 @@ On Windows replace /tmp paths with a writable local operator-only path. These re
 For Teja: use exact source IDs to reuse the existing notebook registry, with compare/predict/repair animation, compiler trace and accessibility. For Jagadeesh: use the existing canonical question store, verified assessment/session contracts, diagnostic and retrieval evidence, and correct duplicate identities by provenance. Both consume the same source IDs and hashes; do not add a parallel bank. Continue in verified batches without changing production until evidence gates pass.
 
 See `EXISTING_CONTENT_RECOVERY.json` for per-file Git blob references and counts. Full app/DB tests were not executed in the connector-only environment. The question preflight was checked using real source modules in a temporary local Python checkout with direct assertions; pytest is unavailable here.
+
+## Preserve question visual assets and alternative banks
+
+The existing Cresnel v2 manifest lists five batches of 2,000 bindings (10,000 total: 4,844 v1 and 5,156 v2). The compressed packets remain in Git; the manifest is not proof that their contents were independently checked here. Run `python -m scripts.audit_visual_intake` against the actual checkout to verify packet/source hashes, identity, and visual shapes before integration. The JSON report also identifies alternative and backup bank blobs; do not count them as unique records or copy them into student-facing storage. Resolve them against the canonical bank using provenance and exact IDs first.
