@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from app.content.curriculum.kinetic_intake import INTAKE, DRAFT_FILES
-from app.content.curriculum.registry import LESSON_SLUGS, get_lesson_dict
+from app.content.curriculum.registry import AMBIGUOUS_LESSON_SLUGS, LESSON_SLUGS, get_lesson_dict
 from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
@@ -147,6 +147,9 @@ def build_report():
         row = get_lesson_dict(slug) if slug in registered else staged[slug]
         item = inspect_lesson(slug, row, registered=slug in registered,
                               source=sources.get(slug, "registry_or_world"))
+        if slug in AMBIGUOUS_LESSON_SLUGS:
+            item["blockers"] = ["ambiguous_registry_identity"]
+            item["production_gate_open"] = False
         entries.append(item)
         if isinstance(row, dict):
             for group in choice_groups(row).values():

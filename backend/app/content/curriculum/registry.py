@@ -140,13 +140,22 @@ for _draft_slug, _draft in load_kinetic_intake().items():
     LESSON_REGISTRY[_draft_slug] = _draft
 
 
-# Immutable authored registry index; preserves first-match semantics.
-# Availability/quarantine is still checked by callers on every read.
+# Immutable index of unambiguous legacy world identities. Never pick the first
+# of two distinct lessons sharing a slug: an attempt/checkpoint could then be
+# attributed to the wrong knowledge. Keep both source rows for review; do not
+# invent replacement IDs or mutate historical progress.
 _WORLD_LEVEL_INDEX = {}
+_ambiguous_slugs = set()
 for _world in WORLD_REGISTRY.values():
     for _town in _world.towns:
         for _level in _town.levels:
-            _WORLD_LEVEL_INDEX.setdefault(_level.id, _level)
+            if (_level.id in _WORLD_LEVEL_INDEX or _level.id in LESSON_REGISTRY
+                    or _level.id in _ambiguous_slugs):
+                _ambiguous_slugs.add(_level.id)
+                _WORLD_LEVEL_INDEX.pop(_level.id, None)
+            else:
+                _WORLD_LEVEL_INDEX[_level.id] = _level
+AMBIGUOUS_LESSON_SLUGS = frozenset(_ambiguous_slugs)
 
 def _world1_for_slug(slug: str) -> Optional[Dict[str, Any]]:
     level = _WORLD_LEVEL_INDEX.get(slug)
@@ -158,7 +167,9 @@ def _world2_for_slug(slug: str) -> Optional[Dict[str, Any]]:
 
 
 def get_lesson_dict(slug: str) -> Optional[Dict[str, Any]]:
-    """Return the lesson content dict for a slug, or None if unknown."""
+    """Return the lesson for a unique slug, or None if unknown/ambiguous."""
+    if slug in AMBIGUOUS_LESSON_SLUGS:
+        return None
     lesson = LESSON_REGISTRY.get(slug)
     if lesson is not None:
         if slug.startswith("kinetic."):
