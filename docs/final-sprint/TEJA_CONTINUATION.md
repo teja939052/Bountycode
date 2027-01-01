@@ -2,6 +2,12 @@
 
 Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven-stream design queue. The branch fast-forward pull began at `089e44d8e820c70dbc837daedfcde7c316890128` with a clean working tree. The original Java notebook still matches blob `f979bf996579f291968d8d9cf2b37ead097a6415`. The older [worker merge checkpoint](TEJA_WORKER_MERGE_CHECKPOINT.md) records historical integration and PostgreSQL evidence.
 
+## Latest checkpoint — scoped released formative question count (runtime checkpoint `cc4f075d`)
+
+`PracticeLibrary` identifies its displayed API total as “matching released formative questions.” This count comes from the authenticated `/api/v1/questions/browse` release-resolver path with `format=single`; the endpoint excludes assessment-only reserved items and applies active subject, skill, topic, difficulty and type filters. The label does not present it as the entire 15,500-item plan. No question source, release approval, assessment family or count was changed.
+
+Verification: `PracticeLibrary.test.tsx` and `CurriculumTracker.test.tsx` passed 3/3; `npm run typecheck` passed; `npm run build` passed in 42.80 seconds and prerendered 9 compiler routes. Existing large-chunk and ineffective `CuratedRevision` dynamic-import warnings remain. Generated `frontend/bundle-report.html` was restored. The prior shared runtime checkpoint is `cc4f075d`; its tests and build are recorded above. This display-only count contract does not advance curriculum or item release supply. Next: continue auditing source-backed shared capability bindings and use only the canonical question release resolver for any item count. Roll back this batch by reverting the commit that adds this entry and its UI label/test.
+
 ## Latest checkpoint — responsive source/state workspace on the shared replay runtime
 
 This batch updates the existing `VisualReplay` used by learning scenes. Source-linked traces now show keyboard-accessible State and Source tabs at widths up to 700px. Both panels remain visible in the desktop two-column workspace. Switching tabs preserves the same scene player and frame; arrow keys, Home and End move the tab selection with roving focus. No demo models, alternate renderer, new module content, question content or learner-progress state were added.
