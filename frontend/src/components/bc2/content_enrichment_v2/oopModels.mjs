@@ -1,0 +1,96 @@
+// Bounded Java teaching projections, not execution traces or official grading.
+function integer(value,min,max) {
+  if (!["string","number"].includes(typeof value) || String(value).trim()==="" || !Number.isSafeInteger(Number(value)) || Number(value)<min || Number(value)>max)
+    throw Error(`Use a whole number from ${min} to ${max}.`);
+  return Number(value);
+}
+function choice(value,allowed) {
+  const selected=String(value).trim().toLowerCase();
+  if(!allowed.includes(selected))throw Error(`Choose ${allowed.join(" or ")}.`);
+  return selected;
+}
+const cell=(label,value)=>({label,value:String(value)});
+function frame(source,line,title,detail,cells) {
+  const index=source.split("\n").findIndex(value=>value.trim()===line);
+  if(index<0)throw Error("Teaching source line missing.");
+  return {title,detail,cells,source_line:index+1};
+}
+function objectMutation(input,receiverMode) {
+  const a=integer(input.a,0,1000),b=integer(input.b,0,1000),amount=integer(input.amount,0,1000);
+  const receiver=receiverMode?choice(input.receiver,["a","b"]):"a";
+  const source=[
+    "public class Main {",
+    "  static class Account {",
+    "    int balance;",
+    "    Account(int value) { balance = value; }",
+    "    void deposit(int amount) { balance += amount; }",
+    "  }",
+    "  public static void main(String[] args) {",
+    `    Account a = new Account(${a});`,
+    `    Account b = new Account(${b});`,
+    `    Account target = ${receiver};`,
+    `    target.deposit(${amount});`,
+    '    System.out.println(a.balance + "," + b.balance);',
+    "  }",
+    "}",
+  ].join("\n");
+  const state={a,b};let bound=false;
+  const cells=()=>[cell("Object A · balance",state.a),cell("Object B · balance",state.b),cell("target refers to",bound?receiver.toUpperCase():"not declared yet")];
+  const diagram=()=>({kind:"network",directed:true,nodes:[
+    {id:"a",label:"A",x:100,y:145,status:bound&&receiver==="a"?"active":"idle"},
+    {id:"b",label:"B",x:260,y:145,status:bound&&receiver==="b"?"active":"idle"},
+    ...(bound?[{id:"target",label:"T",x:180,y:45,status:"active"}]:[]),
+  ],edges:bound?[{from:"target",to:receiver}]:[]});
+  const frames=[frame(source,`Account b = new Account(${b});`,"Construct distinct accounts","Each new expression constructs a separate object. A and B are symbolic identities, not memory addresses.",cells())];
+  frames[0].visual=diagram();
+  bound=true;
+  frames.push({...frame(source,`Account target = ${receiver};`,"Bind the receiver reference",`T represents target. Its arrow refers to object ${receiver.toUpperCase()}; assigning a reference does not copy the object.`,cells()),visual:diagram()});
+  state[receiver]+=amount;
+  frames.push({...frame(source,`target.deposit(${amount});`,"Invoke the instance method",`Inside deposit, this is object ${receiver.toUpperCase()}. Only that object's balance changes.`,cells()),visual:diagram()});
+  const result=`${state.a},${state.b}`;
+  frames.push({...frame(source,'System.out.println(a.balance + "," + b.balance);',"Read both objects","The order of the printed values is A, then B.",cells()),visual:diagram()});
+  return {frames,result,source};
+}
+function classCounter(input) {
+  const count=integer(input.count,0,8),drop=integer(input.drop,0,count);
+  const source=["public class Main {","  static class Account {","    static int created = 0;","    Account() { created++; }","  }","  public static void main(String[] args) {",
+    `    Account[] accounts = new Account[${count}];`,`    for (int i = 0; i < ${count}; i++) accounts[i] = new Account();`,
+    `    for (int i = 0; i < ${drop}; i++) accounts[i] = null;`,"    System.out.println(Account.created);","  }","}"].join("\n");
+  let created=0;
+  const references=Array(count).fill("null");
+  const cells=()=>[cell("Account.created · class field",created),cell("Array references",references.map((v,i)=>`${i} → ${v}`).join("; ")||"empty")];
+  const frames=[frame(source,`Account[] accounts = new Account[${count}];`,"Allocate the reference array","Allocating the array does not construct Account instances. The class counter starts at zero.",cells())];
+  for(let i=0;i<count;i++){
+    references[i]=`object ${i+1}`;created++;
+    frames.push(frame(source,`for (int i = 0; i < ${count}; i++) accounts[i] = new Account();`,`Construct account ${i+1}`,"Every constructor increments the same class field once.",cells()));
+  }
+  for(let i=0;i<drop;i++){
+    references[i]="null";
+    frames.push(frame(source,`for (int i = 0; i < ${drop}; i++) accounts[i] = null;`,`Clear array reference ${i}`,"This assignment does not decrement created. A count of constructions is not a count of live objects, and this model makes no garbage-collection claim.",cells()));
+  }
+  frames.push(frame(source,"System.out.println(Account.created);","Read class-wide state","Read the shared field through its class name.",cells()));
+  return {frames,result:created,source};
+}
+function withdrawal(input) {
+  let balance=integer(input.balance,0,1000);
+  const amount=integer(input.amount,-1000,1000),mode=choice(input.mode,["guarded","direct"]),initial=balance;
+  const source=["public class Main {","  static class Account {",`    ${mode==="guarded"?"private":"public"} int balance;`,"    Account(int value) { balance = value; }",
+    "    boolean withdraw(int amount) {","      if (amount < 0 || amount > balance) return false;","      balance -= amount;","      return true;","    }","    public int getBalance() { return balance; }","  }","  public static void main(String[] args) {",`    Account a = new Account(${initial});`,
+    mode==="guarded"?`    a.withdraw(${amount});`:`    a.balance -= ${amount};`,"    System.out.println(a.getBalance());","  }","}"].join("\n");
+  const cells=()=>[cell("Account balance",balance),cell("Requested amount",amount),cell("Nonnegative balance invariant",balance>=0?"holds":"broken")];
+  const frames=[frame(source,`Account a = new Account(${initial});`,"Construct a valid account","The initial balance is nonnegative.",cells())];
+  const allowed=mode==="direct"||(amount>=0&&amount<=balance);
+  if(mode==="guarded")frames.push(frame(source,"if (amount < 0 || amount > balance) return false;","Check before mutation",allowed?"The requested amount is nonnegative and available.":"Reject the request before changing balance.",cells()));
+  if(allowed)balance-=amount;
+  frames.push(frame(source,mode==="guarded"?`a.withdraw(${amount});`:`a.balance -= ${amount};`,allowed?"Apply the operation":"Preserve the original state",mode==="direct"?"Direct access bypasses the withdrawal rule. Try an excessive or negative amount.":allowed?"The method applies the validated withdrawal.":"A rejected withdrawal leaves the balance unchanged.",cells()));
+  return {frames,result:balance,source};
+}
+function accessBoundary(input) {
+  const visibility=choice(input.visibility,["public","private"]),balance=integer(input.balance,0,1000);
+  const source=["class Account {",`  private int balance = ${balance};`,`  ${visibility} int getBalance() { return balance; }`,"}","public class Main {","  public static void main(String[] args) {","    Account a = new Account();","    System.out.println(a.getBalance());","  }","}"].join("\n");
+  const allowed=visibility==="public";
+  const frames=[frame(source,`${visibility} int getBalance() { return balance; }`,"Declare the access boundary","These are separate top-level classes in the same unnamed package. The getter's modifier controls this client call.",[cell("Getter visibility",visibility),cell("Balance field","private")]),
+    frame(source,"System.out.println(a.getBalance());","Check the external caller",allowed?"The public getter can be called here. Its body can read its own class's private field.":"Main cannot invoke this private getter. This source would be rejected at compile time, before printing.",[cell("Caller","Main"),cell("Modeled access decision",allowed?"allowed":"blocked"),cell("Modeled output",allowed?balance:"no execution")])];
+  return {frames,result:allowed?"allowed":"blocked",source};
+}
+export const oopModels={objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};

@@ -4,6 +4,14 @@ Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven
 
 ## Completed batches
 
+### Five OOP cohort models (after `5c51d439`)
+
+Added exact public bindings for `kinetic.oop.extension.011.v3` through `.015.v3`: distinct instance balances, shared construction count versus cleared references, reference-selected receiver, guarded withdrawal versus direct mutation, and public/private getter access across separate top-level Java classes. Bounded deterministic models generate source with validated highlighted lines. Receiver models use the existing network visual to show object identity and reference direction. Prediction supports textual results without coercing them to numbers. Model/source views explicitly remain computed teaching projections. No canonical questions, keys, review hashes, rewards or backend contracts were changed.
+
+Evidence: 29 focused React tests across OOP/SQL/backtracking/representation passed before the final reference diagram, then all eight OOP interaction tests passed including reference movement. Node suite: 281 passed, one native-Java parity test skipped because Java is unavailable. Independent JS object/reference/constructor oracles cover bounded numeric cases; Java access rules remain modeled until native/browser parity runs. All 101 backend cohort projection/hash tests passed. TypeScript and production build passed for the OOP source batch; final reference-diagram forwarding was additionally checked by the focused interaction test. Existing build warnings remain. The cohort now records 19 specifically implemented models from these batches, not 19 fully completed/released modules. Existing foundation models elsewhere still require a separate coverage audit.
+
+The serial full frontend rerun resolved the worker-start failure: 100 files passed, 697 tests passed and one skipped in 397.32 seconds. This run began before the new OOP file was enumerated, so its eight tests are reported separately. Three touched frontend source files were normalized to LF after CRLF bytes caused `git diff --check` warnings; no reviewed content was normalized. Rollback: revert this OOP batch commit. Next work: DBMS cohort models and real SQLite/PostgreSQL behavior checks, then remaining module-specific interactions and connected release gates.
+
 ### Compiler output identity and teaching comparison (after `dd79bc1e`)
 
 Public compiler results retain the executed source/stdin snapshot. Editing during or after Run leaves the editor usable and labels the older output, with an inspectable snapshot. Successful stderr no longer falsely marks a run failed; compile errors and stderr are both visible, and runtime truncation is explicitly shown. Reset/tab/account changes clear this run-local state. Thirty public compiler interaction tests passed, including stale output, successful stderr, dual diagnostics and truncation. TypeScript passed for this batch.

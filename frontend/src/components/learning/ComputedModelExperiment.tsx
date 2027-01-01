@@ -1,13 +1,14 @@
 import {useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
-import type {PracticeFrame} from "../../services/api/releasedPractice";
+import type {PracticeFrame,VisualGraphic} from "../../services/api/releasedPractice";
 import VisualReplay from "./VisualReplay";
 
 type ModelResult = {
-  frames:{title:string;detail:string;cells:{label:string;value:string}[];board?:{
+  frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string}[];board?:{
     rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][];
   }}[];
   result:number|string|null;
+  source?:string;
 };
 type ComputedProfile = {
   engine:string;title:string;predictionLabel?:string;resultLabel?:string;
@@ -21,7 +22,7 @@ export default function ComputedModelExperiment({profile}:{profile:ComputedProfi
   const [run,setRun]=useState<ModelResult|null>(null);
   const [error,setError]=useState("");
   const result=run?.result===null?"NULL":String(run?.result);
-  const matches=run?.result===null?prediction.trim().toUpperCase()==="NULL":Number(prediction)===Number(run?.result);
+  const matches=run?.result===null?prediction.trim().toUpperCase()==="NULL":typeof run?.result==="number"?Number(prediction)===run.result:prediction.trim()===run?.result;
   function clear(){setRun(null);setError("")}
   function execute(){
     clear();
@@ -29,7 +30,8 @@ export default function ComputedModelExperiment({profile}:{profile:ComputedProfi
     catch(reason){setError(reason instanceof Error?reason.message:"Unable to build this trace.")}
   }
   const frames:PracticeFrame[]=run?.frames.map(frame=>({
-    layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,
+    layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,
+    ...(frame.visual?{visual:frame.visual}:{}),
     ...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{}),
   }))??[];
   return <div className="space-y-4">
@@ -52,7 +54,7 @@ export default function ComputedModelExperiment({profile}:{profile:ComputedProfi
     {error&&<p role="alert" className="text-sm text-red-800">{error}</p>}
     {run&&<><p role="status" className="text-sm font-semibold">
       {matches?"Prediction matched.":`You predicted ${prediction}.`} {profile.resultLabel?`${profile.resultLabel}: ${result}`:`The model found ${result} solution(s).`}
-    </p><VisualReplay title={profile.title} frames={frames}/></>}
-    <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect how each branch restores its state.</p>
+    </p><VisualReplay title={profile.title} frames={frames} source={run.source}/></>}
+    <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace.</p>
   </div>;
 }
