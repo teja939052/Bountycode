@@ -20,7 +20,7 @@ const base = await readFile(new URL("index.html", dist), "utf8");
 let scriptTags = base.match(/<script[^>]+src="[^"]+"[^>]*><\/script>/g)?.join("\n") || "";
 let stylesheetTags = base.match(/<link[^>]+rel="stylesheet"[^>]*>/g)?.join("\n") || "";
 if (runtime) {
-  // Direct compiler visits should not fetch the student dashboard, auth,
+  // Direct compiler visits should not fetch the student dashboard,
   // analytics, third-party fonts or the rest of the app's CSS.
   const {build} = await import("vite");
   const react = (await import("@vitejs/plugin-react")).default;

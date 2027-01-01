@@ -17,6 +17,7 @@ import {
   type RuntimeProgress,
 } from "../services/browserCompiler";
 import { compilerApi } from "../services/api/coding";
+import useAuthStore from "../store/authStore";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type EditorProps = { language: string; theme: string; value: string; onChange: (value: string) => void };
@@ -167,41 +168,58 @@ function readTabs(key: string): string[] {
   } catch { /* storage is optional */ }
   return ["main"];
 }
+function readProgram(key: string, fallback: {code: string; stdin: string}) {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(key) || "null");
+    if (value && typeof value === "object" && "code" in value && "stdin" in value &&
+        typeof value.code === "string" && typeof value.stdin === "string")
+      return {code: value.code, stdin: value.stdin};
+  } catch { /* Missing, malformed or unavailable storage uses the starter. */ }
+  return fallback;
+}
 export default function PublicCompiler() {
   const rawLanguage = useMatch("/compiler/:language/*")?.params.language;
+  const userId = useAuthStore(state => state.user?.id);
+  const loadingIdentity = useAuthStore(state => state.loading && !state.user);
+  const draftOwner = userId ? `user:${encodeURIComponent(userId)}` : "guest";
   if (rawLanguage && !isLanguage(rawLanguage))
     return <Navigate to="/compiler" replace />;
+  if (loadingIdentity) return <main className="bf-main"><p role="status">Opening your compiler workspace…</p></main>;
   return (
     <CompilerWorkspace
-      key={rawLanguage || "default"}
+      key={`${draftOwner}:${rawLanguage || "default"}`}
       rawLanguage={rawLanguage}
+      draftOwner={draftOwner}
     />
   );
 }
 
-function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
+function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; draftOwner: string }) {
   const hasLanguage = isLanguage(rawLanguage);
   const language: LanguageId = hasLanguage ? rawLanguage : "python";
   const meta = LANGUAGE_META[language];
   const location = useLocation();
   const examplesPage = /\/examples\/?$/.test(location.pathname);
-  const baseKey = `bountycode:public-compiler:${language}`;
+  // Legacy unowned drafts cannot safely be attributed to the current account.
+  // Leave them untouched, but never automatically import them into this workspace.
+  const baseKey = `bountycode:public-compiler:v2:${draftOwner}:${language}`;
   const tabsKey = `${baseKey}:tabs`;
   const [tabs, setTabs] = useState(() => readTabs(tabsKey));
-  const [activeTab, setActiveTab] = useState("main");
+  const [activeTab, setActiveTab] = useState(() => {
+    const saved = readDraft(`${baseKey}:active`, "main");
+    return tabs.includes(saved) ? saved : "main";
+  });
   const storageKey = activeTab === "main" ? baseKey : `${baseKey}:${activeTab}`;
-  const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
+  const starter = {code: meta.starter, stdin: language === "c" || language === "java" ? "41" : ""};
+  const [initialProgram] = useState(() => readProgram(storageKey, activeTab === "main" ? starter : {code:"",stdin:""}));
+  const [code, setCode] = useState(initialProgram.code);
   const [EditorComponent, setEditorComponent] = useState<ComponentType<EditorProps> | null>(null);
   const [fallbackFocused, setFallbackFocused] = useState(false);
   const [theme, setTheme] = useState(() => readDraft("bountycode:editor-theme", "vs-dark"));
   // The public workspace has one execution mode: the real isolated compiler.
   const [lastEngine, setLastEngine] = useState("");
   usePythonWarmup(examplesPage ? "" : language, code);
-  const [stdin, setStdin] = useState(() =>
-    code === meta.starter && (language === "c" || language === "java")
-      ? "41"
-      : "",
-  );
+  const [stdin, setStdin] = useState(initialProgram.stdin);
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
@@ -231,6 +249,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const joinedPrecompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const latestDraft = useRef(code);
+  const latestInput = useRef(stdin);
   const latestKey = useRef(storageKey);
   const typingRef = useRef<HTMLSpanElement | null>(null);
   const typingAnimationRef = useRef<gsap.core.Tween | null>(null);
@@ -265,6 +284,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
     return () => context.revert();
   }, []);
 
+  const saveProgram = () => writeDraft(latestKey.current, JSON.stringify({code:latestDraft.current, stdin:latestInput.current}));
+  const scheduleSave = () => {
+    clearTimeout(draftTimer.current);
+    draftTimer.current = setTimeout(saveProgram, 300);
+  };
+  const updateInput = (value: string) => {
+    latestInput.current = value;
+    setStdin(value);
+    scheduleSave();
+  };
   const updateCode = (value: string) => {
     if (value !== latestDraft.current)
       precompileRef.current?.abort("draft-edited");
@@ -274,16 +303,12 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       typingAnimationRef.current?.kill();
       typingAnimationRef.current = gsap.fromTo(typingRef.current, { scaleX: 0.05, opacity: 1 }, { scaleX: 1, opacity: 0, duration: 0.7, ease: "power2.out" });
     }
-    clearTimeout(draftTimer.current);
-    draftTimer.current = setTimeout(
-      () => writeDraft(storageKey, latestDraft.current),
-      300,
-    );
+    scheduleSave();
   };
   useEffect(() => {
     const flush = () => {
       clearTimeout(draftTimer.current);
-      writeDraft(latestKey.current, latestDraft.current);
+      saveProgram();
     };
     window.addEventListener("pagehide", flush);
     return () => {
@@ -676,7 +701,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
   const reset = () => {
     stop();
     updateCode(meta.starter);
-    setStdin(language === "c" || language === "java" ? "41" : "");
+    updateInput(starter.stdin);
     setLastEngine("");
     setOutput("");
     setError("");
@@ -696,13 +721,16 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       precompileRef.current = null;
     }
     clearTimeout(draftTimer.current);
-    writeDraft(storageKey, latestDraft.current);
+    saveProgram();
     const nextKey = id === "main" ? baseKey : `${baseKey}:${id}`;
-    const nextCode = readDraft(nextKey, "");
+    const nextProgram = readProgram(nextKey, id === "main" ? starter : {code:"",stdin:""});
     latestKey.current = nextKey;
-    latestDraft.current = nextCode;
-    setCode(nextCode);
+    latestDraft.current = nextProgram.code;
+    latestInput.current = nextProgram.stdin;
+    setCode(nextProgram.code);
+    setStdin(nextProgram.stdin);
     setActiveTab(id);
+    writeDraft(`${baseKey}:active`, id);
     setOutput(""); setError(""); setLastEngine("");
     if (!preparing) setPhase("connecting");
   };
@@ -730,7 +758,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
       if (event.key.toLowerCase() === "s") {
         event.preventDefault();
         clearTimeout(draftTimer.current);
-        writeDraft(storageKey, latestDraft.current);
+        saveProgram();
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -772,7 +800,7 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
         {examplesPage && (
           <div className="bf-example">
             <span>{meta.examples[0].title}</span>
-            <button type="button" onClick={() => { updateCode(meta.examples[0].code); setStdin(meta.examples[0].stdin); }}>Load example</button>
+            <button type="button" onClick={() => { updateCode(meta.examples[0].code); updateInput(meta.examples[0].stdin); }}>Load example</button>
           </div>
         )}
         <div className="bf-split">
@@ -793,9 +821,9 @@ function CompilerWorkspace({ rawLanguage }: { rawLanguage?: string }) {
             <section className="bf-input-panel">
               <div className="bf-panel-heading">
                 <label htmlFor="compiler-stdin">Standard input</label>
-                <button type="button" onClick={() => setStdin("")}>Clear</button>
+                <button type="button" onClick={() => updateInput("")}>Clear</button>
               </div>
-              <textarea id="compiler-stdin" value={stdin} onChange={(e) => setStdin(e.target.value)} placeholder="Enter input if needed" spellCheck={false} />
+              <textarea id="compiler-stdin" value={stdin} onChange={(e) => updateInput(e.target.value)} placeholder="Enter input if needed" spellCheck={false} />
             </section>
             <section ref={terminalRef} className="bf-terminal" aria-label="Program output">
               <div className="bf-terminal-heading">

@@ -16,6 +16,7 @@ import {
   lazy,
 } from "react";
 import useAuthStore from "./store/authStore";
+import {useAuthSession} from "./hooks/useAuthSession";
 const Navbar=lazy(()=>import("./components/Navbar"));
 const Footer=lazy(()=>import("./components/Footer"));
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -26,7 +27,7 @@ import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
 const LinkLegacyAccount=lazy(()=>import("./pages/LinkLegacyAccount"));
 const SecurityMFA=lazy(()=>import("./pages/SecurityMFA"));
-import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
+import { isSupabaseAuth, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
 import OnboardingGuard from "./components/OnboardingGuard";
 const CustomCursor=lazy(()=>import("./components/CustomCursor"));
@@ -940,22 +941,7 @@ function AppContent() {
 }
 
 export default function App() {
-  const { loadUser } = useAuthStore();
-
-  useEffect(() => {
-    // The callback must process OAuth/recovery tokens before app hydration.
-    if (window.location.pathname !== "/auth/callback") void loadUser();
-    if (!isSupabaseGoogle) return;
-    const handleSession = (event:Event) => {
-      if (window.location.pathname === "/auth/callback") return;
-      const detail=(event as CustomEvent).detail;
-      if(detail?.identityChanged)useAuthStore.getState().invalidateSession();
-      if(detail?.signedOut){useAuthStore.setState({user:null,loading:false});return;}
-      void loadUser();
-    };
-    window.addEventListener("bounty-auth-session", handleSession);
-    return () => window.removeEventListener("bounty-auth-session", handleSession);
-  }, [loadUser]);
+  useAuthSession();
 
   return (
     <ErrorBoundary>

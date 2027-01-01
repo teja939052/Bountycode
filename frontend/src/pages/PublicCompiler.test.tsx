@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import PublicCompiler from "./PublicCompiler";
+import useAuthStore from "../store/authStore";
+import type {AuthUser} from "../services/api/types";
 import { setAuthToken } from "../services/api/request";
 import { compilerApi } from "../services/api/coding";
 import { canBackgroundCompile, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type PracticeResult } from "../services/browserCompiler";
@@ -38,7 +40,7 @@ function workspace(language = "python") {
 }
 
 describe("public compiler execution lifecycle", () => {
-  beforeEach(() => runMock.mockReset());
+  beforeEach(() => {runMock.mockReset(); useAuthStore.setState({user:null,loading:false});});
   afterEach(()=>{cleanup(); setAuthToken(null); localStorage.clear(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllEnvs();});
 
   it.each([
@@ -50,7 +52,7 @@ describe("public compiler execution lifecycle", () => {
     vi.stubEnv("VITE_BOUNTYFORGE_QUICK","true");
     vi.stubEnv("VITE_BROWSER_JAVA_SPLIT_WORKERS","true");
     vi.stubEnv("VITE_BROWSER_JAVA_PREWARM","true");
-    localStorage.setItem("bountycode:public-compiler:"+lang,source);
+    localStorage.setItem("bountycode:public-compiler:v2:guest:"+lang,JSON.stringify({code:source,stdin:""}));
     vi.mocked(canBackgroundCompile).mockReturnValue(true);
     vi.mocked(prepareBrowserRuntime).mockResolvedValueOnce(undefined);
     await act(async()=>{render(<MemoryRouter initialEntries={["/compiler/"+lang+"/"]}><PublicCompiler /></MemoryRouter>);});
@@ -109,6 +111,92 @@ describe("public compiler execution lifecycle", () => {
     expect(source).toHaveValue("print(73)");
     fireEvent.blur(source);
     expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print(73)");
+  });
+
+  it("restores the active scratch program and its own input after reload", () => {
+    const view = workspace();
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"main input"}});
+    fireEvent.click(screen.getByRole("button", {name:"New scratch tab"}));
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print(input())"}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"scratch input\nsecond line"}});
+    view.unmount();
+    workspace();
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print(input())");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("scratch input\nsecond line");
+    fireEvent.click(screen.getByRole("button", {name:"main.py"}));
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("main input");
+  });
+
+  it("separates account drafts, cancels on account change and ignores late output", async () => {
+    const account = (id:string) => useAuthStore.setState({user:{id} as AuthUser,loading:false});
+    account("student-a");
+    const pending = deferred();
+    runMock.mockReturnValueOnce(pending.promise);
+    workspace();
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print('private A')"}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:"A input"}});
+    fireEvent.click(screen.getByRole("button", {name:"Run code"}));
+    const signal = runMock.mock.calls[0][3];
+    act(() => account("student-b"));
+    expect(signal?.aborted).toBe(true);
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("print('private A')");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:"print('private B')"}});
+    await act(async()=>pending.resolve(result("private A output")));
+    expect(screen.queryByText("private A output")).not.toBeInTheDocument();
+    act(() => useAuthStore.setState({user:null,loading:false}));
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("print('private B')");
+    act(() => account("student-a"));
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('private A')");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("A input");
+    act(() => account("student-b"));
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("print('private B')");
+  });
+
+  it("does not import legacy unowned drafts or malformed saved programs", () => {
+    localStorage.setItem("bountycode:public-compiler:python", "unknown owner's code");
+    localStorage.setItem("bountycode:public-compiler:v2:guest:python", JSON.stringify({code:42,stdin:[]}));
+    localStorage.setItem("bountycode:public-compiler:v2:guest:python:active", "scratch-missing");
+    workspace();
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("unknown owner's code");
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+    expect(localStorage.getItem("bountycode:public-compiler:python")).toBe("unknown owner's code");
+  });
+
+  it("waits for identity before showing a saved guest program", () => {
+    localStorage.setItem("bountycode:public-compiler:v2:guest:python",JSON.stringify({code:"guest draft",stdin:"guest input"}));
+    useAuthStore.setState({user:null,loading:true});
+    workspace();
+    expect(screen.queryByRole("textbox", {name:"Source code"})).not.toBeInTheDocument();
+    act(() => useAuthStore.setState({user:{id:"student"} as AuthUser,loading:false}));
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("guest draft");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+  });
+
+  it("persists Clear input immediately when leaving the workspace", () => {
+    const view = workspace("java");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("41");
+    fireEvent.click(screen.getByRole("button", {name:"Clear"}));
+    view.unmount();
+    workspace("java");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+  });
+
+  it("retains deliberately empty drafts and input on reset and reload", () => {
+    const view = workspace("c");
+    fireEvent.change(screen.getByRole("textbox", {name:"Source code"}), {target:{value:""}});
+    fireEvent.change(screen.getByRole("textbox", {name:"Standard input"}), {target:{value:""}});
+    view.unmount();
+    const next = workspace("c");
+    expect(screen.getByRole("textbox", {name:"Source code"})).toHaveValue("");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("");
+    fireEvent.click(screen.getByRole("button", {name:"Reset code"}));
+    next.unmount();
+    workspace("c");
+    expect(screen.getByRole("textbox", {name:"Source code"})).not.toHaveValue("");
+    expect(screen.getByRole("textbox", {name:"Standard input"})).toHaveValue("41");
   });
 
   it("keeps the language runtime warming when switching tabs", async () => {
