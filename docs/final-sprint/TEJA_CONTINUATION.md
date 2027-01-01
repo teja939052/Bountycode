@@ -4,6 +4,10 @@ Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven
 
 ## Completed batches
 
+The next implementation batch adds the shared notebook shell to the existing LessonPlayer route used by the 100 candidates. It supplies a chapter rail, mobile chapter strip, domain accents, page focus after navigation, and disabled navigation during writes. Earlier chapters can be revisited. Forward progression uses the existing player action. The 85 supplied source replays now require a written prediction before reveal, and reset that prediction on source changes. Cresnel's authored narration defaults to 1.5×.
+
+Verification for this batch passed 30 frontend interaction tests, TypeScript, production build, and 101 source-bound cohort tests in `backend/tests/test_teja_module_batch.py`. The source tests validate all 100 recorded hashes, canonical skills, public payload privacy, unique step identity and supported authored frame structure. Runtime semantics, independent family supply and authenticated full journeys remain open. A repeat browser request after the founder granted permissions was rejected by a saved origin permission setting. The visual browser comparison remains open.
+
 | Checkpoint | Delivered | Verified |
 |---|---|---|
 | `ffed4b0b493be6757fb7078051308d089dcc179d` | Mapped the public `LEFT JOIN` filter-placement experiment to canonical skill `sql.left_join`, design row `H3.5-L2213`, and existing lesson concept source `sql.join.left.02`. It uses the existing lesson experiment dispatcher, join simulator and shared replay. The trace walks each left row, uses distinct source row positions for duplicate keys, and shows the post-join filter removing rows. The experiment label uses Cresnel. | 15 focused React scene tests passed. An in-memory SQLite comparison matched all output rows across 128 cases using four left inputs, four right inputs, four thresholds and both placements. `npm test` passed 647 Vitest tests, skipped 1, and passed 263 Node tests and the arcade smoke check. Typecheck and build passed. The build still warns about large chunks and an ineffective dynamic import of CuratedRevision. |

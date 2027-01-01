@@ -1,3 +1,4 @@
+import LessonNotebook from '../components/learning/LessonNotebook';
 import LessonMilestone from '../components/learning/LessonMilestone';
 import {boundaryCasesForLesson} from "../components/learning/foundation-labs/boundaryCases";
 import ConceptExperiment from '../components/learning/ConceptExperiment';
@@ -728,6 +729,7 @@ export default function LessonPlayer() {
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
 
   return (
+    <LessonNotebook domain={lesson.domain} chapters={lesson.steps} current={currentStep} busy={saving} onRevisit={index => { setCurrentStep(index); setSelectedAnswer(null); setAnswerResult(null); setShowExplanation(false); setStepError(""); }}>
     <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="mb-6">
         {resumedFromStep && (
@@ -1414,5 +1416,6 @@ export default function LessonPlayer() {
         </motion.div>
       </AnimatePresence>
     </div>
+    </LessonNotebook>
   );
 }

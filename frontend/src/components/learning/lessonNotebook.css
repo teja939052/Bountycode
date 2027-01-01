@@ -1,0 +1,34 @@
+.lesson-notebook {
+  --notebook-accent: #146b55;
+  --notebook-soft: #e8f1eb;
+  background: #faf9f5;
+  color: #202b33;
+  min-height: 100dvh;
+}
+.lesson-notebook[data-domain=dsa] { --notebook-accent: #234f93; --notebook-soft: #eaf0fa; }
+.lesson-notebook[data-domain=sql], .lesson-notebook[data-domain=dbms] { --notebook-accent: #93412e; --notebook-soft: #f8eee8; }
+.lesson-notebook[data-domain=quant] { --notebook-accent: #805c16; --notebook-soft: #f5efdf; }
+.lesson-notebook[data-domain=verbal], .lesson-notebook[data-domain=interview] { --notebook-accent: #85465c; --notebook-soft: #f6ebef; }
+.lesson-notebook[data-domain=oop] { --notebook-accent: #654494; --notebook-soft: #f0ebf7; }
+.lesson-notebook[data-domain=os], .lesson-notebook[data-domain=cn] { --notebook-accent: #315f78; --notebook-soft: #e9f1f5; }
+.lesson-notebook-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; max-width: 1280px; margin: auto; padding: 32px 24px; }
+.lesson-notebook-page { min-width: 0; outline: none; }
+.lesson-notebook-page > div { max-width: 900px; padding: 0; }
+.lesson-notebook-page h1 { font: 500 clamp(28px, 3.4vw, 44px)/1.15 Georgia, serif; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.lesson-notebook-rail { position: sticky; top: 90px; align-self: start; max-height: calc(100dvh - 110px); overflow-y: auto; }
+.lesson-notebook-rail > p { font-size: 12px; font-weight: 700; color: #53665f; margin: 0 0 14px; }
+.lesson-notebook-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lesson-notebook-rail button { display: flex; gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 44px; border-radius: 8px; padding: 10px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.lesson-notebook-rail button > span:first-child { display: grid; place-items: center; flex: 0 0 26px; height: 26px; border: 1px solid #bfcac2; border-radius: 50%; font: 12px ui-monospace, monospace; }
+.lesson-notebook-rail button[aria-current=step] { background: var(--notebook-soft); color: var(--notebook-accent); font-weight: 650; }
+.lesson-notebook-rail button[aria-current=step] > span:first-child { background: var(--notebook-accent); border-color: var(--notebook-accent); color: white; }
+.lesson-notebook-rail button:disabled { cursor: default; }
+.lesson-notebook-rail button:disabled:not([aria-current]) { color: #68736e; }
+.lesson-notebook :is(button, a, input, textarea, select, summary):focus-visible { outline: 3px solid #a97019; outline-offset: 3px; }
+.lesson-notebook .vr-controls button, .lesson-notebook .vr-controls select { min-height: 44px; }
+@media (max-width: 850px) {
+  .lesson-notebook-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px 14px; }
+  .lesson-notebook-rail { position: static; max-height: none; overflow: visible; min-width: 0; }
+  .lesson-notebook-rail ol { display: flex; overflow-x: auto; padding: 3px 3px 10px; }
+  .lesson-notebook-rail li { flex: 0 0 180px; }
+}
