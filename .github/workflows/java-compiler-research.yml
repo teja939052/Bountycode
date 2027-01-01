@@ -71,7 +71,7 @@ jobs:
         shell: bash
         env:
           BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB: '2048'
-          BOUNTYFORGE_TEAVM_JS_PROFILE: weak-reference-dependency
+          BOUNTYFORGE_TEAVM_JS_PROFILE: stable-0.13.0
         run: |
           set -euo pipefail
           [[ "$BOUNTYFORGE_TEAVM_SDK_SHA256" =~ ^[0-9a-f]{64}$ ]]
@@ -87,6 +87,7 @@ jobs:
             ${{ runner.temp }}/java-research/sdk.bin.json
             ${{ runner.temp }}/java-research/oracle.json
             ${{ runner.temp }}/java-research/results/session.log
+            ${{ runner.temp }}/java-research/results/candidate.compile-only.patch
             ${{ runner.temp }}/java-research/results/*-smoke.json
             ${{ runner.temp }}/java-research/results/lambda-*.json
             ${{ runner.temp }}/java-research/results/parity.json
