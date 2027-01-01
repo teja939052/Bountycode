@@ -129,12 +129,21 @@ def scan_bank(bank, payload):
         qid = raw.get("id")
         row = {"id": qid if isinstance(qid, str) else None, "source_index": source_index,
                "legacy_trust": raw.get("trust_status"), "review_status": raw.get("review_status"),
+               "source_type": raw.get("type") or raw.get("question_type"),
+               "declared_role": ("independent_candidate" if raw.get("assessment_only") is True
+                                 else "formative_candidate" if raw.get("assessment_only") is False
+                                 else "unassigned"),
                "assessment_only": raw.get("assessment_only") is True,
                "publication_authorized": False}
+        explicit = [raw.get(name) for name in ("canonical_skill_id", "skill_id", "canonical_skill")
+                    if raw.get(name) is not None]
+        mapped = {graph_skill_id(value) for value in explicit}
+        row["canonical_skill"] = next(iter(mapped)) if len(mapped) == 1 and None not in mapped else None
+        row["skill_metadata_conflict"] = bool(explicit) and row["canonical_skill"] is None
         try:
+            row["source_hash"] = digest(raw)
             if not isinstance(qid, str) or ids[qid] != 1:
                 raise ValueError("missing or duplicate question ID")
-            row["source_hash"] = digest(raw)
             q = normalize_question(raw)
             row["hash"] = row["source_hash"]
             row["choice_fingerprint"] = _choice_fingerprint(q)
@@ -142,8 +151,6 @@ def scan_bank(bank, payload):
                 choice_positions[q["correct_index"]] += 1
             row["format"] = q["format"]
             row["topic"] = q["topic"]
-            row["canonical_skill"] = next((sid for name in ("canonical_skill_id", "skill_id", "canonical_skill")
-                                            if (sid := graph_skill_id(raw.get(name))) is not None), None)
             minutes = raw.get("estimated_minutes")
             row["estimated_minutes"] = minutes if type(minutes) is int and 1 <= minutes <= 120 else None
             row["blockers"] = ["independent review and explicit release authorization required"]
@@ -155,7 +162,7 @@ def scan_bank(bank, payload):
                 row["blockers"].append("not a reserved independent check")
         except (ValueError, TypeError, KeyError) as error:
             row["error"] = str(error)
-            if "source_hash" in row:
+            if "source_hash" in row and isinstance(qid, str) and ids[qid] == 1:
                 proposal = propose_schema_repair(raw)
                 if proposal is not None:
                     row["schema_repair"] = {
@@ -237,11 +244,28 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--include-unverified", action="store_true",
                         help="Inventory every declared bank, including excluded draft sources; never publishes")
+    parser.add_argument("--allocation", action="store_true",
+                        help="Add the PRD allocation and one source-bound review task per question/lesson")
+    parser.add_argument("--queue-dir", type=Path,
+                        help="Write new operator-only owner/group JSONL work packets (requires --allocation)")
     args = parser.parse_args()
+    if args.queue_dir and not args.allocation:
+        parser.error("--queue-dir requires --allocation")
+    if args.allocation and (not args.include_unverified or not args.output):
+        parser.error("--allocation requires --include-unverified and --output")
     report = build_report(include_unverified=args.include_unverified)
+    if args.allocation:
+        from scripts.content_allocation import build_allocation, load_lesson_sources, load_historical_sources
+        report["allocation"] = build_allocation(report, load_lesson_sources(), load_historical_sources())
+        if args.queue_dir:
+            from scripts.content_allocation import write_owner_queues
+            write_owner_queues(report["allocation"], args.queue_dir)
     if args.output:
         args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({**report, "banks": [{k: v for k, v in b.items() if k != "items"} for b in report["banks"]],
+    summary = {k: v for k, v in report.items() if k != "allocation"}
+    if "allocation" in report:
+        summary["allocation"] = report["allocation"]["summary"]
+    print(json.dumps({**summary, "banks": [{k: v for k, v in b.items() if k != "items"} for b in report["banks"]],
                       "duplicate_question_ids": len(report["duplicate_question_ids"]),
                       "duplicate_choice_families": len(report["duplicate_choice_families"])}, indent=2))
     if not report["complete_for_scope"]:
