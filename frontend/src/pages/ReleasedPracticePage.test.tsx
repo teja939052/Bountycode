@@ -51,7 +51,8 @@ it("waits for hint exposure, reuses the hint operation and preserves editable an
   expect(submit).toBeDisabled();
   expect(second).toBeEnabled();
   fireEvent.click(screen.getByRole("button", { name: "Retry hint" }));
-  expect(await screen.findByText("1. Check each row.")).toBeVisible();
+  expect(await screen.findByRole("list", { name: "Authored hints revealed" })).toHaveTextContent("Check each row.");
+  expect(screen.getByText("1 of 1 hints revealed")).toBeVisible();
   expect(vi.mocked(releasedPracticeApi.hint).mock.calls[1]).toEqual(
     vi.mocked(releasedPracticeApi.hint).mock.calls[0],
   );

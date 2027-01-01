@@ -10,6 +10,9 @@ import {successivePercentageExperiments} from "./successivePercentageExperiment"
 import {fixedWindowExperiments} from "./fixedWindowCapability";
 import {cppObjectLifetimeExperiments} from "./cppObjectLifetimeExperiment";
 import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
+import {cppRAIIExperiments} from "./cppRAIIExperiment";
+import {dnsSiblingExperiments} from "./dnsSiblingExperiments";
+import {kahnGraphExperiments} from "./kahnGraphExperiments";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -25,7 +28,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
-  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -39,6 +42,9 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(fixedWindowExperiments).map(id=>[id,"dsa"])),
   ...Object.fromEntries(Object.keys(cppObjectLifetimeExperiments).map(id=>[id,"cpp"])),
   ...Object.fromEntries(Object.keys(dnsResolutionExperiments).map(id=>[id,"cn"])),
+  ...Object.fromEntries(Object.keys(cppRAIIExperiments).map(id=>[id,"cpp"])),
+  ...Object.fromEntries(Object.keys(dnsSiblingExperiments).map(id=>[id,"cn"])),
+  ...Object.fromEntries(Object.keys(kahnGraphExperiments).map(id=>[id,"dsa"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

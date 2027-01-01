@@ -12,9 +12,12 @@ import {successivePercentageExperiments} from "./successivePercentageExperiment"
 import {fixedWindowExperiments} from "./fixedWindowCapability";
 import {cppObjectLifetimeExperiments} from "./cppObjectLifetimeExperiment";
 import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
+import {cppRAIIExperiments} from "./cppRAIIExperiment";
+import {dnsSiblingExperiments} from "./dnsSiblingExperiments";
+import {kahnGraphExperiments} from "./kahnGraphExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments];
+  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){
