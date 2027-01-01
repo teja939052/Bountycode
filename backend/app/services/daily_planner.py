@@ -637,7 +637,8 @@ class DailyPlanner:
             version = lesson.get("content_version", lesson.get("version"))
             if not version:
                 continue
-            prereqs = set(SKILL_PREREQUISITES.get(skill_id, {}).get("prerequisites", []))
+            graph_refs, mapping_known = self._catalog_prerequisite_binding(skill_id)
+            prereqs = set(graph_refs)
             authored = lesson.get("prerequisites") or []
             if not isinstance(authored, (list, tuple)):
                 continue
@@ -655,6 +656,7 @@ class DailyPlanner:
             if None in resolved:
                 continue
             prereqs.update(resolved)
+            mapping_known = mapping_known and all(p in SKILL_PREREQUISITES for p in prereqs)
             if skill_id in prereqs or any(not is_canonical(p) for p in prereqs):
                 continue
             minutes = lesson.get("estimated_minutes", lesson.get("est_minutes", 15))
@@ -678,8 +680,21 @@ class DailyPlanner:
                     preference_fit(lesson.get("difficulty", "beginner"), skill_id.split(".", 1)[0], preferences),
                     lesson.get("difficulty", "beginner"), skill_by_id.get(skill_id)),
                 prerequisites=tuple(sorted(prereqs)), language=language,
+                prerequisite_mapping_known=mapping_known,
             ))
         return records
+
+    @staticmethod
+    def _catalog_prerequisite_binding(skill_id):
+        """Only an explicit graph entry can certify a root; absence is unknown."""
+        node = SKILL_PREREQUISITES.get(skill_id)
+        if not isinstance(node, dict) or not isinstance(node.get("prerequisites"), (list, tuple)):
+            return (), False
+        refs = tuple(node["prerequisites"])
+        if any(not isinstance(ref, str) or ref == skill_id or not is_canonical(ref) or ref not in SKILL_PREREQUISITES
+               for ref in refs):
+            return (), False
+        return refs, True
 
     def _build_question_records(self, questions, checks, installed, skills, preferences):
         """Only schedule formats connected to actual student-facing routes.
@@ -700,24 +715,25 @@ class DailyPlanner:
                 continue
             if not q.get("id") or not q.get("version"):
                 continue
-            prereqs = tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))
+            prereqs, mapping_known = self._catalog_prerequisite_binding(sid)
             records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
                 version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
                 minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
                 quality=.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]), q.get("difficulty","beginner"), skill_by_id.get(sid)),
-                prerequisites=prereqs, language=lang))
+                prerequisites=prereqs, language=lang, prerequisite_mapping_known=mapping_known))
         # A skill-level assessment catalog delegates item selection to the
         # owned assessment runtime. It does not expose reserved question IDs.
         for check in checks:
             sid = check.get("skill_id")
             if sid not in installed or not is_canonical(sid) or check.get("available", 0) <= 0:
                 continue
+            prereqs, mapping_known = self._catalog_prerequisite_binding(sid)
             records.append(CatalogRecord(action_id="assessment_" + sid, content_id="assessment:" + sid,
                 version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="assessment",
                 minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True,
                 quality=.9, difficulty_fit=.8,
                 retention_urgency=.8 if check.get("next_kind")=="retention" else 0.,
-                prerequisites=tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))))
+                prerequisites=prereqs, prerequisite_mapping_known=mapping_known))
         return records
 
     def _mastery_levels(self, skills: List[dict]) -> Dict[str, int]:

@@ -84,6 +84,7 @@ class Candidate:
     # Actual server-owned due review / repair / retest identity, not a label.
     obligation_id: str | None = None
     curriculum_priority: float = 0.0
+    prerequisite_mapping_known: bool = True
 
     def __post_init__(self):
         if not all((self.action_id, self.skill_id, self.domain, self.content_id, self.content_version)) or self.kind not in KINDS:
@@ -91,7 +92,8 @@ class Candidate:
         minutes(self.estimated_minutes, "estimated_minutes")
         for key in ("quality", "difficulty_fit", "novelty", "dependency_importance", "retention_urgency", "repair_urgency", "curriculum_priority"):
             unit(getattr(self, key), key)
-        if type(self.prerequisites_met) is not bool or type(self.available) is not bool:
+        if (type(self.prerequisites_met) is not bool or type(self.available) is not bool
+                or type(self.prerequisite_mapping_known) is not bool):
             raise ValueError("eligibility flags must be bool")
         if self.language is not None and self.language not in LANGUAGES:
             raise ValueError("unsupported language")
@@ -266,6 +268,8 @@ def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, 
             reason = "not_trusted_and_published"
         elif not c.available:
             reason = "unavailable"
+        elif not c.prerequisite_mapping_known:
+            reason = "prerequisite_mapping_unknown"
         elif not c.prerequisites_met and c.kind != "diagnostic":
             reason = "prerequisites_not_met"
         elif c.language is not None and c.language not in (context.language, *context.additional_languages):

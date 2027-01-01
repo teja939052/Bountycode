@@ -29,7 +29,7 @@ def test_horizon_excludes_drafts_other_languages_duplicates_and_completed_versio
     def item(content_id, skill, minutes=20, language=None, trust="TRUSTED", prerequisites=()):
         return SimpleNamespace(content_id=content_id, version="1", skill_id=skill,
             kind="lesson", minutes=minutes, language=language, trust=trust,
-            publication="PUBLISHED", available=True, prerequisites=prerequisites)
+            publication="PUBLISHED", available=True, prerequisites=prerequisites, prerequisite_mapping_known=True)
     first = item("one", "python.variables", 30)
     result = curriculum_horizon(today=MONDAY, deadline=MONDAY, weekly=[20]*7,
         language="python", required={"python.variables", "dsa.search", "python.loops"},

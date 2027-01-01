@@ -131,3 +131,16 @@ def test_package_inventory_rejects_unknown_skill_or_mismatched_identity(tmp_path
     assert result["structural_checks_clear"] == 0
     assert result["structural_blockers"] == {"filename_identity_conflict": 1, "skill": 1}
     assert not result["reviewed_or_released_certified"]
+
+
+def test_legacy_relationships_are_review_candidates_not_automatic_graph_mutations(tmp_path):
+    path = tmp_path / "contract.json"
+    path.write_text(json.dumps({"version": "old", "prerequisite_relationships": {
+        "a.x": ["a.y"], "a.y": [], "a.z": ["a.x"], "a.invalid": ["fake.id"]}}))
+    graph = {"a.x": {"prerequisites": []}, "a.y": {"prerequisites": []}}
+    original = json.loads(json.dumps(graph))
+    report = audit.legacy_graph_reconciliation(path, {"a.x", "a.y", "a.z"}, graph)
+    assert report["statuses"] == {"conflicting_edges": 1, "matches_current": 1,
+                                 "missing_current_node": 1, "noncanonical_reference": 1}
+    assert not report["graph_changes_authorized"]
+    assert graph == original

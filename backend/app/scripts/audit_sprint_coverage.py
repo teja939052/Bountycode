@@ -136,6 +136,40 @@ def graph_inventory(skills, graph, errors) -> dict:
             "noncanonical_graph_nodes": sorted(nodes - ids), "reference_or_cycle_errors": sorted(errors)}
 
 
+def legacy_graph_reconciliation(path: Path, skills, graph) -> dict:
+    """Compare explicitly authored historical references, never import them.
+
+    The current graph remains authoritative; an older contract may suggest a
+    source-bound review candidate but cannot add a root or override an edge.
+    """
+    source = json.loads(path.read_text(encoding="utf-8"))
+    relationships = source.get("prerequisite_relationships")
+    if not isinstance(relationships, dict):
+        raise ValueError("legacy skill contract relationship map missing")
+    ids = set(skills)
+    rows = []
+    for sid, refs in sorted(relationships.items()):
+        if not isinstance(refs, list) or any(not isinstance(ref, str) for ref in refs):
+            raise ValueError(f"malformed legacy prerequisite references: {sid}")
+        missing_graph_refs = sorted(set(refs) - set(graph))
+        invalid_refs = sorted(set(refs) - ids)
+        present = sid in graph
+        current = sorted(set(graph[sid].get("prerequisites", []))) if present else None
+        category = ("noncanonical_reference" if sid not in ids or invalid_refs else
+                    "missing_current_node" if not present else
+                    "matches_current" if current == sorted(set(refs)) else "conflicting_edges")
+        rows.append({"skill_id": sid, "legacy_prerequisites": sorted(set(refs)),
+                     "current_prerequisites": current, "missing_graph_refs": missing_graph_refs,
+                     "noncanonical_refs": invalid_refs, "reconciliation_status": category,
+                     "review_required": category != "matches_current"})
+    return {"source_version": source.get("version"), "source_sha256": sha256_file(path),
+            "source_relationship_count": len(rows),
+            "statuses": dict(Counter(row["reconciliation_status"] for row in rows)),
+            "missing_nodes_with_missing_dependency_nodes": sum(row["reconciliation_status"] == "missing_current_node"
+                and bool(row["missing_graph_refs"]) for row in rows),
+            "graph_changes_authorized": False, "rows": rows}
+
+
 def capability_inventory(families: dict, renderer: dict) -> dict:
     rows = []
     for family, metadata in sorted(families.items()):
@@ -230,6 +264,12 @@ DEPENDENCIES = {
     "browser_runtime": ["compiler-browser/package*.json", "compiler-browser/host/**/*.mjs",
                         "compiler-browser/host/**/*.js", "frontend/src/services/browserCompiler.ts",
                         "frontend/src/services/compilerVisualization*.ts", "docs/bountyforge-integration-inventory.json"],
+    "planner_and_persistence": ["backend/app/services/daily_planner.py", "backend/app/services/candidate_catalog.py",
+                                "backend/app/services/preparation_schedule.py", "backend/app/services/study_horizon.py",
+                                "backend/app/services/curriculum_sequence.py", "backend/app/services/mastery_engine.py",
+                                "backend/app/services/learning_continuity.py", "backend/app/services/cognitive*.py",
+                                "backend/app/services/postgres_learning.py", "backend/app/services/postgres_assessments.py",
+                                "backend/app/routes/study.py", "backend/app/repositories/learning.py"],
     "composer_and_validation": ["backend/app/tools/*lesson*.py", "backend/app/tools/validate_curriculum*.py",
                                "backend/app/scripts/audit_learning_release.py", "backend/app/scripts/audit_sprint_coverage.py",
                                "backend/scripts/release_preflight.py"],
@@ -273,7 +313,9 @@ def build_report(root: Path = ROOT) -> dict:
                                  "domains": 27, "units": 36, "unique_questions": 15500,
                                  "formative_questions": 7950, "independent_questions": 7550, "company_lenses": 20},
             "design": design,
-            "graph": graph, "capabilities": capabilities,
+            "graph": graph, "legacy_graph_reconciliation": legacy_graph_reconciliation(
+                root / "backend/app/content/skill_contract.json", all_canonical_ids(), SKILL_PREREQUISITES),
+            "capabilities": capabilities,
             "lessons": {**{k: v for k, v in lessons.items() if k != "lessons"},
                         "duplicate_registered_slugs": sorted(k for k, n in slug_counts.items() if n > 1),
                         "loaded_approval_manifest_entries": len(load_approvals())},
@@ -296,6 +338,7 @@ def main() -> None:
     print(json.dumps({**report, "design": {k: v for k, v in report["design"].items() if k != "rows"},
                       "graph": {**report["graph"], "skills_without_explicit_node": len(report["graph"]["skills_without_explicit_node"])},
                       "capabilities": {k: v for k, v in report["capabilities"].items() if k != "families"},
+                      "legacy_graph_reconciliation": {k: v for k, v in report["legacy_graph_reconciliation"].items() if k != "rows"},
                       "lesson_packages": {k: v for k, v in report["lesson_packages"].items() if k != "packages"},
                       "dependency_inventory": {k: {"sha256": v["sha256"], "files": len(v["files"]),
                                                    "unresolved_patterns": v["unresolved_patterns"]}

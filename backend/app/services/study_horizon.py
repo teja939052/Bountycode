@@ -65,7 +65,7 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
     """Inventory estimate, not a promised completion date or readiness score."""
     groups = defaultdict(lambda: {"required_skills": 0, "mastered_skills": 0,
         "released_skills": 0, "missing_skills": 0, "remaining_activities": 0,
-        "remaining_minutes": 0, "blocked_activities": 0})
+        "remaining_minutes": 0, "blocked_activities": 0, "prerequisite_mapping_blocked_activities": 0})
     seen = set()
     covered = set()
     for record in records:
@@ -85,7 +85,9 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
         group = groups[record.skill_id.split(".", 1)[0]]
         group["remaining_activities"] += 1
         group["remaining_minutes"] += record.minutes
-        group["blocked_activities"] += int(any(mastery_levels.get(p, 0) < 3 for p in record.prerequisites))
+        unknown_mapping = not record.prerequisite_mapping_known
+        group["prerequisite_mapping_blocked_activities"] += int(unknown_mapping)
+        group["blocked_activities"] += int(unknown_mapping or any(mastery_levels.get(p, 0) < 3 for p in record.prerequisites))
     for skill in required:
         g = groups[skill.split(".", 1)[0]]
         g["required_skills"] += 1
@@ -94,7 +96,7 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
         g["missing_skills"] += int(skill not in covered and mastery_levels.get(skill, 0) != 5)
     totals = {key: sum(g[key] for g in groups.values()) for key in (
         "required_skills", "mastered_skills", "released_skills", "missing_skills",
-        "remaining_activities", "remaining_minutes", "blocked_activities")}
+        "remaining_activities", "remaining_minutes", "blocked_activities", "prerequisite_mapping_blocked_activities")}
     active, capacity = capacity_between(today, deadline, weekly) if deadline else (None, None)
     # Include today in capacity; actual daily override and already-spent time are separate.
     gap = max(0, totals["remaining_minutes"] - capacity) if capacity is not None else None
@@ -119,7 +121,7 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
             "domains": [{"domain": domain, **g} for domain, g in sorted(groups.items())],
             "weeks": weekly_pace(today, deadline, weekly, {d: g["allocated_minutes"] or 0 for d,g in groups.items()}),
             "status": "no_deadline" if deadline is None else "deadline_passed" if deadline < today else
-                      "capacity_shortfall" if gap else "coverage_gap" if totals["missing_skills"] else "inventory_fits",
+                      "capacity_shortfall" if gap else "coverage_gap" if (totals["missing_skills"] or totals["prerequisite_mapping_blocked_activities"]) else "inventory_fits",
             "note": "Released inventory estimate only. Future learning, retests, review and repair can require additional time. Blocked activities are not yet eligible."}
 
 def scope_skills(preferences):
@@ -170,7 +172,9 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
         remaining = [r for r in available if (r.content_id, r.version) not in completed]
         blockers = sorted({p for p in prerequisites.get(skill, {}).get("prerequisites", [])
                            if mastery_levels.get(p, 0) < 3})
-        eligible = [r for r in remaining if all(mastery_levels.get(p, 0) >= 3 for p in r.prerequisites)]
+        mapping_blocked = sum(not r.prerequisite_mapping_known for r in remaining)
+        eligible = [r for r in remaining if r.prerequisite_mapping_known and
+                    all(mastery_levels.get(p, 0) >= 3 for p in r.prerequisites)]
         activity_status = ("no_release" if not available else "completed_inventory" if not remaining
                            else "available" if eligible else "prerequisite_blocked")
         groups[skill.split(".", 1)[0]].append({
@@ -180,6 +184,8 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
             "formative_completed": skill in taught or skill in practiced,
             "released_activities": len(available), "remaining_activities": len(remaining),
             "inventory_status": activity_status,
+            "prerequisite_mapping_blocked_activities": mapping_blocked,
+            "prerequisite_graph_defined": skill in prerequisites,
             "prerequisites": sorted(set(prerequisites.get(skill, {}).get("prerequisites", []))),
             "unmet_prerequisites": blockers,
             "review_due": skill in due_skills, "repair_open": skill in repair_skills,
@@ -190,7 +196,9 @@ def curriculum_tracker(*, language, required, records, completed, mastery_levels
                 for s in ("mastered", "developing", "learning", "unmeasured")},
                 "review_due": sum(r["review_due"] for r in rows),
                 "repair_open": sum(r["repair_open"] for r in rows),
-                "content_gap": sum(r["inventory_status"] == "no_release" and r["status"] != "mastered" for r in rows)}
+                "content_gap": sum(r["inventory_status"] == "no_release" and r["status"] != "mastered" for r in rows),
+                "prerequisite_mapping_blocked_activities": sum(r["prerequisite_mapping_blocked_activities"] for r in rows),
+                "skills_without_graph_definition": sum(not r["prerequisite_graph_defined"] for r in rows)}
     rows = [r for group in groups.values() for r in group]
     return {"version": 1, "summary": summarize(rows), "domains": [
         {"domain": domain, **summarize(group), "skills": group}
