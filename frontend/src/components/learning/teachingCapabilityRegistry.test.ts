@@ -31,3 +31,17 @@ it("converts semantic snapshots once into the existing notebook frame contract",
     visual:{kind:"network",nodes:[{id:"a",label:"A",x:0,y:0}],edges:[],directed:false},
   }]);
 });
+it("preserves tabular rows and graph state as accessible visual projections",()=>{
+  const frames=toTeachingFrames([{title:"Traverse",detail:"Visit node 1.",cells:[],
+    headers:["Node","Parent"],rows:[[0,null],[1,0]],rowIds:["root","child"],stage:"Queue update",
+    graph:{n:2,edges:[[0,1]],active:1,visited:[0,1]},coordinate:{x:-2,y:3},
+  }],"Traversal state");
+  expect(frames[0].visuals).toEqual([
+    {kind:"table",label:"Traversal state",headers:["Node","Parent"],rows:[["0","NULL"],["1","0"]],row_ids:["root","child"],stage:"Queue update"},
+    {kind:"network",directed:false,edges:[{from:"0",to:"1"}],nodes:[
+      {id:"0",label:"0",x:180+130*Math.cos(-Math.PI/2),y:105+78*Math.sin(-Math.PI/2),status:"checked"},
+      {id:"1",label:"1",x:180+130*Math.cos(Math.PI/2),y:105+78*Math.sin(Math.PI/2),status:"active"},
+    ]},
+    {kind:"coordinates",x:-2,y:3,extent:3},
+  ]);
+});

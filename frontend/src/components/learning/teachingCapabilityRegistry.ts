@@ -46,6 +46,37 @@ export function validateTeachingCapability(profile:TeachingCapabilityProfile,eng
   }
   return errors;
 }
-export function toTeachingFrames(frames:{title:string;detail:string;source_line?:number;visual?:PracticeFrame["visual"];cells:{label:string;value:string}[]}[]):PracticeFrame[] {
-  return frames.map(frame=>({layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,...(frame.visual?{visual:frame.visual}:{})}));
+type TeachingSnapshot={
+  title:string;detail:string;source_line?:number;visual?:PracticeFrame["visual"];
+  cells:{label:string;value:string}[];headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;
+  graph?:{n:number;edges:[number,number][];active:number;visited:number[]};coordinate?:{x:number;y:number};
+};
+function displayValue(value:unknown):string {
+  if(value===null)return "NULL";
+  if(value===undefined)return "—";
+  if(typeof value==="string")return value;
+  if(typeof value==="number"||typeof value==="boolean")return String(value);
+  return JSON.stringify(value);
+}
+export function toTeachingFrames(frames:TeachingSnapshot[],label="Computed teaching state"):PracticeFrame[] {
+  return frames.map(frame=>{
+    const visuals:NonNullable<PracticeFrame["visuals"]>=[];
+    if(frame.headers?.length&&frame.rows){
+      visuals.push({kind:"table",label,headers:frame.headers,rows:frame.rows.map(row=>row.map(displayValue)),...(frame.rowIds?{row_ids:frame.rowIds}:{}),...(frame.stage?{stage:frame.stage}:{})});
+    }
+    if(frame.graph){
+      const graph=frame.graph;
+      visuals.push({kind:"network",directed:false,edges:graph.edges.map(([from,to])=>({from:String(from),to:String(to)})),nodes:Array.from({length:graph.n},(_,index)=>{
+        const angle=-Math.PI/2+2*Math.PI*index/graph.n;
+        const visited=graph.visited.includes(index);
+        return {id:String(index),label:String(index),x:180+130*Math.cos(angle),y:105+78*Math.sin(angle),status:index===graph.active?"active":visited?"checked":"idle"};
+      })});
+    }
+    if(frame.coordinate){
+      const {x,y}=frame.coordinate;
+      visuals.push({kind:"coordinates",x,y,extent:Math.max(1,Math.abs(x),Math.abs(y))});
+    }
+    return {layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,
+      ...(frame.visual?{visual:frame.visual}:{}),...(visuals.length?{visuals}:{})};
+  });
 }

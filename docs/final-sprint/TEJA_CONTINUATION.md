@@ -2,6 +2,14 @@
 
 Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven-stream design queue. The branch fast-forward pull began at `089e44d8e820c70dbc837daedfcde7c316890128` with a clean working tree. The original Java notebook still matches blob `f979bf996579f291968d8d9cf2b37ead097a6415`. The older [worker merge checkpoint](TEJA_WORKER_MERGE_CHECKPOINT.md) records historical integration and PostgreSQL evidence.
 
+## Latest checkpoint — preserve complete teaching engine visuals in the shared replay
+
+The shared `toTeachingFrames` adapter now carries table headers, NULL-safe cell values, duplicate-safe row identities and stage captions into the existing `VisualReplay` renderer. It also projects graph traversal metadata into the current network graphic and coordinates into the current coordinate graphic. Computed lesson scenes can show a relation table alongside graph or coordinate state, while old single-visual frames retain their existing behavior. This uses the established lesson player and scene renderer; it adds no demo model, route, question, learner state or second runtime.
+
+Verification: the registry adapter and six adjacent scene suites passed 51/51. `npm run typecheck` passed. `npm run build` passed in 46.66 seconds and prerendered nine public compiler routes; existing large-chunk and ineffective `CuratedRevision` dynamic-import warnings remain. `backend/tests/test_teja_module_batch.py` passed 101/101; the question release/practice/assessment backend suites passed 35 tests. The 100-candidate ledger still has 100/100 scene, formative, independent, diagnostic-repair-retest, retrieval and release cells `UNVERIFIED`; 24 candidates have an interactive model and 76 are unbound. No gate state was changed.
+
+Next: inspect only the bounded source-backed candidate metadata and registered deterministic engines, then implement the next reusable capability with a tested learner-visible projection. Bind it to exact lesson IDs only after source semantics match. Continue improving the trusted question resolver and measure real catalog/runtime performance; current audit evidence still reports zero certified release candidates, so planned inventory counts must not be surfaced as delivered supply. Question count label checkpoint: `a5a70d18`. Rollback: revert the shared renderer/projection implementation commit, then revert its checkpoint update if required.
+
 ## Latest checkpoint — scoped released formative question count (runtime checkpoint `cc4f075d`)
 
 `PracticeLibrary` identifies its displayed API total as “matching released formative questions.” This count comes from the authenticated `/api/v1/questions/browse` release-resolver path with `format=single`; the endpoint excludes assessment-only reserved items and applies active subject, skill, topic, difficulty and type filters. The label does not present it as the entire 15,500-item plan. No question source, release approval, assessment family or count was changed.

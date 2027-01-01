@@ -7,7 +7,7 @@ import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabil
 type ModelResult = {
   frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string}[];board?:{
     rows:string[][];active?:[number,number];path?:[number,number][];selected?:[number,number][];
-  }}[];
+  };headers?:string[];rows?:unknown[][];rowIds?:string[];stage?:string;graph?:{n:number;edges:[number,number][];active:number;visited:number[]};coordinate?:{x:number;y:number}}[];
   result:number|string|null;
   source?:string;
 };
@@ -28,7 +28,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   }
   const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
     ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
-  }))):[];
+  })),profile.title):[];
   return <div className="space-y-4">
     <form className="space-y-4" onSubmit={event=>{event.preventDefault();execute()}}>
       {profile.fields.map(field=><label className="block text-sm font-medium" key={field.key}>

@@ -24,6 +24,11 @@ function Graphic({visual}: {visual: VisualGraphic}) {
       <strong>{v}</strong><span>Index {i}</span>
     </div>)}
   </div>;
+  if (visual.kind === "table") return <div className="vr-table-scroll"><table className="vr-data-table" aria-label={visual.label}>
+    {visual.stage&&<caption>{visual.stage}</caption>}
+    <thead><tr>{visual.headers.map((header,index)=><th scope="col" key={index}>{header}</th>)}</tr></thead>
+    <tbody>{visual.rows.map((row,index)=><tr key={visual.row_ids?.[index]!==undefined?visual.row_ids[index]+":"+index:index}>{row.map((value,column)=><td key={column}>{value}</td>)}</tr>)}</tbody>
+  </table></div>;
   if (visual.kind === "network") {
     const nodes = new Map(visual.nodes.map(n=>[n.id,n]));
     return <svg className="vr-svg" viewBox="0 0 360 210" role="img"
@@ -121,6 +126,7 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
     {source&&<pre id={workspaceId+"-source"} role="tabpanel" aria-labelledby={workspaceId+"-source-tab"} className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
     <div id={workspaceId+"-state"} role={source?"tabpanel":undefined} aria-labelledby={source?workspaceId+"-state-tab":undefined} key={index} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
+      {frame.visuals?.map((visual,visualIndex)=><Graphic key={visualIndex} visual={visual}/>)}
       <div className="vr-cells">
         {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
           <span>{c.label}</span><strong>{c.value}</strong>

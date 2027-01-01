@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import {afterEach,describe,expect,it,vi} from "vitest";
-import {act,cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {act,cleanup,fireEvent,render,screen,within} from "@testing-library/react";
 import VisualReplay from "./VisualReplay";
 afterEach(()=>{cleanup();vi.useRealTimers();});
 const frames=[
@@ -127,5 +127,15 @@ describe("VisualReplay",()=>{
     expect(screen.getByText("Update state")).toBeTruthy();
     fireEvent.click(screen.getByRole("button",{name:"Previous"}));
     expect(screen.getByText("Initial input")).toBeTruthy();
+  });
+  it("renders table visuals supplied by the shared teaching frame adapter",()=>{
+    render(<VisualReplay frames={[{layout:"relation",caption:"A changed relation.",cells:[],visuals:[{
+      kind:"table",label:"Relation state",headers:["Key","Value"],rows:[["A","NULL"],["A","7"]],row_ids:["left-1","left-1"],stage:"After left join",
+    }]}]} title="Relation"/>);
+    const table=screen.getByRole("table",{name:"Relation state"});
+    expect(within(table).getByText("After left join")).toBeTruthy();
+    expect(within(table).getAllByText("A")).toHaveLength(2);
+    expect(within(table).getByText("NULL")).toBeTruthy();
+    expect(within(table).getByText("7")).toBeTruthy();
   });
 });
