@@ -8,6 +8,8 @@ from app.services import question_store
 from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL, LANGUAGES, preparation_coverage
 from app.services.skill_taxonomy import all_canonical_ids
 from app.services.daily_planner import daily_planner
+from app.services.candidate_catalog import build_candidates
+from app.services.preparation_schedule import content_block_reason, requires_guided_practice
 from app.services.formative_progress import project_history
 from app.content.curriculum.registry import get_lesson_dict
 from datetime import datetime
@@ -67,17 +69,23 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
                             day=datetime.now(ZoneInfo("Asia/Kolkata")).date())
     # Use the exact same released candidates and prerequisite thresholds as Today.
     # Browsing is not a second scheduler, and never writes evidence or grants mastery.
-    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,*additional_languages,"sql")
+    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,*additional_languages)
              and r.kind in {"lesson","practice","assessment"} and r.available
              and r.trust.upper()=="TRUSTED" and r.publication.upper()=="PUBLISHED"]
-    known={s.skill_id for s in snapshot["signals"] if s.mastery is not None}
-    practice_ready={r.skill_id for r in records if r.kind=="practice" and (r.content_id,r.version) not in history["completed_content"] and all(levels.get(p,0)>=3 for p in r.prerequisites)}
+    known={s.skill_id for s in snapshot["signals"] if s.mastery is not None and s.independent_count > 0}
+    candidates={c.action_id:c for c in build_candidates(records, levels)}
+    blockers={c.action_id:content_block_reason(c, known=c.skill_id in known, language=language,
+        additional_languages=additional_languages, taught_skills=history["taught_skills"],
+        completed_content=history["completed_content"]) for c in candidates.values()}
+    practice_ready={c.skill_id for c in candidates.values()
+                    if c.kind=="practice" and blockers[c.action_id] is None}
     sections={}
     activities=[]
     def section(domain_key):
         return sections.setdefault(domain_key, {"domain":domain_key,"skills":set(),
             "released_lessons":0,"released_practice":0,"available_checks":0,
-            "eligible_activities":0,"completed_lessons":0,"completed_practice":0})
+            "eligible_activities":0,"completed_lessons":0,"completed_practice":0,
+            "prerequisite_mapping_blocked_activities":0})
     public={q["id"]:q for q in snapshot["questions"]}
     for r in records:
         sid=r.skill_id
@@ -87,11 +95,12 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         complete=(r.content_id,r.version) in history["completed_content"]
         if complete and r.kind in {"lesson","practice"}:
             entry["completed_lessons" if r.kind=="lesson" else "completed_practice"]+=1
-        ready=all(levels.get(p,0)>=3 for p in r.prerequisites)
-        if r.kind in {"practice","assessment"} and not (sid in known or sid in history["taught_skills"]):
-            ready=False
-        if r.kind=="assessment" and sid not in known and sid in practice_ready and sid not in history["practiced_skills"]:
-            ready=False
+        blocked=blockers[r.action_id]
+        if blocked is None and requires_guided_practice(candidates[r.action_id],
+                known=sid in known, practice_ready=practice_ready, practiced_skills=history["practiced_skills"]):
+            blocked="guided_practice_first"
+        if not complete and blocked=="prerequisite_mapping_unknown":
+            entry["prerequisite_mapping_blocked_activities"]+=1
         relation="shared_pattern"
         if r.kind=="practice":
             q=public.get(r.content_id)
@@ -106,12 +115,17 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         else:
             title="Independent check: "+sid.replace("."," · ").replace("_"," ")
             destination="/prepare/assessment/"+sid
-        eligible=ready and not complete
+        eligible=blocked is None and not complete
         entry["eligible_activities"]+=int(eligible)
         activities.append({"id":r.action_id,"title":title,"domain":r.domain,"kind":r.kind,
             "minutes":r.minutes,"difficulty":"mixed","launchable":eligible,
             "destination":destination if eligible else None,"skill_id":sid,"relevance":relation,
-            "reason":"Already completed" if complete else "Learn required foundations first" if not ready else
+            "blocked_reason":blocked if not eligible else None,
+            "reason":"Already completed" if complete else
+                     "Platform prerequisite mapping is incomplete" if blocked=="prerequisite_mapping_unknown" else
+                     "Learn required foundations first" if blocked in {"prerequisites_not_met","independent_evidence_missing"} else
+                     "Complete guided practice before the first check" if blocked=="guided_practice_first" else
+                     "Activity is unavailable" if blocked else
                      "Source company tag (not verified past-exam attribution)" if relation=="source_company_tag" else
                      "Shared skill preparation"})
     # Keep uncovered role skills visible. Count independent mastery separately
