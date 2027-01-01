@@ -1,206 +1,118 @@
-import asyncio
+"""Canonical evidence gates, independent of obsolete document-store counters."""
+from types import SimpleNamespace
+from uuid import uuid4
 
+import pytest
+from fastapi import HTTPException
+from sqlalchemy.ext.asyncio import async_sessionmaker
+
+from app import database
+from app.models.identity import User
+from app.models.learning import Skill
 from app.routes import adaptive_learning as adaptive_routes
 from app.services import adaptive_learning as adaptive_service
-from app.services.adaptive_learning import (
-    _assessment_summary,
-    _calculate_mastery_score,
-    _is_mastery_evidence_activity,
-    record_learning_activity,
-)
+from app.services.evidence_aggregate import independent_summary
+from app.services.postgres_learning import PostgresLearningService
+from tests.pg_release_fixture import isolated_pg_engine
+from tests.test_postgres_learning import owned_check
+
+
+def attempt(q, passed=True, evidence_type="independent", **meta):
+    return SimpleNamespace(
+        question_id=q, passed=passed, evidence_type=evidence_type,
+        encounter_id=uuid4(), assessment_session_id=uuid4(), attempt_number=1,
+        attempt_metadata={"server_graded": True, "trust_status": "TRUSTED",
+                          "difficulty": "medium", **meta},
+    )
 
 
 def test_only_server_graded_assessments_count_toward_mastery():
-    assert _is_mastery_evidence_activity({
-        "type": "quiz_answer",
-        "source": "server",
-        "success": True,
-    })
-    assert _is_mastery_evidence_activity({
-        "type": "lesson_assessment",
-        "source": "server",
-        "success": False,
-        "question_count": 10,
-        "correct_count": 4,
-    })
-    assert _is_mastery_evidence_activity({
-        "type": "diagnostic",
-        "source": "server",
-        "success": True,
-    })
+    result = independent_summary([attempt("a"), attempt("b", False),
+        attempt("c", server_graded=False), attempt("d", trust_status="DRAFT")])
+    assert result["distinct_questions"] == 2
+    assert result["correct"] == 1
 
 
-def test_engagement_and_client_telemetry_never_certify_mastery():
-    assert not _is_mastery_evidence_activity({"type": "lesson_step", "success": True})
-    # Legacy events without an explicit server provenance marker are not
-    # silently trusted: older clients could write arbitrary event types.
-    assert not _is_mastery_evidence_activity({"type": "quiz_answer", "success": True})
-    assert not _is_mastery_evidence_activity({"type": "lesson_complete", "success": True})
-    assert not _is_mastery_evidence_activity({
-        "type": "quiz_answer",
-        "source": "client_self_reported",
-        "success": True,
-    })
-    assert not _is_mastery_evidence_activity({"type": "self_reported", "success": True})
+@pytest.mark.parametrize("kind", ["lesson_step", "lesson_complete", "self_reported", "assisted"])
+def test_engagement_and_client_telemetry_never_certify_mastery(kind):
+    assert independent_summary([attempt("q", evidence_type=kind)])["level"] == 0
 
 
 def test_mastery_requires_repeated_question_level_evidence():
-    one_lucky_answer = _calculate_mastery_score(1, 1)
-    five_correct_answers = _calculate_mastery_score(5, 5)
-    ten_correct_answers = _calculate_mastery_score(10, 10)
-
-    assert one_lucky_answer < 10
-    assert five_correct_answers < 50
-    assert ten_correct_answers == 45
-    assert _calculate_mastery_score(20, 20) == 100
-    assert _calculate_mastery_score(0, 10) == 5
-    assert _calculate_mastery_score(0, 0) == 0
+    assert independent_summary([attempt("same") for _ in range(20)])["level"] == 1
+    assert independent_summary([attempt(str(i)) for i in range(6)])["level"] == 3
+    assert independent_summary([attempt(str(i)) for i in range(20)])["level"] == 4
 
 
-def test_mastery_score_clamps_invalid_counts():
-    assert _calculate_mastery_score(12, 10) == 45
-    assert _calculate_mastery_score(-3, 10) == 5
-    assert _calculate_mastery_score(0, -1) == 0
+def test_malformed_evidence_is_not_clamped_into_a_valid_attempt():
+    no_session, no_encounter, retry = [attempt(q) for q in ("a", "b", "c")]
+    no_session.assessment_session_id = None
+    no_encounter.encounter_id = None
+    retry.attempt_number = 2
+    result = independent_summary([no_session, no_encounter, retry, attempt("d", 1)])
+    assert result["distinct_questions"] == result["score"] == 0
 
 
-
-def test_public_activity_endpoint_discards_client_claimed_correctness(monkeypatch):
-    captured = {}
-
-    async def fake_record(_user_id, activity):
-        captured.update(activity)
-        return {"status": "success", "score_delta": 0}
-
-    monkeypatch.setattr(adaptive_routes, "record_learning_activity", fake_record)
-    response = asyncio.run(adaptive_routes.record_activity(
-        {
-            "domain_id": "sql",
-            "type": "quiz_answer",
-            "success": True,
-            "score_impact": 100,
-            "correct_count": 100,
-            "question_count": 100,
-        },
-        {"id": "learner-1"},
-    ))
-
-    assert response["mastery_updated"] is False
-    assert captured == {
-        "domain_id": "sql",
-        "type": "self_reported",
-        "success": False,
-        "score_impact": 0,
-        "source": "client_self_reported",
-    }
+async def test_public_activity_endpoint_discards_client_claimed_correctness():
+    result = await adaptive_routes.record_activity(
+        {"domain_id": "sql", "success": True, "score": 10, "server_graded": True},
+        {"id": "learner-1"})
+    assert result == {"user_id": "learner-1", "recorded": False,
+                      "mastery_updated": False, "evidence_id": None, "status": "formative_only"}
 
 
-def test_activity_writer_rejects_untrusted_domain_paths():
-    result = asyncio.run(record_learning_activity(
-        "learner-1",
-        {"domain_id": "skills.$set.score", "type": "quiz_answer", "success": True},
-    ))
-    assert result["status"] == "error"
+def test_assessment_summary_separates_accuracy_from_evidence_volume():
+    result = independent_summary([attempt("a")])
+    assert result["score"] == 10 and result["level"] == 1
+    assert result["distinct_questions"] == 1
 
 
-
-def test_assessment_summary_separates_skill_score_from_domain_coverage():
-    summary = _assessment_summary({
-        "arrays_hashing": {"score": 70, "total_attempts": 10, "correct_count": 8},
-        "sql": {"score": 0, "total_attempts": 0, "correct_count": 0},
-    })
-
-    assert summary["overall_score"] == 70
-    assert summary["assessed_domains"] == 1
-    assert summary["domain_coverage_pct"] == 50
-    assert summary["total_attempts"] == 10
-    assert summary["overall_accuracy"] == 80
+def test_assessment_summary_handles_new_learner_without_evidence():
+    result = independent_summary([])
+    assert result["distinct_questions"] == result["score"] == result["level"] == 0
+    assert result["observations"] == []
 
 
-def test_assessment_summary_handles_a_new_learner_without_evidence():
-    summary = _assessment_summary({
-        "arrays_hashing": {"score": 0, "total_attempts": 0, "correct_count": 0},
-        "sql": {"score": 0, "total_attempts": 0, "correct_count": 0},
-    })
-
-    assert summary["overall_score"] == 0
-    assert summary["assessed_domains"] == 0
-    assert summary["domain_coverage_pct"] == 0
-
-
-
-class _Cursor:
-    def __init__(self, documents):
-        self.documents = documents
-
-    async def to_list(self, _limit):
-        return list(self.documents)
+@pytest.fixture
+async def learner(isolated_pg_engine, monkeypatch):
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    monkeypatch.setattr(database, "_session_factory", factory)
+    async with factory.begin() as session:
+        user = User(email="evidence@test.dev", password_hash="fixture", name="Evidence")
+        skill = Skill(name="coding.variables", topic="variables", difficulty="easy", is_active=True)
+        session.add_all([user, skill])
+        await session.flush()
+    return factory, user, skill
 
 
-class _Collection:
-    def __init__(self, documents=None):
-        self.documents = documents or []
-
-    def find(self, _query):
-        return _Cursor(self.documents)
-
-
-class _Cache:
-    async def get(self, *_args):
-        return None
-
-    async def set(self, *_args, **_kwargs):
-        return None
+async def test_activity_writer_rejects_untrusted_domain_paths(learner):
+    factory, user, skill = learner
+    with pytest.raises(HTTPException) as error:
+        await adaptive_service.record_learning_activity(str(uuid4()), {"question_id": "q"})
+    assert error.value.status_code == 404
+    with pytest.raises(HTTPException) as error:
+        await adaptive_service.record_learning_activity(str(user.id),
+            {"domain_id": "skills.$set.score", "type": "quiz_answer", "success": True})
+    assert error.value.status_code == 422
+    assert (await adaptive_service.assess_user_skills(str(user.id)))["skills"] == []
 
 
-def test_assess_user_skills_ignores_lesson_completion_and_step_engagement(monkeypatch):
-    monkeypatch.setattr(adaptive_service, "cache", _Cache())
-    monkeypatch.setattr(adaptive_service, "solved_problems_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "submissions_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "question_answers_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "learning_progress_collection", _Collection([
-        {
-            "user_id": "learner-1",
-            "activities": [
-                {"domain_id": "arrays_hashing", "type": "lesson_step", "success": True},
-                {"domain_id": "arrays_hashing", "type": "lesson_complete", "success": True},
-                {"domain_id": "arrays_hashing", "type": "self_reported", "success": True},
-            ],
-        }
-    ]))
-
-    result = asyncio.run(adaptive_service.assess_user_skills("learner-1"))
-
-    skill = result["skills"]["arrays_hashing"]
-    assert skill["total_attempts"] == 0
-    assert skill["score"] == 0
-    assert result["assessed_domains"] == 0
-    assert result["domain_coverage_pct"] == 0
+async def test_assess_user_skills_ignores_lesson_completion_and_step_engagement(learner):
+    factory, user, skill = learner
+    async with factory.begin() as session:
+        for kind in ["lesson_step", "lesson_complete", "self_reported"]:
+            await PostgresLearningService(session).record_activity(user.id, "practice", 10,
+                {"skill_id": str(skill.id), "question_id": kind, "source": kind,
+                 "server_graded": True}, award_reward=False)
+    assert (await adaptive_service.assess_user_skills(str(user.id)))["skills"] == []
 
 
-def test_assess_user_skills_counts_server_graded_assessment_questions(monkeypatch):
-    monkeypatch.setattr(adaptive_service, "cache", _Cache())
-    monkeypatch.setattr(adaptive_service, "solved_problems_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "submissions_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "question_answers_collection", _Collection())
-    monkeypatch.setattr(adaptive_service, "learning_progress_collection", _Collection([
-        {
-            "user_id": "learner-1",
-            "activities": [{
-                "domain_id": "sql",
-                "type": "lesson_assessment",
-                "source": "server",
-                "success": True,
-                "question_count": 10,
-                "correct_count": 8,
-            }],
-        }
-    ]))
-
-    result = asyncio.run(adaptive_service.assess_user_skills("learner-1"))
-
-    skill = result["skills"]["sql"]
-    assert skill["total_attempts"] == 10
-    assert skill["correct_count"] == 8
-    assert skill["accuracy"] == 80
-    assert skill["score"] == 37
-    assert result["assessed_domains"] == 1
+async def test_assess_user_skills_counts_server_graded_assessment_questions(learner, monkeypatch):
+    factory, user, skill = learner
+    async with factory.begin() as session:
+        await owned_check(session, user, skill, monkeypatch, ["0", "1", "0"])
+    result = await adaptive_service.assess_user_skills(str(user.id))
+    assert len(result["skills"]) == 1
+    state = result["skills"][0]
+    assert state["total_attempts"] == state["distinct_questions"] == 3
+    assert state["id"] == str(skill.id)

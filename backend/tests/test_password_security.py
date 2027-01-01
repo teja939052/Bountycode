@@ -129,75 +129,58 @@ class TestDecodeToken:
             decode_token("not_a_valid_token")
         assert "Invalid or expired" in str(exc_info.value)
 
-    def test_decode_wrong_secret_raises(self, mocker):
+    def test_decode_wrong_secret_raises(self, monkeypatch):
         from app.config import get_settings
         original_secret = get_settings().JWT_SECRET
         token = create_access_token("user123")
         try:
-            mocker.patch.object(get_settings(), "JWT_SECRET", "different_secret")
+            monkeypatch.setattr(get_settings(), "JWT_SECRET", "different_secret")
             with pytest.raises(Exception):
                 decode_token(token)
         finally:
-            mocker.patch.object(get_settings(), "JWT_SECRET", original_secret)
+            monkeypatch.setattr(get_settings(), "JWT_SECRET", original_secret)
 
 
 class TestFinalizeUser:
-    """Tests for user payload sanitization and admin role computation."""
+    """Sanitized PostgreSQL User projection and server-authoritative admin role."""
+
+    @staticmethod
+    def user(**overrides):
+        from app.models.identity import User
+        from uuid import UUID
+        return User(**{"id":UUID("507f1f77-bcf8-6cd7-9943-901100000000"),
+                       "email":"test@example.invalid","name":"Test User",
+                       "password_hash":"hashed_password","plan":"free",**overrides})
 
     def test_strips_password_hash(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "password_hash": "hashed_password",
-        }
-        result = _finalize_user(user)
+        result = _finalize_user(self.user())
         assert result.get("password_hash") is None
+        assert "hashed_password" not in str(result)
 
-    def test_sets_id_from_object_id(self):
-        from bson import ObjectId
-        user = {
-            "_id": ObjectId("507f1f77bcf86cd799439011"),
-            "email": "test@example.com",
-        }
-        result = _finalize_user(user)
-        assert result["id"] == "507f1f77bcf86cd799439011"
+    def test_sets_id_from_postgresql_uuid(self):
+        user = self.user()
+        assert _finalize_user(user)["id"] == str(user.id)
 
-    def test_sets_admin_for_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "sridevi72901@gmail.com",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
+    def test_sets_admin_for_admin_email(self, monkeypatch):
+        monkeypatch.setattr(get_settings(),"ADMIN_EMAILS","owner@example.invalid")
+        monkeypatch.setattr(get_settings(),"ADMIN_USER_ID","")
+        result = _finalize_user(self.user(email="owner@example.invalid"))
+        assert result["is_admin"] is True and result["role"] == "admin"
 
-    def test_no_admin_for_non_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "regular@example.com",
-        }
-        result = _finalize_user(user)
-        assert result.get("is_admin") is False
-        assert result.get("role") is None
+    def test_no_admin_for_non_admin_email(self, monkeypatch):
+        monkeypatch.setattr(get_settings(),"ADMIN_EMAILS","owner@example.invalid")
+        monkeypatch.setattr(get_settings(),"ADMIN_USER_ID","")
+        result = _finalize_user(self.user(email="regular@example.invalid",plan="pro"))
+        assert result["is_admin"] is False and result["role"] is None
 
-    def test_admin_email_case_insensitive(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "SRIDEVI72901@GMAIL.COM",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
+    def test_admin_email_case_insensitive(self, monkeypatch):
+        monkeypatch.setattr(get_settings(),"ADMIN_EMAILS","owner@example.invalid")
+        monkeypatch.setattr(get_settings(),"ADMIN_USER_ID","")
+        result = _finalize_user(self.user(email="OWNER@EXAMPLE.INVALID"))
+        assert result["is_admin"] is True and result["role"] == "admin"
 
     def test_preserves_other_fields(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "name": "Test User",
-            "plan": "pro",
-            "diamonds": 100,
-        }
-        result = _finalize_user(user)
+        result = _finalize_user(self.user(name="Test User",plan="pro",honor=100))
         assert result["name"] == "Test User"
         assert result["plan"] == "pro"
-        assert result["diamonds"] == 100
+        assert result["honor"] == 100

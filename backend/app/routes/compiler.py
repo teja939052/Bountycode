@@ -7,6 +7,9 @@ from app.database import get_session
 from app.models.operations import AnalyticsEvent
 from app.middleware.auth import get_current_user, optional_get_current_user
 from app.services.code_executor import CodeExecutionEngine
+from app.services.compiler_diagnostics import attach_practice_diagnostics
+from app.services.compiler_repair import verify_owned_mission, attach_owned_repair
+from app.services.code_tracer import TRACE_UNAVAILABLE_MESSAGE
 from app.services.job_queue import get_job_queue, Job, JobType, JobStatus
 from app.services.websocket_manager import get_connection_manager, WSEvents
 from app.config import get_settings
@@ -27,6 +30,7 @@ class ExecuteCodeRequest(BaseModel):
     stdin: Optional[str] = Field(default="", max_length=50000)
     timeout: Optional[int] = Field(default=5, ge=1, le=30)
     async_mode: bool = Field(default=False, description="Run asynchronously via job queue")
+    repair_mission_id: Optional[UUID] = Field(default=None, description="Optionally route a failed practice run to an existing owned repair mission")
 
     def model_post_init(self, __context) -> None:
         if self.language.lower() not in SUPPORTED_LANGUAGE_IDS:
@@ -43,6 +47,7 @@ class ExecuteTestCasesRequest(BaseModel):
     timeout: Optional[int] = Field(default=5, ge=1, le=30)
     async_mode: bool = Field(default=False, description="Run asynchronously via job queue")
     function_name: str = Field(default="", max_length=64, description="Entry function for function-call grading")
+    function_contract: Optional[dict] = Field(default=None, description="Explicit typed function contract (formative only)")
 
     def model_post_init(self, __context) -> None:
         if self.language.lower() not in SUPPORTED_LANGUAGE_IDS:
@@ -114,6 +119,9 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
             detail="Code execution is temporarily unavailable. Your saved work is safe. Please try again shortly.",
         )
 
+    if req.repair_mission_id is not None:
+        await verify_owned_mission(user["id"], req.repair_mission_id)
+
     # Always cap the runtime timeout to the configured ceiling so a malicious or
     # malformed request can't pin a worker for minutes.
     max_timeout = settings.SANDBOX_TIMEOUT if not (req.async_mode or settings.DOCKER_SANDBOX_ENABLED) else settings.PISTON_TIMEOUT
@@ -128,6 +136,7 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
                 "language": req.language,
                 "stdin": req.stdin or "",
                 "timeout": timeout,
+                "repair_mission_id": str(req.repair_mission_id) if req.repair_mission_id else None,
             },
             user_id=user["id"],
             priority=5,
@@ -142,7 +151,8 @@ async def execute_code(req: ExecuteCodeRequest, user=Depends(get_current_user)):
             stdin=req.stdin or "",
             timeout=timeout,
         )
-        return result
+        response = await attach_practice_diagnostics(result, req.code, req.language)
+        return await attach_owned_repair(response, user["id"], req.repair_mission_id)
 
 
 @router.post("/execute-test-cases")
@@ -171,6 +181,7 @@ async def execute_test_cases(req: ExecuteTestCasesRequest, user=Depends(get_curr
                 "test_cases": req.test_cases,
                 "timeout": timeout,
                 "function_name": req.function_name or "",
+                "function_contract": req.function_contract,
             },
             user_id=user["id"],
             priority=5,
@@ -184,6 +195,8 @@ async def execute_test_cases(req: ExecuteTestCasesRequest, user=Depends(get_curr
             language=req.language,
             test_cases=req.test_cases,
             function_name=getattr(req, "function_name", "") or "",
+            function_contract=req.function_contract,
+            timeout=timeout,
         )
 
 
@@ -258,31 +271,9 @@ class TraceCodeRequest(BaseModel):
 
 @router.post("/trace")
 async def trace_code_execution(req: TraceCodeRequest, user=Depends(get_current_user)):
-    """Generate an execution trace without running code in the API process."""
-    if req.language.lower() == "python":
-        # Both the synchronous AST tracer and queued trace worker previously
-        # reached in-process exec(). Do not route Python to either path.
-        raise HTTPException(
-            status_code=503,
-            detail="Python tracing is temporarily disabled until an isolated execution worker is available.",
-        )
-    if settings.DOCKER_SANDBOX_ENABLED:
-        job = Job(
-            type=JobType.EXECUTION_TRACE,
-            payload={
-                "code": req.code,
-                "language": req.language,
-                "stdin": req.stdin or "",
-            },
-            user_id=user["id"],
-            priority=3,
-        )
-        job_id = await job_queue.enqueue(job)
-        return {"job_id": job_id, "status": "queued", "message": "Trace generation queued."}
-    else:
-        return await engine.generate_execution_trace(
-            code=req.code,
-            language=req.language,
-            stdin=req.stdin or "",
-        )
-
+    """Return formative trace only when the isolated capability is enabled."""
+    from app.services.code_tracer import isolated_execution_trace
+    result = await isolated_execution_trace(req.code, req.language, req.stdin or "")
+    if not result["success"]:
+        raise HTTPException(status_code=503, detail=TRACE_UNAVAILABLE_MESSAGE)
+    return result
