@@ -76,6 +76,21 @@ jobs:
           set -euo pipefail
           [[ "$BOUNTYFORGE_TEAVM_SDK_SHA256" =~ ^[0-9a-f]{64}$ ]]
           bash compiler-browser/alternatives/run-static-js-candidate.sh "$GITHUB_WORKSPACE/teavm-research" "$RUNNER_TEMP/java-research/sdk.bin" "$RUNNER_TEMP/java-research/oracle.json" "$RUNNER_TEMP/java-research/results"
+      - name: Build isolated integrated runtime candidate
+        shell: bash
+        env:
+          BOUNTYFORGE_PARENTS: https://bountycode.pages.dev
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_BATCH_POLLS: 'true'
+          BOUNTYFORGE_RISTRETTO_REF: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          BOUNTYFORGE_TEAVM_CERT_DIR: ${{ runner.temp }}/java-research/results
+          BOUNTYFORGE_NATIVE_ORACLE: ${{ runner.temp }}/java-research/oracle.json
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal --target wasm32-wasip3
+          node compiler-browser/build-host.mjs "$RUNNER_TEMP/java-research/runtime-package"
+          node compiler-browser/verify-package.mjs "$RUNNER_TEMP/java-research/runtime-package"
+          node -e 'const fs=require("fs");const p=process.argv[1];const rows=JSON.parse(fs.readFileSync(p+"/runtime-inventory.json"));const size=prefix=>rows.filter(x=>x.path.startsWith(prefix)).reduce((n,x)=>n+x.size,0);fs.writeFileSync(process.argv[2],JSON.stringify({scope:"uncompressed built assets; not transfer size",allBytes:size(""),javaBytes:size("ristretto/")},null,2))' "$RUNNER_TEMP/java-research/runtime-package" "$RUNNER_TEMP/java-research/package-size.json"
       - name: Save research evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -92,3 +107,5 @@ jobs:
             ${{ runner.temp }}/java-research/results/lambda-*.json
             ${{ runner.temp }}/java-research/results/parity.json
             ${{ runner.temp }}/java-research/results/summary.json
+            ${{ runner.temp }}/java-research/package-size.json
+            ${{ runner.temp }}/java-research/runtime-package/runtime-inventory.json
