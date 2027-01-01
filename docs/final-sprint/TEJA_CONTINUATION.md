@@ -2,6 +2,16 @@
 
 Work on `codex/final-teja`. Start with the pinned PRD, module handbook and seven-stream design queue. The branch fast-forward pull began at `089e44d8e820c70dbc837daedfcde7c316890128` with a clean working tree. The original Java notebook still matches blob `f979bf996579f291968d8d9cf2b37ead097a6415`. The older [worker merge checkpoint](TEJA_WORKER_MERGE_CHECKPOINT.md) records historical integration and PostgreSQL evidence.
 
+## Latest checkpoint — curriculum coverage contract (`4efb7a729230c0826b25afe6009c9009049973eb`)
+
+The curriculum tracker reads Jagadeesh's `study/horizon` v1 fields `prerequisite_mapping_blocked_activities`, `skills_without_graph_definition` and per-skill `prerequisite_graph_defined` / blocked count. When those fields report a graph gap, the learner sees a platform coverage notice; the Coverage gaps filter includes affected skills and identifies their missing prerequisite map without turning it into learner work. Fields remain optional for old horizon payloads. Teja changes are limited to the frontend tracker; Jagadeesh's backend files were not merged or edited. The branch was read-only checked against `origin/codex/final-jagadeesh` at `0dd1de41`.
+
+Verification: `npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/experience/CurriculumTracker.test.tsx` passed 2/2. `npm run typecheck` passed. `npm run build` passed in 47.26 seconds and prerendered nine public compiler routes; existing large-chunk and ineffective `CuratedRevision` dynamic-import warnings remain. `git diff --check` passed. Generated `frontend/bundle-report.html` was restored and is not part of the commit. The user-directed removal of my uncommitted foundation-demo experiment left no demo changes in the worktree or this commit.
+
+Scope status: this UI change adds no module or question content and does not advance semantic, review, family, assessment, diagnostic-repair-retest, retrieval or release eligibility. The 2,200 slots and 15,500 items remain planning targets. The full frontend run performed earlier in this session was against the subsequently discarded demo-player experiment, not this committed source: 716 passed, one skipped, one failure from a legacy demo UI assertion and one SQL test timeout. It is not a current clean-branch suite result; rerun the full suite before a release decision.
+
+Next: continue immediately with the shared runtime and the real content/release throughput gates. Inspect only bounded contracts and indexed source metadata. Reconcile the Teja UI against Jagadeesh's current source/release eligibility and item-family APIs; surface measured approved/released counts and exact blocking causes, without creating placeholder modules or questions or changing trust status. Then select the next Teja-owned runtime integration task. No production readiness claim follows from this checkpoint. Roll back this UI batch by reverting `4efb7a729230c0826b25afe6009c9009049973eb`.
+
 ## Completed batches
 
 ### Shared teaching capability composition registry (after `89b8172b`)
