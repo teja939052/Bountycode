@@ -36,6 +36,33 @@ export const sqlGroupCountProfile={
  * The existing grouped model compares SUM/COUNT with an inclusive threshold;
  * its displayed average is a deterministic teaching projection.
  */
+/** Exact source binding: kinetic.sql.extension.045.v3 (Pre-filter aggregation inputs).
+ * The model displays paid/unpaid rows, then counts only rows retained by WHERE.
+ */
+export const sqlWhereBeforeGroupLessonId="kinetic.sql.extension.045.v3" as const;
+
+export const sqlWhereBeforeGroupProfile={
+  engine:"sqlGroup",
+  title:"Filter rows before grouping",
+  predictionLabel:"Predict customer IDs with paid orders (e.g. [1, 2])",
+  predictionProjection:"group-keys",
+  resultLabel:"Customer groups after the WHERE filter",
+  fields:[
+    {
+      key:"rows",
+      label:"Customer ID, order amount and status",
+      initial:"1:40:paid,1:25:unpaid,1:60:paid,2:30:unpaid,2:70:paid",
+      help:"Enter customer:amount:paid or customer:amount:unpaid rows separated by commas.",
+    },
+    {
+      key:"whereStatus",
+      label:"Status to keep before grouping",
+      initial:"paid",
+      help:"WHERE keeps only matching statuses before COUNT and SUM are calculated. Enter paid or unpaid.",
+    },
+  ],
+} satisfies TeachingCapabilityProfile;
+
 export const sqlGroupAverageLessonId="kinetic.sql.extension.044.v3" as const;
 
 export const sqlGroupAverageProfile={
@@ -88,4 +115,5 @@ export const sqlGroupCountExperiments:Readonly<Record<string,TeachingCapabilityP
   [sqlGroupCountLessonId]:sqlGroupCountProfile,
   [sqlGroupTotalLessonId]:sqlGroupTotalProfile,
   [sqlGroupAverageLessonId]:sqlGroupAverageProfile,
+  [sqlWhereBeforeGroupLessonId]:sqlWhereBeforeGroupProfile,
 });

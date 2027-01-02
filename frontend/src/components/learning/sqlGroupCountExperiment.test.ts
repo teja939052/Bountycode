@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
-import {sqlGroupCountExperiments,sqlGroupCountLessonId,sqlGroupCountProfile,sqlGroupTotalLessonId,sqlGroupTotalProfile,sqlGroupAverageLessonId,sqlGroupAverageProfile} from "./sqlGroupCountExperiment";
+import {sqlGroupCountExperiments,sqlGroupCountLessonId,sqlGroupCountProfile,sqlGroupTotalLessonId,sqlGroupTotalProfile,sqlGroupAverageLessonId,sqlGroupAverageProfile,sqlWhereBeforeGroupLessonId,sqlWhereBeforeGroupProfile} from "./sqlGroupCountExperiment";
 import {validateTeachingCapability} from "./teachingCapabilityRegistry";
 
 function initial(){return Object.fromEntries(sqlGroupCountProfile.fields.map(field=>[field.key,field.initial]))}
@@ -18,7 +18,7 @@ function oracle(rows:string,minCount:number){
 
 describe("source-bound grouped COUNT/HAVING capability",()=>{
   it("keeps count and total bindings on their exact lesson IDs",()=>{
-    expect(Object.keys(sqlGroupCountExperiments)).toEqual([sqlGroupCountLessonId,sqlGroupTotalLessonId,sqlGroupAverageLessonId]);
+    expect(Object.keys(sqlGroupCountExperiments)).toEqual([sqlGroupCountLessonId,sqlGroupTotalLessonId,sqlGroupAverageLessonId,sqlWhereBeforeGroupLessonId]);
     expect(sqlGroupCountLessonId).toBe("kinetic.sql.extension.042.v3");
     expect(sqlGroupCountProfile.engine).toBe("sqlGroup");
     expect(validateTeachingCapability(sqlGroupCountProfile,engineNames)).toEqual([]);
@@ -123,5 +123,63 @@ describe("source-bound grouped SUM/HAVING capability",()=>{
       .filter(([,aggregate])=>aggregate.sum>Number(threshold))
       .map(([id,aggregate])=>[id,aggregate.count,aggregate.sum]);
     expect(runLab("sqlGroup",{rows,sumThreshold:String(threshold)}).result).toEqual(oracle);
+  });
+});
+
+
+describe("source-bound WHERE-before-GROUP-BY capability",()=>{
+  it("binds the exact row-filter source to the existing grouped SQL model",()=>{
+    expect(sqlWhereBeforeGroupLessonId).toBe("kinetic.sql.extension.045.v3");
+    expect(sqlWhereBeforeGroupProfile.engine).toBe("sqlGroup");
+    expect(sqlGroupCountExperiments[sqlWhereBeforeGroupLessonId]).toBe(sqlWhereBeforeGroupProfile);
+    expect(validateTeachingCapability(sqlWhereBeforeGroupProfile,engineNames)).toEqual([]);
+  });
+
+  it("filters unpaid orders before grouping customer counts and totals",()=>{
+    const result=runLab("sqlGroup",{
+      rows:"1:40:paid,1:25:unpaid,1:60:paid,2:30:unpaid,2:70:paid",
+      whereStatus:"paid",
+    });
+    expect(result.frames[0].title).toBe("WHERE");
+    expect(result.frames[0].rows).toEqual([
+      [1,40,"paid","keep"],
+      [1,25,"unpaid","filter out"],
+      [1,60,"paid","keep"],
+      [2,30,"unpaid","filter out"],
+      [2,70,"paid","keep"],
+    ]);
+    expect(result.result).toEqual([[1,2,100],[2,1,70]]);
+    expect(result.frames.at(-1).detail).toContain("no HAVING filter");
+  });
+
+  it("applies WHERE before a separate HAVING sum condition",()=>{
+    const result=runLab("sqlGroup",{
+      rows:"1:40:paid,1:25:unpaid,1:60:paid,2:30:unpaid,2:70:paid",
+      whereStatus:"paid",
+      sumThreshold:"80",
+    });
+    expect(result.result).toEqual([[1,2,100]]);
+    expect(result.frames[0].title).toBe("WHERE");
+    expect(result.frames.at(-1).title).toBe("HAVING");
+  });
+
+  it.each([
+    ["1:10:paid,1:20:unpaid,2:30:paid","paid"],
+    ["1:5:unpaid,1:8:unpaid,2:1:paid","unpaid"],
+  ])("matches an independent pre-group filter oracle for %s where status is %s",(rows,status)=>{
+    const groups=rows.split(",").reduce((values,part)=>{
+      const [rawId,rawAmount,rowStatus]=part.split(":");
+      if(rowStatus!==status)return values;
+      const id=Number(rawId),amount=Number(rawAmount),current=values.get(id)??{count:0,sum:0};
+      values.set(id,{count:current.count+1,sum:current.sum+amount});
+      return values;
+    },new Map<number,{count:number;sum:number}>());
+    const oracle=[...groups].map(([id,aggregate])=>[id,aggregate.count,aggregate.sum]);
+    expect(runLab("sqlGroup",{rows,whereStatus:status}).result).toEqual(oracle);
+  });
+
+  it("rejects malformed status rows and unsupported WHERE values",()=>{
+    expect(()=>runLab("sqlGroup",{rows:"1:10:done",whereStatus:"paid"})).toThrow("Each row status must be paid or unpaid.");
+    expect(()=>runLab("sqlGroup",{rows:"1:10:paid",whereStatus:"pending"})).toThrow("Choose paid or unpaid for the WHERE status.");
   });
 });
