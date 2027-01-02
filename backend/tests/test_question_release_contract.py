@@ -119,6 +119,7 @@ async def test_lesson_exposed_reserved_question_cannot_be_retrieved_or_listed(mo
     monkeypatch.setattr(exposure, "lesson_choice_fingerprints", lambda: frozenset())
     assert await store.get_grading_question(raw["id"], session=session, allow_reserved=True) is not None
     assert len(await store.reserved_assessment_items(session)) == 1
+    assert await store.reserved_assessment_items(session, seen_families={("exact-choice", family)}) == []
 
 
 def test_intake_and_traversal_are_not_release_banks():
