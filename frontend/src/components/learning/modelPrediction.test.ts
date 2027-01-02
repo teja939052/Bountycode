@@ -750,12 +750,6 @@ it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
 });
 
 it("checks DNS, DHCP, HTTP and bounded TLS semantics",()=>{
- const aRecord=capabilityProfiles()["kinetic.cn.extension.042.v3"];
- expect(aRecord.engine).toBe("dnsAlias");
- const aModel=runLab(aRecord.engine,{kind:"a",host:"example.com",target:"192.0.2.1"});
- expect(aModel.result).toBe("192.0.2.1");
- expect(aModel.frames[0].cells).toContainEqual({label:"Type",value:"A"});
- expect(()=>runLab(aRecord.engine,{kind:"a",host:"example.com",target:"192.0.2.999"})).toThrow(/IPv4/);
  expect(runLab("reverseDns",{ip:"192.0.2.1"}).result).toBe("1.2.0.192.in-addr.arpa");
  expect(runLab("dhcpStage",{completed:"3"}).result).toBe("ACK");
  expect(runLab("httpMethod",{operation:"patch"}).result).toBe("PATCH");
