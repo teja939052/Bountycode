@@ -46,7 +46,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     clear();
     try {
       const next=runLab(profile.engine,inputs) as ModelResult;
-      if(lastRun&&profile.fields.some(field=>lastRun.inputs[field.key]!==inputs[field.key]))setComparison(lastRun);
+      setComparison(lastRun&&profile.fields.some(field=>lastRun.inputs[field.key]!==inputs[field.key]) ? lastRun : null);
       setLastRun({inputs:{...inputs},result:projectPrediction(next,profile.predictionProjection),frames:next.frames});
       setRun(next);
     }

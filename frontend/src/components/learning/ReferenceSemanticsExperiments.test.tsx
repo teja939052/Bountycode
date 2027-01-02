@@ -32,6 +32,8 @@ it("changing the default strategy produces a genuinely different result",async()
  expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("Step 1");
  expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("list A");
  expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("None");
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.queryByRole("region",{name:"Compare experiments"})).toBeNull();
 });
 
 it("aliasing and copying keep distinct list identities and computed outputs",async()=>{

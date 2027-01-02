@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Experiment comparison correction — 2027-01-02 IST
+
+Remote base `8e2884693687620d77be26ee92fe57968c64f468`. Re-running a computed experiment with unchanged inputs now clears the previous comparison instead of presenting stale results. Focused `ReferenceSemanticsExperiments.test.tsx` passed 6/6. No curriculum or release gates changed. Next: continue the previous checkpoint, including private assessment supply and v2 runtime integration. Roll back by reverting this commit.
+
 ## Python object bindings and Java hash equality scenes — 2027-01-02 IST
 
 Remote base `5ad87170a3617c8b60b1470d4fa522d96c2627a0` (tree `b1e4ce114e6e265f1e5caaf76f69a287adbf9fab`, verified remote ref). Added exact shared registry models for the authored `kinetic.python.001.v1` (`a=[1]; b=a; b.append(2); print(a)`) and `kinetic.java.023.v1` (separate new String objects with equal contents in HashMap lookup). Python renders directed name-to-object references together with synchronized source and list contents, and compares alias with shallow copy after prediction. Java compares actual signed String hash codes, content equality and lookup result including a real Aa/BB collision and NULL output; does not claim to expose JVM/HashMap internal bucket execution. All source projections and examples use bounded inputs and existing replay. Cohort interactive model bindings 37→39 / 100; all 100 scene/formative/independent/recovery/retrieval/release gates still UNVERIFIED. No source bank, assessment, trust or learner state changed.
