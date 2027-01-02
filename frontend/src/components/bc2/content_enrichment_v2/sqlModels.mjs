@@ -232,4 +232,15 @@ function sqlCorrelatedMean(input){
   return {frames,result:selected,rows};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean};
+function sqlAll(input){
+  const raw=String(input.values??"").trim(),values=raw?raw.split(",").map(value=>value.trim().toUpperCase()==="NULL"?null:whole(value,-100000,100000)):[];
+  if(values.length>32)throw Error("Use at most 32 comparison values.");
+  const rawCandidate=String(input.candidate??"").trim(),candidate=rawCandidate.toUpperCase()==="NULL"?null:whole(rawCandidate,-100000,100000);
+  const comparisons=values.map(value=>candidate===null||value===null?"UNKNOWN":candidate>value?"TRUE":"FALSE");
+  const result=values.length===0?"TRUE":comparisons.includes("FALSE")?"FALSE":comparisons.includes("UNKNOWN")?"UNKNOWN":"TRUE";
+  const frames=[frame("Compare against each returned value",values.length===0?"The subquery returns no rows.":`Evaluate ${candidate===null?"NULL":candidate} > each value; NULL comparisons are UNKNOWN.`,values.map((value,index)=>({id:index+1,value:value??"NULL",candidate:candidate??"NULL",comparison:comparisons[index]})))];
+  frames.push(frame("Combine ALL truth",values.length===0?"ALL over an empty set is TRUE by vacuous truth.":result==="FALSE"?"At least one comparison is FALSE, so ALL is FALSE.":result==="UNKNOWN"?"No comparison is FALSE, but at least one is UNKNOWN, so ALL is UNKNOWN.":"Every comparison is TRUE, so ALL is TRUE.",[{id:1,candidate:candidate??"NULL",result}]));
+  return {frames,result};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll};

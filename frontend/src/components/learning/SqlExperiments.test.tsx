@@ -238,3 +238,12 @@ it("renders the per-row correlated department mean",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent('Prediction matched. Employees above department mean: ["e2","e4"]');
   expect(screen.getByRole("region",{name:"Compare each employee with their department mean"})).toBeTruthy();
 });
+
+
+it("renders quantified ALL comparison truth",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.065.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)"),{target:{value:"TRUE"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. ALL comparison truth: TRUE");
+  expect(screen.getByRole("region",{name:"Compare a value with ALL subquery values"})).toBeTruthy();
+});

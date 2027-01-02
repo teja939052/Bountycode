@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.065.v3":{
+    engine:"sqlAll",
+    title:"Compare a value with ALL subquery values",
+    predictionLabel:"Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"all-comparison-truth",
+    resultLabel:"ALL comparison truth",
+    fields:[
+      {key:"candidate",label:"Candidate value",initial:"10",help:"The comparison is candidate > ALL (subquery values). Use an integer or NULL."},
+      {key:"values",label:"Values returned by the subquery",initial:"2,5,9",help:"Use comma-separated integers and/or NULL, or leave empty to model an empty subquery."},
+    ],
+  },
+
   "kinetic.sql.extension.064.v3":{
     engine:"sqlCorrelatedMean",
     title:"Compare each employee with their department mean",
