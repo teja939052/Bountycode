@@ -3,6 +3,18 @@ function whole(v,min=0,max=1000){const n=Number(v);if(String(v).trim()===""||!Nu
 function choice(v,options){const s=String(v).trim().toLowerCase();if(!options.includes(s))throw Error("Choose "+options.join(" or ")+".");return s;}
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 function networkLayer(input){
+ if(input.mode==="encapsulation"){
+  const transport=choice(input.transport,["tcp","udp"]),payload=String(input.payload??"").trim(),source=String(input.source??"").trim(),destination=String(input.destination??"").trim(),sourcePort=whole(input.sourcePort,1,65535),destinationPort=whole(input.destinationPort,1,65535);
+  if(!payload||payload.length>80)throw Error("Use 1–80 characters of illustrative application data.");
+  ipv4(source);ipv4(destination);
+  const transportUnit=transport==="tcp"?"segment":"datagram",frames=[
+   step("Create application data","HTTP is an application-layer protocol in this example.",{Protocol:"HTTP",Data:payload}),
+   step("Add transport information",transport==="tcp"?"TCP provides a byte stream; this is an illustrative segment, not a network transmission.":"UDP carries a datagram and does not provide TCP's ordered byte-stream service.",{Protocol:transport.toUpperCase(),"Source port":sourcePort,"Destination port":destinationPort,"Data unit":transportUnit}),
+   step("Add IP addressing","IP supports packet delivery between networks; routers forward using the destination address.",{Source:source,Destination:destination,"Data unit":"packet"}),
+   step("Add a local link frame","The link frame reaches a next hop on this local link; its addresses are distinct from end-to-end IP addresses.",{"Data unit":"frame","Next hop":"local gateway"}),
+  ];
+  return {frames,result:`application data → ${transportUnit} → IP packet → link frame`};
+ }
  const layer=choice(input.layer,["application","presentation","session","physical","link","network","transport"]),medium=choice(input.medium,["fiber","copper","radio"]);
  const unit={application:"data",presentation:"data",session:"data",physical:"bits",link:"frame",network:"packet",transport:"segment"}[layer];
  const detail={application:"Application functions support a user-visible service such as a web request.",presentation:"Representation concerns include encoding, serialization and encryption; real protocols can span layers.",session:"Session functions organize dialogs and checkpoints conceptually; many real systems implement these elsewhere.",physical:`Encoded bits are carried as ${medium==="fiber"?"optical pulses":medium==="copper"?"electrical signals":"radio signals"}.`,link:"A local Ethernet link carries frames identified by link-layer addresses.",network:"IP routers forward packets using logical addresses between networks.",transport:"Transport protocols use ports; TCP is a byte stream and UDP carries datagrams."}[layer];
