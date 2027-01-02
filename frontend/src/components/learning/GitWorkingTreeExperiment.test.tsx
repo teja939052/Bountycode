@@ -5,6 +5,18 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("compares reset modes across HEAD, index and tracked working files",async()=>{
+ render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.011.v2"/>);
+ const mode=await screen.findByLabelText("Reset mode");
+ const prediction=screen.getByLabelText("Predict HEAD, index and working tree");
+ for(const [choice,answer] of [["soft","old, staged, edited"],["mixed","old, old, edited"],["hard","old, old, old"]]){
+  fireEvent.change(mode,{target:{value:choice}});
+  fireEvent.change(prediction,{target:{value:answer}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent(`Final snapshots: ${answer}`);
+ }
+});
+
 it("preserves published history when reverting and exposes a possible conflict",async()=>{
  render(<ConceptExperiment skill="software_engineering.git_version_control" lessonId="kinetic.git_se.010.v2"/>);
  const outcome=await screen.findByLabelText("Applying the inverse");
