@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Scored package metadata privacy — 2027-01-02 IST
+
+Remote base `b0cc07e1f7ebe87416b0820fe7aaefbd0ad34f7c`. Backend and frontend scored activity validators now reject nested `expected` and grading material in activity personalization metadata as well as parameters. Existing unscored teaching state remains compatible. This is a structured-field guard, not semantic review of prose or a claim that every API is private. Focused backend 88 passed +41 subtests; frontend 16 passed. Recomputed inventory: 548 files, 541 parsed/structurally clear and 534 structural+semantic clear; seven schema rejects, including newly detected `aptitude.probability.01`, `aptitude.probability.without_replacement.01`, `sql.normalization.fds.01`. Leave their scored material blocked until verified private assessment bindings exist. No data, approvals or release gates changed. Next: inspect actual canonical reviewed private family supply and resolve safely; continue v2 runtime and browser/PostgreSQL verification. Roll back by reverting this commit.
+
 ## Compare visual-only changes — 2027-01-02 IST
 
 Remote base `4ead4bc5539d4ff0dbf6eace9c6fcfa666ef6763`. The existing computed experiment comparison now detects first recorded differences in boards, graphs, coordinate and other visual data as well as cells and table rows. Comparison remains positional, not an execution trace. Focused frontend tests 13/13; broader backend regression 217 passed and 41 subtests passed; typecheck passed before this narrow comparison change. No content, review, trust or learner state changed. Continue with private assessment supply, v2 integration, remaining source-backed scenes and real browser/PostgreSQL verification. Revert this commit to roll back.

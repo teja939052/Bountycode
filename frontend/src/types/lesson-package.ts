@@ -138,7 +138,7 @@ const PRIVATE_SCORED_PARAMETERS = new Set([
   "correctOrder", "hiddenTests", "hiddenTestCases", "expected_failure", "reference_solution",
   "deterministic_answer_key", "correct_answers", "answer_keys", "private_tests", "grading",
   "is_correct", "isCorrect", "test_cases", "rubric", "correct_option", "expected_value",
-  "explanation", "hidden_tests", "feedback",
+  "expected", "explanation", "hidden_tests", "feedback",
 ]);
 
 function hasPrivateScoredParameters(value: unknown): boolean {
@@ -294,7 +294,7 @@ function validateActivity(
   }
 
   const params = act["parameters"];
-  if (scored === true && hasPrivateScoredParameters(params)) {
+  if (scored === true && (hasPrivateScoredParameters(params) || hasPrivateScoredParameters(act["personalization_metadata"]))) {
     errors.push({
       lesson_id: "",
       activity_id: id ?? String(index),

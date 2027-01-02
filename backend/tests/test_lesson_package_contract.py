@@ -102,6 +102,17 @@ def test_scored_activity_rejects_nested_private_answer_material():
                     assessment_ref="ref", parameters={"questions": [{"options": ["A", "B"]}]}).scored
 
 
+@pytest.mark.parametrize("field", ["parameters", "personalization_metadata"])
+def test_scored_activity_rejects_expected_and_nested_metadata_answers(field):
+    for secret in ({"nested": [{"expected": 42}]}, {"nested": {"answer_key": "A"}}):
+        with pytest.raises(ValidationError, match="private grading parameters"):
+            Activity(id="a", intent="predict", widget_id="decision_card", scored=True,
+                     assessment_ref="ref", **{field: secret})
+    # Formative teaching state can retain its public model inputs.
+    assert Activity(id="a", intent="predict", widget_id="decision_card", scored=False,
+                    parameters={"expected": 42}).parameters["expected"] == 42
+
+
 def test_unscored_activity_forbids_assessment_ref():
     with pytest.raises(ValidationError):
         _base_package(activities=[
