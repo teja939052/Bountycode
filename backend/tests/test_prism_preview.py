@@ -93,6 +93,29 @@ def test_compound_interest_break_matches_one_and_two_year_traces():
     assert [state["value"] for state in view["states"]] == ["1000", "1100", "1210", "210"]
     assert [state["value"] for state in view["contrast"]] == ["1000", "1100", "100"]
 
+def test_pythagorean_break_keeps_the_right_angle_condition_explicit():
+    package = _load("aptitude.prism.plane_geometry.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "right-triangle leg pairs 6, 8 and 3, 4" in prompt
+    assert "assumes a right angle" in prompt
+    assert "no hypotenuse for a non-right triangle" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["100", "10"]
+    assert [state["value"] for state in view["contrast"]] == ["25", "5"]
+
+def test_coordinate_break_matches_diagonal_and_axis_aligned_distances():
+    package = _load("aptitude.prism.coordinate.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "diagonal" in prompt and "axis-aligned" in prompt
+    assert "manhattan" not in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["6", "8", "10", "4", "6"]
+    assert [state["value"] for state in view["contrast"]] == ["0", "8", "8", "1", "6"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
