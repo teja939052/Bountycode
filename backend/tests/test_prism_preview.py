@@ -349,6 +349,17 @@ def test_data_sufficiency_hints_separate_statement_sets_and_query():
     assert "fixes the requested value directly" in package.activities[5].hints[1]
 
 
+def test_seating_hints_progress_from_constraints_to_query_uniqueness():
+    for key in ("reasoning.seating.linear.01", "reasoning.seating.circular.01"):
+        package = _load(key)
+        assert package is not None
+        assert all(len(activity.hints) >= 2 and len(set(activity.hints)) == len(activity.hints) for activity in package.activities)
+    linear = _load("reasoning.seating.linear.01")
+    circular = _load("reasoning.seating.circular.01")
+    assert "clues conflict" in linear.activities[6].hints[0]
+    assert "anchor" in circular.activities[6].hints[0].lower()
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
