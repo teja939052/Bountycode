@@ -722,3 +722,14 @@ it("checks mutex-protected state, IPC, file names and isolation boundaries",()=>
  expect(runLab("fileNames",{mode:"symbolic",remove:"yes"}).result).toBe("dangling");
  expect(runLab("journalReplay",{committed:"no",applied:"no"}).result).toBe("skip");
 });
+
+it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
+ expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
+ expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
+ expect(runLab("halfClose",{side:"client",origin:"client"}).result).toBe("blocked");
+ expect(runLab("subnetMath",{ip:"255.255.255.255",prefix:"0",mode:"size"}).result).toBe(4294967296);
+ expect(runLab("subnetMath",{ip:"192.168.1.0",prefix:"31",mode:"broadcast"}).result).toBe("not conventional");
+ expect(runLab("addressClass",{ip:"172.32.1.1"}).result).toBe("other");
+ expect(runLab("routeLookup",{ip:"203.0.113.5",routes:"192.168.0.0/16:wide"}).result).toBe("no route");
+ expect(runLab("localNextHop",{local:"192.168.1.20",destination:"192.168.1.30",prefix:"24",gateway:"192.168.1.1"}).result).toBe("192.168.1.30");
+});
