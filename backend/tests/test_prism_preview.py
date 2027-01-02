@@ -1407,3 +1407,19 @@ def test_percentage_return_states_shortcut_conditions():
 def test_percentage_return_explains_noninvertible_full_decrease():
     activity = _load("aptitude.successive_percentage.01").activities[6]
     assert any("100% decrease" in hint and "cannot be recovered uniquely" in hint for hint in activity.hints)
+
+
+def test_percentage_preview_respects_environment_and_quarantine(monkeypatch):
+    from types import SimpleNamespace
+    from app.content import lesson_access, curriculum_quarantine
+
+    monkeypatch.setattr(lesson_access, "get_settings", lambda: SimpleNamespace(
+        ENABLE_UNRELEASED_LESSON_PREVIEW=True, APP_ENVIRONMENT="production"))
+    assert lesson_access.preview_enabled() is False
+    assert resolve_preview("prism-preview.aptitude.successive_percentage.01") is None
+
+    monkeypatch.setattr(lesson_access, "get_settings", lambda: SimpleNamespace(
+        ENABLE_UNRELEASED_LESSON_PREVIEW=True, APP_ENVIRONMENT="staging"))
+    assert lesson_access.preview_enabled() is True
+    monkeypatch.setattr(curriculum_quarantine, "is_servable", lambda _lesson_id: False)
+    assert resolve_preview("prism-preview.aptitude.successive_percentage.01") is None
