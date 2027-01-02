@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 21388)
-Total output lines: 2012
-
 """Company OA Simulator — flagship Placement Simulation Engine component.
 
 Implements the blueprint described in the A-grade BountyCode plan:
@@ -578,39 +575,480 @@ def _resolve_blueprint(company: str, role: str) -> Dict[str, float]:
     if key in _CANONICAL_ALIAS:
         key = _CANONICAL_ALIAS[key]
     if key in OA_BLUEPRINTS:
-        return OA_BLUEPRINTS[…9388 tokens truncated…ss
+        return OA_BLUEPRINTS[key]
+    if role and role.lower() in OA_BLUEPRINTS:
+        return OA_BLUEPRINTS[role.lower()]
+    return OA_BLUEPRINTS["general"]
 
-    # Index question defs by uid
-    qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
-    stored = dict(attempt.attempt_metadata.get("answers", {}))
-    for item in req.items:
-        qdef = qdefs.get(item.question_uid)
-        if not qdef:
+
+def _distribute(total: int, blueprint: Dict[str, float]) -> Dict[str, int]:
+    """Distribute total questions across sections by blueprint weight (largest remainder)."""
+    raw = {sec: blueprint[sec] * total for sec in blueprint}
+    floor = {sec: int(v) for sec, v in raw.items()}
+    assigned = sum(floor.values())
+    remainder = sorted(blueprint.keys(), key=lambda s: raw[s] - floor[s], reverse=True)
+    i = 0
+    while assigned < total:
+        floor[remainder[i % len(remainder)]] += 1
+        assigned += 1
+        i += 1
+    # drop zero-count sections
+    return {sec: n for sec, n in floor.items() if n > 0}
+
+
+def _scope_distribution(dist: Dict[str, int], track: Optional[str], total: int) -> Dict[str, int]:
+    """Restrict a blueprint to a named stage and deterministically rescale it."""
+    allowed = {
+        "foundation": {"aptitude", "logical", "verbal"},
+        "advanced": {"cs_fundamentals", "coding", "dsa"},
+    }.get((track or "").strip().lower())
+    if not allowed:
+        return dist
+    scoped = {section: count for section, count in dist.items() if section in allowed}
+    if not scoped:
+        return dist
+    source_total = sum(scoped.values())
+    if source_total == total:
+        return scoped
+    scaled = {section: max(1, round(count / source_total * total)) for section, count in scoped.items()}
+    while sum(scaled.values()) > total and len(scaled) > 1:
+        largest = max(scaled, key=scaled.get)
+        scaled[largest] -= 1
+    while sum(scaled.values()) < total:
+        largest = max(scoped, key=scoped.get)
+        scaled[largest] += 1
+    return scaled
+
+
+# Map OA sections to verified question-store types (Content Trust).
+# Behavioral/situational are intentionally ABSENT: no independently verified
+# content exists for them, so they are never served as "trusted".
+_VERIFIED_TYPE_FOR_SECTION = {
+    "aptitude": "aptitude",
+    "cs_fundamentals": "cs_fundamentals",
+    "logical": "logical",
+    "verbal": "verbal",
+    "coding": "coding",
+    "dsa": "coding",
+}
+
+
+def _verified_questions_for(section: str, count: int, company: str = None) -> list:
+    """Pull `count` exclusively verified questions for a section from the
+    canonical verified bank. Returns [] if none/none enough. Never returns
+    legacy content. When `company` is given, company-tagged verified items
+    come first, backfilled with general verified stock to reach `count`
+    (every item served is still TRUSTED and carries its own provenance)."""
+    qtype = _VERIFIED_TYPE_FOR_SECTION.get(section)
+    if not qtype:
+        return []
+    try:
+        from app.services import question_store as qs
+    except Exception:
+        return []
+    try:
+        picked: list = []
+        seen = set()
+        if company:
+            bank = qs.company_verified_bank(company)
+            for q in bank["items"]:
+                if q.get("type") == qtype and q.get("id") not in seen:
+                    picked.append(dict(q))
+                    seen.add(q.get("id"))
+                if len(picked) >= count:
+                    break
+        if len(picked) < count:
+            rows = qs.find({"type": qtype}).only_verified().to_list(count * 2)
+            for q in rows:
+                if q.get("id") not in seen:
+                    picked.append(dict(q))
+                    seen.add(q.get("id"))
+                if len(picked) >= count:
+                    break
+        return picked[:count]
+    except Exception:
+        return []
+
+
+def _to_oa_mcq(q: dict, section: str, meta: dict, idx: int) -> dict:
+    """Convert a verified MCQ (aptitude/logical/verbal/cs_fundamentals) into
+    an OA question dict. Keeps the independent reasoning trail on the server
+    copy for the scorecard, strips answer keys from the client payload below."""
+    options = q.get("options") or q.get("multiple_choice_options") or []
+    correct = q.get("correct_index")
+    if correct is None:
+        correct = q.get("correct_answer")
+    return {
+        "question_uid": f"{section}-{idx}",
+        "section": section,
+        "section_label": meta["label"],
+        "kind": "mcq",
+        "question": q.get("question", ""),
+        "options": options,
+        "time_limit": meta["minutes"] * 60,
+        "difficulty": q.get("difficulty", "medium"),
+        "topic": q.get("topic", ""),
+        "sub_topic": q.get("sub_topic", ""),
+        "_correct_index": correct,
+        "_explanation": q.get("reasoning_steps") or q.get("explanation", ""),
+        "_shortcut": q.get("shortcut", ""),
+        "_common_trap": q.get("common_trap", ""),
+        "trust_status": q.get("trust_status", "unverified"),
+        "source_bank": q.get("source_bank", ""),
+        "verification_version": q.get("verification_version"),
+        "question_id": q.get("id", ""),
+        "stage": meta.get("stage", ""),
+        "verified_by_takers": q.get("verified_by_takers"),
+    }
+
+
+def _to_oa_code(q: dict, section: str, meta: dict, idx: int) -> dict:
+    """Convert a verified coding question into an OA code question. Uses the
+    verified testcases + hidden testcases and exposes starter code built from
+    the verified signature."""
+    tc = q.get("visible_test_cases") or q.get("testcases") or []
+    hidden = q.get("hidden_test_cases") or q.get("hidden_testcases") or []
+    def _ser(t):
+        """Serialize {'input': [...], 'expected': ...} for the execution engine."""
+        inp = t.get("input", [])
+        if isinstance(inp, (list, tuple)) and len(inp) == 1 and isinstance(inp[0], (list, dict)):
+            inp = inp[0]
+        if q.get("function_contract"):
+            return {"args":t.get("args"), "expected":t.get("expected")}
+        return {"input": inp, "expected": t.get("expected", t.get("expected_output"))}
+    # Never derive a starter from a private solution: one-line function
+    # definitions and defaults may themselves contain the entire answer.
+    import re
+    name = q.get("function_name")
+    contract = q.get("function_contract")
+    starter_py = ""
+    if (q.get("language", "python") == "python" and isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", name)
+            and isinstance(contract, dict) and isinstance(contract.get("parameters"), list)
+            and len(contract["parameters"]) <= 8):
+        params = ", ".join("arg_" + str(i) for i in range(len(contract["parameters"])))
+        starter_py = f"def {name}({params}):\n    pass"
+    else:
+        starter_py = ("#" if q.get("language", "python") == "python" else "//") + " Implement the reviewed input/output contract here"
+    return {
+        "question_uid": f"{section}-{idx}",
+        "section": section,
+        "section_label": meta["label"],
+        "kind": "code",
+        "question": q.get("question") or q.get("title", ""),
+        "description": q.get("question", ""),
+        "starter_code": {q.get("language", "python"): starter_py},
+        "language": q.get("language", "python"),
+        "test_cases": [{**_ser(t), "is_hidden": False} for t in tc] +
+                      [{**_ser(t), "is_hidden": True} for t in hidden],
+        "time_limit": meta["minutes"] * 60,
+        "difficulty": q.get("difficulty", "medium"),
+        "topic": q.get("topic", "arrays"),
+        "function_name": q.get("function_name"),
+        "function_contract": q.get("function_contract"),
+        "version": q.get("version"),
+        "trust_status": q.get("trust_status", "unverified"),
+        "source_bank": q.get("source_bank", ""),
+        "verification_version": q.get("verification_version"),
+        "question_id": q.get("id", ""),
+        "stage": meta.get("stage", ""),
+        "verified_by_takers": q.get("verified_by_takers"),
+    }
+
+
+def _public_oa_question(q: dict) -> dict:
+    """Never project private test definitions or grading keys."""
+    allowed = ("question_uid", "section", "section_label", "kind", "question",
+               "description", "starter_code", "language", "time_limit", "difficulty",
+               "topic", "function_name", "function_contract", "trust_status", "source_bank",
+               "verification_version", "question_id", "version", "stage", "verified_by_takers",
+               "options", "hints")
+    safe = {k: q[k] for k in allowed if k in q}
+    if q.get("kind") == "code":
+        safe["test_cases"] = [
+            {k: c[k] for k in ("input", "args", "expected", "expected_output", "is_hidden") if k in c}
+            for c in (q.get("test_cases") or []) if isinstance(c, dict) and c.get("is_hidden") is False
+        ]
+    return safe
+
+
+async def _build_questions(dist: Dict[str, int], verified_only: bool = True, company: str = None, section_durations: Dict[str, int] = None) -> List[dict]:
+    section_durations = section_durations or {}
+    out: List[dict] = []
+    for sec, count in dist.items():
+        meta = SECTION_META.get(sec, {"label": sec, "minutes": 8, "kind": "mcq"})
+        total_section_seconds = section_durations.get(sec)
+        if total_section_seconds is not None:
+            per_q = max(30, int(total_section_seconds / max(count, 1)))
+        else:
+            per_q = meta["minutes"] * 60
+        if meta["kind"] == "mcq":
+            if verified_only:
+                v = _verified_questions_for(sec, count, company=company)
+                if len(v) < count:
+                    continue
+                for idx, q in enumerate(v[:count]):
+                    out.append(_to_oa_mcq(q, sec, meta, idx))
+                continue
+            cat = APT_BANK_MAP.get(sec, "quantitative")
+            qs = get_random_questions(cat, count)
+            if not qs:
+                qs = get_questions_by_category(cat)[:count]
+            for idx, q in enumerate(qs[:count]):
+                out.append({
+                    "question_uid": f"{sec}-{idx}",
+                    "section": sec,
+                    "section_label": meta["label"],
+                    "kind": "mcq",
+                    "question": q.get("question", ""),
+                    "options": q.get("options", []),
+                    "time_limit": per_q,
+                    "difficulty": q.get("difficulty", "medium"),
+                    "topic": q.get("topic", ""),
+                    "_correct_index": q.get("correct_index", q.get("correct_answer", 0)),
+                    "_explanation": q.get("explanation", ""),
+                    "stage": meta.get("stage", ""),
+                })
+        elif meta["kind"] == "code":
+            if verified_only:
+                v = _verified_questions_for(sec, count, company=company)
+                if len(v) < count:
+                    continue
+                for idx, q in enumerate(v[:count]):
+                    out.append(_to_oa_code(q, sec, meta, idx))
+                continue
+            items = []
+            try:
+                items = question_store.find({"type": "coding"}).to_list(count)
+            except Exception:
+                items = []
+            for idx in range(count):
+                if idx < len(items):
+                     c = items[idx]
+                     out.append({
+                         "question_uid": f"{sec}-{idx}",
+                         "section": sec,
+                         "section_label": meta["label"],
+                         "kind": "code",
+                         "question": c.get("title", c.get("question", "Solve the coding problem")),
+                         "description": c.get("description", c.get("prompt", "")),
+                         "starter_code": c.get("starter_code", {}),
+                         "language": c.get("language", "python"),
+                         "test_cases": c.get("test_cases", []),
+                         "time_limit": per_q,
+                         "difficulty": c.get("difficulty", "medium"),
+                         "topic": c.get("topic", "arrays"),
+                         "stage": meta.get("stage", ""),
+                     })
+                else:
+                    out.append({
+                        "question_uid": f"{sec}-{idx}",
+                        "section": sec,
+                        "section_label": meta["label"],
+                        "kind": "code",
+                        "question": "Two Sum: return indices of two numbers that add up to target.",
+                        "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.",
+                        "starter_code": {"python": "def two_sum(nums, target):\n    # your code here\n    pass"},
+                        "language": "python",
+                        "test_cases": [
+                            {"input": "[2,7,11,15] 9", "expected": "[0,1]"},
+                            {"input": "[3,2,4] 6", "expected": "[1,2]", "is_hidden": True},
+                        ],
+                        "time_limit": per_q,
+                        "difficulty": "easy",
+                        "topic": "arrays",
+                        "stage": meta.get("stage", ""),
+                    })
+        else:
+            if verified_only:
+                continue
+            for idx in range(count):
+                q = get_random_question(BEHAVIORAL_CATS[idx % len(BEHAVIORAL_CATS)])
+                if not q:
+                    q = {}
+                star = q.get("star_framework", {})
+                if hasattr(star, "__dataclass_fields__"):
+                    star = asdict(star)
+                out.append({
+                    "question_uid": f"{sec}-{idx}",
+                    "section": sec,
+                    "section_label": meta["label"],
+                    "kind": "text",
+                    "question": q.get("title", q.get("question", "Describe a challenge you overcame.")),
+                    "star_framework": star,
+                    "tips": q.get("tips", []),
+                    "time_limit": per_q,
+                    "difficulty": q.get("difficulty", "medium"),
+                    "topic": q.get("category", sec),
+                })
+    return out
+
+
+def _correct_position(qdef: dict) -> int:
+    """Resolve a verified MCQ's answer key to a stable option index.
+
+    The verified bank uses dict-style options ("A"/"B"/"C"/"D") with
+    ``correct_index='A'`` for aptitude/logical/verbal and list-style options
+    (cs_fundamentals) with an integer ``correct_index``. This maps both to the
+    position a student must pick — clients submit the option index, so this
+    must match or every letter-answered question misgrades.
+    """
+    options = qdef.get("options") or qdef.get("multiple_choice_options") or []
+    correct = qdef.get("_correct_index", qdef.get("correct_index", 0))
+    if isinstance(correct, int):
+        return correct
+    if isinstance(correct, str):
+        if correct.strip().isdigit():
+            return int(correct)
+        keys = list(options.keys()) if isinstance(options, dict) else []
+        if correct in keys:
+            return keys.index(correct)
+    ca = qdef.get("correct_answer")
+    if ca is not None:
+        if isinstance(options, dict):
+            match = next(
+                (k for k, v in options.items()
+                 if str(v).strip().lower() == str(ca).strip().lower()),
+                None,
+            )
+            if match is None:
+                match = ca if ca in options else None
+            if match is not None:
+                return list(options.keys()).index(match)
+        if isinstance(options, list):
+            tokens = [str(o).strip().lower() for o in options]
+            if str(ca).strip().lower() in tokens:
+                return tokens.index(str(ca).strip().lower())
+    return 0
+
+
+def _user_position(raw, qdef: dict) -> int:
+    """Resolve a student's MCQ answer to an option index (accepts index or letter)."""
+    if isinstance(raw, int) and not isinstance(raw, bool):
+        return raw
+    options = qdef.get("options") or qdef.get("multiple_choice_options") or []
+    text = str(raw).strip().lower()
+    if isinstance(options, dict):
+        keys = list(options.keys())
+        if text in {str(k).strip().lower() for k in keys}:
+            return keys.index(next(k for k in keys if str(k).strip().lower() == text))
+        vals = [str(v).strip().lower() for v in options.values()]
+        if text in vals:
+            return vals.index(text)
+    elif isinstance(options, list):
+        vals = [str(o).strip().lower() for o in options]
+        if text in vals:
+            return vals.index(text)
+    try:
+        return int(text)
+    except (ValueError, TypeError):
+        return -2
+
+
+def _score_mcq(item: SubmitOAItem, qdef: dict, scheme: dict = None) -> float:
+    """Grade one MCQ in raw marks under the exam's marking scheme.
+    Unanswered (None/""/-1 sentinel) earns `skip` marks — an unanswered
+    question is not a wrong answer. Under the default scheme this is
+    bit-identical to the legacy 100/0 scoring after normalization."""
+    scheme = scheme or MARKING_SCHEMES["default"]
+    correct = _correct_position(qdef)
+    raw = item.answer
+    if raw is None or raw == "" or raw == -1:
+        return float(scheme["skip"])
+    return float(scheme["correct"]) if _user_position(raw, qdef) == correct else float(scheme["wrong"])
+
+
+async def _run_diagnosis_and_repair(user_id: str, sess: dict, section_avg: dict, scorecard: list) -> dict:
+    """Descriptive scorecard observations, not a misconception diagnosis.
+
+    This legacy OA completion does not produce the independently reviewed
+    family binding and accepted cognitive evidence required by the canonical
+    repair protocol. Do not call placeholder mission/evidence services or
+    attach arbitrary question IDs as a verified retest.
+    """
+    stats: Dict[tuple, dict] = {}
+    for row in scorecard:
+        topic = row.get("topic") or row.get("section")
+        subtopic = row.get("sub_topic")
+        if not isinstance(topic, str) or not topic.strip():
             continue
-        stored[item.question_uid] = {
-            "answer": item.answer,
-            "language": item.language,
-            "time_taken": item.time_taken,
-            "test_cases": item.test_cases,
-            "section": qdef["section"],
-            "kind": qdef["kind"],
-            "difficulty": qdef.get("difficulty", "medium"),
-            "topic": qdef.get("topic", ""),
-        }
+        key = (topic, subtopic if isinstance(subtopic, str) else "")
+        state = stats.setdefault(key, {"correct": 0, "total": 0})
+        state["total"] += 1
+        state["correct"] += int(row.get("score", 0) >= 100)
+    observations = []
+    for (topic, subtopic), state in sorted(stats.items()):
+        rate = state["correct"] / state["total"] * 100
+        if rate < 70:
+            observations.append({"topic": topic, "sub_topic": subtopic, **state,
+                                 "pct": round(rate, 1), "limited_sample": state["total"] < 2})
+    observations.sort(key=lambda row: (row["pct"], -row["total"], row["topic"], row["sub_topic"]))
+    return {
+        "diagnosis": {
+            "status": "descriptive_only",
+            "topic_review_priorities": observations,
+            "repair_status": "unavailable_no_verified_binding",
+            "verified_retest_enabled": False,
+            "message": "Review these observed scorecard topics. A misconception diagnosis and fresh retest require separately verified independent evidence.",
+        },
+        "repair_missions": [],
+    }
 
-    # Update answers in metadata
-    metadata = attempt.attempt_metadata or {}
-    metadata["answers"] = stored
-    metadata["updated_at"] = datetime.now(timezone.utc).isoformat()
-
-    await session.execute(
-        update(attempt.__class__)
-        .where(attempt.__class__.id == attempt.id)
-        .values(attempt_metadata=metadata)
-    )
-    return {"received": len(req.items), "session_id": req.session_id}
 
 
+def _score_text(item: SubmitOAItem, qdef: dict) -> float:
+    """Deterministic STAR rubric (no AI): presence of Situation/Task/Action/Result markers."""
+    text = (item.answer or "").strip()
+    if not text:
+        return 0.0
+    low = text.lower()
+    markers = ["situation", "task", "action", "result", "impact", "outcome", "learned", "team", "i "]
+    hits = sum(1 for m in markers if m in low)
+    length_score = min(1.0, len(text) / 400.0)
+    return round(min(100.0, (hits / len(markers)) * 70 + length_score * 30), 1)
+
+
+async def _score_code(item: SubmitOAItem, qdef: dict, *, session):
+    """Grade a current released, reserved question, not detached OA snapshots."""
+    from app.services.code_executor import CodeExecutionEngine
+    from app.services.question_store import get_grading_question
+
+    qid, version = qdef.get("question_id"), qdef.get("version")
+    if not qid or not version:
+        raise HTTPException(409, "Assessment question release unavailable")
+    question = await get_grading_question(qid, version=version, session=session, allow_reserved=True)
+    if not question or question.get("format") != "code" or question.get("assessment_only") is not True:
+        raise HTTPException(409, "Assessment question release unavailable")
+    if not isinstance(item.answer, str) or not item.answer.strip():
+        raise HTTPException(422, "Code answer required")
+    language = question.get("language")
+    if item.language and item.language != language:
+        raise HTTPException(422, "Language not supported by this question")
+    # Rebuild case visibility from the authoritative source, never client or
+    # detached session test definitions.
+    current = _to_oa_code(question, qdef.get("section", "coding"),
+                          {"label": "Coding", "minutes": 5}, 0)
+    tcs = current["test_cases"]
+    if len(tcs) < 3:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    try:
+        result = await CodeExecutionEngine().execute_against_test_cases(
+            source_code=item.answer, language=language, test_cases=tcs,
+            function_name=question.get("function_name") or "",
+            function_contract=question.get("function_contract"), protected=True,
+        )
+    except Exception:
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if not result.get("success") or result.get("total_count") != len(tcs):
+        raise HTTPException(503, "Grading unavailable; no score recorded")
+    if await get_grading_question(qid, version=version, session=session,
+                                  allow_reserved=True, lock=True) != question:
+        raise HTTPException(409, "Assessment question release changed")
+    return result["score"], result
+
+
+# ---------------------------------------------------------------------------
+# Routes
+# ---------------------------------------------------------------------------
 @router.get("/blueprints")
 async def list_blueprints():
     """Return available company/role OA blueprints."""
@@ -952,6 +1390,7 @@ async def submit_oa_answer(
 
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
+    ends_at = attempt.completed_at  # AssessmentAttempt doesn't have ends_at, use metadata
     metadata = attempt.attempt_metadata or {}
     if metadata.get("ends_at"):
         try:
@@ -994,8 +1433,6 @@ async def submit_oa_answer(
     attempt.attempt_metadata = metadata
     await session.flush()
     return {"received": len(req.items), "session_id": req.session_id}
-
-
 
 
 @router.post("/integrity")
@@ -1073,7 +1510,6 @@ async def complete_oa(
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-
     if attempt.status == "completed":
         stored_result = (attempt.attempt_metadata or {}).get("result")
         if isinstance(stored_result, dict):
