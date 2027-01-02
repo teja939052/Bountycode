@@ -17,7 +17,11 @@ export function extractColdSample(report,{language,inventorySha256,app,host,expe
      row.result.stdout?.trim()!=="42"||!finite(row.browserRunMs)||!finite(row.durationMs)){
     throw Error("First-run fixture failed or missing actual browser timing");
   }
-  if(language==="java"&&report.splitJava===true&&row.result.class_cache_hit!==0)throw Error("Cold Java sample did not compile fresh source");
+  if(language==="java"){
+    if(report.splitJava!==true||row.result.class_cache_hit!==0)throw Error("Cold Java sample did not compile fresh source in split runtime");
+    if(expectedStaticJava&&(!finite(row.profile?.staticCompileMs)||![0,1].includes(row.profile?.staticCompileBeforeRuntime)))
+      throw Error("Cold Java AOT sample is missing actual compile-worker timings");
+  }
   if((language==="c"||language==="cpp")&&expectCcSplit&&row.profile?.programCacheHit!==0)throw Error("Cold native sample did not compile fresh source");
   if(row.profile?.guestVmPrepared===1)throw Error("Cold no-prewarm sample selected a previously prepared JVM");
   const handshake=row.phases?.find(p=>p.phase==="handshake")?.ms;

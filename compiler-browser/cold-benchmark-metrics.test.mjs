@@ -19,6 +19,20 @@ test("rejects cold artifacts with cache hits, mixed inventory, wrong output, mis
  const native=fixture("cpp");native.evidence[0].profile.programCacheHit=1;
  assert.throws(()=>extractColdSample(native,options("cpp")));
 });
+test("AOT requires actual fresh source compilation and independent compiler timing",()=>{
+ const r=fixture();
+ r.staticJava=true;
+ const opts={...options("java"),expectedStaticJava:true};
+ assert.throws(()=>extractColdSample(r,opts));
+ r.evidence[0].profile.staticCompileMs=12;
+ r.evidence[0].profile.staticCompileBeforeRuntime=1;
+ assert.equal(extractColdSample(r,opts).profile.staticCompileMs,12);
+ r.splitJava=false;
+ assert.throws(()=>extractColdSample(r,opts));
+ r.splitJava=true;
+ r.evidence[0].profile.staticCompileBeforeRuntime=2;
+ assert.throws(()=>extractColdSample(r,opts));
+});
 test("only complete 20-sample schedule yields nearest-rank percentiles and speed pass",()=>{
  const rows=Array.from({length:20},(_,i)=>({sample:i+1,pass:true,browserRunMs:(i+1)*10,frameAndRunMs:(i+1)*20}));
  const s=summarizeColdSamples(rows,20);assert.equal(s.p50Ms,100);assert.equal(s.p95Ms,190);assert.equal(s.frameAndRunP95Ms,380);assert.equal(s.speedPass,true);

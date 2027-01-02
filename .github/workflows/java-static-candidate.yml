@@ -8,6 +8,10 @@ on:
       - "compiler-browser/java/certified-static-compiler.mjs"
       - "compiler-browser/java/split-main.ts"
       - "compiler-browser/java/early-modules*"
+      - "compiler-browser/java/runtime-asset-read*"
+      - "compiler-browser/java/wasm-cache*"
+      - "compiler-browser/java/storage-budget*"
+      - "compiler-browser/cold-benchmark*.mjs"
       - "compiler-browser/java/primed-execution-worker.ts"
       - "compiler-browser/build-host.mjs"
   workflow_dispatch:
@@ -107,6 +111,11 @@ jobs:
           # Require actual packaged execution of 20 lambda-dependent oracle
           # fixtures, not merely output produced by native Java in the AOT probe.
           BOUNTYFORGE_MODE=java-parity BOUNTYFORGE_EXPECT_EARLY_JAVA_MODULES=false BOUNTYFORGE_JAVA_SPEED_SAMPLES=0 BOUNTYFORGE_JAVA_IMMEDIATE_SAMPLES=0 BOUNTYFORGE_NATIVE_ORACLE="$RUNNER_TEMP/java21-native-oracle.json" BOUNTYFORGE_PARITY_OFFSET=130 BOUNTYFORGE_PARITY_COUNT=20 BOUNTYFORGE_REPORT="$RUNNER_TEMP/static-parity-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+          # Same no-prewarm library fixture and process-per-sample scope as the
+          # legacy four-language benchmark. Do not infer cold p95 from the
+          # Scanner prime suite's single first run or from prepared repeats.
+          export BOUNTYFORGE_EXPECT_COLD_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/bountyforge-static/runtime-inventory.json" | cut -d' ' -f1)
+          BOUNTYFORGE_COLD_LANGUAGES=java BOUNTYFORGE_COLD_SAMPLES=20 BOUNTYFORGE_COLD_TARGET_MS=1000 BOUNTYFORGE_EXPECT_CC_SPLIT=true node compiler-browser/cold-benchmark.mjs https://127.0.0.1:8443 https://127.0.0.1:9443 "$RUNNER_TEMP/static-cold-benchmark"
       - name: Preserve exact qualification evidence (no runtime distribution)
         if: always()
         uses: actions/upload-artifact@v4
@@ -121,6 +130,7 @@ jobs:
             ${{ runner.temp }}/static-certification/*.patch
             ${{ runner.temp }}/static-browser.json
             ${{ runner.temp }}/static-parity-browser.json
+            ${{ runner.temp }}/static-cold-benchmark/*.json
             ${{ runner.temp }}/static-host.log
             ${{ runner.temp }}/bountyforge-static/runtime-inventory.json
           if-no-files-found: warn
