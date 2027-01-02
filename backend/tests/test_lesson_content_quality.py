@@ -435,3 +435,13 @@ def test_expanded_quant_sql_and_verbal_lessons_meet_the_rich_quest_contract():
         for step in lesson["steps"]:
             if step.get("step_type") in {"interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "debug_choice"}:
                 assert len(step.get("hints") or []) >= 2, (slug, step.get("title"))
+
+
+def test_release_audit_declares_question_bank_out_of_scope():
+    from app.scripts.audit_learning_release import build_report
+
+    report = build_report()
+
+    assert report["scope"] == "lesson_registry_world_and_kinetic_forge_staging_only"
+    assert report["question_bank_reconciled"] is False
+    assert report["question_bank_reconciliation_status"] == "not_in_scope"
