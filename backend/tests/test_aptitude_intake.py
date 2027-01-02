@@ -411,7 +411,7 @@ def test_existing_age_source_uses_positive_ages_and_consistent_time_shifts():
 
 
 def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
-    """Audit four original draft rows without emitting their choices or keys."""
+    """Audit original draft rows without emitting their choices or keys."""
     import re
 
     pack = QA
@@ -423,6 +423,7 @@ def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
         "QA-452": "fe1b26938dc046c7ef2586514c36e27abab244a33418d6b879953747bd626e33",
         "QA-453": "2c13a3ef103d20ae42c9f133e75778f809befb69da36a3721d1722cd857c5f90",
         "QA-454": "55c5e01c77fd8ddb7416f82e386a6980d9f002421257e491e7f79f5c3772e13c",
+        "QA-455": "49abf66963a6dcc43623ff6b6dec62d6321604dafa0111a5ea4e1c373abe95ac",
     }
     from scripts.audit_aptitude_intake import _source_projection
 
@@ -455,13 +456,33 @@ def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
             if not (cost > 0 and selling > 0 and 0 <= increase <= 100):
                 raise AssertionError(f"{identifier}: invalid prices or rate")
             expected = (selling - cost * (1 + increase / 100)) / selling * 100
+        elif identifier == "QA-455" and len(numbers) == 3:
+            selling, profit, loss = numbers
+            if not (selling > 0 and 0 <= profit <= 100 and 0 <= loss < 100):
+                raise AssertionError(f"{identifier}: invalid selling amount or rate")
+            total_cost = selling / (1 + profit / 100) + selling / (1 - loss / 100)
+            expected = (2 * selling - total_cost) / total_cost * 100
         else:
             raise AssertionError(f"{identifier}: unexpected numeric structure")
         choices = []
         for choice in projection["options"]:
-            match = re.fullmatch(r"(?:Rs\.?\s*)?(-?[\d,]+(?:\.\d+)?)\s*%?", choice.strip())
-            if not match:
-                raise AssertionError(f"{identifier}: unsupported choice format")
-            choices.append(Fraction(match.group(1).replace(",", "")))
+            if identifier == "QA-455":
+                text = choice.strip().casefold()
+                kinds = re.findall(r"\b(profit|loss)\b", text)
+                percentages = re.findall(r"(-?\d+(?:\.\d+)?)\s*%", text)
+                if len(kinds) == 1 and len(percentages) == 1:
+                    magnitude = Fraction(percentages[0])
+                    if magnitude < 0:
+                        raise AssertionError(f"{identifier}: invalid signed choice")
+                    choices.append(magnitude if kinds[0] == "profit" else -magnitude)
+                elif not percentages and text.startswith("no profit") and set(kinds) == {"profit", "loss"}:
+                    choices.append(Fraction(0))
+                else:
+                    raise AssertionError(f"{identifier}: unsupported choice semantics")
+            else:
+                match = re.fullmatch(r"(?:Rs\.?\s*)?(-?[\d,]+(?:\.\d+)?)\s*%?", choice.strip())
+                if not match:
+                    raise AssertionError(f"{identifier}: unsupported choice format")
+                choices.append(Fraction(match.group(1).replace(",", "")))
         if len(set(choices)) != 4 or choices.count(expected) != 1 or choices[projection["correct_index"]] != expected:
             raise AssertionError(f"{identifier}: source key does not match one unique exact result")
