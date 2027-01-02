@@ -113,9 +113,14 @@ function localNextHop(input){
  return {frames:[step("Compare subnet prefixes","The fixture uses one connected subnet and one gateway for remote destinations.",{Local:ipText(local),Destination:ipText(destination),Prefix:prefix}),step("Resolve local link target",same?"Resolve the destination IP to its link-layer address.":"Resolve the gateway IP to its link-layer address; the end-to-end IP destination remains remote.",{"Link target IP":target})],result:target};
 }
 function switchForward(input){
- const mode=choice(input.mode,["learn","flood","vlan"]),incoming=whole(input.incoming,1,8),ports=String(input.ports).trim().split(",").map(v=>whole(v,1,8));
+ const mode=choice(input.mode,["learn","known","flood","vlan"]),incoming=whole(input.incoming,1,8),ports=String(input.ports).trim().split(",").map(v=>whole(v,1,8));
  if(!ports.includes(incoming)||new Set(ports).size!==ports.length)throw Error("Use distinct eligible ports including the incoming port.");
  if(mode==="learn")return {frames:[step("Receive a frame","Learn the source MAC location from the ingress port.",{"Source MAC":"A",Ingress:incoming}),step("Update forwarding table","The source mapping is refreshed.",{"A → port":incoming})],result:incoming};
+ if(mode==="known"){
+  const target=whole(input.target,1,8),mac=String(input.mac??"B").trim().toUpperCase();
+  if(!ports.includes(target)||target===incoming||!/^[0-9A-F]{1,12}$/.test(mac))throw Error("Use a known destination MAC on a different eligible port.");
+  return {frames:[step("Look up the destination MAC","The forwarding table already maps this known unicast to one port in this VLAN.",{"Destination MAC":mac,"Ingress port":incoming,"Table entry":target}),step("Forward the frame","A known unicast is sent toward the recorded port, not flooded to every port.",{"Egress port":target,"Other ports":"not forwarded"})],result:target};
+ }
  const forwarded=ports.filter(p=>p!==incoming);
  return {frames:[step("Identify eligible egress ports",mode==="vlan"?"The fixture includes only ports in the incoming VLAN. Other VLANs are isolated.":"The unknown destination is absent from the forwarding table.",{Ingress:incoming,Eligible:ports.join(",")}),step("Flood except ingress","Send copies to the eligible forwarding ports other than the ingress.",{Ports:forwarded.join(",")||"none"})],result:forwarded.length};
 }
