@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.prism.visual_rotation.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "reasoning.visual_reasoning",
   "title": "Shape rotation sequence",
   "estimated_minutes": 20,
@@ -18,15 +18,16 @@
         "prompt": "Does rotation change the shape's identity or only its orientation?",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 0,
+            "rotation_degrees": 90,
+            "turns": 3,
+            "direction": "clockwise"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "select_and_explain",
@@ -71,15 +72,16 @@
         "prompt": "Track an arrow on a compass with four quarter-turn orientations; label degrees in text.",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 0,
+            "rotation_degrees": 90,
+            "turns": 3,
+            "direction": "clockwise"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -112,15 +114,16 @@
         "prompt": "Given the explicit clockwise-quarter-turn rule, predict orientation after the third turn.",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 0,
+            "rotation_degrees": 90,
+            "turns": 3,
+            "direction": "clockwise"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -153,15 +156,16 @@
         "prompt": "Apply addition modulo 360; check direction and step count.",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 0,
+            "rotation_degrees": 90,
+            "turns": 3,
+            "direction": "clockwise"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -189,20 +193,22 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Contrast clockwise rotation with reflection; a symmetric shape may hide an orientation difference.",
+      "objective": "Start with an arrow facing right. Compare a clockwise 90° rotation with reflection across the vertical axis.",
       "parameters": {
-        "prompt": "Contrast clockwise rotation with reflection; a symmetric shape may hide an orientation difference.",
+        "prompt": "Start with an arrow facing right. Compare a clockwise 90° rotation with reflection across the vertical axis.",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 90,
+            "rotation_degrees": 90,
+            "turns": 1,
+            "direction": "clockwise",
+            "compare_vertical_reflection": true
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -233,7 +239,15 @@
       "objective": "Start arrow facing left; rotate clockwise twice. State final direction.",
       "parameters": {
         "prompt": "Start arrow facing left; rotate clockwise twice. State final direction.",
-        "model_inputs": {},
+        "model_inputs": {
+          "shape": "arrow",
+          "orientation_model": {
+            "start_degrees": 270,
+            "rotation_degrees": 90,
+            "turns": 2,
+            "direction": "clockwise"
+          }
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
@@ -266,15 +280,16 @@
         "prompt": "Which convention defines zero and positive angle?",
         "model_inputs": {
           "shape": "arrow",
-          "orientations_degrees": [
-            0,
-            90,
-            180
-          ],
           "rotation": "clockwise 90 each step",
           "zero_orientation": "up",
           "model_name": "Shape rotation sequence",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "orientation_model": {
+            "start_degrees": 0,
+            "rotation_degrees": 90,
+            "turns": 3,
+            "direction": "clockwise"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -312,7 +327,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "Shape rotation sequence",
       "proposed_canonical_skill": "reasoning.visual_reasoning",
-      "previous_version": null,
+      "previous_version": 1,
       "existing_skill_preserved": false,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

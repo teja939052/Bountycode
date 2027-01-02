@@ -152,7 +152,37 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
             return [frame("Compare adjacent differences under the stated constant-difference family.",[(f"Term {i+1}",v) for i,v in enumerate(terms)],"array",
                       {"kind":"indexed_array","label":"Observed terms","items":list(map(str,terms)),"changed":[]}),
                     frame("Extend only the specified rule.",[("Difference",d),("Next",arithmetic_series_next(terms))],"flow")]
+        if "orientation_model" in model:
+            spec=model["orientation_model"]
+            start=spec.get("start_degrees") if isinstance(spec,dict) else None
+            turn=spec.get("rotation_degrees") if isinstance(spec,dict) else None
+            count=spec.get("turns") if isinstance(spec,dict) else None
+            if (type(start) is not int or start not in (0,90,180,270) or type(turn) is not int
+                    or turn not in (0,90,180,270) or type(count) is not int or not 0<=count<=12
+                    or spec.get("direction")!="clockwise"):
+                return []
+            direction_names={0:"up",90:"right",180:"down",270:"left"}
+            if not reveal_reasoning_models:
+                return [frame("Commit an orientation prediction before revealing the compass trace.",
+                              [("Starting orientation",f"{direction_names[start]} ({start}°)"),
+                               ("Rotation",f"clockwise {turn}°"),("Turns",count)],"relation")]
+            angles=[(start+turn*i)%360 for i in range(count+1)]
+            frames=[frame("Start" if i==0 else f"After clockwise turn {i}",
+                          [("Orientation",direction_names[angle]),("Clockwise angle",f"{angle}°")],"timeline",
+                          {"kind":"compass","label":model.get("shape","Arrow"),"orientation_degrees":angle})
+                    for i,angle in enumerate(angles)]
+            if spec.get("compare_vertical_reflection") is True:
+                rotated=angles[-1]
+                reflected=(360-start)%360
+                frames += [frame("Rotate the starting arrow clockwise.",[("Orientation",direction_names[rotated])],"timeline",
+                                 {"kind":"compass","label":"Clockwise rotation","orientation_degrees":rotated}),
+                           frame("Reflect the starting arrow across the vertical axis.",[("Orientation",direction_names[reflected])],"timeline",
+                                 {"kind":"compass","label":"Vertical reflection","orientation_degrees":reflected})]
+            return frames
         if "orientations_degrees" in model:
+            if not reveal_reasoning_models:
+                return [frame("Commit a direction prediction before revealing the compass trace.",
+                              [("Given angles",model["orientations_degrees"]),("Rotation rule",model.get("rotation","unspecified"))],"relation")]
             directions=["↑","→","↓","←"]
             angles=model["orientations_degrees"]
             return [frame("Track clockwise orientation from up.",[(f"Angle {a}°",directions[(a//90)%4]) for a in angles[:i+1]],"timeline") for i in range(len(angles))]

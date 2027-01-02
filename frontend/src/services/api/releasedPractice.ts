@@ -6,6 +6,7 @@ export type VisualGraphic =
  | {kind:"indexed_array";label:string;items:string[];changed:number[]}
  | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
  | {kind:"coordinates";x:number;y:number;extent:number}
+ | {kind:"compass";label:string;orientation_degrees:0|90|180|270}
  | {kind:"clock";hour:number;minute:number}
  | {kind:"proportion_bar";label:string;base:number;percent:number}
  | {kind:"number_line";label:string;min:number;max:number;points:{value:number;label:string;status?:"given"|"focus"|"comparison"}[]};

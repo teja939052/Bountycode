@@ -52,6 +52,21 @@ function Graphic({visual}: {visual: VisualGraphic}) {
     <circle cx={180+visual.x/visual.extent*150} cy={105-visual.y/visual.extent*90} r="7" fill="#0f766e"/>
     <text x="22" y="20" fill="#334155">Point ({visual.x}, {visual.y})</text>
   </svg>;
+  if (visual.kind === "compass") {
+    const directions = ["up", "right", "down", "left"];
+    const direction = directions[visual.orientation_degrees / 90];
+    const angle = (visual.orientation_degrees - 90) * Math.PI / 180;
+    const endX = 110 + Math.cos(angle) * 62, endY = 110 + Math.sin(angle) * 62;
+    return <svg className="vr-svg" viewBox="0 0 220 220" role="img"
+      aria-label={`${visual.label}: arrow facing ${direction}, ${visual.orientation_degrees} degrees clockwise from up`}>
+      <defs><marker id={marker} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0f766e"/></marker></defs>
+      <circle cx="110" cy="110" r="82" fill="#fff" stroke="#64748b" strokeWidth="2"/>
+      <text x="110" y="21" textAnchor="middle" fill="#334155">N</text><text x="199" y="114" textAnchor="middle" fill="#334155">E</text>
+      <text x="110" y="208" textAnchor="middle" fill="#334155">S</text><text x="21" y="114" textAnchor="middle" fill="#334155">W</text>
+      <line x1="110" y1="110" x2={endX} y2={endY} stroke="#0f766e" strokeWidth="5" strokeLinecap="round" markerEnd={`url(#${marker})`}/>
+      <circle cx="110" cy="110" r="5" fill="#334155"/>
+    </svg>;
+  }
   if (visual.kind === "proportion_bar") return <div className="vr-proportion" role="img"
     aria-label={`${visual.label}: ${visual.percent}% of ${visual.base}`}>
     <div className="vr-proportion-label"><span>{visual.label}</span><strong>{visual.percent}%</strong></div>

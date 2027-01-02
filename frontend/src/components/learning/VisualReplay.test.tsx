@@ -186,3 +186,10 @@ it("shows active window cells and updates them while stepping",()=>{
  expect(screen.getByText("1 · active").closest(".vr-cell")).toHaveAttribute("data-active","true");
  expect(screen.queryByText("0 · active")).toBeNull();
 });
+
+it("renders a compass orientation with an accessible direction and angle",()=>{
+  render(<VisualReplay title="Arrow rotation" frames={[{layout:"timeline",caption:"After the third turn",cells:[{label:"Direction",value:"left"}],
+    visual:{kind:"compass",label:"Arrow",orientation_degrees:270}}]}/>);
+  expect(screen.getByRole("img",{name:"Arrow: arrow facing left, 270 degrees clockwise from up"})).toBeTruthy();
+  expect(screen.getByText("W")).toBeTruthy();
+});
