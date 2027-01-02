@@ -54,3 +54,16 @@ it("assigns scores to half-open join ranges with unmatched boundaries excluded",
  expect(projectPrediction(model,"group-keys")).toEqual([50,59,60]);
  expect(model.frames[1].detail).toContain("score >= low and < high");
 });
+
+
+it("compares relationship matching with the larger Cartesian product",()=>{
+ const values={left:"1,2,3",right:"1,1,3,4"};
+ const inner=runLab("sqlJoin",{...values,mode:"INNER"});
+ const cross=runLab("sqlJoin",{...values,mode:"CROSS"});
+ const oracle=values.left.split(",").map(Number).flatMap(customer=>
+  values.right.split(",").map(Number).filter(orderCustomer=>orderCustomer===customer).map(orderCustomer=>[customer,orderCustomer]));
+ expect(inner.result).toEqual(oracle);
+ expect(projectPrediction(inner,"join-row-count")).toBe(3);
+ expect(cross.result).toHaveLength(12);
+ expect(projectPrediction(cross,"join-row-count")).toBe(12);
+});

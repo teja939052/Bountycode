@@ -57,5 +57,18 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show only scores that match a band."},
     ],
   },
+
+  "kinetic.sql.extension.049.v3":{
+    engine:"sqlJoin",
+    title:"Use the customer relationship predicate",
+    predictionLabel:"Predict joined row count",
+    predictionProjection:"join-row-count",
+    resultLabel:"Joined row count",
+    fields:[
+      {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
+      {key:"right",label:"Customer IDs in order table",initial:"1,1,3,4",help:"Enter the customer ID for each order. Repeated IDs are separate orders."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"INNER matches customer ID = order customer ID. CROSS pairs every customer with every order."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
