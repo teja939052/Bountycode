@@ -103,3 +103,60 @@ async def test_completed_oa_rejects_late_integrity_signal_after_locked_lookup(mo
 
     assert calls == [(attempt_id, True)]
     assert result["recorded"] is False
+
+
+@pytest.mark.asyncio
+async def test_oa_answer_updates_only_owned_session_questions_under_row_lock(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from uuid import uuid4
+
+    from app.routes import oa
+
+    attempt_id, user_id = uuid4(), uuid4()
+    attempt = type("Attempt", (), {
+        "id": attempt_id,
+        "user_id": user_id,
+        "status": "in_progress",
+        "attempt_metadata": {
+            "ends_at": (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat(),
+            "questions": [
+                {"question_uid": "aptitude-0", "section": "aptitude", "kind": "mcq",
+                 "difficulty": "easy", "topic": "percentages", "_correct_index": 1},
+            ],
+            "answers": {},
+        },
+    })()
+    lookups = []
+
+    class Service:
+        def __init__(self, session):
+            pass
+
+        async def get_assessment_attempt(self, requested_id, *, lock=False):
+            lookups.append((requested_id, lock))
+            return attempt
+
+    class Session:
+        flushed = False
+
+        async def flush(self):
+            self.flushed = True
+
+    session = Session()
+    monkeypatch.setattr(oa, "PostgresAssessmentService", Service)
+    result = await oa.submit_oa_answer(
+        oa.SubmitOABatch(session_id=str(attempt_id), items=[
+            oa.SubmitOAItem(question_uid="aptitude-0", answer="B", time_taken=12),
+            oa.SubmitOAItem(question_uid="not-in-session", answer="A"),
+        ]),
+        user={"id": str(user_id)}, session=session,
+    )
+
+    assert lookups == [(attempt_id, True)]
+    assert result == {"received": 1, "session_id": str(attempt_id)}
+    assert attempt.attempt_metadata["answers"]["aptitude-0"] == {
+        "answer": "B", "language": None, "time_taken": 12, "test_cases": None,
+        "section": "aptitude", "kind": "mcq", "difficulty": "easy", "topic": "percentages",
+    }
+    assert "not-in-session" not in attempt.attempt_metadata["answers"]
+    assert session.flushed is True
