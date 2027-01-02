@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe006(input){
+  const outcome=choice(input.outcome,['clean','conflict']);
+  const clean=outcome==='clean';
+  return {frames:[step('Inspect diverged local history','Feature commit F originally has parent A; main has advanced to B.',{Main:'B',Feature:'F','Original parent':'A'}),step('Replay feature onto main',clean?'The replay produces a replacement commit F-prime with parent B. Rewriting commits already shared with others requires coordination.':'The replay pauses for conflict resolution; completion is not yet established.',{Main:'B',Feature:clean?'F-prime':'replay paused',Parent:clean?'B':'pending'})],result:clean?'replacement commit':'conflict'};
+ },
  gitSe005(input){
   const history=choice(input.history,['linear','diverged']);
   const diverged=history==='diverged';
