@@ -2,6 +2,7 @@ import {conservativeNativeSchedule} from "./native-schedule.mjs";
 import {verifiedNativeResponse} from "./native-stream.mjs";
 import {instrumentSource, instrumentedRuntimeTrace, terminalRuntimeTrace} from "./runtime-trace.mjs";
 import {PYTHON_TRACE_SETUP,projectPythonTrace} from "./python-trace.mjs";
+import {createPythonInitialization} from "./python-initialization.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let active = false;
@@ -9,16 +10,15 @@ let originalFetch;
 let chunkRuntimePromise;
 let runtimeCachePromise;
 let runtimeProgress;
-let pyodidePromise;
-let pythonRuns = 0;
+
 let browserCcPromise;
 let wasiPromise;
 const preparedNative = new Set();
 const CACHE_BUDGET_MS = 1000;
-function initializePython() {
-  return pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
-    loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
-}
+const pythonInitialization=createPythonInitialization({
+  indexURL:new URL("./vendor/pyodide/",import.meta.url).href,
+  importLoader:()=>import("./vendor/pyodide/pyodide.mjs")
+});
 function enablePythonTrace(py) {
   py.runPython(PYTHON_TRACE_SETUP);
 }
@@ -208,7 +208,7 @@ async function readNativeChunk(url, size, signal) {
 }
 self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
   if (type === "prefetch" && language === "python") {
-    try { await initializePython(); send({type:"prefetch-ready", language}); }
+    try { await pythonInitialization.initialize(); send({type:"prefetch-ready", language}); }
     catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
     return;
   }
@@ -257,10 +257,15 @@ self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
       const initStart = performance.now();
-      const primed = Boolean(pyodidePromise);
-      const py = await initializePython();
-      profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
-      const reused = primed || pythonRuns > 0;
+      const initState=pythonInitialization.state;
+      const primed=initState==="ready";
+      const reused=initState!=="absent";
+      const py = await pythonInitialization.initialize();
+      Object.assign(profile.phases,pythonInitialization.measurements,{
+        runtimeInitializationMs:Math.round(performance.now()-initStart),
+        pythonReadyAtRun:Number(primed),pythonPendingAtRun:Number(initState==="pending"),
+        pythonColdAtRun:Number(initState==="absent")
+      });
       send({type:"runtime-metrics", language, primed, reused, initializationCount:reused ? 0 : 1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
@@ -281,8 +286,8 @@ self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
       let compiledOk = false;
       try {
         // Compile explicitly, then execute in a fresh Python globals mapping.
-        // The Pyodide instance is retained, but student names are not stored
-        // in py.globals. A timeout or worker fault still destroys the worker.
+        // The existing bridge discards this worker after the run, even if
+        // globals were cleared; imported modules and filesystem are not reused.
         py.globals.set("__bf_source", code);
         const compiled = py.runPython("compile(__bf_source, '<student>', 'exec')");
         compiledOk = true;
@@ -292,7 +297,6 @@ self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
           compiled.destroy();
           try { py.globals.delete("__bf_compiled"); py.globals.delete("__bf_source"); } catch { /* best effort */ }
         }
-        pythonRuns += 1;
         append("stdout",out.decode()); append("stderr",err.decode());
         result(0, undefined, trace === true ? readPythonTrace(py, start, stdout, stderr, 0, outputTruncated) : null);
       } catch(error) {

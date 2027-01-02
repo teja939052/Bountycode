@@ -6,19 +6,20 @@ import {assertPreparedRunEvidence,summarizePrimeSpeed,PRIME_SPEED_PREFIX} from "
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
 import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
 import {startLoopbackParent} from "./loopback-parent.mjs";
+import {assertPythonReadyProfile,summarizePythonWarm,PYTHON_WARM_PREFIX,pythonWarmInput} from "./python-prime-metrics.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-prime","cc-warm","cc-function","cc-pch"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-prime","python-prime","cc-warm","cc-function","cc-pch"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 let inventorySha256=null;
 const ignoredCertificateErrors=process.env.BROWSER_IGNORE_CERT_ERRORS==="true";
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
-if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-prime"||mode==="cc-warm"||mode==="cc-pch")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
+if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-prime"||mode==="python-prime"||mode==="cc-warm"||mode==="cc-pch")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
 const ccFunction=mode==="cc-function";
 const ccPch=mode==="cc-pch";
 const ccWarm=mode==="cc-warm"||ccFunction||ccPch;
@@ -33,6 +34,14 @@ let activeWatchdog;
 let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const primeJava=mode==="java-prime";
+const pythonPrime=mode==="python-prime";
+const pythonWarmSamples=pythonPrime?Number(process.env.BOUNTYFORGE_PYTHON_WARM_SAMPLES||20):0;
+const pythonPrimePauseMs=Number(process.env.BOUNTYFORGE_PYTHON_PRIME_PAUSE_MS||5000);
+if(pythonPrime){
+  if(languages.length!==1||languages[0]!=="python"||repetitions!==1||
+     !Number.isSafeInteger(pythonPrimePauseMs)||pythonPrimePauseMs<1000||pythonPrimePauseMs>45000)throw Error("Python prime verification requires a bounded single-language schedule");
+  summarizePythonWarm([],pythonWarmSamples);
+}
 const earlyJavaModules=process.env.BOUNTYFORGE_EXPECT_EARLY_JAVA_MODULES==="true";
 if(earlyJavaModules&&!primeJava)throw Error("Early Java module qualification requires prime schedule");
 const primePauseMs=Number(process.env.BOUNTYFORGE_PRIME_PAUSE_MS||20000);
@@ -45,6 +54,7 @@ if(!Number.isInteger(primeSpeedSamples)||primeSpeedSamples!==0&&(!primeJava||pri
 if(!Number.isFinite(primeSpeedTargetMs)||primeSpeedTargetMs<=0||strictPrimeSpeed&&!primeSpeedSamples)throw Error("Invalid Java speed gate");
 if(primeJava&&(!splitJava||languages.length!==1||languages[0]!=="java"||repetitions!==1||!Number.isInteger(primePauseMs)||primePauseMs<1000||primePauseMs>45000))throw Error("Prime certification requires one split Java schedule and a bounded preparation pause");
 const loopbackHarness=process.env.BOUNTYFORGE_LOOPBACK_HARNESS==="true";
+if(pythonPrime&&!loopbackHarness)throw Error("Python prime certification requires isolated loopback");
 if(loopbackHarness&&([app,host].some(origin=>new URL(origin).hostname!=="127.0.0.1"||new URL(origin).protocol!=="https:")||app===host))throw Error("Harness requires distinct HTTPS loopback origins");
 const staticJava=process.env.BOUNTYFORGE_EXPECT_STATIC_JAVA==="true";
 if(staticJava&&!splitJava)throw Error("Static compiler requires split Java");
@@ -81,6 +91,7 @@ function saveReport(complete=false) {
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
   writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,earlyJavaModules,resourceLimits,expectMethodProfile,...(expectExecutionProfile?{diagnosticOnly:true,qualification:false}:{}),complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
+    pythonWarm:pythonPrime?summarizePythonWarm(evidence,pythonWarmSamples):null,
     primeSpeed:primeSpeedSamples?summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs):null,strictPrimeSpeed,
     primeImmediate:primeImmediateSamples?{scheduled:primeImmediateSamples,attempted:evidence.filter(r=>r.label.startsWith("prime:immediate ")).length,
       samples:evidence.filter(r=>r.label.startsWith("prime:immediate ")).map(r=>({label:r.label,pass:r.pass,browserRunMs:r.browserRunMs,guestVmPrepared:r.profile?.guestVmPrepared,guestVmWaitMs:r.profile?.guestVmWaitMs,guestVmFallback:r.profile?.guestVmFallback}))}:null,
@@ -165,14 +176,16 @@ async function run(language,code,stdin,precompile=false) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile,expectExecutionProfile})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuseJava=language==="java"&&splitJava;
-    const reuse= reuseJava || (ccWarm&&(language==="c"||language==="cpp"));
-    const selector=reuseJava?"iframe[data-java-certification]":`iframe[data-cc-certification="${language}"]`;
+    const reusePython=language==="python"&&pythonPrime;
+     const reuse= reuseJava || reusePython || (ccWarm&&(language==="c"||language==="cpp"));
+    const selector=reuseJava?"iframe[data-java-certification]":reusePython?"iframe[data-python-certification]":`iframe[data-cc-certification="${language}"]`;
     const existing=reuse?document.querySelector(selector):null;
     const frame=existing||document.createElement("iframe");
     if(reuseJava)frame.dataset.javaCertification="true";
+     else if(reusePython)frame.dataset.pythonCertification="true";
     else if(reuse)frame.dataset.ccCertification=language;
     frame.sandbox.add("allow-scripts","allow-same-origin");
     frame.hidden=true;
@@ -193,7 +206,7 @@ async function run(language,code,stdin,precompile=false) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||Boolean(e.data.javaExecutionDiagnostic)!==expectExecutionProfile||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...(primeJava?{prepareNext:true}:{})},host);}
+      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reusePython&&(e.data.pythonSingleUse!==true||e.data.pythonPrime!==true||e.data.pythonPersistent!==false)){fail("Requested single-use Python prime runtime not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||Boolean(e.data.javaExecutionDiagnostic)!==expectExecutionProfile||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...((primeJava||reusePython)?{prepareNext:true}:{})},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -215,7 +228,7 @@ async function run(language,code,stdin,precompile=false) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile,expectExecutionProfile})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile})]);
   } catch(error) {
     return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {
@@ -304,6 +317,28 @@ try {
         const input=2000+i;
         schedule.push({test:["prime:immediate "+i,scanner,String(input)+"\n",success(String(input+1),1)],repetition:1});
       }
+    }else if(pythonPrime){
+      const success=(expected,ready)=> (r,e)=>{
+        assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);
+        if(ready)assertPythonReadyProfile(e.profile);
+        else {
+          assert.equal(e.profile?.pythonColdAtRun,1,"Expected fresh cold interpreter");
+          assert.equal(e.profile?.pythonReadyAtRun,0);assert.equal(e.profile?.pythonPendingAtRun,0);
+        }
+      };
+      const isolation='import builtins, os\np="/tmp/bountyforge-python-prime-fixture"\nprint(str(hasattr(builtins,"__bf_fixture"))+":"+str(os.path.exists(p)))\nbuiltins.__bf_fixture=1\nopen(p,"w").write("private")';
+      const tests=[["python:first cold",code,stdin,success(expected,false)]];
+      for(let i=1;i<=pythonWarmSamples;i++) tests.push([PYTHON_WARM_PREFIX+i,code,String(pythonWarmInput(i))+"\n",success(String(pythonWarmInput(i)+1),true)]);
+      tests.push(
+        ["python:isolation write",isolation,"",success("False:False",true)],
+        ["python:isolation repeat",isolation,"",success("False:False",true)],
+        ["python:compile failure",errors.python,"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/deadline exceeded|runtime unavailable/i);}],
+        ["python:runtime SyntaxError",'raise SyntaxError("runtime sentinel")',"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(!r.compile_error);assert.match(r.stderr,/runtime sentinel/);}],
+        ["python:loop timeout",loops.python,"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}],
+        ["python:recovery cold",code,"-9\n",success("-8",false)],
+        ["python:recovery prepared",code,"1\n",success("2",true)]
+      );
+      for(const test of tests)schedule.push({test,repetition:1});
     }else if(ccPch){
       const vec=n=>'#include <iostream>\n#include <vector>\nint main(){std::vector<int> a={2,3};std::cout<<a[0]+a[1]+'+n+';}';
       const array='#include <iostream>\n#include <array>\nint main(){std::array<int,2> a={2,3};std::cout<<a[0]+a[1]+5;}';
@@ -453,7 +488,7 @@ try {
           assert.ok([0,1].includes(runEvidence.profile?.guestVmPrepared));
           if(runEvidence.profile.guestVmPrepared===1)assertPreparedRunEvidence(runEvidence);
         }
-        if(primeJava&&label==="prime:loop timeout")assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout before execution does not verify cancellation");
+        if((primeJava&&label==="prime:loop timeout")||(pythonPrime&&label==="python:loop timeout"))assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout before execution does not verify cancellation");
         if(ccFunction){assert.equal(runEvidence.profile?.programCacheHit,repetition===1?0:1,"Function cache miss/hit mismatch");if(repetition>1)assert.equal(runEvidence.profile?.browserccCompileAndLinkMs,undefined,"Cached program recompiled");}
         if(mode==="cc-warm"&&expectCcSplit){
           if(label==="cc:warm-infinite loop")assert.equal(result.cc_guest_timeout,true,"Expected isolated guest timeout");
@@ -500,6 +535,7 @@ try {
       saveReport();
       if(watchdogFailed)throw Error("Browser watchdog failure: report saved; aborting remaining certification cases");
       if(loopbackHarness&&runEvidence?.error==="runtime handshake deadline exceeded")throw Error("Local runtime handshake failed: report saved; aborting invalid test environment");
+      if(pythonPrime&&result&&result.exit_code!==124&&label!=="python:recovery prepared")await new Promise(resolve=>setTimeout(resolve,pythonPrimePauseMs));
       if(primeJava&&result?.success&&!label.startsWith("prime:immediate ")&&!(primeImmediateSamples&&label===PRIME_SPEED_PREFIX+primeSpeedSamples+" ready"))await new Promise(resolve=>setTimeout(resolve,primePauseMs));
     }
   }
@@ -507,11 +543,18 @@ try {
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
   if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples)throw Error("Incomplete pristine-VM schedule");
+  if(pythonPrime&&evidence.length!==8+pythonWarmSamples)throw Error("Incomplete Python pristine-interpreter schedule");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
   if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");
   if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
   if(ccFunction&&evidence.length!==languages.reduce((n,l)=>n+functionLabels(l).length,0))throw Error("Incomplete C/C++ function suite");
   saveReport(true);
+  if(pythonPrime){
+    const speed=summarizePythonWarm(evidence,pythonWarmSamples);
+    console.log("PYTHON_PRIME_SPEED",JSON.stringify(speed));
+    assert.equal(speed.complete,true,"Missing qualifying prepared Python samples");
+    if(process.env.BOUNTYFORGE_REQUIRE_PYTHON_SPEED_GATE==="true")assert.equal(speed.speedPass,true,"Python measured warm p95 failed target");
+  }
   if(primeSpeedSamples){
     const speed=summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs);
     console.log("JAVA_PRIME_SPEED",JSON.stringify(speed));

@@ -1,0 +1,90 @@
+name: Python startup and prepared single-use qualification
+on:
+  push:
+    branches: [sprint/programming-execution]
+    paths:
+      - ".github/workflows/python-prime-certification.yml"
+      - "compiler-browser/host/bountyforge/python-initialization.mjs"
+      - "compiler-browser/python-prime-metrics*.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: python-prime-certification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  python-prime:
+    if: github.ref == 'refs/heads/sprint/programming-execution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: compiler-browser/package-lock.json
+      - name: Verify measurement and isolation contracts
+        working-directory: compiler-browser
+        run: |
+          node --test python-initialization.test.mjs python-prime-metrics.test.mjs python-worker-lifecycle.test.mjs
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Build exact pinned Pyodide runtime package without Java
+        env:
+          BOUNTYFORGE_PARENTS: https://127.0.0.1:8443
+          BOUNTYFORGE_SKIP_JAVA: 'true'
+        run: |
+          node compiler-browser/build-host.mjs "$RUNNER_TEMP/bountyforge-python-prime"
+          node compiler-browser/verify-package.mjs "$RUNNER_TEMP/bountyforge-python-prime"
+      - name: Actual isolated Chromium cold and prepared speed, isolation, timeout and recovery
+        env:
+          BOUNTYFORGE_LANGUAGES: python
+          BOUNTYFORGE_MODE: python-prime
+          BOUNTYFORGE_PYTHON_WARM_SAMPLES: "20"
+          BOUNTYFORGE_PYTHON_PRIME_PAUSE_MS: "5000"
+          BOUNTYFORGE_LOOPBACK_HARNESS: 'true'
+          BOUNTYFORGE_COLD_LANGUAGES: python
+          BOUNTYFORGE_COLD_SAMPLES: "20"
+          BOUNTYFORGE_COLD_TARGET_MS: "1000"
+          BROWSER_IGNORE_CERT_ERRORS: 'true'
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -sha256 -days 1 -nodes -subj '/CN=127.0.0.1' -keyout "$RUNNER_TEMP/python-key.pem" -out "$RUNNER_TEMP/python-cert.pem"
+          BOUNTYFORGE_ROOT="$RUNNER_TEMP/bountyforge-python-prime" TLS_KEY="$RUNNER_TEMP/python-key.pem" TLS_CERT="$RUNNER_TEMP/python-cert.pem" HOST=127.0.0.1 PORT=9443 node compiler-browser/serve-host.mjs > "$RUNNER_TEMP/python-host.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null
+          export BOUNTYFORGE_HARNESS_TLS_KEY="$RUNNER_TEMP/python-key.pem"
+          export BOUNTYFORGE_HARNESS_TLS_CERT="$RUNNER_TEMP/python-cert.pem"
+          export BOUNTYFORGE_EXPECT_COLD_INVENTORY_SHA=$(sha256sum "$RUNNER_TEMP/bountyforge-python-prime/runtime-inventory.json" | cut -d' ' -f1)
+          node compiler-browser/cold-benchmark.mjs https://127.0.0.1:8443 https://127.0.0.1:9443 "$RUNNER_TEMP/python-cold"
+          node --input-type=module - "$RUNNER_TEMP/python-cold/summary.json" <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync} from "node:fs";
+          const report=JSON.parse(readFileSync(process.argv[2],"utf8"));
+          assert.equal(report.summary.python.qualified,20);
+          for(const row of report.records.python){
+            const p=row.profile;
+            assert.equal(p.pythonColdAtRun,1);assert.equal(p.pythonReadyAtRun,0);assert.equal(p.pythonPendingAtRun,0);
+            for(const k of ["pythonLoaderImportMs","pythonLoadPyodideMs","pythonInitializationTotalMs"])
+              assert.ok(Number.isFinite(p[k])&&p[k]>=0,"Missing real Python initialization boundary "+k);
+          }
+          JS
+          BOUNTYFORGE_REPORT="$RUNNER_TEMP/python-prime.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+      - name: Preserve actual measurements and failures without distributing runtime
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-prime-and-cold-browser
+          path: |
+            ${{ runner.temp }}/python-prime.json
+            ${{ runner.temp }}/python-cold/*.json
+            ${{ runner.temp }}/python-host.log
+            ${{ runner.temp }}/bountyforge-python-prime/runtime-inventory.json
