@@ -464,7 +464,9 @@ sqlGroup(v){
  return done(f,result)
 },
 sqlJoin(v){
- const selfManager=v.employees!==undefined,composite=String(v.keyMode??'single')==='composite',predicate=String(v.predicate??'equality');
+ const selfManager=v.employees!==undefined,composite=String(v.keyMode??'single')==='composite',predicate=String(v.predicate??'equality'),mode=String(v.mode);
+ if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
+ const keyValues=value=>{const raw=String(value).trim();if(!raw)return [];const entries=raw.split(',').map(item=>item.trim());if(entries.length>12)throw Error('Use at most 12 rows.');if(entries.some(item=>!item))throw Error('Each join input row needs a key.');return entries.map(item=>/^[+-]?[0-9]+$/.test(item)?num(item,-10000,10000):item)};
  const onFilter=v.onStatus!==undefined||v.minimumRightAmount!==undefined;
  if(!['equality','range'].includes(predicate))throw Error('Choose equality or range matching.');
  if(composite&&predicate==='range')throw Error('Choose either composite-key or range matching.');
@@ -486,7 +488,7 @@ sqlJoin(v){
   if(new Set(records.map(record=>record.id)).size!==records.length)throw Error('Employee IDs must be unique.');
   return records;
  })():[];
- const left=selfManager?employeeRecords:composite?pairs(v.left,{limit:12,min:-10000,max:10000}):csv(v.left,{empty:true,limit:12});
+ const left=selfManager?employeeRecords:composite?pairs(v.left,{limit:12,min:-10000,max:10000}):keyValues(v.left);
  const onStatus=String(v.onStatus??'').trim(),minimumRightAmount=onFilter?num(v.minimumRightAmount,-1000,100000):undefined;
  const rightRecords=onFilter?(()=>{
   const raw=String(v.right).trim();
@@ -502,10 +504,8 @@ sqlJoin(v){
   });
  })():[];
  if(onFilter&&!onStatus)throw Error('Choose a non-empty ON status.');
- const right=selfManager?employeeRecords.map(record=>record.id):onFilter?rightRecords.map(record=>record.customer):composite||predicate==='range'?pairs(v.right,{limit:12,min:-10000,max:10000}):csv(v.right,{empty:true,limit:12});
+ const right=selfManager?employeeRecords.map(record=>record.id):onFilter?rightRecords.map(record=>record.customer):composite||predicate==='range'?pairs(v.right,{limit:12,min:-10000,max:10000}):keyValues(v.right);
  if(predicate==='range'&&right.some(([low,high])=>low>=high))throw Error('Each range must have low < high.');
- const mode=String(v.mode);
- if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
  if(onFilter&&mode==='CROSS')throw Error('CROSS does not apply an ON relationship filter.');
  const placement=v.filterPlacement,rawNullFilter=v.whereRightIsNull;
  if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
@@ -571,6 +571,9 @@ Object.assign(E,{dnsResolution});
 Object.assign(E,cIntegerPromotions);
 Object.assign(E,breakEvenModels);
 Object.assign(E,referenceSemantics);
+Object.assign(E,agreementModels,constraintModels,dataSufficiencyModels,divisibilityModels);
+Object.assign(E,createFactorRelationModels(E.gcd));
+Object.assign(E,modularArithmeticModels,rationalQuantityModels,sequenceReasoningModels,syllogismModels,unitCostModels,verbalEvidenceModels);
 Object.assign(E,{prefixParityQueries,weightedPrefixQueries,countPrefixesBelow,firstPrefixReaching,equilibriumIndices,sparseRangeExtrema});
 export const engineNames=Object.freeze(Object.keys(E).filter(x=>!['graphTraversal','stringDP'].includes(x)));
 export function runLab(name,values){if(!engineNames.includes(name))throw Error('Unknown teaching engine.');const result=E[name](values);if(result.frames.length>600)throw Error('Too many animation frames.');return result}
