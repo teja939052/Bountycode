@@ -18,7 +18,7 @@ async def get_profile_stats(user_id: str) -> Dict[str, Any]:
     groups = defaultdict(list)
     for skill in skills:
         domain = skill.get("domain") or "unclassified"
-        if skill.get("status") != "insufficient_evidence":
+        if skill.get("status") in {"mastered", "developing"}:
             probability = skill.get("mastery_probability")
             if isinstance(probability, (int, float)) and not isinstance(probability, bool):
                 groups[domain].append(float(probability) * 10)
