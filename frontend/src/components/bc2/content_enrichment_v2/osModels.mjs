@@ -4,7 +4,11 @@ function choice(v,options){const s=String(v).trim().toLowerCase();if(!options.in
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 function pcbResume(input){
  const pc=whole(input.pc),other=whole(input.other);
- return {frames:[step("Save interrupted context","The example PCB saves the next instruction position for the preempted process.",{"Saved PC":pc}),step("Execute another task","A different process has its own instruction position.",{"Other PC":other}),step("Restore original context","Restore the saved program counter before resuming.",{"Restored PC":pc})],result:pc};
+ const registers=input.registers===undefined?null:String(input.registers).split("|").map(part=>{const match=/^([A-Za-z][A-Za-z0-9]*):(\d+)$/.exec(part.trim());if(!match)throw Error("Use register:value pairs separated by |, such as SP:900|R1:4.");return [match[1],whole(match[2])];});
+ if(registers&&(!registers.length||registers.length>8||new Set(registers.map(([name])=>name)).size!==registers.length))throw Error("Use 1–8 distinct saved registers.");
+ const saved=registers?Object.fromEntries(registers):null;
+ const frames=[step("Save interrupted context","Save the process program counter and register values so it can continue correctly; saving/restoring has cost and may disturb caches.",{"Saved PC":pc,...(saved?{"Saved registers":Object.entries(saved).map(([name,value])=>`${name}=${value}`).join(", ")}: {})}),step("Execute another task","A different process has its own instruction position and register context.",{"Other PC":other}),step("Restore original context","Restore the saved program counter and registers before resuming the interrupted process.",{"Restored PC":pc,...(saved?{"Restored registers":Object.entries(saved).map(([name,value])=>`${name}=${value}`).join(", ")}: {})})];
+ return {frames,result:pc};
 }
 function processState(input){
  const state=choice(input.state,["running","ready","waiting"]),event=choice(input.event,["dispatch","preempt","block","wake"]);
