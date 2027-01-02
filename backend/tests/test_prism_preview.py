@@ -259,6 +259,19 @@ def test_causal_transfer_renders_effect_and_confounding_worlds():
     assert "6 hours" in frames[0]["cells"][0]["value"]
 
 
+def test_email_transfer_preserves_request_and_marks_unsupported_status():
+    package = _load("english.email_etiquette.01")
+    assert package is not None
+    activity = package.activities[5]
+    model = activity.parameters["model_inputs"]
+    assert model["constraints"] == ["budget", "Monday deadline", "flag missing figures by Friday"]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    examples = {frame["caption"]: frame["cells"] for frame in frames if frame["caption"] in {"Truthful acknowledgment", "Unsupported status claim"}}
+    assert len(examples) == 2
+    assert "unsupported" in examples["Unsupported status claim"][1]["value"].lower()
+    assert "conditional Friday notice" in examples["Truthful acknowledgment"][1]["value"]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
