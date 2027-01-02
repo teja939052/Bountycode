@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.prism.qualifier.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "verbal.reading_comprehension",
   "title": "paraphrase with quantitative qualifier",
   "estimated_minutes": 20,
@@ -327,7 +327,36 @@
       "objective": "A sample of 30 has 12 positive responses, no reason recorded. Paraphrase accurately.",
       "parameters": {
         "prompt": "A sample of 30 has 12 positive responses, no reason recorded. Paraphrase accurately.",
-        "model_inputs": {},
+        "model_inputs": {
+          "passage": "In a sample of 30 respondents, 12 selected option A. The survey did not record why.",
+          "claims": [
+            "Forty percent of the sample selected option A.",
+            "Most respondents selected option A.",
+            "Respondents selected option A because it was cheaper."
+          ],
+          "model_name": "Transfer: sample proportion and evidence limits",
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "Forty percent of the sample selected option A.",
+              "status": "Supported",
+              "evidence": "In a sample of 30 respondents, 12 selected option A.",
+              "rationale": "12 ÷ 30 = 0.4 = 40%; the claim stays limited to the sample."
+            },
+            {
+              "claim": "Most respondents selected option A.",
+              "status": "Contradicted",
+              "evidence": "In a sample of 30 respondents, 12 selected option A.",
+              "rationale": "12 is fewer than half of 30, so this sample does not show a majority selecting A."
+            },
+            {
+              "claim": "Respondents selected option A because it was cheaper.",
+              "status": "Not established",
+              "evidence": "The survey did not record why.",
+              "rationale": "The source provides no reason for the selections."
+            }
+          ]
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
