@@ -7,7 +7,7 @@ export function replayPostgresIndexPlan(){
     source,
     frames:[{
       title:'Captured PostgreSQL query plan',
-      detail:`EXPLAIN ANALYZE observed ${indexPlan.rowCount} result rows for this fixed fixture. PostgreSQL chose a nested loop with a bitmap index lookup; other statistics or settings may produce another plan.`,
+      detail:`EXPLAIN ANALYZE observed ${indexPlan.rowCount} result rows for this fixed synthetic reference query. PostgreSQL chose a nested loop with a bitmap index lookup; other statistics or settings may produce another plan.`,
       cells:[
         {label:'Database',value:`PostgreSQL ${indexPlan.postgresMajor}`,active:true},
         {label:'Observed result rows',value:String(indexPlan.rowCount),active:true},
