@@ -294,60 +294,11 @@ async def get_booking_detail(booking_id: str, user=Depends(get_current_user), se
 
 @router.post("/{booking_id}/start")
 async def start_booking(booking_id: str, user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
-    try:
-        booking_uuid = UUID(booking_id)
-    except Exception:
-        raise HTTPException(status_code=400, detail="Invalid booking ID")
-
-    booking_repo = InterviewBookingRepository(session)
-    booking = await booking_repo.get_by_id(booking_uuid)
-    if not booking:
-        raise HTTPException(status_code=404, detail="Booking not found")
-
-    if str(booking.user_id) != user["id"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
-
-    if booking.status != "scheduled":
-        raise HTTPException(
-            status_code=400,
-            detail=f"Cannot start a booking with status '{booking.status}'",
-        )
-
-    now = datetime.now(timezone.utc)
-    scheduled_at = booking.scheduled_at
-    if scheduled_at.tzinfo is None:
-        scheduled_at = scheduled_at.replace(tzinfo=timezone.utc)
-
-    time_diff = (now - scheduled_at).total_seconds()
-    if time_diff < -300:
-        raise HTTPException(
-            status_code=400,
-            detail="Interview cannot be started more than 5 minutes before scheduled time",
-        )
-
-    questions = []
-    if not questions:
-        questions = _generate_booking_questions(
-            booking.interview_type, booking.company, booking.role
-        )
-        await booking_repo.update(
-            booking.id,
-            {
-                "questions_asked": questions,
-                "updated_at": now,
-            },
-        )
-
-    await booking_repo.update(
-        booking.id,
-        {"status": "in_progress", "updated_at": now},
+    """Do not start a session with placeholder, unreviewed questions."""
+    raise HTTPException(
+        status_code=503,
+        detail="Booked interview sessions are unavailable until reviewed questions and a persisted rubric are connected",
     )
-
-    return {
-        "booking_id": booking_id,
-        "status": "in_progress",
-        "questions": questions,
-    }
 
 
 @router.post("/{booking_id}/submit")
@@ -357,151 +308,11 @@ async def submit_booking_answers(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    try:
-        booking_uuid = UUID(booking_id)
-    except Exception:
-        raise HTTPException(status_code=400, detail="Invalid booking ID")
-
-    booking_repo = InterviewBookingRepository(session)
-    booking = await booking_repo.get_by_id(booking_uuid, lock=True)
-    if not booking:
-        raise HTTPException(status_code=404, detail="Booking not found")
-
-    if str(booking.user_id) != user["id"]:
-        raise HTTPException(status_code=403, detail="Not authorized")
-
-    if booking.status != "in_progress":
-        raise HTTPException(
-            status_code=400,
-            detail=f"Cannot submit answers for a booking with status '{booking.status}'",
-        )
-
-    scores = []
-    feedbacks = []
-
-    # Get questions from booking notes or questions_asked field
-    questions_asked = []
-    try:
-        import json
-        if booking.notes:
-            questions_asked = json.loads(booking.notes) if isinstance(booking.notes, str) else booking.notes
-    except Exception:
-        questions_asked = []
-
-    for answer_entry in req.answers:
-        question_id = answer_entry.get("question_id", "")
-        answer_text = answer_entry.get("answer_text", "")
-        time_taken = answer_entry.get("time_taken_seconds", 0)
-
-        question = None
-        for q in questions_asked:
-            if q.get("id") == question_id or q.get("question_id") == question_id:
-                question = q
-                break
-
-        if not question:
-            question = {"question": f"Question {question_id}", "id": question_id}
-
-        try:
-            feedback = await evaluate_answer(
-                question.get("question", question.get("prompt", str(question))),
-                answer_text,
-                booking.role or "Software Engineer",
-                company=booking.company or "general",
-                question_type=booking.interview_type or "technical",
-            )
-        except Exception:
-            feedback = {
-                "score": 5,
-                "strengths": ["Attempted"],
-                "improvements": ["Provide more detailed answers"],
-                "feedback": "",
-                "reaction": "memo",
-                "breakdown": {"technical": 5, "communication": 5, "problem_solving": 5},
-            }
-
-        score = feedback.get("score", 5)
-        if (isinstance(score, bool) or not isinstance(score, (int, float))
-                or not math.isfinite(score) or not 0 <= score <= 10):
-            score = 5.0
-        else:
-            score = float(score)
-        scores.append(score)
-        feedbacks.append({
-            "question_id": question_id,
-            "question": question.get("question", question.get("prompt", "")),
-            "answer": answer_text,
-            "score": score,
-            "feedback": feedback,
-            "time_taken_seconds": time_taken,
-        })
-
-    overall_score = round(sum(scores) / len(scores), 1) if scores else 0
-
-    now = datetime.now(timezone.utc)
-
-    await booking_repo.update(
-        booking.id,
-        {
-            "status": "completed",
-            "ai_feedback": {"answers": feedbacks, "overall_score": overall_score},
-            "score": int(round(overall_score)),
-            "completed_at": now,
-            "updated_at": now,
-        },
+    """Do not turn placeholder answers or evaluator fallbacks into scores or rewards."""
+    raise HTTPException(
+        status_code=503,
+        detail="Booked interview evaluation is unavailable until reviewed questions and a persisted rubric are connected",
     )
-
-    interview_doc = {
-        "user_id": str(booking.user_id),
-        "job_role": booking.role or "",
-        "company": booking.company or "general",
-        "interview_type": booking.interview_type,
-        "difficulty": "medium",
-        "questions": feedbacks,
-        "status": "completed",
-        "score_history": scores,
-        "overall_score": overall_score,
-        "created_at": now,
-        "booking_id": str(booking.id),
-    }
-
-    gamification_result = await pg_record_practice(
-        session,
-        user["id"],
-        "interview",
-        overall_score,
-        {"booking_id": booking_id, "company": booking.company or "general"},
-        role=user.get("role") or user.get("target_role") or "sde",
-        idempotency_key=f"interview-booking:{booking.id}",
-    )
-
-    badges = []
-    if overall_score >= 9:
-        badges.append("Interview Master")
-    if overall_score >= 7:
-        badges.append("Strong Performer")
-    if overall_score >= 5:
-        badges.append("Getting There")
-    if overall_score < 5:
-        badges.append("Keep Practicing")
-    if len(req.answers) >= 5:
-        badges.append("Full Session")
-
-    return {
-        "booking_id": booking_id,
-        "overall_score": overall_score,
-        "feedback": {
-            "answers": feedbacks,
-            "overall_score": overall_score,
-            "strength_areas": feedbacks[0]["feedback"].get("strengths", []) if feedbacks else [],
-            "improvement_areas": feedbacks[0]["feedback"].get("improvements", []) if feedbacks else [],
-        },
-        "badges": badges,
-        "xp_gained": gamification_result.get("xp_gained", 0),
-        "level": gamification_result.get("level", 1),
-        "new_badges": gamification_result.get("new_badges", []),
-        "streak": gamification_result.get("new_streak", 0),
-    }
 
 
 @router.post("/{booking_id}/cancel")
