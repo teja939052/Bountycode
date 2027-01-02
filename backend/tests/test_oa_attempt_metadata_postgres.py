@@ -14,6 +14,7 @@ from tests.pg_release_fixture import isolated_pg_engine, release_pg
 @pytest.mark.asyncio
 async def test_completed_oa_retry_reads_persisted_scorecard_from_postgres(release_pg):
     factory, user_id = release_pg
+    stored_result = {"session_id": "fixture", "overall_readiness": 74, "scorecard": []}
     async with factory.begin() as session:
         definition = AssessmentDefinition(
             name=f"oa-metadata-{uuid4().hex}", assessment_type="coding", difficulty="medium",
@@ -63,5 +64,88 @@ async def test_assessment_attempt_metadata_migration_is_idempotent(isolated_pg_e
                 "AND column_name = 'attempt_metadata'"
             ).bindparams(schema=schema))
             assert data_type == "jsonb"
+        finally:
+            await transaction.rollback()
+
+
+@pytest.mark.asyncio
+async def test_oa_answer_route_persists_only_session_questions(release_pg):
+    from datetime import datetime, timedelta, timezone
+
+    factory, user_id = release_pg
+    definition_id = oa.OA_ASSESSMENT_DEFINITION_ID
+    async with factory.begin() as session:
+        session.add(AssessmentDefinition(
+            id=definition_id, name="OA session fixture", assessment_type="mock_oa",
+            difficulty="mixed", time_limit_minutes=90, question_count=20,
+        ))
+        await session.flush()
+        attempt = AssessmentAttempt(
+            user_id=user_id, assessment_id=definition_id, status="in_progress",
+            attempt_metadata={
+                "company": "general",
+                "ends_at": (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat(),
+                "questions": [{
+                    "question_uid": "aptitude-0", "section": "aptitude", "kind": "mcq",
+                    "difficulty": "easy", "topic": "percentages", "_correct_index": 1,
+                }],
+                "answers": {},
+            },
+        )
+        session.add(attempt)
+        await session.flush()
+        attempt_id = attempt.id
+
+    async with factory() as session:
+        response = await oa.submit_oa_answer(
+            oa.SubmitOABatch(session_id=str(attempt_id), items=[
+                oa.SubmitOAItem(question_uid="aptitude-0", answer="B", time_taken=12),
+                oa.SubmitOAItem(question_uid="not-in-session", answer="A"),
+            ]),
+            user={"id": str(user_id)}, session=session,
+        )
+        assert response == {"received": 1, "session_id": str(attempt_id)}
+
+    async with factory() as session:
+        stored = await session.get(AssessmentAttempt, attempt_id)
+        assert stored.attempt_metadata["answers"] == {
+            "aptitude-0": {
+                "answer": "B", "language": None, "time_taken": 12, "test_cases": None,
+                "section": "aptitude", "kind": "mcq", "difficulty": "easy", "topic": "percentages",
+            }
+        }
+        assert stored.attempt_metadata["questions"][0]["_correct_index"] == 1
+
+
+@pytest.mark.asyncio
+async def test_oa_assessment_definition_migration_is_idempotent(isolated_pg_engine):
+    schema = "oa_definition_migration_" + uuid4().hex
+    migration = (
+        Path(__file__).resolve().parents[1]
+        / "supabase/migrations/20270102143000_oa_assessment_definition.sql"
+    ).read_text()
+    async with isolated_pg_engine.connect() as connection:
+        transaction = await connection.begin()
+        try:
+            await connection.execute(text(f"CREATE SCHEMA {schema}"))
+            await connection.execute(text(f"SET LOCAL search_path TO {schema}"))
+            await connection.execute(text(
+                "CREATE TABLE assessment_definitions ("
+                "id uuid PRIMARY KEY, name varchar(255) NOT NULL, "
+                "assessment_type varchar(50) NOT NULL, company_tags jsonb NOT NULL, "
+                "topic_tags jsonb NOT NULL, difficulty varchar(50) NOT NULL, "
+                "time_limit_minutes integer NOT NULL, question_count integer NOT NULL, "
+                "is_active boolean NOT NULL DEFAULT true, "
+                "created_at timestamptz NOT NULL DEFAULT now())"
+            ))
+            statements = [part.strip() for part in migration.split(";") if part.strip()]
+            for statement in statements:
+                await connection.execute(text(statement))
+            for statement in statements:
+                await connection.execute(text(statement))
+            row = (await connection.execute(text(
+                "SELECT name, assessment_type, is_active FROM assessment_definitions WHERE id = :id"
+            ).bindparams(id=oa.OA_ASSESSMENT_DEFINITION_ID))).one()
+            assert row == ("Online Assessment Session", "mock_oa", True)
         finally:
             await transaction.rollback()
