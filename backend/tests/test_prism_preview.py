@@ -247,6 +247,18 @@ def test_number_series_transfer_renders_signed_difference_trace():
     assert values == ["21", "16", "11", "6", "-5", "-5", "-5", "1"]
 
 
+def test_causal_transfer_renders_effect_and_confounding_worlds():
+    package = _load("reasoning.prism.causal.01")
+    assert package is not None
+    activity = package.activities[5]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert len(frames) == 3
+    assert frames[1]["visual"]["label"] == "Possible direct effect plus confounding"
+    assert frames[2]["visual"]["label"] == "Confounding-only alternative"
+    assert {edge["from"] for edge in frames[2]["visual"]["edges"]} == {"confounder"}
+    assert "6 hours" in frames[0]["cells"][0]["value"]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
