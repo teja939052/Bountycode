@@ -153,6 +153,10 @@ def test_syllogism_predict_and_transfer_models_match_their_premises():
     package = _load("reasoning.syllogisms.01")
     assert package is not None
     activities = {activity.id: activity for activity in package.activities}
+    discover_text = activities["discover"].objective.casefold()
+    assert "required b-c overlap" in discover_text
+    assert "without assuming it touches a" in discover_text
+    assert "disjoint" not in discover_text
 
     for activity_id, expected_premises, expected_query in (
         ("predict", ["All A are B", "Some B are C"], "Some A are C"),
@@ -726,4 +730,3 @@ def test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
 class TestVerbalRevealBoundary(unittest.TestCase):
     def test_all_current_verbal_candidates_hide_answer_annotations_until_reveal(self):
         test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
-
