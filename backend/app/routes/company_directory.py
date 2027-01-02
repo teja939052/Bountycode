@@ -71,14 +71,15 @@ async def filters(user=Depends(get_current_user)):
 
 @router.get("/companies/{company_id}/progress")
 async def get_progress(company_id: str, user=Depends(get_current_user)):
-    return {"company_id": company_id, "completed": []}
+    raise HTTPException(
+        status_code=503,
+        detail="Company preparation progress is unavailable until owner-scoped persistence is connected",
+    )
 
 
 @router.post("/companies/{company_id}/progress")
 async def save_progress(company_id: str, request: Request, user=Depends(get_current_user)):
-    try:
-        body = await request.json()
-    except Exception:
-        body = {}
-    completed = [str(x) for x in (body.get("completed") or [])]
-    return {"ok": True, "company_id": company_id, "completed": completed}
+    raise HTTPException(
+        status_code=503,
+        detail="Company preparation progress is unavailable until owner-scoped persistence is connected",
+    )
