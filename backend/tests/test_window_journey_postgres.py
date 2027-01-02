@@ -94,3 +94,54 @@ async def test_window_source_handoff_independent_evidence_and_repair(monkeypatch
         assert len(missions) == 1 and missions[0].status == "open"
         other_context = await lesson_learning_context.read_context(db, other_id, skill_name, released=True)
         assert other_context["mastery"] is None and other_context["open_repair_count"] == 0
+
+        # Synthetic reviewed protocol families exercise real stage and evidence
+        # behavior only; these records are not production content approvals.
+        from app.services import cognitive_repair_runtime as repair
+        from app.services.cognitive_protocol import PROTOCOL_VERSION
+        discriminator = "test-window-boundary"
+        for item, role in (("d1", "diagnostic"), ("d2", "diagnostic"),
+                           ("i1", "intervention"), ("r1", "retest"), ("r2", "retest")):
+            qid = "fixture-protocol-" + item
+            q = {"id": qid, "type": "mcq", "topic": "dsa", "difficulty": "medium",
+                 "language": "python", "question": "TEST ONLY protocol " + item,
+                 "options": ["valid", "invalid"], "correct_index": 0,
+                 "explanation": "Fixture explanation.", "assessment_only": role != "intervention",
+                 "cognitive_mapping": {"review_status": "HUMAN_REVIEWED", "version": "fixture",
+                                       "family": qid, "components": [skill_name + ".fixture"]},
+                 "cognitive_protocol": {"review_status": "HUMAN_REVIEWED", "version": PROTOCOL_VERSION,
+                     "role": role, "discriminator": discriminator,
+                     **({"signals": {"1": discriminator}} if role == "diagnostic" else {})}}
+            sources[qid] = q
+            db.add(QuestionMetadata(question_id=qid, topic="dsa", difficulty="medium",
+                trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True,
+                content_bank="fixture", content_version="v1", content_hash=digest(q),
+                canonical_skill_id=skill_name, estimated_minutes=2))
+        await db.flush()
+        mission_id = UUID(wrong["result"]["new_repair_mission_id"])
+        seen = {first["question"]["id"], second["question"]["id"]}
+        for stage, option, expected_next in (
+            ("diagnostic", "1", "diagnostic"),
+            ("diagnostic", "1", "intervention"),
+            ("intervention", "0", "retest"),
+            ("retest", "0", "retest"),
+            ("retest", "0", "complete"),
+        ):
+            view = await repair.advance(db, uid, mission_id)
+            assert view["stage"] == stage
+            question = view["question"]
+            assert question["id"] not in seen
+            seen.add(question["id"])
+            assert set(question) == {"id", "version", "encounter_id", "prompt", "format", "options"}
+            assert await repair.advance(db, uid, mission_id) == view
+            op = uuid4()
+            answer = await repair.answer(db, uid, mission_id, op, UUID(question["encounter_id"]), option, question["version"])
+            assert answer["stage"] == expected_next
+            assert answer["verified"] is (expected_next == "complete")
+            assert await repair.answer(db, uid, mission_id, op, UUID(question["encounter_id"]), option, question["version"]) == answer
+        assert len(seen) == 7
+        context = await lesson_learning_context.read_context(db, uid, skill_name, released=True)
+        assert context["mastery"]["recorded_attempts"] == 4
+        assert context["open_repair_count"] == 0
+        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 4
+        assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 4
