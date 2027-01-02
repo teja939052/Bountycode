@@ -109,7 +109,7 @@ function ParsedSyntaxPanel({syntax,sourceLines,activeLine}:{syntax:ParsedSyntaxE
         {syntax.nodes.map(item=>{
           const location=item.span;
           const overlaps=activeLine!==undefined&&location!==undefined&&activeLine>=location.startLine&&(activeLine<location.endLine||activeLine===location.endLine&&location.endColumn>1);
-          return <li key={item.id} style={{paddingLeft:Math.min(depth[item.id],8)*9}}><button type="button" aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}
+          return <li key={item.id} style={{paddingLeft:Math.min(depth[item.id],8)*9}}><button type="button" aria-label={`Inspect ${item.kind} ${item.field}${location?` at ${location.startLine}:${location.startColumn}`:""}`} aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}
             className={"flex w-full flex-wrap items-baseline gap-x-2 rounded px-2 py-1 text-left font-mono text-xs "+(selected===item.id?"ring-1 ring-[#315d8f] ":"")+(overlaps?"bg-[#e0ecfb] text-[#23456e]":"text-[#526158] hover:bg-[#f5f9ff]")}>
             <span className="font-bold">{item.kind}</span><span>{item.field}</span>{location&&<span className="text-[10px]">{location.startLine}:{location.startColumn}–{location.endLine}:{location.endColumn}</span>}
           </button></li>;
