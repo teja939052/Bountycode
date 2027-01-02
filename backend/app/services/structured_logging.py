@@ -119,17 +119,21 @@ def redact_sensitive_data(data: dict) -> dict:
     sensitive_keys = {"email", "password", "password_hash", "token", "secret", "api_key",
                       "access_token", "refresh_token", "authorization", "cookie", "code",
                       "source_code", "stdin", "stdout", "stderr", "hidden_test_cases"}
-    redacted = {}
-    for k, v in data.items():
-        if k.lower() in sensitive_keys:
-            redacted[k] = "[REDACTED]"
-        elif isinstance(v, dict):
-            redacted[k] = redact_sensitive_data(v)
-        elif isinstance(v,(list,tuple)):
-            redacted[k] = [redact_sensitive_data(item) if isinstance(item,dict) else item for item in v]
-        else:
-            redacted[k] = v
-    return redacted
+    sensitive_keys.add("secret_key")
+
+    def clean(value):
+        if isinstance(value, dict):
+            return redact_sensitive_data(value)
+        if isinstance(value, (list, tuple)):
+            return [clean(item) for item in value]
+        if isinstance(value, str) and len(value) > 2000:
+            return value[:2000] + "...[TRUNCATED]"
+        return value
+
+    return {
+        key: "[REDACTED]" if isinstance(key, str) and key.lower() in sensitive_keys else clean(value)
+        for key, value in data.items()
+    }
 
 
 class StructuredFormatter(logging.Formatter):

@@ -447,3 +447,11 @@ def test_human_readable_formatter():
     assert "human readable message" in output
     assert "hr-rid" in output
     assert "extra_field=extra_value" in output
+
+
+def test_redaction_handles_nested_lists_and_secret_key_case():
+    value = {"items": [[{"SECRET_KEY": "hidden", "password": "hidden", "detail": "x" * 2001}]]}
+    result = redact_sensitive_data(value)["items"][0][0]
+    assert result["SECRET_KEY"] == "[REDACTED]"
+    assert result["password"] == "[REDACTED]"
+    assert result["detail"].endswith("...[TRUNCATED]")
