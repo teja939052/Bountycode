@@ -109,12 +109,22 @@ async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     families = await _seen_families(session, uid, rows)
     items = await reserved_assessment_items(session, skill_id, seen_families=families)
+    active = {r.simulation_states.get("skill_id"): r
+              for r in rows if not r.completed and (skill_id is None or r.simulation_states.get("skill_id") == skill_id)}
+    item_ids = {q.get("id") for q in items}
+    for current in active.values():
+        question_id = current.lesson_id.removeprefix(PREFIX)
+        if question_id in item_ids:
+            continue
+        q = await get_grading_question(question_id, session=session, version=current.content_version,
+                                       allow_reserved=True, allow_cognitive_check=True)
+        if q is not None:
+            items.append(q)
+            item_ids.add(q.get("id"))
     if not items:
         return []
     languages = await _languages(session, uid)
     seen = await _seen(session, uid)
-    active = {r.simulation_states.get("skill_id"): r
-              for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
     eligible_families = {}
