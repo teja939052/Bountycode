@@ -1017,15 +1017,20 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
     correct_answer = question.get("answer")
     correct_index = question.get("correct_index")
 
-    if q_type == "mcq":
-        if isinstance(answer, int):
-            return answer == correct_index
-        if isinstance(answer, str):
-            try:
-                return int(answer) == correct_index
-            except (ValueError, TypeError):
+    if q_type in {"mcq", "boolean_evaluation"}:
+        if type(correct_index) is not int:
+            return False
+        if q_type == "mcq":
+            options = question.get("options")
+            if not isinstance(options, list) or len(options) < 2 or not 0 <= correct_index < len(options):
                 return False
-        return False
+        if type(answer) is int:
+            selected = answer
+        elif isinstance(answer, str) and answer.strip().lstrip("+-").isdigit():
+            selected = int(answer.strip())
+        else:
+            return False
+        return selected == correct_index
 
     if q_type in ("variable_trace", "output_prediction", "code_ordering"):
         if isinstance(answer, list) and isinstance(correct_answer, list):
@@ -1038,16 +1043,6 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
                    "algorithm_comparison", "unfamiliar_problem_solving"):
         if isinstance(answer, str) and isinstance(correct_answer, str):
             return answer.strip().lower() == correct_answer.strip().lower()
-        return False
-
-    if q_type == "boolean_evaluation":
-        if isinstance(answer, int):
-            return answer == correct_index
-        if isinstance(answer, str):
-            try:
-                return int(answer) == correct_index
-            except (ValueError, TypeError):
-                return False
         return False
 
     return False
