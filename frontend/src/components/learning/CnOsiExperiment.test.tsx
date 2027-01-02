@@ -58,3 +58,12 @@ it("shows IPv6 group expansion and a normalized compressed address",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Next"}));
  expect(screen.getByText("2001:db8::1")).toBeInTheDocument();
 });
+
+it("forwards a known Ethernet unicast toward port 3 without flooding",async()=>{
+ render(<ConceptExperiment skill="networking.switching" lessonId="kinetic.cn.011.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict egress port"),{target:{value:"3"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Forwarded port: 3");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText(/known unicast is sent toward the recorded port/)).toBeInTheDocument();
+});
