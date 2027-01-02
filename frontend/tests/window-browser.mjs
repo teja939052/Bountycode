@@ -31,7 +31,7 @@ try{
     // The first recorded frame visibly marks the inspected cell before transfer.
     assert.equal(await page.locator(".vr-cell[data-active=true]").count(),1);
     await page.getByRole("button",{name:"Next",exact:true}).click();
-    await page.locator(".vr-cell[data-active=true]").first().waitFor();
+    await page.getByText(/^Step 2 of \\d+$/).waitFor();
    }else{
     await page.locator(".vr-cell[data-active=true]").first().waitFor();
     await page.getByRole("button",{name:"Next",exact:true}).click();
