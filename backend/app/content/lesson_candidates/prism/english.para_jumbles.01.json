@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.para_jumbles.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "verbal.para_jumbles",
   "title": "Paragraph coherence with exception",
   "estimated_minutes": 20,
@@ -340,10 +340,23 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
+      "objective": "Arrange the four sentences into a coherent paragraph; explain the references and exception.",
       "parameters": {
-        "prompt": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
+        "prompt": "Arrange the four sentences into a coherent paragraph; explain the references and exception.",
         "model_inputs": {
+          "sentences": {
+            "A": "However, urgent cases can bypass the usual approval.",
+            "B": "Staff normally submit requests through the portal.",
+            "C": "The office introduced a request policy.",
+            "D": "To request that exception, staff contact the duty manager."
+          },
+          "constraints": [
+            "C precedes B: the policy is introduced before its usual process.",
+            "B precedes A: the exception contrasts with the normal process.",
+            "A precedes D: that exception refers to the urgent-case exception."
+          ],
+          "model_name": "Transfer: policy, normal process, and exception",
+          "presentation_recipe": "language_evidence",
           "ordering_model": {
             "sentence_ids": [
               "A",
@@ -353,12 +366,16 @@
             ],
             "must_precede": [
               [
-                "A",
+                "C",
                 "B"
               ],
               [
                 "B",
-                "C"
+                "A"
+              ],
+              [
+                "A",
+                "D"
               ]
             ]
           }
@@ -367,7 +384,7 @@
         "response_mode": "explain",
         "mode": "sentence_construction",
         "title": "Paragraph coherence with exception",
-        "stimulus": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception."
+        "stimulus": "Arrange the four sentences into a coherent paragraph; explain the references and exception."
       },
       "allowed_actions": [
         "submit",
@@ -375,8 +392,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify antecedents, contrast markers, and general-to-specific links first.",
-        "Keep more than one order if each remains coherent and the evidence provides no tie-breaker."
+        "Find the sentence introducing the policy, then the sentence explaining its normal process.",
+        "Follow “However” to the exception and “that exception” to the request procedure; consider whether the proposed links justify the order."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
