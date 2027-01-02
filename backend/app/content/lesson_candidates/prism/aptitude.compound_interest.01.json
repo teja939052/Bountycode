@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.compound_interest.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "aptitude.compound_interest",
   "title": "Compound interest annual",
   "estimated_minutes": 20,
@@ -48,7 +48,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "Interest is calculated on a balance, but ask whether that balance changes each year.",
+        "Track the amount that becomes the base for the next period."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -63,9 +64,9 @@
       "widget_id": "math_slider",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Compare simple and compounded balances after each year using a two-column timeline.",
+      "objective": "Track the balance after each year; the new balance becomes the next period’s base.",
       "parameters": {
-        "prompt": "Compare simple and compounded balances after each year using a two-column timeline.",
+        "prompt": "Track the balance after each year; the new balance becomes the next period’s base.",
         "model_inputs": {
           "principal": 1000,
           "rate": 10,
@@ -89,7 +90,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "Start from ₹1000 and find 10% of that balance for year one.",
+        "Carry the year-one balance forward before calculating year two."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -127,7 +129,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Use the annual rate once for each of the two periods.",
+        "Keep the amount after each multiplication, not only the final amount."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -168,7 +171,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "Convert 10% to the periodic multiplier 1.10.",
+        "Multiply the current balance by 1.10 at each year boundary; subtract ₹1000 for interest earned."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -214,7 +218,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "Year one adds ₹100 to ₹1000, giving ₹1100.",
+        "Year two adds 10% of ₹1100, or ₹110, giving ₹1210."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -250,7 +255,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "Convert 5% to the annual factor 1.05.",
+        "Apply it three times to ₹2000; count the principal once and compound additions each year."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -288,7 +294,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume no fees or deposits; balance after each period becomes next base."
+        "The rate must be paired with its period: annual, monthly, or another stated interval.",
+        "If compounding frequency changes, convert the rate per period and count matching periods."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
