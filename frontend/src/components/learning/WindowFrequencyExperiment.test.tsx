@@ -44,3 +44,12 @@ it.each([
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText((text)=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
 });
+
+
+it("opens the fixed-window deque source and predicts its maxima",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.03.v3"/>);
+ const prediction=await screen.findByLabelText("Predict the maximum of each complete window (comma-separated)");
+ fireEvent.change(prediction,{target:{value:"2,4,4"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Window maxima: \\[2,4,4\\]/)).toBeTruthy();
+});

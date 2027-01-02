@@ -133,7 +133,25 @@ quickSort(v){const a=csv(v.values),f=[];function q(x){if(x.length<2)return x;con
 counting(v){const a=csv(v.values,{min:0,max:30}),counts=Array(Math.max(...a)+1).fill(0),f=[];a.forEach(x=>{counts[x]++;f.push(fr(`Count ${x}`,`Bucket ${x} now contains ${counts[x]} item(s).`,[...counts],[x]))});const r=counts.flatMap((c,i)=>Array(c).fill(i));f.push(fr('Emit sorted values','Repeat each value by its count.',r));return done(f,r)},
 stack(v){const a=chars(v.text),st=[],f=[];const match={')':'(',']':'[','}':'{'};for(const c of a){if('([{'.includes(c)){st.push(c);f.push(fr(`Push ${c}`,'Opening delimiter waits for its match.',[...st],[st.length-1]))}else if(')]}'.includes(c)){if(st.at(-1)!==match[c]){f.push(fr(`Mismatch at ${c}`,'Top of stack is not the matching opener.',[...st]));return done(f,false)}st.pop();f.push(fr(`Match ${c}`,'Pop matching opener.',[...st]))}else throw Error('Use brackets only.')}return done(f,!st.length)},
 nextGreater(v){const a=csv(v.values),s=[],r=a.map(()=>null),f=[];a.forEach((x,i)=>{while(s.length&&a[s.at(-1)]<x){const j=s.pop();r[j]=x;f.push(fr(`Resolve index ${j}`,`${x} is its next strictly greater value.`,a,[j,i],{headers:['Index','Next greater'],rows:r.map((y,k)=>[k,y??'—'])}))}s.push(i);f.push(fr(`Push index ${i}`,'Unresolved candidates remain in the stack.',a,[i],{headers:['Stack index'],rows:s.map(y=>[y])}))});return done(f,r)},
-windowMax(v){const a=csv(v.values),k=num(v.k,1,a.length),q=[],r=[],f=[];a.forEach((x,i)=>{while(q.length&&q[0]<=i-k)q.shift();while(q.length&&a[q.at(-1)]<=x)q.pop();q.push(i);if(i>=k-1)r.push(a[q[0]]);f.push(fr(`Insert index ${i}`,`Candidate indices: ${q.join(', ')}; ${i>=k-1?'window maximum '+a[q[0]]:'window not full'}.`,a,[...q]))});return done(f,r)},
+windowMax(v){
+ const a=csv(v.values),k=num(v.k,1,a.length),q=[],result=[],frames=[];
+ const snap=(title,detail,left,right)=>frames.push(fr(title,detail,a,Array.from({length:Math.max(0,right-left+1)},(_,j)=>left+j),{headers:['Candidate index','Candidate value'],rows:q.map(index=>[index,a[index]]),stage:'Decreasing deque'}));
+ for(let i=0;i<a.length;i++){
+  const left=Math.max(0,i-k+1);
+  while(q.length&&q[0]<left){
+   const expired=q.shift();
+   snap('Expire candidate',`Index ${expired} lies outside the window and leaves the front.`,left,i-1);
+  }
+  while(q.length&&a[q.at(-1)]<=a[i]){
+   const removed=q.pop();
+   snap('Remove dominated candidate',`Index ${removed} has value ${a[removed]} ≤ ${a[i]}; the newer index lasts at least as long.`,left,i-1);
+  }
+  q.push(i);
+  if(i>=k-1)result.push(a[q[0]]);
+  snap(`Insert index ${i}`,`Candidate indices: ${q.join(', ')}; ${i>=k-1?'window maximum '+a[q[0]]:'window not full'}.`,left,i);
+ }
+ return done(frames,result);
+},
 intervals(v){const a=pairs(v.intervals).sort((x,y)=>x[0]-y[0]||x[1]-y[1]),r=[],f=[];for(const [l,h] of a){if(l>h)throw Error('Start must not exceed end.');const last=r.at(-1);if(last&&l<=last[1]){last[1]=Math.max(last[1],h);f.push(fr('Merge overlap',`Extend to ${last[1]}.`,[],[],{headers:['Start','End'],rows:r.map(x=>[...x])}))}else{r.push([l,h]);f.push(fr('New interval','No overlap with previous merged interval.',[],[],{headers:['Start','End'],rows:r.map(x=>[...x])}))}}return done(f,r)},
 activity(v){const a=pairs(v.intervals).sort((x,y)=>x[1]-y[1]||x[0]-y[0]),r=[],f=[];let end=-Infinity;for(const [l,h] of a){if(l>=h)throw Error('Activity needs positive duration.');const take=l>=end;if(take){r.push([l,h]);end=h}f.push(fr(take?'Choose activity':'Skip activity',`[${l}, ${h}) ${take?'fits after previous finish':'overlaps previous choice'}.`,[],[],{headers:['Selected start','Selected finish'],rows:r.map(x=>[...x])}))}return done(f,r)},
 sweep(v){const a=pairs(v.intervals),ev=[];for(const [l,r] of a){if(l>=r)throw Error('Use positive half-open intervals.');ev.push([l,1],[r,-1])}ev.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);let c=0,best=0;const f=[];for(const [t,d] of ev){c+=d;best=Math.max(c,best);f.push(fr(`Time ${t}`,`${d===1?'Start':'End'}: active ${c}, maximum ${best}.`,[c,best],[0]))}return done(f,best)},

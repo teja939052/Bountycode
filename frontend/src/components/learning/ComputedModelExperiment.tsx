@@ -40,6 +40,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const windowGuide:Record<string,{heading:string;body:string}>={
     fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
     variableWindow:{heading:"A flexible range",body:"Expand right; when the sum exceeds the limit, shrink left. This rule requires nonnegative values."},
+    windowMax:{heading:"Keep useful candidates",body:"Expire indices outside the range; remove smaller or equal candidates from the back. The front holds the maximum."},
     frequencyWindow:{heading:"A moving frequency table",body:"Track only values in the active range. A key disappears when its count becomes zero."},
     atMostDistinct:{heading:"Count valid suffixes",body:"Shrink until the distinct count fits. Each suffix ending at the right boundary adds one subarray."},
     exactDistinct:{heading:"Exactly by subtraction",body:"Count at most k distinct values, then subtract the count with at most k−1."},

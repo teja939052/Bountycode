@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
+  for(const id of [windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -86,5 +86,32 @@ describe("at-most and exact distinct subarrays",()=>{
   expect(run.frames[0].rows).toEqual([[1,1]]);
   expect(()=>runLab("atMostDistinct",{values:"1,2",k:"-1"})).toThrow();
   expect(()=>runLab("exactDistinct",{values:"1,2",k:"33"})).toThrow();
+ });
+});
+
+
+describe("fixed-window maximum deque",()=>{
+ it("replays source examples and retains the newer equal candidate",()=>{
+  const run=runLab("windowMax",{values:"2,2,1",k:"2"});
+  expect(run.result).toEqual([2,2]);
+  const removed=run.frames.find(frame=>frame.title==="Remove dominated candidate");
+  expect(removed?.detail).toContain("newer index");
+  expect(run.frames.filter(frame=>frame.title==="Insert index 1")[0].rows).toEqual([[1,2]]);
+  expect(runLab("windowMax",{values:"2,1,4,3",k:"2"}).result).toEqual([2,4,4]);
+ });
+ it("matches brute-force maxima on short arrays for every valid width",()=>{
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x-1});
+   for(let k=1;k<=n;k++){
+    const expected=Array.from({length:n-k+1},(_,i)=>Math.max(...a.slice(i,i+k)));
+    expect(runLab("windowMax",{values:a.join(","),k:String(k)}).result).toEqual(expected);
+   }
+  }
+ });
+ it("expires old indices and rejects invalid widths",()=>{
+  const run=runLab("windowMax",{values:"3,2,1",k:"2"});
+  expect(run.frames.some(frame=>frame.title==="Expire candidate"&&frame.detail.includes("Index 0"))).toBe(true);
+  expect(()=>runLab("windowMax",{values:"1,2",k:"0"})).toThrow();
+  expect(()=>runLab("windowMax",{values:"1,2",k:"3"})).toThrow();
  });
 });
