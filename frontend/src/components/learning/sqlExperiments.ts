@@ -154,5 +154,18 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"CROSS",help:"CROSS pairs every color with every size."},
     ],
   },
+
+  "kinetic.sql.extension.056.v3":{
+    engine:"sqlJoin",
+    title:"Reconcile both catalogs",
+    predictionLabel:"Predict rows in the full reconciliation",
+    predictionProjection:"join-row-count",
+    resultLabel:"Reconciliation rows",
+    fields:[
+      {key:"left",label:"Inventory item IDs",initial:"A,B,C",help:"Every item appears in the FULL OUTER result."},
+      {key:"right",label:"Shipment item IDs",initial:"B,C,D",help:"Matched item IDs appear once; unmatched shipment IDs remain too."},
+      {key:"mode",label:"Join type",initial:"FULL",help:"FULL preserves matched rows and unmatched rows from both sides; the missing side is NULL."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

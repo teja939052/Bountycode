@@ -154,3 +154,10 @@ it("forms each ordered pair in a 3 by 4 CROSS JOIN",()=>{
  expect(model.result).toHaveLength(12);
  expect(projectPrediction(model,"join-row-count")).toBe(12);
 });
+
+
+it("preserves matched and unmatched records from both sides of a FULL JOIN",()=>{
+ const model=runLab("sqlJoin",{left:"A,B,C",right:"B,C,D",mode:"FULL"});
+ expect(model.result).toEqual([["A",null],["B","B"],["C","C"],[null,"D"]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+});

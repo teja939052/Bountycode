@@ -156,3 +156,12 @@ it("renders all color-size combinations in a CROSS JOIN",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Catalog combinations: 12");
   expect(screen.getByRole("region",{name:"Build the color and size catalog"})).toBeTruthy();
 });
+
+
+it("shows matched and either-side-only records in a FULL JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.056.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows in the full reconciliation"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Reconciliation rows: 4");
+  expect(screen.getByRole("region",{name:"Reconcile both catalogs"})).toBeTruthy();
+});
