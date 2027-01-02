@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.prism.schedule.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "reasoning.constraint_satisfaction",
   "title": "schedule + exception",
   "estimated_minutes": 20,
@@ -70,7 +70,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "A schedule is an assignment of each task to a slot subject to every clue.",
+        "A single exception can remove or allow whole groups of assignments."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -157,7 +158,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "Place Deploy in slot 3, then enforce Review before Deploy.",
+        "Demo cannot be slot 1; list only assignments that satisfy all constraints."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -217,7 +219,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Check whether the clues fix the queried slot or only restrict possibilities.",
+        "Test each candidate task at slot 2 against every stated rule."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -304,7 +307,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "Enumerate assignments for Review, Demo, and Deploy across three slots.",
+        "Reject any board with a task repeated, a missed slot, or a violated clue."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -417,7 +421,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "Removing Demo-not-first allows Demo in slot 1 and Review in slot 2.",
+        "Then Review-before-Deploy and Deploy=3 hold, but the slot-2 task changes."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -476,7 +481,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "Demo is fixed in slot 3; Review is before Demo, and Deploy is not slot 1.",
+        "Assign Review and Deploy to the remaining slots and check whether the queried one is unique."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -536,7 +542,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "List feasible schedules, then project only the requested slot."
+        "Zero valid boards means contradiction; several boards may still agree on a query.",
+        "State uniqueness for the requested slot separately from uniqueness of the full schedule."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
