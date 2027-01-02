@@ -206,7 +206,7 @@ async function readNativeChunk(url, size, signal) {
     signal?.removeEventListener("abort",abort);
   }
 }
-self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
+self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
   if (type === "prefetch" && language === "python") {
     try { await initializePython(); send({type:"prefetch-ready", language}); }
     catch (error) { send({type:"prefetch-failed", language, error:String(error?.message || error)}); }
@@ -329,7 +329,7 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       const sourceForCompile = trace === true ? instrumentSource(language, code) : {source: code, instrumented: false, supported: [], unsupported: []};
       nativeInstrumented = sourceForCompile.instrumented;
       if (trace === true) profile.phases.traceInstrumentationSupported = sourceForCompile.supported.length;
-      const build = await compile({source:sourceForCompile.source,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
+      const build = await compile({source:sourceForCompile.source,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",preparePch:type==="compile-only"&&preparePch===true&&trace!==true,
         flags:nativeFlags(language)});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);

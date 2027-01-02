@@ -256,7 +256,7 @@ addEventListener("message", (event) => {
         if(data?.type==="unavailable"){end(data,true);return;}
         if(["runtime-progress","runtime-metrics","runtime-stage","phase"].includes(data?.type))send(origin,{id:m.id,...data});
       };
-      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:"",trace:instrumented});
+      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:"",trace:instrumented,preparePch:precompile&&!instrumented});
     }catch{end({type:"unavailable"},true);}
     return;
   }

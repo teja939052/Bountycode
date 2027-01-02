@@ -2,6 +2,7 @@
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {assertPreparedRunEvidence,summarizePrimeSpeed,PRIME_SPEED_PREFIX} from "./java/prime-browser-metrics.mjs";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
 import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
@@ -9,18 +10,20 @@ const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split("
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-prime","cc-warm","cc-function"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-prime","cc-warm","cc-function","cc-pch"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 let inventorySha256=null;
 const ignoredCertificateErrors=process.env.BROWSER_IGNORE_CERT_ERRORS==="true";
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
-if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-prime"||mode==="cc-warm")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
+if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-prime"||mode==="cc-warm"||mode==="cc-pch")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
 const ccFunction=mode==="cc-function";
-const ccWarm=mode==="cc-warm"||ccFunction;
+const ccPch=mode==="cc-pch";
+const ccWarm=mode==="cc-warm"||ccFunction||ccPch;
 const expectCcSplit=process.env.BOUNTYFORGE_EXPECT_CC_SPLIT==="true";
-if(ccFunction&&!expectCcSplit)throw Error("C/C++ function certification requires split runtime");
+if((ccFunction||ccPch)&&!expectCcSplit)throw Error("C/C++ function/PCH certification requires split runtime");
+if(ccPch&&(languages.length!==1||languages[0]!=="cpp"||repetitions!==1))throw Error("PCH qualification requires one C++ schedule");
 if(ccFunction&&(selectedCase||selectedCases.length))throw Error("Do not filter function certification");
 if(ccWarm&&(languages.some(l=>l!=="c"&&l!=="cpp")||new Set(languages).size!==languages.length||repetitions!==1))throw Error("cc-warm requires unique C/C++ languages and one schedule per browser");
 const nodeDeadlineMs=Number(process.env.BOUNTYFORGE_NODE_DEADLINE_MS||330000);
@@ -30,6 +33,13 @@ let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const primeJava=mode==="java-prime";
 const primePauseMs=Number(process.env.BOUNTYFORGE_PRIME_PAUSE_MS||20000);
+const primeSpeedSamples=Number(process.env.BOUNTYFORGE_JAVA_SPEED_SAMPLES||0);
+const primeImmediateSamples=Number(process.env.BOUNTYFORGE_JAVA_IMMEDIATE_SAMPLES||0);
+if(!Number.isSafeInteger(primeImmediateSamples)||primeImmediateSamples<0||primeImmediateSamples>20||primeImmediateSamples>0&&!primeSpeedSamples)throw Error("Immediate repeats require the prepared speed schedule");
+const primeSpeedTargetMs=Number(process.env.BOUNTYFORGE_JAVA_SPEED_TARGET_MS||250);
+const strictPrimeSpeed=process.env.BOUNTYFORGE_REQUIRE_JAVA_SPEED_GATE==="true";
+if(!Number.isInteger(primeSpeedSamples)||primeSpeedSamples!==0&&(!primeJava||primeSpeedSamples<20||primeSpeedSamples>100))throw Error("Prime speed schedule requires 20–100 samples in java-prime mode");
+if(!Number.isFinite(primeSpeedTargetMs)||primeSpeedTargetMs<=0||strictPrimeSpeed&&!primeSpeedSamples)throw Error("Invalid Java speed gate");
 if(primeJava&&(!splitJava||languages.length!==1||languages[0]!=="java"||repetitions!==1||!Number.isInteger(primePauseMs)||primePauseMs<1000||primePauseMs>45000))throw Error("Prime certification requires one split Java schedule and a bounded preparation pause");
 const loopbackHarness=process.env.BOUNTYFORGE_LOOPBACK_HARNESS==="true";
 if(loopbackHarness&&([app,host].some(origin=>new URL(origin).hostname!=="127.0.0.1"||new URL(origin).protocol!=="https:")||app===host))throw Error("Harness requires distinct HTTPS loopback origins");
@@ -66,6 +76,10 @@ function saveReport(complete=false) {
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
   writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
+    primeSpeed:primeSpeedSamples?summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs):null,strictPrimeSpeed,
+    primeImmediate:primeImmediateSamples?{scheduled:primeImmediateSamples,attempted:evidence.filter(r=>r.label.startsWith("prime:immediate ")).length,
+      samples:evidence.filter(r=>r.label.startsWith("prime:immediate ")).map(r=>({label:r.label,pass:r.pass,browserRunMs:r.browserRunMs,guestVmPrepared:r.profile?.guestVmPrepared,guestVmWaitMs:r.profile?.guestVmWaitMs,guestVmFallback:r.profile?.guestVmFallback}))}:null,
+    ccPch:ccPch?{scheduled:7,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===7&&evidence.every(r=>r.pass)}:null,
     ccWarm:mode==="cc-warm"?{scheduled:languages.length*10,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===languages.length*10&&evidence.every(r=>r.pass)}:null,
     parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
@@ -130,7 +144,7 @@ const empty={
   java:'public class Main {public static void main(String[] args) throws Exception{System.out.println(System.in.read()==-1?1:0);}}'
 };
 let failures=0;
-async function run(language,code,stdin) {
+async function run(language,code,stdin,precompile=false) {
   const started=performance.now();
   lifecycle=[];
   let timer;
@@ -146,7 +160,7 @@ async function run(language,code,stdin) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuseJava=language==="java"&&splitJava;
     const reuse= reuseJava || (ccWarm&&(language==="c"||language==="cpp"));
@@ -159,6 +173,7 @@ async function run(language,code,stdin) {
     frame.hidden=true;
     if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/":"/bountyforge/");
     let sent=false;
+    let runSentAt;
     let handshake;
     let helloRetry;
     let profile=null;
@@ -172,7 +187,7 @@ async function run(language,code,stdin) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||(primeJava&&e.data.javaPrimeVm!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin,...(primeJava?{prepareNext:true}:{})},host);}
+      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||(primeJava&&e.data.javaPrimeVm!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...(primeJava?{prepareNext:true}:{})},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -182,14 +197,15 @@ async function run(language,code,stdin) {
         phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
         console.log("BOUNTYFORGE_PHASE "+JSON.stringify({phase:e.data.phase}));
       }
-      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124&&!(expectCcSplit&&ccWarm&&e.data.result?.cc_guest_timeout===true));resolve({result:e.data.result,profile,compilerProfile,progress,phases,stages});}
+      if(e.data.type==="precompiled"&&precompile){cleanup();resolve({precompiled:true,profile,compilerProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
+      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124&&!(expectCcSplit&&ccWarm&&e.data.result?.cc_guest_timeout===true));resolve({result:e.data.result,profile,compilerProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
       if(e.data.type==="unavailable"){fail("runtime unavailable",e.data.result);}
     };
     const timer=setTimeout(()=>fail("host deadline exceeded"),315000);
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile})]);
   } catch(error) {
     return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {
@@ -207,10 +223,10 @@ try {
   saveReport();
   await page.goto(app,{waitUntil:"domcontentloaded"});
   assert.equal(new URL(page.url()).origin,app,"Frontend redirected to a different origin");
-  if(primeJava){
+  if(primeJava||ccPch){
     const device=await page.evaluate(()=>({memory:navigator.deviceMemory??null,threads:navigator.hardwareConcurrency??null}));
-    console.log("PRIME_DEVICE",JSON.stringify(device));
-    assert.ok(device.memory>=8&&device.threads>=4,"Browser did not report sufficient capacity for pristine VM preparation; this run cannot qualify the candidate");
+    console.log("PREPARATION_DEVICE",JSON.stringify(device));
+    assert.ok(device.memory>=8&&device.threads>=4,"Browser capacity is insufficient for the experimental background preparation; cannot qualify candidate");
   }
   for(const [language,code,stdin,expected] of programs.filter(([language])=>languages.includes(language))){
     const cases=[
@@ -246,7 +262,7 @@ try {
       const recursive='public class Main { static int f(int n){return n<2?1:n*f(n-1);} public static void main(String[] args){System.out.println(f(5));} }';
       const success=(expected,hit)=>r=>{assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);if(hit!==undefined)assert.equal(r.class_cache_hit,hit);};
       const primeCases=[
-        ["prime:scanner cold",scanner,"41\n",success("42",0)],
+        ["prime:scanner first",scanner,"41\n",success("42",0)],
         ["prime:scanner ready",scanner,"7\n",success("8",1)],
         ["prime:isolation miss",isolation,"",success("1:false",0)],
         ["prime:isolation ready",isolation,"",success("1:false",1)],
@@ -257,6 +273,44 @@ try {
         ["prime:recovery ready",scanner,"5\n",success("6",1)],
       ];
       for(const test of primeCases)schedule.push({test,repetition:1});
+      // All speed samples change stdin and require the very same source cache.
+      // The preparation pause is excluded from the browser-side timing.
+      for(let i=1;i<=primeSpeedSamples;i++){
+        const input=i%2===0?-1000-i:1000+i;
+        schedule.push({test:[PRIME_SPEED_PREFIX+i+" ready",scanner,String(input)+"\n",success(String(input+1),1)],repetition:1});
+      }
+      for(let i=1;i<=primeImmediateSamples;i++){
+        const input=2000+i;
+        schedule.push({test:["prime:immediate "+i,scanner,String(input)+"\n",success(String(input+1),1)],repetition:1});
+      }
+    }else if(ccPch){
+      const vec=n=>'#include <iostream>\n#include <vector>\nint main(){std::vector<int> a={2,3};std::cout<<a[0]+a[1]+'+n+';}';
+      const array='#include <iostream>\n#include <array>\nint main(){std::array<int,2> a={2,3};std::cout<<a[0]+a[1]+5;}';
+      const macros='#include <iostream>\n#include <cassert>\n#define NDEBUG\n#include <cassert>\nint main(){assert(false);std::cout<<11;}';
+      const output=(expected,check)=> (r,e)=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),String(expected));check(e);};
+      const noBuild=e=>assert.ok(!e.stages.some(s=>s.stage==="pch:build"),"Foreground Run constructed a PCH");
+      const noPch=e=>{noBuild(e);assert.equal(e.profile?.pchCacheHit,undefined,"Unexpected PCH selection");};
+      const cases=[
+        ["cc:pch foreground miss",vec(2),"",output(7,noPch)],
+        ["cc:pch prepare draft",vec(3),"",(_r,e)=>{
+          assert.equal(e.precompiled,true,"Missing actual precompile acknowledgement");
+          assert.equal(e.profile?.pchCacheHit,0);
+          assert.ok(e.profile?.pchBytes>16);
+          assert.ok(e.stages.some(s=>s.stage==="pch:build"));
+          assert.equal(e.profile?.pchRejected,undefined,"Candidate PCH was rejected");
+          assert.ok(!e.phases.some(p=>p.phase==="executing"||p.phase==="running"),"Draft precompile executed student code");
+        },true],
+        ["cc:pch exact draft run",vec(3),"",output(8,e=>{noBuild(e);assert.equal(e.profile?.programCacheHit,1);})],
+        ["cc:pch edited source hit",vec(4),"",output(9,e=>{noBuild(e);assert.equal(e.profile?.pchCacheHit,1);assert.equal(e.profile?.pchRejected,undefined);})],
+        ["cc:pch changed prefix",array,"",output(10,noPch)],
+        ["cc:pch macros unchanged",macros,"",output(11,noPch)],
+        ["cc:pch real diagnostics",vec(4).replace("std::cout<<","std::cout<<;"),"", (r,e)=>{
+          noBuild(e);assert.equal(r.success,false);assert.ok(r.compile_error);assert.notEqual(r.exit_code,124);
+          assert.equal(e.profile?.pchCacheHit,1);
+          assert.equal(e.profile?.pchRejected,1,"PCH error path must retry normal compiler");
+        }],
+      ];
+      for(const test of cases)schedule.push({test,repetition:1});
     }else if(ccFunction){
       const {buildFunctionProgram}=await loadHarness();
       for(const fixture of ccFunctions[language]){
@@ -330,7 +384,7 @@ try {
       if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
       if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
     }
-    for(const {test:[label,source,input,check],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
+    for(const {test:[label,source,input,check,precompile=false],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
       let result, runEvidence;
       const startedAt=performance.now();
       try{
@@ -338,16 +392,21 @@ try {
         const varied=language==="java"&&label==="stdin and standard libraries"&&repetition>1;
         const variant=varied?source.replace("q.add(42)","q.add("+(repetition+100)+")"):source;
         const runInput=varied?String(repetition+99)+"\n":input;
-        runEvidence=await run(language,variant,runInput);
+        runEvidence=await run(language,variant,runInput,precompile);
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
-        if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
-        if(primeJava&&label.endsWith(" ready")){
-          assert.equal(runEvidence.profile?.guestVmPrepared,1,"Expected real prepared guest; cold fallback does not qualify");
-          assert.ok(Number.isFinite(runEvidence.profile?.guestVmPrepareMs)&&runEvidence.profile.guestVmPrepareMs>=0,"Missing trusted preparation timing");
-          assert.ok(runEvidence.stages.some(stage=>stage.stage==="execution-vm-prepared"),"Missing actual prepared runner execution phase");
+        if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result,runEvidence);
+        if(primeJava&&label.endsWith(" ready"))assertPreparedRunEvidence(runEvidence);
+        if(primeJava&&label==="prime:scanner first"){
+          // Cold source may now overlap compiler work with an empty VM.
+          // Accept either real path but do not count it as a warm speed sample.
+          assert.ok([0,1].includes(runEvidence.profile?.guestVmPrepared),"Missing actual JVM path evidence");
+          if(runEvidence.profile.guestVmPrepared===1)assertPreparedRunEvidence(runEvidence);
         }
-        if(primeJava&&label==="prime:scanner cold")assert.equal(runEvidence.profile?.guestVmPrepared,0,"First run must be cold");
+        if(primeJava&&label.startsWith("prime:immediate ")){
+          assert.ok([0,1].includes(runEvidence.profile?.guestVmPrepared));
+          if(runEvidence.profile.guestVmPrepared===1)assertPreparedRunEvidence(runEvidence);
+        }
         if(primeJava&&label==="prime:loop timeout")assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout before execution does not verify cancellation");
         if(ccFunction){assert.equal(runEvidence.profile?.programCacheHit,repetition===1?0:1,"Function cache miss/hit mismatch");if(repetition>1)assert.equal(runEvidence.profile?.browserccCompileAndLinkMs,undefined,"Cached program recompiled");}
         if(mode==="cc-warm"&&expectCcSplit){
@@ -384,27 +443,34 @@ try {
         if(label==="infinite loop"||label.endsWith(":infinite loop")||label==="cc:warm-infinite loop"||label==="security:execution timeout") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,progress:runEvidence.progress,phases:runEvidence.phases,stages:runEvidence.stages});
+        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,browserRunMs:runEvidence.browserRunMs,precompiled:runEvidence.precompiled===true,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,progress:runEvidence.progress,phases:runEvidence.phases,stages:runEvidence.stages});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
       } catch(error){
         failures++;
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages,lifecycle:runEvidence?.lifecycle??[...lifecycle]});
+        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,browserRunMs:runEvidence?.browserRunMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages,lifecycle:runEvidence?.lifecycle??[...lifecycle]});
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
       saveReport();
       if(watchdogFailed)throw Error("Browser watchdog failure: report saved; aborting remaining certification cases");
-      if(primeJava&&result?.success)await new Promise(resolve=>setTimeout(resolve,primePauseMs));
+      if(primeJava&&result?.success&&!label.startsWith("prime:immediate ")&&!(primeImmediateSamples&&label===PRIME_SPEED_PREFIX+primeSpeedSamples+" ready"))await new Promise(resolve=>setTimeout(resolve,primePauseMs));
     }
   }
   if(!evidence.length)throw Error("No certification cases selected");
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
-  if(primeJava&&evidence.length!==9)throw Error("Incomplete pristine-VM schedule");
+  if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples)throw Error("Incomplete pristine-VM schedule");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
+  if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");
   if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
   if(ccFunction&&evidence.length!==languages.reduce((n,l)=>n+functionLabels(l).length,0))throw Error("Incomplete C/C++ function suite");
   saveReport(true);
+  if(primeSpeedSamples){
+    const speed=summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs);
+    console.log("JAVA_PRIME_SPEED",JSON.stringify(speed));
+    assert.equal(speed.complete,true,"Missing qualifying warm Java samples");
+    if(strictPrimeSpeed)assert.equal(speed.speedPass,true,"Java measured warm p95 failed target");
+  }
 }finally{
   if(watchdogFailed){
     let closeTimer;

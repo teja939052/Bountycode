@@ -1,6 +1,7 @@
 import {readFileSync, writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {dirname,join} from "node:path";
+import {practicePchCandidate} from "./cc-pch-policy.mjs";
 
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
@@ -282,25 +283,14 @@ const bountyForgePchCache = new Map();
 const BOUNTYFORGE_PCH_MAX_ENTRIES = 4;
 const BOUNTYFORGE_PCH_MAX_BYTES = 64 * 1024 * 1024;
 let bountyForgePchBytes = 0;
-const bountyForgePchCandidate = (source, fileName) => {
-    if (!BOUNTYFORGE_PCH || !/\.cpp$/i.test(fileName)) return null;
-    const headers = [];
-    let sawHeader = false;
-    for (const rawLine of source.replace(/\r\n/g, "\n").split("\n")) {
-        const line = rawLine.trim();
-        if (!line || line.startsWith("//")) continue;
-        const match = line.match(/^#include\s*<([^>]+)>$/);
-        if (!match) break;
-        if (match[1].startsWith("bits/") || headers.includes(match[1])) return null;
-        headers.push(match[1]);
-        sawHeader = true;
-        if (headers.length > 24) return null;
-    }
-    if (!sawHeader) return null;
-    return {key: headers.join("\n"), source: headers.map(header => "#include <" + header + ">" ).join("\n") + "\n"};
+const bountyForgePchCandidate = ${practicePchCandidate.toString()};
+const bountyForgeDropPch = key => {
+    const old = bountyForgePchCache.get(key);
+    if(old){bountyForgePchCache.delete(key);bountyForgePchBytes-=old.bytes||0;}
 };
-const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
-    const candidate = bountyForgePchCandidate(source, fileName);
+const bountyForgeGetPch = async (runtime, fileName, flags, source, extraFiles, stage, allowBuild) => {
+    if(!BOUNTYFORGE_PCH)return null;
+    const candidate = bountyForgePchCandidate(source, fileName, flags, extraFiles);
     if (!candidate) return null;
     const key = JSON.stringify([fileName, flags, candidate.key]);
     let entry = bountyForgePchCache.get(key);
@@ -309,6 +299,9 @@ const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
         bountyForgePchCache.delete(key);
         bountyForgePchCache.set(key, entry);
     } else {
+        // Never introduce a PCH construction penalty on a foreground Run.
+        // Known constrained/unknown devices and non-draft calls use ordinary Clang.
+        if(!allowBuild){stage("pch:deferred");return null;}
         const promise = (async () => {
             stage("pch:build");
             let stderr = "";
@@ -338,7 +331,7 @@ const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
         }
     }
     if (bytes) stage(hit ? "pch:cache-hit" : "pch:ready");
-    return bytes ? {bytes: bytes.slice(), source: candidate.source, hit} : null;
+    return bytes ? {bytes: bytes.slice(), source: candidate.source, hit, key} : null;
 };
 export async function prepareRuntime(stage) {
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
@@ -347,7 +340,7 @@ export async function prepareRuntime(stage) {
     stage("runtime:ready");
     return {runtimePreparationMs:runtime.preparationMs, wasmModuleCacheHits:runtime.moduleCacheHits};
 }
-export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, }) {
+export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, preparePch = false, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
     stage(serial ? "startup:serial" : "startup:parallel");
@@ -384,7 +377,9 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     stage("clang:sysroot-ready");
     profile.clangSysrootMs = Math.round(performance.now() - clangSysrootStart);
     const pchStart = performance.now();
-    const pch = await bountyForgeGetPch(runtime, fileName, flags, source, stage);
+    const device = globalThis.navigator;
+    const allowPchBuild = compileOnly && preparePch && !serial && (device?.deviceMemory??0)>=8 && (device?.hardwareConcurrency??0)>=4;
+    const pch = invocation.compilerArgs[0]==="-cc1" ? await bountyForgeGetPch(runtime, fileName, flags, source, extraFiles, stage, allowPchBuild) : null;
     if (pch) {
         clang.FS.writeFile("/bountyforge-pch.hpp", pch.source);
         clang.FS.writeFile("/bountyforge.pch", pch.bytes);
@@ -397,7 +392,27 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     const compilerArgs = pch && invocation.compilerArgs[0] === "-cc1"
         ? ["-cc1", "-include-pch", "/bountyforge.pch", ...invocation.compilerArgs.slice(1)]
         : invocation.compilerArgs;
-    let exitCode = clang.callMain(compilerArgs);
+    const beforePchDiagnostics = stderr;
+    let exitCode;
+    try{exitCode=clang.callMain(compilerArgs);}catch(error){if(!pch)throw error;exitCode=1;}
+    if(exitCode!==0 && pch && compilerArgs!==invocation.compilerArgs){
+        // Compilation, not execution: retry exactly the original source and
+        // driver arguments in a new compiler instance. An incompatible PCH
+        // must not change student diagnostics or cause a false failure.
+        stage("pch:rejected");
+        profile.pchRejected=1;
+        bountyForgeDropPch(pch.key);
+        stderr=beforePchDiagnostics;
+        clang=null;
+        const retryStart=performance.now();
+        clang=await makeClang();
+        clang.FS.writeFile(fileName,source);
+        const sysrootStart=performance.now();
+        bountyForgeInstallSysroot(clang,runtime.sysroot,extraFiles);
+        profile.clangSysrootMs+=Math.round(performance.now()-sysrootStart);
+        exitCode=clang.callMain(invocation.compilerArgs);
+        profile.pchRetryMs=Math.round(performance.now()-retryStart);
+    }
     stage("clang:compiled");
     profile.clangCompileMs = Math.round(performance.now() - clangCompileStart);
     if (exitCode !== 0)

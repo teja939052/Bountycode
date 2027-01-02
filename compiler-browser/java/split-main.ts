@@ -31,6 +31,11 @@ let spareExecution: Worker | undefined;
 let spareUrl: string | undefined;
 let spareVmReady=false;
 let spareVmPrepareMs=0;
+let spareVmStarted=0;
+// Waiting for an already-started empty VM can save a complete restart,
+// but a failed optimization must not hold up a real Run indefinitely.
+const MAX_PRIME_WAIT_MS=5000;
+const MAX_PRIME_AGE_MS=15000;
 let spareExpiry: ReturnType<typeof setTimeout> | undefined;
 let cancelActive: (() => void) | undefined;
 let activeDraft: {id:string;origin:string;cancel:()=>void} | undefined;
@@ -78,7 +83,7 @@ function dropSpareExecution() {
   spareExecution?.terminate();
   spareExecution=undefined;
   spareUrl=undefined;
-  spareVmReady=false;spareVmPrepareMs=0;
+  spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;
 }
 function primeExecution(url:string,assets:Assets) {
   if(persistentAssetWorker || document.hidden || spareExecution)return;
@@ -90,7 +95,7 @@ function primeExecution(url:string,assets:Assets) {
   }
   try {
     const spare=startWorker(url);
-    spareExecution=spare;spareUrl=url;
+    spareExecution=spare;spareUrl=url;spareVmStarted=performance.now();
     const failed=()=>{if(spareExecution===spare)dropSpareExecution();};
     spare.onerror=spare.onmessageerror=failed;
     spareExpiry=setTimeout(failed,60000);
@@ -109,17 +114,18 @@ function primeExecution(url:string,assets:Assets) {
   }catch{dropSpareExecution();}
 }
 function takeExecution(url:string) {
-  // Never wait on or send student bytes to a partially initialized VM.
-  // The unprepared split path remains the safe fallback.
-  if(spareExecution&&spareUrl===url&&(!primeVm||spareVmReady)) {
+  // Transfer ownership even if the trusted empty-VM bootstrap is in flight.
+  // Do not deliver student bytes until a ready acknowledgement is received.
+  if(spareExecution&&spareUrl===url) {
     const worker=spareExecution;
     const vmPrepared=spareVmReady,vmPrepareMs=spareVmPrepareMs;
+    const vmPending=primeVm&&!vmPrepared,vmStarted=spareVmStarted;
     clearTimeout(spareExpiry);spareExecution=undefined;spareUrl=undefined;
-    spareVmReady=false;spareVmPrepareMs=0;
-    return {worker,primed:true,vmPrepared,vmPrepareMs};
+    spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;
+    return {worker,primed:true,vmPrepared,vmPrepareMs,vmPending,vmStarted};
   }
   dropSpareExecution();
-  return {worker:startWorker(url),primed:false,vmPrepared:false,vmPrepareMs:0};
+  return {worker:startWorker(url),primed:false,vmPrepared:false,vmPrepareMs:0,vmPending:false,vmStarted:0};
 }
 function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
@@ -164,9 +170,10 @@ addEventListener("message", async (event: MessageEvent) => {
   let execution: Worker | undefined;
   let finished=false;
   let timer: ReturnType<typeof setTimeout>;
+  let pendingPrimeTimer:ReturnType<typeof setTimeout>|undefined;
   let executionUrl:string|undefined;
   let executionAssets:Assets|undefined;
-  cancelActive=()=>{finished=true;clearTimeout(timer);execution?.terminate();};
+  cancelActive=()=>{finished=true;clearTimeout(timer);clearTimeout(pendingPrimeTimer);execution?.terminate();};
   let stdout="", stderr="", outputTruncated=false;
   const traceSource=!prefetch&&!precompile&&m.trace===true?instrumentSource("java",m.code):null;
   const actualSource=prefetch?"public class Main { public static void main(String[] args) {} }":traceSource?.source??m.code;
@@ -185,7 +192,7 @@ addEventListener("message", async (event: MessageEvent) => {
     if(finished)return;
     finished=true;
     cancelActive=undefined;activeDraft=undefined;
-    clearTimeout(timer);
+    clearTimeout(timer);clearTimeout(pendingPrimeTimer);
     if (!persistentAssetWorker || type !== "result" || exit !== 0) {
       execution?.terminate();
       if (execution === executionWorker) executionWorker = undefined;
@@ -339,33 +346,79 @@ addEventListener("message", async (event: MessageEvent) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
-      const hadExecutionWorker = Boolean(executionWorker);
-      let guestHasAssets=hadExecutionWorker;
-      if(persistentAssetWorker)execution=executionWorker??=startWorker(url);
-      else {
-        const prepared=takeExecution(url);
-        execution=prepared.worker;
-        profile.guestPrimed=Number(prepared.primed);
+      const launch=(worker:Worker,guestHasAssets:boolean,primed:boolean,vmPrepared:boolean,vmPrepareMs=0)=>{
+        if(finished)return;
+        // The caller may only fall back BEFORE this point. Once the actual
+        // program is sent, never retry it automatically in another worker.
+        execution=worker;
+        if(!persistentAssetWorker)profile.guestPrimed=Number(primed);
         if(primeVm){
-          profile.guestVmPrepared=Number(prepared.vmPrepared);
-          if(prepared.vmPrepared)profile.guestVmPrepareMs=Math.round(prepared.vmPrepareMs);
+          profile.guestVmPrepared=Number(vmPrepared);
+          if(vmPrepared)profile.guestVmPrepareMs=Math.round(vmPrepareMs);
         }
-        guestHasAssets=prepared.vmPrepared;
+        const runId=++nextId;
+        let running=false;
+        wire(worker,runId,r=>{
+          if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+          else if(r.type==="output")append(r.stream,r.text);
+          else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
+          else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+        });
+        try{
+          post(worker,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},guestHasAssets ? undefined : assets);
+        }catch{finish("unavailable");}
+      };
+      if(persistentAssetWorker){
+        const hadExecutionWorker=Boolean(executionWorker);
+        const worker=executionWorker??=startWorker(url);
+        launch(worker,hadExecutionWorker,false,false);
+        return;
       }
-      const runId=++nextId;
-      let running=false;
-      wire(execution,runId,r=>{
-        if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
-        else if(r.type==="output")append(r.stream,r.text);
-        else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
-        else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
-      });
-      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},guestHasAssets ? undefined : assets);
+      const prepared=takeExecution(url);
+      execution=prepared.worker;
+      if(!prepared.vmPending){
+        launch(prepared.worker,prepared.vmPrepared,prepared.primed,prepared.vmPrepared,prepared.vmPrepareMs);
+        return;
+      }
+      // Adopt the existing bootstrap without ever queueing source, classes or
+      // stdin in an unready worker. Failure/timeout can safely select a cold
+      // worker because no student program has been delivered.
+      const pendingWorker=prepared.worker;
+      let settled=false;
+      const waitStarted=performance.now();
+      profile.guestVmPending=1;
+      const settle=()=>{
+        if(finished||settled||execution!==pendingWorker)return false;
+        settled=true;
+        clearTimeout(pendingPrimeTimer);
+        profile.guestVmWaitMs=Math.max(0,Math.round(performance.now()-waitStarted));
+        return true;
+      };
+      const fallback=()=>{
+        if(!settle())return;
+        profile.guestVmFallback=1;
+        pendingWorker.terminate();
+        try{launch(startWorker(url),false,false,false);}catch{finish("unavailable");}
+      };
+      pendingWorker.onerror=pendingWorker.onmessageerror=fallback;
+      pendingWorker.onmessage=({data})=>{
+        if(data?.type==="prepare-failed"){fallback();return;}
+        if(data?.type==="prepare-ready"&&Number.isFinite(data.elapsedMs)&&data.elapsedMs>=0&&settle()){
+          launch(pendingWorker,true,true,true,data.elapsedMs);
+        }
+      };
+      const wait=Math.min(MAX_PRIME_WAIT_MS,Math.max(0,MAX_PRIME_AGE_MS-(performance.now()-prepared.vmStarted)));
+      if(wait===0)fallback();else pendingPrimeTimer=setTimeout(fallback,wait);
     };
     if (cached) {
       profile.compilerReused=0;
       if(precompile){finish("result",0,undefined,true);return;}
       runExecution(cached.files);return;
+    }
+    if(primeVm&&!prefetch&&!precompile&&m.prepareNext===true){
+      const previousSpare=spareExecution;
+      primeExecution(url,assets);
+      if(!previousSpare&&spareExecution)profile.guestVmOverlap=1;
     }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;

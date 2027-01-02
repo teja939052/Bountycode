@@ -244,23 +244,103 @@ test("opt-in empty VM warms with assets only, then accepts exactly one cached gu
   assert.equal(compiler.requests.length,1);
 });
 
-test("pending or failed VM preparation falls back to the normal disposable cold path",async()=>{
-  for(const failed of [false,true]){
+test("a Run adopts a pending empty VM and withholds classes and stdin until ready",async()=>{
+  const h=setup({primeVm:true,loadRuntime:()=>[["jdk.zip",new Uint8Array([1])]]});
+  await h.request("precompile","draft");
+  const [spare,compiler]=h.workers;
+  h.compile(compiler);
+  await h.request("run","waiting",source,{stdin:"88"});
+  assert.equal(h.workers.length,2);
+  assert.equal(spare.requests.length,1);
+  assert.equal(spare.terminated,undefined);
+  spare.emit({type:"prepare-ready",elapsedMs:3500});
+  assert.equal(spare.requests.length,2);
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.last().stdin,"88");
+  assert.equal(spare.requests.at(-1).assets,undefined);
+  h.run(spare,"89");
+  const profile=h.received("waiting","runtime-profile").at(-1).phases;
+  assert.equal(profile.guestVmPending,1);
+  assert.ok(Number.isFinite(profile.guestVmWaitMs));
+  assert.equal(profile.guestVmPrepared,1);
+  assert.equal(profile.guestVmFallback,undefined);
+  assert.equal(spare.terminated,true);
+});
+
+test("failed, timed-out or previously failed empty preparation chooses a single cold guest",async()=>{
+  for(const reason of ["before-run","during-run","timeout"]){
     const h=setup({primeVm:true,loadRuntime:()=>[["jdk.zip",new Uint8Array([1])]]});
     await h.request("precompile","draft");
     const [spare,compiler]=h.workers;
     h.compile(compiler);
-    if(failed)spare.emit({type:"prepare-failed"});
-    await h.request("run","fallback");
+    if(reason==="before-run")spare.emit({type:"prepare-failed"});
+    await h.request("run","fallback",source,{stdin:"41"});
+    const stale=spare.onmessage;
+    if(reason==="during-run")spare.emit({type:"prepare-failed"});
+    if(reason==="timeout"){
+      const timer=[...h.timers.values()].find(t=>t.ms===5000);
+      assert.ok(timer);timer.fn();
+    }
     assert.equal(spare.terminated,true);
+    assert.equal(spare.requests.length,1);
+    stale?.({data:{type:"prepare-ready",elapsedMs:10}});
     assert.equal(spare.requests.length,1);
     const cold=h.workers.at(-1);
     assert.notEqual(cold,spare);
     assert.equal(cold.last().action,"run");
     assert.equal(cold.requests[0].assets.length,1);
     h.run(cold,"42");
-    assert.equal(h.received("fallback","runtime-profile").at(-1).phases.guestVmPrepared,0);
+    const p=h.received("fallback","runtime-profile").at(-1).phases;
+    assert.equal(p.guestVmPrepared,0);
+    if(reason!=="before-run")assert.equal(p.guestVmFallback,1);
+    assert.equal(h.received("fallback","result").length,1);
   }
+});
+
+test("eligible cache miss overlaps JVM preparation and compiler work; dispose suppresses pending guest",async()=>{
+  const h=setup({primeVm:true,loadRuntime:()=>[["jdk.zip",new Uint8Array([1])]]});
+  await h.request("run","cold",source,{stdin:"5"});
+  const [spare,compiler]=h.workers;
+  assert.equal(spare.last().prepareExecution,true);
+  assert.equal(spare.last().request,undefined);
+  assert.equal(compiler.last().action,"compile");
+  assert.equal(compiler.last().source,source);
+  assert.equal(compiler.last().stdin,"");
+  // While javac works, the VM may finish independently.
+  spare.emit({type:"prepare-ready",elapsedMs:120});
+  assert.equal(spare.requests.length,1);
+  h.compile(compiler);
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.last().stdin,"5");
+  h.run(spare,"6");
+  assert.equal(h.received("cold","runtime-profile").at(-1).phases.guestVmOverlap,1);
+  const second=h.workers.at(-1);
+  await h.request("run","pending-dispose",source);
+  const stale=second.onmessage;
+  const pending=[...h.timers.values()].find(t=>t.ms===5000);
+  assert.ok(pending);
+  await h.dispatch({type:"dispose",id:"dispose"});
+  assert.equal(second.terminated,true);
+  stale({data:{type:"prepare-ready",elapsedMs:10}});
+  pending.fn();
+  assert.equal(second.requests.length,1);
+  assert.equal(h.received("pending-dispose","result").length,0);
+  assert.equal(h.workers.length,3);
+});
+
+test("guest failure after readiness must not replay the student program",async()=>{
+  const h=setup({primeVm:true});
+  await h.request("precompile","draft");
+  const [spare,compiler]=h.workers;
+  h.compile(compiler);
+  await h.request("run","ready-failure");
+  spare.emit({type:"prepare-ready",elapsedMs:100});
+  const request=spare.last();
+  assert.equal(request.action,"run");
+  spare.emit({id:request.id,type:"error",message:"execution failed",fatal:true});
+  assert.equal(spare.terminated,true);
+  assert.equal(h.workers.length,2);
+  assert.equal(h.received("ready-failure","unavailable").length,1);
 });
 
 test("empty VM preparation is not attempted without known memory and CPU capacity",async()=>{
