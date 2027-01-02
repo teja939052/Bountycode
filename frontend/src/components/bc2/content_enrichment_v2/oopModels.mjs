@@ -95,4 +95,74 @@ function accessBoundary(input) {
     frame(source,"System.out.println(a.getBalance());","Check the external caller",allowed?"The public getter can be called here. Its body can read its own class's private field.":"Main cannot invoke this private getter. This source would be rejected at compile time, before printing.",[cell("Caller","Main"),cell("Modeled access decision",allowed?"allowed":"blocked"),cell("Modeled output",allowed?balance:"no execution")])];
   return {frames,result:allowed?"allowed":"blocked",source};
 }
-export const oopModels={objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function javaMemberAccess(input) {
+  const modifier=choice(input.modifier,["private","protected","package","public"]);
+  const context=choice(input.context,["declaring class","same package","outside subclass","outside unrelated"]);
+  // The cross-package subclass case models access through an inherited member
+  // on the subclass receiver; other receiver expressions have extra restrictions.
+  const allowed=context==="declaring class" || modifier==="public" ||
+    (context==="same package" && modifier!=="private") ||
+    (context==="outside subclass" && modifier==="protected");
+  const frames=[
+    {title:"Declare the member",detail:modifier==="package"?"An omitted modifier gives package-private access.":"The modifier controls this member's Java access.",cells:[cell("Modifier",modifier),cell("Caller",context)]},
+    {title:"Check the caller",detail:context==="outside subclass"?"This case accesses the inherited member through the subclass receiver. Java restricts other cross-package receiver expressions.":"This is a compile-time access check; private is not a security sandbox.",cells:[cell("Decision",allowed?"allowed":"blocked")]}
+  ];
+  return {frames,result:allowed?"allowed":"blocked"};
+}
+function getterExposure(input) {
+  const mode=choice(input.mode,["value","copy","alias"]);
+  const initial=integer(input.initial,0,1000),change=integer(input.change,0,1000);
+  const internal=mode==="alias"?initial+change:initial;
+  const frames=[
+    {title:"Read the value",detail:mode==="value"?"The getter returns a primitive number. There is no public setter.":"A getter returns a list; compare a new list with the internal list reference.",cells:[cell("Internal",initial),cell("Getter mode",mode)]},
+    {title:"Change the caller's result",detail:mode==="alias"?"The caller holds the internal list reference, so adding items changes the object.":mode==="copy"?"The caller changes a separate list; the internal list remains unchanged. A shallow copy does not copy mutable elements.":"Changing the caller's numeric variable does not mutate the account.",cells:[cell("Caller value or size",initial+change),cell("Internal value or size",internal)]}
+  ];
+  return {frames,result:internal};
+}
+function orderCancel(input) {
+  const status=choice(input.status,["open","shipped","cancelled"]);
+  const requested=integer(input.time,1,1000000);
+  const previous=status==="cancelled"?integer(input.previousTime,1,1000000):null;
+  // Illustrative policy: only open orders can be cancelled.
+  const accepted=status==="open";
+  const nextStatus=accepted?"cancelled":status;
+  const cancelledAt=accepted?requested:previous;
+  return {frames:[
+    {title:"Inspect the order",detail:"This example policy allows cancellation only while an order is open. A cancelled order already has a cancellation time.",cells:[cell("Status",status),cell("Cancellation time",previous??"none")]},
+    {title:"Validate cancellation",detail:accepted?"The order is open, so the domain operation accepts the request.":"The operation rejects the request and leaves both fields unchanged.",cells:[cell("Decision",accepted?"accepted":"rejected")]},
+    {title:"Apply the transition",detail:"The model updates status and cancellation time as one in-memory operation. It does not model database transactions or concurrency.",cells:[cell("Status",nextStatus),cell("Cancellation time",cancelledAt??"none")]}
+  ],result:nextStatus+","+(cancelledAt??"none")};
+}
+function teachingStep(title,detail,values) {
+  return {title,detail,cells:Object.entries(values).map(([label,value])=>cell(label,value))};
+}
+function pointConstruction(input) {
+  const form=choice(input.form,["default","coordinates"]);
+  const x=integer(input.x,-1000,1000),y=integer(input.y,-1000,1000);
+  const px=form==="default"?0:x,py=form==="default"?0:y;
+  return {frames:[
+    teachingStep("Select the constructor","Java resolves the constructor by its argument list.",{"Call":form==="default"?"new Point()":`new Point(${x}, ${y})`}),
+    teachingStep("Initialize through one path",form==="default"?"Point() delegates to this(0, 0). The two-argument constructor owns field initialization.":"Point(int x, int y) initializes both fields directly.",{"Constructor":`Point(${px}, ${py})`}),
+    teachingStep("Inspect the new object","Both creation forms initialize a Point with independent instance fields.",{x:px,y:py})
+  ],result:`${px},${py}`};
+}
+function namedMoneyFactory(input) {
+  const rupees=integer(input.rupees,-100000,100000);
+  const accepted=rupees>=0;
+  return {frames:[
+    teachingStep("Call the named factory","Money.ofRupees documents the unit. This example Money type accepts only nonnegative amounts.",{rupees}),
+    teachingStep("Validate before creation",accepted?"Convert whole rupees into paise and create the value.":"Reject a negative amount before construction.",{"Result":accepted?`${rupees*100} paise`:"rejected"})
+  ],result:accepted?rupees*100:"rejected"};
+}
+function requestBuilder(input) {
+  const url=String(input.url??"").trim(),timeout=integer(input.timeout,0,60000);
+  const header=String(input.header??"").trim();
+  if(url.length>200||header.length>80)throw Error("Keep URL under 200 and header under 80 characters.");
+  const valid=/^https?:\/\/[^\s/]+(?:\/[^\s]*)?$/.test(url)&&timeout>0;
+  return {frames:[
+    teachingStep("Collect configuration","Builder calls stage the values without making a network request.",{"URL":url||"missing","Timeout ms":timeout,"Header":header||"none"}),
+    teachingStep("Validate at build()",valid?"The example builder requires an HTTP(S) URL and a positive timeout.":"The example builder rejects a missing or invalid HTTP(S) URL or zero timeout.",{"Result":valid?"built":"rejected"}),
+    teachingStep("Inspect the result","A successful build snapshots configuration; no request has been sent.",{"Request":valid?"created":"not created"})
+  ],result:valid?"built":"rejected"};
+}
+export const oopModels={pointConstruction,namedMoneyFactory,requestBuilder,orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};

@@ -512,3 +512,51 @@ it("re-evaluates an ordinary view against changed base rows",()=>{
  expect(changed.rows).toEqual([{id:2}]);
  expect(()=>runLab("sqlActiveUsersView",{rows:"1:1,1:0"})).toThrow("User IDs must be unique.");
 });
+
+it("keeps object state isolated and protects balance invariants",()=>{
+ const isolated=runLab("objectBalances",{a:"10",b:"20",amount:"5"});
+ expect(isolated.result).toBe("15,20");
+ const blocked=runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"guarded"});
+ expect(blocked.result).toBe(50);
+ expect(runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"direct"}).result).toBe(-20);
+});
+it("models public and private Java getter access from another class",()=>{
+ expect(runLab("javaAccessBoundary",{visibility:"public",balance:"50"}).result).toBe("allowed");
+ expect(runLab("javaAccessBoundary",{visibility:"private",balance:"50"}).result).toBe("blocked");
+});
+
+it.each([
+ ["private","same package","blocked"],
+ ["private","declaring class","allowed"],
+ ["protected","same package","allowed"],
+ ["protected","outside subclass","allowed"],
+ ["protected","outside unrelated","blocked"],
+ ["package","same package","allowed"],
+ ["package","outside subclass","blocked"],
+ ["public","outside unrelated","allowed"],
+])("checks Java %s access from %s",(modifier,context,expected)=>{
+ expect(runLab("javaMemberAccess",{modifier,context}).result).toBe(expected);
+});
+
+it("distinguishes a returned number, list copy and exposed list alias",()=>{
+ expect(runLab("getterExposure",{mode:"value",initial:"50",change:"10"}).result).toBe(50);
+ expect(runLab("getterExposure",{mode:"copy",initial:"2",change:"1"}).result).toBe(2);
+ expect(runLab("getterExposure",{mode:"alias",initial:"2",change:"1"}).result).toBe(3);
+});
+
+it("updates both order fields only when cancellation is accepted",()=>{
+ const inputs={time:"100",previousTime:"50"};
+ expect(runLab("orderCancel",{...inputs,status:"open"}).result).toBe("cancelled,100");
+ expect(runLab("orderCancel",{...inputs,status:"shipped"}).result).toBe("shipped,none");
+ expect(runLab("orderCancel",{...inputs,status:"cancelled"}).result).toBe("cancelled,50");
+});
+
+it("checks Java constructor delegation and named creation policies",()=>{
+ expect(runLab("pointConstruction",{form:"default",x:"7",y:"4"}).result).toBe("0,0");
+ expect(runLab("pointConstruction",{form:"coordinates",x:"3",y:"-2"}).result).toBe("3,-2");
+ expect(runLab("namedMoneyFactory",{rupees:"100"}).result).toBe(10000);
+ expect(runLab("namedMoneyFactory",{rupees:"-1"}).result).toBe("rejected");
+ expect(runLab("requestBuilder",{url:"https://example.com",timeout:"1000",header:"Accept: application/json"}).result).toBe("built");
+ expect(runLab("requestBuilder",{url:"",timeout:"1000",header:""}).result).toBe("rejected");
+ expect(runLab("requestBuilder",{url:"https://example.com",timeout:"0",header:""}).result).toBe("rejected");
+});

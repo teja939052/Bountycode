@@ -4,6 +4,41 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.023.v3":{"engine":"pointConstruction","title":"Choose a Point constructor by its arguments","predictionLabel":"Predict coordinates x,y","resultLabel":"Point coordinates","fields":[{"key":"form","label":"Constructor form","initial":"coordinates","help":"Enter default or coordinates."},{"key":"x","label":"X coordinate","initial":"3"},{"key":"y","label":"Y coordinate","initial":"-2"}]},
+  "kinetic.oop.extension.024.v3":{"engine":"pointConstruction","title":"Delegate the default Point constructor","predictionLabel":"Predict coordinates x,y","resultLabel":"Point coordinates","fields":[{"key":"form","label":"Constructor form","initial":"default","help":"Point() delegates to this(0,0); coordinates calls the two-argument constructor."},{"key":"x","label":"X argument if supplied","initial":"7"},{"key":"y","label":"Y argument if supplied","initial":"4"}]},
+  "kinetic.oop.extension.025.v3":{"engine":"namedMoneyFactory","title":"Construct money through a named factory","predictionLabel":"Predict paise or rejected","resultLabel":"Factory result","fields":[{"key":"rupees","label":"Whole rupees","initial":"100","help":"The example factory rejects negative amounts. One rupee equals 100 paise."}]},
+  "kinetic.oop.extension.026.v3":{"engine":"requestBuilder","title":"Build a request from staged configuration","predictionLabel":"Predict built or rejected","resultLabel":"Build result","fields":[{"key":"url","label":"HTTP(S) URL","initial":"https://example.com","help":"The model validates a bounded URL shape and sends no request."},{"key":"timeout","label":"Timeout in milliseconds","initial":"1000","help":"Zero is rejected by this example policy."},{"key":"header","label":"Optional header","initial":"Accept: application/json"}]},
+
+  "kinetic.oop.extension.022.v3":{engine:"orderCancel",title:"Cancel an order through a domain operation",predictionLabel:"Predict status,time (for example cancelled,100)",resultLabel:"Status,time",fields:[
+    {key:"status",label:"Starting status",initial:"open",help:"This example allows cancellation only for open orders. Try open, shipped, or cancelled."},
+    {key:"time",label:"Requested cancellation time",initial:"100",help:"Use a positive whole number as a teaching time marker."},
+    {key:"previousTime",label:"Existing cancellation time",initial:"50",help:"Used only when the starting order is already cancelled."}]},
+
+  "kinetic.oop.extension.020.v3":{engine:"getterExposure",title:"Read a balance without a setter",predictionLabel:"Predict the account balance",resultLabel:"Account balance",fields:[
+    {key:"mode",label:"Getter mode",initial:"value",help:"Value represents a numeric getter with no setter."},
+    {key:"initial",label:"Initial balance",initial:"50",help:"The private numeric balance."},
+    {key:"change",label:"Amount added to caller's variable",initial:"10",help:"Changing a copied number does not change the account."}]},
+  "kinetic.oop.extension.021.v3":{engine:"getterExposure",title:"Protect a mutable list",predictionLabel:"Predict the internal list size",resultLabel:"Internal list size",fields:[
+    {key:"mode",label:"Getter mode",initial:"copy",help:"Compare copy with alias. This models adding elements, not mutating shared elements."},
+    {key:"initial",label:"Initial list size",initial:"2",help:"Number of elements stored inside the object."},
+    {key:"change",label:"Elements added by caller",initial:"1",help:"A defensive copy keeps additions separate from the internal list."}]},
+
+  "kinetic.oop.extension.019.v3":{engine:"guardedWithdrawal",title:"Guard the account invariant",predictionLabel:"Predict the final balance",resultLabel:"Final balance",fields:[
+    {key:"balance",label:"Initial balance",initial:"50",help:"Use a nonnegative whole number."},
+    {key:"amount",label:"Withdrawal amount",initial:"70",help:"An excessive or negative withdrawal is rejected before mutation."},
+    {key:"mode",label:"Update method",initial:"guarded",help:"Compare guarded withdrawal with direct mutation."}]},
+
+  "kinetic.oop.extension.016.v3":{engine:"javaMemberAccess",title:"Check private field access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"private",help:"Try private, protected, package, or public."},
+    {key:"context",label:"Caller context",initial:"same package",help:"Try declaring class, same package, outside subclass, or outside unrelated."}]},
+  "kinetic.oop.extension.017.v3":{engine:"javaMemberAccess",title:"Check protected subclass access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"protected",help:"Protected also permits access within the same package."},
+    {key:"context",label:"Caller context",initial:"outside subclass",help:"The cross-package subclass accesses its inherited member through its own receiver."}]},
+  "kinetic.oop.extension.018.v3":{engine:"javaMemberAccess",title:"Check package-private access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"package",help:"Package represents a member declared without an access modifier."},
+    {key:"context",label:"Caller context",initial:"same package",help:"Compare same package with outside subclass or outside unrelated."}]},
+
+
   "kinetic.oop.extension.011.v3":{engine:"objectBalances",title:"Change one account, inspect both objects",predictionLabel:"Predict balances A,B",resultLabel:"Balances A,B",fields:balances},
   "kinetic.oop.extension.012.v3":{engine:"classCounter",title:"Follow one shared construction counter",predictionLabel:"Predict Account.created",resultLabel:"Accounts constructed",fields:[
     {key:"count",label:"Accounts to construct",initial:"3",help:"Use 0–8 instances."},
