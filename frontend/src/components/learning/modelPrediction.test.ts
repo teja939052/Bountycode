@@ -479,3 +479,13 @@ it("ranks tied amounts with gaps, excludes NULL, and returns by ID",()=>{
  expect(projectPrediction(model,"rank-peer-position")).toBe(3);
  expect(model.frames[0].rows.map(row=>row[3])).toEqual([1,1,3]);
 });
+
+
+it("uses DENSE_RANK without gaps while preserving RANK behavior",()=>{
+ const dense=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"12",mode:"DENSE_RANK"});
+ expect(dense.result).toBe(2);
+ expect(dense.rows.map(row=>row.rank)).toEqual([1,2,1]);
+ const competition=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"12",mode:"RANK"});
+ expect(competition.result).toBe(3);
+ expect(dense.frames[0].detail).toContain("without gaps");
+});

@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.087.v3":{
+    engine:"sqlRankPeers",
+    title:"Dense rank distinct order amounts",
+    predictionLabel:"Predict DENSE_RANK for the selected order ID",
+    predictionProjection:"rank-peer-position",
+    resultLabel:"Selected dense rank",
+    fields:[
+      {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"DENSE_RANK orders non-NULL amounts descending; peers share a rank and each new amount advances by one."},
+      {key:"inspectId",label:"Order ID to inspect",initial:"12",help:"Output rows are displayed by ID after ranks are calculated by amount."},
+      {key:"mode",label:"Ranking function",initial:"DENSE_RANK"},
+    ],
+  },
+
   "kinetic.sql.extension.086.v3":{
     engine:"sqlRankPeers",
     title:"Rank tied order amounts with gaps",
