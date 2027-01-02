@@ -36,3 +36,29 @@ describe("nonnegative sum-bounded WINDOW capability",()=>{
   expect(()=>runLab("variableWindow",{values:"0,1",k:"-1"})).toThrow();
  });
 });
+
+
+describe("shortest positive-sum WINDOW capability",()=>{
+ it("matches source examples and exposes earliest shortest boundaries",()=>{
+  const run=runLab("shortestPositiveWindow",{values:"2,3,1,2,4,3",target:"7"});
+  expect(run.result).toBe(2);
+  expect(run.frames.at(-1)?.detail).toContain("4..5");
+  expect(runLab("shortestPositiveWindow",{values:"1,2,1",target:"9"}).result).toBe(0);
+  expect(runLab("shortestPositiveWindow",{values:"2,2,2",target:"4"}).frames.at(-1)?.detail).toContain("0..1");
+ });
+ it("agrees with a brute-force oracle on short positive arrays",()=>{
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x+1});
+   for(let target=1;target<=10;target++){
+    let best=n+1;
+    for(let i=0;i<n;i++)for(let j=i;j<n;j++)if(a.slice(i,j+1).reduce((x,y)=>x+y,0)>=target)best=Math.min(best,j-i+1);
+    expect(runLab("shortestPositiveWindow",{values:a.join(","),target:String(target)}).result).toBe(best===n+1?0:best);
+   }
+  }
+ });
+ it("rejects zero, negative inputs and nonpositive targets",()=>{
+  expect(()=>runLab("shortestPositiveWindow",{values:"1,0",target:"1"})).toThrow();
+  expect(()=>runLab("shortestPositiveWindow",{values:"1,-1",target:"1"})).toThrow();
+  expect(()=>runLab("shortestPositiveWindow",{values:"1,2",target:"0"})).toThrow();
+ });
+});

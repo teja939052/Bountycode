@@ -108,6 +108,25 @@ signedWindowComparison(v){
  }
  return done(frames,[fast,exhaustive]);
 },
+shortestPositiveWindow(v){
+ const a=csv(v.values,{min:1}),target=num(v.target,1,100000),frames=[];
+ let left=0,sum=0,best=a.length+1,bestStart=null;
+ const active=right=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
+ for(let right=0;right<a.length;right++){
+  sum+=a[right];
+  frames.push(fr('Expand',`Add index ${right}: sum ${sum}; target ${target}.`,a,active(right)));
+  while(left<=right&&sum>=target){
+   const length=right-left+1;
+   if(length<best){best=length;bestStart=left}
+   frames.push(fr('Record feasible window',`Sum ${sum} meets the target. Range ${left}..${right}, length ${length}; earliest shortest length ${best}.`,a,active(right)));
+   const removed=left,old=sum;sum-=a[left++];
+   frames.push(fr('Shrink',`Remove index ${removed}: ${old} − ${a[removed]} = ${sum}. Positive values make this sum decrease.`,a,active(right)));
+  }
+ }
+ const result=bestStart===null?0:best;
+ frames.push(fr('Shortest result',bestStart===null?'No nonempty range reaches the target.':`Earliest shortest range ${bestStart}..${bestStart+best-1} has length ${best}.`,a,bestStart===null?[]:Array.from({length:best},(_,j)=>bestStart+j)));
+ return done(frames,result);
+},
 variableWindow(v){
  const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
  let l=0,sum=0,best=0;

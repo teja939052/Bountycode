@@ -5,6 +5,7 @@ const {chromium}=await import(pathToFileURL(process.env.RUNNER_TEMP+"/window-bro
 const cases=[
  {id:"kinetic.dsa.pattern.sliding-window.02.v3",label:"Predict the maximum sum for the chosen window length",prediction:"13"},
  {id:"kinetic.dsa.pattern.sliding-window.07.v3",label:"Predict the longest valid window length",prediction:"3"},
+ {id:"kinetic.dsa.pattern.sliding-window.08.v3",label:"Predict the shortest valid window length",prediction:"2"},
  {id:"kinetic.dsa.pattern.sliding-window.03.v3",label:"Predict the maximum of each complete window (comma-separated)",prediction:"2,4,4"},
  {id:"kinetic.dsa.pattern.sliding-window.04.v3",label:"Predict distinct counts for each complete window (comma-separated)",prediction:"2,3"},
  {id:"kinetic.dsa.pattern.sliding-window.05.v3",label:"Predict the number of subarrays with at most k distinct values",prediction:"8"},

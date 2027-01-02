@@ -53,3 +53,12 @@ it("opens the fixed-window deque source and predicts its maxima",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText((text)=>text.includes("Prediction matched.")&&text.includes("Window maxima: [2,4,4]"))).toBeTruthy();
 });
+
+
+it("opens the shortest positive-window lesson and requires its prediction",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.08.v3"/>);
+ const prediction=await screen.findByLabelText("Predict the shortest valid window length");
+ fireEvent.change(prediction,{target:{value:"2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Shortest valid window length: 2/)).toBeTruthy();
+});
