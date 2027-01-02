@@ -204,9 +204,9 @@ def review_obligations(due_by_skill, checks, day, *, now):
     """
     kinds = {c["skill_id"]: c.get("next_kind") for c in checks if c.get("available", 0) > 0}
     result = []
-    for skill, due in sorted(due_by_skill.items(), key=lambda item: (item[1], item[0])):
-        if not is_canonical(skill) or due.utcoffset() is None:
-            continue
+    valid_due = ((skill, due) for skill, due in due_by_skill.items()
+                 if is_canonical(skill) and isinstance(due, datetime) and due.utcoffset() is not None)
+    for skill, due in sorted(valid_due, key=lambda item: (item[1], item[0])):
         if due.astimezone(ZoneInfo("Asia/Kolkata")).date() > day:
             continue
         elapsed = due <= now
