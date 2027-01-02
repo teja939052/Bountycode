@@ -141,5 +141,18 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps employees whose manager ID is NULL or does not match an employee."},
     ],
   },
+
+  "kinetic.sql.extension.055.v3":{
+    engine:"sqlJoin",
+    title:"Build the color and size catalog",
+    predictionLabel:"Predict the number of color/size pairs",
+    predictionProjection:"join-row-count",
+    resultLabel:"Catalog combinations",
+    fields:[
+      {key:"left",label:"Colors",initial:"red,blue,green",help:"Three colors, one per input row."},
+      {key:"right",label:"Sizes",initial:"S,M,L,XL",help:"Four sizes, one per input row."},
+      {key:"mode",label:"Join type",initial:"CROSS",help:"CROSS pairs every color with every size."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

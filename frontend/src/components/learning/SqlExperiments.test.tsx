@@ -147,3 +147,12 @@ it("renders employee and manager roles from one table",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Employees with a manager: [2,3]");
   expect(screen.getByRole("region",{name:"Match employees with their managers"})).toBeTruthy();
 });
+
+
+it("renders all color-size combinations in a CROSS JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.self_join" lessonId="kinetic.sql.extension.055.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of color/size pairs"),{target:{value:"12"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Catalog combinations: 12");
+  expect(screen.getByRole("region",{name:"Build the color and size catalog"})).toBeTruthy();
+});

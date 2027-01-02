@@ -144,3 +144,13 @@ it("joins employee and manager roles from one employees table",()=>{
  ]);
  expect(projectPrediction(model,"self-join-reporting-ids")).toEqual([2,3]);
 });
+
+
+it("forms each ordered pair in a 3 by 4 CROSS JOIN",()=>{
+ const colors=["red","blue","green"],sizes=["S","M","L","XL"];
+ const model=runLab("sqlJoin",{left:colors.join(","),right:sizes.join(","),mode:"CROSS"});
+ const oracle=colors.flatMap(color=>sizes.map(size=>[color,size]));
+ expect(model.result).toEqual(oracle);
+ expect(model.result).toHaveLength(12);
+ expect(projectPrediction(model,"join-row-count")).toBe(12);
+});
