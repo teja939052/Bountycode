@@ -1283,3 +1283,12 @@ def test_qualifier_does_not_treat_unasked_reasons_as_logically_disproved():
         reason_claim = next(item for item in annotations if item["claim"] == "The survey established why they chose A.")
         assert reason_claim["status"] == "Not established"
         assert reason_claim["evidence"] in activity.parameters["model_inputs"]["passage"]
+
+
+def test_memo_predict_concludes_only_the_stated_priority_and_parts_facts():
+    activity = _load("verbal.prism.memo.01").activities[2]
+    assert "confirmed ready parts" in activity.parameters["prompt"]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    interpretations = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Interpretation"]
+    assert "The order matches the due-date priority and its parts are confirmed ready." in interpretations
+    assert not any("can be started" in value for value in interpretations)
