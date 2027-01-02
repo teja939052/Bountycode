@@ -94,10 +94,12 @@ async def get_today_problem(user=Depends(get_current_user), session: AsyncSessio
     solved_repo = SolvedProblemRepository(session)
     existing = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
     day_start = datetime.fromisoformat(day_key).replace(tzinfo=timezone.utc)
-    already_completed = any(
-        s.problem_id == problem.get("id") and s.created_at and s.created_at >= day_start
-        for s in existing
-    )
+    today_attempt = next((
+        item for item in existing
+        if item.problem_id == problem.get("id") and item.created_at and item.created_at >= day_start
+    ), None)
+    already_attempted = today_attempt is not None
+    already_completed = bool(today_attempt and today_attempt.status == "solved")
 
     visible, hidden = _stdio_cases(problem, include_hidden=True)
     visible_public = [
@@ -122,6 +124,9 @@ async def get_today_problem(user=Depends(get_current_user), session: AsyncSessio
             "type": problem.get("type", "coding"),
         },
         "already_completed": already_completed,
+        "already_attempted": already_attempted,
+        "score": today_attempt.score if already_attempted else None,
+        "completed_at": today_attempt.created_at if already_completed else None,
         "xp_reward": 50,
         "user_league": {"key": "bronze", "name": "Bronze", "emoji": "🥉", "color": "#CD7F32", "min_xp": 0, "max_xp": 999},
         "leaderboard": [],
