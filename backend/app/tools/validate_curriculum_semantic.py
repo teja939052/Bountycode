@@ -237,11 +237,15 @@ def validate_recipe_depth(lesson: LessonPackage) -> list[SemanticError]:
             supported |= {"select_option" if act.widget_id == "decision_card" else "enter_value"}
         if not actions.issubset(required) or not required.issubset(act.allowed_actions) or not required.issubset(supported):
             reject(act, "choreography.required_actions", "Required interaction is absent from the activity")
+        if not set(act.allowed_actions).issubset(supported | {"reset", "inspect"}):
+            reject(act, "allowed_actions", "Activity advertises an action outside the recipe contract")
         if recipe.recipe_id == "discover_by_manipulation":
             values = [params.get(k) for k in ("min", "max", "step", "initial")]
             if not all(type(v) in (int, float) for v in values) or not (values[0] < values[1] and values[2] > 0 and values[0] <= values[3] <= values[1]):
                 reject(act, "parameters", "Slider requires bounded numeric range, step and initial value")
         if recipe.recipe_id in {"predict_then_reveal", "retrieval_before_reveal"}:
+            if not isinstance(params.get("question"), str) or not params["question"].strip():
+                reject(act, "parameters.question", "Prediction/retrieval requires a meaningful question string")
             response = "select_option" if act.widget_id == "decision_card" else "enter_value"
             if response not in required or "submit" not in required:
                 reject(act, "choreography.required_actions", "Prediction/retrieval requires a response and explicit commit")

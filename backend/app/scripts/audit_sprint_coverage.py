@@ -21,7 +21,7 @@ from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_l
 from app.content.lesson_access import lesson_available
 from app.content.lesson_package import LessonPackage, validate_lesson_package
 from app.content.lesson_release import lesson_digest, load_approvals
-from app.tools.validate_curriculum_semantic import validate_semantic
+from app.tools.validate_curriculum_semantic import validate_semantic, normalized_hint
 from app.scripts.audit_learning_release import build_report as lesson_audit
 from app.scripts.sprint_validation_cache import MechanicalValidationCache, validation_context
 from app.services.company_lens import directory
@@ -303,6 +303,11 @@ def package_inventory(directory: Path, skill_ids: set[str],
             row["structural_errors"] = ["schema_rejected"]
         else:
             row["lesson_id"] = package.lesson_id
+            row["schema_version"] = package.schema_version
+            row["hint_fingerprints"] = [
+                [sha256_bytes(normalized_hint(hint).encode()), sha256_bytes(normalized_hint(act.objective).encode())]
+                for act in package.activities for hint in act.hints if normalized_hint(hint)
+            ]
             if path.stem != package.lesson_id:
                 row["structural_errors"].append("filename_identity_conflict")
             row["structural_errors"].extend(sorted({e.category for e in validate_lesson_package(
@@ -323,6 +328,15 @@ def package_inventory(directory: Path, skill_ids: set[str],
     for row in rows:
         if row.get("lesson_id") in duplicates:
             row["structural_errors"].append("duplicate_package_identity")
+    # Collection-wide observations are always recomputed, including on warm
+    # scans. Fingerprints reveal repetition without exporting pedagogical text.
+    hint_objectives = {}
+    hint_lessons = {}
+    for row in rows:
+        for hint, objective in row.get("hint_fingerprints", []):
+            hint_objectives.setdefault(hint, set()).add(objective)
+            hint_lessons.setdefault(hint, set()).add(row["lesson_id"])
+    repeated = sorted(h for h, objectives in hint_objectives.items() if len(objectives) > 1)
     return {"package_files": len(rows), "unique_parsed_package_ids": len(ids),
             "duplicate_package_ids": duplicates,
             "structural_checks_clear": sum(not r["structural_errors"] for r in rows),
@@ -331,6 +345,12 @@ def package_inventory(directory: Path, skill_ids: set[str],
             "structural_blockers": dict(Counter(e for r in rows for e in r["structural_errors"])),
             "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
             "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
+            "schema_version_counts": dict(Counter(str(r["schema_version"]) for r in rows if "schema_version" in r)),
+            "hint_diversity": {"occurrences": sum(len(r.get("hint_fingerprints", [])) for r in rows),
+                               "distinct_normalized": len(hint_objectives),
+                               "repeated_across_objectives": len(repeated),
+                               "affected_lessons": sorted({lid for h in repeated for lid in hint_lessons[h]}),
+                               "review_required": bool(repeated)},
             "reviewed_or_released_certified": False, "packages": rows}
 
 def question_inventory(report: dict) -> dict:

@@ -17,7 +17,7 @@ from pathlib import Path
 
 PACKAGE_PREFIX = "backend/app/content/lesson_packages/"
 CACHE_DIR = "backend/.sprint-validation-cache"
-CACHE_SCHEMA = 1
+CACHE_SCHEMA = 2
 MAX_ENTRY_BYTES = 16_384
 
 
@@ -53,11 +53,23 @@ def _valid_row(row: object, name: str, source_hash: str) -> bool:
     """Only non-secret mechanical results, with strictly typed counters."""
     if not isinstance(row, dict) or set(row) - {
             "file", "sha256", "structural_errors", "semantic_error_count",
-            "semantic_warning_count", "lesson_id"}:
+            "semantic_warning_count", "lesson_id", "schema_version", "hint_fingerprints"}:
         return False
     if row.get("file") != name or row.get("sha256") != source_hash:
         return False
     if "lesson_id" in row and (not isinstance(row["lesson_id"], str) or not row["lesson_id"]):
+        return False
+    if "lesson_id" in row:
+        if type(row.get("schema_version")) is not int or row["schema_version"] not in (1, 2):
+            return False
+        fingerprints = row.get("hint_fingerprints")
+        if not isinstance(fingerprints, list) or not all(
+            isinstance(pair, list) and len(pair) == 2 and all(
+                isinstance(h, str) and len(h) == 64 and all(c in "0123456789abcdef" for c in h)
+                for h in pair) for pair in fingerprints
+        ):
+            return False
+    elif "hint_fingerprints" in row or "schema_version" in row:
         return False
     errors = row.get("structural_errors")
     if not isinstance(errors, list) or not all(isinstance(e, str) and e for e in errors):

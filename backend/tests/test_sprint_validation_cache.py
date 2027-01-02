@@ -103,3 +103,26 @@ def test_cache_rejects_repository_publishing_path_and_symlink(tmp_path):
     link.symlink_to(outside, target_is_directory=True)
     with pytest.raises(ValueError, match="symbolic links"):
         MechanicalValidationCache(link, audit.ROOT, "x")
+
+
+def test_cross_objective_hint_repetition_recomputed_on_warm_cache(tmp_path):
+    packages = tmp_path / "packages"
+    packages.mkdir()
+    original = json.loads(package_bytes())
+    for index, objective in enumerate(("Array traversal", "Array bounds")):
+        doc = {**original, "lesson_id": f"example.{index}", "activities": [
+            {**original["activities"][0], "objective": objective,
+             "hints": ["Inspect the value!"] if index == 0 else ["inspect THE VALUE"]},
+        ]}
+        (packages / f"example.{index}.json").write_text(json.dumps(doc))
+    skills = set(audit.all_canonical_ids())
+    context, _ = validation_context(dependencies(), skills)
+    cache = MechanicalValidationCache(tmp_path / "cache", audit.ROOT, context)
+    cold = audit.package_inventory(packages, skills, cache)
+    assert cold["hint_diversity"] == {"occurrences": 2, "distinct_normalized": 1,
+        "repeated_across_objectives": 1, "affected_lessons": ["example.0", "example.1"], "review_required": True}
+    assert "Inspect the value" not in json.dumps(cold)
+    assert audit.package_inventory(packages, skills, cache) == cold
+    assert (cache.hits, cache.misses) == (2, 2)
+    (packages / "example.1.json").unlink()
+    assert audit.package_inventory(packages, skills, cache)["hint_diversity"]["repeated_across_objectives"] == 0

@@ -13,6 +13,22 @@ type ModelResult = {
   rows?:unknown;
   source?:string;
 };
+type RunSnapshot = {inputs:Record<string,string>;result:PredictionValue;frames:ModelResult["frames"]};
+
+function firstChangedState(before:ModelResult["frames"],after:ModelResult["frames"]) {
+  for(let index=0;index<Math.max(before.length,after.length);index++) {
+    const left=before[index],right=after[index];
+    if(!left||!right||left.title!==right.title) return {index,label:"Recorded step",before:left?.title??"No step",after:right?.title??"No step"};
+    const labels=new Set([...left.cells.map(cell=>cell.label),...right.cells.map(cell=>cell.label)]);
+    for(const label of labels) {
+      const previous=left.cells.find(cell=>cell.label===label)?.value;
+      const current=right.cells.find(cell=>cell.label===label)?.value;
+      if(previous!==current)return {index,label,before:previous??"Not present",after:current??"Not present"};
+    }
+    if(JSON.stringify(left.rows)!==JSON.stringify(right.rows))return {index,label:"Table rows",before:JSON.stringify(left.rows??[]),after:JSON.stringify(right.rows??[])};
+  }
+  return null;
+}
 export default function ComputedModelExperiment({profile}:{profile:TeachingCapabilityProfile}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
@@ -20,7 +36,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const [prediction,setPrediction]=useState("");
   const [run,setRun]=useState<ModelResult|null>(null);
   const [error,setError]=useState("");
-  const [lastRun,setLastRun]=useState<{inputs:Record<string,string>;result:PredictionValue}|null>(null);
+  const [lastRun,setLastRun]=useState<RunSnapshot|null>(null);
   const [comparison,setComparison]=useState<typeof lastRun>(null);
   const result=run&&lastRun?displayPrediction(lastRun.result):"";
   const matches=run&&lastRun?predictionMatches(prediction,lastRun.result):false;
@@ -31,12 +47,13 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     try {
       const next=runLab(profile.engine,inputs) as ModelResult;
       if(lastRun&&profile.fields.some(field=>lastRun.inputs[field.key]!==inputs[field.key]))setComparison(lastRun);
-      setLastRun({inputs:{...inputs},result:projectPrediction(next,profile.predictionProjection)});
+      setLastRun({inputs:{...inputs},result:projectPrediction(next,profile.predictionProjection),frames:next.frames});
       setRun(next);
     }
     catch(reason){setError(reason instanceof Error?reason.message:"Unable to build this trace.")}
   }
   const changes=comparison?profile.fields.filter(field=>comparison.inputs[field.key]!==inputs[field.key]):[];
+  const divergence=comparison&&run&&changes.length?firstChangedState(comparison.frames,run.frames):null;
   const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
     ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
   })),profile.title):[];
@@ -66,6 +83,15 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
       <h4 className="font-semibold">What changed?</h4>
       <dl className="mt-2 grid gap-2">{changes.map(field=><div key={field.key} className="min-w-0"><dt className="text-slate-600">{field.label}</dt><dd className="break-all font-mono">{comparison.inputs[field.key]||"(empty)"} → {inputs[field.key]||"(empty)"}</dd></div>)}
       <div><dt className="text-slate-600">{profile.resultLabel??"Solutions found"}</dt><dd className="font-semibold">{displayPrediction(comparison.result)} → {result}</dd></div></dl>
+      {divergence&&<div className="mt-3 border-t border-slate-200 pt-3" aria-label="First changed recorded state">
+        <h5 className="font-semibold">First changed recorded state · Step {divergence.index+1}</h5>
+        <p className="mt-1 text-slate-600">{divergence.label}</p>
+        <div className="mt-1 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-md bg-slate-100 p-2"><span className="block text-xs text-slate-600">Previous</span><span className="break-all font-mono">{divergence.before}</span></div>
+          <div className="rounded-md bg-emerald-50 p-2"><span className="block text-xs text-emerald-900">Current</span><span className="break-all font-mono">{divergence.after}</span></div>
+        </div>
+        <p className="mt-2 text-xs text-slate-600">Recorded model steps are compared in order; different paths can contain different steps.</p>
+      </div>}
     </section>}<VisualReplay title={profile.title} frames={frames} source={run.source}/></>}
     <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace.</p>
   </div>;

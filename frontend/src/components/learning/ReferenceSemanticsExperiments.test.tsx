@@ -29,4 +29,7 @@ it("changing the default strategy produces a genuinely different result",async()
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Last printed list: [2]");
  expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("[1,2] → [2]");
+ expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("Step 1");
+ expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("list A");
+ expect(screen.getByLabelText("First changed recorded state")).toHaveTextContent("None");
 });

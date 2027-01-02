@@ -240,6 +240,8 @@ def test_v2_candidate_mechanical_recipe_gate_and_legacy_runtime_boundary():
     ("generic_hint", "hints"),
     ("no_prediction", "activities"),
     ("invalid_slider", "parameters"),
+    ("unsupported_action", "allowed_actions"),
+    ("invalid_question", "parameters.question"),
 ])
 def test_recipe_depth_rejects_known_mechanical_defects(defect, field):
     from app.tools.validate_curriculum_semantic import validate_semantic
@@ -263,4 +265,8 @@ def test_recipe_depth_rejects_known_mechanical_defects(defect, field):
         candidate.activities.pop()
     elif defect == "invalid_slider":
         discover.parameters["step"] = 0
+    elif defect == "unsupported_action":
+        predict.allowed_actions.append("reveal_answer_without_submission")
+    elif defect == "invalid_question":
+        predict.parameters["question"] = ["question"]
     assert any(e.field_path == field and e.severity == "error" for e in validate_semantic(candidate))
