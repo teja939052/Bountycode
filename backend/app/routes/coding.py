@@ -8,6 +8,7 @@ from uuid import UUID
 from app.database import get_session
 from app.middleware.auth import get_current_user
 from app.services import question_store
+from app.services.question_release import release_identity
 from app.services.ai_coding import generate_coding_challenge
 from app.services.coding_engine import CodingEngine
 from app.services.code_executor import CodeExecutionEngine
@@ -100,71 +101,11 @@ async def start_coding_challenge(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    user = await check_and_reset_monthly_usage(user)
-
-    assessment_service = PostgresAssessmentService(session)
-
-    challenge_doc = {
-        "user_id": user["id"],
-        "difficulty": req.difficulty,
-        "topic": req.topic,
-        "language": req.language,
-        "company": req.company,
-        "role": req.role,
-        "user_code": "",
-        "status": "in_progress",
-        "score": 0,
-        "hints_used": 0,
-        "created_at": datetime.now(timezone.utc),
-    }
-
-    if req.company and req.company.lower() in COMPANIES:
-        result_data = await coding_engine.generate_challenge_with_hints(
-            company=req.company.lower(),
-            role=req.role,
-            difficulty=req.difficulty,
-        )
-        challenge = result_data.get("challenge", {})
-        challenge["hints_structured"] = result_data.get("hints", {})
-        challenge["solution_approach"] = result_data.get("solution_approach", "")
-        challenge["time_limit_seconds"] = result_data.get("time_limit", 2700)
-    else:
-        challenge = await generate_coding_challenge(req.difficulty, req.topic, req.language)
-
-    challenge_doc["challenge"] = challenge
-
-    # Store submission in PostgreSQL
-    submission = await assessment_service.create_coding_submission(
-        user_id=UUID(user["id"]),
-        question_id="pending",  # Will be updated with actual ID
-        code="",
-        language=req.language,
-        idempotency_key=None,
+    """Do not publish LLM-authored coding tests as an answer key or judge."""
+    raise HTTPException(
+        status_code=503,
+        detail="Coding challenges are unavailable until a reviewed release-backed judge is connected",
     )
-    submission_id = str(submission.id)
-
-    # Store challenge content in execution_result (internal, not returned in API)
-    execution_result = {
-        "challenge": challenge,
-        "status": "in_progress",
-    }
-    await assessment_service.submission_repo.update_result(
-        submission.id, "in_progress", execution_result, None
-    )
-
-    return {
-        "challenge_id": submission_id,
-        "title": challenge.get("title", ""),
-        "description": challenge.get("description", ""),
-        "examples": challenge.get("examples", []),
-        "constraints": challenge.get("constraints", []),
-        "hints": challenge.get("hints", []),
-        "time_limit": challenge.get("time_limit_seconds", 1800),
-        "difficulty": req.difficulty,
-        "topic": req.topic,
-        "company": req.company,
-        "solution_approach": challenge.get("solution_approach", ""),
-    }
 
 
 @router.post("/submit")
@@ -191,7 +132,9 @@ async def submit_coding_answer(
     # Get test cases from internal execution_result (not returned in API)
     execution_result = submission.execution_result or {}
     challenge_content = execution_result.get("challenge", {})
-    test_cases = challenge_content.get("test_cases", [])
+    if release_identity(challenge_content) is None or challenge_content.get("type") != "coding":
+        raise HTTPException(status_code=503, detail="This attempt has no verified coding release; no score was recorded")
+    test_cases = challenge_content.get("visible_test_cases", []) + challenge_content.get("hidden_test_cases", [])
 
     if not req.code.strip():
         raise HTTPException(status_code=422, detail="Code required")
