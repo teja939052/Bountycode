@@ -9,6 +9,7 @@ import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fi
 import {startLoopbackParent} from "./loopback-parent.mjs";
 import {assertPythonReadyProfile,summarizePythonWarm,PYTHON_WARM_PREFIX,pythonWarmInput} from "./python-prime-metrics.mjs";
 import {STRING_CODER_FIXTURE,nativeStringCoderOracle} from "./java/string-coder-parity.mjs";
+import {scannerReferenceFixtures,triangularReferenceFixtures} from "./reference-runtime-fixtures.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
@@ -74,6 +75,11 @@ const expectStringCoder=process.env.BOUNTYFORGE_EXPECT_STRING_CODER_INTRINSICS==
 if(expectStringCoder&&(!loopbackHarness||!primeJava||expectExecutionProfile||expectMethodProfile))throw Error("String coder intrinsic qualification requires noninstrumented isolated prime Java schedule");
 if(expectExecutionProfile&&(!loopbackHarness||!primeJava||expectMethodProfile||primeSpeedSamples||primeImmediateSamples))throw Error("Guest method entry diagnostics require only the isolated nine-case prime correctness schedule; no speed qualification");
 if(expectMethodProfile && (!splitJava||!languages.includes("java"))) throw Error("Method profile verification requires split Java");
+const referenceScanner=process.env.BOUNTYFORGE_VERIFY_REFERENCE_SCANNER==="true";
+const referenceTriangular=process.env.BOUNTYFORGE_VERIFY_REFERENCE_TRIANGULAR==="true";
+if(referenceScanner&&(!loopbackHarness||!primeJava||expectExecutionProfile||expectMethodProfile||expectStringCoder))throw Error("Scanner reference checks require normal isolated prime Java");
+if(referenceTriangular&&(!loopbackHarness||!pythonPrime))throw Error("Triangular reference checks require normal isolated prime Python");
+const referenceFixtures=referenceScanner?scannerReferenceFixtures():referenceTriangular?triangularReferenceFixtures():[];
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync,readFileSync}=await import("node:fs");
 let parityCases=[],oracleSha256=null;
@@ -95,7 +101,7 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,earlyJavaModules,resourceLimits,expectMethodProfile,expectStringCoder,...(expectExecutionProfile?{diagnosticOnly:true,qualification:false}:{}),complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,earlyJavaModules,resourceLimits,expectMethodProfile,expectStringCoder,referenceFixtures:referenceFixtures.map(f=>f[0]),...(expectExecutionProfile?{diagnosticOnly:true,qualification:false}:{}),complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
     pythonWarm:pythonPrime?summarizePythonWarm(evidence,pythonWarmSamples):null,
     primeSpeed:primeSpeedSamples?summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs):null,strictPrimeSpeed,
     primeImmediate:primeImmediateSamples?{scheduled:primeImmediateSamples,attempted:evidence.filter(r=>r.label.startsWith("prime:immediate ")).length,
@@ -330,6 +336,7 @@ try {
           assert.equal(r.stdout.replace(/\r\n/g,"\n"),oracle.stdout,"Actual pinned browser and native JDK outputs differ");
         }],repetition:1});
       }
+      for(const test of referenceFixtures)schedule.push({test,repetition:1});
     }else if(pythonPrime){
       const success=(expected,ready)=> (r,e)=>{
         assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);
@@ -367,7 +374,7 @@ try {
           assert.equal(r.trace?.evidence,"runtime-trace");
         },false,true]
       );
-      for(const test of tests)schedule.push({test,repetition:1});
+      for(const test of [...tests,...referenceFixtures])schedule.push({test,repetition:1});
     }else if(ccPch){
       const vec=n=>'#include <iostream>\n#include <vector>\nint main(){std::vector<int> a={2,3};std::cout<<a[0]+a[1]+'+n+';}';
       const array='#include <iostream>\n#include <array>\nint main(){std::array<int,2> a={2,3};std::cout<<a[0]+a[1]+5;}';
@@ -577,8 +584,8 @@ try {
   if(!evidence.length)throw Error("No certification cases selected");
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
-  if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples+Number(expectStringCoder))throw Error("Incomplete pristine-VM schedule");
-  if(pythonPrime&&evidence.length!==10+pythonWarmSamples)throw Error("Incomplete Python pristine-interpreter schedule");
+  if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples+Number(expectStringCoder)+referenceFixtures.length)throw Error("Incomplete pristine-VM schedule");
+  if(pythonPrime&&evidence.length!==10+pythonWarmSamples+referenceFixtures.length)throw Error("Incomplete Python pristine-interpreter schedule");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
   if(mode==="java-dispatch"&&evidence.length!==dispatchFixtures.length)throw Error("Incomplete dispatch parity suite");
   if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");

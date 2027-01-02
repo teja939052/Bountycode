@@ -8,6 +8,7 @@ on:
       - "compiler-browser/host/bountyforge/python-ast.mjs"
       - "compiler-browser/python-ast.test.mjs"
       - "compiler-browser/python-prime-metrics*.mjs"
+      - "compiler-browser/reference-runtime-fixtures*.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,7 +32,7 @@ jobs:
       - name: Verify measurement and isolation contracts
         working-directory: compiler-browser
         run: |
-          node --test python-initialization.test.mjs python-prime-metrics.test.mjs python-worker-lifecycle.test.mjs python-ast.test.mjs
+          node --test python-initialization.test.mjs python-prime-metrics.test.mjs python-worker-lifecycle.test.mjs python-ast.test.mjs reference-runtime-fixtures.test.mjs
           npm ci
           npx playwright install --with-deps chromium
       - name: Build exact pinned Pyodide runtime package without Java
@@ -46,6 +47,7 @@ jobs:
           BOUNTYFORGE_LANGUAGES: python
           BOUNTYFORGE_MODE: python-prime
           BOUNTYFORGE_PYTHON_WARM_SAMPLES: "20"
+          BOUNTYFORGE_VERIFY_REFERENCE_TRIANGULAR: 'true'
           BOUNTYFORGE_PYTHON_PRIME_PAUSE_MS: "5000"
           BOUNTYFORGE_LOOPBACK_HARNESS: 'true'
           BOUNTYFORGE_COLD_LANGUAGES: python
