@@ -401,4 +401,3 @@ def propose_placeholder_patch(raw: dict) -> dict | None:
     if evidence["status"] != "passed":
         return None
     return patch
-
