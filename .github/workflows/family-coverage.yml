@@ -110,3 +110,72 @@ jobs:
           name: window-browser-screenshots
           path: frontend/window-browser-*.png
           if-no-files-found: warn
+
+  full-frontend:
+    if: contains(github.event.head_commit.message, '[full-check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Full frontend unit suite
+        run: npm run test:unit -- --pool=forks --maxWorkers=1
+      - name: Full frontend node suite
+        run: npm run test:node
+      - name: Frontend build
+        run: npm run build
+
+  full-backend:
+    if: contains(github.event.head_commit.message, '[full-check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bountyops_test
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bountycode_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U bountyops_test -d bountycode_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      SUPABASE_DB_URL: postgresql+asyncpg://bountyops_test:postgres@127.0.0.1:5432/bountycode_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Repository backend unit baseline
+        run: make -C .. test-backend-unit
+      - name: Repository backend integration baseline
+        run: make -C .. test-backend-integration
+      - name: Repository learner lifecycle baseline
+        run: make -C .. test-e2e
+      - name: Repository content baseline
+        run: make -C .. test-content
