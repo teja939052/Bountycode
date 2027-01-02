@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe011(input){
+  const mode=choice(input.mode,['soft','mixed','hard']);
+  const index=mode==='soft'?'staged':'old',work=mode==='hard'?'old':'edited';
+  return {frames:[step('Inspect local state','The fixture has a newer HEAD, a staged snapshot and a further working-tree edit.',{HEAD:'new',Index:'staged','Working tree':'edited'}),step('Reset to the older commit',mode==='soft'?'Soft moves HEAD and preserves the index and working files.':mode==='mixed'?'Mixed moves HEAD and resets the index; working files stay as they were.':'Hard moves HEAD and resets the index and tracked working files, discarding the fixture’s tracked edits.',{HEAD:'old',Index:index,'Working tree':work})],result:`old, ${index}, ${work}`};
+ },
  gitSe010(input){
   const outcome=choice(input.outcome,['clean','conflict']);
   return {frames:[step('Inspect published history','Commit B introduced the change; later commit C remains in the published history.',{History:'A → B → C',Head:'C'}),step('Apply the inverse change',outcome==='clean'?'A successful revert adds a new commit R after C; the old commits remain reachable.':'The inverse change conflicts with later work. Resolve the conflict before completing the revert.',{History:outcome==='clean'?'A → B → C → R':'A → B → C',State:outcome==='clean'?'new commit':'conflict'})],result:outcome==='clean'?'new commit':'conflict'};
