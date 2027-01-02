@@ -5,6 +5,21 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("shows rebase producing a replacement commit or pausing for conflict",async()=>{
+ render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.006.v2"/>);
+ const outcome=await screen.findByLabelText("Replay outcome");
+ const prediction=screen.getByLabelText("Predict replacement commit or conflict");
+ fireEvent.change(prediction,{target:{value:"replacement commit"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Rebase outcome: replacement commit");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("F-prime")).toBeInTheDocument();
+ fireEvent.change(outcome,{target:{value:"conflict"}});
+ fireEvent.change(prediction,{target:{value:"conflict"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Rebase outcome: conflict");
+});
+
 it("compares diverged merge ancestry with a fast-forward",async()=>{
  render(<ConceptExperiment skill="software_engineering.merge_rebase" lessonId="kinetic.git_se.005.v2"/>);
  const history=await screen.findByLabelText("Branch history");
