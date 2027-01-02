@@ -176,4 +176,20 @@ function cNullTerminator(input){
  frames.push(frame('Compare lengths','sizeof s counts all bytes of this array in the same scope, including both terminators and trailing bytes.',2,{strlen:before.length,sizeof:chars.length},['strlen','sizeof s'],[[before.length,chars.length]]));
  return {source,frames,result:[before.length,chars.length]};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant,cNullTerminator};
+function tcpCumulativeAck(input){
+ const mode=String(input.arrival??'').trim();
+ if(!['in_order','gap_first'].includes(mode))throw Error('Choose in_order or gap_first.');
+ const ordered=mode==='in_order';
+ const events=ordered?[[100,199]]:[[150,199],[100,149]];
+ let expected=100; const received=new Set();
+ const frames=[frame('Start receiving','Assume bytes before 100 arrived, the receiver expects byte 100, and out-of-order bytes are buffered.',1,{next_expected:100},['Received range','Cumulative ACK'],[['none',100]])];
+ for(let n=0;n<events.length;n++){
+  const [start,end]=events[n];for(let b=start;b<=end;b++)received.add(b);
+  while(received.has(expected))expected++;
+  frames.push(frame(`Receive bytes ${start}–${end}`,expected===100?'The gap at byte 100 remains, so the cumulative ACK stays at 100.':'The contiguous prefix is now complete through byte '+(expected-1)+'.',n+2,{received:`${start}–${end}`,next_expected:expected},['Received range','Cumulative ACK'],[[`${start}–${end}`,expected]]));
+ }
+ frames.push(frame('Interpret the ACK','An ACK reports the next byte expected by TCP. It does not prove application processing.',events.length+1,{next_expected:expected},['Cumulative ACK'],[[expected]]));
+ const source=['next_expected = 100',...events.map(([a,b])=>`receive(${a}, ${b})  # inclusive byte range`)].join('\n');
+ return {source,frames,result:ordered?200:100};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition,prefixInvariant,cNullTerminator,tcpCumulativeAck};

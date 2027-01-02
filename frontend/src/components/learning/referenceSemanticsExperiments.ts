@@ -77,3 +77,12 @@ export const cStringExperiments={
   ],
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
+
+export const tcpAckExperiments={
+ "kinetic.cn.016.v1":{
+  engine:"tcpCumulativeAck",title:"Follow a cumulative TCP acknowledgment",predictionLabel:"Predict the ACK after the first arrival",resultLabel:"First cumulative ACK",
+  fields:[
+   {key:"arrival",label:"Arrival order",initial:"in_order",help:"Enter in_order for bytes 100–199, or gap_first for 150–199 before 100–149."},
+  ],
+ },
+} satisfies Record<string,TeachingCapabilityProfile>;

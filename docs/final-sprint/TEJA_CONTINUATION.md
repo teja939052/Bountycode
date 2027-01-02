@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## TCP cumulative acknowledgment — 2027-01-02 IST
+
+Remote base `937428c6d747ea728e24f198b76ef200e277de70`. Added source-bound `kinetic.cn.016.v1` to shared replay: predict the cumulative ACK after in-order or gap-first delivery, then inspect progression after the missing prefix arrives. Explicit assumptions include initial expected byte 100 and buffering of out-of-order bytes; an ACK does not assert application processing. This is an illustrative deterministic model, not captured network traffic. Cohort bindings 44→45/100; learning, visual review and release gates remain unverified. Focused model 10/10, frontend/registry 16/16 and cohort source/hash 101/101. Prior typecheck passed; current batch has not run typecheck. No trust or learner state changed. Continue private assessment supply, schema v2 integration, remaining scenes and actual browser/PostgreSQL verification. Revert this commit for rollback.
+
 ## C null terminator experiment — 2027-01-02 IST
 
 Remote base `80d893ffcaca6f708ff1fc9fe22a15b6761eb8bb`. Added source-bound `kinetic.c.025.v1` to shared replay: predict strlen and sizeof, scan the first NUL, and compare the actual array size, including empty and trailing-character examples. Three generated programs matched native GCC C11 output. Cohort bindings 43→44/100; scene quality, learning and release gates remain unverified. Native C oracle 1/1, frontend/registry 15/15, source/hash cohort 101/101; preceding typecheck passed and current typecheck was still running at checkpoint. No trust or learner data changed. Continue private assessment supply, schema v2 integration, remaining source-bound scenes, browser and PostgreSQL verification. Revert this commit for rollback.

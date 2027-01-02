@@ -100,3 +100,15 @@ test('prefix invariant holds before every iteration, including negative and empt
  }
  assert.throws(()=>runLab('prefixInvariant',{values:'1,2',next:4}),/whole number/);
 });
+
+test('cumulative ACK advances only when the missing prefix arrives',()=>{
+ const inOrder=runLab('tcpCumulativeAck',{arrival:'in_order'});
+ assert.equal(inOrder.result,200);
+ assert.equal(inOrder.frames[1].cells.find(c=>c.label==='next_expected').value,'200');
+ const gap=runLab('tcpCumulativeAck',{arrival:'gap_first'});
+ assert.equal(gap.result,100);
+ assert.equal(gap.frames[1].cells.find(c=>c.label==='next_expected').value,'100');
+ assert.equal(gap.frames[2].cells.find(c=>c.label==='next_expected').value,'200');
+ assert.match(gap.frames.at(-1).detail,/does not prove application processing/);
+ assert.throws(()=>runLab('tcpCumulativeAck',{arrival:'unknown'}),/in_order or gap_first/);
+});

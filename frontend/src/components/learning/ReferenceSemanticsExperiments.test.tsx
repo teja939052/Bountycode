@@ -115,3 +115,15 @@ it("contrasts a C string's first NUL with the full array size",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. strlen, sizeof: [0,3]");
 });
+
+it("shows why an out-of-order TCP arrival keeps the cumulative ACK at the gap",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.cn.016.v1" skill="networking.tcp_ip_stack"/>);
+ const answer=await screen.findByLabelText("Predict the ACK after the first arrival");
+ fireEvent.change(answer,{target:{value:"200"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. First cumulative ACK: 200");
+ fireEvent.change(screen.getByLabelText("Arrival order"),{target:{value:"gap_first"}});
+ fireEvent.change(answer,{target:{value:"100"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. First cumulative ACK: 100");
+});
