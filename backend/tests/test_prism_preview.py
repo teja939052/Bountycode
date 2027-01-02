@@ -487,6 +487,23 @@ def test_geometry_coordinate_and_progression_hints_match_exact_traces():
         assert next(x["value"] for x in view["contrast"] if x["label"] == label) == contrast
 
 
+def test_partnership_powers_and_estimation_hints_keep_exact_conditions():
+    specs = {
+        "aptitude.prism.partnership.01": {"First share":"600","Second share":"300"},
+        "aptitude.prism.powers.01": {"Power":"1/8"},
+        "aptitude.prism.strategy.01": {"After discount":"11343/10"}
+    }
+    for key, expected in specs.items():
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+        view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+        values = {x["label"]:x["value"] for x in view["states"]}
+        for label, value in expected.items(): assert values[label] == value
+    powers = _load("aptitude.prism.powers.01")
+    assert "base zero" in powers.activities[5].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
