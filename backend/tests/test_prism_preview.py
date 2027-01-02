@@ -238,6 +238,15 @@ def test_memo_transfer_has_concrete_two_record_readiness_evidence():
     assert conclusion == "Neither order has confirmed ready parts. Ask for a readiness update before deciding what can be dispatched."
 
 
+def test_number_series_transfer_renders_signed_difference_trace():
+    package = _load("reasoning.number_series.01")
+    assert package is not None
+    activity = package.activities[5]
+    view = teaching_view(activity.parameters, reveal_sequence_next=True)
+    values = [state["value"] for state in view["states"]]
+    assert values == ["21", "16", "11", "6", "-5", "-5", "-5", "1"]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
