@@ -173,6 +173,34 @@ def exact_oracle(prompt: object) -> Oracle | None:
         return Oracle("ratio_share", answer, (total*other/(a+b), total/(a+b), total, total/selected, total*selected/other),
                       "Rs", f"Total parts = {_fmt(a+b)}. Selected share = {_fmt(total)} × {_fmt(selected)}/{_fmt(a+b)} = {_fmt(answer, 'Rs')}.",
                       ("Add the two ratio parts.", "Divide the total by all parts, then multiply by the requested share."))
+    m = _match(rf"the ratio of boys to girls is ({NUM}):({NUM}) and there are ({NUM}) students?\\. how many (boys|girls) are there\\?", text)
+    if m:
+        boys_parts, girls_parts, total = map(_number, m.groups()[:3])
+        requested = m[4].lower()
+        if (boys_parts <= 0 or girls_parts <= 0 or total <= 0
+                or total.denominator != 1):
+            return None
+        selected, other = (boys_parts, girls_parts) if requested == "boys" else (girls_parts, boys_parts)
+        answer = total * selected / (boys_parts + girls_parts)
+        if answer.denominator != 1:
+            return None
+        return Oracle("ratio_count", answer,
+                      (total * other / (boys_parts + girls_parts), total / (boys_parts + girls_parts),
+                       total, total * selected / other), "students",
+                      f"There are {_fmt(boys_parts)} + {_fmt(girls_parts)} = {_fmt(boys_parts + girls_parts)} parts. "
+                      f"Each part is {_fmt(total)}/{_fmt(boys_parts + girls_parts)} = {_fmt(total / (boys_parts + girls_parts))} students. "
+                      f"The requested {requested} count is {_fmt(selected)} parts = {_fmt(answer)}.",
+                      ("Add both ratio parts to get the total number of equal parts.",
+                       "Find the people in one part, then multiply by the requested side's parts."))
+    m = _match(rf"if x \\+ 1/x = ({NUM}), what is x\\^2 \\+ 1/x\\^2\\?", text)
+    if m:
+        reciprocal_sum = _number(m[1])
+        answer = reciprocal_sum**2 - 2
+        return Oracle("reciprocal_square_sum", answer,
+                      (reciprocal_sum**2, reciprocal_sum**2 + 2, reciprocal_sum + 2, reciprocal_sum - 2), "",
+                      f"Square both sides: (x + 1/x)^2 = x^2 + 2 + 1/x^2. Therefore x^2 + 1/x^2 = {_fmt(reciprocal_sum)}^2 - 2 = {_fmt(answer)}.",
+                      ("Expand the square and keep the middle term 2x(1/x).",
+                       "Subtract 2 from the given sum squared."))
     m = _match(rf"a car covers ({NUM}) km in ({NUM}) hours?\. speed\?", text)
     if m:
         distance, hours = map(_number, m.groups())

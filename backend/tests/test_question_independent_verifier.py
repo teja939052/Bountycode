@@ -23,6 +23,18 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_exact_ratio_count_and_reciprocal_square_identity(self):
+        ratio = exact_oracle("The ratio of boys to girls is 7:5 and there are 36 students. How many boys are there?")
+        self.assertIsNotNone(ratio)
+        self.assertEqual((ratio.kind, ratio.answer), ("ratio_count", Fraction(21)))
+        algebra = exact_oracle("If x + 1/x = 5, what is x^2 + 1/x^2?")
+        self.assertIsNotNone(algebra)
+        self.assertEqual((algebra.kind, algebra.answer), ("reciprocal_square_sum", Fraction(23)))
+
+    def test_ratio_count_rejects_fractional_people_and_unstated_grammar(self):
+        self.assertIsNone(exact_oracle("The ratio of boys to girls is 7:5 and there are 35 students. How many boys are there?"))
+        self.assertIsNone(exact_oracle("The ratio of engineers to designers is 7:5 and there are 36 students. How many engineers are there?"))
+
     def test_exact_successive_discount_train_speed_and_work_grammars(self):
         cases = [
             ("A shop offers a 20% discount followed by a 10% discount. What is the effective discount?",

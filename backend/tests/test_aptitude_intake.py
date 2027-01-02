@@ -163,10 +163,10 @@ class IntakeAuditTests(TestCase):
         self.assertEqual(square_sum, Fraction(23))
         self.assertEqual(algebra["correct_answer"], "23")
 
-        for row in (ratio, algebra):
+        for row, kind in ((ratio, "ratio_count"), (algebra, "reciprocal_square_sum")):
             evidence = verify_placement_projection(row)
-            self.assertEqual(evidence["status"], "blocked")
-            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+            self.assertEqual(evidence["status"], "passed")
+            self.assertEqual(evidence["oracle_kind"], kind)
 
     def test_placement_discount_speed_and_work_rows_match_exact_units(self):
         rows = {item["id"]: item for item in placement_literal_rows()}
