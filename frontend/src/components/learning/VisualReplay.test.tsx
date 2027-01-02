@@ -101,6 +101,28 @@ describe("VisualReplay",()=>{
     expect(screen.queryByText("New result")).toBeNull();
     expect(screen.getByRole("button",{name:"Play"})).toBeTruthy();
   });
+
+  it("pauses on a hidden document without skipping steps or auto-resuming",()=>{
+    vi.useFakeTimers();
+    let hidden=false;
+    const visibility=vi.spyOn(document,"hidden","get").mockImplementation(()=>hidden);
+    try {
+      render(<VisualReplay frames={frames} title="Trace"/>);
+      fireEvent.click(screen.getByRole("button",{name:"Play"}));
+      hidden=true;
+      fireEvent(document,new Event("visibilitychange"));
+      act(()=>vi.advanceTimersByTime(4000));
+      expect(screen.getByText("Initial input")).toBeVisible();
+      hidden=false;
+      fireEvent(document,new Event("visibilitychange"));
+      act(()=>vi.advanceTimersByTime(4000));
+      expect(screen.getByRole("button",{name:"Play"})).toBeVisible();
+      expect(screen.getByText("Initial input")).toBeVisible();
+      fireEvent.click(screen.getByRole("button",{name:"Play"}));
+      act(()=>vi.advanceTimersByTime(800));
+      expect(screen.getByText("Update state")).toBeVisible();
+    } finally {visibility.mockRestore();}
+  });
   it("keeps the speed selection and stops playback when changing groups",()=>{
     vi.useFakeTimers();
     render(<VisualReplay frames={frames} title="Trace" extra={[[{...frames[0],caption:"Hint start"},{...frames[1],caption:"Hint result"}]]}/>);

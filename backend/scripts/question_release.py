@@ -24,6 +24,7 @@ from app.services.question_store import get_source_question, _resolve, _release_
 from app.services.question_release import digest, normalize_question, resolve_release, family_publication_blocker, exact_choice_family
 from app.services.cognitive_evidence import mapping_snapshot
 from app.services.skill_taxonomy import is_canonical
+from app.services.lesson_choice_exposure import lesson_choice_exposure_blocker
 
 STAGES = {
     "automated_checked": ("UNVERIFIED", "AUTOMATED_CHECKED"),
@@ -105,7 +106,7 @@ async def run(args):
                 candidate = resolve_release(raw, metadata)
                 if candidate is None:
                     await reject_transition("Source or release metadata is not eligible")
-                blocker = family_publication_blocker(candidate)
+                blocker = family_publication_blocker(candidate) or lesson_choice_exposure_blocker(candidate)
                 if blocker:
                     await reject_transition(blocker)
                 mapping = mapping_snapshot(candidate)

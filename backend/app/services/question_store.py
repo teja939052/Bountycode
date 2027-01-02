@@ -18,6 +18,7 @@ from app.models.content import QuestionMetadata
 from app.services.question_governance import BANK_OWNERSHIP
 from app.services.question_release import normalize_tag, public_question, resolve_release, matches_skill_domain
 from app.services.skill_taxonomy import is_canonical
+from app.services.lesson_choice_exposure import lesson_choice_exposure_blocker
 
 logger = logging.getLogger(__name__)
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -117,6 +118,8 @@ async def get_grading_question(question_id: str, *, session=None, version=None, 
         stmt = stmt.with_for_update(read=True)
     row = (await session.execute(stmt)).scalar_one_or_none()
     q = _resolve(row) if row is not None else None
+    if q is not None and lesson_choice_exposure_blocker(q):
+        return None
     if q is not None and "cognitive_check" in q:
         from app.services.cognitive_checks import check_mapping
         if not allow_cognitive_check or not allow_reserved or not check_mapping(q):
@@ -185,7 +188,7 @@ async def reserved_assessment_items(session, skill_id=None):
     items = []
     for row in rows:
         q = _resolve(row)
-        if q and "cognitive_protocol" not in q and q.get("assessment_only") is True and q.get("format") == "single":
+        if q and "cognitive_protocol" not in q and q.get("assessment_only") is True and q.get("format") == "single" and not lesson_choice_exposure_blocker(q):
             if "cognitive_check" in q:
                 from app.services.cognitive_checks import check_mapping
                 if not check_mapping(q):
@@ -286,6 +289,6 @@ async def cognitive_protocol_items(session, skill_id):
     result=[]
     for row in rows:
         q=_resolve(row)
-        if q and protocol_item(q):
+        if q and protocol_item(q) and not lesson_choice_exposure_blocker(q):
             result.append(q)
     return result

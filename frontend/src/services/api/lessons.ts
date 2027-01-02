@@ -57,9 +57,9 @@ export type LessonLearningContext = {
 };
 
 export const lessonsApi = {
-  learningContext: (lessonId:string) =>
+  learningContext: (lessonId:string,signal?:AbortSignal) =>
     requestWithRetry<LessonLearningContext>(
-      `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context`, {cache:"no-store"}
+      `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context`, {cache:"no-store",signal}
     ),
 
   list: (track?: string) =>

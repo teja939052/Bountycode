@@ -41,3 +41,22 @@ it("keeps the UTF-8 byte count distinct from JavaScript UTF-16 length",async()=>
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("UTF-8 bytes: 0");
 });
+
+it("compares actual consecutive runs only after a new prediction, and restores cleanly",async()=>{
+  render(<ConceptExperiment skill="coding.types" lessonId="kinetic.beginner.absolute-data-representation.02.v3"/>);
+  const digits=await screen.findByLabelText("Binary digits");
+  const prediction=screen.getByLabelText("Predict the decimal value");
+  fireEvent.change(digits,{target:{value:"11"}});
+  fireEvent.change(prediction,{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  fireEvent.change(digits,{target:{value:"100"}});
+  expect(screen.queryByRole("region",{name:"Compare experiments"})).toBeNull();
+  fireEvent.change(prediction,{target:{value:"5"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("You predicted 5. Decimal value: 4");
+  expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("11 → 100");
+  expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("3 → 4");
+  fireEvent.click(screen.getByRole("button",{name:"Restore example"}));
+  expect(screen.queryByRole("region",{name:"Compare experiments"})).toBeNull();
+  expect(prediction).toHaveValue("");
+});

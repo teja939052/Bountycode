@@ -100,6 +100,27 @@ async def test_live_metadata_read_and_revocation(monkeypatch):
     assert session.execute.await_count == 3
 
 
+@pytest.mark.asyncio
+async def test_lesson_exposed_reserved_question_cannot_be_retrieved_or_listed(monkeypatch):
+    from app.services import question_store as store
+    from app.services import lesson_choice_exposure as exposure
+    from app.services.question_release import exact_choice_family
+
+    raw = {**raw_question(), "assessment_only": True}
+    row = SimpleNamespace(**metadata(raw), content_bank="test", quality_score=90)
+    monkeypatch.setattr(store, "get_source_question", lambda *args: deepcopy(raw))
+    response = SimpleNamespace(scalar_one_or_none=lambda: row,
+                               scalars=lambda: SimpleNamespace(all=lambda: [row]))
+    session = SimpleNamespace(execute=AsyncMock(return_value=response))
+    family = exact_choice_family(normalize_question(raw))
+    monkeypatch.setattr(exposure, "lesson_choice_fingerprints", lambda: frozenset({family}))
+    assert await store.get_grading_question(raw["id"], session=session, allow_reserved=True) is None
+    assert await store.reserved_assessment_items(session) == []
+    monkeypatch.setattr(exposure, "lesson_choice_fingerprints", lambda: frozenset())
+    assert await store.get_grading_question(raw["id"], session=session, allow_reserved=True) is not None
+    assert len(await store.reserved_assessment_items(session)) == 1
+
+
 def test_intake_and_traversal_are_not_release_banks():
     from app.services import question_store as store
     assert store.get_source_question("app/data/intake/aptitude_generated_v2.json", "x") is None

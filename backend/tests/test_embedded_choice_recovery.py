@@ -1,12 +1,39 @@
 """Lesson source audit distinguishes exposed practice/checks from independent evidence."""
 from unittest import TestCase
+from unittest.mock import patch
 
 from app.scripts.audit_learning_release import embedded_choice_evidence, inspect_journey_projection, summarize_journey
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
+from app.services.lesson_choice_exposure import (
+    choice_fingerprints, lesson_choice_fingerprints, lesson_choice_exposure_blocker,
+)
 
 
 class EmbeddedChoiceEvidenceTests(TestCase):
+    def test_authored_choice_fingerprints_cover_every_known_cross_role_overlap(self):
+        from app.content.curriculum.registry import LESSON_REGISTRY
+        evidence = embedded_choice_evidence(LESSON_REGISTRY.items())
+        overlaps = evidence["cross_role_exact_choice_families"]
+        self.assertGreaterEqual(len(overlaps), 147)
+        self.assertTrue(set(overlaps).issubset(lesson_choice_fingerprints()))
+        sample = next(iter(overlaps.values()))[0]
+        raw = LESSON_REGISTRY[sample["lesson_id"]][sample["role"]]
+        choices = raw["questions"] if isinstance(raw, dict) else raw
+        choice = choices[sample["index"]]
+        self.assertIsNotNone(lesson_choice_exposure_blocker({**choice, "assessment_only": True}))
+        self.assertIsNone(lesson_choice_exposure_blocker(choice))
+
+    def test_nested_and_reordered_choices_share_one_fingerprint(self):
+        first = {"prompt": "Choose", "options": [{"text": "A"}, {"text": "B"}]}
+        second = {"question": "Choose", "options": ["B", "A"]}
+        self.assertEqual(set(choice_fingerprints(first)), set(choice_fingerprints({"nested": [second]})))
+    def test_missing_inventory_fails_closed_only_for_independent_choices(self):
+        choice = {"question": "Choose", "options": ["A", "B"]}
+        with patch("app.services.lesson_choice_exposure.lesson_choice_fingerprints", side_effect=OSError):
+            self.assertIsNotNone(lesson_choice_exposure_blocker({**choice, "assessment_only": True}))
+            self.assertIsNone(lesson_choice_exposure_blocker(choice))
+
     def test_cross_role_option_reordering_is_detected_without_keys(self):
         formative = {"id": "q-f", "question": "Pick the invariant", "options": ["A", "B"], "correct_index": 1}
         assessment = dict(formative, id="q-a", options=["B", "A"], correct_index=0)

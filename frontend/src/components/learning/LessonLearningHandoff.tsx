@@ -5,12 +5,17 @@ import {lessonsApi,type LessonLearningContext} from "../../services/api/lessons"
 
 /** Display available actions, never infer mastery or choose the next mission. */
 export default function LessonLearningHandoff({lessonSlug,saved}:{lessonSlug:string;saved?:boolean}){
+ // A different lesson or newly acknowledged save is a different request;
+ // never retain another lesson's links or cached plan during the transition.
+ return <HandoffContent key={JSON.stringify([lessonSlug,saved])} lessonSlug={lessonSlug} saved={saved}/>;
+}
+function HandoffContent({lessonSlug,saved}:{lessonSlug:string;saved?:boolean}){
  const [context,setContext]=useState<LessonLearningContext|null>(null);
  const [error,setError]=useState(false),[retry,setRetry]=useState(0);
- useEffect(()=>{let active=true;setContext(null);setError(false);
-   lessonsApi.learningContext(lessonSlug).then(data=>{if(active)setContext(data)})
+ useEffect(()=>{let active=true;const controller=new AbortController();setContext(null);setError(false);
+   lessonsApi.learningContext(lessonSlug,controller.signal).then(data=>{if(active)setContext(data)})
      .catch(()=>{if(active)setError(true)});
-   return()=>{active=false};
+   return()=>{active=false;controller.abort()};
  },[lessonSlug,retry]);
  return <section className="mt-5 rounded-lg border border-[#d5e5d8] bg-white p-5 text-[#17231c]">
  <h3 className="font-semibold">Apply your understanding independently</h3>
