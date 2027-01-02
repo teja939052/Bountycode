@@ -8,7 +8,7 @@ Endpoints:
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Path as FastAPIPath, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
 from typing import Any, Dict, Optional
 from uuid import UUID
 
@@ -103,12 +103,12 @@ class InteractRequest(BaseModel):
     # Simulation submission actions
     predicted_variables: Optional[Dict[str, Any]] = None
     predicted_array: Optional[list] = None
-    order: Optional[list[int]] = Field(default=None, max_length=100)
+    order: Optional[list[StrictInt]] = Field(default=None, max_length=100)
     predicted_value: Any = None
     submitted_result: Any = None
     submitted_assignment: Optional[Dict[str, Any]] = None
     # Choice/code steps
-    selected_index: Optional[int] = None
+    selected_index: Optional[StrictInt] = None
     selected_option_id: Optional[str] = None
     code: Optional[str] = Field(default=None, max_length=16000)
 
