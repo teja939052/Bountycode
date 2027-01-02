@@ -462,3 +462,11 @@ it("renders a running total in ID order after NULL exclusion",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Running total: 180");
   expect(screen.getByRole("region",{name:"Trace a running total by order ID"})).toBeTruthy();
 });
+
+it("renders an ordinary view projection from current base rows",async()=>{
+  render(<ConceptExperiment skill="sql.views" lessonId="kinetic.sql.extension.090.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of IDs exposed by the view"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Number of active user IDs: 2");
+  expect(screen.getByRole("region",{name:"Read a reusable active users view"})).toBeTruthy();
+});

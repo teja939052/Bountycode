@@ -593,4 +593,22 @@ function sqlRankPeers(input){
   return {frames,result:selected?.rank??null,rows:ranked};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics,sqlSargableRange,sqlRankPeers};
+function sqlActiveUsersView(input){
+  const entries=String(input.rows??"").trim().split(",");
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 id:active rows.");
+  const rows=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2)throw Error("Use id:active rows with active 0, 1, or NULL.");
+    const id=whole(fields[0],1,100000),flag=fields[1].trim().toUpperCase();
+    if(!["0","1","NULL"].includes(flag))throw Error("Use active 0, 1, or NULL.");
+    return {id,active:flag==="NULL"?null:Number(flag)};
+  });
+  if(new Set(rows.map(row=>row.id)).size!==rows.length)throw Error("User IDs must be unique.");
+  const selected=rows.filter(row=>row.active===1).map(row=>({id:row.id}));
+  return {frames:[
+    frame("Read base rows","The users table contains the active flag; NULL does not satisfy active = 1.",rows),
+    frame("Read the view","The view stores SELECT id FROM users WHERE active = 1. Re-evaluating it reflects current base rows; ordering is unspecified without ORDER BY.",selected)
+  ],result:selected.length,rows:selected};
+}
+
+export const sqlModels={sqlActiveUsersView,sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics,sqlSargableRange,sqlRankPeers};

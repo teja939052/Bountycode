@@ -156,6 +156,15 @@ export const sqlExperiments:Readonly<Record<string,TeachingCapabilityProfile>>={
     ],
   },
 
+  "kinetic.sql.extension.090.v3":{
+    engine:"sqlActiveUsersView",
+    title:"Read a reusable active users view",
+    predictionLabel:"Predict the number of IDs exposed by the view",
+    resultLabel:"Number of active user IDs",
+    fields:[
+      {key:"rows",label:"User ID:active rows",initial:"1:1,2:0,3:NULL,4:1",help:"Edit base rows using 1, 0 or NULL for active. The normal view filters active = 1 and exposes only ID."},
+    ],
+  },
   "kinetic.sql.extension.089.v3":{
     engine:"sqlWindowFrame",
     title:"Trace a running total by order ID",

@@ -502,3 +502,13 @@ it("traces the ROWS running total after NULL rows are filtered",()=>{
  expect(model.result).toBe(180);
  expect(model.frames.at(-1).detail).toContain("180");
 });
+
+it("re-evaluates an ordinary view against changed base rows",()=>{
+ const first=runLab("sqlActiveUsersView",{rows:"1:1,2:0,3:NULL,4:1"});
+ expect(first.result).toBe(2);
+ expect(first.rows).toEqual([{id:1},{id:4}]);
+ const changed=runLab("sqlActiveUsersView",{rows:"1:0,2:1,3:NULL,4:0"});
+ expect(changed.result).toBe(1);
+ expect(changed.rows).toEqual([{id:2}]);
+ expect(()=>runLab("sqlActiveUsersView",{rows:"1:1,1:0"})).toThrow("User IDs must be unique.");
+});
