@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.prism.coordinate.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.geometry",
   "title": "Distance and midpoint",
   "estimated_minutes": 20,
@@ -55,7 +55,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "A diagonal displacement combines horizontal and vertical changes.",
+        "The midpoint averages coordinates separately; distance uses a length formula."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -103,7 +104,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "From (1,2) to (7,10), the coordinate changes are 6 and 8.",
+        "Treat those changes as perpendicular sides of a right triangle."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -148,7 +150,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Compute each coordinate difference before using distance.",
+        "The midpoint is halfway in x and halfway in y."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -196,7 +199,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "Distance = √(6²+8²)=10.",
+        "Midpoint = ((1+7)/2,(2+10)/2)=(4,6)."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -256,7 +260,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "The diagonal changes by 6 and 8, giving distance 10.",
+        "The axis-aligned comparison changes only y by 8, so its Euclidean distance is 8."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -299,7 +304,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "Subtract endpoint coordinates to get signed horizontal and vertical changes.",
+        "Use absolute changes in the distance square and average coordinates for the midpoint."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -344,7 +350,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use equal-scale Cartesian axes; Euclidean distance is sqrt(dx²+dy²)."
+        "Euclidean distance follows the straight-line diagonal.",
+        "Manhattan distance adds absolute coordinate changes; use it only when the problem asks for grid travel."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
