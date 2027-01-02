@@ -119,6 +119,51 @@ export default function VisualReplay({frames,title,source,extra=[],extraLabels=[
   </section>;
 }
 
+
+// A displayed-state diff, not an inferred memory write or runtime event.
+// When a table has no stable row identity, avoid attributing updates to rows.
+function graphicChanges(before:PracticeFrame,after:PracticeFrame){
+  const left=[...(before.visual?[before.visual]:[]),...(before.visuals??[])];
+  const right=[...(after.visual?[after.visual]:[]),...(after.visuals??[])];
+  const changes:string[]=[];
+  for(let i=0;i<Math.max(left.length,right.length);i++){
+    const a=left[i],b=right[i];
+    if(JSON.stringify(a)===JSON.stringify(b))continue;
+    if(a?.kind==="table"&&b?.kind==="table"&&a.label===b.label&&a.rows.length===1&&b.rows.length===1&&
+      new Set(a.headers).size===a.headers.length&&new Set(b.headers).size===b.headers.length&&
+      a.headers.length===a.rows[0].length&&b.headers.length===b.rows[0].length&&
+      JSON.stringify(a.row_ids??null)===JSON.stringify(b.row_ids??null)){
+      const entries=new Set([...a.headers,...b.headers]);
+      const exact=[...entries].flatMap(header=>{
+        const ai=a.headers.indexOf(header),bi=b.headers.indexOf(header);
+        if(ai<0)return [`${header}: added ${b.rows[0][bi]}`];
+        if(bi<0)return [`${header}: removed ${a.rows[0][ai]}`];
+        return a.rows[0][ai]===b.rows[0][bi]?[]:[`${header}: ${a.rows[0][ai]} → ${b.rows[0][bi]}`];
+      });
+      if(exact.length){changes.push(...exact);continue;}
+    }
+    const kind=(b??a)?.kind.replaceAll("_"," ")??"graphic";
+    changes.push(!a?`${kind} added`:!b?`${kind} removed`:a.kind!==b.kind?`${a.kind} replaced by ${b.kind}`:`${kind} snapshot changed`);
+  }
+  return changes;
+}
+function displayedChanges(previous:PracticeFrame,frame:PracticeFrame){
+  const label=(name:string)=>frame.layout==="array"&&/^\d+$/.test(name)?"Index "+name:name;
+  const changes=[
+    ...frame.cells.flatMap(cell=>{
+      const before=previous.cells.find(item=>item.label===cell.label);
+      if(!before)return [`${label(cell.label)}: added ${cell.value}${cell.active?", active":""}`];
+      const values=before.value!==cell.value?[`${label(cell.label)}: ${before.value} → ${cell.value}`]:[];
+      if((before.active===true)!==(cell.active===true))values.push(`${label(cell.label)}: ${cell.active?"entered":"left"} active state`);
+      return values;
+    }),
+    ...previous.cells.filter(cell=>!frame.cells.some(item=>item.label===cell.label)).map(cell=>`${label(cell.label)}: removed ${cell.value}`),
+    ...graphicChanges(previous,frame),
+  ];
+  if(!changes.length&&previous.source_line!==frame.source_line&&frame.source_line!==undefined)changes.push(`Source line ${frame.source_line} highlighted`);
+  return changes;
+}
+
 function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCursorChange}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void;initialPosition?:number;onCursorChange?:(cursor:{index:number;speed:number})=>void}) {
   const workspaceId=useId().replace(/:/g,"");
   const [mobileView,setMobileView]=useState<"state"|"source">("state");
@@ -130,14 +175,8 @@ function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCur
   const {index,playing,seek,toggle}=useScenePlayback(active.length,speed,true,initialPosition);
   useEffect(()=>{onCursorChange?.({index,speed});},[index,speed,onCursorChange]);
   const frame=active[index], previous=active[index-1];
-  const changed=previous ? [
-    ...frame.cells.flatMap(cell=>{
-      const before=previous.cells.find(item=>item.label===cell.label);
-      if(!before)return [`${cell.label}: added ${cell.value}`];
-      return before.value!==cell.value ? [`${cell.label}: ${before.value} → ${cell.value}`] : [];
-    }),
-    ...previous.cells.filter(cell=>!frame.cells.some(item=>item.label===cell.label)).map(cell=>`${cell.label}: removed ${cell.value}`),
-  ] : [];
+  const changed=previous?displayedChanges(previous,frame):[];
+  const changeSummary=changed.slice(0,8).join("; ")+(changed.length>8?`; ${changed.length-8} more displayed changes`:"");
   return <div className="vr-player" role="group" aria-label="Replay keyboard controls" tabIndex={0}
     onKeyDown={event=>{
       if(event.target!==event.currentTarget||event.altKey||event.ctrlKey||event.metaKey)return;
@@ -148,7 +187,7 @@ function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCur
     <p className="vr-caption" aria-live={playing?"off":"polite"}>{frame.caption}</p>
     {active.length>1&&<p className="vr-change" aria-live={playing?"off":"polite"}>
       <strong>Step {index+1} of {active.length}</strong>
-      <span>{changed.length ? `Changed · ${changed.join("; ")}` : index===0 ? "Starting state" : "No value changed in this step"}</span>
+      <span>{changed.length ? `Changed · ${changeSummary}` : index===0 ? "Starting state" : "No displayed state changed in this step"}</span>
     </p>}
     {source&&<div className="vr-mobile-tabs" role="tablist" aria-label="Notebook view">
       <button type="button" id={workspaceId+"-state-tab"} role="tab" tabIndex={mobileView==="state"?0:-1} aria-selected={mobileView==="state"} aria-controls={workspaceId+"-state"} onKeyDown={event=>moveMobileView(event,"state")} onClick={()=>setMobileView("state")}>State</button>
@@ -156,11 +195,11 @@ function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCur
     </div>}
     <div className={source?"vr-workspace vr-workspace-code":"vr-workspace"} data-mobile-view={mobileView}>
     {source&&<pre id={workspaceId+"-source"} role="tabpanel" aria-labelledby={workspaceId+"-source-tab"} className="vr-source" aria-label="Authored source with current line highlighted"><code>{source.split("\n").map((line,i)=><span key={i} data-active={frame.source_line===i+1}><b>{i+1}</b>{line||" "}</span>)}</code></pre>}
-    <div id={workspaceId+"-state"} role={source?"tabpanel":undefined} aria-labelledby={source?workspaceId+"-state-tab":undefined} key={index} className="vr-canvas" data-layout={frame.layout}>
+    <div id={workspaceId+"-state"} role={source?"tabpanel":undefined} aria-labelledby={source?workspaceId+"-state-tab":undefined} className="vr-canvas" data-layout={frame.layout}>
       {frame.visual&&<Graphic visual={frame.visual}/>}
       {frame.visuals?.map((visual,visualIndex)=><Graphic key={visualIndex} visual={visual}/>)}
-      <div className="vr-cells">
-        {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-active={c.active===true} data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value)}>
+      <div className="vr-cells" role={frame.layout==="array"?"group":undefined} aria-label={frame.layout==="array"?"Ordered values":undefined} tabIndex={frame.layout==="array"?0:undefined}>
+        {frame.cells.map((c,i)=><div key={c.label} className="vr-cell" data-active={c.active===true} data-changed={!!previous&&!previous.cells.some(p=>p.label===c.label&&p.value===c.value&&(p.active===true)===(c.active===true))}>
           <span>{c.label}{c.active===true?" · active":""}</span><strong>{c.value}</strong>
           {(frame.layout==="flow"||frame.layout==="timeline")&&i<frame.cells.length-1&&<i className="vr-arrow" aria-hidden="true">→</i>}
         </div>)}

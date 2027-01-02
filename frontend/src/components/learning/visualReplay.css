@@ -59,6 +59,8 @@
 .vr-canvas[data-layout=passage] .vr-cells{display:grid;gap:0}
 .vr-canvas[data-layout=passage] .vr-cell{border:0;border-left:2px solid #94a3b8;border-radius:0;background:transparent}
 .vr-canvas[data-layout=passage] .vr-cell[data-changed=true]{border-color:#0f766e;background:#e6f6f2;box-shadow:none}
-.vr-canvas[data-layout=array] .vr-cells{gap:4px}
-.vr-canvas[data-layout=array] .vr-cell{flex:0 1 auto;min-width:52px;text-align:center}
+.vr-canvas[data-layout=array] .vr-cells{gap:4px;flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 7px;margin-top:8px;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.vr-canvas[data-layout=array] .vr-cell{flex:0 0 auto;min-width:52px;text-align:center}
+.vr-canvas[data-layout=array] .vr-cells:focus-visible{outline:2px solid #0f766e;outline-offset:2px;border-radius:8px}
+@media(max-width:700px){.vr-canvas[data-layout=array] .vr-data-table th,.vr-canvas[data-layout=array] .vr-data-table td{min-width:58px;padding:6px;font-size:.76rem;white-space:normal;overflow-wrap:anywhere}}
 @media(max-width:480px){.vr-canvas[data-layout=flow] .vr-cells,.vr-canvas[data-layout=timeline] .vr-cells{display:grid;gap:18px}.vr-arrow{right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%) rotate(90deg)}}

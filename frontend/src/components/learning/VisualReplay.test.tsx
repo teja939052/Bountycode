@@ -58,6 +58,27 @@ describe("VisualReplay",()=>{
     fireEvent.click(screen.getByRole("button",{name:"Previous"}));
     expect(screen.getByText("Starting state")).toBeTruthy();
   });
+  it("reports active membership and actual visible table transitions even when array values stay equal",()=>{
+    const states=[
+      {layout:"array" as const,caption:"Complete window",cells:[{label:"0",value:"-5",active:true},{label:"1",value:"-2",active:true}],
+        visuals:[{kind:"table" as const,label:"Rolling sum",headers:["Window sum","Best sum"],rows:[["-7","-7"]]}]},
+      {layout:"array" as const,caption:"Remove outgoing",cells:[{label:"0",value:"-5",active:false},{label:"1",value:"-2",active:true}],
+        visuals:[{kind:"table" as const,label:"Rolling sum",headers:["Partial sum","Best sum"],rows:[["-2","-7"]]}]},
+      {layout:"array" as const,caption:"Add incoming",cells:[{label:"0",value:"-5",active:false},{label:"1",value:"-2",active:true}],
+        visuals:[{kind:"table" as const,label:"Rolling sum",headers:["Partial sum","Best sum"],rows:[["-3","-7"]]}]},
+    ];
+    render(<VisualReplay frames={states} title="Rolling trace"/>);
+    const ordered=screen.getByRole("group",{name:"Ordered values"});
+    const first=ordered.querySelector(".vr-cell");
+    fireEvent.click(screen.getByRole("button",{name:"Next"}));
+    expect(screen.getByText(/Index 0: left active state/)).toHaveTextContent("Window sum: removed -7");
+    expect(screen.getByText(/Index 0: left active state/)).toHaveTextContent("Partial sum: added -2");
+    expect(ordered.querySelector(".vr-cell")).toBe(first);
+    expect(first?.getAttribute("data-changed")).toBe("true");
+    fireEvent.click(screen.getByRole("button",{name:"Next"}));
+    expect(screen.getByText("Changed · Partial sum: -2 → -3")).toBeTruthy();
+    expect(screen.queryByText("No displayed state changed in this step")).toBeNull();
+  });
   it("only offers hints supplied by the server",()=>{
     const {rerender}=render(<VisualReplay frames={frames} title="Problem"/>);
     expect(screen.queryByRole("button",{name:"Hint 1"})).toBeNull();

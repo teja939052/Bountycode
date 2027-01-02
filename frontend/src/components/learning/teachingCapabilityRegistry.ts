@@ -102,7 +102,7 @@ function displayValue(value:unknown):string {
   if(typeof value==="number"||typeof value==="boolean")return String(value);
   return JSON.stringify(value);
 }
-export function toTeachingFrames(frames:TeachingSnapshot[],label="Computed teaching state"):PracticeFrame[] {
+export function toTeachingFrames(frames:TeachingSnapshot[],label="Computed teaching state",layout:PracticeFrame["layout"]="relation"):PracticeFrame[] {
   return frames.map(frame=>{
     const visuals:NonNullable<PracticeFrame["visuals"]>=[];
     if(frame.headers?.length&&frame.rows){
@@ -120,7 +120,7 @@ export function toTeachingFrames(frames:TeachingSnapshot[],label="Computed teach
       const {x,y}=frame.coordinate;
       visuals.push({kind:"coordinates",x,y,extent:Math.max(1,Math.abs(x),Math.abs(y))});
     }
-    return {layout:"relation",caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,
+    return {layout,caption:frame.title+". "+frame.detail,cells:frame.cells,source_line:frame.source_line,
       ...(frame.visual?{visual:frame.visual}:{}),...(visuals.length?{visuals}:{})};
   });
 }

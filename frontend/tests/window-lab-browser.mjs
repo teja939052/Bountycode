@@ -50,6 +50,10 @@ try{
   await replay.press("ArrowRight");
   const jump=page.getByLabel("Jump to illustration step");
   assert.equal(await jump.inputValue(),"1");
+  await page.getByText(/Index 0: left active state.*Partial sum: added -2/).waitFor();
+  const strip=page.getByRole("group",{name:"Ordered values"});
+  const rowTops=await strip.locator(".vr-cell").evaluateAll(cells=>cells.map(c=>c.getBoundingClientRect().top));
+  assert.equal(new Set(rowTops).size,1,"Window indices must remain one ordered row");
   await page.getByLabel("Speed",{exact:true}).selectOption("2");
   if(viewport.name==="mobile"){
     await page.getByRole("tab",{name:"Source"}).click();
@@ -69,6 +73,7 @@ try{
   await page.getByText(/Prediction matched.*Rolling window result: \[0,-7\]/).waitFor();
   await page.getByRole("region",{name:"Compare experiments"}).waitFor();
   assert.equal(await jump.inputValue(),"1");
+  await page.getByText(/Index 0: left active state.*Partial sum: added -2/).waitFor();
   assert.equal(await page.getByLabel("Speed",{exact:true}).inputValue(),"2");
   assert.ok(await page.getByRole("button",{name:"Play",exact:true}).isEnabled());
   assert.ok(await continueButton.isEnabled());

@@ -124,7 +124,7 @@ export default function ComputedModelExperiment({profile,draftKey,onPredictionCo
   const divergence=comparison&&run&&changes.length?firstChangedState(comparison.frames,run.frames):null;
   const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
     ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
-  })),profile.title):[];
+  })),profile.title,guide?"array":"relation"):[];
   return <div className="space-y-4">
     {guide&&<aside aria-label="Window strategy" className="rounded-xl border border-[#b9cce2] bg-[#eef5fc] p-4 text-[#1f3654]"><p className="text-xs font-semibold uppercase tracking-wider">Window strategy</p><h4 className="mt-1 font-semibold">{guide.heading}</h4><p className="mt-1 text-sm leading-relaxed">{guide.body}</p></aside>}
     <form className="space-y-4" onSubmit={event=>{event.preventDefault();execute()}}>
