@@ -53,7 +53,7 @@ def from_sessions(rows, learner):
         family=m.get("family") if isinstance(m,dict) else None
         family=family if isinstance(family,str) and family.strip() else None
         result.append(Observation(str(learner),skill,row.lesson_id.removeprefix("released-assessment:"),
-            row.content_version,str(row.id),row.completed_at,verdict["correct"],family,0))
+            row.content_version,str(verdict["attempt_id"]),row.completed_at,verdict["correct"],family,0))
     return chronological(result)
 
 
