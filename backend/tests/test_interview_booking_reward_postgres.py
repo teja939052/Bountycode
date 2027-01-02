@@ -63,6 +63,13 @@ async def test_concurrent_booking_submit_persists_one_completion_and_reward(isol
         detail = await interview_booking.get_booking_detail(
             str(booking_id), user={"id": str(user_id)}, session=session,
         )
+        history = await interview_booking.get_booking_history(
+            page=1, limit=20, status="completed", user={"id": str(user_id)}, session=session,
+        )
+        stats = await interview_booking.get_booking_stats(user={"id": str(user_id)}, session=session)
+        detail = await interview_booking.get_booking_detail(
+            str(booking_id), user={"id": str(user_id)}, session=session,
+        )
     assert booking.status == "completed"
     assert booking.score == 7
     assert booking.ai_feedback["overall_score"] == 7.0
@@ -82,8 +89,11 @@ async def test_interview_feedback_migration_adds_jsonb_column_idempotently(isola
             await connection.execute(text(
                 "CREATE TABLE interview_bookings (id uuid PRIMARY KEY, score integer, notes text)"
             ))
-            await connection.execute(text(migration))
-            await connection.execute(text(migration))
+            statements = [item.strip() for item in migration.split(";") if item.strip()]
+            for statement in statements:
+                await connection.execute(text(statement))
+            for statement in statements:
+                await connection.execute(text(statement))
             data_type = await connection.scalar(text(
                 "SELECT data_type FROM information_schema.columns "
                 "WHERE table_schema = :schema AND table_name = 'interview_bookings' "
