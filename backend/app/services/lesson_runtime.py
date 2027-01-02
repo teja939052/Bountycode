@@ -263,6 +263,27 @@ def _runtime_version(lesson, fallback="1.0.0"):
     raw = lesson if isinstance(lesson, dict) else lesson.model_dump()
     return str(raw.get("content_version") or raw.get("version") or fallback)
 
+def _runtime_steps(lesson, lesson_id: str):
+    """Use the established player adapter for Kinetic sources lacking steps.
+
+    The release/preview gate is applied before this helper is called. Adapted
+    choice keys remain server-side; public projection still applies separately.
+    Invalid or incompatible sources fail closed as an empty step list.
+    """
+    if isinstance(lesson, dict):
+        steps = lesson.get("steps")
+        if isinstance(steps, list) and steps:
+            return steps
+        if lesson_id.startswith("kinetic."):
+            from app.content.lesson_player_adapter import adapt_for_lesson_player
+            try:
+                return adapt_for_lesson_player(lesson, lesson_id).get("steps", [])
+            except (ValueError, TypeError, KeyError):
+                return []
+        return []
+    return getattr(lesson, "steps", [])
+
+
 class LessonRuntime:
     """Manages lesson sessions with server-authoritative evaluation.
 
@@ -394,7 +415,7 @@ class LessonRuntime:
                     "completed": db_session.completed,
                 }, None, "lesson_not_found"
 
-            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            steps = _runtime_steps(lesson, db_session.lesson_id)
             if not 0 <= db_session.current_step_index < len(steps):
                 return {
                     "session_id": str(db_session.id),
@@ -484,7 +505,7 @@ class LessonRuntime:
             lesson_id_val = lesson.get("id", db_session.lesson_id) if isinstance(lesson, dict) else getattr(lesson, "id", db_session.lesson_id)
             if not is_servable(lesson_id_val):
                 return None, "lesson_quarantined"
-            steps = lesson.get("steps", []) if isinstance(lesson, dict) else getattr(lesson, "steps", [])
+            steps = _runtime_steps(lesson, db_session.lesson_id)
             if db_session.current_step_index >= len(steps):
                 return None, "no_more_steps"
 
@@ -664,7 +685,7 @@ class LessonRuntime:
                 return None, "lesson_not_found"
             if _runtime_version(lesson) != db_session.content_version:
                 return None, "lesson_version_changed"
-            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            steps = _runtime_steps(lesson, db_session.lesson_id)
             index = db_session.current_step_index
             if db_session.lesson_id.startswith(PRISM_PREFIX):
                 if db_session.completed or step_id != f"{db_session.lesson_id}_step_{index}":
@@ -746,7 +767,7 @@ class LessonRuntime:
                 return None, "lesson_not_found"
             if _runtime_version(lesson) != db_session.content_version:
                 return None, "lesson_version_changed"
-            steps = lesson.get("steps", []) if isinstance(lesson, dict) else lesson.steps
+            steps = _runtime_steps(lesson, db_session.lesson_id)
             if not 0 <= index < len(steps):
                 return None, "step_not_found"
             step = steps[index]

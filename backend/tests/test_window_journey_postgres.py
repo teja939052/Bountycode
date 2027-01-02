@@ -145,3 +145,42 @@ async def test_window_source_handoff_independent_evidence_and_repair(monkeypatch
         assert context["open_repair_count"] == 0
         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 4
         assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 4
+
+
+@pytest.mark.asyncio
+async def test_window_runtime_restores_the_same_adapted_step(monkeypatch, release_pg):
+    """A test-only approved real source can resume without granting mastery."""
+    from app.services.lesson_runtime import LessonRuntime
+    factory, uid = release_pg
+    slug = "kinetic.dsa.pattern.sliding-window.02.v3"
+    raw = LESSON_REGISTRY[slug]
+    approval = {"lesson_id": slug, "version": str(raw["version"]), "skill_id": raw["skill_id"],
+                "source_sha256": lesson_release.lesson_digest(raw), "decision": "APPROVED",
+                "reviewer": "TEST ONLY", "review_evidence": "isolated fixture",
+                "reviewed_at": "2027-01-02"}
+    monkeypatch.setattr(lesson_release, "load_approvals", lambda: {slug: approval})
+    runtime = LessonRuntime()
+    runtime._session_factory = factory
+    first = await runtime.start_session(str(uid), slug)
+    assert first["current_step_index"] == 0
+    before, step, error = await runtime.get_current_step(first["session_id"])
+    assert error is None and step["step_id"] == slug + ":concept"
+    result, error = await runtime.submit_interaction(first["session_id"], str(uid), "continue",
+        {"submission_id": "window-continue-1", "expected_step_index": 0, "expected_revision": 0})
+    assert error is None and result.current_step_index == 1
+    resumed_runtime = LessonRuntime()
+    resumed_runtime._session_factory = factory
+    resumed = await resumed_runtime.start_session(str(uid), slug)
+    assert resumed["session_id"] == first["session_id"]
+    assert resumed["current_step_index"] == 1 and resumed["revision"] == 1
+    _, next_step, error = await resumed_runtime.get_current_step(resumed["session_id"])
+    assert error is None and next_step["step_id"] == slug + ":example"
+    denied, error = await resumed_runtime.submit_interaction(resumed["session_id"], str(uuid4()),
+        "continue", {"submission_id": "other-user"})
+    assert denied is None and error == "session_ownership_mismatch"
+    replay, error = await resumed_runtime.submit_interaction(resumed["session_id"], str(uid), "continue",
+        {"submission_id": "window-continue-1", "expected_step_index": 0, "expected_revision": 0})
+    assert error is None and replay.current_step_index == 1
+    async with factory.begin() as db:
+        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
+        assert (await db.execute(select(func.count()).select_from(LearningEvidence))).scalar_one() == 0
