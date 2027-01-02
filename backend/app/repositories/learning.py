@@ -692,6 +692,20 @@ class UserLearningProgressRepository(RepositoryBase):
         )
         return result.scalars().all()
 
+    async def count_completed_modules_by_user(self, user_id: UUID) -> int:
+        """Count fully viewed instructional modules for one learner."""
+        result = await self.session.execute(
+            select(func.count(UserLearningProgress.id))
+            .join(LearningModule, UserLearningProgress.module_id == LearningModule.id)
+            .where(
+                UserLearningProgress.user_id == user_id,
+                func.jsonb_array_length(LearningModule.steps) > 0,
+                func.jsonb_array_length(UserLearningProgress.completed_steps)
+                == func.jsonb_array_length(LearningModule.steps),
+            )
+        )
+        return int(result.scalar_one() or 0)
+
     async def create(self, data: dict) -> UserLearningProgress:
         progress = UserLearningProgress(**data)
         self.session.add(progress)
