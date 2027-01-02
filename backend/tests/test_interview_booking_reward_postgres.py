@@ -1,11 +1,12 @@
 """Concurrent booking completion persists feedback and one canonical reward."""
 import asyncio
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import select, func
+from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.models.assessments import InterviewBooking
@@ -63,3 +64,27 @@ async def test_concurrent_booking_submit_persists_one_completion_and_reward(isol
     assert booking.score == 7
     assert booking.ai_feedback["overall_score"] == 7.0
     assert ledger_count == 1
+
+
+@pytest.mark.asyncio
+async def test_interview_feedback_migration_adds_jsonb_column_idempotently(isolated_pg_engine):
+    schema = "interview_migration_" + uuid4().hex
+    migration = (Path(__file__).resolve().parents[1] / "supabase/migrations/20270102123000_interview_booking_feedback.sql").read_text()
+    async with isolated_pg_engine.connect() as connection:
+        transaction = await connection.begin()
+        try:
+            await connection.execute(text(f"CREATE SCHEMA {schema}"))
+            await connection.execute(text(f"SET LOCAL search_path TO {schema}"))
+            await connection.execute(text(
+                "CREATE TABLE interview_bookings (id uuid PRIMARY KEY, score integer, notes text)"
+            ))
+            await connection.execute(text(migration))
+            await connection.execute(text(migration))
+            data_type = await connection.scalar(text(
+                "SELECT data_type FROM information_schema.columns "
+                "WHERE table_schema = :schema AND table_name = 'interview_bookings' "
+                "AND column_name = 'ai_feedback'"
+            ), {"schema": schema})
+            assert data_type == "jsonb"
+        finally:
+            await transaction.rollback()
