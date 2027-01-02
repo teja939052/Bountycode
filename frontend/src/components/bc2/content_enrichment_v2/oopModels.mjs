@@ -95,4 +95,18 @@ function accessBoundary(input) {
     frame(source,"System.out.println(a.getBalance());","Check the external caller",allowed?"The public getter can be called here. Its body can read its own class's private field.":"Main cannot invoke this private getter. This source would be rejected at compile time, before printing.",[cell("Caller","Main"),cell("Modeled access decision",allowed?"allowed":"blocked"),cell("Modeled output",allowed?balance:"no execution")])];
   return {frames,result:allowed?"allowed":"blocked",source};
 }
-export const oopModels={objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function javaMemberAccess(input) {
+  const modifier=choice(input.modifier,["private","protected","package","public"]);
+  const context=choice(input.context,["declaring class","same package","outside subclass","outside unrelated"]);
+  // The cross-package subclass case models access through an inherited member
+  // on the subclass receiver; other receiver expressions have extra restrictions.
+  const allowed=context==="declaring class" || modifier==="public" ||
+    (context==="same package" && modifier!=="private") ||
+    (context==="outside subclass" && modifier==="protected");
+  const frames=[
+    {title:"Declare the member",detail:modifier==="package"?"An omitted modifier gives package-private access.":"The modifier controls this member's Java access.",cells:[cell("Modifier",modifier),cell("Caller",context)]},
+    {title:"Check the caller",detail:context==="outside subclass"?"This case accesses the inherited member through the subclass receiver. Java restricts other cross-package receiver expressions.":"This is a compile-time access check; private is not a security sandbox.",cells:[cell("Decision",allowed?"allowed":"blocked")]}
+  ];
+  return {frames,result:allowed?"allowed":"blocked"};
+}
+export const oopModels={javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
