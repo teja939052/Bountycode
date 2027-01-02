@@ -431,6 +431,22 @@ def test_weighted_mean_probability_and_geometry_hints_match_exact_traces():
         assert hint_fragment in package.activities[3].hints[1]
 
 
+def test_algebra_counting_and_fraction_hints_match_exact_models():
+    cases = {
+        "aptitude.algebra.01": ("Discriminant", "1"),
+        "aptitude.combinations.01": ("Unordered selections", "10"),
+        "aptitude.fractions.decimals.01": ("Sum", "31/24")
+    }
+    for key, expected in cases.items():
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+        view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+        values = {state["label"]: state["value"] for state in view["states"]}
+        assert expected[0] in values
+        assert values[expected[0]] == expected[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
