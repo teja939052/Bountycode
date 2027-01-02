@@ -244,3 +244,24 @@ it("compares employees to their own department mean with SQL NULL behavior",()=>
  ]);
  expect(projectPrediction(model,"correlated-mean-ids")).toEqual(["e2","e4"]);
 });
+
+it("models SQL > ALL truth across empty, NULL, true, and false cases",()=>{
+ const run=(candidate,values)=>runLab("sqlAll",{candidate,values});
+ expect(run("10","2,5,9").result).toBe("TRUE");
+ expect(run("10","2,NULL").result).toBe("UNKNOWN");
+ expect(run("10","11,NULL").result).toBe("FALSE");
+ expect(run("NULL","2,5").result).toBe("UNKNOWN");
+ expect(run("10","").result).toBe("TRUE");
+ expect(run("NULL","").result).toBe("TRUE");
+ expect(projectPrediction(run("10","11,NULL"),"all-comparison-truth")).toBe("FALSE");
+});
+
+it("deduplicates UNION values across both inputs, including NULL",()=>{
+ const model=runLab("sqlSetUnion",{left:"1,2,2,NULL",right:"2,3,3,NULL",mode:"UNION"});
+ expect(model.result).toBe(4);
+ expect(model.rows.map(row=>row.value)).toEqual([1,2,null,3]);
+ expect(projectPrediction(model,"union-row-count")).toBe(4);
+ const all=runLab("sqlSetUnion",{left:"1,1,NULL",right:"1,NULL",mode:"UNION ALL"});
+ expect(all.result).toBe(5);
+ expect(all.rows.map(row=>row.value)).toEqual([1,1,null,1,null]);
+});
