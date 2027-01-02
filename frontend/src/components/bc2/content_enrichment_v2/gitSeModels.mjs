@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe009(input){
+  const checks=choice(input.checks,['pass','fail']),review=choice(input.review,['approved','pending']);
+  const next=checks==='fail'?'investigate failures':review==='pending'?'await review':'eligible under fixture policy';
+  return {frames:[step('Inspect the proposed change','A pull request is a review and discussion workflow around commits; it is not itself a commit or proof of correctness.',{Checks:checks,Review:review}),step('Choose the next step',checks==='fail'?'Investigate the failed checks and update the change before proceeding.':review==='pending'?'Passing checks do not replace the required review in this fixture.':'The fixture policy permits integration; actual repository rules still govern.',{Next:next})],result:next};
+ },
  gitSe011(input){
   const mode=choice(input.mode,['soft','mixed','hard']);
   const index=mode==='soft'?'staged':'old',work=mode==='hard'?'old':'edited';
