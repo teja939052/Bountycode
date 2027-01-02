@@ -1,6 +1,6 @@
 """Contract tests on actual delivered candidate packages (no mocked scores)."""
 import unittest
-from app.content.curriculum.prism_preview import ROOT, _load, teaching_view, check_action
+from app.content.curriculum.prism_preview import ROOT, _load, teaching_view, check_action, resolve_preview
 from app.content.curriculum.prism_models import quantitative_model
 from app.content.curriculum.prism_evidence import evidence_source
 
