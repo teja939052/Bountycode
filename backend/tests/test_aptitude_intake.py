@@ -58,6 +58,23 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_ratio_and_reciprocal_identity_rows_match_exact_math(self):
+        rows = {item["id"]: item for item in placement_literal_rows()}
+        ratio = rows["pa-q-0005"]
+        boys = Fraction(7, 7 + 5) * 36
+        self.assertEqual(boys, Fraction(21))
+        self.assertEqual(ratio["correct_answer"], "21")
+
+        algebra = rows["pa-q-0006"]
+        square_sum = Fraction(5) ** 2 - 2
+        self.assertEqual(square_sum, Fraction(23))
+        self.assertEqual(algebra["correct_answer"], "23")
+
+        for row in (ratio, algebra):
+            evidence = verify_placement_projection(row)
+            self.assertEqual(evidence["status"], "blocked")
+            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_discount_speed_and_work_rows_match_exact_units(self):
         rows = {item["id"]: item for item in placement_literal_rows()}
         discount = rows["pa-q-0001"]
