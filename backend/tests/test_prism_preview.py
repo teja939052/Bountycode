@@ -382,6 +382,17 @@ def test_compound_interest_hints_and_discover_match_annual_balance_trace():
     assert balances == ["1000", "1100", "1210"]
 
 
+def test_age_break_compares_equal_time_advance_and_progressive_hints():
+    package = _load("aptitude.prism.ages.01")
+    assert package is not None
+    for activity in package.activities:
+        assert len(activity.hints) >= 2 and len(set(activity.hints)) == len(activity.hints)
+    view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["6", "18", "30"]
+    assert [state["value"] for state in view["contrast"]] == ["6", "24", "36"]
+    assert "4:6" in package.activities[4].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
