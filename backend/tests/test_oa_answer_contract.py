@@ -68,3 +68,38 @@ async def test_completed_oa_retry_returns_persisted_result_after_locked_lookup(m
 
     assert calls == [(attempt_id, True)]
     assert result is stored_result
+
+
+@pytest.mark.asyncio
+async def test_completed_oa_rejects_late_integrity_signal_after_locked_lookup(monkeypatch):
+    from uuid import uuid4
+
+    from app.routes import oa
+
+    attempt_id, user_id = uuid4(), uuid4()
+    calls = []
+
+    class Service:
+        def __init__(self, session):
+            pass
+
+        async def get_assessment_attempt(self, requested_id, *, lock=False):
+            calls.append((requested_id, lock))
+            return type("Attempt", (), {
+                "user_id": user_id,
+                "status": "completed",
+                "attempt_metadata": {"integrity_enabled": True},
+            })()
+
+    class Session:
+        async def execute(self, _statement):
+            raise AssertionError("completed attempts must not be mutated")
+
+    monkeypatch.setattr(oa, "PostgresAssessmentService", Service)
+    result = await oa.record_integrity_signal(
+        oa.IntegritySignal(session_id=str(attempt_id), event="blur", at=1.0),
+        user={"id": str(user_id)}, session=Session(),
+    )
+
+    assert calls == [(attempt_id, True)]
+    assert result["recorded"] is False
