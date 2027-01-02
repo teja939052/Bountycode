@@ -1303,3 +1303,26 @@ def test_paragraph_transfer_does_not_show_a_completed_order_before_reveal():
     assert len(hidden) == 2
     revealed = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
     assert any("C → B → A → D" in str(frame) for frame in revealed)
+
+
+def test_reference_percentage_preview_repairs_without_claiming_independent_mastery():
+    activity = _load("aptitude.successive_percentage.01").activities[2]
+    step = {"id": "prism-preview.reference_predict", "title": "Predict", "simulation_parameters": activity.parameters}
+    initial = {"prism_step_id": step["id"], "prism_response": "I applied both changes to the starting amount", "prism_numeric": "100"}
+    state, error = check_action(step, None, "prism_commit", initial)
+    assert error is None and state["phase"] == "probe"
+    assert state["view"]["diagnostic"]["options"] == ["100", "120"]
+    assert check_action(step, state, "prism_probe", {**initial, "prism_numeric": "999"})[1] == "prism_probe_option_required"
+    repaired, error = check_action(step, state, "prism_probe", initial)
+    assert error is None and repaired["view"]["probe_outcome"] == "supported_original_base"
+    assert repaired["view"]["retest"] == {"base": "240", "rates": ["25", "-10"]}
+    assert repaired["view"]["retest"]["base"] != str(activity.parameters["base_value"])
+    completed, error = check_action(step, repaired, "prism_retest", {**initial, "prism_numeric": "270"})
+    assert error is None and completed["phase"] == "reviewed"
+    assert "not independent evidence" in completed["view"]["message"]
+    assert not {"mastery", "reward", "assessment_result"}.intersection(completed)
+
+    unclassified, error = check_action(step, None, "prism_commit", {**initial, "prism_numeric": "42"})
+    assert error is None
+    uncertain, error = check_action(step, unclassified, "prism_probe", initial)
+    assert error is None and uncertain["view"]["probe_outcome"] == "uncertain"
