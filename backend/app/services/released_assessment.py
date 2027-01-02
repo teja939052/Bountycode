@@ -106,13 +106,13 @@ def verified_submission(row, q, *, encounter_id, option_id, score, grading_versi
 
 
 async def catalog(session, uid, skill_id=None):
-    items = await reserved_assessment_items(session, skill_id)
+    rows = await _sessions(session, uid)
+    families = await _seen_families(session, uid, rows)
+    items = await reserved_assessment_items(session, skill_id, seen_families=families)
     if not items:
         return []
-    rows = await _sessions(session, uid)
     languages = await _languages(session, uid)
     seen = await _seen(session, uid)
-    families = await _seen_families(session, uid, rows)
     active = {r.simulation_states.get("skill_id"): r
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
@@ -209,7 +209,7 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
     seen = await _seen(session,uid)
     families = await _seen_families(session, uid, rows)
-    reserved = await reserved_assessment_items(session, skill)
+    reserved = await reserved_assessment_items(session, skill, seen_families=families)
     languages = await _languages(session, uid)
     history = await check_history(session, uid, installed) if any("cognitive_check" in q for q in reserved) else []
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
