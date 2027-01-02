@@ -20,6 +20,7 @@ from typing import Dict, List, Optional, Any
 from dataclasses import asdict
 from uuid import UUID
 import logging
+import asyncio
 
 from app.middleware.auth import get_current_user
 from app.database import get_session
@@ -39,9 +40,12 @@ except Exception:
 from app.services.readiness_report import generate_readiness_pdf
 from app.services.readiness_engine import compute_readiness
 from app.services.observability import record_event
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.services.structured_logging import get_logger, log_context, request_id_var
 
 router = APIRouter(prefix="/api/v1/oa", tags=["oa"])
+logger = get_logger(__name__)
 settings = get_settings()
 
 # ---------------------------------------------------------------------------
