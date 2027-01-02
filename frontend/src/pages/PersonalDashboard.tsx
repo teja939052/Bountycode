@@ -440,7 +440,9 @@ export default function PersonalDashboard() {
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className={cardCls}>
             <SectionHeader icon={<Building2 size={14} />} title="Company Matches" subtitle="How close you are to target companies" />
-            {!companyMatches?.matches || companyMatches.matches.length === 0 ? (
+            {!companyMatches ? (
+              <p role="status" className="text-xs text-brand-muted text-center py-6">Company matching is currently unavailable.</p>
+            ) : !companyMatches.matches || companyMatches.matches.length === 0 ? (
               <p className="text-xs text-brand-muted text-center py-6">Add target companies in onboarding to see matches.</p>
             ) : (
               <div className="space-y-3">
