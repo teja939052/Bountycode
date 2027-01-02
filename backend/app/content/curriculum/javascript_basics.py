@@ -129,7 +129,7 @@ JAVASCRIPT_BASICS_LESSON: Dict[str, Any] = {
         "js_practice_1": 2,
         "js_practice_2": 1,
         "js_assess_1": 1,
-        "js_assess_2": 1,
+        "js_assess_2": 2,
         "transfer_task": "let isOn = false;\nbtn.onclick = function() {\n  isOn = !isOn;\n  btn.textContent = isOn ? 'ON' : 'OFF';\n};",
     },
     "source_provenance": {
@@ -143,7 +143,9 @@ JAVASCRIPT_BASICS_LESSON: Dict[str, Any] = {
             "It is not a claim about a private employer question bank."
         ),
     },
-    "review_state": "human_reviewed",
+    # Assessment keys changed after the earlier review claim; require a fresh
+    # human review before this lesson can inherit that claim again.
+    "review_state": "unverified",
     "accessibility_metadata": {
         "color_blind_safe": True,
         "screen_reader_friendly": True,
