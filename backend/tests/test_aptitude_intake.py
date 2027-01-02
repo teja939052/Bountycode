@@ -58,6 +58,35 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_blood_relation_key_assumes_an_unstated_shared_mother(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0009")
+        full_siblings = {"mother_of_A": "C", "mother_of_B": "C", "father_of_C": "D"}
+        paternal_half_siblings = {"mother_of_A": "X", "mother_of_B": "C", "father_of_A": "Y",
+                                  "father_of_B": "Y", "father_of_C": "D"}
+        self.assertEqual(full_siblings["mother_of_A"], "C")
+        self.assertNotEqual(paternal_half_siblings["mother_of_A"], "C")
+        self.assertEqual(paternal_half_siblings["father_of_A"], paternal_half_siblings["father_of_B"])
+        self.assertEqual(row["correct_answer"], "Grandson")
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
+    def test_placement_row_seating_constraints_allow_two_left_neighbors(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0010")
+        arrangements = [list("DAEBC"), list("DEABC")]
+
+        def satisfies_stated_constraints(order):
+            position = {person: order.index(person) for person in "ABCDE"}
+            return position["D"] < position["A"] < position["B"] < position["C"]
+
+        self.assertTrue(all(satisfies_stated_constraints(order) for order in arrangements))
+        left_neighbors = [order[order.index("B") - 1] for order in arrangements]
+        self.assertEqual(left_neighbors, ["E", "A"])
+        self.assertEqual(row["correct_answer"], "A")
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_series_answer_is_conditional_on_stated_difference_rule(self):
         row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0007")
         terms = [2, 6, 12, 20, 30]
