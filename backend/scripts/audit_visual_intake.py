@@ -15,6 +15,8 @@ from app.services.question_release import digest
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = Path("app/data/intake/cresnel_v1/question_visual_drafts")
+DSA_WORKBOOK = Path("app/data/intake/questions _json_files/BountyCode_DSA_500_Complete_Code_Draft.json")
+DSA_TRACE = DIRECTORY / "dsa_workbook_trace_v1.json.gz"
 
 
 def read_gzip(path):
@@ -34,6 +36,78 @@ def records(document):
 
 def blob_hash(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+
+def audit_dsa_workbook(root=ROOT):
+    """Reconcile the existing DSA workbook and draft trace packet by exact bytes.
+
+    This does not execute the authored programs, trust claims, approve walkthroughs,
+    assign skills, or emit private source/answer/fixture bodies. The same existing
+    source-skill review resolver provides non-authoritative mapping suggestions.
+    """
+    from app.services.practice_walkthrough import validate_walkthrough
+    from app.services.skill_taxonomy import graph_skill_id
+    from scripts.content_allocation import source_skill_review
+
+    root = Path(root).resolve()
+    raw = (root / DSA_WORKBOOK).read_bytes()
+    source_blob = blob_hash(raw)
+    document = json.loads(raw.decode("utf-8-sig"))
+    if document.get("status") != "DRAFT_UNVERIFIED_UNPUBLISHED":
+        raise ValueError("Unexpected DSA workbook status")
+    rows = records(document)
+    by_id = {q["id"]: q for q in rows}
+    if len(by_id) != len(rows) or document.get("question_count") != len(rows):
+        raise ValueError("Duplicate DSA workbook ID or count mismatch")
+    if any(q.get("trust_state") != "UNVERIFIED" or q.get("serving_state") != "UNPUBLISHED"
+           for q in rows):
+        raise ValueError("Unexpected DSA workbook authorization")
+    trace_raw = (root / DSA_TRACE).read_bytes()
+    packet = json.loads(gzip.decompress(trace_raw))
+    if packet.get("publication_authorized") is not False:
+        raise ValueError("Unexpected DSA trace authorization")
+    if not isinstance(packet.get("items"), list) or not isinstance(packet.get("blocked"), list):
+        raise ValueError("Invalid DSA trace manifest")
+    seen, shapes, blocked = set(), Counter(), Counter()
+    mapping = Counter()
+    for q in rows:
+        mapping["exact_graph_skill"] += bool(graph_skill_id(q.get("skill_id")))
+        review = source_skill_review(q, source_subject="dsa")
+        candidates = review.get("candidate_skills", []) if review else []
+        mapping["single_candidate" if len(candidates) == 1 else
+                "ambiguous_candidates" if candidates else "no_candidate"] += 1
+    for group in ("items", "blocked"):
+        for trace in packet[group]:
+            identity = trace.get("id")
+            if identity in seen or identity not in by_id:
+                raise ValueError("Duplicate or unknown DSA trace identity")
+            seen.add(identity)
+            q = by_id[identity]
+            if (trace.get("source") != DSA_WORKBOOK.as_posix() or trace.get("source_blob") != source_blob
+                    or trace.get("source_sha256") != digest(q)):
+                raise ValueError("DSA trace source identity mismatch")
+            if group == "blocked":
+                if not isinstance(trace.get("reason"), str) or not trace["reason"].strip():
+                    raise ValueError("Missing DSA blocked reason")
+                blocked[trace["reason"]] += 1
+                continue
+            if trace.get("execution_verified") is not False:
+                raise ValueError("DSA trace claims observed execution")
+            proposal = trace.get("proposed_practice_walkthrough")
+            # The proposal's own answer validates only structure. Never equate
+            # it to a reference implementation or a verified grading key.
+            usable_shape = isinstance(proposal, dict) and validate_walkthrough(
+                proposal, proposal.get("answer"), expected_status="UNVERIFIED") is not None
+            shapes["valid_shape" if usable_shape else "invalid_shape"] += 1
+            shapes["literal_source_answer_match"] += bool(isinstance(proposal, dict)
+                                                            and proposal.get("answer") == q.get("correct_answer"))
+    if seen != set(by_id):
+        raise ValueError("Missing DSA trace disposition")
+    return {"source_blob": source_blob, "trace_blob": blob_hash(trace_raw), "source_items": len(rows),
+            "source_digest_matches": len(seen), "draft_trace_items": len(packet["items"]),
+            "blocked_items": len(packet["blocked"]), "blocked_reasons": dict(blocked),
+            "walkthrough_shape_only": dict(shapes), "skill_review_only": dict(mapping),
+            "execution_verified": 0, "publication_authorized": False}
 
 
 def audit(root=ROOT, *, packets_only=False):
@@ -118,11 +192,13 @@ def audit(root=ROOT, *, packets_only=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--packets-only", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--packets-only", action="store_true")
+    modes.add_argument("--dsa-workbook-only", action="store_true", help="Reconcile exact DSA workbook/trace digests, shapes and existing skill review hints without reading other banks")
     args = parser.parse_args()
-    report = audit(packets_only=args.packets_only)
+    report = audit_dsa_workbook() if args.dsa_workbook_only else audit(packets_only=args.packets_only)
     print(json.dumps(report, indent=2))
-    raise SystemExit(1 if report["issues"] else 0)
+    raise SystemExit(1 if report.get("issues") or report.get("walkthrough_shape_only", {}).get("invalid_shape") else 0)
 
 
 if __name__ == "__main__":
