@@ -73,3 +73,64 @@ async def test_interview_chat_migration_adds_jsonb_metadata_and_role_idempotentl
             assert columns["attempt_metadata"] == "jsonb"
         finally:
             await transaction.rollback()
+
+
+@pytest.mark.asyncio
+async def test_interview_chat_completion_retry_returns_saved_report_and_one_reward(
+    release_pg, monkeypatch
+):
+    from uuid import UUID
+
+    from sqlalchemy import func, select, update
+    from app.models.gamification import XPEventLedger
+
+    factory, user_id = release_pg
+
+    async def start_reply(*args, **kwargs):
+        return "Welcome. Tell me about your approach."
+
+    monkeypatch.setattr(interview_chat, "chat_completion", start_reply)
+    async with factory.begin() as session:
+        created = await interview_chat.start_chat_interview(
+            interview_chat.StartChatInterview(job_role="Backend Engineer"),
+            user={"id": str(user_id)}, session=session,
+        )
+        row_id = UUID(created["session_id"])
+        row = await session.scalar(select(InterviewSession).where(InterviewSession.id == row_id))
+        metadata = dict(row.attempt_metadata)
+        metadata["messages"] += [
+            {"role": "user", "content": "I would measure and test."},
+            {"role": "assistant", "content": "What trade-offs?"},
+        ]
+        await session.execute(
+            update(InterviewSession)
+            .where(InterviewSession.id == row_id)
+            .values(attempt_metadata=metadata)
+        )
+
+    async def evaluate_reply(*args, **kwargs):
+        return "evaluation"
+
+    monkeypatch.setattr(interview_chat, "chat_completion", evaluate_reply)
+    monkeypatch.setattr(interview_chat, "parse_json", lambda _raw: {
+        "overall_score": 80, "breakdown": {}, "strengths": ["clear"],
+        "improvements": [], "verdict": "Good reasoning.",
+    })
+    async with factory.begin() as session:
+        first = await interview_chat.end_session(
+            created["session_id"], user={"id": str(user_id), "role": "sde"}, session=session
+        )
+    async with factory.begin() as session:
+        retry = await interview_chat.end_session(
+            created["session_id"], user={"id": str(user_id), "role": "sde"}, session=session
+        )
+        ledger_count = await session.scalar(select(func.count()).select_from(XPEventLedger).where(
+            XPEventLedger.user_id == user_id,
+            XPEventLedger.idempotency_key == f"interview-chat:{row_id}",
+        ))
+
+    assert first["final_score"] == retry["final_score"] == 80
+    assert first["report"] == retry["report"]
+    assert first["xp_gained"] > 0
+    assert retry["xp_gained"] == 0
+    assert ledger_count == 1
