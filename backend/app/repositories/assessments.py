@@ -845,10 +845,11 @@ class InterviewBookingRepository(RepositoryBase):
     Migrated from MongoDB `interview_bookings` collection.
     """
 
-    async def get_by_id(self, booking_id: UUID) -> Optional[InterviewBooking]:
-        result = await self.session.execute(
-            select(InterviewBooking).where(InterviewBooking.id == booking_id)
-        )
+    async def get_by_id(self, booking_id: UUID, *, lock: bool = False) -> Optional[InterviewBooking]:
+        stmt = select(InterviewBooking).where(InterviewBooking.id == booking_id)
+        if lock:
+            stmt = stmt.with_for_update()
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
     async def list_by_user(
