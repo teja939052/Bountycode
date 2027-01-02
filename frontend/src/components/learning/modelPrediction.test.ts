@@ -280,3 +280,10 @@ it("returns distinct shared rows for INTERSECT while preserving prior set modes"
  expect(runLab("sqlSetUnion",{left:"1,1",right:"2",mode:"UNION"}).result).toBe(2);
  expect(runLab("sqlSetUnion",{left:"1,1",right:"2",mode:"UNION ALL"}).result).toBe(3);
 });
+
+it("returns distinct left-only rows for EXCEPT, including NULL semantics",()=>{
+ const model=runLab("sqlSetUnion",{left:"1,2,2,NULL,4",right:"2,3,NULL",mode:"EXCEPT"});
+ expect(model.rows.map(row=>row.value)).toEqual([1,4]);
+ expect(projectPrediction(model,"union-row-count")).toBe(2);
+ expect(runLab("sqlSetUnion",{left:"NULL,NULL,1",right:"2",mode:"EXCEPT"}).rows.map(row=>row.value)).toEqual([null,1]);
+});
