@@ -877,3 +877,47 @@ async def test_rank_peers_and_running_total_match_postgres_windows():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_active_users_view_tracks_base_table_changes():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_active_view_"+uuid4().hex
+    initial={"rows":"1:1,2:0,3:NULL,4:1"}
+    updated={"rows":"1:1,2:1,3:NULL,4:1"}
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE users(id integer PRIMARY KEY,active boolean)")
+        records=[tuple([int(user),None if flag.upper()=="NULL" else flag=="1"])
+                 for user,flag in (row.split(":") for row in initial["rows"].split(","))]
+        await connection.executemany("INSERT INTO users VALUES ($1,$2)",records)
+        await connection.execute("CREATE VIEW active_users AS SELECT id FROM users WHERE active = TRUE")
+        before=await connection.fetch("SELECT id FROM active_users ORDER BY id")
+        await connection.execute("UPDATE users SET active=TRUE WHERE id=2")
+        after=await connection.fetch("SELECT id FROM active_users ORDER BY id")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify({before:runLab('sqlActiveUsersView',input.before).rows.map(row=>row.id),"
+            "after:runLab('sqlActiveUsersView',input.after).rows.map(row=>row.id)}));",ENGINE.as_uri(),
+        ],input=json.dumps({"before":initial,"after":updated}),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert [row["id"] for row in before]==modeled["before"]==[1,4]
+        assert [row["id"] for row in after]==modeled["after"]==[1,2,4]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
