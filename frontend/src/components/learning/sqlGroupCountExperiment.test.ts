@@ -42,7 +42,7 @@ describe("source-bound grouped COUNT/HAVING capability",()=>{
     expect(result.result).toEqual(oracle(rows,Number(minCount)));
   });
 
-  it("does not claim group-total or group-average filtering",()=>{
+  it("keeps the count profile restricted to count semantics",()=>{
     expect(sqlGroupCountProfile.fields.map(field=>field.key)).toEqual(["rows","minCount"]);
     expect(()=>runLab("sqlGroup",{...initial(),minCount:"0"})).toThrow();
   });
@@ -86,5 +86,42 @@ describe("source-bound grouped AVG/HAVING capability",()=>{
 
   it("rejects selecting SUM and AVG filters at the same time",()=>{
     expect(()=>runLab("sqlGroup",{rows:"1:2",sumThreshold:"1",avgThreshold:"1"})).toThrow("Choose one aggregate filter.");
+  });
+});
+
+
+describe("source-bound grouped SUM/HAVING capability",()=>{
+  it("binds the exact total-filter source to the grouped SQL teaching model",()=>{
+    expect(sqlGroupTotalLessonId).toBe("kinetic.sql.extension.043.v3");
+    expect(sqlGroupTotalProfile.engine).toBe("sqlGroup");
+    expect(sqlGroupCountExperiments[sqlGroupTotalLessonId]).toBe(sqlGroupTotalProfile);
+    expect(validateTeachingCapability(sqlGroupTotalProfile,engineNames)).toEqual([]);
+  });
+
+  it("filters by strict total and preserves count and sum in the trace",()=>{
+    const result=runLab("sqlGroup",{
+      rows:"1:650,1:500,2:1000,2:100,3:400",
+      sumThreshold:"1000",
+    });
+    expect(result.result).toEqual([[1,2,1150],[2,2,1100]]);
+    expect(result.frames.at(-1).detail).toContain("sum greater than 1000");
+    expect(result.frames.at(-1).rows).toEqual([[1,2,1150],[2,2,1100]]);
+  });
+
+  it.each([
+    ["1:600,1:400,2:900",1000],
+    ["1:-5,1:2,2:0,2:1,3:5",0],
+    ["4:700,4:500,5:1200",1000],
+  ])("matches an independent SUM/HAVING oracle for %s over %s",(rows,threshold)=>{
+    const groups=rows.split(",").reduce((values,part)=>{
+      const [rawId,rawAmount]=part.split(":");
+      const id=Number(rawId),amount=Number(rawAmount),current=values.get(id)??{count:0,sum:0};
+      values.set(id,{count:current.count+1,sum:current.sum+amount});
+      return values;
+    },new Map<number,{count:number;sum:number}>());
+    const oracle=[...groups]
+      .filter(([,aggregate])=>aggregate.sum>Number(threshold))
+      .map(([id,aggregate])=>[id,aggregate.count,aggregate.sum]);
+    expect(runLab("sqlGroup",{rows,sumThreshold:String(threshold)}).result).toEqual(oracle);
   });
 });
