@@ -28,3 +28,26 @@ test('stalled network stream fails instead of blocking the frame',async()=>{
 test('oversized asset fails before copying',async()=>{
  await assert.rejects(readVerifiedRuntimeAsset({...base,fetchImpl:async()=>new Response(new Uint8Array(4))}),/declared size/);
 });
+
+test('corrupt default service-worker/HTTP cache body triggers exactly one verified reload',async()=>{
+ const modes=[];
+ const r=await readVerifiedRuntimeAsset({...base,fetchImpl:async(_url,{cache})=>{
+   modes.push(cache);return new Response(cache==='reload'?good:new Uint8Array([4,5,6]));
+ }});
+ assert.deepEqual(modes,['default','reload']);assert.deepEqual(r.bytes,good);
+});
+test('invalid reloaded body, oversized body and network failure never loop',async()=>{
+ for(const [response,expected] of [
+   [()=>new Response(new Uint8Array([4,5,6])),['default','reload']],
+   [()=>new Response(new Uint8Array(4)),['default']],
+   [()=>new Response('bad',{status:503}),['default']],
+ ]){
+   const modes=[];
+   await assert.rejects(readVerifiedRuntimeAsset({...base,fetchImpl:async(_url,{cache})=>{modes.push(cache);return response();}}));
+   assert.deepEqual(modes,expected);
+ }
+ const modes=[];
+ await assert.rejects(readVerifiedRuntimeAsset({...base,cachedResponse:new Response(new Uint8Array([4,5,6])),
+   fetchImpl:async(_url,{cache})=>{modes.push(cache);return new Response(new Uint8Array([4,5,6]));}}),/integrity/);
+ assert.deepEqual(modes,['reload']);
+});

@@ -46,7 +46,7 @@ jobs:
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
       - name: Real Python trace and host protocol regressions
         working-directory: .
-        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/runtime-asset-read.test.mjs compiler-browser/java/wasm-cache.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend
