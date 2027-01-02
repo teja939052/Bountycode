@@ -404,6 +404,16 @@ def test_percentage_and_data_interpretation_hints_follow_denominator_rules():
     assert "30 ÷ (30+20) = 60%" in data.activities[3].hints[1]
 
 
+def test_work_and_pipe_hints_preserve_rate_units_and_signs():
+    work = _load("aptitude.combined_work.01")
+    pipes = _load("aptitude.pipes_cisterns.01")
+    assert work is not None and pipes is not None
+    for package in (work, pipes):
+        assert all(len(activity.hints) >= 2 and len(set(activity.hints)) == len(activity.hints) for activity in package.activities)
+    assert "1/4 job per day" in work.activities[3].hints[1]
+    assert "net rate is zero" in pipes.activities[4].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
