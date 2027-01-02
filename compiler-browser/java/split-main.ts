@@ -1,5 +1,7 @@
 import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
+import { compileCachedModule } from "../shared/bountyforge-wasm-cache";
+import { createEarlyModulePreparation } from "../shared/early-modules.mjs";
 import type { Event, Request } from "../shared/protocol";
 import { instrumentedRuntimeTrace, instrumentSource, terminalRuntimeTrace } from "./runtime-trace.mjs";
 
@@ -11,6 +13,7 @@ const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
 const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
 const primeVm: boolean = __BOUNTYFORGE_PRIME_VM__;
+const earlyModules: boolean = __BOUNTYFORGE_EARLY_MODULES__;
 const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21:"+ (staticCompilerPath??"legacy");
@@ -31,6 +34,8 @@ let spareExecution: Worker | undefined;
 let spareUrl: string | undefined;
 let spareVmReady=false;
 let spareVmPrepareMs=0;
+let spareModuleHits=0;
+let spareModuleMisses=0;
 let spareVmStarted=0;
 // Waiting for an already-started empty VM can save a complete restart,
 // but a failed optimization must not hold up a real Run indefinitely.
@@ -42,6 +47,7 @@ let activeDraft: {id:string;origin:string;cancel:()=>void} | undefined;
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let retained: Promise<[string, Assets]> | undefined;
+let earlyPreparation: ReturnType<typeof createEarlyModulePreparation> | undefined;
 
 function isAllowed(origin: string) {
   if (allowedParents.includes(origin)) return true;
@@ -78,21 +84,22 @@ function rememberClassFiles(key: string, files: ClassFiles) {
 }
 function send(origin: string, message: object) { parent.postMessage({protocol, ...message}, origin); }
 function startWorker(url: string) { return new Worker(url, {type:"module"}); }
+function desktopCapacity() {
+  const device=navigator as Navigator & {deviceMemory?:number};
+  return !document.hidden && (device.deviceMemory??0)>=8 && (device.hardwareConcurrency??0)>=4;
+}
 function dropSpareExecution() {
   clearTimeout(spareExpiry);
   spareExecution?.terminate();
   spareExecution=undefined;
   spareUrl=undefined;
-  spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;
+  spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;spareModuleHits=0;spareModuleMisses=0;
 }
 function primeExecution(url:string,assets:Assets) {
   if(persistentAssetWorker || document.hidden || spareExecution)return;
   // Preparing a full VM costs considerably more memory than a blank worker.
   // In this experiment, require positive evidence of desktop-class capacity.
-  if(primeVm){
-    const device=navigator as Navigator & {deviceMemory?:number};
-    if((device.deviceMemory??0)<8 || (device.hardwareConcurrency??0)<4)return;
-  }
+  if(primeVm&&!desktopCapacity())return;
   try {
     const spare=startWorker(url);
     spareExecution=spare;spareUrl=url;spareVmStarted=performance.now();
@@ -104,12 +111,13 @@ function primeExecution(url:string,assets:Assets) {
         if(spareExecution!==spare)return;
         if(data?.type==="prepare-ready" && Number.isFinite(data.elapsedMs) && data.elapsedMs>=0){
           spareVmReady=true;spareVmPrepareMs=data.elapsedMs;
+          spareModuleHits=validModuleCount(data.moduleHits);
+          spareModuleMisses=validModuleCount(data.moduleMisses);
         }else if(data?.type==="prepare-failed")failed();
       };
       // Only immutable runtime assets are sent. The worker generates the
       // internal preparation action itself; no source, classes or stdin.
-      const copies=assets.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
-      spare.postMessage({prepareExecution:true,assets:copies},copies.map(([,bytes])=>bytes.buffer));
+      postWithAssets(spare,{prepareExecution:true},assets);
     }
   }catch{dropSpareExecution();}
 }
@@ -118,38 +126,44 @@ function takeExecution(url:string) {
   // Do not deliver student bytes until a ready acknowledgement is received.
   if(spareExecution&&spareUrl===url) {
     const worker=spareExecution;
-    const vmPrepared=spareVmReady,vmPrepareMs=spareVmPrepareMs;
+    const vmPrepared=spareVmReady,vmPrepareMs=spareVmPrepareMs,moduleHits=spareModuleHits,moduleMisses=spareModuleMisses;
     const vmPending=primeVm&&!vmPrepared,vmStarted=spareVmStarted;
     clearTimeout(spareExpiry);spareExecution=undefined;spareUrl=undefined;
-    spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;
-    return {worker,primed:true,vmPrepared,vmPrepareMs,vmPending,vmStarted};
+    spareVmReady=false;spareVmPrepareMs=0;spareVmStarted=0;spareModuleHits=0;spareModuleMisses=0;
+    return {worker,primed:true,vmPrepared,vmPrepareMs,vmPending,vmStarted,moduleHits,moduleMisses};
   }
   dropSpareExecution();
-  return {worker:startWorker(url),primed:false,vmPrepared:false,vmPrepareMs:0,vmPending:false,vmStarted:0};
+  return {worker:startWorker(url),primed:false,vmPrepared:false,vmPrepareMs:0,vmPending:false,vmStarted:0,moduleHits:0,moduleMisses:0};
 }
-function post(worker: Worker, request: Request, assets?: Assets) {
+function validModuleCount(value:unknown):number {
+  return typeof value==="number"&&Number.isSafeInteger(value)&&value>=0&&value<=32?value:0;
+}
+function postWithAssets(worker: Worker, payload: object, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
   // and the execution worker cannot mutate the compiler's assets or filesystem.
   const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
   const transfers=copies?.map(([,bytes])=>bytes.buffer) ?? [];
-  if(assets && (freshReactor || shareModules) && immutableModules.size){
-    try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{
+  if(assets && (freshReactor || shareModules || earlyModules) && immutableModules.size){
+    try {worker.postMessage({...payload,assets:copies,modules:[...immutableModules]},transfers);return;}catch{
       // Never rely on the state of transfer buffers after a cloning exception.
       const retry=assets?.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
-      worker.postMessage({request,assets:retry},retry?.map(([,bytes])=>bytes.buffer)??[]);
+      worker.postMessage({...payload,assets:retry},retry?.map(([,bytes])=>bytes.buffer)??[]);
       return;
     }
   }
-  worker.postMessage({request, assets:copies}, transfers);
+  worker.postMessage({...payload, assets:copies}, transfers);
+}
+function post(worker: Worker, request: Request, assets?: Assets) {
+  postWithAssets(worker,{request},assets);
 }
 function disposeRuntime() {
   cancelActive?.();cancelActive=undefined;activeDraft=undefined;busy=false;
   clearTimeout(idle);dropSpareExecution();discardCompiler();discardExecutionWorker();
-  retained=undefined;immutableModules.clear();clearClassCache();
+  retained=undefined;earlyPreparation=undefined;immutableModules.clear();clearClassCache();
 }
 addEventListener("pagehide",disposeRuntime);
 addEventListener("visibilitychange",()=>{if(document.hidden)dropSpareExecution();});
-const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaStaticCompiler:staticCompilerPath!==null};
+const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaEarlyModules:earlyModules,javaStaticCompiler:staticCompilerPath!==null};
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -202,7 +216,7 @@ addEventListener("message", async (event: MessageEvent) => {
       execution.onerror = () => { if (execution === executionWorker) discardExecutionWorker(); };
       execution.onmessageerror = () => { if (execution === executionWorker) discardExecutionWorker(); };
     }
-    if(shareModules) profile.immutableModuleCount=immutableModules.size;
+    if(shareModules||earlyModules) profile.immutableModuleCount=immutableModules.size;
     if(!keep) discardCompiler();
     if(compiler) {
       const retainedCompiler=compiler;
@@ -281,7 +295,7 @@ addEventListener("message", async (event: MessageEvent) => {
         return;
       }
       if(raw.type==="module-handoff-profile"){
-        if(shareModules && Number.isSafeInteger(raw.hits) && raw.hits>=0 && raw.hits<=32 &&
+        if((shareModules||earlyModules) && Number.isSafeInteger(raw.hits) && raw.hits>=0 && raw.hits<=32 &&
            Number.isSafeInteger(raw.misses) && raw.misses>=0 && raw.misses<=32){
           const prefix=worker===compiler?"compiler":"execution";
           profile[prefix+"ModuleHits"]=raw.hits;
@@ -319,13 +333,28 @@ addEventListener("message", async (event: MessageEvent) => {
     if(freshReactor)discardCompiler();
     const reused=Boolean(compiler);
     if(!retained) {
-      const loading=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]);
+      const preparation=earlyModules&&desktopCapacity()?createEarlyModulePreparation(compileCachedModule):undefined;
+      earlyPreparation=preparation;
+      const loading=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java",
+        (name,bytes,sha256)=>preparation?.add(name,bytes,sha256))]);
       retained=loading;
-      void loading.catch(()=>{if(retained===loading)retained=undefined;});
+      void loading.catch(()=>{if(retained===loading){retained=undefined;earlyPreparation=undefined;}});
+
     }
     const [url,assets]=await retained;
     if(finished)return;
     executionUrl=url;executionAssets=assets;
+    if(earlyPreparation){
+      const prepared=await earlyPreparation.finish();
+      if(finished)return;
+      profile.earlyModuleCount=prepared.entries.length;
+      profile.earlyModulesBeforeAssets=prepared.readyBeforeWait;
+      profile.earlyModuleFailed=prepared.failed;
+      profile.earlyModuleWaitMs=Math.round(prepared.waitMs);
+      profile.earlyModulePrepareMs=Math.round(prepared.elapsedMs);
+      for(const [name,module] of prepared.entries)immutableModules.set(name,module);
+      earlyPreparation=undefined;
+    }
     if(primeVm&&(prefetch||precompile)&&m.prepareNext===true)primeExecution(url,assets);
     if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     profile.immutableModuleCount=immutableModules.size;
@@ -346,7 +375,7 @@ addEventListener("message", async (event: MessageEvent) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
-      const launch=(worker:Worker,guestHasAssets:boolean,primed:boolean,vmPrepared:boolean,vmPrepareMs=0)=>{
+      const launch=(worker:Worker,guestHasAssets:boolean,primed:boolean,vmPrepared:boolean,vmPrepareMs=0,moduleHits=0,moduleMisses=0)=>{
         if(finished)return;
         // The caller may only fall back BEFORE this point. Once the actual
         // program is sent, never retry it automatically in another worker.
@@ -354,7 +383,10 @@ addEventListener("message", async (event: MessageEvent) => {
         if(!persistentAssetWorker)profile.guestPrimed=Number(primed);
         if(primeVm){
           profile.guestVmPrepared=Number(vmPrepared);
-          if(vmPrepared)profile.guestVmPrepareMs=Math.round(vmPrepareMs);
+          if(vmPrepared){
+            profile.guestVmPrepareMs=Math.round(vmPrepareMs);
+            if(earlyModules){profile.guestVmModuleHits=moduleHits;profile.guestVmModuleMisses=moduleMisses;}
+          }
         }
         const runId=++nextId;
         let running=false;
@@ -377,7 +409,7 @@ addEventListener("message", async (event: MessageEvent) => {
       const prepared=takeExecution(url);
       execution=prepared.worker;
       if(!prepared.vmPending){
-        launch(prepared.worker,prepared.vmPrepared,prepared.primed,prepared.vmPrepared,prepared.vmPrepareMs);
+        launch(prepared.worker,prepared.vmPrepared,prepared.primed,prepared.vmPrepared,prepared.vmPrepareMs,prepared.moduleHits,prepared.moduleMisses);
         return;
       }
       // Adopt the existing bootstrap without ever queueing source, classes or
@@ -404,7 +436,7 @@ addEventListener("message", async (event: MessageEvent) => {
       pendingWorker.onmessage=({data})=>{
         if(data?.type==="prepare-failed"){fallback();return;}
         if(data?.type==="prepare-ready"&&Number.isFinite(data.elapsedMs)&&data.elapsedMs>=0&&settle()){
-          launch(pendingWorker,true,true,true,data.elapsedMs);
+          launch(pendingWorker,true,true,true,data.elapsedMs,validModuleCount(data.moduleHits),validModuleCount(data.moduleMisses));
         }
       };
       const wait=Math.min(MAX_PRIME_WAIT_MS,Math.max(0,MAX_PRIME_AGE_MS-(performance.now()-prepared.vmStarted)));

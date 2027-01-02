@@ -11,6 +11,7 @@ on:
       - "frontend/src/pages/PublicCompiler*"
       - "frontend/src/components/bountyforge/**"
       - "compiler-browser/host/bountyforge/**"
+      - "compiler-browser/host/runtime-service-worker*"
       - "compiler-browser/java/**"
       - "compiler-browser/build-host.mjs"
       - "compiler-browser/browsercc-patch.mjs"
@@ -29,7 +30,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: programming-execution-speed-v2-${{ github.ref }}
+  group: programming-execution-speed-v3-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   compiler-regressions:
@@ -54,7 +55,7 @@ jobs:
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
       - name: Real Python trace and host protocol regressions
         working-directory: .
-        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/java/prime-browser-metrics.test.mjs compiler-browser/cc-pch-policy.test.mjs compiler-browser/serve-host.test.mjs compiler-browser/loopback-parent.test.mjs compiler-browser/foundation-trace-fixtures.test.mjs
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/java/prime-browser-metrics.test.mjs compiler-browser/java/early-modules.test.mjs compiler-browser/java/module-handoff.test.mjs compiler-browser/java/runtime-asset-read.test.mjs compiler-browser/host/runtime-service-worker.test.mjs compiler-browser/cc-pch-policy.test.mjs compiler-browser/serve-host.test.mjs compiler-browser/loopback-parent.test.mjs compiler-browser/foundation-trace-fixtures.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend
@@ -105,6 +106,7 @@ jobs:
           BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
           BOUNTYFORGE_JAVA_RESOURCE_LIMITS: 'true'
           BOUNTYFORGE_JAVA_PRIME_VM: 'true'
+          BOUNTYFORGE_JAVA_EARLY_MODULES: 'true'
           BOUNTYFORGE_JAVA_NO_JSHELL: 'true'
           BOUNTYFORGE_CC_SPLIT_WORKERS: 'true'
           BOUNTYFORGE_BROWSERCC_PCH: 'true'
@@ -121,6 +123,7 @@ jobs:
         env:
           BOUNTYFORGE_LANGUAGES: java
           BOUNTYFORGE_MODE: java-prime
+          BOUNTYFORGE_EXPECT_EARLY_JAVA_MODULES: 'true'
           BOUNTYFORGE_JAVA_SPEED_SAMPLES: "20"
           BOUNTYFORGE_JAVA_SPEED_TARGET_MS: "250"
           BOUNTYFORGE_JAVA_IMMEDIATE_SAMPLES: "5"

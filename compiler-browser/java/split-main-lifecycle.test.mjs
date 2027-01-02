@@ -4,6 +4,7 @@ import {stripTypeScriptTypes} from "node:module";
 import {webcrypto} from "node:crypto";
 import vm from "node:vm";
 import test from "node:test";
+import {createEarlyModulePreparation} from "./early-modules.mjs";
 
 // Exercise the actual bridge with deterministic workers and timers. This
 // validates protocol/lifecycle, not the packaged JVM's execution speed.
@@ -13,13 +14,13 @@ const origin="https://student.example";
 const source="public class Main { public static void main(String[] args) { System.out.println(42); } }";
 const changed=source.replace("42","43");
 const classBytes=[202,254,186,190,0,0,0,65,0,1];
-function setup({hidden=false,staticCompiler=null,primeVm=false,deviceMemory=8,hardwareConcurrency=8,loadRuntime}={}) {
+function setup({hidden=false,staticCompiler=null,primeVm=false,earlyModules=false,rejectModuleClone=false,compileCachedModule=(_name,bytes)=>WebAssembly.compile(bytes),deviceMemory=8,hardwareConcurrency=8,loadRuntime}={}) {
   const events=[],workers=[],messages=[],timers=new Map();
   let timerId=0,clock=0,loads=0;
   const parent={postMessage(message,target){messages.push({message,target});}};
   class Worker {
     constructor(url) {this.url=url;this.requests=[];workers.push(this);}
-    postMessage(data){this.requests.push(data);}
+    postMessage(data){if(rejectModuleClone&&data.modules)throw Error("clone failed");this.requests.push(data);}
     terminate(){this.terminated=true;}
     emit(data){this.onmessage?.({data});}
     last(){return this.requests.at(-1)?.request??this.requests.at(-1);}
@@ -29,7 +30,7 @@ function setup({hidden=false,staticCompiler=null,primeVm=false,deviceMemory=8,ha
     __BOUNTYFORGE_PARENTS__:[origin],__BOUNTYFORGE_PARENT_SUFFIXES__:[],
     __BOUNTYFORGE_FRESH_REACTOR__:false,__BOUNTYFORGE_SHARE_MODULES__:false,
     __BOUNTYFORGE_PERSISTENT_ASSETS__:false,__BOUNTYFORGE_RESOURCE_LIMITS__:false,
-    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,
+    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,__BOUNTYFORGE_EARLY_MODULES__:earlyModules,
     navigator:{deviceMemory,hardwareConcurrency},
     Worker,parent,document,location:{href:"https://runtime.example/ristretto/bountyforge/"},
     URL,TextEncoder,Uint8Array,crypto:webcrypto,WebAssembly,
@@ -38,7 +39,8 @@ function setup({hidden=false,staticCompiler=null,primeVm=false,deviceMemory=8,ha
     clearTimeout(id){timers.delete(id);},
     performance:{now:()=>++clock},
     loadWorker:async()=>"/trusted-worker.js",
-    loadRuntime:async()=>{loads++;return loadRuntime?loadRuntime():[];},
+    loadRuntime:async(_v,_p,_t,onVerifiedAsset)=>{loads++;return loadRuntime?loadRuntime(onVerifiedAsset):[];},
+    createEarlyModulePreparation,compileCachedModule,
     instrumentSource:(_language,s)=>({source:s+"\n// instrumented",instrumented:true}),
     instrumentedRuntimeTrace:()=>null,terminalRuntimeTrace:()=>({events:[]}),
   };
@@ -351,4 +353,62 @@ test("empty VM preparation is not attempted without known memory and CPU capacit
     h.compile(h.workers[0]);
     assert.equal(h.workers.length,1);
   }
+});
+
+const wasm=Uint8Array.from([0,97,115,109,1,0,0,0]);
+const hash="93a44bbb96c751218e4c00d479e4c14358122a389acca16205b1e4d0dc5f9476";
+const loadWithWasm=onVerified=>{onVerified("runner.wasm",wasm,hash);return [["runner.wasm",wasm],["jdk.zip",new Uint8Array([1,2])]];};
+test("first Java compile and pristine bootstrap share verified compiled code, never student state",async()=>{
+  let release,compiles=0;
+  const gate=new Promise(r=>release=r);
+  const h=setup({primeVm:true,earlyModules:true,compileCachedModule:async(_name,bytes)=>{compiles++;return WebAssembly.compile(bytes);},
+    loadRuntime:async report=>{const assets=loadWithWasm(report);await gate;return assets;}});
+  const run=h.request("run","first-cold");
+  await new Promise(r=>setImmediate(r));assert.equal(compiles,1,"WASM compile should begin before JDK load resolves");
+  assert.equal(h.workers.length,0);
+  release();await run;
+  const [spare,compiler]=h.workers;
+  assert.equal(spare.last().prepareExecution,true);
+  assert.equal(spare.last().request,undefined);
+  assert.equal(compiler.last().action,"compile");
+  assert.equal(spare.requests[0].modules[0][1],compiler.requests[0].modules[0][1]);
+  assert.ok(spare.requests[0].modules[0][1] instanceof WebAssembly.Module);
+  assert.notEqual(spare.requests[0].assets[0][1],compiler.requests[0].assets[0][1]);
+  spare.emit({type:"prepare-ready",elapsedMs:20,moduleHits:1,moduleMisses:0});
+  h.compile(compiler);
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.requests.at(-1).modules,undefined);
+  h.run(spare,"42");
+  const profile=h.received("first-cold","runtime-profile").at(-1).phases;
+  assert.equal(profile.earlyModuleCount,1);
+  assert.equal(profile.guestVmModuleHits,1);
+  assert.equal(profile.guestVmPrepared,1);
+  assert.equal(spare.terminated,true);
+  assert.equal(compiles,1);
+});
+test("module clone failure falls back to fresh byte copies, capacity guard disables optimization",async()=>{
+  for(const settings of [{rejectModuleClone:true},{deviceMemory:4}]){
+    const h=setup({primeVm:true,earlyModules:true,loadRuntime:loadWithWasm,...settings});
+    await h.request("run","clone");
+    assert.ok(h.workers.length);
+    for(const worker of h.workers) {
+      assert.equal(worker.requests[0].modules,undefined);
+      assert.equal(worker.requests[0].assets[0][1][1],97);
+    }
+  }
+});
+test("disposed asset generation cannot inject old modules into a new request",async()=>{
+  let release,loads=0;
+  const gate=new Promise(r=>release=r);
+  const h=setup({primeVm:true,earlyModules:true,loadRuntime:async report=>{
+    if(++loads===1){const a=loadWithWasm(report);await gate;return a;}
+    return [];
+  }});
+  const old=h.request("run","old");
+  await Promise.resolve();
+  await h.dispatch({type:"dispose"});
+  await h.request("run","new");
+  release();await old;
+  assert.ok(h.workers.length);
+  for(const worker of h.workers)assert.equal(worker.requests[0].modules,undefined);
 });

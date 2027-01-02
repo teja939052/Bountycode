@@ -1,6 +1,8 @@
 /// <reference lib="webworker" />
 import { createEngine } from './engine';
 import type { Request, Event } from './protocol';
+import { compileCachedModule } from './bountyforge-wasm-cache';
+import { createModuleResolver } from './module-handoff.mjs';
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 type Assets = [string, Uint8Array<ArrayBuffer>][];
@@ -8,6 +10,14 @@ let engine: Awaited<ReturnType<typeof createEngine>> | undefined;
 let activeId: number | undefined;
 let preparation: "none" | "pending" | "ready" | "consumed" | "failed" = "none";
 let primeTerminal: Event | undefined;
+let moduleCounts={hits:0,misses:0};
+function makeEngine(assets:Assets,modules:[string,WebAssembly.Module][]|undefined,id:number) {
+  const getModule=createModuleResolver(modules??[],compileCachedModule,counts=>{
+    moduleCounts=counts;
+    if(id!==0)scope.postMessage({id,type:"module-handoff-profile",...counts});
+  });
+  return createEngine(assets,emit,getModule);
+}
 
 function emit(event: Event) {
   // ID zero belongs only to the trusted preparation, never a student run.
@@ -22,6 +32,7 @@ scope.onmessage = async ({data}: MessageEvent<{
   prepareExecution?: boolean;
   request?: Request;
   assets?: Assets;
+  modules?: [string,WebAssembly.Module][];
 }>) => {
   if (data.prepareExecution === true) {
     if (preparation !== "none" || activeId !== undefined || engine) return;
@@ -29,7 +40,7 @@ scope.onmessage = async ({data}: MessageEvent<{
     const started = performance.now();
     try {
       if (!data.assets || data.request) throw Error("Invalid empty JVM preparation");
-      engine = await createEngine(data.assets, emit);
+      engine = await makeEngine(data.assets,data.modules,0);
       // This internal runner action is not an action exposed to the upstream
       // playground or to the student. The worker constructs it itself.
       const request = {id:0, action:"prepare-execution", javaVersion:21,
@@ -39,7 +50,7 @@ scope.onmessage = async ({data}: MessageEvent<{
           primeTerminal.fatal || primeTerminal.exitCode !== 0) throw Error("JVM preparation failed");
       preparation = "ready";
       primeTerminal = undefined;
-      scope.postMessage({type:"prepare-ready", elapsedMs:performance.now()-started});
+      scope.postMessage({type:"prepare-ready", elapsedMs:performance.now()-started,moduleHits:moduleCounts.hits,moduleMisses:moduleCounts.misses});
     } catch {
       preparation = "failed";
       engine = undefined;
@@ -48,7 +59,7 @@ scope.onmessage = async ({data}: MessageEvent<{
     }
     return;
   }
-  const {request,assets} = data;
+  const {request,assets,modules} = data;
   if (!request || !Number.isSafeInteger(request.id) || request.id < 0) return;
   if ((request as {action:string}).action === "prepare-execution") {
     scope.postMessage({id:request.id,type:"error",message:"Private Java preparation action",fatal:true});
@@ -65,7 +76,7 @@ scope.onmessage = async ({data}: MessageEvent<{
     preparation = "consumed";
     if (request.id === 0 || request.action !== "run" || request.javaVersion !== 21 ||
         request.language !== "java" || request.className !== "Main" ||
-        request.source !== "" || !request.classBytes?.length || assets) {
+        request.source !== "" || !request.classBytes?.length || assets || modules) {
       scope.postMessage({id:request.id,type:"error",message:"Invalid prepared Java execution",fatal:true});
       scope.close();
       return;
@@ -76,7 +87,7 @@ scope.onmessage = async ({data}: MessageEvent<{
     if (!engine) {
       if (!assets) throw Error("Missing Java runtime assets. Restart the session.");
       scope.postMessage({id:request.id,type:"phase",phase:"loading"});
-      engine = await createEngine(assets, emit);
+      engine = await makeEngine(assets,modules,request.id);
     }
     if (!(await engine.execute(request))) engine = undefined;
   } catch (error) {

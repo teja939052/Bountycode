@@ -23,6 +23,8 @@ const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const persistentJavaAssets=process.env.BOUNTYFORGE_JAVA_PERSISTENT_ASSETS==="true";
 const limitJava=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 const primeJava=process.env.BOUNTYFORGE_JAVA_PRIME_VM==="true";
+const earlyJavaModules=process.env.BOUNTYFORGE_JAVA_EARLY_MODULES==="true";
+if(earlyJavaModules&&!primeJava)throw Error("Early immutable module preparation requires disposable prime Java");
 if(limitJava && (!splitJava || skipJava)) throw Error("Java resource-limit experiment requires split workers");
 const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
 if(shareJavaModules && (!splitJava || freshJava || skipJava)) throw Error("Module handoff requires persistent split compiler workers");
@@ -157,6 +159,14 @@ try {
     writeFileSync(rust,patchRunnerStdin(readFileSync(rust,"utf8")));
     if(splitJava){
       cpSync(join(root,"java/wasm-cache.ts"),join(web,"shared/bountyforge-wasm-cache.ts"));
+      cpSync(join(root,"java/early-modules.mjs"),join(web,"shared/early-modules.mjs"));
+      cpSync(join(root,"java/early-modules.d.mts"),join(web,"shared/early-modules.d.mts"));
+      // The callback observes only manifest-verified bytes, not untrusted
+      // network chunks. The original runtime loader still owns integrity.
+      replaceOnce(join(web,"shared/runtime.ts"),"  target: Target = 'java',","  target: Target = 'java',\n  onVerifiedAsset?: (name:string,bytes:Uint8Array<ArrayBuffer>,sha256:string)=>void,");
+      replaceOnce(join(web,"shared/runtime.ts"),"return loader.loadRuntime(version, onProgress, target);","return loader.loadRuntime(version, onProgress, target, onVerifiedAsset);");
+      replaceOnce(join(web,"shared/assets.ts"),"    target: Target = 'java',","    target: Target = 'java',\n    onVerifiedAsset?: (name:string,bytes:Uint8Array<ArrayBuffer>,sha256:string)=>void,");
+      replaceOnce(join(web,"shared/assets.ts"),"        const bytes = await asset;\n        report(bytes.length);","        const bytes = await asset;\n        try { onVerifiedAsset?.(name,bytes,entry.sha256); } catch { /* optional preparation */ }\n        report(bytes.length);");
       cpSync(join(root,"java/storage-budget.mjs"),join(web,"shared/storage-budget.mjs"));
       cpSync(join(root,"java/storage-budget.d.mts"),join(web,"shared/storage-budget.d.mts"));
       cpSync(join(root,"java/runtime-asset-read.mjs"),join(web,"shared/bountyforge-runtime-asset-read.mjs"));
@@ -261,6 +271,14 @@ try {
     // worker-stage telemetry path.
     writeFileSync(rust,patchRunnerStages(readFileSync(rust,"utf8")));
     if(primeJava){
+      // Module sharing does not reuse the WASM instance or Java heap.
+      // Workers still receive verified bytes for the safe clone-miss path.
+      replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {",
+        "export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>) {");
+      replaceOnce(engine,"    return compileCachedModule(name, bytes);",
+        "    return getModule ? getModule(name, bytes) : compileCachedModule(name, bytes);");
+      cpSync(join(root,"java/module-handoff.mjs"),join(web,"shared/module-handoff.mjs"));
+      cpSync(join(root,"java/module-handoff.d.mts"),join(web,"shared/module-handoff.d.mts"));
       writeFileSync(rust,patchPrimeExecution(readFileSync(rust,"utf8").replace(/\r\n/g,"\n")));
       cpSync(join(root,"java/primed-execution-worker.ts"),join(web,"shared/runner.worker.ts"));
     }
@@ -268,7 +286,7 @@ try {
     cpSync(join(root,"host/bountyforge/runtime-trace.mjs"),join(entry,"runtime-trace.mjs"));
     cpSync(join(root,"java/runtime-trace.d.mts"),join(entry,"runtime-trace.d.mts"));
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-      writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)).replace("__BOUNTYFORGE_PRIME_VM__",JSON.stringify(primeJava)));
+      writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)).replace("__BOUNTYFORGE_PRIME_VM__",JSON.stringify(primeJava)).replace("__BOUNTYFORGE_EARLY_MODULES__",JSON.stringify(earlyJavaModules)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,process.platform==="win32"?"node_modules/.bin/tsc.cmd":"node_modules/.bin/tsc"))) run(npmCommand,[...npmPrefix,"ci"],web);

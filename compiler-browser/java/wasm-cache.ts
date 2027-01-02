@@ -37,11 +37,15 @@ async function transaction(mode: IDBTransactionMode, op: (store: IDBObjectStore)
     }catch{finish();}
   });
 }
-export async function compileCachedModule(name: string, bytes: Uint8Array<ArrayBuffer>): Promise<WebAssembly.Module> {
+export async function compileCachedModule(name: string, bytes: Uint8Array<ArrayBuffer>, verifiedSha256?: string): Promise<WebAssembly.Module> {
   let key: string|undefined;
   try {
-    const hash=await crypto.subtle.digest("SHA-256",bytes);
-    key=name+":"+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+    // Only the trusted asset loader supplies an already-verified digest.
+    // Workers without that callback still compute the digest from the bytes.
+    const hex=verifiedSha256 && /^[a-f0-9]{64}$/.test(verifiedSha256)
+      ? verifiedSha256
+      : Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+    key=name+":"+hex;
     const cached=await transaction("readonly",store=>store.get(key!));
     if(cached instanceof WebAssembly.Module)return cached;
   }catch{/* Storage is an optimization, not a dependency. */}
