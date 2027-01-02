@@ -53,3 +53,21 @@ jobs:
         run: npm run typecheck
       - name: Build compiler and application bundles
         run: npm run build
+  runtime-cache-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: compiler-browser/package-lock.json
+      - name: Install isolated browser harness
+        working-directory: compiler-browser
+        run: npm ci
+      - name: Install Chromium
+        working-directory: compiler-browser
+        run: npx playwright install --with-deps chromium
+      - name: Verify real service worker streaming and cache behavior
+        run: node compiler-browser/runtime-service-worker.browser-test.mjs
