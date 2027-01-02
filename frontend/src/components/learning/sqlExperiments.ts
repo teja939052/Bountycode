@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.062.v3":{
+    engine:"sqlExists",
+    title:"Keep customers with a paid order",
+    predictionLabel:"Predict customer IDs with a paid order",
+    predictionProjection:"exists-customer-ids",
+    resultLabel:"Customers with a paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each qualifying customer at most once."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid",help:"Use order-id:customer-id:amount-or-NULL:status rows. EXISTS checks qualifying row presence, not the projected value."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"Try 1, NULL, or amount. EXISTS returns the same Boolean result for the same rows."},
+    ],
+  },
+
   "kinetic.sql.extension.061.v3":{
     engine:"sqlNamedCte",
     title:"Name and read grouped totals",

@@ -175,4 +175,30 @@ function sqlNamedCte(input){
   return {frames,result:rows.length,rows};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte};
+function sqlExists(input){
+  const customerRaw=String(input.customers??"").trim(),customerValues=customerRaw?customerRaw.split(",").map(value=>whole(value,-10000,10000)):[];
+  if(!customerValues.length||customerValues.length>32)throw Error("Use 1–32 customer IDs.");
+  if(new Set(customerValues).size!==customerValues.length)throw Error("Customer IDs must be unique.");
+  const raw=String(input.orders??"").trim(),entries=raw?raw.split(","):[];
+  if(entries.length>32)throw Error("Use at most 32 orders.");
+  const orders=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==4)throw Error("Use order-id:customer-id:amount-or-NULL:status rows.");
+    const id=whole(fields[0],1,100000),customer=whole(fields[1],-10000,10000),rawAmount=fields[2].trim(),amount=rawAmount.toUpperCase()==="NULL"?null:whole(rawAmount,-100000,100000),status=fields[3].trim().toLowerCase();
+    if(!["paid","pending","cancelled"].includes(status))throw Error("Use paid, pending, or cancelled order status.");
+    if(!customerValues.includes(customer))throw Error("Each order must reference an input customer.");
+    return {id,customer,amount,status};
+  });
+  if(new Set(orders.map(order=>order.id)).size!==orders.length)throw Error("Order IDs must be unique.");
+  const selected=[],frames=[],projection=String(input.selectValue??"1");
+  if(!["1","NULL","amount"].includes(projection))throw Error("Choose 1, NULL, or amount for the subquery select list.");
+  for(const customer of customerValues){
+    const matching=orders.filter(order=>order.customer===customer&&order.status==="paid");
+    if(matching.length)selected.push(customer);
+    frames.push(frame("Evaluate EXISTS",`Customer ${customer}: ${matching.length} paid row(s). EXISTS depends only on whether at least one row exists; SELECT ${projection} does not change the Boolean.`,[{id:customer,customer,paidRows:matching.length,exists:matching.length?"TRUE":"FALSE",selected:matching.length?"keep":"filter out"}]));
+  }
+  frames.push(frame("Return each qualifying customer once","Multiple matching paid orders still produce one customer ID because EXISTS is a Boolean filter.",selected.map((customer,index)=>({id:index+1,customer}))));
+  return {frames,result:selected};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists};

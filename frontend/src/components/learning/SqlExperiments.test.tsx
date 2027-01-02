@@ -210,3 +210,13 @@ it("renders grouped totals from a named CTE",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows selected from the CTE: 3");
   expect(screen.getByRole("region",{name:"Name and read grouped totals"})).toBeTruthy();
 });
+
+
+it("renders EXISTS as one result per customer, independent of projection",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.062.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
+  fireEvent.change(screen.getByLabelText("Subquery select-list expression"),{target:{value:"NULL"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
+  expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();
+});

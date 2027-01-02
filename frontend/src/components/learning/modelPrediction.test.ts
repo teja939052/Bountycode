@@ -217,3 +217,16 @@ it("names grouped totals in a CTE and reads the logical rows",()=>{
  expect(model.frames[0].detail).toContain("may inline or materialize");
  expect(()=>runLab("sqlNamedCte",{rows:"1:2",name:"x;drop"})).toThrow("simple SQL CTE name");
 });
+
+
+it("keeps each customer once when any paid order exists regardless of select list",()=>{
+ const input={customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid"};
+ const selectOne=runLab("sqlExists",{...input,selectValue:"1"});
+ const selectNull=runLab("sqlExists",{...input,selectValue:"NULL"});
+ const selectAmount=runLab("sqlExists",{...input,selectValue:"amount"});
+ expect(selectOne.result).toEqual([1,2,4]);
+ expect(selectNull.result).toEqual(selectOne.result);
+ expect(selectAmount.result).toEqual(selectOne.result);
+ expect(projectPrediction(selectOne,"exists-customer-ids")).toEqual([1,2,4]);
+ expect(selectOne.frames.at(-1).detail).toContain("one customer ID");
+});
