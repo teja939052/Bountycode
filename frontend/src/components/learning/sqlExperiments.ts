@@ -306,5 +306,17 @@ export const sqlExperiments={
       {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
     ],
   },
+  "kinetic.sql.extension.069.v3":{
+    engine:"sqlSetUnion",
+    title:"Keep rows found only on the left",
+    predictionLabel:"Predict the number of EXCEPT rows",
+    predictionProjection:"union-row-count" as const,
+    resultLabel:"Distinct left-only rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
+      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
