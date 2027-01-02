@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.prism.progression.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "aptitude.algebra",
   "title": "Arithmetic progression nth term",
   "estimated_minutes": 20,
@@ -48,7 +48,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "An arithmetic progression adds the same difference at each step.",
+        "To reach term n from term 1, count the transitions between terms."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -89,7 +90,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "Start at 4 and add 3 once per transition.",
+        "Term 1 needs zero transitions; term 9 needs eight."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -127,7 +129,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Write aₙ = a₁ + (n−1)d.",
+        "Substitute first term 4, difference 3, and index 9."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -168,7 +171,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "There are 9−1 = 8 transitions from term 1 to term 9.",
+        "Compute 4 + 8×3 = 28."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -214,7 +218,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "At n=9, the formula uses 8 jumps and gives 28.",
+        "At n=1, n−1 is zero, so the formula returns the first term 4."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -250,7 +255,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "Identify the first term, common difference, and requested index.",
+        "Count n−1 transitions before applying the repeated difference."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -288,7 +294,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "One-indexed terms; constant difference for every adjacent pair."
+        "Check the formula at n=1 before using it at a later index.",
+        "Keep the index convention explicit so you do not add one extra difference."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
