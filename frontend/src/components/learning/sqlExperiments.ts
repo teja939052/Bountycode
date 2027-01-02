@@ -44,7 +44,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match the complete order-line key",
     predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
-    predictionProjection:"composite-join-keys",
+    predictionProjection:"composite-join-keys" as const,
     resultLabel:"Composite order-line matches",
     fields:[
       {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
@@ -58,7 +58,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Trace one-to-many join rows",
     predictionLabel:"Predict the number of joined rows",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
@@ -71,7 +71,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Place scores in half-open bands",
     predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
-    predictionProjection:"group-keys",
+    predictionProjection:"group-keys" as const,
     resultLabel:"Scores matched to bands",
     fields:[
       {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
@@ -85,7 +85,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Use the customer relationship predicate",
     predictionLabel:"Predict joined row count",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
@@ -98,7 +98,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Retain unmatched customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs in the customer table",initial:"1,2,3",help:"Enter every customer ID; LEFT JOIN keeps all of these rows."},
@@ -111,7 +111,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Filter order matches while retaining customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
@@ -126,7 +126,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"See WHERE reject unmatched left rows",
     predictionLabel:"Predict customer rows after the WHERE filter",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows after WHERE",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
@@ -142,7 +142,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Find customers without orders",
     predictionLabel:"Predict customer IDs with no order (e.g. [3])",
-    predictionProjection:"group-keys",
+    predictionProjection:"group-keys" as const,
     resultLabel:"Customers without orders",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer starts in the LEFT JOIN."},
@@ -157,7 +157,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match employees with their managers",
     predictionLabel:"Predict employee IDs that have a manager (e.g. [2, 3])",
-    predictionProjection:"self-join-reporting-ids",
+    predictionProjection:"self-join-reporting-ids" as const,
     resultLabel:"Employees with a manager",
     fields:[
       {key:"employees",label:"Employee ID, manager ID and name",initial:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",help:"Enter employee-id:manager-id-or-NULL:name rows. Manager IDs refer to employee IDs in this same table."},
@@ -169,7 +169,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Build the color and size catalog",
     predictionLabel:"Predict the number of color/size pairs",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Catalog combinations",
     fields:[
       {key:"left",label:"Colors",initial:"red,blue,green",help:"Three colors, one per input row."},
@@ -182,7 +182,7 @@ export const sqlExperiments={
     engine:"sqlRankPeers",
     title:"Number tied orders deterministically",
     predictionLabel:"Predict ROW_NUMBER for the selected order ID",
-    predictionProjection:"rank-peer-position",
+    predictionProjection:"rank-peer-position" as const,
     resultLabel:"Selected row number",
     fields:[
       {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"NULL amounts are excluded. Rows order by amount ascending, then ID to break ties."},
@@ -195,7 +195,7 @@ export const sqlExperiments={
     engine:"sqlRankPeers",
     title:"Dense rank distinct order amounts",
     predictionLabel:"Predict DENSE_RANK for the selected order ID",
-    predictionProjection:"rank-peer-position",
+    predictionProjection:"rank-peer-position" as const,
     resultLabel:"Selected dense rank",
     fields:[
       {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"DENSE_RANK orders non-NULL amounts descending; peers share a rank and each new amount advances by one."},
@@ -208,7 +208,7 @@ export const sqlExperiments={
     engine:"sqlRankPeers",
     title:"Rank tied order amounts with gaps",
     predictionLabel:"Predict RANK for the selected order ID",
-    predictionProjection:"rank-peer-position",
+    predictionProjection:"rank-peer-position" as const,
     resultLabel:"Selected order rank",
     fields:[
       {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"RANK orders non-NULL amounts descending; equal amounts share rank and later ranks skip occupied positions."},
@@ -220,7 +220,7 @@ export const sqlExperiments={
     engine:"sqlSargableRange",
     title:"Compare direct and wrapped timestamp filters",
     predictionLabel:"Predict the predicate shape",
-    predictionProjection:"sargable-range-shape",
+    predictionProjection:"sargable-range-shape" as const,
     resultLabel:"Timestamp filter shape",
     fields:[
       {key:"column",label:"Indexed timestamp column",initial:"created_at",help:"Use a simple timestamp column identifier."},
@@ -232,7 +232,7 @@ export const sqlExperiments={
     engine:"sqlExplainSemantics",
     title:"Inspect a database execution plan",
     predictionLabel:"Predict EXPLAIN behavior",
-    predictionProjection:"explain-mode",
+    predictionProjection:"explain-mode" as const,
     resultLabel:"Plan inspection mode",
     fields:[
       {key:"command",label:"Plan inspection command",initial:"EXPLAIN",help:"EXPLAIN requests a plan; EXPLAIN ANALYZE executes the statement in supporting DBMSs. Actual plan details require a live DBMS and differ by dialect."},
@@ -243,7 +243,7 @@ export const sqlExperiments={
     engine:"sqlIndexMaintenance",
     title:"Trace index storage and write work",
     predictionLabel:"Predict secondary indexes maintained",
-    predictionProjection:"index-maintenance-count",
+    predictionProjection:"index-maintenance-count" as const,
     resultLabel:"Indexes maintained by this mutation",
     fields:[
       {key:"indexCount",label:"Secondary index count",initial:"3",help:"This counts structures, not bytes or query cost."},
@@ -255,7 +255,7 @@ export const sqlExperiments={
     engine:"sqlIndexPrefix",
     title:"Trace a composite B-tree prefix",
     predictionLabel:"Predict the usable leading key prefix length",
-    predictionProjection:"index-prefix-length",
+    predictionProjection:"index-prefix-length" as const,
     resultLabel:"Structurally constrained key positions",
     fields:[
       {key:"keys",label:"Composite index key order",initial:"tenant_id,created_at",help:"List index keys in leading-to-trailing order, separated by commas."},
@@ -267,7 +267,7 @@ export const sqlExperiments={
     engine:"sqlTransactionDecision",
     title:"Keep related writes atomic",
     predictionLabel:"Predict the transaction decision",
-    predictionProjection:"transaction-decision",
+    predictionProjection:"transaction-decision" as const,
     resultLabel:"Transaction decision",
     fields:[
       {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
@@ -283,7 +283,7 @@ export const sqlExperiments={
     engine:"sqlSavepoint",
     title:"Undo only work after a savepoint",
     predictionLabel:"Predict the savepoint outcome",
-    predictionProjection:"savepoint-result",
+    predictionProjection:"savepoint-result" as const,
     resultLabel:"Savepoint outcome",
     fields:[
       {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50,C:20",help:"Use distinct account:balance pairs separated by commas."},
@@ -300,7 +300,7 @@ export const sqlExperiments={
     engine:"sqlTransactionDecision",
     title:"Roll back an unsuccessful transfer",
     predictionLabel:"Predict the transaction decision",
-    predictionProjection:"transaction-decision",
+    predictionProjection:"transaction-decision" as const,
     resultLabel:"Transaction decision",
     fields:[
       {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
@@ -315,7 +315,7 @@ export const sqlExperiments={
     engine:"sqlTransactionDecision",
     title:"Commit a completed transfer",
     predictionLabel:"Predict the transaction decision",
-    predictionProjection:"transaction-decision",
+    predictionProjection:"transaction-decision" as const,
     resultLabel:"Transaction decision",
     fields:[
       {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
@@ -330,7 +330,7 @@ export const sqlExperiments={
     engine:"sqlCreateTable",
     title:"Define an empty relation",
     predictionLabel:"Predict rows immediately after CREATE TABLE",
-    predictionProjection:"created-table-row-count",
+    predictionProjection:"created-table-row-count" as const,
     resultLabel:"Rows in the new table",
     fields:[
       {key:"tableName",label:"Table name",initial:"items",help:"Use a simple table identifier."},
@@ -342,7 +342,7 @@ export const sqlExperiments={
     engine:"sqlDelete",
     title:"Delete rows selected by WHERE",
     predictionLabel:"Predict rows removed by DELETE",
-    predictionProjection:"deleted-row-count",
+    predictionProjection:"deleted-row-count" as const,
     resultLabel:"Rows removed",
     fields:[
       {key:"rows",label:"Current ID:value rows",initial:"1:expired,2:active,3:cancelled",help:"Enter comma-separated ID:value rows."},
@@ -354,7 +354,7 @@ export const sqlExperiments={
     engine:"sqlUpdate",
     title:"Update rows selected by WHERE",
     predictionLabel:"Predict rows changed by UPDATE",
-    predictionProjection:"updated-row-count",
+    predictionProjection:"updated-row-count" as const,
     resultLabel:"Rows changed",
     fields:[
       {key:"rows",label:"Current ID:price rows",initial:"1:10,2:15,3:20",help:"Enter comma-separated ID:value rows."},
@@ -367,7 +367,7 @@ export const sqlExperiments={
     engine:"sqlInsertExplicit",
     title:"Map INSERT values to explicit columns",
     predictionLabel:"Predict inserted row count",
-    predictionProjection:"insert-row-count",
+    predictionProjection:"insert-row-count" as const,
     resultLabel:"Rows inserted by the teaching model",
     fields:[
       {key:"schemaColumns",label:"Table column order",initial:"id,name,price",help:"Change table order to see that the explicit INSERT column list still controls value mapping."},
@@ -380,7 +380,7 @@ export const sqlExperiments={
     engine:"sqlCheckConstraint",
     title:"Check the price domain",
     predictionLabel:"Predict accepted rows under CHECK",
-    predictionProjection:"check-accepted-count",
+    predictionProjection:"check-accepted-count" as const,
     resultLabel:"Accepted CHECK rows",
     fields:[
       {key:"rows",label:"Row ID:price values",initial:"a:-1,b:0,c:5,d:NULL",help:"CHECK(price >= 0) rejects negative prices. A NULL comparison is UNKNOWN."},
@@ -392,7 +392,7 @@ export const sqlExperiments={
     engine:"sqlUniqueConstraint",
     title:"Enforce alternate key uniqueness",
     predictionLabel:"Predict accepted rows under UNIQUE",
-    predictionProjection:"unique-accepted-count",
+    predictionProjection:"unique-accepted-count" as const,
     resultLabel:"Accepted UNIQUE rows",
     fields:[
       {key:"rows",label:"Row ID:unique value attempts",initial:"a:a@x,b:b@x,c:a@x,d:NULL,e:NULL",help:"Duplicate non-NULL values are rejected. Choose a NULL policy because implementations differ."},
@@ -404,7 +404,7 @@ export const sqlExperiments={
     engine:"sqlForeignKey",
     title:"Validate child references",
     predictionLabel:"Predict accepted child rows",
-    predictionProjection:"foreign-key-accepted-count",
+    predictionProjection:"foreign-key-accepted-count" as const,
     resultLabel:"Accepted child rows",
     fields:[
       {key:"parents",label:"Existing parent primary keys",initial:"1,2,3",help:"Referenced parent keys are unique and non-NULL."},
@@ -416,7 +416,7 @@ export const sqlExperiments={
     engine:"sqlPrimaryKey",
     title:"Enforce primary key identity",
     predictionLabel:"Predict accepted rows under the primary key",
-    predictionProjection:"primary-key-accepted-count",
+    predictionProjection:"primary-key-accepted-count" as const,
     resultLabel:"Accepted primary-key rows",
     fields:[
       {key:"rows",label:"Key:value insert attempts",initial:"1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC",help:"Each row is a separate insert attempt. Primary keys must be non-NULL and unique."},
@@ -427,7 +427,7 @@ export const sqlExperiments={
     engine:"sqlSetUnion",
     title:"Keep rows found only on the left",
     predictionLabel:"Predict the number of EXCEPT rows",
-    predictionProjection:"union-row-count",
+    predictionProjection:"union-row-count" as const,
     resultLabel:"Distinct left-only rows",
     fields:[
       {key:"left",label:"First query values",initial:"1,2,2,NULL,4",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
@@ -440,7 +440,7 @@ export const sqlExperiments={
     engine:"sqlSetUnion",
     title:"Find shared distinct result rows",
     predictionLabel:"Predict the number of distinct shared rows",
-    predictionProjection:"union-row-count",
+    predictionProjection:"union-row-count" as const,
     resultLabel:"Shared INTERSECT rows",
     fields:[
       {key:"left",label:"First query values",initial:"1,2,2,NULL",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
@@ -453,7 +453,7 @@ export const sqlExperiments={
     engine:"sqlSetUnion",
     title:"Append set rows and preserve duplicates",
     predictionLabel:"Predict the number of rows after UNION ALL",
-    predictionProjection:"union-row-count",
+    predictionProjection:"union-row-count" as const,
     resultLabel:"Rows preserved by UNION ALL",
     fields:[
       {key:"left",label:"First query values",initial:"1,2,2",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
@@ -466,7 +466,7 @@ export const sqlExperiments={
     engine:"sqlSetUnion",
     title:"Combine sets and remove duplicates",
     predictionLabel:"Predict the number of rows after UNION",
-    predictionProjection:"union-row-count",
+    predictionProjection:"union-row-count" as const,
     resultLabel:"Distinct UNION rows",
     fields:[
       {key:"left",label:"First query values",initial:"1,2,2,4",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
@@ -479,7 +479,7 @@ export const sqlExperiments={
     engine:"sqlAll",
     title:"Compare a value with ALL subquery values",
     predictionLabel:"Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)",
-    predictionProjection:"all-comparison-truth",
+    predictionProjection:"all-comparison-truth" as const,
     resultLabel:"ALL comparison truth",
     fields:[
       {key:"candidate",label:"Candidate value",initial:"10",help:"The comparison is candidate > ALL (subquery values). Use an integer or NULL."},
@@ -491,7 +491,7 @@ export const sqlExperiments={
     engine:"sqlCorrelatedMean",
     title:"Compare each employee with their department mean",
     predictionLabel:"Predict employee IDs above their own department mean",
-    predictionProjection:"correlated-mean-ids",
+    predictionProjection:"correlated-mean-ids" as const,
     resultLabel:"Employees above department mean",
     fields:[
       {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
@@ -502,7 +502,7 @@ export const sqlExperiments={
     engine:"sqlExists",
     title:"Find customers with no paid order",
     predictionLabel:"Predict customer IDs with no paid order",
-    predictionProjection:"exists-customer-ids",
+    predictionProjection:"exists-customer-ids" as const,
     resultLabel:"Customers with no paid order",
     fields:[
       {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each customer for whom the correlated subquery has no paid row."},
@@ -516,7 +516,7 @@ export const sqlExperiments={
     engine:"sqlExists",
     title:"Keep customers with a paid order",
     predictionLabel:"Predict customer IDs with a paid order",
-    predictionProjection:"exists-customer-ids",
+    predictionProjection:"exists-customer-ids" as const,
     resultLabel:"Customers with a paid order",
     fields:[
       {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each qualifying customer at most once."},
@@ -529,7 +529,7 @@ export const sqlExperiments={
     engine:"sqlNamedCte",
     title:"Name and read grouped totals",
     predictionLabel:"Predict rows in the named totals relation",
-    predictionProjection:"cte-row-count",
+    predictionProjection:"cte-row-count" as const,
     resultLabel:"Rows selected from the CTE",
     fields:[
       {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
@@ -541,7 +541,7 @@ export const sqlExperiments={
     engine:"sqlDerivedTable",
     title:"Filter a derived department table",
     predictionLabel:"Predict groups kept by the outer query",
-    predictionProjection:"derived-table-group-count",
+    predictionProjection:"derived-table-group-count" as const,
     resultLabel:"Groups kept by the outer query",
     fields:[
       {key:"rows",label:"Department:employee rows",initial:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",help:"The inner GROUP BY counts employees per department before the outer filter runs."},
@@ -554,7 +554,7 @@ export const sqlExperiments={
     engine:"sqlInSubquery",
     title:"Trace IN subquery membership",
     predictionLabel:"Predict the IN result (TRUE, FALSE, or UNKNOWN)",
-    predictionProjection:"in-subquery-truth",
+    predictionProjection:"in-subquery-truth" as const,
     resultLabel:"IN membership truth",
     fields:[
       {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
@@ -566,7 +566,7 @@ export const sqlExperiments={
     engine:"sqlScalarSubquery",
     title:"Check scalar subquery cardinality",
     predictionLabel:"Predict the scalar result (number, NULL, or ERROR)",
-    predictionProjection:"scalar-subquery-result",
+    predictionProjection:"scalar-subquery-result" as const,
     resultLabel:"Scalar subquery result",
     fields:[
       {key:"values",label:"One-column subquery result rows",initial:"42",help:"Use zero, one, or multiple comma-separated values to inspect scalar cardinality. An ungrouped AVG still returns one row, whose value is NULL when its input is empty."},
@@ -577,7 +577,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Keep every customer",
     predictionLabel:"Predict rows after keeping all customers",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Right-preserved order/customer rows",
     fields:[
       {key:"left",label:"Order customer IDs",initial:"1,1,3",help:"Two orders match customer 1, one matches customer 3; order 5 has no customer in this input."},
@@ -590,7 +590,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Reconcile both catalogs",
     predictionLabel:"Predict rows in the full reconciliation",
-    predictionProjection:"join-row-count",
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Reconciliation rows",
     fields:[
       {key:"left",label:"Inventory item IDs",initial:"A,B,C",help:"Every item appears in the FULL OUTER result."},

@@ -1,0 +1,1203 @@
+{
+  "postgresMajor": 17,
+  "scenarios": {
+    "nonrepeatable": {
+      "read committed": {
+        "result": 20,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Establish T1's first observation of the same row."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 20 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T2 writes the new row version."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "20",
+            "detail": "Reread the same row after T2 commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "repeatable read": {
+        "result": 10,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at REPEATABLE READ."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Establish T1's first observation of the same row."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 20 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T2 writes the new row version."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Reread the same row after T2 commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      }
+    },
+    "phantom": {
+      "read committed": {
+        "result": 2,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, salary integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private salary relation."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 150), (2, 80)",
+            "observation": "INSERT 0 2",
+            "detail": "Exactly one starting row satisfies salary > 100."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE salary > 100",
+            "observation": "1",
+            "detail": "Count the rows meeting the predicate."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "INSERT INTO demo VALUES (3, 200)",
+            "observation": "INSERT 0 1",
+            "detail": "Insert another qualifying row."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE salary > 100",
+            "observation": "2",
+            "detail": "Repeat the identical predicate after the insertion commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "repeatable read": {
+        "result": 1,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, salary integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private salary relation."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 150), (2, 80)",
+            "observation": "INSERT 0 2",
+            "detail": "Exactly one starting row satisfies salary > 100."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at REPEATABLE READ."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE salary > 100",
+            "observation": "1",
+            "detail": "Count the rows meeting the predicate."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "INSERT INTO demo VALUES (3, 200)",
+            "observation": "INSERT 0 1",
+            "detail": "Insert another qualifying row."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE salary > 100",
+            "observation": "1",
+            "detail": "Repeat the identical predicate after the insertion commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      }
+    },
+    "lost-update": {
+      "stale write": {
+        "result": 6,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 5)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "5",
+            "detail": "Read the starting counter into application memory."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "5",
+            "detail": "The overlapping transaction reads the same counter."
+          },
+          {
+            "session": "T1",
+            "sql": "UPDATE demo SET value = 6 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T1 applies its increment."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 6 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T2 uses the current database value or the stale application value."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "6",
+            "detail": "Observe the committed counter after both increments."
+          }
+        ]
+      },
+      "atomic increment": {
+        "result": 7,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 5)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "5",
+            "detail": "Read the starting counter into application memory."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "5",
+            "detail": "The overlapping transaction reads the same counter."
+          },
+          {
+            "session": "T1",
+            "sql": "UPDATE demo SET value = value + 1 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T1 applies its increment."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = value + 1 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T2 uses the current database value or the stale application value."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "7",
+            "detail": "Observe the committed counter after both increments."
+          }
+        ]
+      }
+    },
+    "write-skew": {
+      "repeatable read": {
+        "result": 0,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, on_duty boolean NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "The application invariant is at least one doctor on duty; no table constraint enforces it."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, true), (2, true)",
+            "observation": "INSERT 0 2",
+            "detail": "Two doctors initially cover the shift."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at REPEATABLE READ."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at REPEATABLE READ."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "2",
+            "detail": "T1 checks the shared application invariant."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "2",
+            "detail": "T2 checks the same state before either writes."
+          },
+          {
+            "session": "T1",
+            "sql": "UPDATE demo SET on_duty = false WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T1 writes one row."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET on_duty = false WHERE id = 2",
+            "observation": "UPDATE 1",
+            "detail": "T2 writes a different row; no same-row write conflict."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "0",
+            "detail": "Check the invariant in the final committed data."
+          }
+        ]
+      },
+      "serializable": {
+        "result": 1,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, on_duty boolean NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "The application invariant is at least one doctor on duty; no table constraint enforces it."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, true), (2, true)",
+            "observation": "INSERT 0 2",
+            "detail": "Two doctors initially cover the shift."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at SERIALIZABLE."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at SERIALIZABLE."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "2",
+            "detail": "T1 checks the shared application invariant."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "2",
+            "detail": "T2 checks the same state before either writes."
+          },
+          {
+            "session": "T1",
+            "sql": "UPDATE demo SET on_duty = false WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "T1 writes one row."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET on_duty = false WHERE id = 2",
+            "observation": "UPDATE 1",
+            "detail": "T2 writes a different row; no same-row write conflict."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "SQLSTATE 40001",
+            "detail": "PostgreSQL rejects this serializable transaction; retry the whole transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT count(*) FROM demo WHERE on_duty",
+            "observation": "1",
+            "detail": "Check the invariant in the final committed data."
+          }
+        ]
+      }
+    },
+    "read-committed": {
+      "read committed": {
+        "result": "10,20",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 20 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "The writer has changed its own version but has not committed."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Read while T2 is uncommitted; PostgreSQL does not expose dirty values."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "20",
+            "detail": "Reread the same row after T2 commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "read uncommitted": {
+        "result": "10,20",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ UNCOMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ UNCOMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 20 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "The writer has changed its own version but has not committed."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Read while T2 is uncommitted; PostgreSQL does not expose dirty values."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "20",
+            "detail": "Reread the same row after T2 commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "repeatable read": {
+        "result": "10,10",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at REPEATABLE READ."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "UPDATE demo SET value = 20 WHERE id = 1",
+            "observation": "UPDATE 1",
+            "detail": "The writer has changed its own version but has not committed."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Read while T2 is uncommitted; PostgreSQL does not expose dirty values."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT value FROM demo WHERE id = 1",
+            "observation": "10",
+            "detail": "Reread the same row after T2 commits."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      }
+    },
+    "serializable": {
+      "read committed": {
+        "result": 2,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (customer_id integer PRIMARY KEY)",
+            "observation": "CREATE TABLE",
+            "detail": "A single-capacity booking is an application invariant, not a UNIQUE constraint on a slot."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "0",
+            "detail": "T1 checks the shared application invariant."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "0",
+            "detail": "T2 checks the same state before either writes."
+          },
+          {
+            "session": "T1",
+            "sql": "INSERT INTO demo VALUES (1)",
+            "observation": "INSERT 0 1",
+            "detail": "T1 writes one row."
+          },
+          {
+            "session": "T2",
+            "sql": "INSERT INTO demo VALUES (2)",
+            "observation": "INSERT 0 1",
+            "detail": "T2 writes a different row; no same-row write conflict."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "2",
+            "detail": "Check the invariant in the final committed data."
+          }
+        ]
+      },
+      "serializable": {
+        "result": 1,
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (customer_id integer PRIMARY KEY)",
+            "observation": "CREATE TABLE",
+            "detail": "A single-capacity booking is an application invariant, not a UNIQUE constraint on a slot."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at SERIALIZABLE."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at SERIALIZABLE."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "0",
+            "detail": "T1 checks the shared application invariant."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "0",
+            "detail": "T2 checks the same state before either writes."
+          },
+          {
+            "session": "T1",
+            "sql": "INSERT INTO demo VALUES (1)",
+            "observation": "INSERT 0 1",
+            "detail": "T1 writes one row."
+          },
+          {
+            "session": "T2",
+            "sql": "INSERT INTO demo VALUES (2)",
+            "observation": "INSERT 0 1",
+            "detail": "T2 writes a different row; no same-row write conflict."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "SQLSTATE 40001",
+            "detail": "PostgreSQL rejects this serializable transaction; retry the whole transaction."
+          },
+          {
+            "session": "Setup",
+            "sql": "SELECT count(*) FROM demo",
+            "observation": "1",
+            "detail": "Check the invariant in the final committed data."
+          }
+        ]
+      }
+    },
+    "shared-lock": {
+      "share": {
+        "result": "allowed",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE",
+            "observation": "1",
+            "detail": "Acquire an explicit PostgreSQL row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE NOWAIT",
+            "observation": "1",
+            "detail": "Observe a compatible lock or an ordinary MVCC read."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE NOWAIT",
+            "observation": "1",
+            "detail": "Retry after T1 releases the row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "update": {
+        "result": "blocked",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE",
+            "observation": "1",
+            "detail": "Acquire an explicit PostgreSQL row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE NOWAIT",
+            "observation": "SQLSTATE 55P03",
+            "detail": "NOWAIT returns SQLSTATE 55P03 on a conflicting lock; ordinary MVCC reads do not request this row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "ROLLBACK",
+            "observation": "ROLLBACK",
+            "detail": "Clear the failed transaction before retrying."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE NOWAIT",
+            "observation": "1",
+            "detail": "Retry after T1 releases the row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      }
+    },
+    "exclusive-lock": {
+      "share": {
+        "result": "blocked",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE",
+            "observation": "1",
+            "detail": "Acquire an explicit PostgreSQL row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE NOWAIT",
+            "observation": "SQLSTATE 55P03",
+            "detail": "NOWAIT returns SQLSTATE 55P03 on a conflicting lock; ordinary MVCC reads do not request this row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "ROLLBACK",
+            "observation": "ROLLBACK",
+            "detail": "Clear the failed transaction before retrying."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR SHARE NOWAIT",
+            "observation": "1",
+            "detail": "Retry after T1 releases the row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "update": {
+        "result": "blocked",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE",
+            "observation": "1",
+            "detail": "Acquire an explicit PostgreSQL row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE NOWAIT",
+            "observation": "SQLSTATE 55P03",
+            "detail": "NOWAIT returns SQLSTATE 55P03 on a conflicting lock; ordinary MVCC reads do not request this row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "ROLLBACK",
+            "observation": "ROLLBACK",
+            "detail": "Clear the failed transaction before retrying."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE NOWAIT",
+            "observation": "1",
+            "detail": "Retry after T1 releases the row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      },
+      "plain select": {
+        "result": "allowed",
+        "steps": [
+          {
+            "session": "Setup",
+            "sql": "CREATE TABLE demo (id integer PRIMARY KEY, value integer NOT NULL)",
+            "observation": "CREATE TABLE",
+            "detail": "Initialize a private synthetic table."
+          },
+          {
+            "session": "Setup",
+            "sql": "INSERT INTO demo VALUES (1, 10)",
+            "observation": "INSERT 0 1",
+            "detail": "Commit the initial row before either transaction opens."
+          },
+          {
+            "session": "T1",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T1",
+            "sql": "SELECT id FROM demo WHERE id = 1 FOR UPDATE",
+            "observation": "1",
+            "detail": "Acquire an explicit PostgreSQL row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1",
+            "observation": "1",
+            "detail": "Observe a compatible lock or an ordinary MVCC read."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T1",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          },
+          {
+            "session": "T2",
+            "sql": "BEGIN ISOLATION LEVEL READ COMMITTED",
+            "observation": "BEGIN",
+            "detail": "Open a transaction at READ COMMITTED."
+          },
+          {
+            "session": "T2",
+            "sql": "SELECT id FROM demo WHERE id = 1",
+            "observation": "1",
+            "detail": "Retry after T1 releases the row lock."
+          },
+          {
+            "session": "T2",
+            "sql": "COMMIT",
+            "observation": "COMMIT",
+            "detail": "Commit the transaction."
+          }
+        ]
+      }
+    }
+  }
+}

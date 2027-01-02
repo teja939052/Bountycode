@@ -126,7 +126,7 @@ it("selects only unmatched left rows with WHERE right-key IS NULL",()=>{
  });
  expect(model.result).toEqual([[3,null]]);
  expect(projectPrediction(model,"group-keys")).toEqual([3]);
- expect(model.frames.at(-1).detail).toContain("non-null right key IS NULL");
+ expect(model.frames.some(frame=>frame.detail.includes("non-null right key IS NULL"))).toBe(true);
  expect(()=>runLab("sqlJoin",{left:"1",right:"1",mode:"LEFT",whereRightIsNull:"true"})).toThrow("Right-key IS NULL requires a WHERE filter");
 });
 
@@ -228,7 +228,7 @@ it("keeps each customer once when any paid order exists regardless of select lis
  expect(selectNull.result).toEqual(selectOne.result);
  expect(selectAmount.result).toEqual(selectOne.result);
  expect(projectPrediction(selectOne,"exists-customer-ids")).toEqual([1,2,4]);
- expect(selectOne.frames.at(-1).detail).toContain("one customer ID");
+ expect(selectOne.frames.at(-1).detail).toContain("at most once");
 });
 
 
@@ -413,7 +413,7 @@ it("rolls back only changes after a savepoint and keeps earlier pending work",()
  const model=runLab("sqlSavepoint",{accounts:"A:100,B:50,C:20",firstFrom:"A",firstTo:"B",firstAmount:"10",optionalFrom:"B",optionalTo:"C",optionalAmount:"15"});
  expect(model.result).toBe("ROLLED BACK TO SAVEPOINT");
  expect(model.rows.map(row=>row.balance)).toEqual([90,60,20]);
- expect(model.frames[2].cells.map(cell=>cell.value)).toContain("balance=45");
+ expect(model.frames[2].cells.map(cell=>cell.value)).toContain("account=B · balance=45");
  expect(model.frames.at(-1).detail).toContain("still open and uncommitted");
  expect(projectPrediction(model,"savepoint-result")).toBe("ROLLED BACK TO SAVEPOINT");
 });
@@ -426,7 +426,7 @@ it("keeps debit and credit atomic when the second write fails",()=>{
  const failed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT",failAfterDebit:"true"});
  expect(failed.result).toBe("ROLLBACK");
  expect(failed.rows.map(row=>row.balance)).toEqual([100,50]);
- expect(failed.frames.at(-1).detail).toContain("no partial committed transfer");
+ expect(failed.frames.some(frame=>frame.detail.includes("no partial transfer is committed"))).toBe(true);
 });
 
 
@@ -787,12 +787,11 @@ it("checks SQL scalar projection, three-valued predicates, ordering and aggregat
 
 it("keeps every currently mapped Chat 3 extension bound to a capability",()=>{
  const profiles=capabilityProfiles();
- const ranges=[["sql",14,90],["oop",11,50],["dbms",14,57],["dbms",66,75],["os",14,75],["cn",14,65],["git_se",13,55],["interview",20,70]] as const;
+ const ranges=[["sql",14,90],["oop",11,50],["dbms",14,75],["os",14,75],["cn",14,65],["git_se",13,55],["interview",20,70]] as const;
  for(const [domain,start,end] of ranges)for(let i=start;i<=end;i++){
   const id="kinetic."+domain+".extension."+String(i).padStart(3,"0")+".v3";
   expect(profiles[id],id).toBeDefined();
  }
- // DBMS 058–065 intentionally not asserted until real PostgreSQL evidence is available.
 });
 it("matches bounded LIKE wildcard inputs without exponential backtracking",()=>{
  expect(runLab("sqlProjection020",{state:",%"}).result).toBe("TRUE");
@@ -800,4 +799,25 @@ it("matches bounded LIKE wildcard inputs without exponential backtracking",()=>{
  expect(runLab("sqlProjection020",{state:"😀,_"}).result).toBe("TRUE");
  expect(runLab("sqlProjection020",{state:"a".repeat(49)+"b,"+"%a".repeat(24)+"z"}).result).toBe("FALSE");
  expect(()=>runLab("gitSe024",{state:"off,invalid"})).toThrow();
+});
+
+it("replays real PostgreSQL transaction observations and rejects unrecorded schedules",()=>{
+ for(const [engine,mode,result] of [
+  ["pgNonrepeatableRead","read committed",20],["pgNonrepeatableRead","repeatable read",10],
+  ["pgPhantomRead","read committed",2],["pgPhantomRead","repeatable read",1],
+  ["pgLostUpdate","stale write",6],["pgLostUpdate","atomic increment",7],
+  ["pgWriteSkew","repeatable read",0],["pgWriteSkew","serializable",1],
+  ["pgReadCommitted","read committed","10,20"],["pgReadCommitted","read uncommitted","10,20"],["pgReadCommitted","repeatable read","10,10"],
+  ["pgSerializable","read committed",2],["pgSerializable","serializable",1],
+  ["pgSharedLock","share","allowed"],["pgSharedLock","update","blocked"],
+  ["pgExclusiveLock","share","blocked"],["pgExclusiveLock","update","blocked"],["pgExclusiveLock","plain select","allowed"],
+ ] as const){
+  const replay=runLab(engine,{mode});
+  expect(replay.result).toBe(result);
+  expect(replay.observedReplay).toMatchObject({database:"PostgreSQL"});
+  expect(replay.frames.at(-1).rows.length).toBe(replay.frames.length);
+ }
+ expect(runLab("pgSerializable",{mode:"serializable"}).frames.some(frame=>frame.cells.some(cell=>cell.value==="SQLSTATE 40001"))).toBe(true);
+ expect(runLab("pgExclusiveLock",{mode:"share"}).frames.some(frame=>frame.cells.some(cell=>cell.value==="SQLSTATE 55P03"))).toBe(true);
+ expect(()=>runLab("pgSharedLock",{mode:"unrecorded"})).toThrow("Choose one observed schedule");
 });

@@ -111,7 +111,10 @@ it("shows unmatched left rows with NULL on the right",async()=>{
   fireEvent.change(await screen.findByLabelText("Predict the number of customer rows retained"),{target:{value:"4"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
-  expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
+  const next=screen.getByRole("button",{name:"Next"});
+  for(let i=0;i<16&&!next.hasAttribute("disabled");i++)fireEvent.click(next);
+  expect(next).toBeDisabled();
+  expect(within(screen.getByRole("table",{name:"Retain unmatched customers"})).getAllByText("NULL").length).toBeGreaterThan(0);
 });
 
 
@@ -214,8 +217,9 @@ it("renders grouped totals from a named CTE",async()=>{
 
 it("renders EXISTS as one result per customer, independent of projection",async()=>{
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.062.v3"/>);
-  fireEvent.change(await screen.findByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
+  const prediction=await screen.findByLabelText("Predict customer IDs with a paid order");
   fireEvent.change(screen.getByLabelText("Subquery select-list expression"),{target:{value:"NULL"}});
+  fireEvent.change(prediction,{target:{value:"[1,2,4]"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
   expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();

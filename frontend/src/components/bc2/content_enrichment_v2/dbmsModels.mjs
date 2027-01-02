@@ -1,4 +1,5 @@
 // Public relational teaching models. SQL is illustrative; reference tests use real databases.
+import {dbmsPostgresModels} from './dbmsPostgresReplay.mjs';
 const cell=(label,value)=>({label,value:String(value)});
 function integer(value,min=0,max=9999){
   if(!["string","number"].includes(typeof value)||!String(value).trim()||!Number.isSafeInteger(Number(value))||Number(value)<min||Number(value)>max)throw Error(`Use a whole number from ${min} to ${max}.`);
@@ -367,4 +368,4 @@ function joinStrategy(input){
   else {frames.push(frame("Build a hash lookup","Build the abstract lookup from the unique department IDs.",[cell("Keys",parents.join(","))]));for(const c of children){const found=map.has(c.parent);if(found)output.push({parent:c.parent,child:c.id});frames.push(frame("Probe the lookup","Probe the employee department ID; unmatched rows do not enter this inner join.",[cell("Child",c.id),cell("Parent",c.parent),cell("Match",found?"yes":"no")]))}}
   return {frames,result:output.length,rows:output};
 }
-export const dbmsModels={walOrdering,checkpointBoundary,logRecovery,indexAccess,secondaryLookup,joinStrategy,fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+export const dbmsModels={...dbmsPostgresModels,walOrdering,checkpointBoundary,logRecovery,indexAccess,secondaryLookup,joinStrategy,fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};

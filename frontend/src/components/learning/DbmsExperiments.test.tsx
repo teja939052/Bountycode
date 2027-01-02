@@ -36,3 +36,21 @@ it("does not silently present a hypothetical dirty read as PostgreSQL behavior",
   fireEvent.click(screen.getByRole("button",{name:"Next"}));
   expect(screen.getByText(/It is not PostgreSQL behavior/)).toBeInTheDocument();
 });
+
+it("predicts a real PostgreSQL reread, compares isolation levels, and exposes the recorded source",async()=>{
+  render(<ConceptExperiment skill="dbms.isolation" lessonId="kinetic.dbms.extension.058.v3"/>);
+  const prediction=await screen.findByLabelText("Predict T1’s second value");
+  fireEvent.change(prediction,{target:{value:"20"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("T1 reread: 20");
+  expect(screen.getByText(/each statement and response was observed in a disposable database/)).toBeInTheDocument();
+  expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("BEGIN ISOLATION LEVEL READ COMMITTED");
+  fireEvent.change(screen.getByLabelText("Recorded schedule"),{target:{value:"repeatable read"}});
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  fireEvent.change(prediction,{target:{value:"10"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+  expect(screen.getByRole("status")).toHaveTextContent("T1 reread: 10");
+  expect(screen.getByLabelText("Compare experiments")).toHaveTextContent("20 → 10");
+  expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("BEGIN ISOLATION LEVEL REPEATABLE READ");
+});
