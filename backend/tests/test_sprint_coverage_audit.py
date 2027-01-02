@@ -280,3 +280,17 @@ def test_without_replacement_probability_keeps_scored_answer_private():
         package, skill_ids=set(audit.all_canonical_ids()),
         prerequisite_skills=set(audit.all_canonical_ids()),
     )
+
+
+def test_functional_dependency_lesson_keeps_scored_answer_private():
+    path = audit.ROOT / "backend/app/content/lesson_packages/sql.normalization.fds.01.json"
+    package = audit.LessonPackage.model_validate_json(path.read_bytes())
+
+    scored = [activity for activity in package.activities if activity.scored]
+    assert len(scored) == 1
+    assert scored[0].assessment_ref == "sql.normalization.fds.01.assess"
+    assert "expected" not in scored[0].parameters
+    assert not audit.validate_lesson_package(
+        package, skill_ids=set(audit.all_canonical_ids()),
+        prerequisite_skills=set(audit.all_canonical_ids()),
+    )
