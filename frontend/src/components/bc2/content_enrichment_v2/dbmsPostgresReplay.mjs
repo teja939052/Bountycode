@@ -1,6 +1,7 @@
 // Public teaching replays captured by test_teja_dbms_concurrency_replay_postgres.py.
 // No connection, arbitrary SQL execution, invented concurrency schedule, or hidden grading data.
 import observations from './dbmsPostgresObservations.json' with {type:'json'};
+import indexPlan from './dbmsPostgresIndexPlan.json' with {type:'json'};
 
 const scenarios={
   pgNonrepeatableRead:'nonrepeatable',
@@ -33,6 +34,28 @@ function replay(scenario,input){
     stage:'Recorded statement '+(index+1)+' of '+steps.length,
   }));
   return {frames,result,source,observedReplay:{database:'PostgreSQL',major:observations.postgresMajor}};
+}
+
+export function replayPostgresIndexPlan(){
+  const source=`-- Captured PostgreSQL ${indexPlan.postgresMajor} reference fixture; fixed rows, separate from the editable model input.\n${indexPlan.query};`;
+  return {
+    source,
+    frames:[{
+      title:'Captured PostgreSQL query plan',
+      detail:`EXPLAIN ANALYZE observed ${indexPlan.rowCount} result rows for this fixed fixture. PostgreSQL chose a nested loop with a bitmap index lookup; other statistics or settings may produce another plan.`,
+      cells:[
+        {label:'Database',value:`PostgreSQL ${indexPlan.postgresMajor}`,active:true},
+        {label:'Observed result rows',value:String(indexPlan.rowCount),active:true},
+        {label:'Index',value:'children_parent_id_idx'},
+      ],
+      headers:['Plan node','Relation or index','Estimated rows','Actual rows'],
+      rows:indexPlan.nodes.map(node=>[node.type,node.index??node.relation??'—',node.estimatedRows,node.actualRows]),
+      rowIds:indexPlan.nodes.map((_,i)=>`plan-${i+1}`),
+      stage:'Observed EXPLAIN ANALYZE tree',
+    }],
+    result:indexPlan.rowCount,
+    observedReplay:{database:'PostgreSQL',major:indexPlan.postgresMajor,kind:'query-plan'},
+  };
 }
 
 export const dbmsPostgresModels=Object.fromEntries(
