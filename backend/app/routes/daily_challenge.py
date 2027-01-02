@@ -123,13 +123,13 @@ async def get_daily_challenge(user=Depends(get_current_user), session: AsyncSess
     result = await daily_problem.get_today_problem(user=user, session=session)
     problem = result["problem"]
     return {
-        "status": "already_completed" if result.get("already_completed") else "new",
+        "status": "completed" if result.get("already_completed") else "attempted" if result.get("already_attempted") else "new",
         "today": result["date"],
         "problem": problem,
         "mission_problems": [{**problem, "domain": "coding"}],
         "weak_domains": ["coding"],
-        "score": 100 if result.get("already_completed") else None,
-        "completed_at": None,
+        "score": result.get("score"),
+        "completed_at": result.get("completed_at"),
     }
 
 
