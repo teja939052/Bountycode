@@ -47,6 +47,33 @@ async def test_picker_uses_only_released_topic_matched_coding_questions(monkeypa
 
 
 @pytest.mark.asyncio
+async def test_picker_skips_released_items_without_grading_cases(monkeypatch):
+    config = {"topic": "Arrays", "difficulty": "medium"}
+    day = "2027-01-02"
+    from hashlib import sha256
+    offset = int(sha256(f"{day}:{config['topic']}:{config['difficulty']}".encode()).hexdigest(), 16) % 2
+    ordered_ids = ["no-cases", "with-cases"]
+    candidates = [{"id": ordered_ids[(index - offset) % 2], "type": "coding", "topic": "Arrays"}
+                  for index in range(2)]
+    looked_up = []
+
+    async def find(query, *, session):
+        return candidates
+
+    async def grading_question(question_id, *, session):
+        looked_up.append(question_id)
+        return {"id": question_id, "type": "coding",
+                "visible_test_cases": ([{"input": "1", "expected": "1"}]
+                                       if question_id == "with-cases" else [])}
+
+    monkeypatch.setattr(daily_problem, "question_store_find", find)
+    monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
+    selected = await daily_problem._pick_problem(config, day, object())
+    assert selected["id"] == "with-cases"
+    assert looked_up == ["no-cases", "with-cases"]
+
+
+@pytest.mark.asyncio
 async def test_today_projection_never_includes_hidden_test_payload(monkeypatch):
     problem = {
         "id": "released-code-1", "type": "coding", "topic": "Arrays",
