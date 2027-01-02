@@ -180,3 +180,15 @@ if __name__ == "__main__":
 
 if __name__ == "__main__":
     unittest.main()
+    def test_aptitude_visuals_are_bounded_declarative_and_round_trip(self):
+        proportion = {"kind": "proportion_bar", "label": "Share of the base", "base": 240, "percent": 15}
+        number_line = {"kind": "number_line", "label": "Compare values", "min": -1, "max": 1,
+                       "points": [{"value": 0, "label": "zero"},
+                                  {"value": 0.5, "label": "half", "status": "focus"}]}
+        self.assertEqual(graphic(proportion), proportion)
+        self.assertEqual(graphic(number_line), number_line)
+        self.assertIsNone(graphic({**proportion, "percent": 101}))
+        self.assertIsNone(graphic({**proportion, "answer": 36}))
+        self.assertIsNone(graphic({**number_line, "points": [number_line["points"][0],
+                                                              {"value": 0, "label": "duplicate"}]}))
+        self.assertIsNone(graphic({**number_line, "points": [{"value": 2, "label": "outside"}]}))
