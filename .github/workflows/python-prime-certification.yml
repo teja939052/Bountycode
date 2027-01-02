@@ -9,6 +9,7 @@ on:
       - "compiler-browser/python-ast.test.mjs"
       - "compiler-browser/python-prime-metrics*.mjs"
       - "compiler-browser/reference-runtime-fixtures*.mjs"
+      - "compiler-browser/public-workspace-browser-test.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +43,17 @@ jobs:
         run: |
           node compiler-browser/build-host.mjs "$RUNNER_TEMP/bountyforge-python-prime"
           node compiler-browser/verify-package.mjs "$RUNNER_TEMP/bountyforge-python-prime"
+      - name: Build actual frontend for isolated public compiler DOM qualification
+        working-directory: frontend
+        env:
+          VITE_BROWSER_COMPILER_ENABLED: 'true'
+          VITE_BROWSER_COMPILER_ORIGIN: https://127.0.0.1:9443
+          VITE_BROWSER_COMPILER_FULL_ORIGIN: https://127.0.0.1:9443
+          VITE_BOUNTYFORGE_QUICK: 'false'
+          VITE_API_URL: ''
+        run: |
+          npm ci
+          npm run build
       - name: Actual isolated Chromium cold and prepared speed, isolation, timeout and recovery
         env:
           BOUNTYFORGE_LANGUAGES: python
@@ -81,6 +93,7 @@ jobs:
           }
           JS
           BOUNTYFORGE_VERIFY_REFERENCE_TRIANGULAR=true BOUNTYFORGE_REPORT="$RUNNER_TEMP/python-prime.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+          node compiler-browser/public-workspace-browser-test.mjs https://127.0.0.1:8443 https://127.0.0.1:9443 "$RUNNER_TEMP/public-compiler-browser.json" "$RUNNER_TEMP/public-compiler-mobile.png"
       - name: Preserve actual measurements and failures without distributing runtime
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,4 +103,6 @@ jobs:
             ${{ runner.temp }}/python-prime.json
             ${{ runner.temp }}/python-cold/*.json
             ${{ runner.temp }}/python-host.log
+            ${{ runner.temp }}/public-compiler-browser.json
+            ${{ runner.temp }}/public-compiler-mobile.png
             ${{ runner.temp }}/bountyforge-python-prime/runtime-inventory.json
