@@ -1,0 +1,40 @@
+name: Programming execution verification
+on:
+  push:
+    branches: [sprint/programming-execution]
+    paths:
+      - ".github/workflows/programming-execution.yml"
+      - "frontend/src/services/browserCompiler*"
+      - "frontend/src/services/compilerVisual*"
+      - "frontend/src/utils/runtimeEvidence*"
+      - "frontend/src/pages/PublicCompiler*"
+      - "frontend/src/components/bountyforge/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: programming-execution-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compiler-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Runtime evidence tests
+        run: node --test src/utils/runtimeEvidence.test.mjs
+      - name: Compiler and execution studio regressions
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
+      - name: Typecheck frontend
+        run: npm run typecheck
+      - name: Build compiler and application bundles
+        run: npm run build
