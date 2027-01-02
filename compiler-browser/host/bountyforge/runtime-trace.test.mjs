@@ -62,3 +62,11 @@ test("Java instrumentation preserves source line numbers and parses allocation e
   assert.equal(observed.trace.events[2].payload.value, 5);
   assert.equal(observed.trace.events.at(-1).kind, "complete");
 });
+
+test("terminal and instrumented trace clipping cannot be reported complete", () => {
+ const terminal=terminalRuntimeTrace({language:"python",stdout:"x".repeat(241)});
+ assert.equal(terminal.complete,false);assert.equal(terminal.truncated,true);
+ const markers=Array.from({length:256},(_,i)=>`__BF_TRACE_V1__|operation|1|event${i}|\n`).join("");
+ const result=instrumentedRuntimeTrace({language:"c",stderr:markers});
+ assert.equal(result.trace.events.length,256);assert.equal(result.trace.complete,false);assert.equal(result.trace.truncated,true);
+});

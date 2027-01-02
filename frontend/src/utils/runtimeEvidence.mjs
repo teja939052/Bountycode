@@ -35,7 +35,7 @@ export function diagnoseObservation(result,language,code){
  else if(result.success)return null;
  // Only recognize known guest entry filenames, not arbitrary header or
  // library locations. Order is the actual report order, not inferred causality.
- const pattern=language==="python"?/File "(?:<string>|<stdin>|(?:[^"\n]*\/)?main\.py)", line (\d+)/g:
+ const pattern=language==="python"?/File "(?:<string>|<stdin>|<student>|(?:[^"\n]*\/)?main\.py)", line (\d+)/g:
  language==="java"?/(?:^|\n)\s*(?:[^:\n]*\/)?Main\.java:(\d+):(?:(\d+):)?|\b(?:[\w.$]+)\(Main\.java:(\d+)\)/g:
  new RegExp("(?:^|\\n)\\s*(?:[^:\\n]*\\/)?(?:main|source|program)\\."+(language==="c"?"c":"(?:cpp|cc|cxx)") + ":(\\d+):(?:(\\d+):)?","g");
  const sourceLines=code.split("\n"),locations=[];

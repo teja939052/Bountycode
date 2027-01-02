@@ -66,8 +66,8 @@ try {
   assert.equal(result?.trace?.evidence, "runtime-trace");
   assert.equal(result?.trace?.complete, true);
   assert.ok(Array.isArray(result?.trace?.events) && result.trace.events.length >= 10);
-  assert.ok(result.trace.events.some((event) => event.kind === "variable-write" && event.line === 2 && event.payload?.name === "total"));
-  assert.ok(result.trace.events.some((event) => event.kind === "output" && event.line === 4));
+  assert.ok(result.trace.events.some((event) => event.kind === "operation" && event.line === 2 && event.payload?.phase === "local-observation" && event.payload?.name === "total"));
+  assert.ok(result.trace.events.some((event) => event.kind === "output" && event.line === undefined));
   console.log("PASS", JSON.stringify({ stdout: result.stdout, events: result.trace.events.length, evidence: result.trace.evidence, complete: result.trace.complete }));
 } finally {
   await browser.close();

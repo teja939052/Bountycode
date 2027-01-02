@@ -9,6 +9,9 @@ on:
       - "frontend/src/utils/runtimeEvidence*"
       - "frontend/src/pages/PublicCompiler*"
       - "frontend/src/components/bountyforge/**"
+      - "compiler-browser/host/bountyforge/**"
+      - "compiler-browser/full-python-trace-smoke.mjs"
+      - "compiler-browser/python-worker-lifecycle.test.mjs"
       - "frontend/src/components/bc2/content_enrichment_v2/javaScannerCursor*"
       - "frontend/src/components/learning/javaScannerCursorExperiment.ts"
       - "frontend/src/components/bc2/content_enrichment_v2/triangularPairLoops*"
@@ -36,6 +39,9 @@ jobs:
       - run: npm ci
       - name: Runtime evidence tests
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
+      - name: Real Python trace and host protocol regressions
+        working-directory: .
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend

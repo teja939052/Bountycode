@@ -96,3 +96,11 @@ test("execution replay attaches only to its exact active draft revision",()=>{
  assert.equal(traceForActiveDraft(result,"a\nb",NaN,NaN),undefined);
  assert.equal(traceForActiveDraft(sample,"a\nb",5,5),undefined);
 });
+
+test("diagnostics retain actual <student> filename coordinates from Full Python",()=>{
+ const code="x=0\n1/x\n";
+ const result={success:false,exit_code:1,stderr:'Traceback (most recent call last):\n  File "<student>", line 2, in <module>\nZeroDivisionError: division by zero',stdout:"",execution_time:0.1,output_truncated:false};
+ const diagnostic=diagnoseObservation(result,"python",code);
+ assert.equal(diagnostic.line,2);
+ assert.equal(diagnostic.reportedType,"ZeroDivisionError");
+});
