@@ -195,10 +195,11 @@ acc = BankAccount(100)
 acc.deposit(50)
 acc.withdraw(30)
 print(acc.get_balance())  # 120''',
-    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 1, "py_oop_assess_2": 0},
+    answer_key={"py_oop_q1": 0, "py_oop_q2": 1, "py_oop_assess_1": 0, "py_oop_assess_2": 0},
     companies=["google", "microsoft", "meta", "netflix", "tcs", "infosys"],
     topic="classes_objects",
 )
+python_oop_classes_01["review_state"] = "unverified"
 
 python_inheritance_01 = _lesson(
     lesson_id="python.oop.inheritance.01",
