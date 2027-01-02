@@ -174,7 +174,7 @@ def earliest_due_by_skill(review_rows, skill_names):
     due_by_skill = {}
     for key, due in review_rows:
         name = skill_names.get(str(key))
-        if name is not None and due is not None and (name not in due_by_skill or due < due_by_skill[name]):
+        if name is not None and isinstance(due, datetime) and due.utcoffset() is not None and (name not in due_by_skill or due < due_by_skill[name]):
             due_by_skill[name] = due
     return due_by_skill
 
