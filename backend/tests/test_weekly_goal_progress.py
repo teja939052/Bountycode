@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from app.routes.progress import get_weekly_goal
+from app.routes import progress
 
 
 class Result:
@@ -18,8 +18,13 @@ class Result:
 
 
 @pytest.mark.asyncio
-async def test_weekly_goal_projects_saved_schedule_and_distinct_persisted_days():
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+async def test_weekly_goal_projects_saved_schedule_and_distinct_persisted_days(monkeypatch):
+    today = datetime(2027, 1, 2, 12, tzinfo=ZoneInfo("Asia/Kolkata")).date()
+    class FixedDateTime:
+        @staticmethod
+        def now(tz=None):
+            return datetime(2027, 1, 2, 12, tzinfo=tz or timezone.utc)
+    monkeypatch.setattr(progress, "datetime", FixedDateTime)
     user_id = uuid4()
     account = SimpleNamespace(onboarding={
         "preparation_preferences_v1": {"weekday_minutes": [20, 0, 40, 0, 20, 0, 0]}
@@ -29,7 +34,7 @@ async def test_weekly_goal_projects_saved_schedule_and_distinct_persisted_days()
         execute=AsyncMock(return_value=Result([(today,), (today,), (today - timedelta(days=1),)])),
     )
 
-    result = await get_weekly_goal({"id": str(user_id)}, session)
+    result = await progress.get_weekly_goal({"id": str(user_id)}, session)
 
     assert result["weekly_goal_minutes"] == 80
     assert result["planned_study_days"] == 3
@@ -41,7 +46,12 @@ async def test_weekly_goal_projects_saved_schedule_and_distinct_persisted_days()
 
 
 @pytest.mark.asyncio
-async def test_weekly_goal_uses_documented_default_when_preferences_are_missing():
+async def test_weekly_goal_uses_documented_default_when_preferences_are_missing(monkeypatch):
+    class FixedDateTime:
+        @staticmethod
+        def now(tz=None):
+            return datetime(2027, 1, 2, 12, tzinfo=tz or timezone.utc)
+    monkeypatch.setattr(progress, "datetime", FixedDateTime)
     user_id = uuid4()
     account = SimpleNamespace(onboarding={})
     session = SimpleNamespace(
