@@ -460,6 +460,18 @@ def test_mixture_and_hcf_lcm_hints_match_exact_weighted_factors():
     assert factor_values["Least common multiple"] == "36"
 
 
+def test_speed_and_train_hints_match_distance_time_traces():
+    speed = _load("aptitude.speed_distance.01")
+    train = _load("aptitude.trains_boats.01")
+    assert speed is not None and train is not None
+    for package in (speed, train):
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+    speed_states = {x["label"]:x["value"] for x in teaching_view(speed.activities[5].parameters, reveal_reasoning_models=True)["states"]}
+    train_states = {x["label"]:x["value"] for x in teaching_view(train.activities[5].parameters, reveal_reasoning_models=True)["states"]}
+    assert speed_states["Average speed (km/h)"] == "80/3"
+    assert train_states == {"Clearance distance":"300","Seconds":"20"}
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
