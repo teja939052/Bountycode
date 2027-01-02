@@ -50,6 +50,8 @@ class ChoiceBoundaryTests(TestCase):
         self.assertEqual(exact_choice_family(authored), fingerprint)
         self.assertEqual(set(choice_fingerprints(authored)), {fingerprint})
         self.assertEqual(scan_bank("fixture", [raw])["items"][0]["choice_fingerprint"], fingerprint)
+        from scripts.content_allocation import _choice_family
+        self.assertEqual(_choice_family({"content": authored}), fingerprint)
         with patch("app.services.lesson_choice_exposure.lesson_choice_fingerprints", return_value={fingerprint}):
             self.assertIsNotNone(lesson_choice_exposure_blocker({**raw, "assessment_only": True}))
         mapping = {"review_status": "HUMAN_REVIEWED", "family": "synthetic", "version": "fixture-v1",

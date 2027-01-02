@@ -1,6 +1,7 @@
 """Strict oracle and genuine placeholder repair tests (no official grading)."""
 from copy import deepcopy
 from fractions import Fraction
+from itertools import combinations
 from unittest import TestCase
 from unittest.mock import patch
 from tempfile import TemporaryDirectory
@@ -69,6 +70,50 @@ class ExactOracleTests(TestCase):
         self.assertEqual(patch["trust_status"], "UNVERIFIED")
         self.assertEqual(patch["publication_status"], "UNPUBLISHED")
         self.assertTrue(verify_payload(q["id"], {**q, **patch})["independent_correctness_verified"])
+
+    def test_pairwise_match_oracle_matches_independent_enumeration(self):
+        patterns = [
+            "How many matches occur if {} teams each play every other team once?",
+            "How many duels occur if {} fencers each duel every other once?",
+            "How many games occur if {} players each meet every other player once?",
+            "How many matches if each pair of {} teams plays exactly once?",
+        ]
+        from scripts.content_allocation import source_skill_review
+        for n in range(2, 101):
+            expected = sum(1 for _ in combinations(range(n), 2))
+            for pattern in patterns:
+                with self.subTest(n=n, pattern=pattern):
+                    prompt = pattern.format(n)
+                    oracle = exact_oracle(prompt)
+                    self.assertEqual(oracle.kind, "unordered_pairs")
+                    self.assertEqual(oracle.answer, expected)
+                    q = source(prompt)
+                    patch = propose_placeholder_patch(q)
+                    self.assertIsNotNone(patch)
+                    self.assertEqual(len(set(patch["options"])), 4)
+                    self.assertEqual(verify_payload(q["id"], {**q, **patch})["status"], "passed")
+                    self.assertFalse(verify_payload(q["id"], {**q, **patch})["publication_authorized"])
+        row = source(patterns[0].format(6))
+        report = scan_bank("fixture", [row])["items"][0]
+        self.assertTrue(report["content_repair"]["candidate_exact_oracle_pass"])
+        self.assertFalse(report["publication_authorized"])
+        self.assertTrue(any(s["skill_id"] == "aptitude.permutations_combinations"
+                            for s in source_skill_review(row, "unordered_pairs")["candidate_skills"]))
+
+    def test_pairwise_grammar_does_not_infer_ambiguous_events_or_limits(self):
+        for prompt in (
+            "How many meetings occur if 6 members each meet every other member once?",
+            "How many greetings occur if 6 guests each greet every other guest once?",
+            "How many contests occur if 6 contestants each face every other once?",
+            "How many handshakes occur if 6 people shake hands once each?",
+            "How many matches occur if 6 teams each play every other team twice?",
+            "How many matches occur if 6 teams each play every other team once? Count home and away separately.",
+            "How many matches occur if 1 teams each play every other team once?",
+            "How many matches occur if 101 teams each play every other team once?",
+        ):
+            with self.subTest(prompt=prompt):
+                self.assertIsNone(exact_oracle(prompt))
+                self.assertIsNone(propose_placeholder_patch(source(prompt)))
 
     def test_existing_real_choices_are_never_replaced(self):
         q = source("What is 20% of 150?", options=["10", "30", "40"], correct_index=1, correct_answer="30")

@@ -11,7 +11,7 @@ import json
 import re
 from pathlib import Path
 
-from app.services.question_release import digest
+from app.services.question_release import digest, exact_choice_family, placeholder_choices
 from app.services.company_lens import directory as company_directory, company_id, BLUEPRINTS, role_weights
 from app.services.skill_taxonomy import (all_canonical_ids, graph_skill_id, CANONICAL_SKILL_DOMAINS,
                                          OA_SECTION_MAP, SPACED_REP_MAP)
@@ -86,6 +86,7 @@ _ORACLE_SKILLS = {
     "selling_price": "aptitude.profit_loss",
     "combined_work": "aptitude.combined_work",
     "distinct_linear_arrangements": "aptitude.permutations_combinations",
+    "unordered_pairs": "aptitude.permutations_combinations",
     "letter_shift_no_wrap": "reasoning.coding_decoding",
     "net_direction": "reasoning.direction_sense",
 }
@@ -518,11 +519,11 @@ def _standalone_group(item):
 
 def _choice_family(q):
     """Exact choice family across legacy envelopes; no fuzzy prompt matching."""
-    prompt = q.get("question") or q.get("prompt")
+    prompt = q.get("question") or q.get("prompt") or q.get("text")
     opts = q.get("options")
     content = q.get("content")
     if isinstance(content, dict):
-        nested_prompt = content.get("question") or content.get("prompt")
+        nested_prompt = content.get("question") or content.get("prompt") or content.get("text")
         if isinstance(prompt, str) and isinstance(nested_prompt, str) and prompt.strip() != nested_prompt.strip():
             return None
         prompt = prompt or nested_prompt
@@ -538,9 +539,9 @@ def _choice_family(q):
     if (not isinstance(prompt, str) or not prompt.strip() or len(values) < 2
             or any(not isinstance(x, str) or not x.strip() for x in values)):
         return None
-    if all(re.fullmatch(r"\s*(?:option|choice)\s*\d+\s*", x, re.I) for x in values):
+    if placeholder_choices(values):
         return None
-    return digest({"prompt": prompt.strip(), "options": sorted(x.strip() for x in values)})
+    return exact_choice_family({"question": prompt, "options": values})
 
 
 def _mark_family_review_representatives(tasks, families):
