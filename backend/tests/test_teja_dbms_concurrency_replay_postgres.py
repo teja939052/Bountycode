@@ -248,3 +248,49 @@ async def test_postgres_concurrency_observations_match_public_replays():
             assert len(rendered["frames"]) == len(observed["steps"])
             for frame, step in zip(rendered["frames"], observed["steps"]):
                 assert frame["rows"][-1] == [step["session"], step["sql"], step["observation"]]
+
+
+@pytest.mark.asyncio
+async def test_postgres_explain_observes_indexed_nested_loop_query_plan():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_query_plan_"+uuid4().hex
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE parents(id integer PRIMARY KEY)")
+        await connection.execute("CREATE TABLE children(id integer PRIMARY KEY,parent_id integer NOT NULL,payload text NOT NULL)")
+        await connection.execute("INSERT INTO parents SELECT n FROM generate_series(1,100) AS n")
+        await connection.execute("INSERT INTO children SELECT n,((n-1)%100)+1,repeat('x',40) FROM generate_series(1,20000) AS n")
+        await connection.execute("CREATE INDEX children_parent_id_idx ON children(parent_id)")
+        await connection.execute("ANALYZE parents; ANALYZE children")
+        raw=await connection.fetchval(
+            "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT p.id,c.id FROM parents p JOIN children c ON c.parent_id=p.id WHERE p.id=7")
+        plan=json.loads(raw) if isinstance(raw,str) else raw
+        root=plan[0]["Plan"]
+        nodes=[]
+        def visit(node):
+            nodes.append(node)
+            for child in node.get("Plans",[]): visit(child)
+        visit(root)
+        assert "Nested Loop" in {node["Node Type"] for node in nodes}
+        index_nodes=[node for node in nodes if node.get("Index Name")=="children_parent_id_idx"
+                     and node["Node Type"] in {"Index Scan","Index Only Scan","Bitmap Index Scan"}]
+        assert index_nodes, [(node.get("Node Type"),node.get("Index Name")) for node in nodes]
+        rows=await connection.fetch(
+            "SELECT p.id AS parent_id,c.id AS child_id FROM parents p JOIN children c ON c.parent_id=p.id WHERE p.id=7 ORDER BY c.id")
+        assert len(rows)==200 and all(row["parent_id"]==7 for row in rows)
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
