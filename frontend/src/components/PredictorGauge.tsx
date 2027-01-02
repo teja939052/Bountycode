@@ -6,10 +6,12 @@ export default function PredictorGauge({
   probability = 0,
   size = 220,
   band = null,
+  label = "Placement Probability",
 }: {
   probability?: number;
   size?: number;
   band?: { range?: string; low?: number; high?: number } | null;
+  label?: string;
 }) {
   const reduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
@@ -96,7 +98,7 @@ export default function PredictorGauge({
         >
           {probability}%
         </motion.p>
-        <p className="text-xs text-gray-500">Placement Probability</p>
+        <p className="text-xs text-gray-500">{label}</p>
         {band && (
           <p className="text-[11px] text-gray-500 mt-0.5">
             Range {band.range}
