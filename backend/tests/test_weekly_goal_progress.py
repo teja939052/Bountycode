@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 from uuid import uuid4
@@ -26,7 +26,7 @@ async def test_weekly_goal_projects_saved_schedule_and_distinct_persisted_days()
     })
     session = SimpleNamespace(
         get=AsyncMock(return_value=account),
-        execute=AsyncMock(return_value=Result([(today,), (today,), (today.replace(day=today.day - 1),)])),
+        execute=AsyncMock(return_value=Result([(today,), (today,), (today - timedelta(days=1),)])),
     )
 
     result = await get_weekly_goal({"id": str(user_id)}, session)
