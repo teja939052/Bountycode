@@ -778,3 +778,9 @@ it("checks Git state boundaries, test design and controlled release models",()=>
  }
  for(let bad=1;bad<=15;bad++)expect(runLab("gitSe018",{state:String(bad)}).result).toBe(bad);
 });
+
+it("checks SQL scalar projection, three-valued predicates, ordering and aggregates",()=>{
+ for(const [id,state,result] of [[15,"NULL,3","NULL"],[17,"NULL,NULL","NULL"],[18,"NULL,1,2","UNKNOWN"],[19,"3,NULL,3","TRUE"],[20,"a.b,a.b","TRUE"],[20,"aXb,a.b","FALSE"],[20,"abc,a%","TRUE"],[20,"a,a_","FALSE"],[33,"1;4,4,3",2],[34,"",0],[35,"NULL",0],[37,"NULL","NULL"],[38,"1,2",1.5],[41,"NULL",0],[42,"1;A:NULL",1],[43,"0;A:NULL",0]] as const){
+  expect(runLab("sqlProjection"+String(id).padStart(3,"0"),{state}).result).toBe(result);
+ }
+});
