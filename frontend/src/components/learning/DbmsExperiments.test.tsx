@@ -43,9 +43,9 @@ it("shows a captured PostgreSQL index plan beside the nested-loop model",async()
   fireEvent.change(await screen.findByLabelText("Predict joined rows"),{target:{value:"3"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Joined rows: 3");
-  expect(screen.getByText(/fixed synthetic reference query/)).toBeInTheDocument();
   expect(screen.getByLabelText("Authored source with current line highlighted")).toHaveTextContent("SELECT p.id,c.id FROM parents p JOIN children c");
   fireEvent.change(screen.getByRole("slider",{name:"Jump to illustration step"}),{target:{value:"3"}});
+  expect(screen.getByText(/fixed synthetic reference query/)).toBeInTheDocument();
   expect(screen.getByRole("table",{name:"Probe child matches in a nested-loop join"})).toHaveTextContent("Bitmap Index Scan");
   expect(screen.getByRole("table",{name:"Probe child matches in a nested-loop join"})).toHaveTextContent("children_parent_id_idx");
 });
