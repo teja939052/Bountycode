@@ -252,3 +252,17 @@ def test_schema_reject_diagnostics_stay_out_of_mechanical_cache(tmp_path):
     assert cache.hits == 0
     assert not list(cache_dir.glob("*.json"))
     assert "PRIVATE INVALID INPUT SENTINEL" not in json.dumps(second["schema_rejected_packages"])
+
+
+def test_probability_lesson_keeps_scored_answer_out_of_public_package():
+    path = audit.ROOT / "backend/app/content/lesson_packages/aptitude.probability.01.json"
+    package = audit.LessonPackage.model_validate_json(path.read_bytes())
+
+    scored = [activity for activity in package.activities if activity.scored]
+    assert len(scored) == 1
+    assert scored[0].assessment_ref == "aptitude.probability.01.assess"
+    assert "expected" not in scored[0].parameters
+    assert not audit.validate_lesson_package(
+        package, skill_ids=set(audit.all_canonical_ids()),
+        prerequisite_skills=set(audit.all_canonical_ids()),
+    )
