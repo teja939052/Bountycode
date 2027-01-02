@@ -784,3 +784,20 @@ it("checks SQL scalar projection, three-valued predicates, ordering and aggregat
   expect(runLab("sqlProjection"+String(id).padStart(3,"0"),{state}).result).toBe(result);
  }
 });
+
+it("keeps every currently mapped Chat 3 extension bound to a capability",()=>{
+ const profiles=capabilityProfiles();
+ const ranges=[["sql",14,90],["oop",11,50],["dbms",14,57],["dbms",66,75],["os",14,75],["cn",14,65],["git_se",13,55],["interview",20,70]] as const;
+ for(const [domain,start,end] of ranges)for(let i=start;i<=end;i++){
+  const id="kinetic."+domain+".extension."+String(i).padStart(3,"0")+".v3";
+  expect(profiles[id],id).toBeDefined();
+ }
+ // DBMS 058–065 intentionally not asserted until real PostgreSQL evidence is available.
+});
+it("matches bounded LIKE wildcard inputs without exponential backtracking",()=>{
+ expect(runLab("sqlProjection020",{state:",%"}).result).toBe("TRUE");
+ expect(runLab("sqlProjection020",{state:",_"}).result).toBe("FALSE");
+ expect(runLab("sqlProjection020",{state:"😀,_"}).result).toBe("TRUE");
+ expect(runLab("sqlProjection020",{state:"a".repeat(49)+"b,"+"%a".repeat(24)+"z"}).result).toBe("FALSE");
+ expect(()=>runLab("gitSe024",{state:"off,invalid"})).toThrow();
+});
