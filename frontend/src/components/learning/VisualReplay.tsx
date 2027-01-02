@@ -78,7 +78,7 @@ function Graphic({visual}: {visual: VisualGraphic}) {
       return `${series.name}: ${point?.value??"not modeled"} at n=${visual.focus}`;
     }).join("; ");
     return <div className="w-full min-w-0" data-visual-kind="analytical-growth">
-      <svg className="vr-svg" viewBox="0 0 360 210" role="img" aria-label={`${visual.label}. ${summary}`}>
+      <svg className="vr-svg" viewBox="0 0 360 210" role="img" aria-label={`${visual.label}. ${visual.unit}. ${summary}`}>
         <path d="M38 56 V168 H328" fill="none" stroke="#94a3b8" strokeWidth="1.5"/>
         <text x="8" y="58" fill="#475569" fontSize="10">{maxValue}</text>
         <text x="25" y="171" fill="#475569" fontSize="10">0</text>
