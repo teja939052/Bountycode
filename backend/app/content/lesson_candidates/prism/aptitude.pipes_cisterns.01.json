@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.pipes_cisterns.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.pipes_cisterns",
   "title": "Inlet and outlet",
   "estimated_minutes": 20,
@@ -21,7 +21,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "select_and_explain",
@@ -70,7 +71,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "step_model",
@@ -110,7 +112,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "numeric",
@@ -147,7 +150,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "step_model",
@@ -187,7 +191,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "step_model",
@@ -228,7 +233,8 @@
         "prompt": "Inlet fills in 8 h, outlet empties in 24 h. Find fill time.",
         "model_inputs": {
           "fill_hours": 8,
-          "drain_hours": 24
+          "drain_hours": 24,
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "explain",
@@ -266,7 +272,8 @@
           "drain_hours": 12,
           "model_name": "Inlet and outlet",
           "presentation_recipe": "quantitative_state",
-          "model_key": "pipes"
+          "model_key": "pipes",
+          "rate_unit": "tank/hour"
         },
         "presentation_recipe": "quantitative_state",
         "response_mode": "explain",
@@ -305,7 +312,7 @@
       "prd_section": "G3.13",
       "named_model": "Inlet and outlet",
       "proposed_canonical_skill": "aptitude.pipes_cisterns",
-      "previous_version": 1,
+      "previous_version": 2,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

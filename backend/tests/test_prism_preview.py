@@ -502,3 +502,62 @@ class TestTenseEvidence(unittest.TestCase):
     def test_future_contrast_uses_future_reference_and_future_perfect(self):
         test_past_and_future_perfect_contrasts_have_distinct_event_models()
 
+
+def test_equal_distance_speed_trace_keeps_compatible_units():
+    package = _load("aptitude.speed_distance.01")
+    assert package is not None
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First travel time (h)": "2",
+        "Second travel time (h)": "1",
+        "Total distance (km)": "120",
+        "Average speed (km/h)": "40",
+    }
+    contrast = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["contrast"]
+    contrast_states = {item["label"]: item["value"] for item in contrast}
+    assert contrast_states["Average speed (km/h)"] == "45"
+
+
+class TestAverageSpeedUnits(unittest.TestCase):
+    def test_equal_distance_average_speed_uses_total_time(self):
+        test_equal_distance_speed_trace_keeps_compatible_units()
+
+
+def test_combined_work_trace_preserves_job_rate_time_units():
+    package = _load("aptitude.combined_work.01")
+    assert package is not None
+    view = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First rate (jobs/days)": "1/6",
+        "Second rate (jobs/days)": "1/12",
+        "Combined rate (jobs/days)": "1/4",
+        "Completion time (days)": "4",
+    }
+    contrast = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["contrast"]
+    assert contrast[-1] == {"label": "Completion time (days)", "value": "3"}
+
+
+class TestCombinedWorkUnits(unittest.TestCase):
+    def test_sum_rates_then_invert_with_explicit_unit(self):
+        test_combined_work_trace_preserves_job_rate_time_units()
+
+
+def test_pipes_net_rate_and_fill_time_keep_tank_units():
+    package = _load("aptitude.pipes_cisterns.01")
+    assert package is not None
+    view = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "Inflow (tank/hour)": "1/6",
+        "Outflow (tank/hour)": "-1/12",
+        "Net rate (tank/hour)": "1/12",
+        "Fill time (hours)": "12",
+    }
+
+
+class TestPipesRateUnits(unittest.TestCase):
+    def test_net_tank_rate_inverts_to_fill_hours(self):
+        test_pipes_net_rate_and_fill_time_keep_tank_units()

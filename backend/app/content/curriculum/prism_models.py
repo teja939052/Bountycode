@@ -86,13 +86,29 @@ def quantitative_model(key: str, p: Mapping) -> list[dict]:
         return _state(("First capital-time weight",x),("Second capital-time weight",y),("First share",F(profit*x,x+y)),("Second share",F(profit*y,x+y)))
     if key == "work":
         a,b=_ints(p["times"],2,positive=True);rate=F(1,a)+F(1,b)
-        return _state(("First job/day",F(1,a)),("Second job/day",F(1,b)),("Combined job/day",rate),("Completion days",1/rate))
+        unit=p.get("time_unit","time units")
+        if not isinstance(unit,str) or unit not in {"days","hours"}:
+            raise ValueError("unsupported authored work time unit")
+        return _state((f"First rate (jobs/{unit})",F(1,a)),(f"Second rate (jobs/{unit})",F(1,b)),
+                      (f"Combined rate (jobs/{unit})",rate),(f"Completion time ({unit})",1/rate))
     if key == "pipes":
         a,b=_pos(p["fill_hours"]),_pos(p["drain_hours"]);rate=F(1,a)-F(1,b)
-        return _state(("Inflow per hour",F(1,a)),("Outflow per hour",F(-1,b)),("Net rate",rate),("Fill hours",1/rate if rate>0 else "cannot fill from empty"))
+        unit=p.get("rate_unit","tank/hour")
+        if unit!="tank/hour":
+            raise ValueError("unsupported authored tank-rate unit")
+        return _state((f"Inflow ({unit})",F(1,a)),(f"Outflow ({unit})",F(-1,b)),
+                      (f"Net rate ({unit})",rate),("Fill time (hours)",1/rate if rate>0 else "cannot fill from empty"))
     if key == "speed":
         a,b=_ints(p["distances"],2,positive=True);x,y=_ints(p["speeds"],2,positive=True);t,u=F(a,x),F(b,y)
-        return _state(("First time",t),("Second time",u),("Total distance",a+b),("Average speed",F(a+b)/(t+u)))
+        distance_unit=p.get("distance_unit","distance units")
+        speed_unit=p.get("speed_unit","distance units/hour")
+        compatible={"km":("km/h","h"),"m":("m/s","s")}
+        if (not isinstance(distance_unit,str) or distance_unit not in compatible
+                or speed_unit!=compatible[distance_unit][0]):
+            raise ValueError("distance and speed units must use a supported matching pair")
+        time_unit=compatible[distance_unit][1]
+        return _state((f"First travel time ({time_unit})",t),(f"Second travel time ({time_unit})",u),
+                      (f"Total distance ({distance_unit})",a+b),(f"Average speed ({speed_unit})",F(a+b)/(t+u)))
     if key == "train":
         a,b,x=_pos(p["train_m"]),_int(p["platform_m"],lo=0),_pos(p["speed_mps"])
         return _state(("Clearance distance",a+b),("Seconds",F(a+b,x)))
