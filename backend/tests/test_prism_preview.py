@@ -316,6 +316,18 @@ def test_qualifier_transfer_keeps_sample_scope_and_reason_evidence():
     assert "no reason" in rationales[-1]
 
 
+def test_vocabulary_transfer_anchors_meaning_in_contrast_and_restatement():
+    package = _load("verbal.vocabulary_context.01")
+    assert package is not None
+    activity = package.activities[5]
+    model = activity.parameters["model_inputs"]
+    assert model["target"] == "tranquil"
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    statuses = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Evidence status"]
+    assert statuses == ["Supported", "Contradicted"]
+    assert all("Unlike the noisy lobby" in cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Exact source span")
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
