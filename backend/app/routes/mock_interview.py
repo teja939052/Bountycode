@@ -5,6 +5,7 @@ from typing import List, Optional, Dict, Any
 from app.middleware.auth import get_current_user
 
 router = APIRouter(prefix="/api/v1/mock-interview", tags=["mock-interview"])
+BLOCKED = "Legacy in-memory mock interviews have no owner-bound persistence or reviewed evaluator."
 
 
 # Request/Response models
@@ -303,135 +304,19 @@ _interview_sessions: Dict[str, StartInterview] = {}
 
 
 @router.post("/start")
-async def start_mock_interview(
-    req: StartInterviewRequest,
-    user=Depends(get_current_user)
-):
-    """
-    Start a mock interview session.
-    
-    Generates a set of interview questions based on the target role,
-    company, interview type, and difficulty level.
-    """
-    # Create a new interview session
-    session = StartInterview(
-        job_role=req.job_role,
-        company=req.company,
-        interview_type=req.interview_type,
-        difficulty=req.difficulty
-    )
-    
-    # Store session
-    session_id = session._generate_id()
-    _interview_sessions[session_id] = session
-    
-    # Get first question
-    current_question = session.get_current_question()
-    
-    if not current_question:
-        raise HTTPException(
-            status_code=400,
-            detail="No questions available for the selected role/difficulty"
-        )
-    
-    return {
-        "interview_id": session_id,
-        "role": req.job_role,
-        "company": req.company,
-        "interview_type": req.interview_type,
-        "difficulty": req.difficulty,
-        "total_questions": len(session.questions),
-        "current_question_index": 1,
-        "question": {
-            "id": current_question["id"],
-            "question": current_question["question"],
-            "topic": current_question["topic"],
-            "sub_topic": current_question["sub_topic"],
-        },
-        "instructions": "You have 5 minutes to answer this question. Provide a detailed response.",
-        "message": f"Mock {req.interview_type} interview started for {req.job_role} at {req.company}",
-    }
-
+async def start_mock_interview(req: StartInterviewRequest, user=Depends(get_current_user)):
+    """Do not create a process-local assessment session."""
+    raise HTTPException(status_code=503, detail=BLOCKED)
 
 @router.post("/{interview_id}/answer")
-async def submit_interview_answer(
-    interview_id: str,
-    req: AnswerSubmit,
-    user=Depends(get_current_user)
-):
-    """
-    Submit an answer and get the next question or interview result.
-    """
-    session = _interview_sessions.get(interview_id)
-    if not session:
-        raise HTTPException(status_code=404, detail="Interview session not found")
-    
-    # Submit the answer
-    result = session.submit_answer(req.answer, req.time_taken)
-    
-    # If this was the last question, get the final result
-    if result["was_last"]:
-        interview_result = session.get_result()
-        # Remove the session after completion
-        del _interview_sessions[interview_id]
-        
-        return {
-            "interview_id": interview_id,
-            "status": "completed",
-            "result": {
-                "overall_score": interview_result.overall_score,
-                "category_scores": interview_result.category_scores,
-                "feedback": interview_result.feedback,
-                "strengths": interview_result.strengths,
-                "improvements": interview_result.improvements,
-                "follow_up_questions": interview_result.follow_up_questions,
-            },
-            "message": "Interview session completed.",
-        }
-    else:
-        # Return the next question
-        next_question = session.get_current_question()
-        
-        return {
-            "interview_id": interview_id,
-            "status": "in_progress",
-            "question": {
-                "id": next_question["id"] if next_question else None,
-                "question": next_question["question"] if next_question else "",
-                "topic": next_question["topic"] if next_question else "",
-                "sub_topic": next_question["sub_topic"] if next_question else "",
-            } if next_question else None,
-            "is_last": result["was_last"],
-            "total_questions": len(session.questions),
-            "message": "Answer recorded. Moving to next question.",
-        }
-
+async def submit_interview_answer(interview_id: str, req: AnswerSubmit, user=Depends(get_current_user)):
+    """Do not score unpersisted answers with the length heuristic."""
+    raise HTTPException(status_code=503, detail=BLOCKED)
 
 @router.get("/{interview_id}/result")
-async def get_interview_result(
-    interview_id: str,
-    user=Depends(get_current_user)
-):
-    """Get the interview result for a completed session."""
-    session = _interview_sessions.get(interview_id)
-    if not session:
-        # Session might be completed, try to get from stored results
-        from fastapi import HTTPException
-        raise HTTPException(status_code=404, detail="Interview session not found or completed")
-    
-    interview_result = session.get_result()
-    return {
-        "interview_id": interview_id,
-        "result": {
-            "overall_score": interview_result.overall_score,
-            "category_scores": interview_result.category_scores,
-            "feedback": interview_result.feedback,
-            "strengths": interview_result.strengths,
-            "improvements": interview_result.improvements,
-            "follow_up_questions": interview_result.follow_up_questions,
-        }
-    }
-
+async def get_interview_result(interview_id: str, user=Depends(get_current_user)):
+    """Legacy in-memory interview results are unavailable."""
+    raise HTTPException(status_code=503, detail=BLOCKED)
 
 @router.get("/available-roles")
 async def get_available_roles():
@@ -444,22 +329,8 @@ async def get_available_roles():
     }
 
 
-@router.get("/questions/{role}/{type}/{difficulty}")
-async def get_sample_questions(
-    role: str,
-    interview_type: str,
-    difficulty: str,
-    user=Depends(get_current_user)
-):
-    """Get sample questions for a role/type/difficulty without starting a session."""
-    if interview_type == "technical":
-        questions = TECHNICAL_QUESTIONS.get(role, {}).get(difficulty, [])
-    else:
-        questions = BEHAVIORAL_QUESTIONS.get(role, {}).get(difficulty, [])
-    
-    return {
-        "role": role,
-        "type": interview_type,
-        "difficulty": difficulty,
-        "questions": questions,
-    }
+@router.get("/questions/{role}/{interview_type}/{difficulty}")
+async def get_sample_questions(role: str, interview_type: str, difficulty: str, user=Depends(get_current_user)):
+    """Do not expose unreviewed static question banks."""
+    raise HTTPException(status_code=503, detail=BLOCKED)
+
