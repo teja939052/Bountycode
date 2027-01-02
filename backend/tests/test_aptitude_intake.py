@@ -380,3 +380,27 @@ def test_existing_boat_sources_use_compatible_relative_speeds():
     # Equivalent parameters and requested quantity do not constitute fresh independent families.
     assert keyed_value("BST-PRACTICE-001") == keyed_value("BST-PRACTICE-006")
     assert keyed_value("BOAT-PRACTICE-002") == keyed_value("BOAT-PRACTICE-007")
+
+
+def test_existing_age_source_uses_positive_ages_and_consistent_time_shifts():
+    source = json.loads((PLACEMENT_SOURCE.parent / "content" / "aptitude" / "ages.json").read_text(encoding="utf-8"))
+    assert source["trust_status"] == "UNVERIFIED"
+    rows = {row["id"]: row for row in source["practice"]}
+    assert len(rows) == 7
+
+    def keyed_age(item_id):
+        row = rows[item_id]
+        return Fraction(row["options"][row["correct_answer"]].split()[0])
+
+    assert keyed_age("AGE-PRACTICE-001") == 20 - 4
+    assert keyed_age("AGE-PRACTICE-002") == 36 - 22
+    assert keyed_age("AGE-PRACTICE-003") == Fraction(15 * 5, 3)
+    assert keyed_age("AGE-PRACTICE-004") == Fraction(48, 3 + 1)
+    for item_id in ("AGE-PRACTICE-005", "AGE-PRACTICE-006"):
+        younger = keyed_age(item_id)
+        older = younger * Fraction(5, 4)
+        assert younger > 0 and (younger + 5) / (older + 5) == Fraction(5, 6)
+    son = keyed_age("AGE-PRACTICE-007")
+    assert son > 0 and 3 * son + 12 == 2 * (son + 12)
+    # The two ratio/shift prompts encode the same mathematical family.
+    assert keyed_age("AGE-PRACTICE-005") == keyed_age("AGE-PRACTICE-006")
