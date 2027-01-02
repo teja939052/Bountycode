@@ -1,9 +1,10 @@
-import {useId,useState} from "react";
+import {useCallback,useEffect,useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import type {PracticeFrame,VisualGraphic} from "../../services/api/releasedPractice";
 import VisualReplay from "./VisualReplay";
 import {displayPrediction,predictionMatches,projectPrediction,type PredictionValue} from "./modelPrediction";
 import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
+import {defaultExperimentCursor,experimentSignature,readExperimentDraft,sameInputs,writeExperimentDraft,type ExperimentCursor} from "./experimentDraft";
 
 type ModelResult = {
   frames:{title:string;detail:string;source_line?:number;visual?:VisualGraphic;cells:{label:string;value:string;active?:boolean}[];board?:{
@@ -13,7 +14,7 @@ type ModelResult = {
   rows?:unknown;
   source?:string;
 };
-type RunSnapshot = {inputs:Record<string,string>;result:PredictionValue;frames:ModelResult["frames"]};
+type RunSnapshot = {inputs:Record<string,string>;result:PredictionValue;frames:ModelResult["frames"];signature:string};
 
 export function firstChangedState(before:ModelResult["frames"],after:ModelResult["frames"]) {
   for(let index=0;index<Math.max(before.length,after.length);index++) {
@@ -34,7 +35,31 @@ export function firstChangedState(before:ModelResult["frames"],after:ModelResult
   }
   return null;
 }
-export default function ComputedModelExperiment({profile}:{profile:TeachingCapabilityProfile}) {
+function buildSnapshot(profile:TeachingCapabilityProfile,inputs:Record<string,string>){
+  const model=runLab(profile.engine,inputs) as ModelResult;
+  const result=projectPrediction(model,profile.predictionProjection);
+  const snapshot:RunSnapshot={inputs:{...inputs},result,frames:model.frames,signature:experimentSignature([model.frames,model.source,result])};
+  return {model,snapshot};
+}
+function savedSignature(last:RunSnapshot|null,comparison:RunSnapshot|null){
+  return last?experimentSignature([last.signature,comparison?.signature??null]):null;
+}
+function restore(profile:TeachingCapabilityProfile,draftKey?:string){
+  const defaults={inputs:Object.fromEntries(profile.fields.map(field=>[field.key,field.initial])),prediction:"",run:null as ModelResult|null,lastRun:null as RunSnapshot|null,comparison:null as RunSnapshot|null,cursor:defaultExperimentCursor,restored:false};
+  const draft=readExperimentDraft(draftKey,profile);
+  if(!draft)return defaults;
+  const edited={...defaults,inputs:draft.inputs,prediction:draft.prediction,restored:true};
+  try{
+    if(!draft.lastInputs)return edited;
+    const last=buildSnapshot(profile,draft.lastInputs);
+    const comparison=draft.comparisonInputs?buildSnapshot(profile,draft.comparisonInputs).snapshot:null;
+    if(draft.signature!==savedSignature(last.snapshot,comparison))return edited;
+    const revealed=draft.revealed&&sameInputs(draft.inputs,draft.lastInputs,profile)&&!!draft.prediction.trim();
+    return {...edited,lastRun:last.snapshot,comparison,run:revealed?last.model:null,
+      cursor:revealed&&draft.cursor.index<last.model.frames.length?draft.cursor:defaultExperimentCursor};
+  }catch{return edited;}
+}
+export default function ComputedModelExperiment({profile,draftKey}:{profile:TeachingCapabilityProfile;draftKey?:string}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const windowGuide:Record<string,{heading:string;body:string}>={
@@ -56,23 +81,34 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     signedWindowComparison:{heading:"Test the assumption",body:"Compare the shrinking rule with exhaustive search; negative values can make a discarded start useful again."},
   };
   const guide=windowGuide[profile.engine];
-  const [inputs,setInputs]=useState(initial);
-  const [prediction,setPrediction]=useState("");
-  const [run,setRun]=useState<ModelResult|null>(null);
+  const [saved]=useState(()=>restore(profile,draftKey));
+  const [inputs,setInputs]=useState(saved.inputs);
+  const [prediction,setPrediction]=useState(saved.prediction);
+  const [run,setRun]=useState<ModelResult|null>(saved.run);
   const [error,setError]=useState("");
-  const [lastRun,setLastRun]=useState<RunSnapshot|null>(null);
-  const [comparison,setComparison]=useState<typeof lastRun>(null);
+  const [lastRun,setLastRun]=useState<RunSnapshot|null>(saved.lastRun);
+  const [comparison,setComparison]=useState<RunSnapshot|null>(saved.comparison);
+  const [cursor,setCursor]=useState<ExperimentCursor>(saved.cursor);
+  const [generation,setGeneration]=useState(0);
+  const [draftSaved,setDraftSaved]=useState(false);
+  const updateCursor=useCallback((next:ExperimentCursor)=>setCursor(old=>old.index===next.index&&old.speed===next.speed?old:next),[]);
   const result=run&&lastRun?displayPrediction(lastRun.result):"";
   const matches=run&&lastRun?predictionMatches(prediction,lastRun.result):false;
-  function clear(){setRun(null);setError("")}
+  useEffect(()=>{
+    if(!draftKey)return;
+    setDraftSaved(writeExperimentDraft(draftKey,profile,{inputs,prediction,lastInputs:lastRun?.inputs??null,
+      comparisonInputs:comparison?.inputs??null,revealed:!!run,signature:savedSignature(lastRun,comparison),cursor}));
+  },[draftKey,profile,inputs,prediction,lastRun,comparison,run,cursor]);
+  function clear(){setRun(null);setError("");setCursor(defaultExperimentCursor)}
   function execute(){
     if(!prediction.trim())return;
     clear();
     try {
-      const next=runLab(profile.engine,inputs) as ModelResult;
-      setComparison(lastRun&&profile.fields.some(field=>lastRun.inputs[field.key]!==inputs[field.key]) ? lastRun : null);
-      setLastRun({inputs:{...inputs},result:projectPrediction(next,profile.predictionProjection),frames:next.frames});
-      setRun(next);
+      const next=buildSnapshot(profile,inputs);
+      setComparison(lastRun&&!sameInputs(lastRun.inputs,inputs,profile) ? lastRun : null);
+      setLastRun(next.snapshot);
+      setRun(next.model);
+      setGeneration(value=>value+1);
     }
     catch(reason){setError(reason instanceof Error?reason.message:"Unable to build this trace.")}
   }
@@ -93,7 +129,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
       </label>)}
       </div>
       <label className="block text-sm font-medium">{profile.predictionLabel??"Predict the number of solutions"}
-        <input type={profile.resultLabel?"text":"number"} required min={profile.resultLabel?undefined:0} step={1} value={prediction} className="mt-1 block w-full rounded-lg border bg-white p-3"
+        <input type={profile.resultLabel?"text":"number"} required maxLength={256} min={profile.resultLabel?undefined:0} step={1} value={prediction} className="mt-1 block w-full rounded-lg border bg-white p-3"
           onChange={event=>{setPrediction(event.target.value);clear()}}/>
       </label>
       <div className="flex flex-wrap gap-3">
@@ -117,7 +153,8 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
         </div>
         <p className="mt-2 text-xs text-slate-600">Recorded model steps are compared in order; different paths can contain different steps.</p>
       </div>}
-    </section>}<VisualReplay title={profile.title} frames={frames} source={run.source}/></>}
+    </section>}<VisualReplay key={generation} title={profile.title} frames={frames} source={run.source} resume={cursor} onCursorChange={updateCursor}/></>}
+    {draftKey&&<p className="text-xs text-slate-600">{draftSaved?(saved.restored?"Exploration draft restored in this browser tab.":"Exploration draft kept in this browser tab."):"Browser-tab draft unavailable."} This is not synchronized progress or assessment evidence.</p>}
     <p className="text-xs text-slate-600">Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace.</p>
   </div>;
 }

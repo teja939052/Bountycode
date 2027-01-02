@@ -92,13 +92,13 @@ function AnalyticalGrowth({visual}:{visual:Extract<VisualGraphic,{kind:"analytic
   </figure>;
 }
 
-type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[];extraLabels?:string[]};
+type Props={frames:PracticeFrame[];title:string;source?:string;extra?:(PracticeFrame[]|null)[];extraLabels?:string[]; resume?:{index:number;speed:number};onCursorChange?:(cursor:{index:number;speed:number})=>void};
 type ReplayGroup={id:string;label:string;frames:PracticeFrame[]};
 
 /** Group IDs are original hint slots, not positions in the filtered tab list. */
-export default function VisualReplay({frames,title,source,extra=[],extraLabels=[]}:Props) {
+export default function VisualReplay({frames,title,source,extra=[],extraLabels=[],resume,onCursorChange}:Props) {
   const [selected,setSelected]=useState("problem");
-  const [speed,setSpeed]=useState(DEFAULT_SCENE_SPEED);
+  const [speed,setSpeed]=useState(()=>resume&&SCENE_SPEEDS.some(value=>value===resume.speed)?resume.speed:DEFAULT_SCENE_SPEED);
   const groups:ReplayGroup[]=[{id:"problem",label:"Problem",frames},...extra.flatMap((f,i)=>f?.length?[{id:"hint:"+i,label:extraLabels[i]??("Hint "+(i+1)),frames:f}]:[])];
   const active=groups.find(g=>g.id===selected)??groups[0];
   useEffect(()=>{
@@ -115,11 +115,11 @@ export default function VisualReplay({frames,title,source,extra=[],extraLabels=[
       {groups.map(g=><button key={g.id} type="button" aria-pressed={g.id===active.id}
         onClick={()=>setSelected(g.id)}>{g.label}</button>)}
     </div>}
-    <ReplayPlayer key={sequenceKey} frames={active.frames} source={source} speed={speed} setSpeed={setSpeed}/>
+    <ReplayPlayer key={sequenceKey} frames={active.frames} source={source} speed={speed} setSpeed={setSpeed} initialPosition={active.id==="problem"?resume?.index:undefined} onCursorChange={active.id==="problem"?onCursorChange:undefined}/>
   </section>;
 }
 
-function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void}) {
+function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCursorChange}:{frames:PracticeFrame[];source?:string;speed:number;setSpeed:(value:number)=>void;initialPosition?:number;onCursorChange?:(cursor:{index:number;speed:number})=>void}) {
   const workspaceId=useId().replace(/:/g,"");
   const [mobileView,setMobileView]=useState<"state"|"source">("state");
   function moveMobileView(event:KeyboardEvent<HTMLButtonElement>,current:"state"|"source"){
@@ -127,7 +127,8 @@ function ReplayPlayer({frames:active,source,speed,setSpeed}:{frames:PracticeFram
     if(!next||!source)return;
     event.preventDefault();setMobileView(next);document.getElementById(workspaceId+"-"+next+"-tab")?.focus();
   }
-  const {index,playing,seek,toggle}=useScenePlayback(active.length,speed);
+  const {index,playing,seek,toggle}=useScenePlayback(active.length,speed,true,initialPosition);
+  useEffect(()=>{onCursorChange?.({index,speed});},[index,speed,onCursorChange]);
   const frame=active[index], previous=active[index-1];
   const changed=previous ? [
     ...frame.cells.flatMap(cell=>{

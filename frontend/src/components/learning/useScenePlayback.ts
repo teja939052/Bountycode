@@ -6,8 +6,8 @@ export const DEFAULT_SCENE_SPEED=1.5;
 /** One discrete clock for immutable teaching or observed-event replays. No progression or evidence writes.
  * Callers reset on semantic sequence changes, never reuse a cursor for new content.
  */
-export function useScenePlayback(length:number,speed:number,enabled=true){
- const [position,setPosition]=useState(0);
+export function useScenePlayback(length:number,speed:number,enabled=true,initialPosition=0){
+ const [position,setPosition]=useState(()=>Number.isSafeInteger(initialPosition)?Math.max(0,Math.min(Math.max(0,length-1),initialPosition)):0);
  const [playing,setPlaying]=useState(false);
  const last=Math.max(0,length-1);
  const index=Math.min(position,last);

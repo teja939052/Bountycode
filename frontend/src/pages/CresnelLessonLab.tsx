@@ -11,6 +11,7 @@ import ConstraintArranger from "@/components/widgets/ConstraintArranger";
 import { validateLessonPackage, packageToLessonSteps } from "@/types/lesson-package";
 import ExecutionStepper, { supportsProgrammingTrace } from "@/components/widgets/ExecutionStepper";
 import ConceptExperiment from "@/components/learning/ConceptExperiment";
+import {experimentDraftKey} from "@/components/learning/experimentDraft";
 import {capabilityBinding} from "@/components/learning/teachingCapabilityRegistry";
 
 type Step = { title: string; content?: string; prompt?: string; question?: string; instruction?: string; code?: string; visual?: string; step_type?: string; type?: string; widget_id?: string; instructional_intent?: string; simulation_engine_id?: string; simulation_parameters?: Record<string, unknown>; options?: unknown[] };
@@ -241,7 +242,7 @@ function LessonSession({ slug }: { slug: string }) {
               </div>
               <h2 ref={heading} tabIndex={-1} id="lesson-step-heading" className="text-xl font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{step.title}</h2>
               {step.content && <p className="whitespace-pre-wrap leading-relaxed">{text(step.content)}</p>}
-              {index===0 && lesson.skill_id && capabilityBinding(slug) && <ConceptExperiment key={slug} skill={lesson.skill_id} lessonId={slug}/>}
+              {index===0 && lesson.skill_id && capabilityBinding(slug) && <ConceptExperiment key={slug} skill={lesson.skill_id} lessonId={slug} draftKey={status==="ready"&&session?experimentDraftKey(session):undefined}/>}
               {step.instruction && <p className="text-sm">{text(step.instruction)}</p>}
               {step.visual && <p className="rounded-lg bg-surface-elevated p-3 whitespace-pre-wrap break-words">{text(step.visual)}</p>}
               {step.code && !isTrace && <pre className="overflow-x-auto rounded-xl border border-border bg-surface p-4 text-sm">{text(step.code)}</pre>}
