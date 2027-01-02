@@ -463,15 +463,23 @@ function sqlTransactionDecision(input){
   if(debit.balance<amount)throw Error("The debit cannot exceed the source balance.");
   const debitStage=accounts.map(row=>({...row,balance:row.account===from?row.balance-amount:row.balance}));
   const staged=debitStage.map(row=>({...row,balance:row.account===to?row.balance+amount:row.balance}));
-  const final=decision==="COMMIT"?staged:accounts.map(row=>({...row}));
+  const fail=String(input.failAfterDebit??"false");
+  if(!["true","false"].includes(fail))throw Error("Choose true or false for simulated credit failure.");
+  const failed=fail==="true",finalDecision=failed?"ROLLBACK":decision;
+  const final=finalDecision==="COMMIT"?staged:accounts.map(row=>({...row}));
   const snapshot=list=>list.map((row,index)=>({id:index+1,account:row.account,balance:row.balance}));
   const frames=[
     frame("Begin transaction","Start with the visible account balances. This is a teaching-state model, not a database transaction.",snapshot(accounts)),
     frame("Stage debit",`Pending debit of ${amount} from ${from}; committed state is unchanged so far.`,snapshot(debitStage)),
-    frame("Stage credit",`Pending credit of ${amount} to ${to}; both writes are ready for the transaction decision.`,snapshot(staged)),
-    frame(decision,`The transaction is ${decision==="COMMIT"?"committed in this teaching model":"rolled back in this teaching model"}. No real database durability or concurrency behavior is simulated.`,snapshot(final)),
   ];
-  return {frames,result:decision,rows:final};
+  if(failed){
+    frames.push(frame("Credit write fails","The second write fails after the debit is staged. The transaction rolls back so no partial transfer is committed.",snapshot(debitStage)));
+    frames.push(frame("ROLLBACK","Discard every staged write in this transaction; opening balances remain.",snapshot(final)));
+  }else{
+    frames.push(frame("Stage credit",`Pending credit of ${amount} to ${to}; both writes are ready for the transaction decision.`,snapshot(staged)));
+    frames.push(frame(finalDecision,`The transaction is ${finalDecision==="COMMIT"?"committed in this teaching model":"rolled back in this teaching model"}. No real database durability or concurrency behavior is simulated.`,snapshot(final)));
+  }
+  return {frames,result:finalDecision,rows:final};
 }
 
 function sqlSavepoint(input){

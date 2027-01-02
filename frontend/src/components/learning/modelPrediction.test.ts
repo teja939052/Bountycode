@@ -417,3 +417,14 @@ it("rolls back only changes after a savepoint and keeps earlier pending work",()
  expect(model.frames.at(-1).detail).toContain("still open and uncommitted");
  expect(projectPrediction(model,"savepoint-result")).toBe("ROLLED BACK TO SAVEPOINT");
 });
+
+
+it("keeps debit and credit atomic when the second write fails",()=>{
+ const committed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT",failAfterDebit:"false"});
+ expect(committed.result).toBe("COMMIT");
+ expect(committed.rows.map(row=>row.balance)).toEqual([80,70]);
+ const failed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT",failAfterDebit:"true"});
+ expect(failed.result).toBe("ROLLBACK");
+ expect(failed.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(failed.frames.at(-1).detail).toContain("no partial committed transfer");
+});

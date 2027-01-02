@@ -382,3 +382,12 @@ it("renders partial rollback to a savepoint",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Savepoint outcome: ROLLED BACK TO SAVEPOINT");
   expect(screen.getByRole("region",{name:"Undo only work after a savepoint"})).toBeTruthy();
 });
+
+
+it("renders an atomic multi-write transaction",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.081.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"COMMIT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
+  expect(screen.getByRole("region",{name:"Keep related writes atomic"})).toBeTruthy();
+});

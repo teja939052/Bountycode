@@ -155,6 +155,22 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.081.v3":{
+    engine:"sqlTransactionDecision",
+    title:"Keep related writes atomic",
+    predictionLabel:"Predict the transaction decision",
+    predictionProjection:"transaction-decision",
+    resultLabel:"Transaction decision",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
+      {key:"from",label:"Debit account",initial:"A"},
+      {key:"to",label:"Credit account",initial:"B"},
+      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"decision",label:"Successful transaction decision",initial:"COMMIT",help:"Both debit and credit belong to one transaction."},
+      {key:"failAfterDebit",label:"Simulate credit write failure",initial:"false",help:"When true, the staged debit is rolled back so there is no partial committed transfer."},
+    ],
+  },
+
   "kinetic.sql.extension.080.v3":{
     engine:"sqlSavepoint",
     title:"Undo only work after a savepoint",
