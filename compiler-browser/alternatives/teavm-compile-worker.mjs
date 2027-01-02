@@ -3,6 +3,25 @@
 let runs=0, busy=false, activeId, compiler, loadedBackend;
 let diagnostics=[];
 const MAX_RUNS=20;
+// Replaced with the certified inventory's exact SDK size/digest at install.
+// The standalone local probe validates its inventory on the server instead.
+const VERIFIED_SDK = null;
+async function loadSdk() {
+ const url=new URL("./vendor/compile-classlib-teavm.bin",import.meta.url);
+ if(VERIFIED_SDK) {
+   const {readVerifiedRuntimeAsset}=await import("./runtime-asset-read.mjs");
+   const {bytes}=await readVerifiedRuntimeAsset({entry:VERIFIED_SDK,url});
+   return new Int8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ }
+ const response=await fetch(url);
+ if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
+ return new Int8Array(await response.arrayBuffer());
+}
+async function loadCompiler(backend) {
+ if(backend==="js")return import("./vendor/compiler.js");
+ const {load}=await import("./vendor/compiler.wasm-runtime.js");
+ return (await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports;
+}
 function clearRequest(){
  compiler.clearSourceFiles();
  compiler.clearInputClassFiles();
@@ -23,20 +42,16 @@ self.onmessage=async({data})=>{
  try{
    const sessionReused=Boolean(compiler);
    if(!compiler){
+   // SDK transfer and the static compiler module are independent. Start
+   // both before awaiting either instead of serializing cold network loads.
    stage("load-compiler");
-   let compilerLib;
-   if(backend==="js") compilerLib=await import("./vendor/compiler.js");
-   else {
-     const {load}=await import("./vendor/compiler.wasm-runtime.js");
-     compilerLib=(await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports;
-   }
-   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
+   const library=loadCompiler(backend);
    stage("load-sdk");
-   const response=await fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url));
-   if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
+   const [compilerLib,sdk]=await Promise.all([library,loadSdk()]);
+   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
    compiler=compilerLib.createCompiler();
    loadedBackend=backend;
-   compiler.setSdk(new Int8Array(await response.arrayBuffer()));
+   compiler.setSdk(sdk);
    compiler.onDiagnostic(d=>{
      if(diagnostics.length<100)diagnostics.push({severity:String(d.severity),message:String(d.message).slice(0,2000),line:Number(d.lineNumber)});
    });

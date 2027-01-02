@@ -412,3 +412,71 @@ test("disposed asset generation cannot inject old modules into a new request",as
   assert.ok(h.workers.length);
   for(const worker of h.workers)assert.equal(worker.requests[0].modules,undefined);
 });
+
+function finishStaticCompile(worker) {
+  const id=worker.last().id;
+  worker.emit({id,type:"phase",name:"compile"});
+  worker.emit({id,type:"class-files",files:[{name:"Main.class",bytes:Uint8Array.from(classBytes)}],elapsedMs:15,sessionReused:false});
+}
+test("certified AOT Java compile starts before guest assets and never executes until verified runtime is ready",async()=>{
+  let release;
+  const gate=new Promise(r=>release=r);
+  const h=setup({staticCompiler:"/trusted-static-compiler.js",primeVm:true,earlyModules:true,loadRuntime:async report=>{
+    const a=loadWithWasm(report);await gate;return a;
+  }});
+  await h.request("run","static-cold",source,{stdin:"41"});
+  assert.equal(h.workers.length,1);
+  const compiler=h.workers[0];
+  assert.match(compiler.url,/trusted-static-compiler/);
+  assert.equal(compiler.last().source,source);
+  assert.equal(compiler.last().stdin,undefined);
+  assert.equal(compiler.requests[0].assets,undefined);
+  finishStaticCompile(compiler);
+  assert.equal(h.workers.length,1,"No guest can exist without verified runtime");
+  assert.equal(h.received("static-cold","result").length,0);
+  release();await new Promise(r=>setImmediate(r));
+  const spare=h.workers[1];
+  assert.ok(spare);
+  assert.equal(spare.last().prepareExecution,true);
+  assert.equal(spare.last().request,undefined);
+  spare.emit({type:"prepare-ready",elapsedMs:10,moduleHits:1,moduleMisses:0});
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.last().stdin,"41");
+  h.run(spare,"42");
+  const profile=h.received("static-cold","runtime-profile").at(-1).phases;
+  assert.equal(profile.staticCompileBeforeRuntime,1);
+  assert.equal(profile.staticCompileMs,15);
+  assert.equal(profile.guestVmPrepared,1);
+});
+test("AOT draft waits for verified runtime before readiness, and cancellation suppresses late work",async()=>{
+  for(const cancel of [false,true]){
+    let release;
+    const gate=new Promise(r=>release=r);
+    const h=setup({staticCompiler:"/trusted-static-compiler.js",loadRuntime:async()=>{await gate;return [];}});
+    await h.request("precompile","static-draft");
+    assert.equal(h.workers.length,1);
+    finishStaticCompile(h.workers[0]);
+    assert.equal(h.received("static-draft","precompiled").length,0);
+    if(cancel)await h.request("cancel-precompile","static-draft");
+    release();await new Promise(r=>setImmediate(r));
+    if(cancel){
+      assert.equal(h.received("static-draft","precompiled").length,0);
+      assert.equal(h.received("static-draft","precompile-cancelled").length,1);
+      assert.equal(h.workers.length,1);
+    } else {
+      assert.equal(h.received("static-draft","precompiled").length,1);
+      assert.ok(h.workers.every(w=>w.requests.every(q=>q.request?.action!=="run")));
+    }
+  }
+});
+test("verified runtime failure after AOT compile reports unavailable without guest retry",async()=>{
+  let reject;
+  const gate=new Promise((_r,j)=>reject=j);
+  const h=setup({staticCompiler:"/trusted-static-compiler.js",primeVm:true,loadRuntime:()=>gate});
+  await h.request("run","static-runtime-error");
+  finishStaticCompile(h.workers[0]);
+  reject(Error("runtime asset integrity mismatch"));await new Promise(r=>setImmediate(r));
+  assert.equal(h.workers.length,1);
+  assert.equal(h.received("static-runtime-error","unavailable").length,1);
+  assert.equal(h.received("static-runtime-error","result").length,0);
+});

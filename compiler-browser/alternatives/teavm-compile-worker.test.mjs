@@ -61,3 +61,58 @@ test("TeaVM adapter recovers from diagnostics and internal failure without guest
     await rm(root,{recursive:true,force:true});
   }
 });
+
+test("cold static compiler and verified SDK fetch overlap; invalid bytes prevent compilation",async()=>{
+  const root=await mkdtemp(join(tmpdir(),"bountyforge-static-verified-"));
+  const previousSelf=globalThis.self,previousFetch=globalThis.fetch;
+  const bytes=new Uint8Array([7,8,9]);
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+  const messages=[];
+  let releaseImport,releaseFetch,resolveImportStart,resolveFetchStart;
+  const importGate=new Promise(r=>releaseImport=r),fetchGate=new Promise(r=>releaseFetch=r);
+  const importStarted=new Promise(r=>resolveImportStart=r),fetchStarted=new Promise(r=>resolveFetchStart=r);
+  let corrupt=false,compileCount=0;
+  try {
+    await mkdir(join(root,"vendor"));
+    await writeFile(join(root,"package.json"),'{"type":"module"}');
+    const {readFile}=await import("node:fs/promises");
+    const source=await readFile(new URL("./teavm-compile-worker.mjs",import.meta.url),"utf8");
+    await writeFile(join(root,"worker.mjs"),source.replace("const VERIFIED_SDK = null;","const VERIFIED_SDK = "+JSON.stringify({size:bytes.length,sha256:digest})+";"));
+    await copyFile(new URL("../java/runtime-asset-read.mjs",import.meta.url),join(root,"runtime-asset-read.mjs"));
+    await writeFile(join(root,"vendor/compiler.js"),`
+      globalThis.__bfImportStarted();
+      await globalThis.__bfImportGate;
+      export function createCompiler() {
+        return {
+          setSdk(data) { if(String(data)!=="7,8,9")throw Error("bad SDK"); },
+          onDiagnostic(){},clearSourceFiles(){},clearInputClassFiles(){},clearOutputFiles(){},addSourceFile(){},
+          compile(){globalThis.__bfCompileCount();return true;},listOutputFiles(){return ["Main.class"];},
+          getOutputFile(){return new Uint8Array([202,254,186,190,0,0,0,65,0,0])}
+        };
+      }
+    `);
+    globalThis.__bfImportStarted=resolveImportStart;
+    globalThis.__bfImportGate=importGate;
+    globalThis.__bfCompileCount=()=>compileCount++;
+    globalThis.self={addEventListener(){},postMessage(message){messages.push(message)}};
+    globalThis.fetch=async()=>{resolveFetchStart();await fetchGate;return new Response(corrupt?new Uint8Array([7,8,0]):bytes)};
+    const workerPath=pathToFileURL(join(root,"worker.mjs")).href;
+    await import(workerPath);
+    const pending=globalThis.self.onmessage({data:{id:"first",source:"class Main {}",backend:"js",reuse:true}});
+    await Promise.all([importStarted,fetchStarted]);
+    assert.equal(compileCount,0);
+    releaseFetch();releaseImport();await pending;
+    assert.equal(messages.at(-1).type,"class-files");assert.equal(compileCount,1);
+    corrupt=true;
+    await import(workerPath+"?fresh=2");
+    await globalThis.self.onmessage({data:{id:"corrupt",source:"class Main {}",backend:"js",reuse:true}});
+    assert.equal(messages.at(-1).type,"unavailable");
+    assert.match(messages.at(-1).message,/integrity mismatch/);
+    assert.equal(compileCount,1);
+  } finally {
+    releaseImport(); releaseFetch();
+    delete globalThis.__bfImportStarted;delete globalThis.__bfImportGate;delete globalThis.__bfCompileCount;
+    if(previousSelf===undefined)delete globalThis.self;else globalThis.self=previousSelf;
+    globalThis.fetch=previousFetch;await rm(root,{recursive:true,force:true});
+  }
+});

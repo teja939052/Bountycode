@@ -16,7 +16,7 @@ out=$(realpath -m "$4")
 expected=$(printenv BOUNTYFORGE_TEAVM_SDK_SHA256) || { echo "Supply previously verified SDK SHA-256" >&2; exit 2; }
 [[ "$(sha256sum "$sdk" | cut -d' ' -f1)" == "$expected" ]] || { echo "SDK checksum mismatch" >&2; exit 2; }
 cd "$repo"
-node --input-type=module -e 'await import("playwright")'
+(cd "$repo/compiler-browser" && node --input-type=module -e 'await import("playwright")')
 node --input-type=module -e 'import {readFileSync} from "node:fs";import {validateOracle} from "./compiler-browser/java/java-parity-fixtures.mjs";console.log("Native oracle fixtures:",validateOracle(JSON.parse(readFileSync(process.argv[1],"utf8"))).length)' "$oracle"
 mkdir -p "$out"
 exec > >(tee "$out/session.log") 2>&1

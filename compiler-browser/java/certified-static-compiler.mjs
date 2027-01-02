@@ -74,7 +74,14 @@ export function installCertifiedCompiler(candidate,entry,workerFile){
  for(const [path,bytes] of candidate.assets){
   const target=join(dest,"vendor",path);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,bytes);
  }
- writeFileSync(join(dest,"worker.mjs"),readFileSync(workerFile));
+ const worker=readFileSync(workerFile,"utf8");
+ const anchor="const VERIFIED_SDK = null;";
+ assert.equal(worker.split(anchor).length,2,"Static compiler verification anchor changed");
+ const sdk=candidate.assets.get("compile-classlib-teavm.bin");
+ assert.ok(sdk&&sha(sdk)===candidate.sdkHash,"Certified SDK bytes changed");
+ writeFileSync(join(dest,"worker.mjs"),worker.replace(anchor,
+   "const VERIFIED_SDK = "+JSON.stringify({size:sdk.length,sha256:candidate.sdkHash})+";"));
+ writeFileSync(join(dest,"runtime-asset-read.mjs"),readFileSync(new URL("./runtime-asset-read.mjs",import.meta.url)));
  writeFileSync(join(dest,"probe-inventory.json"),candidate.manifestBytes);
  writeFileSync(join(dest,"qualification.json"),JSON.stringify({scope:"compile-only native-reference parity; runtime qualification still required",inventorySha256:candidate.inventorySha256,oracleSha256:candidate.oracleSha256,sdkHash:candidate.sdkHash,profile:candidate.profile},null,2));
 }

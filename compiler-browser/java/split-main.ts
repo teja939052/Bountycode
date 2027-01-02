@@ -341,25 +341,52 @@ addEventListener("message", async (event: MessageEvent) => {
       void loading.catch(()=>{if(retained===loading){retained=undefined;earlyPreparation=undefined;}});
 
     }
-    const [url,assets]=await retained;
-    if(finished)return;
-    executionUrl=url;executionAssets=assets;
-    if(earlyPreparation){
-      const prepared=await earlyPreparation.finish();
+    // The certified compile-only AOT worker has its own pinned compiler/SDK
+    // and never needs Ristretto's guest assets. Start its compilation while
+    // the guest runtime is downloading, verifying and preparing. The legacy
+    // interpreted javac still requires the original assets-first path.
+    const runtimeLoading=retained;
+    const runtimeReady=(async()=>{
+      const [url,assets]=await runtimeLoading;
       if(finished)return;
-      profile.earlyModuleCount=prepared.entries.length;
-      profile.earlyModulesBeforeAssets=prepared.readyBeforeWait;
-      profile.earlyModuleFailed=prepared.failed;
-      profile.earlyModuleWaitMs=Math.round(prepared.waitMs);
-      profile.earlyModulePrepareMs=Math.round(prepared.elapsedMs);
-      for(const [name,module] of prepared.entries)immutableModules.set(name,module);
-      earlyPreparation=undefined;
+      profile.assetsVerifiedMs=Math.round(performance.now()-started);
+      if(earlyPreparation){
+        const prepared=await earlyPreparation.finish();
+        if(finished)return;
+        profile.earlyModuleCount=prepared.entries.length;
+        profile.earlyModulesBeforeAssets=prepared.readyBeforeWait;
+        profile.earlyModuleFailed=prepared.failed;
+        profile.earlyModuleWaitMs=Math.round(prepared.waitMs);
+        profile.earlyModulePrepareMs=Math.round(prepared.elapsedMs);
+        for(const [name,module] of prepared.entries)immutableModules.set(name,module);
+        earlyPreparation=undefined;
+      }
+      executionUrl=url;executionAssets=assets;
+      profile.immutableModuleCount=immutableModules.size;
+      profile.assetsMs=Math.round(performance.now()-started);
+      if(primeVm&&(prefetch||precompile||staticCompilerPath!==null)&&m.prepareNext===true){
+        const previousSpare=spareExecution;
+        primeExecution(url,assets);
+        if(staticCompilerPath&&!prefetch&&!precompile&&!previousSpare&&spareExecution)profile.guestVmOverlap=1;
+      }
+    })().catch(error=>{
+      if(!finished){stderr=String(error).slice(0,65536);finish("unavailable");}
+    });
+    const whenRuntimeReady=(action:(url:string,assets:Assets)=>void)=>{
+      if(finished)return;
+      if(executionUrl&&executionAssets){action(executionUrl,executionAssets);return;}
+      phaseChange("runtimeAwait","initializing");deadline(240000);
+      void runtimeReady.then(()=>{
+        if(!finished&&executionUrl&&executionAssets)action(executionUrl,executionAssets);
+      }).catch(()=>{if(!finished)finish("unavailable");});
+    };
+    if(!staticCompilerPath){
+      await runtimeReady;
+      if(finished||!executionUrl||!executionAssets)return;
     }
-    if(primeVm&&(prefetch||precompile)&&m.prepareNext===true)primeExecution(url,assets);
-    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
-    profile.immutableModuleCount=immutableModules.size;
+    const finishPreparation=()=>whenRuntimeReady(()=>finish("result",0,undefined,true));
+    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finishPreparation();return;}
     if(freshReactor&&prefetch){finish("result",0);return;}
-    profile.assetsMs=Math.round(performance.now()-started);
     const cacheKey = prefetch ? "" : await classCacheKey(actualSource);
     if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
@@ -374,88 +401,93 @@ addEventListener("message", async (event: MessageEvent) => {
     const runExecution = (classFiles: ClassFiles) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
-      phaseChange("executionLoading","initializing"); deadline(240000);
-      const launch=(worker:Worker,guestHasAssets:boolean,primed:boolean,vmPrepared:boolean,vmPrepareMs=0,moduleHits=0,moduleMisses=0)=>{
-        if(finished)return;
-        // The caller may only fall back BEFORE this point. Once the actual
-        // program is sent, never retry it automatically in another worker.
-        execution=worker;
-        if(!persistentAssetWorker)profile.guestPrimed=Number(primed);
-        if(primeVm){
-          profile.guestVmPrepared=Number(vmPrepared);
-          if(vmPrepared){
-            profile.guestVmPrepareMs=Math.round(vmPrepareMs);
-            if(earlyModules){profile.guestVmModuleHits=moduleHits;profile.guestVmModuleMisses=moduleMisses;}
+      whenRuntimeReady((url,assets)=>{
+        phaseChange("executionLoading","initializing"); deadline(240000);
+        const launch=(worker:Worker,guestHasAssets:boolean,primed:boolean,vmPrepared:boolean,vmPrepareMs=0,moduleHits=0,moduleMisses=0)=>{
+          if(finished)return;
+          // The caller may only fall back BEFORE this point. Once the actual
+          // program is sent, never retry it automatically in another worker.
+          execution=worker;
+          if(!persistentAssetWorker)profile.guestPrimed=Number(primed);
+          if(primeVm){
+            profile.guestVmPrepared=Number(vmPrepared);
+            if(vmPrepared){
+              profile.guestVmPrepareMs=Math.round(vmPrepareMs);
+              if(earlyModules){profile.guestVmModuleHits=moduleHits;profile.guestVmModuleMisses=moduleMisses;}
+            }
           }
+          const runId=++nextId;
+          let running=false;
+          wire(worker,runId,r=>{
+            if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+            else if(r.type==="output")append(r.stream,r.text);
+            else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
+            else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+          });
+          try{
+            post(worker,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},guestHasAssets ? undefined : assets);
+          }catch{finish("unavailable");}
+        };
+        if(persistentAssetWorker){
+          const hadExecutionWorker=Boolean(executionWorker);
+          const worker=executionWorker??=startWorker(url);
+          launch(worker,hadExecutionWorker,false,false);
+          return;
         }
-        const runId=++nextId;
-        let running=false;
-        wire(worker,runId,r=>{
-          if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
-          else if(r.type==="output")append(r.stream,r.text);
-          else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
-          else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
-        });
-        try{
-          post(worker,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},guestHasAssets ? undefined : assets);
-        }catch{finish("unavailable");}
-      };
-      if(persistentAssetWorker){
-        const hadExecutionWorker=Boolean(executionWorker);
-        const worker=executionWorker??=startWorker(url);
-        launch(worker,hadExecutionWorker,false,false);
-        return;
-      }
-      const prepared=takeExecution(url);
-      execution=prepared.worker;
-      if(!prepared.vmPending){
-        launch(prepared.worker,prepared.vmPrepared,prepared.primed,prepared.vmPrepared,prepared.vmPrepareMs,prepared.moduleHits,prepared.moduleMisses);
-        return;
-      }
-      // Adopt the existing bootstrap without ever queueing source, classes or
-      // stdin in an unready worker. Failure/timeout can safely select a cold
-      // worker because no student program has been delivered.
-      const pendingWorker=prepared.worker;
-      let settled=false;
-      const waitStarted=performance.now();
-      profile.guestVmPending=1;
-      const settle=()=>{
-        if(finished||settled||execution!==pendingWorker)return false;
-        settled=true;
-        clearTimeout(pendingPrimeTimer);
-        profile.guestVmWaitMs=Math.max(0,Math.round(performance.now()-waitStarted));
-        return true;
-      };
-      const fallback=()=>{
-        if(!settle())return;
-        profile.guestVmFallback=1;
-        pendingWorker.terminate();
-        try{launch(startWorker(url),false,false,false);}catch{finish("unavailable");}
-      };
-      pendingWorker.onerror=pendingWorker.onmessageerror=fallback;
-      pendingWorker.onmessage=({data})=>{
-        if(data?.type==="prepare-failed"){fallback();return;}
-        if(data?.type==="prepare-ready"&&Number.isFinite(data.elapsedMs)&&data.elapsedMs>=0&&settle()){
-          launch(pendingWorker,true,true,true,data.elapsedMs,validModuleCount(data.moduleHits),validModuleCount(data.moduleMisses));
+        const prepared=takeExecution(url);
+        execution=prepared.worker;
+        if(!prepared.vmPending){
+          launch(prepared.worker,prepared.vmPrepared,prepared.primed,prepared.vmPrepared,prepared.vmPrepareMs,prepared.moduleHits,prepared.moduleMisses);
+          return;
         }
-      };
-      const wait=Math.min(MAX_PRIME_WAIT_MS,Math.max(0,MAX_PRIME_AGE_MS-(performance.now()-prepared.vmStarted)));
-      if(wait===0)fallback();else pendingPrimeTimer=setTimeout(fallback,wait);
+        // Adopt the existing bootstrap without ever queueing source, classes or
+        // stdin in an unready worker. Failure/timeout can safely select a cold
+        // worker because no student program has been delivered.
+        const pendingWorker=prepared.worker;
+        let settled=false;
+        const waitStarted=performance.now();
+        profile.guestVmPending=1;
+        const settle=()=>{
+          if(finished||settled||execution!==pendingWorker)return false;
+          settled=true;
+          clearTimeout(pendingPrimeTimer);
+          profile.guestVmWaitMs=Math.max(0,Math.round(performance.now()-waitStarted));
+          return true;
+        };
+        const fallback=()=>{
+          if(!settle())return;
+          profile.guestVmFallback=1;
+          pendingWorker.terminate();
+          try{launch(startWorker(url),false,false,false);}catch{finish("unavailable");}
+        };
+        pendingWorker.onerror=pendingWorker.onmessageerror=fallback;
+        pendingWorker.onmessage=({data})=>{
+          if(data?.type==="prepare-failed"){fallback();return;}
+          if(data?.type==="prepare-ready"&&Number.isFinite(data.elapsedMs)&&data.elapsedMs>=0&&settle()){
+            launch(pendingWorker,true,true,true,data.elapsedMs,validModuleCount(data.moduleHits),validModuleCount(data.moduleMisses));
+          }
+        };
+        const wait=Math.min(MAX_PRIME_WAIT_MS,Math.max(0,MAX_PRIME_AGE_MS-(performance.now()-prepared.vmStarted)));
+        if(wait===0)fallback();else pendingPrimeTimer=setTimeout(fallback,wait);
+      });
     };
     if (cached) {
       profile.compilerReused=0;
-      if(precompile){finish("result",0,undefined,true);return;}
+      if(precompile){finishPreparation();return;}
       runExecution(cached.files);return;
     }
-    if(primeVm&&!prefetch&&!precompile&&m.prepareNext===true){
+    if(primeVm&&!staticCompilerPath&&!prefetch&&!precompile&&m.prepareNext===true&&executionUrl&&executionAssets){
       const previousSpare=spareExecution;
-      primeExecution(url,assets);
+      primeExecution(executionUrl,executionAssets);
       if(!previousSpare&&spareExecution)profile.guestVmOverlap=1;
     }
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
-    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:url);
+    if(staticCompilerPath)profile.staticCompileBeforeRuntime=Number(!executionAssets);
+    const compilerUrl=staticCompilerPath?new URL(staticCompilerPath,location.href).href:executionUrl;
+    if(!compilerUrl){finish("unavailable");return;}
+    compiler??=startWorker(compilerUrl);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -477,14 +509,14 @@ addEventListener("message", async (event: MessageEvent) => {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
         if (cacheKey) rememberClassFiles(cacheKey, compiled);
-        if(prefetch||precompile){finish("result",0,undefined,true);return;}
+        if(prefetch||precompile){finishPreparation();return;}
         runExecution(compiled);
         compiled=undefined;
       }
     });
     const source=actualSource;
     if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
-    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?executionAssets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
 for(const origin of allowedParents)send(origin,capabilities);
