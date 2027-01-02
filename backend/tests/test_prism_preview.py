@@ -91,6 +91,11 @@ class TestPrismPreview(unittest.TestCase):
 def test_number_series_holds_continuation_until_prediction_commit():
     package = _load("reasoning.number_series.01")
     assert package is not None
+    break_activity = package.activities[4]
+    break_prompt = break_activity.parameters["prompt"]
+    assert "4, 9, 14, 19, 24" in break_prompt
+    assert "4, 9, 14, 19, 30" in break_prompt
+    assert "observed prefix" in break_prompt.lower()
     for activity in package.activities[:2]:
         step = {"id": f"prism-preview.number_series_01_{activity.id}",
                 "title": activity.personalization_metadata["golden_stage"],
