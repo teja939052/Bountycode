@@ -11,16 +11,19 @@ export function parsePrefixValues(rawValue) {
  if(parts.length>MAX)throw Error("Use at most 32 values.");
  return parts.map(value=>boundedPrefixInteger(value,-10000,10000,"Value"));
 }
-function inputs(input) {
- const a=parsePrefixValues(input.values);
- const queryText=String(input.ranges??"").trim(),parts=queryText.split(",");
+export function parsePrefixRanges(rawRanges,n,allowEmpty=true) {
+ const queryText=String(rawRanges??"").trim(),parts=queryText.split(",");
  if(!queryText||parts.length>8)throw Error("Enter 1–8 ranges as left:right.");
- const queries=parts.map(part=>{
+ return parts.map(part=>{
   const split=part.split(":");if(split.length!==2)throw Error("Use left:right for each half-open range.");
-  const l=boundedPrefixInteger(split[0],0,a.length,"Left boundary"),r=boundedPrefixInteger(split[1],l,a.length,"Right boundary");
+  const l=boundedPrefixInteger(split[0],0,allowEmpty?n:n-1,"Left boundary");
+  const r=boundedPrefixInteger(split[1],allowEmpty?l:l+1,n,"Right boundary");
   return [l,r];
  });
- return {a,queries};
+}
+function inputs(input) {
+ const a=parsePrefixValues(input.values);
+ return {a,queries:parsePrefixRanges(input.ranges,a.length)};
 }
 function prefixRange(input,weighted){
  const {a,queries}=inputs(input),n=a.length;

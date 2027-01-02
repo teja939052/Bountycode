@@ -43,4 +43,13 @@ export const dsaPrefixExperiments={
    {key:"mode",label:"Tie policy",initial:"first",help:"first: earliest match or −1; all: all matches in order, [] for none."},
   ],
  },
+ "kinetic.dsa.pattern.prefix.19.v5":{
+  engine:"sparseRangeExtrema",title:"Cover each static range with two power-of-two blocks",
+  predictionLabel:"Predict each range extremum, in order (comma-separated)",resultLabel:"Range extrema",
+  fields:[
+   {key:"values",label:"Static values",initial:"7,2,5,1,6",help:"Enter 1–32 whole numbers. Updates would require rebuilding."},
+   {key:"ranges",label:"Nonempty half-open ranges",initial:"1:4",help:"Enter 1–8 left:right ranges, where 0 ≤ left < right ≤ array length."},
+   {key:"mode",label:"Extremum",initial:"min",help:"min or max. These operations tolerate overlap; ordinary sums do not."},
+  ],
+ },
 } satisfies Record<string,TeachingCapabilityProfile>;

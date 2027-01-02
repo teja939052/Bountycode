@@ -55,3 +55,17 @@ it("supports all equilibrium matches, not only the first",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Balance result: \[0,1,2\]/)).toBeTruthy();
 });
+
+it("renders an actual overlap and separates mathematical static-query work from timing",async()=>{
+ render(<ConceptExperiment skill="dsa.arrays" lessonId="kinetic.dsa.pattern.prefix.19.v5"/>);
+ const prediction=await screen.findByLabelText(/Predict each range extremum/);
+ fireEvent.change(prediction,{target:{value:"1"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Range extrema: \[1\]/)).toBeTruthy();
+ fireEvent.keyDown(screen.getByRole("group",{name:"Replay keyboard controls"}),{key:"End"});
+ expect(screen.getByRole("img",{name:/Analytical static range comparisons/})).toBeTruthy();
+ fireEvent.change(screen.getByLabelText("Extremum"),{target:{value:"max"}});
+ fireEvent.change(prediction,{target:{value:"5"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Range extrema: \[5\]/)).toBeTruthy();
+});
