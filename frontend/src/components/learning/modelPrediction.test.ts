@@ -126,7 +126,7 @@ it("selects only unmatched left rows with WHERE right-key IS NULL",()=>{
  });
  expect(model.result).toEqual([[3,null]]);
  expect(projectPrediction(model,"group-keys")).toEqual([3]);
- expect(model.frames.at(-1).detail).toContain("non-null right key IS NULL");
+ expect(model.frames.find(frame=>frame.title==="Apply WHERE")?.detail).toContain("non-null right key IS NULL");
  expect(()=>runLab("sqlJoin",{left:"1",right:"1",mode:"LEFT",whereRightIsNull:"true"})).toThrow("Right-key IS NULL requires a WHERE filter");
 });
 
@@ -225,7 +225,7 @@ it("keeps each customer once when any paid order exists regardless of select lis
  expect(selectNull.result).toEqual(selectOne.result);
  expect(selectAmount.result).toEqual(selectOne.result);
  expect(projectPrediction(selectOne,"exists-customer-ids")).toEqual([1,2,4]);
- expect(selectOne.frames.at(-1).detail).toContain("one customer ID");
+ expect(selectOne.frames.at(-1).detail).toContain("appears at most once under EXISTS");
 });
 
 it("finds customers with no correlated paid order and ignores NULL child keys",()=>{
