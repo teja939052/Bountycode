@@ -447,3 +447,25 @@ def test_release_audit_declares_question_bank_out_of_scope():
     assert report["question_bank_reconciliation_status"] == "not_in_scope"
     assert report["question_bank_source_inventory"]["release_eligible_count"] is None
     assert report["question_bank_source_inventory"]["declared_banks"] > 0
+
+
+def test_bank_source_inventory_reports_missing_and_duplicate_ids(tmp_path, monkeypatch):
+    from app.services import question_governance
+    from app.scripts.audit_learning_release import bank_source_inventory
+
+    (tmp_path / "present.json").write_text(
+        '[{"id":"same"},{"id":"same"},{"prompt":"no id"}]', encoding="utf-8"
+    )
+    monkeypatch.setattr(question_governance, "BANK_OWNERSHIP", [
+        {"bank": "present.json", "owner": "test", "trust": "UNVERIFIED"},
+        {"bank": "missing.json", "owner": "test", "trust": "TRUSTED"},
+    ])
+
+    report = bank_source_inventory(tmp_path)
+
+    assert report["declared_banks"] == 2
+    assert report["present_banks"] == 1
+    assert report["missing_banks"] == ["missing.json"]
+    assert report["bank_records"] == 3
+    assert report["banks"][0]["unique_nonempty_ids"] == 1
+    assert report["release_eligible_count"] is None
