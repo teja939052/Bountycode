@@ -771,3 +771,10 @@ it("distinguishes professional evidence from unsupported assertions",()=>{
  expect(runLab("interviewCase053",{action:"safe"}).result).toBe("data minimized");
  expect(runLab("interviewCase055",{action:"vague"}).result).toBe("handover incomplete");
 });
+
+it("checks Git state boundaries, test design and controlled release models",()=>{
+ for(const [id,state,result] of [[13,"old,edited,edited","clean"],[14,"old,old,edited","clean"],[19,"include-untracked",2],[24,"off,selected","hidden"],[25,"diverged","not possible"],[26,"conflict",0],[29,"18","eligible"],[30,"8","valid length"],[32,"skip","missing"],[34,"id","fails"],[36,"success","80,60"],[42,"19",1],[43,"changed",1],[44,"10,1,12","fails"],[48,"sha-X,sha-X","matches"],[55,"10",0]] as const){
+  expect(runLab("gitSe"+String(id).padStart(3,"0"),{state}).result).toBe(result);
+ }
+ for(let bad=1;bad<=15;bad++)expect(runLab("gitSe018",{state:String(bad)}).result).toBe(bad);
+});
