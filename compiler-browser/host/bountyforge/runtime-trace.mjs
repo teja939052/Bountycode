@@ -170,8 +170,9 @@ export function instrumentedRuntimeTrace({ language, stdout = "", stderr = "", e
     if (parsed) events.push(parsed); else clean.push(line);
   }
   const terminal = terminalRuntimeTrace({ language, stdout, stderr: clean.join(""), exitCode, executionMs, truncated });
-  const merged = [...events, ...terminal.events.map((item, index) => ({ ...item, id: `${item.id}-${index}` }))].slice(0, TRACE_LIMIT);
-  return { trace: { ...terminal, events: merged }, stderr: clean.join("") };
+  const merged = [...events, ...terminal.events.map((item, index) => ({ ...item, id: `${item.id}-${index}` }))];
+  const clipped=terminal.truncated || merged.length>TRACE_LIMIT;
+  return { trace: { ...terminal, complete:!clipped, truncated:clipped, events: merged.slice(0,TRACE_LIMIT) }, stderr: clean.join("") };
 }
 
 /**
@@ -182,6 +183,7 @@ export function instrumentedRuntimeTrace({ language, stdout = "", stderr = "", e
  */
 export function terminalRuntimeTrace({ language, stdout = "", stderr = "", exitCode = 0, executionMs = 0, truncated = false }) {
   const events = [];
+  truncated=Boolean(truncated)||String(stdout).length>PAYLOAD_LIMIT||String(stderr).length>PAYLOAD_LIMIT;
   if (stdout) events.push({
     id: `runtime-${language}-output`,
     kind: "output",

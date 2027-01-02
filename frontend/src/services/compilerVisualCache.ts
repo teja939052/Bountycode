@@ -1,6 +1,6 @@
 import type { CompilerVisualTrace, VisualLanguage } from "./compilerVisualization";
 
-export const VISUAL_CACHE_SCHEMA = "bountyforge-visual-cache-v1";
+export const VISUAL_CACHE_SCHEMA = "bountyforge-visual-cache-v2";
 const STORE = "visual-artifacts-v1";
 const MEMORY_CACHE_LIMIT = 32;
 const INDEXED_DB_CACHE_LIMIT = 64;

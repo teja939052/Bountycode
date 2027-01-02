@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType } from "react";
 import "./publicCompilerStudio.css";
 import { Link, Navigate, useLocation, useMatch } from "react-router-dom";
 import { Play, Square, RotateCcw, Terminal } from "lucide-react";
@@ -18,6 +18,11 @@ import {
 } from "../services/browserCompiler";
 import { compilerApi } from "../services/api/coding";
 import useAuthStore from "../store/authStore";
+import type { CompilerRuntimeTrace } from "../services/compilerVisualization";
+import { traceForActiveDraft } from "../utils/runtimeEvidence.mjs";
+
+// Keep the landing compiler small; load replay only for an explicit student trace.
+const RuntimeTheatre = lazy(() => import("../components/bountyforge/RuntimeTheatre"));
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type EditorProps = { language: string; theme: string; value: string; onChange: (value: string) => void };
@@ -225,6 +230,10 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
   const [stderr, setStderr] = useState("");
   const [outputTruncated, setOutputTruncated] = useState(false);
   const [runSnapshot, setRunSnapshot] = useState<{code:string;stdin:string}|null>(null);
+  const [runtimeTrace, setRuntimeTrace] = useState<CompilerRuntimeTrace | null>(null);
+  const [traceNotice, setTraceNotice] = useState("");
+  const draftRevision = useRef(0);
+  const executionStudio = draftOwner !== "guest" && !examplesPage;
   const resultIsStale = runSnapshot !== null && (runSnapshot.code !== code || runSnapshot.stdin !== stdin);
   const [running, setRunning] = useState(false);
   const [preparing, setPreparing] = useState(false);
@@ -293,14 +302,22 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     clearTimeout(draftTimer.current);
     draftTimer.current = setTimeout(saveProgram, 300);
   };
+  const invalidateTrace = () => {
+    draftRevision.current += 1;
+    setRuntimeTrace(null);
+    setTraceNotice("");
+  };
   const updateInput = (value: string) => {
+    if (value !== latestInput.current) invalidateTrace();
     latestInput.current = value;
     setStdin(value);
     scheduleSave();
   };
   const updateCode = (value: string) => {
-    if (value !== latestDraft.current)
+    if (value !== latestDraft.current) {
+      invalidateTrace();
       precompileRef.current?.abort("draft-edited");
+    }
     latestDraft.current = value;
     setCode(value);
     if (typingRef.current && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -546,7 +563,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     return () => document.getElementById(id)?.remove();
   }, [examplesPage, hasLanguage, language, meta.name]);
 
-  const run = async () => {
+  const run = async (requestTrace = false) => {
     // React state is committed asynchronously; the controller is the
     // synchronous single-flight guard for both clicks and keyboard shortcuts.
     if (abortRef.current) return;
@@ -566,6 +583,10 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     }
     precompileRef.current = null;
     const executionId = ++executionRef.current;
+    const revision = draftRevision.current;
+    const traceRequested = requestTrace && executionStudio;
+    setRuntimeTrace(null);
+    setTraceNotice(traceRequested ? "Collecting supported runtime events…" : "");
     const runStarted = performance.now();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -623,6 +644,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
               setRuntimeProfile(profile);
           },
           false,
+          traceRequested,
         );
       if (controller.signal.aborted || executionId !== executionRef.current)
         return;
@@ -633,6 +655,17 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
             ? "Quick mode"
             : "Full compiler",
       );
+      // A result can be shown as an earlier snapshot, but replay must not be
+      // reattached after any draft edit, tab switch or cancellation.
+      if (traceRequested && revision === draftRevision.current) {
+        const trace = traceForActiveDraft(result, code, revision, draftRevision.current);
+        if (trace) {
+          setRuntimeTrace(trace);
+          setTraceNotice("");
+        } else {
+          setTraceNotice("Observed trace is unavailable for this run. The actual compiler output and diagnostics are still shown.");
+        }
+      }
       setOutput(result.stdout || (result.success ? "(program completed with no output)" : ""));
       setStderr(result.stderr || "");
       setOutputTruncated(Boolean(result.output_truncated));
@@ -662,6 +695,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     } catch (err) {
       if (!controller.signal.aborted && executionId === executionRef.current) {
         setPhase("failed");
+        if (traceRequested && revision === draftRevision.current) setTraceNotice("Observed trace is unavailable because the runtime did not return a result.");
         setError(
           err instanceof Error
             ? err.message
@@ -685,6 +719,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
   };
   const stop = () => {
     executionRef.current += 1;
+    invalidateTrace();
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     abortRef.current?.abort();
@@ -721,6 +756,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
   };
   const selectTab = (id: string) => {
     if (id === activeTab) return;
+    invalidateTrace();
     if (abortRef.current) {
       stop();
     } else {
@@ -801,9 +837,10 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
           </nav>
           <div className="bf-actions">
             <label className="bf-theme">Editor theme <select value={theme} onChange={(event) => { setTheme(event.target.value); writeDraft("bountycode:editor-theme", event.target.value); }}><option value="vs">Light</option><option value="vs-dark">Dark</option><option value="bounty-red">Kilo red</option><option value="hc-black">High contrast</option></select></label>
-            <button type="button" className="bf-run" onClick={run} disabled={running}>
+            <button type="button" className="bf-run" onClick={() => void run()} disabled={running}>
               {running ? <><RotateCcw size={16} className="bf-running-icon" /> Running…</> : <><Play size={16} fill="currentColor" /> Run code</>}
             </button>
+            {executionStudio && <button type="button" className="bf-reset" onClick={() => void run(true)} disabled={running}>Run with trace</button>}
             {(running || preparing) && <button type="button" onClick={stop} className="bf-stop" aria-label="Stop execution"><Square size={13} fill="currentColor" /> Stop</button>}
             <button type="button" onClick={reset} className="bf-reset" aria-label="Reset code" title="Reset code"><RotateCcw size={16} /> Reset</button>
           </div>
@@ -874,6 +911,14 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
             {prepareMessage && <p role="status" className="bf-preparation">{prepareMessage}</p>}
           </aside>
         </div>
+        {executionStudio && (runtimeTrace || traceNotice) && <section aria-label="Execution Studio" className="mt-4 rounded-2xl border border-[#dbe9df] bg-white p-4 text-[#17211b]">
+          <h2 className="text-lg font-bold">Execution Studio</h2>
+          <p className="mt-1 text-xs text-[#526158]">Trace events are bounded observations from this exact source and input. Browser practice does not grade your work.</p>
+          {traceNotice && <p role="status" className="mt-3 text-sm">{traceNotice}</p>}
+          {runtimeTrace && !resultIsStale && <Suspense fallback={<p role="status">Opening observed replay…</p>}>
+            <RuntimeTheatre trace={runtimeTrace} source={runSnapshot?.code} />
+          </Suspense>}
+        </section>}
       </main>
     </div>
   );

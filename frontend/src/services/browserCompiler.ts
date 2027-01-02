@@ -1,7 +1,7 @@
 import { buildFunctionProgram, functionOutputMatches, parseFunctionContract, supportsFunctionContract } from "./browserFunctionHarness";
 import type { FunctionContract } from "./browserFunctionHarness";
 import {prepareQuickFrame,releaseQuickFrame,runQuick} from "./quickPractice";
-import {normalizeBrowserObservation,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
+import {normalizeBrowserObservation,normalizeRuntimeTrace,normalizeRuntimePhase,runtimeProfile,canCompareObservation} from "../utils/runtimeEvidence.mjs";
 import type { CompilerRuntimeTrace } from "./compilerVisualization";
 // Practice-only execution. Never use this result as assessment evidence.
 export type BrowserLanguage = "c" | "cpp" | "python" | "java";
@@ -47,13 +47,17 @@ export function browserCompilerEnabled(language: string) {
 }
 export async function runBrowserVisualTrace(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<BrowserVisualRuntimeTrace> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
+  if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
+  if (signal?.aborted) throw new Error("Run cancelled.");
   let quickError: unknown;
   if (import.meta.env.VITE_BOUNTYFORGE_QUICK === "true") {
     try {
       const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
       const raw = await runQuick(origin, language, code, stdin, signal, true);
-      const trace = (raw as { trace?: CompilerRuntimeTrace } | null)?.trace;
-      if (trace?.evidence === "runtime-trace") return { ...trace, language, engine: "quick" };
+      if (signal?.aborted) throw new Error("Run cancelled.");
+      // Quick is the same untrusted observation boundary as Full.
+      const trace = raw ? normalizePracticeResult(raw, code).trace : undefined;
+      if (trace) return { ...trace, language, engine: "quick" };
     } catch (error) {
       if (signal?.aborted) throw new Error("Run cancelled.");
       quickError = error;
@@ -385,39 +389,10 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
-export function normalizePracticeResult(value: unknown): PracticeResult {
+export function normalizePracticeResult(value: unknown, sourceCode?: string): PracticeResult {
   const result = normalizeBrowserObservation(value);
-  const candidate = value && typeof value === "object" ? (value as {trace?: unknown}).trace : undefined;
-  if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) return result;
-  const source = candidate as Record<string, unknown>;
-  if (source.version !== "bountyforge-runtime-v1" || source.evidence !== "runtime-trace" || typeof source.complete !== "boolean" || typeof source.truncated !== "boolean" || typeof source.executionMs !== "number" || !Number.isFinite(source.executionMs) || !Array.isArray(source.events)) return result;
-  const allowedKinds = new Set<CompilerRuntimeTrace["events"][number]["kind"]>(["allocation", "loop-check", "memory-read", "variable-write", "output", "operation", "call", "diagnostic", "complete"]);
-  const normalizePayload = (value: unknown): Record<string, string | number> | undefined => {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
-    const payload: Record<string, string | number> = {};
-    for (const [key, item] of Object.entries(value as Record<string, unknown>).slice(0, 16)) {
-      if (!/^[A-Za-z_][A-Za-z0-9_.-]{0,63}$/.test(key)) continue;
-      if (typeof item === "string" && item.length <= 240) payload[key] = item;
-      else if (typeof item === "number" && Number.isFinite(item) && Math.abs(item) <= 1_000_000_000) payload[key] = item;
-    }
-    return Object.keys(payload).length ? payload : undefined;
-  };
-  const boundedEvents = source.events.slice(0, 256);
-  const events = boundedEvents.filter((item): item is Record<string, unknown> => {
-    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
-    const candidate = item as Record<string, unknown>;
-    const lineIsValid = candidate.line === undefined || (Number.isInteger(candidate.line) && Number(candidate.line) >= 1);
-    return typeof candidate.id === "string" && typeof candidate.kind === "string" && allowedKinds.has(candidate.kind as CompilerRuntimeTrace["events"][number]["kind"]) && typeof candidate.label === "string" && candidate.evidence === "runtime-trace" && lineIsValid;
-  }).slice(0, 256).map((item) => ({
-    id: String(item.id).slice(0, 120),
-    kind: item.kind as CompilerRuntimeTrace["events"][number]["kind"],
-    label: String(item.label).slice(0, 180),
-    evidence: "runtime-trace" as const,
-    ...(item.line !== undefined ? {line: Number(item.line)} : {}),
-    ...(normalizePayload(item.payload) ? {payload: normalizePayload(item.payload)} : {}),
-  }));
-  if (!events.length || events.length !== boundedEvents.length) return result;
-  return {...result, trace: {version: "bountyforge-runtime-v1", evidence: "runtime-trace", complete: source.complete, truncated: source.truncated, events, executionMs: source.executionMs}};
+  const trace = normalizeRuntimeTrace(value, sourceCode);
+  return trace ? { ...result, trace } : result;
 }
 export function warmQuickPractice() {
   try {
@@ -436,12 +411,14 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     const raw = await (async () => {
       const quickOrigin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
       preconnectCompiler(quickOrigin);
-      return runQuick(quickOrigin,language,code,stdin,signal);
+      return runQuick(quickOrigin,language,code,stdin,signal,trace);
     })().catch(()=>null);
     if (signal?.aborted) throw new Error("Run cancelled.");
     if (raw) {
-      const result=normalizePracticeResult(raw);
-      if (canCompareObservation(result)) {
+      // A malformed optional Quick response must not prevent the Full path.
+      let result: PracticeResult | undefined;
+      try { result=normalizePracticeResult(raw, code); } catch { /* fallback */ }
+      if (result && canCompareObservation(result) && (!trace || result.trace)) {
         onPhase?.("completed");
         return {...result,engine:"quick"};
       }
@@ -494,7 +471,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin, trace,
           prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
-        try { const result = normalizePracticeResult(message.result); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
+        try { const result = normalizePracticeResult(message.result, code); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
         onPhase?.("failed");

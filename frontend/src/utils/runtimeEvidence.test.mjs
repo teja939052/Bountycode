@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT} from "./runtimeEvidence.mjs";
+import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};
 test("bounds output and strips untrusted verdicts",()=>{
@@ -40,4 +40,67 @@ test("diagnostic report keeps Java guest stack and Python actual exception witho
  assert.match(java.hint,/reference/);
  const py=diagnoseObservation({...sample,success:false,exit_code:1,stderr:'Traceback (most recent call last):\n File "main.py", line 3, in <module>\nZeroDivisionError: division by zero'},"python","a\nb\nc");
  assert.equal(py.line,3);assert.match(py.hint,/divisor/);
+});
+
+const observedEvent=(id="e1",line=1)=>({id,kind:"operation",line,label:"Executed operation",evidence:"runtime-trace",payload:{value:2}});
+const traceEnvelope=(events,overrides={})=>({...sample,trace:{version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:true,truncated:false,executionMs:2,events,...overrides}});
+test("runtime projection preserves order and exact valid source coordinates",()=>{
+ const events=[observedEvent("a",1),observedEvent("b",2),{id:"done",kind:"complete",label:"Done",evidence:"runtime-trace"}];
+ const original=traceEnvelope(events);
+ const result=normalizeRuntimeTrace(original,"x=1\r\nprint(x)");
+ assert.deepEqual(result.events,events);
+ assert.equal(result.complete,true);
+ assert.equal(result.truncated,false);
+ assert.equal(original.trace.events.length,3);
+});
+test("runtime projection rejects invalid, mixed, duplicate and out-of-source events",()=>{
+ for(const events of [
+   [],[observedEvent("x",0)],[observedEvent("x",3)],[observedEvent("x",1.5)],
+   [observedEvent("x",Infinity)],[observedEvent("")],[observedEvent("x".repeat(121))],
+   [observedEvent(),observedEvent()],
+   [observedEvent(),{...observedEvent("two"),evidence:"static-analysis"}],
+   [{...observedEvent(),kind:"unsupported"}],[null]
+ ]) assert.equal(normalizeRuntimeTrace(traceEnvelope(events),"a\nb"),undefined);
+ assert.equal(normalizeRuntimeTrace(traceEnvelope([observedEvent()],{executionMs:-1}),"a"),undefined);
+});
+test("runtime projection makes clipping visible and never claims the clipped prefix is complete",()=>{
+ const events=Array.from({length:MAX_RUNTIME_EVENTS+1},(_,index)=>observedEvent("event-"+index));
+ const bounded=normalizeRuntimeTrace(traceEnvelope(events),"a");
+ assert.equal(bounded.events.length,MAX_RUNTIME_EVENTS);
+ assert.equal(bounded.events.at(-1).id,"event-"+(MAX_RUNTIME_EVENTS-1));
+ assert.equal(bounded.complete,false);
+ assert.equal(bounded.truncated,true);
+ const producerLimited=normalizeRuntimeTrace(traceEnvelope([observedEvent()],{truncated:true}),"a");
+ assert.equal(producerLimited.complete,false);
+ assert.equal(producerLimited.truncated,true);
+ const partial=normalizeRuntimeTrace(traceEnvelope([observedEvent()],{complete:false}),"a");
+ assert.equal(partial.complete,false);
+ assert.equal(partial.truncated,false);
+});
+test("runtime projection retains safe payload values and marks any discarded data incomplete",()=>{
+ const event={...observedEvent(),label:"x".repeat(181),payload:JSON.parse('{"value":2,"nested":{"private":"drop"},"__proto__":{"polluted":true},"huge":"'+ "x".repeat(241)+'"}')};
+ const result=normalizeRuntimeTrace(traceEnvelope([event]),"a");
+ assert.deepEqual(result.events[0].payload,{value:2});
+ assert.equal(result.events[0].label.length,180);
+ assert.equal(result.complete,false);
+ assert.equal(result.truncated,true);
+ assert.equal({}.polluted,undefined);
+});
+
+test("execution replay attaches only to its exact active draft revision",()=>{
+ const result=traceEnvelope([observedEvent("recorded",2)]);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,5).events[0].line,2);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,6),undefined);
+ assert.equal(traceForActiveDraft(result,"a\nb",5,7),undefined);
+ assert.equal(traceForActiveDraft(result,"a",5,5),undefined);
+ assert.equal(traceForActiveDraft(result,"a\nb",NaN,NaN),undefined);
+ assert.equal(traceForActiveDraft(sample,"a\nb",5,5),undefined);
+});
+
+test("diagnostics retain actual <student> filename coordinates from Full Python",()=>{
+ const code="x=0\n1/x\n";
+ const result={success:false,exit_code:1,stderr:'Traceback (most recent call last):\n  File "<student>", line 2, in <module>\nZeroDivisionError: division by zero',stdout:"",execution_time:0.1,output_truncated:false};
+ const diagnostic=diagnoseObservation(result,"python",code);
+ assert.equal(diagnostic.line,2);
+ assert.equal(diagnostic.reportedType,"ZeroDivisionError");
 });

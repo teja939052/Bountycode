@@ -103,3 +103,33 @@ describe("BountyForge Runtime Theatre", () => {
     expect(screen.queryByText("2. g")).not.toBeInTheDocument();
   });
 });
+
+it("ties source replay to the current observed coordinate and preserves captured output events", () => {
+  const outputTrace: CompilerRuntimeTrace = {...trace, events:Array.from({length:9},(_,index)=>({
+    id:"output-"+index,kind:"output",label:"Observed output",line:index+1,
+    evidence:"runtime-trace",payload:{value:String(index)},
+  }))};
+  const source=Array.from({length:9},(_,index)=>"print("+index+")").join("\n");
+  render(<RuntimeTheatre trace={outputTrace} source={source}/>);
+  const region=screen.getByRole("region",{name:"BountyForge runtime theatre"});
+  expect(screen.getByLabelText("Recorded source line")).toHaveTextContent("1: print(0)");
+  fireEvent.keyDown(region,{key:"End"});
+  expect(screen.getByLabelText("Recorded source line")).toHaveTextContent("9: print(8)");
+  expect(screen.getByText("012345678",{selector:"pre"})).toBeInTheDocument();
+});
+
+it("retains same-named Python locals in separate recorded activations without claiming live stack or writes",()=>{
+ const recorded:CompilerRuntimeTrace={...trace,events:[
+  {id:"outer",kind:"operation",line:2,label:"Observed local value: x",evidence:"runtime-trace",payload:{phase:"local-observation",frame:"activation-1",function:"f",name:"x",value:"2"}},
+  {id:"inner",kind:"operation",line:2,label:"Observed local value: x",evidence:"runtime-trace",payload:{phase:"local-observation",frame:"activation-2",function:"f",name:"x",value:"1"}},
+  {id:"removed",kind:"operation",line:3,label:"Local no longer present: x",evidence:"runtime-trace",payload:{phase:"local-removed",frame:"activation-2",function:"f",name:"x"}},
+ ]};
+ const view=render(<RuntimeTheatre trace={recorded}/>);
+ fireEvent.keyDown(screen.getByRole("region",{name:"BountyForge runtime theatre"}),{key:"End"});
+ expect(screen.getByRole("region",{name:"Observed locals by activation"})).toBeInTheDocument();
+ expect(screen.getByText("f · activation-1")).toBeInTheDocument();
+ expect(screen.getByText("f · activation-2")).toBeInTheDocument();
+ expect(screen.getByText("no longer present at callback")).toBeInTheDocument();
+ expect(screen.getByText(/history, not a live stack/)).toBeInTheDocument();
+ view.unmount();
+});
