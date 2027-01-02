@@ -4,6 +4,11 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.022.v3":{engine:"orderCancel",title:"Cancel an order through a domain operation",predictionLabel:"Predict status,time (for example cancelled,100)",resultLabel:"Status,time",fields:[
+    {key:"status",label:"Starting status",initial:"open",help:"This example allows cancellation only for open orders. Try open, shipped, or cancelled."},
+    {key:"time",label:"Requested cancellation time",initial:"100",help:"Use a positive whole number as a teaching time marker."},
+    {key:"previousTime",label:"Existing cancellation time",initial:"50",help:"Used only when the starting order is already cancelled."}]},
+
   "kinetic.oop.extension.020.v3":{engine:"getterExposure",title:"Read a balance without a setter",predictionLabel:"Predict the account balance",resultLabel:"Account balance",fields:[
     {key:"mode",label:"Getter mode",initial:"value",help:"Value represents a numeric getter with no setter."},
     {key:"initial",label:"Initial balance",initial:"50",help:"The private numeric balance."},
