@@ -459,3 +459,14 @@ it("distinguishes planned strategy from execution without fabricating a plan",()
  expect(analyze.frames[1].detail).toContain("does not execute it");
  expect(projectPrediction(plan,"explain-mode")).toBe("PLANNED STRATEGY ONLY");
 });
+
+
+it("distinguishes direct timestamp range from a wrapped column expression",()=>{
+ const direct=runLab("sqlSargableRange",{column:"created_at",shape:"DIRECT RANGE"});
+ const wrapped=runLab("sqlSargableRange",{column:"created_at",shape:"WRAPPED FUNCTION"});
+ expect(direct.result).toBe("DIRECT RANGE SHAPE");
+ expect(direct.frames[1].detail).toContain("created_at >= start AND created_at < end");
+ expect(wrapped.result).toBe("WRAPPED COLUMN FUNCTION");
+ expect(wrapped.frames[1].detail).toContain("DATE(created_at) = day");
+ expect(direct.frames.at(-1).detail).toContain("EXPLAIN output");
+});

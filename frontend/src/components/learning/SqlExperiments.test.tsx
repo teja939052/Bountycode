@@ -421,3 +421,12 @@ it("renders EXPLAIN without claiming a real plan",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Plan inspection mode: PLANNED STRATEGY ONLY");
   expect(screen.getByRole("region",{name:"Inspect a database execution plan"})).toBeTruthy();
 });
+
+
+it("renders direct range predicate guidance without claiming index use",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.085.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the predicate shape"),{target:{value:"DIRECT RANGE SHAPE"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Timestamp filter shape: DIRECT RANGE SHAPE");
+  expect(screen.getByRole("region",{name:"Compare direct and wrapped timestamp filters"})).toBeTruthy();
+});
