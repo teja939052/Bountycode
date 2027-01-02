@@ -86,7 +86,11 @@ def quantitative_model(key: str, p: Mapping) -> list[dict]:
         return _state(("First capital-time weight",x),("Second capital-time weight",y),("First share",F(profit*x,x+y)),("Second share",F(profit*y,x+y)))
     if key == "work":
         a,b=_ints(p["times"],2,positive=True);rate=F(1,a)+F(1,b)
-        return _state(("First job/day",F(1,a)),("Second job/day",F(1,b)),("Combined job/day",rate),("Completion days",1/rate))
+        unit=p.get("time_unit","time units")
+        if not isinstance(unit,str) or unit not in {"days","hours"}:
+            raise ValueError("unsupported authored work time unit")
+        return _state((f"First rate (jobs/{unit})",F(1,a)),(f"Second rate (jobs/{unit})",F(1,b)),
+                      (f"Combined rate (jobs/{unit})",rate),(f"Completion time ({unit})",1/rate))
     if key == "pipes":
         a,b=_pos(p["fill_hours"]),_pos(p["drain_hours"]);rate=F(1,a)-F(1,b)
         return _state(("Inflow per hour",F(1,a)),("Outflow per hour",F(-1,b)),("Net rate",rate),("Fill hours",1/rate if rate>0 else "cannot fill from empty"))

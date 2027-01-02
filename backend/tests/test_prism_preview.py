@@ -527,3 +527,23 @@ def test_equal_distance_speed_trace_keeps_compatible_units():
 class TestAverageSpeedUnits(unittest.TestCase):
     def test_equal_distance_average_speed_uses_total_time(self):
         test_equal_distance_speed_trace_keeps_compatible_units()
+
+
+def test_combined_work_trace_preserves_job_rate_time_units():
+    package = _load("aptitude.combined_work.01")
+    assert package is not None
+    view = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First rate (jobs/days)": "1/6",
+        "Second rate (jobs/days)": "1/12",
+        "Combined rate (jobs/days)": "1/4",
+        "Completion time (days)": "4",
+    }
+    contrast = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["contrast"]
+    assert contrast[-1] == {"label": "Completion time (days)", "value": "3"}
+
+
+class TestCombinedWorkUnits(unittest.TestCase):
+    def test_sum_rates_then_invert_with_explicit_unit(self):
+        test_combined_work_trace_preserves_job_rate_time_units()
