@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 from app.services.question_governance import BANK_OWNERSHIP
-from app.services.question_release import digest, normalize_question
+from app.services.question_release import digest, normalize_question, exact_choice_family
 from app.services.question_independent_verifier import placeholder_choices, propose_placeholder_patch, verify_payload
 from app.services.skill_taxonomy import graph_skill_id
 from app.services.cognitive_evidence import mapping_snapshot
@@ -114,7 +114,7 @@ def _choice_fingerprint(question):
     """Exact prompt + unordered choices; a collision is review evidence only."""
     if question["format"] != "single":
         return None
-    return digest({"prompt": question["question"], "options": sorted(question["options"])})
+    return exact_choice_family(question)
 
 
 def scan_bank(bank, payload):

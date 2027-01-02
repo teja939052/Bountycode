@@ -9,6 +9,7 @@ from copy import deepcopy
 _ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$")
 _TYPES = {"mcq", "aptitude", "logical", "reasoning", "verbal", "pseudocode", "coding", "sql", "interview", "behavioral", "hr", "short_answer"}
 _LANGUAGES = {"c", "cpp", "python", "java", "sql"}
+_PLACEHOLDER = re.compile(r"\s*(?:option|choice)\s*\d+\s*", re.I)
 
 
 def digest(question: dict) -> str:
@@ -37,6 +38,15 @@ def normalize_tag(value: str) -> str:
 
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+def placeholder_choices(options) -> bool:
+    """Recognize all-placeholder choices in source and normalized representations."""
+    values = list(options.values()) if isinstance(options, dict) else options
+    if not isinstance(values, list) or len(values) < 2:
+        return False
+    texts = [v.get("text") if isinstance(v, dict) else v for v in values]
+    return all(isinstance(v, str) and _PLACEHOLDER.fullmatch(v) for v in texts)
 
 
 def _options(raw):
@@ -72,6 +82,8 @@ def normalize_question(raw: dict) -> dict:
     q.update(question=prompt.strip(), type=kind, companies=sorted({normalize_tag(t) for t in tags}))
     if raw.get("options"):
         opts = _options(raw["options"])
+        if placeholder_choices(opts):
+            raise ValueError("placeholder choices cannot be used as a grading contract")
         keys = []
         if raw.get("correct_index") is not None:
             index = raw["correct_index"]
@@ -194,12 +206,18 @@ def matches_skill_domain(skill_id, domain):
 
 def exact_choice_family(question):
     """Stable exact-choice identity, independent of option order or source ID."""
-    prompt = question.get("question") or question.get("prompt")
+    prompt = question.get("question") or question.get("prompt") or question.get("text")
     options = question.get("options")
-    if (not _text(prompt) or not isinstance(options, list) or len(options) < 2
-            or any(not _text(option) for option in options)):
+    if not _text(prompt) or not isinstance(options, list) or len(options) < 2:
         return None
-    return digest({"prompt": prompt.strip(), "options": sorted(option.strip() for option in options)})
+    texts = [option.get("text") if isinstance(option, dict) else option for option in options]
+    if any(not _text(option) for option in texts):
+        return None
+    # Normalize transport line endings, never internal whitespace/case: code
+    # indentation and case-sensitive literals can be pedagogically significant.
+    def canonical_text(value):
+        return value.replace("\r\n", "\n").replace("\r", "\n").strip()
+    return digest({"prompt": canonical_text(prompt), "options": sorted(canonical_text(option) for option in texts)})
 
 
 def family_publication_blocker(candidate, published=()):

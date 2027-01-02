@@ -13,11 +13,10 @@ import hashlib
 import math
 import re
 
-from app.services.question_release import digest
+from app.services.question_release import digest, placeholder_choices
 
 SERVICE_VERSION = "question-independent-verifier.v2-exact"
 NUM = r"[-+]?\d{1,9}(?:\.\d{1,6})?"
-PLACEHOLDER = re.compile(r"\s*(?:option|choice)\s*\d+\s*", re.I)
 
 
 @dataclass(frozen=True)
@@ -28,12 +27,6 @@ class Oracle:
     unit: str
     explanation: str
     hints: tuple[str, ...]
-
-
-def placeholder_choices(options) -> bool:
-    values = list(options.values()) if isinstance(options, dict) else options
-    return (isinstance(values, list) and len(values) >= 2
-            and all(isinstance(v, str) and PLACEHOLDER.fullmatch(v) for v in values))
 
 
 def _number(s: str) -> Fraction:
