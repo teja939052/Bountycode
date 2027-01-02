@@ -1326,3 +1326,14 @@ def test_reference_percentage_preview_repairs_without_claiming_independent_maste
     assert error is None
     uncertain, error = check_action(step, unclassified, "prism_probe", initial)
     assert error is None and uncertain["view"]["probe_outcome"] == "uncertain"
+
+
+def test_percentage_zero_initial_change_keeps_probe_diagnosis_uncertain():
+    parameters = {"problem_type": "successive_percentage", "base_value": 100, "first_change": 0, "second_change": -20}
+    step = {"id": "prism-preview.zero_change", "title": "Predict", "simulation_parameters": parameters}
+    payload = {"prism_step_id": step["id"], "prism_response": "I am unsure", "prism_numeric": "100"}
+    state, error = check_action(step, None, "prism_commit", payload)
+    assert error is None and state["view"]["diagnostic"]["options"] == ["100"]
+    followup, error = check_action(step, state, "prism_probe", payload)
+    assert error is None and followup["view"]["probe_outcome"] == "uncertain"
+    assert "not independent evidence" in check_action(step, followup, "prism_retest", {**payload, "prism_numeric": "270"})[0]["view"]["message"]
