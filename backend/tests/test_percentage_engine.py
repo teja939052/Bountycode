@@ -48,3 +48,14 @@ def test_percentage_extremes_and_changing_base_invariants():
                 assert diagnose(case, display(values[-1]))["correct"] is True
                 if increase == 0:
                     assert evaluate_probe(case, display(original), ["original_base"]) == "uncertain"
+
+
+def test_equal_up_then_down_shortcut_agrees_with_exact_trace():
+    from fractions import Fraction
+
+    for base in (80, 100, 1000):
+        for rate in (0, 1, 10, 20, 50, 100):
+            case = scenario(base, rate, rate)
+            final = trace(case)[-1]
+            net_decrease_percent = (Fraction(base) - final) * 100 / base
+            assert net_decrease_percent == Fraction(rate * rate, 100)
