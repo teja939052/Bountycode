@@ -73,7 +73,13 @@ def quantitative_model(key: str, p: Mapping) -> list[dict]:
         return _state(("Age per part",k),("Younger age",a*k),("Older age",b*k))
     if key == "mixture":
         a,b=_ints(p["volumes"],2,positive=True);x,y=map(_rate,p["concentrations"])
-        return _state(("First solute",a*x),("Second solute",b*y),("Total volume",a+b),("Concentration percent",100*(a*x+b*y)/(a+b)))
+        unit=p.get("volume_unit","volume units")
+        if not isinstance(unit,str) or not unit or len(unit)>16:
+            raise ValueError("invalid authored volume unit")
+        return _state((f"First pure-solute equivalent ({unit})",a*x),
+                      (f"Second pure-solute equivalent ({unit})",b*y),
+                      (f"Total volume ({unit})",a+b),
+                      ("Combined concentration (percent)",100*(a*x+b*y)/(a+b)))
     if key == "partnership":
         a,b=_ints(p["capital"],2,positive=True);m,n=_ints(p["months"],2,positive=True); profit=_pos(p["profit"])
         x,y=a*m,b*n

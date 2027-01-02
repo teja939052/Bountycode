@@ -51,7 +51,7 @@ def test_percentage_existing_scene():
     assert view["edges"][1]["base"] == "120"
 
 def test_reverse_percentage():
-    view=teaching_view({"problem_type":"reverse_successive_percentage","final_value":225,"first_change":25,"second_change":-10})
+    view=teaching_view({"problem_type":"reverse_successive_percentage","final_value":225,"first_change":25,"second_change":-10},reveal_reasoning_models=True)
     assert view["states"] == [{"label":"Original quantity","value":"200"}]
 
 def test_constraint_transfers():
@@ -397,3 +397,49 @@ def test_email_reply_examples_preserve_request_without_inventing_completion():
 class TestEmailEtiquetteEvidence(unittest.TestCase):
     def test_reply_examples_are_post_prediction_and_condition_aware(self):
         test_email_reply_examples_preserve_request_without_inventing_completion()
+
+def test_mixture_trace_keeps_volume_units_and_exact_weighted_result():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First pure-solute equivalent (L)": "2/5",
+        "Second pure-solute equivalent (L)": "6/5",
+        "Total volume (L)": "5",
+        "Combined concentration (percent)": "32",
+    }
+
+
+class TestMixtureExactUnits(unittest.TestCase):
+    def test_weighted_mixture_trace_retains_units(self):
+        test_mixture_trace_keeps_volume_units_and_exact_weighted_result()
+
+
+def test_quantitative_solution_traces_wait_until_predict_stage():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    for activity in package.activities[:2]:
+        step = {"id": f"prism-preview.mixture_{activity.id}",
+                "title": activity.personalization_metadata["golden_stage"],
+                "simulation_parameters": activity.parameters}
+        state, error = check_action(step, None, "prism_commit", {
+            "prism_step_id": step["id"], "prism_response": "I will compare the amounts"})
+        assert error is None
+        assert state["view"]["kind"] == "evidence"
+        assert "states" not in state["view"]
+
+    predict = package.activities[2]
+    step = {"id": "prism-preview.mixture_predict", "title": "Predict",
+            "simulation_parameters": predict.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "32 percent"})
+    assert error is None
+    assert state["view"]["kind"] == "quantitative"
+    assert state["view"]["states"][-1] == {"label": "Combined concentration (percent)", "value": "32"}
+
+
+class TestQuantitativeRevealBoundary(unittest.TestCase):
+    def test_worked_states_stay_hidden_until_prediction(self):
+        test_quantitative_solution_traces_wait_until_predict_stage()
