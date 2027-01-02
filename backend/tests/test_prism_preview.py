@@ -380,3 +380,22 @@ def test_paragraph_order_candidates_obey_only_the_named_constraints():
 class TestParagraphOrderingReveal(unittest.TestCase):
     def test_ordering_candidates_remain_explicitly_non_authoritative(self):
         test_paragraph_order_candidates_obey_only_the_named_constraints()
+
+
+def test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries():
+    package = _load("english.reading_comp.02")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    annotations = [frame["cells"] for frame in revealed[1:]]
+    assert len(annotations) == 3
+    assert [cells[2]["value"] for cells in annotations] == ["Supported", "Not established", "Contradicted"]
+    assert annotations[1][1]["value"] == "Visits increased during the pilot."
+    assert annotations[2][1]["value"] == "The report did not measure the cost of extending hours."
+
+
+class TestReadingComprehensionEvidence(unittest.TestCase):
+    def test_annotations_require_reveal_and_preserve_exact_spans(self):
+        test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries()
