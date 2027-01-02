@@ -294,3 +294,34 @@ def test_functional_dependency_lesson_keeps_scored_answer_private():
         package, skill_ids=set(audit.all_canonical_ids()),
         prerequisite_skills=set(audit.all_canonical_ids()),
     )
+
+
+def test_c_pointer_lesson_uses_supported_intent_and_keeps_answers_private():
+    path = audit.ROOT / "backend/app/content/lesson_packages/c.pointers.memory.vertical.01.json"
+    package = audit.LessonPackage.model_validate_json(path.read_bytes())
+
+    assert package.activities[5].intent == "retrieve"
+    scored = [activity for activity in package.activities if activity.scored]
+    assert [activity.assessment_ref for activity in scored] == [
+        "c.pointers.memory.vertical.01.predict.assess",
+        "c.pointers.memory.vertical.01.swap.assess",
+        "c.pointers.memory.vertical.01.debug.assess",
+        "c.pointers.memory.vertical.01.assessment.assess",
+    ]
+    private_keys = {
+        "correct_index", "expected_answer", "test_cases", "expected_failure", "explanation",
+    }
+    def contains_private_key(value):
+        if isinstance(value, dict):
+            return bool(private_keys.intersection(value)) or any(
+                contains_private_key(child) for child in value.values()
+            )
+        if isinstance(value, list):
+            return any(contains_private_key(child) for child in value)
+        return False
+
+    assert all(not contains_private_key(activity.parameters) for activity in scored)
+    assert not audit.validate_lesson_package(
+        package, skill_ids=set(audit.all_canonical_ids()),
+        prerequisite_skills=set(audit.all_canonical_ids()),
+    )
