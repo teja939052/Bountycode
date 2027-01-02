@@ -1,10 +1,13 @@
 # BountyCode — task router (2027-01-01 IST)
 
-**Current execution:** one developer (Teja), one active branch `codex/final-teja`. Read the founder update at the top of [ARCHITECTURE_LOCK.md](ARCHITECTURE_LOCK.md) first. Older Teja/Jagadeesh lanes are historical roles; both must now be implemented together. The Java previews are references, not compulsory styling. [Content recovery and company/topic mapping](../final-sprint/EXISTING_CONTENT_RECOVERY.md) is the current allocation handoff.
+**Current execution (2027-01-02 IST):** Teja is solo founder with six isolated development chats; five task branches feed `codex/final-teja`. Read the [pinned sprint assignments and checkpoint router](../final-sprint/six-chat/README.md) and [architecture lock](ARCHITECTURE_LOCK.md). Older ownership references are historical; Java previews are functional references, not visual templates. [Content recovery and company/topic mapping](../final-sprint/EXISTING_CONTENT_RECOVERY.md) remains the allocation handoff.
 
 Read this index and AGENTS.md once per task. Read the matching bounded sections, not the entire PRD or every historical document. The founder-authorized [architecture and delivery lock](ARCHITECTURE_LOCK.md) changes the execution/reading procedure only; the full [Final PRD](../BOUNTYCODE_FINAL_PRD.md) remains authoritative for product scope, behavior and safeguards. Its original blob is `7984ae3ea62b6d0406022b4fe4d47986433b0c1e`; all line ranges below refer to that version. If it changes, update and validate this map. Resolve contradictions explicitly; do not weaken trust/release rules. This index is not a second PRD.
 
 ## Active delivery
+[Seven-day sprint contract, January 2–8](../final-sprint/six-chat/README.md) — active ownership, scope, per-chat prompts, checkpoints and integration milestones. Seven days is a target, not verified release or an override of quality gates.
+
+Historical delivery requirements (scope and acceptance gates retained; schedule/owners superseded):
 [15-day college production delivery contract](DELIVERY_15_DAY.md) — both owner lanes, continuous dependency-aware work queue, daily evidence tracking, module/trace contracts and full production gates. Target January 15, 2027 IST; no pilot substitution or gate bypass. Execute unblocked work immediately, never wait for a calendar day; use daily checkpoints for evidence only. Apply the architecture lock's measured continuation rule as soon as enough evidence exists. Read this for sprint work, not unrelated narrow bug fixes.
 
 ## Non-negotiable scope
