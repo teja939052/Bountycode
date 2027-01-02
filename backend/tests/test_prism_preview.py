@@ -70,6 +70,17 @@ def test_profit_loss_break_matches_signed_cost_denominator_contrast():
     assert [state["value"] for state in view["states"]] == ["60", "240", "25"]
     assert [state["value"] for state in view["contrast"]] == ["-60", "300", "-20"]
 
+def test_ratio_break_matches_its_two_authored_partition_models():
+    package = _load("aptitude.ratios.proportions.01")
+    assert package is not None
+    activity = package.activities[4]
+    assert "2:5 split of 84" in activity.parameters["prompt"]
+    assert "2:4 split of 12" in activity.parameters["prompt"]
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert view["kind"] == "quantitative"
+    assert [state["value"] for state in view["states"]] == ["7", "12", "24", "60"]
+    assert [state["value"] for state in view["contrast"]] == ["6", "2", "4", "8"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
