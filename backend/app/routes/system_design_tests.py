@@ -1,5 +1,6 @@
 """System Design tests — PostgreSQL-backed, no MongoDB."""
 from datetime import datetime, timezone
+import math
 from typing import Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -64,13 +65,22 @@ async def evaluate_design(
     """Evaluate a system design answer."""
     eval_result = await chat_completion(
         messages=[
-            {"role": "system", "content": "You are a system design interviewer. Evaluate the answer."},
+            {"role": "system", "content": (
+                "You are a system design interviewer. Evaluate the answer and return a JSON object "
+                "with a numeric score from 0 to 10, inclusive. This formative score is not mastery evidence."
+            )},
             {"role": "user", "content": f"Question ID: {result.question_id}\nAnswer: {result.answer}"},
         ],
         use_cache=False,
     )
     parsed = parse_json(eval_result)
-    await record_practice(user["id"], "system_design", score=parsed.get("score", 5))
+    if not isinstance(parsed, dict):
+        raise HTTPException(status_code=502, detail="System design evaluation unavailable")
+    score = parsed.get("score", 5)
+    if (isinstance(score, bool) or not isinstance(score, (int, float))
+            or not math.isfinite(score) or not 0 <= score <= 10):
+        raise HTTPException(status_code=502, detail="System design evaluation score is invalid")
+    await record_practice(user["id"], "system_design", score=float(score))
     return parsed
 
 
