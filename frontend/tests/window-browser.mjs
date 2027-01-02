@@ -28,8 +28,8 @@ try{
    assert.ok(await page.getByLabel("Window strategy").count());
    assert.ok(await page.getByRole("button",{name:"Next",exact:true}).isEnabled());
    if(item.id.endsWith(".12.v3")){
-    // The flawed rule has already discarded 5 in its first recorded frame.
-    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
+    // The first recorded frame visibly marks the inspected cell before transfer.
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),1);
     await page.getByRole("button",{name:"Next",exact:true}).click();
     await page.locator(".vr-cell[data-active=true]").first().waitFor();
    }else{
