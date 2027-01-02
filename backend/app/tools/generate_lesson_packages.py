@@ -263,7 +263,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="cpp.classes.01.assess"),
         ]),
     _lesson(
-        "cpp.references.01", CPP, "References vs Pointers", "discovery_lab", 10,
+        "cpp.references.01", "cpp.object_lifetime", "References vs Pointers", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Bind a reference to a variable",
                       {"language": "cpp", "code": "int x = 7;\nint &ref = x;"}, ["change_value", "reset"]),
@@ -513,7 +513,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cs.networking.layers.01.assess"),
         ]),
     _lesson(
-        "cs.architecture.binary.01", CS, "Binary Representation", "discovery_lab", 8,
+        "cs.architecture.binary.01", "coding.types", "Binary Representation", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Convert decimal to binary",
                       {"value": 13, "mode": "decimal_to_binary"}, ["flip_bit", "reset"]),
@@ -775,7 +775,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="reasoning.data_sufficiency.01.assess"),
         ]),
     _lesson(
-        "reasoning.cubes_dice.01", REA, "Cubes and Dice", "discovery_lab", 9,
+        "reasoning.cubes_dice.01", "reasoning.visual_reasoning", "Cubes and Dice", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Visualize cube rotations",
                       {"faces": 6, "mode": "cube"}, ["rotate", "reset"]),
@@ -869,7 +869,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="pseudocode.sequential.01.assess"),
         ]),
     _lesson(
-        "debugging.trace.01", "debugging.foundations", "Execution Trace", "discovery_lab", 9,
+        "debugging.trace.01", "coding.debugging", "Execution Trace", "discovery_lab", 9,
         [
             _activity("trace", "construct", "code_sandbox", False, "Trace variable changes line by line",
                       {"language": "python", "code": "a = 3\nb = 7\na, b = b, a"}, ["step_forward", "step_backward", "reset"]),
@@ -955,7 +955,7 @@ LESSONS += [
 CLOUD = "cloud.foundations"
 LESSONS += [
     _lesson(
-        "cloud.virtualization.01", CLOUD, "Virtualization and VMs", "discovery_lab", 9,
+        "cloud.virtualization.01", "software_engineering.cloud_fundamentals", "Virtualization and VMs", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Hypervisor and guest OS",
                       {"mode": "virtualization"}, ["inspect", "reset"]),
@@ -963,7 +963,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cloud.virtualization.01.assess"),
         ]),
     _lesson(
-        "cloud.storage.01", CLOUD, "Object vs Block Storage", "discovery_lab", 8,
+        "cloud.storage.01", "software_engineering.cloud_fundamentals", "Object vs Block Storage", "discovery_lab", 8,
         [
             _activity("compare", "compare", "decision_card", False, "Choose storage type",
                       {"use_case": "backup", "options": ["object", "block"]}, ["choose", "reset"]),

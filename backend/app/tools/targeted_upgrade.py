@@ -152,7 +152,7 @@ LESSONS.append({
 
 LESSONS.append({
     "lesson_id": "cpp.references.01",
-    "skill_id": "cpp.references",
+    "skill_id": "cpp.object_lifetime",
     "title": "C++ References",
     "minutes": 15,
     "widget": "memory_pointer",

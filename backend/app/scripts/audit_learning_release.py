@@ -12,11 +12,12 @@ import re
 
 from app.content.curriculum.kinetic_intake import INTAKE, DRAFT_FILES
 from app.content.curriculum.registry import AMBIGUOUS_LESSON_SLUGS, LESSON_SLUGS, get_lesson_dict
-from app.content.lesson_access import lesson_available
+from app.content.lesson_access import lesson_available, lesson_skill_id
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
 from app.services.skill_taxonomy import is_canonical
-from app.services.question_release import exact_choice_family
+from app.services.question_release import exact_choice_family, normalize_question, digest as question_digest
+from app.services.cognitive_evidence import mapping_snapshot
 
 
 def text_key(value):
@@ -89,6 +90,88 @@ def embedded_choice_evidence(lesson_rows):
                                                     for o in owners if o["role"] == "assessment"}),
         "publication_authorized": False,
     }
+
+
+def assessment_recovery_inventory(lesson_rows, choice_evidence, banks, exposed):
+    """Read-only operator inventory; never assign questions or infer a mapping.
+
+    A candidate in the exact skill may need family review, correctness review,
+    publication, or a fresh variant. Source inventory alone proves none of them.
+    """
+    affected = set(choice_evidence["affected_assessment_lesson_ids"])
+    groups = defaultdict(set)
+    for family, owners in choice_evidence["cross_role_exact_choice_families"].items():
+        for owner in owners:
+            if owner["role"] == "assessment":
+                groups[owner["lesson_id"]].add(family)
+    targets = {slug: lesson_skill_id(row) for slug, row in lesson_rows if slug in affected}
+    wanted = set(targets.values()) - {None}
+    candidates = defaultdict(list)
+    excluded = Counter()
+    for bank, rows in banks:
+        for raw in rows:
+            if raw.get("assessment_only") is not True:
+                continue
+            binding = raw.get("candidate_binding")
+            skill = binding.get("skill_id") if isinstance(binding, dict) else None
+            if not isinstance(skill, str) or not is_canonical(skill):
+                excluded["missing_exact_candidate_binding"] += 1
+                continue
+            if skill not in wanted:
+                excluded["outside_affected_skills"] += 1
+                continue
+            try:
+                q = normalize_question(raw)
+                source_hash = question_digest(raw)
+            except (ValueError, TypeError):
+                excluded["invalid_source_contract"] += 1
+                continue
+            family = exact_choice_family(q)
+            if q.get("format") != "single" or not family:
+                excluded["unsupported_independent_choice_format"] += 1
+                continue
+            if family in exposed:
+                excluded["already_exposed_in_lesson"] += 1
+                continue
+            version, minutes = binding.get("version"), binding.get("estimated_minutes")
+            if not isinstance(version, str) or not version.strip() or type(minutes) is not int or not 1 <= minutes <= 120:
+                excluded["invalid_candidate_binding"] += 1
+                continue
+            mapping = mapping_snapshot({**q, "skill_id": skill})
+            candidates[skill].append({"source_bank": bank, "question_id": q["id"],
+                                      "source_sha256": source_hash, "choice_fingerprint": family,
+                                      "version": version, "reviewed_mapping_present": mapping is not None})
+    skills = []
+    for skill in sorted(wanted):
+        lessons = [{"lesson_id": slug, "exposed_check_families": len(groups[slug])}
+                   for slug in sorted(targets) if targets[slug] == skill]
+        pool = candidates[skill]
+        skills.append({"skill_id": skill, "lessons": lessons,
+                       "distinct_exact_candidate_fingerprints": len({c["choice_fingerprint"] for c in pool}),
+                       "candidates_for_operator_review": pool})
+    return {
+        "affected_lessons": len(affected), "affected_canonical_skills": len(wanted),
+        "lessons_without_exact_skill": sorted(slug for slug, skill in targets.items() if not skill),
+        "skills_with_source_candidates": sum(bool(s["candidates_for_operator_review"]) for s in skills),
+        "lessons_with_source_candidates_in_same_skill": sum(len(s["lessons"]) for s in skills if s["candidates_for_operator_review"]),
+        "excluded_source_records": dict(excluded), "skills": skills,
+        "independent_replacements_certified": 0, "publication_authorized": False,
+    }
+
+
+def inspect_recovery_supply(lesson_rows, choice_evidence):
+    from app.services.question_store import ALLOWED_BANKS, _bank_index
+    from app.services.lesson_choice_exposure import lesson_choice_fingerprints
+    banks, missing = [], []
+    for bank in sorted(ALLOWED_BANKS):
+        try:
+            banks.append((bank, _bank_index(bank).values()))
+        except (OSError, ValueError, TypeError):
+            missing.append(bank)
+    exposed = set(lesson_choice_fingerprints()) | set(choice_evidence["cross_role_exact_choice_families"])
+    report = assessment_recovery_inventory(lesson_rows, choice_evidence, banks, exposed)
+    return {**report, "banks_scanned": len(banks), "unavailable_banks": missing,
+            "scope": "Allowed repository source banks only; no live DB publication or semantic family verification."}
 
 
 def inspect_journey_projection(raw, public):
@@ -167,7 +250,7 @@ def inspect_lesson(slug, row, *, registered, source):
     if not isinstance(row, dict):
         return {"lesson_id": slug, "registered": registered, "source": source,
                 "blockers": ["invalid_lesson"], "findings": [], "release_candidate": False}
-    skill = row.get("skill_id") or row.get("canonical_skill") or row.get("srs_concept_tag")
+    skill = lesson_skill_id(row)
     if not isinstance(skill, str) or not is_canonical(skill):
         blockers.append("canonical_skill_missing_or_invalid")
     if not registered:
@@ -297,6 +380,7 @@ def build_report():
         "missing_intake_files": sorted(p.name for p in DRAFT_FILES if not p.is_file()),
         "total_audited": len(entries),
         "embedded_choice_evidence": choice_evidence,
+        "assessment_recovery": inspect_recovery_supply(lesson_rows, choice_evidence),
         "connected_journey_projection": summarize_journey(entries),
         "production_gate_open": sum(bool(x.get("production_gate_open")) for x in entries),
         "automated_checks_clear": sum(bool(x.get("automated_checks_clear")) for x in entries),
@@ -314,7 +398,7 @@ def main():
     report = build_report()
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8")
-    summary = {k: v for k, v in report.items() if k not in {"lessons", "embedded_choice_evidence"}}
+    summary = {k: v for k, v in report.items() if k not in {"lessons", "embedded_choice_evidence", "assessment_recovery"}}
     evidence = report["embedded_choice_evidence"]
     summary["embedded_choice_evidence"] = {
         **{k: v for k, v in evidence.items()
@@ -323,6 +407,7 @@ def main():
         "cross_role_exact_choice_families": len(evidence["cross_role_exact_choice_families"]),
         "affected_assessment_lessons": len(evidence["affected_assessment_lesson_ids"]),
     }
+    summary["assessment_recovery"] = {k: v for k, v in report["assessment_recovery"].items() if k != "skills"}
     print(json.dumps(summary, indent=2))
 
 
