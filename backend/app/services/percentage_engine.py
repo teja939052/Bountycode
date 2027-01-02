@@ -72,7 +72,10 @@ def hint(s,level,answer=None):
         if 'ignore_second' in candidates: return 'Your result matches the first change. What operation remains?'
         if 'reverse_sign' in candidates: return 'Check whether the second change increases or decreases the current amount.'
         return 'Track the amount after each operation. Which amount is the base for the next percentage?'
-    if level==2: return f'The second operation acts on {display(t[1])}, not {display(b)}. Find {display(abs(rate))}% of that amount.'
+    if level==2:
+        if t[1] == b:
+            return f'The first change leaves the amount at {display(b)}, so the original and current bases are equal. Find {display(abs(rate))}% of the current amount.'
+        return f'The second operation acts on {display(t[1])}, not {display(b)}. Find {display(abs(rate))}% of that amount.'
     if level==3: return f'Compute {display(t[1])} × {display(1+rate/100)}. This is the multiplier for the second change.'
     raise ValueError('Hint level must be 1–3')
 
