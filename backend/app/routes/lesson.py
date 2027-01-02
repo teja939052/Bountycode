@@ -17,6 +17,7 @@ from typing import List, Optional, Dict, Any
 from app.middleware.auth import get_current_user
 from app.services.lesson import LessonService
 from app.services.lesson_service import sanitize_lesson
+from app.content.lesson_access import lesson_available, preview_enabled
 from app.content.curriculum.registry import get_lesson_dict
 from app.services.observability import record_event
 
@@ -69,7 +70,7 @@ def _public_hidden_verdict(result: dict, hidden_result: dict | None, hidden_coun
 
 def _service(slug: str) -> LessonService:
     lesson = get_lesson_dict(slug)
-    if lesson is None:
+    if lesson is None or not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
     return LessonService(lesson)
 
