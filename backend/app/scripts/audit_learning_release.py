@@ -332,7 +332,11 @@ def inspect_lesson(slug, row, *, registered, source):
 def bank_source_inventory(backend_root):
     """Count declared bank source files; do not imply release eligibility."""
     from app.services.question_governance import BANK_OWNERSHIP
+    from app.services.skill_taxonomy import CANONICAL_SKILL_DOMAINS, is_canonical
     inventory = []
+    skill_counts = Counter()
+    skill_banks = defaultdict(set)
+    unmapped_records = 0
     for declaration in BANK_OWNERSHIP:
         relative = declaration.get("bank")
         if not isinstance(relative, str) or not relative:
@@ -354,11 +358,25 @@ def bank_source_inventory(backend_root):
             inventory.append({**row, "status": "invalid_source", "records": None})
             continue
         ids = {item.get("id") for item in records if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"]}
+        for item in records:
+            skill = item.get("skill_id") if isinstance(item, dict) else None
+            if isinstance(skill, str) and is_canonical(skill):
+                skill_counts[skill] += 1
+                skill_banks[skill].add(relative)
+            else:
+                unmapped_records += 1
         inventory.append({**row, "status": "present", "records": len(records), "unique_nonempty_ids": len(ids)})
+    all_skills = [domain + "." + subskill for domain, subs in CANONICAL_SKILL_DOMAINS.items() for subskill in subs]
     return {"declared_banks": len(inventory),
             "present_banks": sum(row["status"] == "present" for row in inventory),
             "missing_banks": [row["bank"] for row in inventory if row["status"] == "missing_source"],
             "bank_records": sum(row["records"] or 0 for row in inventory),
+            "canonical_skill_count": len(all_skills),
+            "skills_with_source_records": sum(bool(skill_counts.get(skill)) for skill in all_skills),
+            "skills_without_source_records": [skill for skill in all_skills if not skill_counts.get(skill)],
+            "canonical_records_by_skill": dict(sorted(skill_counts.items())),
+            "distinct_source_banks_by_skill": {skill: len(banks) for skill, banks in sorted(skill_banks.items())},
+            "records_without_canonical_skill": unmapped_records,
             "banks": inventory, "release_eligible_count": None}
 
 def build_report():
