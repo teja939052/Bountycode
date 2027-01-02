@@ -24,25 +24,6 @@ async def aggregate_evidence(user_id: str) -> dict:
     }
 
 
-async def record_evidence(
-    user_id: str,
-    evidence_type: str,
-    evidence_data: dict,
-) -> dict:
-    """Record learning evidence."""
-    async with get_session() as session:
-        from app.models.learning_evidence import LearningEvidence
-        evidence = LearningEvidence(
-            user_id=user_id,
-            evidence_type=evidence_type,
-            evidence_data=evidence_data,
-            created_at=datetime.now(timezone.utc),
-        )
-        session.add(evidence)
-        await session.commit()
-    return {"user_id": user_id, "evidence_id": str(evidence.id), "recorded": True}
-
-
 def pattern_heatmap(events: list) -> dict:
     """Build a heatmap pattern from events."""
     heatmap = {}

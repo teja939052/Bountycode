@@ -1,5 +1,8 @@
 # BountyCode — current state and release gaps (2027-01-02 IST)
 
+## Consolidation lock and cleanup
+Baseline `3fcb23b2`. Retired the disconnected old frontend mission runtime, fake compiler success path, Nova prototype and local mastery store (seven frontend files), backend placeholder mission shim and the unreferenced direct evidence-writing function. Git history retains the old source; canonical module packages, question sources, runtime and tracked tests remain. Existing evidence dashboard route still references unavailable legacy aggregation methods; reconcile to the canonical read-only evidence projection rather than delete the route or invent answers. No production deployment. The five active sprint lanes and unique historical recovery work are not safe to delete without verification. Branch refs already merged are eligible only after checking PRs/deployments and permissions. No new parallel engines; see architecture lock.
+
 ## Decision
 Keep `codex/final-teja` as the single integration line; preserve the five active lanes while closing gates. Do not generate more bulk content, introduce another visual engine, or replace verified material until the existing curriculum can be delivered end to end. Do not touch BountyOps, main, live DB or production. Historical branches are recovery sources, not competing product specifications.
 
