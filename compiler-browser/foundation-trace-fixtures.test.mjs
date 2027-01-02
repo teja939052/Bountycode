@@ -6,6 +6,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {PYTHON_TRACE_SETUP,projectPythonTrace} from "./host/bountyforge/python-trace.mjs";
+import {PYTHON_AST_SOURCE,projectPythonAst} from "./host/bountyforge/python-ast.mjs";
 import {normalizeRuntimeTrace} from "../frontend/src/utils/runtimeEvidence.mjs";
 
 // Independent, bounded AST arithmetic oracle for the exact nominated
@@ -45,6 +46,8 @@ for index, statement in enumerate(tree.body):
     else:
         raise ValueError('unsupported foundation statement')
 assert stdout
+__bf_ast_source = source
+${PYTHON_AST_SOURCE.replace("__bf_parse_ast(__bf_ast_source)\n", "parsed_evidence = __bf_parse_ast(__bf_ast_source)\n")}
 out, err = io.StringIO(), io.StringIO()
 ${PYTHON_TRACE_SETUP}
 try:
@@ -53,7 +56,7 @@ try:
 finally:
     sys.settrace(None)
 print(json.dumps({'raw':json.dumps(__bf_trace_events,allow_nan=False),'traceTruncated':__bf_trace_truncated,
- 'stdout':out.getvalue(),'stderr':err.getvalue(),'exitCode':0,'oracle':{'before':before,'stdout':stdout}},allow_nan=False))
+ 'stdout':out.getvalue(),'stderr':err.getvalue(),'exitCode':0,'parsedEvidence':parsed_evidence,'oracle':{'before':before,'stdout':stdout}},allow_nan=False))
 `;
 
 function execute(source){
@@ -76,7 +79,7 @@ function observedStates(trace){
  finish();
  return states;
 }
-test("all twelve exact variable candidates match independent parsed state oracle and real callback trace",()=>{
+test("all twelve exact variable candidates match independent state oracle, actual parser spans and real callback trace",()=>{
  const file=readFileSync(new URL("../backend/app/data/releases/foundation_review_candidates.json",import.meta.url));
  assert.equal(createHash("sha256").update(file).digest("hex"),"2cece79dab2bff7f83637c67aeffe7589454c02e0bf93a535ac32b27950cebfc","Changed candidate bank needs a fresh source-bound verification");
  const {questions}=JSON.parse(file.toString("utf8"));
@@ -95,7 +98,23 @@ test("all twelve exact variable candidates match independent parsed state oracle
   assert.deepEqual(observedStates(actual),run.oracle.before,q.id);
   assert.ok(!actual.events.some(event=>event.kind==="variable-write"),q.id);
   assert.equal(actual.events.find(event=>event.kind==="output").line,undefined,q.id);
-  assert.ok(normalizeRuntimeTrace({trace:actual},source),q.id);
+  const syntax=projectPythonAst(run.parsedEvidence,source);
+  assert.ok(syntax&&!syntax.truncated,q.id);
+  assert.equal(syntax.evidence,"parsed-ast",q.id);
+  const top=syntax.nodes.filter(node=>node.parent===0);
+  const lines=source.split(/\r\n|\r|\n/).filter(line=>line.trim());
+  assert.equal(top.length,lines.length,q.id);
+  top.forEach((node,i)=>{
+    assert.equal(node.kind,i===top.length-1?"Expr":"Assign",q.id);
+    assert.equal(node.field,"body["+i+"]",q.id);
+    assert.deepEqual(node.span,{startLine:i+1,startColumn:1,endLine:i+1,endColumn:lines[i].length+1},q.id);
+  });
+  // Source overlap only; callback observations do not prove a particular AST
+  // node executed. The test evaluates actual preview boundary behavior without
+  // changing any canonical answers or exposing the private candidate bank.
+  const normalized=normalizeRuntimeTrace({trace:{...actual,parsedSyntax:syntax}},source);
+  assert.deepEqual(normalized.parsedSyntax,syntax,q.id);
+  assert.deepEqual(normalized.events,actual.events,q.id);
  }
 });
 test("test oracle fails closed on non-foundation AST before guest execution",()=>{

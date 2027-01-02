@@ -33,11 +33,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: programming-execution-speed-v4-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
   compiler-regressions:
+    # UI/host tests must not queue behind the much longer real JVM package.
+    # Only the same job kind is serialized; pending superseded commits remain
+    # visible as cancelled and never count as verified.
+    concurrency:
+      group: programming-execution-compiler-regressions-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -67,6 +70,9 @@ jobs:
       - name: Build compiler and application bundles
         run: npm run build
   java-prime-runner-check:
+    concurrency:
+      group: programming-execution-runner-check-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -89,6 +95,9 @@ jobs:
         working-directory: ristretto-prime-check
         run: cargo check --locked -p ristretto_playground --target wasm32-wasip3
   java-prime-local-browser:
+    concurrency:
+      group: programming-execution-speed-v4-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
