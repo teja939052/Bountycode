@@ -89,8 +89,10 @@ async def get_today_problem(user=Depends(get_current_user), session: AsyncSessio
 
     solved_repo = SolvedProblemRepository(session)
     existing = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
+    day_start = datetime.fromisoformat(day_key).replace(tzinfo=timezone.utc)
     already_completed = any(
-        s.problem_id == problem.get("id") for s in existing
+        s.problem_id == problem.get("id") and s.created_at and s.created_at >= day_start
+        for s in existing
     )
 
     visible, hidden = _stdio_cases(problem, include_hidden=True)
