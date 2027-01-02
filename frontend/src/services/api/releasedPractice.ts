@@ -10,6 +10,7 @@ export type VisualGraphic =
  | {kind:"clock";hour:number;minute:number}
  | {kind:"proportion_bar";label:string;base:number;percent:number}
  | {kind:"number_line";label:string;min:number;max:number;points:{value:number;label:string;status?:"given"|"focus"|"comparison"}[]};
+ | {kind:"analytical_growth";label:string;unit:string;focus:number;series:{name:string;formula:string;points:{n:number;value:number}[]}[]};
 export type PracticeFrame={layout:"array"|"flow"|"relation"|"timeline"|"passage";cells:{label:string;value:string;active?:boolean}[];caption:string;source_line?:number;visual?:VisualGraphic;visuals?:VisualGraphic[]};
 export type PracticeLab={version:"guided-trace-v1";title:string;goal:string;scenarios:{label:string;setup:string;steps:{state:{label:string;value:string}[];prompt:string;options:string[];correct_index:number;explanation:string;next_state:{label:string;value:string}[]}[]}[]};
 export type PracticeVisuals={neutral:PracticeFrame;hints:(PracticeFrame|null)[];neutral_sequence?:PracticeFrame[];hint_sequences?:(PracticeFrame[]|null)[];solution_sequence?:PracticeFrame[];solution?:PracticeLab};

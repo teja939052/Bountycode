@@ -193,3 +193,15 @@ it("renders a compass orientation with an accessible direction and angle",()=>{
   expect(screen.getByRole("img",{name:"Arrow: arrow facing left, 270 degrees clockwise from up"})).toBeTruthy();
   expect(screen.getByText("W")).toBeTruthy();
 });
+
+it("renders bounded analytical growth as a labeled, non-timing comparison",()=>{
+  render(<VisualReplay title="Complexity comparison" frames={[{layout:"relation",caption:"Compare two methods",cells:[],visual:{
+    kind:"analytical_growth",label:"Analytical work for full-range queries",unit:"operations",focus:4,
+    series:[
+      {name:"Direct scan",formula:"q × n",points:[{n:1,value:2},{n:4,value:8}]},
+      {name:"Prefix table",formula:"n + q",points:[{n:1,value:3},{n:4,value:6}]},
+    ],
+  }}]}/>);
+  expect(screen.getByRole("img",{name:/Analytical work for full-range queries.*Direct scan: 8 at n=4/})).toBeTruthy();
+  expect(screen.getByText("Analytical model · not measured time")).toBeTruthy();
+});

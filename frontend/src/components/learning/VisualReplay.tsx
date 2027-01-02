@@ -67,6 +67,39 @@ function Graphic({visual}: {visual: VisualGraphic}) {
       <circle cx="110" cy="110" r="5" fill="#334155"/>
     </svg>;
   }
+  if (visual.kind === "analytical_growth") {
+    const colors=["#047857","#4f46e5","#c2410c","#7e22ce"];
+    const maxN=Math.max(1,...visual.series.flatMap(series=>series.points.map(point=>point.n)));
+    const maxValue=Math.max(1,...visual.series.flatMap(series=>series.points.map(point=>point.value)));
+    const x=(n:number)=>38+(n/maxN)*286;
+    const y=(value:number)=>168-(value/maxValue)*112;
+    const summary=visual.series.map(series=>{
+      const point=series.points.find(item=>item.n===visual.focus);
+      return `${series.name}: ${point?.value??"not modeled"} at n=${visual.focus}`;
+    }).join("; ");
+    return <div className="w-full min-w-0" data-visual-kind="analytical-growth">
+      <svg className="vr-svg" viewBox="0 0 360 210" role="img" aria-label={`${visual.label}. ${summary}`}>
+        <path d="M38 56 V168 H328" fill="none" stroke="#94a3b8" strokeWidth="1.5"/>
+        <text x="8" y="58" fill="#475569" fontSize="10">{maxValue}</text>
+        <text x="25" y="171" fill="#475569" fontSize="10">0</text>
+        <text x="38" y="190" fill="#475569" fontSize="10">0</text>
+        <text x="314" y="190" fill="#475569" fontSize="10">{maxN}</text>
+        <text x="180" y="207" textAnchor="middle" fill="#475569" fontSize="10">Input size n · {visual.unit}</text>
+        {visual.series.map((series,index)=>{
+          const ordered=series.points.slice().sort((a,b)=>a.n-b.n);
+          const color=colors[index%colors.length];
+          const d=ordered.map((point,pointIndex)=>`${pointIndex===0?"M":"L"} ${x(point.n)} ${y(point.value)}`).join(" ");
+          const focused=ordered.find(point=>point.n===visual.focus);
+          return <g key={series.name}>
+            <path d={d} fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+            {focused&&<circle cx={x(focused.n)} cy={y(focused.value)} r="4.5" fill={color} stroke="#fff" strokeWidth="2"/>}
+            <text x="46" y={64+index*15} fill={color} fontSize="10">{series.name}: {series.formula}</text>
+          </g>;
+        })}
+      </svg>
+      <p className="mt-1 text-xs font-medium text-slate-600">Analytical model · not measured time</p>
+    </div>;
+  }
   if (visual.kind === "proportion_bar") return <div className="vr-proportion" role="img"
     aria-label={`${visual.label}: ${visual.percent}% of ${visual.base}`}>
     <div className="vr-proportion-label"><span>{visual.label}</span><strong>{visual.percent}%</strong></div>
