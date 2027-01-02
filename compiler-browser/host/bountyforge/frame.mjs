@@ -29,7 +29,32 @@ function primePython() {
     fresh.postMessage({type:"prefetch", language:"python"});
   } catch { dropSpare(); }
 }
-addEventListener("visibilitychange", () => { if (document.hidden) dropSpare(); });
+// A native spare loads only the trusted WASI guest adapter. No student code,
+// stdin, Wasm instance, or filesystem has entered it until it is consumed.
+let spareNative, nativeExpiry;
+function dropNativeSpare() {
+  clearTimeout(nativeExpiry);
+  spareNative?.terminate();
+  spareNative=undefined;
+}
+function primeNativeGuest() {
+  if (document.hidden || spareNative) return;
+  try {
+    const fresh=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
+    spareNative=fresh;
+    const failed=()=>{if(fresh===spareNative)dropNativeSpare();};
+    fresh.onerror=fresh.onmessageerror=failed;
+    nativeExpiry=setTimeout(failed,60000);
+  } catch { dropNativeSpare(); }
+}
+function takeNativeGuest() {
+  if (!spareNative) return {target:new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"}),primed:false};
+  const target=spareNative;
+  clearTimeout(nativeExpiry);
+  spareNative=undefined;
+  return {target,primed:true};
+}
+addEventListener("visibilitychange", () => { if (document.hidden) {dropSpare();dropNativeSpare();} });
 let ccCompiler;
 let ccGuest;
 let ccCompilerLanguage;
@@ -47,17 +72,28 @@ const programs=createProgramCache();
 const guestModules=new Map();
 function guestModuleKey(language,source,mode="normal"){return JSON.stringify([language,mode,source]);}
 function cacheGuestModule(key,bytes){
-  let promise=guestModules.get(key);
-  if(promise)return {promise,hit:true};
-  promise=WebAssembly.compile(bytes).then(module=>{
-    guestModules.set(key,Promise.resolve(module));
-    while(guestModules.size>4)guestModules.delete(guestModules.keys().next().value);
-    return module;
-  }).catch(error=>{guestModules.delete(key);throw error;});
-  guestModules.set(key,promise);
-  return {promise,hit:false};
+  const existing=guestModules.get(key);
+  if(existing){
+    guestModules.delete(key);guestModules.set(key,existing);
+    return {promise:existing.promise,hit:true};
+  }
+  // Cache the immutable module, not an instantiated guest. Compile once,
+  // and cap pending entries too. A late completion cannot repopulate an
+  // evicted/disposed cache or delete a newer same-key entry.
+  const entry={promise:null,bytes:bytes.byteLength};
+  entry.promise=Promise.resolve().then(()=>WebAssembly.compile(bytes)).catch(error=>{
+    if(guestModules.get(key)===entry)guestModules.delete(key);
+    throw error;
+  });
+  guestModules.set(key,entry);
+  let retainedBytes=[...guestModules.values()].reduce((sum,item)=>sum+item.bytes,0);
+  while(guestModules.size>4||retainedBytes>8*1024*1024){
+    const oldest=guestModules.keys().next().value;
+    retainedBytes-=guestModules.get(oldest).bytes;guestModules.delete(oldest);
+  }
+  return {promise:entry.promise,hit:false};
 }
-function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;ccCompilerLanguage=undefined;ccCompilerRuns=0;}
+function discardCcCompiler(){ccCompiler?.terminate();ccCompiler=undefined;ccCompilerLanguage=undefined;ccCompilerRuns=0;}
 function acquireCcCompiler(language) {
   if (ccCompiler && (ccCompilerLanguage !== language || ccCompilerRuns >= CC_COMPILER_MAX_RUNS)) discardCcCompiler();
   if (!ccCompiler) {
@@ -67,7 +103,8 @@ function acquireCcCompiler(language) {
   ccCompilerRuns += 1;
   return ccCompiler;
 }
-function disposeRuntime(){active=false;dropSpare();discardCcCompiler();programs.clear();guestModules.clear();worker?.terminate();worker=undefined;}
+let cancelActive;
+function disposeRuntime(){cancelActive?.();cancelActive=undefined;active=false;dropSpare();dropNativeSpare();ccGuest?.terminate();ccGuest=undefined;discardCcCompiler();programs.clear();guestModules.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
@@ -101,7 +138,8 @@ addEventListener("message", (event) => {
     const origin = event.origin;
     active=true;
     let target,settled=false,timer;
-    const complete=(ok,error)=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language,...(error?{error}: {})});};
+    const complete=(ok,error)=>{if(settled)return;settled=true;clearTimeout(timer);cancelActive=undefined;active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}else if(splitCc)primeNativeGuest();send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language,...(error?{error}: {})});};
+    cancelActive=()=>{settled=true;clearTimeout(timer);};
     try {
       if (splitCc) ccCompiler = acquireCcCompiler(m.language);
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
@@ -126,18 +164,20 @@ addEventListener("message", (event) => {
   const origin = event.origin;
   let timer;
   let finished = false;
+  cancelActive=()=>{finished=true;clearTimeout(timer);};
   if(splitCc&&(m.language==="c"||m.language==="cpp")){
     const started=performance.now();
     let profile={programCacheHit:0},guestStarted=false;
     const instrumented=m.trace===true&&instrumentSource(m.language,m.code).instrumented;
     const sendProfile=()=>send(origin,{id:m.id,type:"runtime-profile",language:m.language,phases:profile});
     const end=(message,dropCompiler=false)=>{
-      if(finished)return;finished=true;clearTimeout(timer);ccGuest?.terminate();ccGuest=undefined;
+      if(finished)return;finished=true;clearTimeout(timer);cancelActive=undefined;ccGuest?.terminate();ccGuest=undefined;
       if(dropCompiler)discardCcCompiler();
       if(ccCompiler){ccCompiler.onmessage=null;ccCompiler.onerror=ccCompiler.onmessageerror=()=>discardCcCompiler();}
       active=false;sendProfile();
       if(message.result)message.result.execution_time=(performance.now()-started)/1000;
       send(origin,{id:m.id,...message});
+      if(!precompile&&m.prepareNext===true&&message.result&&message.result.exit_code!==124)primeNativeGuest();
     };
     const timeout=(execution)=>{
       const stderr=execution?"Time Limit: execution exceeded 10 seconds":"Time Limit: compiler preparation exceeded its deadline";
@@ -148,27 +188,58 @@ addEventListener("message", (event) => {
       if(finished)return;
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
+        const {target,primed}=takeNativeGuest();
+        ccGuest=target;
         const moduleCache=cacheGuestModule(key,bytes);
-        ccGuest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
-        ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
-        ccGuest.onmessage=({data})=>{
-          if(finished)return;
+        profile.guestModuleCacheHit=Number(moduleCache.hit);
+        profile.guestPrimed=Number(primed);
+        const moduleStart=performance.now();
+        target.onerror=target.onmessageerror=()=>end({type:"unavailable"});
+        target.onmessage=({data})=>{
+          if(finished||ccGuest!==target)return;
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
-        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace,instrumented});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace,instrumented},[copy.buffer]);}});
-        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace,instrumented},[copy.buffer]);}
+        const sendBytes=()=>{
+          if(finished||ccGuest!==target)return;
+          try{const copy=bytes.slice();target.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace,instrumented},[copy.buffer]);}
+          catch{end({type:"unavailable"});}
+        };
+        // Both cache hits and misses use the one compiled module. Worker
+        // creation/boot runs in parallel; only engines that cannot clone the
+        // module use the existing verified-bytes path.
+        moduleCache.promise.then(module=>{
+          if(finished||ccGuest!==target)return;
+          profile.guestModulePreparationMs=performance.now()-moduleStart;
+          try{target.postMessage({module,stdin:m.stdin,language:m.language,trace,instrumented});}
+          catch{sendBytes();}
+        },()=>{profile.guestModulePreparationMs=performance.now()-moduleStart;sendBytes();});
       }catch{end({type:"unavailable"});}
+    };
+    const cacheMode=instrumented?"trace-safe-v2":"normal";
+    const moduleKey=guestModuleKey(m.language,m.code,cacheMode);
+    const finishPrecompile=bytes=>{
+      if(finished)return;
+      primeNativeGuest();
+      const prepared=cacheGuestModule(moduleKey,bytes);
+      profile.guestModuleCacheHit=Number(prepared.hit);
+      const moduleStart=performance.now();
+      // "Draft ready" includes the Wasm module, not just bytecode. Remain
+      // within the existing compile deadline; don't execute student code.
+      prepared.promise.then(()=>{
+        if(finished)return;
+        profile.guestModulePreparationMs=performance.now()-moduleStart;
+        end({type:"precompiled",language:m.language});
+      },()=>end({type:"unavailable"}));
     };
     try{
       send(origin,{id:m.id,type:"phase",phase:"initializing"});
       timer=setTimeout(()=>timeout(false),240000);
-      const cacheMode=instrumented?"trace-safe-v2":"normal";
       const cached=programs.get(m.language,m.code,cacheMode);
       if(cached){
         profile={programCacheHit:1,runtimePreparationMs:0};
-        if (precompile) { end({type:"precompiled",language:m.language}); return; }
-        runGuest(cached,guestModuleKey(m.language,m.code,cacheMode),m.trace===true);return;
+        if (precompile) { finishPrecompile(cached); return; }
+        runGuest(cached,moduleKey,m.trace===true);return;
       }
       ccCompiler = acquireCcCompiler(m.language);
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
@@ -178,8 +249,8 @@ addEventListener("message", (event) => {
         if(data?.type==="compiled-program"){
           if(!validProgram(data.bytes)){end({type:"unavailable"},true);return;}
           programs.put(m.language,m.code,data.bytes,cacheMode);ccCompiler.onmessage=null;
-          if (precompile) { end({type:"precompiled",language:m.language}); return; }
-          runGuest(data.bytes,guestModuleKey(m.language,m.code,cacheMode),m.trace===true);return;
+          if (precompile) { finishPrecompile(data.bytes); return; }
+          runGuest(data.bytes,moduleKey,m.trace===true);return;
         }
         if(data?.type==="result"){if(data.result?.success)end({type:"unavailable"},true);else end(data);return;}
         if(data?.type==="unavailable"){end(data,true);return;}
@@ -193,6 +264,7 @@ addEventListener("message", (event) => {
     if (finished) return;
     finished = true;
     clearTimeout(timer);
+    cancelActive=undefined;
     // A fresh globals mapping does not isolate imported modules, the guest
     // filesystem or Python's JS bridge. Consume each Python worker exactly
     // once; keep only an empty spare that has not seen student source.

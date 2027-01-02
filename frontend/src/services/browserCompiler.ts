@@ -469,7 +469,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin, trace,
-          prepareNext: (singleUsePython || language === "java") && canBackgroundCompile() }, origin);
+          prepareNext: (singleUsePython || ccSplitWorkers || language === "java") && canBackgroundCompile() }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { const result = normalizePracticeResult(message.result, code); onPhase?.(result.success ? "completed" : "failed"); finish(undefined, result); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
