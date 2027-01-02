@@ -443,3 +443,62 @@ def test_quantitative_solution_traces_wait_until_predict_stage():
 class TestQuantitativeRevealBoundary(unittest.TestCase):
     def test_worked_states_stay_hidden_until_prediction(self):
         test_quantitative_solution_traces_wait_until_predict_stage()
+
+def test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries():
+    package = _load("english.reading_comp.02")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    annotations = [frame["cells"] for frame in revealed[1:]]
+    assert len(annotations) == 3
+    assert [cells[2]["value"] for cells in annotations] == ["Supported", "Not established", "Contradicted"]
+    assert annotations[1][1]["value"] == "Visits increased during the pilot."
+    assert annotations[2][1]["value"] == "The report did not measure the cost of extending hours."
+
+
+class TestReadingComprehensionEvidence(unittest.TestCase):
+    def test_annotations_require_reveal_and_preserve_exact_spans(self):
+        test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries()
+
+
+def test_subject_verb_agreement_compares_head_number_after_prediction():
+    package = _load("english.grammar.subject_verb.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert len(revealed) == 3
+    primary = revealed[1]["cells"]
+    contrast = revealed[2]["cells"]
+    assert primary[0]["value"] == "list (singular)"
+    assert primary[-1]["value"] == "The list of requested files is on the desk."
+    assert contrast[0]["value"] == "lists (plural)"
+    assert contrast[-1]["value"] == "The lists of a file are on the desk."
+
+
+class TestSubjectVerbEvidence(unittest.TestCase):
+    def test_head_number_drives_agreement_after_reveal(self):
+        test_subject_verb_agreement_compares_head_number_after_prediction()
+
+
+def test_past_and_future_perfect_contrasts_have_distinct_event_models():
+    package = _load("english.grammar.tenses.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    predicted = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert predicted[1]["cells"][2]["value"] == "had submitted"
+    assert predicted[1]["cells"][3]["value"] == "By the time the meeting began, the team had submitted the report."
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert broken[1]["cells"][2]["value"] == "will have submitted"
+    assert broken[1]["cells"][3]["value"] == "By the time the meeting begins tomorrow, the team will have submitted the report."
+
+
+class TestTenseEvidence(unittest.TestCase):
+    def test_future_contrast_uses_future_reference_and_future_perfect(self):
+        test_past_and_future_perfect_contrasts_have_distinct_event_models()
+

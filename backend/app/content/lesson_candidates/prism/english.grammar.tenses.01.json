@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.grammar.tenses.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "verbal.grammar",
   "title": "Past perfect ordering",
   "estimated_minutes": 20,
@@ -26,7 +26,14 @@
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting began",
+            "correct_form": "had submitted",
+            "sentence_prefix": "By the time the meeting began, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "select_and_explain",
@@ -79,7 +86,14 @@
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting began",
+            "correct_form": "had submitted",
+            "sentence_prefix": "By the time the meeting began, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -121,7 +135,14 @@
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting began",
+            "correct_form": "had submitted",
+            "sentence_prefix": "By the time the meeting began, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -163,7 +184,14 @@
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting began",
+            "correct_form": "had submitted",
+            "sentence_prefix": "By the time the meeting began, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -192,26 +220,32 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Change the time clause to 'Tomorrow, before the meeting begins' and compare tense needs.",
+      "objective": "Compare future perfect with simple future for completion before a future reference point.",
       "parameters": {
-        "prompt": "Change the time clause to 'Tomorrow, before the meeting begins' and compare tense needs.",
+        "prompt": "Compare future perfect with simple future for completion before a future reference point.",
         "model_inputs": {
-          "sentence": "By the time the meeting began, the team ___ the report.",
+          "sentence": "By the time the meeting begins tomorrow, the team ___ the report.",
           "options": [
-            "had submitted",
-            "will submit",
-            "submits"
+            "will have submitted",
+            "will submit"
           ],
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting begins tomorrow",
+            "correct_form": "will have submitted",
+            "sentence_prefix": "By the time the meeting begins tomorrow, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
         "title": "Past perfect ordering",
-        "stimulus": "By the time the meeting began, the team ___ the report."
+        "stimulus": "By the time the meeting begins tomorrow, the team ___ the report."
       },
       "allowed_actions": [
         "submit",
@@ -278,7 +312,14 @@
           "past_reference": "meeting began",
           "earlier_event": "submit report",
           "model_name": "Past perfect ordering",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "tense_model": {
+            "earlier_event": "submit report",
+            "later_event": "meeting began",
+            "correct_form": "had submitted",
+            "sentence_prefix": "By the time the meeting began, the team",
+            "sentence_suffix": "the report."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -317,7 +358,7 @@
       "prd_section": "H3.4/I3.4/J1",
       "named_model": "Past perfect ordering",
       "proposed_canonical_skill": "verbal.grammar",
-      "previous_version": 2,
+      "previous_version": 3,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",
