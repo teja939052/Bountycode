@@ -155,6 +155,21 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.078.v3":{
+    engine:"sqlTransactionDecision",
+    title:"Commit a completed transfer",
+    predictionLabel:"Predict the transaction decision",
+    predictionProjection:"transaction-decision",
+    resultLabel:"Transaction decision",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
+      {key:"from",label:"Debit account",initial:"A"},
+      {key:"to",label:"Credit account",initial:"B"},
+      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"decision",label:"Transaction decision",initial:"COMMIT",help:"COMMIT finalizes the successful debit and credit in this teaching-state model."},
+    ],
+  },
+
   "kinetic.sql.extension.077.v3":{
     engine:"sqlCreateTable",
     title:"Define an empty relation",

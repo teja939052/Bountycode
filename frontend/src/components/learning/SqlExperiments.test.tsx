@@ -355,3 +355,12 @@ it("renders CREATE TABLE as schema definition without row data",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows in the new table: 0");
   expect(screen.getByRole("region",{name:"Define an empty relation"})).toBeTruthy();
 });
+
+
+it("renders commit after both transfer writes are staged",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.078.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the transaction decision"),{target:{value:"COMMIT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: COMMIT");
+  expect(screen.getByRole("region",{name:"Commit a completed transfer"})).toBeTruthy();
+});

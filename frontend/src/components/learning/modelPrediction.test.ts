@@ -388,3 +388,14 @@ it("creates a constrained schema with zero row data",()=>{
  expect(projectPrediction(model,"created-table-row-count")).toBe(0);
  expect(()=>runLab("sqlCreateTable",{tableName:"items",columns:"id:INTEGER:NONE,id:TEXT:NONE"})).toThrow("Column names must be unique");
 });
+
+
+it("commits staged debit and credit together and preserves rollback option",()=>{
+ const committed=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"COMMIT"});
+ expect(committed.result).toBe("COMMIT");
+ expect(committed.rows.map(row=>row.balance)).toEqual([80,70]);
+ const rolledBack=runLab("sqlTransactionDecision",{accounts:"A:100,B:50",from:"A",to:"B",amount:"20",decision:"ROLLBACK"});
+ expect(rolledBack.result).toBe("ROLLBACK");
+ expect(rolledBack.rows.map(row=>row.balance)).toEqual([100,50]);
+ expect(projectPrediction(committed,"transaction-decision")).toBe("COMMIT");
+});

@@ -446,4 +446,32 @@ function sqlCreateTable(input){
   return {frames,result:0,rows:[],schema:{table,columns,primaryKey:primary?.name??null}};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable};
+function sqlTransactionDecision(input){
+  const raw=String(input.accounts??"").trim(),entries=raw?raw.split(","):[];
+  if(entries.length<2||entries.length>12)throw Error("Use 2–12 account:balance rows.");
+  const accounts=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(fields[0].trim()))throw Error("Use account:balance rows.");
+    return {account:fields[0].trim(),balance:whole(fields[1],0,1000000)};
+  });
+  if(new Set(accounts.map(row=>row.account)).size!==accounts.length)throw Error("Account names must be unique.");
+  const from=String(input.from??"").trim(),to=String(input.to??"").trim(),amount=whole(input.amount,1,1000000),decision=String(input.decision??"COMMIT");
+  if(!["COMMIT","ROLLBACK"].includes(decision))throw Error("Choose COMMIT or ROLLBACK.");
+  if(from===to)throw Error("Choose two different accounts.");
+  const debit=accounts.find(row=>row.account===from),credit=accounts.find(row=>row.account===to);
+  if(!debit||!credit)throw Error("Both transfer accounts must exist.");
+  if(debit.balance<amount)throw Error("The debit cannot exceed the source balance.");
+  const debitStage=accounts.map(row=>({...row,balance:row.account===from?row.balance-amount:row.balance}));
+  const staged=debitStage.map(row=>({...row,balance:row.account===to?row.balance+amount:row.balance}));
+  const final=decision==="COMMIT"?staged:accounts.map(row=>({...row}));
+  const snapshot=list=>list.map((row,index)=>({id:index+1,account:row.account,balance:row.balance}));
+  const frames=[
+    frame("Begin transaction","Start with the visible account balances. This is a teaching-state model, not a database transaction.",snapshot(accounts)),
+    frame("Stage debit",`Pending debit of ${amount} from ${from}; committed state is unchanged so far.`,snapshot(debitStage)),
+    frame("Stage credit",`Pending credit of ${amount} to ${to}; both writes are ready for the transaction decision.`,snapshot(staged)),
+    frame(decision,`The transaction is ${decision==="COMMIT"?"committed in this teaching model":"rolled back in this teaching model"}. No real database durability or concurrency behavior is simulated.`,snapshot(final)),
+  ];
+  return {frames,result:decision,rows:final};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision};
