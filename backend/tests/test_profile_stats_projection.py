@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 import pytest
 
 from app.services import profile_stats
@@ -7,9 +9,10 @@ from app.services import profile_stats
 async def test_profile_stats_aggregates_only_assessed_canonical_skills(monkeypatch):
     async def skills(user_id, *, session):
         return [
-            {"domain": "dsa", "status": "assessed", "mastery_probability": 0.8},
-            {"domain": "dsa", "status": "assessed", "mastery_probability": 0.6},
-            {"domain": "aptitude", "status": "insufficient_evidence", "mastery_probability": 0.5},
+            {"domain": "dsa", "status": "mastered", "mastery_probability": 0.8},
+            {"domain": "dsa", "status": "developing", "mastery_probability": 0.6},
+            {"domain": "aptitude", "status": "insufficient_evidence", "mastery_probability": 0.95},
+            {"domain": "coding", "status": "unavailable", "mastery_probability": 0.9},
         ]
 
     class GamificationService:
@@ -58,7 +61,7 @@ async def test_profile_stats_keeps_absent_evidence_unknown(monkeypatch):
 
     monkeypatch.setattr(profile_stats, "get_user_skills", skills)
     monkeypatch.setattr(profile_stats, "PostgresGamificationService", GamificationService)
-    monkeypatch.setattr(profile_stats, "get_session", session)
+    monkeypatch.setattr(profile_stats, "get_session_factory", lambda: session)
 
     result = await profile_stats.get_profile_stats("00000000-0000-0000-0000-000000000001")
     assert result["score"] is None
