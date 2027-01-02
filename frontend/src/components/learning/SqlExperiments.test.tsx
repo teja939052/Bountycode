@@ -112,6 +112,7 @@ it("shows unmatched left rows with NULL on the right",async()=>{
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
   fireEvent.click(screen.getByRole("button",{name:"Next"}));
+  expect(screen.getByRole("table",{name:"Retain unmatched customers"})).toBeTruthy();
   expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
 });
 
