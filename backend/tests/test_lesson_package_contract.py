@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import pytest
 from pydantic import ValidationError
+from pathlib import Path
 
 from app.content.curriculum_manifest import (
     INSTRUCTIONAL_INTENT,
@@ -150,3 +151,25 @@ def test_all_registry_values_are_non_empty():
     assert len(SIMULATION_ENGINE_TYPES) > 0
     assert len(INSTRUCTIONAL_INTENT) > 0
     assert len(EXPERIENCE_TEMPLATES) > 0
+
+
+@pytest.mark.parametrize("slug,skill", [
+    ("c.arrays.01", "c.arrays_c"),
+    ("behavioral.conflict.01", "behavioral_interview.conflict_resolution"),
+    ("communication.presentation.01", "communication.presentation_skills"),
+    ("internet.dns.01", "networking.dns"),
+    ("interview.problem_solving.01", "technical_interview.problem_solving_approach"),
+    ("dsa.graphs.topo.01", "dsa.topological_sort"),
+    ("sql.subqueries.01", "sql.subqueries"),
+    ("python.oop.inheritance.01", "python.inheritance"),
+])
+def test_corrected_packages_reference_canonical_competencies(slug, skill):
+    from app.services.skill_taxonomy import all_canonical_ids
+    from app.tools.generate_lesson_packages import LESSONS
+    directory = Path(__file__).resolve().parents[1] / "app/content/lesson_packages"
+    package = LessonPackage.model_validate_json((directory / f"{slug}.json").read_bytes())
+    assert package.skill_id == skill
+    assert package.content_version >= 2
+    ids = set(all_canonical_ids())
+    assert validate_lesson_package(package, skill_ids=ids, prerequisite_skills=ids) == []
+    assert next(row for row in LESSONS if row["lesson_id"] == slug)["skill_id"] == skill

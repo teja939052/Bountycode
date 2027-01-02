@@ -192,6 +192,16 @@ def matches_skill_domain(skill_id, domain):
     return isinstance(skill_id, str) and isinstance(domain, str) and skill_id.partition(".")[0] == domain and "." in skill_id
 
 
+def exact_choice_family(question):
+    """Stable exact-choice identity, independent of option order or source ID."""
+    prompt = question.get("question") or question.get("prompt")
+    options = question.get("options")
+    if (not _text(prompt) or not isinstance(options, list) or len(options) < 2
+            or any(not _text(option) for option in options)):
+        return None
+    return digest({"prompt": prompt.strip(), "options": sorted(option.strip() for option in options)})
+
+
 def family_publication_blocker(candidate, published=()):
     """Check reviewed family identity and reserved/formative separation.
 
@@ -205,15 +215,17 @@ def family_publication_blocker(candidate, published=()):
             return "Reserved independent publication requires reviewed family mapping"
         if "cognitive_mapping" in candidate:
             return "Claimed family mapping is invalid"
-        return None  # Existing ordinary formative source policy remains in force.
     reserved = candidate.get("assessment_only") is True
+    exact = exact_choice_family(candidate)
     for other in published:
         if other is None:
             return "Active published source cannot be verified for family separation"
         if other.get("id") == candidate.get("id"):
             continue
         existing = mapping_snapshot(other)
-        if existing and existing["family"] == mapping["family"]:
+        if exact and exact == exact_choice_family(other) and (other.get("assessment_only") is True) != reserved:
+            return "Exact choice family overlaps reserved and formative release"
+        if mapping and existing and existing["family"] == mapping["family"]:
             if (other.get("assessment_only") is True) != reserved:
                 return "Reviewed family overlaps reserved and formative release"
     return None

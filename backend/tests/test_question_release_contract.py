@@ -159,3 +159,15 @@ def test_source_family_publication_policy_requires_review_and_role_separation():
     assert "invalid" in family_publication_blocker(
         {**public, "cognitive_mapping": {**mapping, "review_status": "DRAFT"}})
     assert family_publication_blocker({"id": "ordinary", "skill_id": "coding.variables"}) is None
+
+
+def test_unmapped_formative_choice_cannot_reuse_reserved_content():
+    from app.services.question_release import family_publication_blocker
+    reserved = {"id": "reserved", "skill_id": "coding.variables", "assessment_only": True,
+                "question": "What is x?", "options": ["A", "B"],
+                "cognitive_mapping": {"review_status": "HUMAN_REVIEWED", "family": "reserved-family",
+                    "version": "v1", "components": ["coding.variables.assignment"]}}
+    practice = {"id": "practice", "question": " What is x? ", "options": [" B ", "A"]}
+    assert "Exact choice family overlaps" in family_publication_blocker(practice, [reserved])
+    assert "Exact choice family overlaps" in family_publication_blocker(reserved, [practice])
+    assert family_publication_blocker({**practice, "question": "What is y?"}, [reserved]) is None

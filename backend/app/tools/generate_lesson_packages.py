@@ -141,7 +141,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="python.lists.01.assess"),
         ]),
     _lesson(
-        "python.dictionaries.01", PY, "Dictionaries and Lookup", "concept_journey", 9,
+        "python.dictionaries.01", "python.dictionaries", "Dictionaries and Lookup", "concept_journey", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Look up a key in a dict",
                       {"language": "python", "code": "prices = {'apple': 100, 'banana': 60}\ncost = prices['apple']"}, ["change_key", "reset"]),
@@ -149,7 +149,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="python.dictionaries.01.assess"),
         ]),
     _lesson(
-        "python.strings.01", PY, "String Operations", "discovery_lab", 8,
+        "python.strings.01", "python.strings", "String Operations", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Slice and index a string",
                       {"language": "python", "code": "word = 'fremen'\nfirst = word[0]"}, ["change_index", "reset"]),
@@ -157,7 +157,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="python.strings.01.assess"),
         ]),
     _lesson(
-        "python.recursion.01", PY, "Recursion and the Call Stack", "discovery_lab", 12,
+        "python.recursion.01", "python.recursion", "Recursion and the Call Stack", "discovery_lab", 12,
         [
             _activity("trace", "construct", "code_sandbox", False, "Trace a recursive call stack",
                       {"language": "python", "code": "def fact(n):\n    if n <= 1: return 1\n    return n * fact(n-1)"}, ["step_forward", "step_backward", "reset"]),
@@ -178,7 +178,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="c.variables.01.assess"),
         ]),
     _lesson(
-        "c.pointers.intro.01", C, "Pointer Introduction", "discovery_lab", 11,
+        "c.pointers.intro.01", "c.pointers", "Pointer Introduction", "discovery_lab", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Observe address and dereference",
                       {"language": "c", "code": "int x = 42;\nint *p = &x;"}, ["inspect_address", "reset"]),
@@ -186,7 +186,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="c.pointers.intro.01.assess"),
         ]),
     _lesson(
-        "c.pointers.arithmetic.01", C, "Pointer Arithmetic", "discovery_lab", 10,
+        "c.pointers.arithmetic.01", "c.pointers", "Pointer Arithmetic", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Move a pointer through an array",
                       {"language": "c", "code": "int arr[] = {10, 20, 30};\nint *p = arr;"}, ["step_forward", "reset"]),
@@ -194,7 +194,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="c.pointers.arithmetic.01.assess"),
         ]),
     _lesson(
-        "c.arrays.01", C, "C Arrays and Memory Layout", "discovery_lab", 10,
+        "c.arrays.01", "c.arrays_c", "C Arrays and Memory Layout", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Index a C array",
                       {"language": "c", "code": "int arr[5] = {1, 2, 3, 4, 5};"}, ["change_index", "reset"]),
@@ -202,7 +202,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="c.arrays.01.assess"),
         ]),
     _lesson(
-        "c.structs.01", C, "Structs and Memory Layout", "concept_journey", 11,
+        "c.structs.01", "c.structs", "Structs and Memory Layout", "concept_journey", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Inspect struct field offsets",
                       {"language": "c", "code": "struct Point { int x; int y; };"}, ["inspect_field", "reset"]),
@@ -211,7 +211,7 @@ LESSONS += [
         ]),
 
     _lesson(
-        "behavioral.star.01", "behavioral_interviews", "STAR Method", "discovery_lab", 8,
+        "behavioral.star.01", "behavioral_interview.star_method", "STAR Method", "discovery_lab", 8,
         [
             _activity("discover", "discover", "numerical_entry", False, "Situation, Task, Action, Result",
                       {"parts": 4, "mode": "star"}, ["order_parts", "reset"]),
@@ -219,7 +219,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="behavioral.star.01.assess"),
         ]),
     _lesson(
-        "behavioral.conflict.01", "behavioral_interviews", "Conflict Resolution", "repair_revision", 9,
+        "behavioral.conflict.01", "behavioral_interview.conflict_resolution", "Conflict Resolution", "repair_revision", 9,
         [
             _activity("compare", "compare", "decision_card", False, "Choose the constructive response",
                       {"options": ["escalate", "listen", "ignore"]}, ["choose", "reset"]),
@@ -235,7 +235,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="software_engineering.sdlc.01.assess"),
         ]),
     _lesson(
-        "git.branching.01", "git", "Git Branching and Merge", "practice_arena", 9,
+        "git.branching.01", "software_engineering.branching_strategies", "Git Branching and Merge", "practice_arena", 9,
         [
             _activity("construct", "construct", "code_sandbox", True, "Create and merge a branch",
                       {}, ["submit"], assessment_ref="git.branching.01.assess"),
@@ -271,7 +271,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cpp.references.01.assess"),
         ]),
     _lesson(
-        "cpp.vectors.01", CPP, "std::vector Dynamic Array", "discovery_lab", 10,
+        "cpp.vectors.01", "cpp.stl_containers", "std::vector Dynamic Array", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Push elements into a vector",
                       {"language": "cpp", "code": "std::vector<int> v;"}, ["push", "reset"]),
@@ -313,7 +313,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="dsa.arrays.traversal.01.assess"),
         ]),
     _lesson(
-        "dsa.arrays.two_sum.01", DSA, "Two Pointers: Two Sum", "practice_arena", 11,
+        "dsa.arrays.two_sum.01", "dsa.two_pointers", "Two Pointers: Two Sum", "practice_arena", 11,
         [
             _activity("construct", "construct", "code_sandbox", True, "Implement two-sum with two pointers",
                       {}, ["run_tests", "submit"], assessment_ref="dsa.arrays.two_sum.01.assess"),
@@ -367,7 +367,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="dsa.graphs.bfs.01.assess"),
         ]),
     _lesson(
-        "dsa.dp.fib.01", DSA, "Dynamic Programming: Fibonacci", "concept_journey", 11,
+        "dsa.dp.fib.01", "dsa.dp", "Dynamic Programming: Fibonacci", "concept_journey", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Compare recursive vs DP fib",
                       {"mode": "fib", "n": 10}, ["compare", "reset"]),
@@ -380,7 +380,7 @@ LESSONS += [
 APT = "aptitude.foundations"
 LESSONS += [
     _lesson(
-        "aptitude.percentage.discount.01", APT, "Percentage Discount", "discovery_lab", 8,
+        "aptitude.percentage.discount.01", "aptitude.marked_price_discounts", "Percentage Discount", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Explore percentage reduction",
                       {"scenario": "discount", "base_value": 1000, "percentage": 20},
@@ -389,7 +389,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="aptitude.percentage.discount.01.assess"),
         ]),
     _lesson(
-        "aptitude.percentage.profit_loss.01", APT, "Profit and Loss", "discovery_lab", 9,
+        "aptitude.percentage.profit_loss.01", "aptitude.profit_loss", "Profit and Loss", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Explore profit relative to cost",
                       {"scenario": "profit", "cost_price": 500, "profit_pct": 20},
@@ -486,7 +486,7 @@ LESSONS += [
                       {}, ["run_query", "submit"], assessment_ref="sql.join.inner.01.assess"),
         ]),
     _lesson(
-        "sql.aggregation.01", SQL, "GROUP BY and Aggregation", "practice_arena", 10,
+        "sql.aggregation.01", "sql.group_by_aggregation", "GROUP BY and Aggregation", "practice_arena", 10,
         [
             _activity("construct", "construct", "code_sandbox", True, "Aggregate with GROUP BY",
                       {}, ["run_query", "submit"], assessment_ref="sql.aggregation.01.assess"),
@@ -497,7 +497,7 @@ LESSONS += [
 CS = "cs.foundations"
 LESSONS += [
     _lesson(
-        "cs.os.process.01", CS, "Process States", "discovery_lab", 9,
+        "cs.os.process.01", "os.process_management", "Process States", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Transition a process through states",
                       {"states": ["new", "ready", "running", "waiting", "terminated"]}, ["transition", "reset"]),
@@ -505,7 +505,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cs.os.process.01.assess"),
         ]),
     _lesson(
-        "cs.networking.layers.01", CS, "OSI Model Layers", "concept_journey", 9,
+        "cs.networking.layers.01", "networking.osi_model", "OSI Model Layers", "concept_journey", 9,
         [
             _activity("discover", "discover", "numerical_entry", False, "Map data to OSI layers",
                       {"layers": 7, "mode": "osi"}, ["inspect_layer", "reset"]),
@@ -525,7 +525,7 @@ LESSONS += [
 # ───────── Python (extended) ─────────
 LESSONS += [
     _lesson(
-        "python.oop.classes.01", PY, "Classes and Objects", "concept_journey", 11,
+        "python.oop.classes.01", "python.oop_classes", "Classes and Objects", "concept_journey", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Define a class with attributes",
                       {"language": "python", "code": "class Dog:\n    species = 'Canine'"}, ["create_object", "reset"]),
@@ -533,13 +533,13 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="python.oop.classes.01.assess"),
         ]),
     _lesson(
-        "python.oop.inheritance.01", PY, "Inheritance", "concept_journey", 11,
+        "python.oop.inheritance.01", "python.inheritance", "Inheritance", "concept_journey", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Create a subclass",
                       {"language": "python", "code": "class Animal:\n    def speak(self): pass\nclass Cat(Animal): pass"}, ["instantiate", "reset"]),
             _activity("construct", "construct", "code_sandbox", True, "Override a method in subclass",
                       {}, ["run_tests", "submit"], assessment_ref="python.oop.inheritance.01.assess"),
-        ], prerequisites=["python.oop.classes"]),
+        ], prerequisites=["python.oop_classes"]),
     _lesson(
         "python.exceptions.01", PY, "Exception Handling", "repair_revision", 9,
         [
@@ -555,7 +555,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="python.file_io.01.assess"),
         ]),
     _lesson(
-        "python.comprehensions.01", PY, "List Comprehensions", "discovery_lab", 8,
+        "python.comprehensions.01", "python.list_comprehensions", "List Comprehensions", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Transform a list with comprehension",
                       {"language": "python", "code": "nums = [1, 2, 3]\nsquares = [n * n for n in nums]"}, ["change_list", "reset"]),
@@ -563,7 +563,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="python.comprehensions.01.assess"),
         ]),
     _lesson(
-        "python.modules.01", PY, "Modules and Imports", "concept_journey", 8,
+        "python.modules.01", "python.pip_modules", "Modules and Imports", "concept_journey", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Import and use a module",
                       {"language": "python", "code": "import math\nmath.sqrt(16)"}, ["import", "reset"]),
@@ -591,7 +591,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="cpp.polymorphism.01.assess"),
         ], prerequisites=["cpp.inheritance"]),
     _lesson(
-        "cpp.templates.01", CPP, "Function Templates", "discovery_lab", 10,
+        "cpp.templates.01", "cpp.templates", "Function Templates", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Instantiate a template for int",
                       {"language": "cpp", "code": "template<typename T> T add(T a, T b) { return a + b; }"}, ["instantiate", "reset"]),
@@ -599,13 +599,13 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="cpp.templates.01.assess"),
         ]),
     _lesson(
-        "cpp.stl.vector.01", CPP, "std::vector Operations", "practice_arena", 10,
+        "cpp.stl.vector.01", "cpp.stl_containers", "std::vector Operations", "practice_arena", 10,
         [
             _activity("construct", "construct", "code_sandbox", True, "Populate and query a vector",
                       {}, ["run_tests", "submit"], assessment_ref="cpp.stl.vector.01.assess"),
         ], prerequisites=["cpp.vectors"]),
     _lesson(
-        "cpp.smart_pointers.01", CPP, "unique_ptr Ownership", "repair_revision", 11,
+        "cpp.smart_pointers.01", "cpp.smart_pointers", "unique_ptr Ownership", "repair_revision", 11,
         [
             _activity("debug", "debug", "execution_stepper", False, "Find the double-free bug",
                       {"language": "cpp", "code": "int* p = new int(5);\ndelete p;\ndelete p;"}, ["inspect", "reset"]),
@@ -617,15 +617,15 @@ LESSONS += [
 # ───────── Java (extended) ─────────
 LESSONS += [
     _lesson(
-        "java.oop.encapsulation.01", JAVA, "Encapsulation with Private Fields", "concept_journey", 10,
+        "java.oop.encapsulation.01", "java.access_modifiers", "Encapsulation with Private Fields", "concept_journey", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Use private fields and getters",
                       {"language": "java", "code": "class Account { private double balance; }"}, ["instantiate", "reset"]),
             _activity("construct", "construct", "code_sandbox", True, "Add getter and setter",
                       {}, ["run_tests", "submit"], assessment_ref="java.oop.encapsulation.01.assess"),
-        ], prerequisites=["java.classes"]),
+        ], prerequisites=["java.classes_objects_java"]),
     _lesson(
-        "java.exceptions.01", JAVA, "Exception Handling", "repair_revision", 9,
+        "java.exceptions.01", "java.exception_handling_java", "Exception Handling", "repair_revision", 9,
         [
             _activity("debug", "debug", "execution_stepper", False, "Handle NullPointerException",
                       {"language": "java", "code": "String s = null;\ns.length();"}, ["inspect", "reset"]),
@@ -643,7 +643,7 @@ LESSONS += [
 # ───────── DSA (extended) ─────────
 LESSONS += [
     _lesson(
-        "dsa.hashing.map.01", DSA, "Hash Map Operations", "discovery_lab", 10,
+        "dsa.hashing.map.01", "dsa.hashing", "Hash Map Operations", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Insert and lookup in a hash map",
                       {"mode": "hash_map"}, ["insert", "lookup", "reset"]),
@@ -661,7 +661,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="dsa.sorting.bubble.01.assess"),
         ], prerequisites=["dsa.arrays"]),
     _lesson(
-        "dsa.sorting.merge.01", DSA, "Merge Sort", "concept_journey", 12,
+        "dsa.sorting.merge.01", "dsa.sorting_efficient", "Merge Sort", "concept_journey", 12,
         [
             _activity("trace", "construct", "code_sandbox", False, "Trace divide and merge",
                       {"array": [38, 27, 43, 3], "mode": "merge_sort"}, ["step_forward", "reset"]),
@@ -669,7 +669,7 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="dsa.sorting.merge.01.assess"),
         ], prerequisites=["dsa.recursion"]),
     _lesson(
-        "dsa.heap.ops.01", DSA, "Min-Heap Insert and Extract", "discovery_lab", 10,
+        "dsa.heap.ops.01", "dsa.heap", "Min-Heap Insert and Extract", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Insert and bubble up",
                       {"mode": "min_heap"}, ["insert", "extract", "reset"]),
@@ -677,7 +677,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="dsa.heap.ops.01.assess"),
         ]),
     _lesson(
-        "dsa.trie.ops.01", DSA, "Trie Insert and Search", "discovery_lab", 10,
+        "dsa.trie.ops.01", "dsa.tries", "Trie Insert and Search", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Insert words into a trie",
                       {"words": ["cat", "car", "card"], "mode": "trie"}, ["insert", "search", "reset"]),
@@ -685,13 +685,13 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="dsa.trie.ops.01.assess"),
         ]),
     _lesson(
-        "dsa.backtracking.01", DSA, "Backtracking: N-Queens", "practice_arena", 13,
+        "dsa.backtracking.01", "dsa.backtracking", "Backtracking: N-Queens", "practice_arena", 13,
         [
             _activity("construct", "construct", "code_sandbox", True, "Place queens without conflict",
                       {}, ["run_tests", "submit"], assessment_ref="dsa.backtracking.01.assess"),
         ]),
     _lesson(
-        "dsa.graphs.dfs.01", DSA, "Graph Depth-First Search", "concept_journey", 12,
+        "dsa.graphs.dfs.01", "dsa.dfs", "Graph Depth-First Search", "concept_journey", 12,
         [
             _activity("explore", "discover", "numerical_entry", False, "DFS deep exploration",
                       {"graph": "undirected", "start": 0, "mode": "dfs"}, ["explore_deeper", "reset"]),
@@ -699,17 +699,17 @@ LESSONS += [
                       {}, ["run_tests", "submit"], assessment_ref="dsa.graphs.dfs.01.assess"),
         ]),
     _lesson(
-        "dsa.graphs.topo.01", DSA, "Topological Sort", "practice_arena", 12,
+        "dsa.graphs.topo.01", "dsa.topological_sort", "Topological Sort", "practice_arena", 12,
         [
             _activity("construct", "construct", "code_sandbox", True, "Order tasks with dependencies",
                       {}, ["run_tests", "submit"], assessment_ref="dsa.graphs.topo.01.assess"),
-        ], prerequisites=["dsa.graphs.dfs"]),
+        ], prerequisites=["dsa.dfs"]),
 ]
 
 # ───────── Quantitative aptitude (extended) ─────────
 LESSONS += [
     _lesson(
-        "aptitude.averages.01", APT, "Averages", "discovery_lab", 8,
+        "aptitude.averages.01", "aptitude.averages", "Averages", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Compute the mean",
                       {"values": [10, 20, 30], "mode": "average"}, ["change_values", "reset"]),
@@ -717,7 +717,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="aptitude.averages.01.assess"),
         ]),
     _lesson(
-        "aptitude.mixtures.01", APT, "Mixtures and Alligation", "discovery_lab", 10,
+        "aptitude.mixtures.01", "aptitude.mixtures_alligation", "Mixtures and Alligation", "discovery_lab", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Mix two concentrations",
                       {"a_pct": 20, "b_pct": 50, "target": 30}, ["change_ratio", "reset"]),
@@ -725,7 +725,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="aptitude.mixtures.01.assess"),
         ]),
     _lesson(
-        "aptitude.clocks.01", APT, "Clocks: Angle Between Hands", "discovery_lab", 9,
+        "aptitude.clocks.01", "reasoning.clocks_calendars", "Clocks: Angle Between Hands", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Compute clock angle",
                       {"hour": 3, "minute": 15, "mode": "clock_angle"}, ["change_time", "reset"]),
@@ -733,7 +733,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="aptitude.clocks.01.assess"),
         ]),
     _lesson(
-        "aptitude.calendars.01", APT, "Calendar: Day of the Week", "discovery_lab", 9,
+        "aptitude.calendars.01", "reasoning.clocks_calendars", "Calendar: Day of the Week", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Find the weekday",
                       {"date": "2026-12-01", "mode": "weekday"}, ["change_date", "reset"]),
@@ -741,7 +741,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="aptitude.calendars.01.assess"),
         ]),
     _lesson(
-        "aptitude.data_interp.01", APT, "Data Interpretation", "repair_revision", 10,
+        "aptitude.data_interp.01", "aptitude.data_interpretation", "Data Interpretation", "repair_revision", 10,
         [
             _activity("construct", "construct", "code_sandbox", True, "Read a chart and answer",
                       {}, ["submit"], assessment_ref="aptitude.data_interp.01.assess"),
@@ -751,7 +751,7 @@ LESSONS += [
 # ───────── Logical reasoning (extended) ─────────
 LESSONS += [
     _lesson(
-        "reasoning.clocks.01", REA, "Clock Reasoning", "discovery_lab", 9,
+        "reasoning.clocks.01", "reasoning.clocks_calendars", "Clock Reasoning", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Clock hand movement",
                       {"hour": 6, "minute": 30, "mode": "clock_reasoning"}, ["change_time", "reset"]),
@@ -759,7 +759,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="reasoning.clocks.01.assess"),
         ]),
     _lesson(
-        "reasoning.calendars.01", REA, "Calendar Reasoning", "discovery_lab", 9,
+        "reasoning.calendars.01", "reasoning.clocks_calendars", "Calendar Reasoning", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Day-of-week arithmetic",
                       {"reference": "Monday", "offset": 45, "mode": "calendar"}, ["change_offset", "reset"]),
@@ -787,13 +787,13 @@ LESSONS += [
 # ───────── SQL (extended) ─────────
 LESSONS += [
     _lesson(
-        "sql.subqueries.01", SQL, "Subqueries", "practice_arena", 11,
+        "sql.subqueries.01", "sql.subqueries", "Subqueries", "practice_arena", 11,
         [
             _activity("construct", "construct", "code_sandbox", True, "Write a query with a subquery",
                       {}, ["run_query", "submit"], assessment_ref="sql.subqueries.01.assess"),
-        ], prerequisites=["sql.select"]),
+        ], prerequisites=["sql.select_projection"]),
     _lesson(
-        "sql.transactions.01", SQL, "Transactions and ACID", "repair_revision", 10,
+        "sql.transactions.01", "sql.acid_transactions", "Transactions and ACID", "repair_revision", 10,
         [
             _activity("explore", "discover", "numerical_entry", False, "Observe transaction commit/rollback",
                       {"mode": "transaction"}, ["commit", "rollback", "reset"]),
@@ -801,7 +801,7 @@ LESSONS += [
                       {}, ["run_query", "submit"], assessment_ref="sql.transactions.01.assess"),
         ]),
     _lesson(
-        "sql.normalization.01", SQL, "Database Normalization", "concept_journey", 10,
+        "sql.normalization.01", "sql.normalization", "Database Normalization", "concept_journey", 10,
         [
             _activity("compare", "compare", "decision_card", False, "Compare 1NF vs 2NF vs 3NF",
                       {"tables": ["orders", "customers"], "mode": "normalize"}, ["choose_form", "reset"]),
@@ -809,7 +809,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="sql.normalization.01.assess"),
         ]),
     _lesson(
-        "sql.indexes.01", SQL, "Indexes and Query Performance", "discovery_lab", 9,
+        "sql.indexes.01", "sql.indexes", "Indexes and Query Performance", "discovery_lab", 9,
         [
             _activity("explore", "discover", "numerical_entry", False, "Compare indexed vs full scan",
                       {"table": "logs", "rows": 10000, "mode": "index"}, ["toggle_index", "reset"]),
@@ -821,7 +821,7 @@ LESSONS += [
 # ───────── Core CS (extended) ─────────
 LESSONS += [
     _lesson(
-        "cs.os.deadlock.01", CS, "Deadlock Conditions", "repair_revision", 11,
+        "cs.os.deadlock.01", "os.deadlocks", "Deadlock Conditions", "repair_revision", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Observe the four deadlock conditions",
                       {"resources": 2, "processes": 2, "mode": "deadlock"}, ["inspect", "reset"]),
@@ -829,7 +829,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cs.os.deadlock.01.assess"),
         ]),
     _lesson(
-        "cs.os.memory.01", CS, "Memory Management: Paging", "discovery_lab", 11,
+        "cs.os.memory.01", "os.virtual_memory_paging", "Memory Management: Paging", "discovery_lab", 11,
         [
             _activity("explore", "discover", "numerical_entry", False, "Map virtual to physical address",
                       {"page_size": 4096, "mode": "paging"}, ["translate", "reset"]),
@@ -837,7 +837,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cs.os.memory.01.assess"),
         ]),
     _lesson(
-        "cs.networking.tcpip.01", CS, "TCP/IP Model", "concept_journey", 9,
+        "cs.networking.tcpip.01", "networking.tcp_ip_stack", "TCP/IP Model", "concept_journey", 9,
         [
             _activity("discover", "discover", "numerical_entry", False, "Map protocols to layers",
                       {"layers": 4, "mode": "tcpip"}, ["inspect_layer", "reset"]),
@@ -845,13 +845,13 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="cs.networking.tcpip.01.assess"),
         ]),
     _lesson(
-        "cs.git.basics.01", CS, "Git: Commit and History", "practice_arena", 9,
+        "cs.git.basics.01", "software_engineering.git_version_control", "Git: Commit and History", "practice_arena", 9,
         [
             _activity("construct", "construct", "code_sandbox", True, "Stage and commit changes",
                       {}, ["submit"], assessment_ref="cs.git.basics.01.assess"),
         ]),
     _lesson(
-        "cs.testing.unit.01", CS, "Unit Testing", "practice_arena", 9,
+        "cs.testing.unit.01", "software_engineering.testing_unit", "Unit Testing", "practice_arena", 9,
         [
             _activity("construct", "construct", "code_sandbox", True, "Write passing unit tests",
                       {}, ["run_tests", "submit"], assessment_ref="cs.testing.unit.01.assess"),
@@ -890,7 +890,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="english.grammar.tenses.01.assess"),
         ]),
     _lesson(
-        "english.vocabulary.synonyms.01", ENG, "Synonyms", "discovery_lab", 7,
+        "english.vocabulary.synonyms.01", "communication.vocabulary_building", "Synonyms", "discovery_lab", 7,
         [
             _activity("compare", "compare", "decision_card", False, "Match word to synonym",
                       {"word": "happy", "options": ["joyful", "sad", "angry"]}, ["choose", "reset"]),
@@ -898,7 +898,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="english.vocabulary.synonyms.01.assess"),
         ]),
     _lesson(
-        "english.reading_comp.01", ENG, "Reading Comprehension", "assessment", 10,
+        "english.reading_comp.01", "communication.reading_comprehension", "Reading Comprehension", "assessment", 10,
         [
             _activity("construct", "construct", "code_sandbox", True, "Answer questions from a passage",
                       {}, ["submit"], assessment_ref="english.reading_comp.01.assess"),
@@ -917,13 +917,13 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="communication.verbal.01.assess"),
         ]),
     _lesson(
-        "communication.written.01", COMM, "Written Communication", "practice_arena", 9,
+        "communication.written.01", "communication.email_etiquette", "Written Communication", "practice_arena", 9,
         [
             _activity("construct", "construct", "code_sandbox", True, "Write a professional email",
                       {}, ["submit"], assessment_ref="communication.written.01.assess"),
         ]),
     _lesson(
-        "communication.presentation.01", COMM, "Presentation Structure", "concept_journey", 9,
+        "communication.presentation.01", "communication.presentation_skills", "Presentation Structure", "concept_journey", 9,
         [
             _activity("discover", "discover", "numerical_entry", False, "Opening, body, conclusion",
                       {"parts": 3, "mode": "structure"}, ["order_parts", "reset"]),
@@ -936,13 +936,13 @@ LESSONS += [
 TI = "technical_interviews"
 LESSONS += [
     _lesson(
-        "interview.problem_solving.01", TI, "Structured Problem Solving", "practice_arena", 11,
+        "interview.problem_solving.01", "technical_interview.problem_solving_approach", "Structured Problem Solving", "practice_arena", 11,
         [
             _activity("construct", "construct", "code_sandbox", True, "Clarify requirements before coding",
                       {}, ["submit"], assessment_ref="interview.problem_solving.01.assess"),
         ]),
     _lesson(
-        "interview.system_design.basics.01", TI, "System Design Basics", "concept_journey", 11,
+        "interview.system_design.basics.01", "technical_interview.system_design_interview", "System Design Basics", "concept_journey", 11,
         [
             _activity("compare", "compare", "decision_card", False, "Monolith vs microservices",
                       {"tradeoffs": ["scalability", "complexity", "cost"]}, ["choose", "reset"]),
@@ -976,7 +976,7 @@ LESSONS += [
 NET = "internet.foundations"
 LESSONS += [
     _lesson(
-        "internet.dns.01", NET, "DNS Resolution", "discovery_lab", 8,
+        "internet.dns.01", "networking.dns", "DNS Resolution", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "Domain to IP resolution",
                       {"domain": "example.com", "mode": "dns"}, ["resolve", "reset"]),
@@ -984,7 +984,7 @@ LESSONS += [
                       {}, ["submit"], assessment_ref="internet.dns.01.assess"),
         ]),
     _lesson(
-        "internet.http.01", NET, "HTTP Request-Response", "discovery_lab", 8,
+        "internet.http.01", "networking.http_https", "HTTP Request-Response", "discovery_lab", 8,
         [
             _activity("explore", "discover", "numerical_entry", False, "GET request lifecycle",
                       {"method": "GET", "url": "/index.html", "mode": "http"}, ["trace", "reset"]),

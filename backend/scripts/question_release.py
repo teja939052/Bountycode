@@ -21,7 +21,7 @@ from app.database import get_session_factory
 from app.models.content import QuestionMetadata, TrustRecord
 from app.models.learning import Skill
 from app.services.question_store import get_source_question, _resolve, _release_query
-from app.services.question_release import digest, normalize_question, resolve_release, family_publication_blocker
+from app.services.question_release import digest, normalize_question, resolve_release, family_publication_blocker, exact_choice_family
 from app.services.cognitive_evidence import mapping_snapshot
 from app.services.skill_taxonomy import is_canonical
 
@@ -109,13 +109,17 @@ async def run(args):
                 if blocker:
                     await reject_transition(blocker)
                 mapping = mapping_snapshot(candidate)
-                if mapping is not None:
-                    # Different source rows can claim the same family; serialize
-                    # publication of that family, not just the selected row.
-                    lock_key = int.from_bytes(hashlib.sha256(
-                        ("question-family:" + mapping["family"]).encode()).digest()[:8],
-                        byteorder="big", signed=True)
-                    await session.execute(select(func.pg_advisory_xact_lock(cast(lock_key, BigInteger))))
+                exact = exact_choice_family(candidate)
+                keys = (["question-family:" + mapping["family"]] if mapping else [])
+                if exact:
+                    keys.append("question-exact-choice:" + exact)
+                if keys:
+                    # Acquire a deterministic order even when both family and exact
+                    # choice locks are needed. Unmapped formative choices also lock.
+                    for key in sorted(keys):
+                        lock_key = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8],
+                                                  byteorder="big", signed=True)
+                        await session.execute(select(func.pg_advisory_xact_lock(cast(lock_key, BigInteger))))
                     published = (await session.execute(_release_query())).scalars().all()
                     blocker = family_publication_blocker(candidate, (_resolve(item) for item in published))
                     if blocker:

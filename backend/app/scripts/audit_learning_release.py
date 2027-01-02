@@ -16,6 +16,7 @@ from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content, _PRIVATE_KEYS
 from app.services.skill_taxonomy import is_canonical
+from app.services.question_release import exact_choice_family
 
 
 def text_key(value):
@@ -51,12 +52,7 @@ def choice_groups(raw):
 
 def embedded_choice_fingerprint(question):
     """Exact choice family across roles, including reordered choices."""
-    prompt = question.get("question") or question.get("prompt")
-    options = question.get("options")
-    if (not isinstance(prompt, str) or not prompt.strip() or not isinstance(options, list)
-            or len(options) < 2 or any(not isinstance(o, str) or not o.strip() for o in options)):
-        return None
-    return digest({"prompt": prompt.strip(), "options": sorted(o.strip() for o in options)})
+    return exact_choice_family(question)
 
 
 def embedded_choice_evidence(lesson_rows):
