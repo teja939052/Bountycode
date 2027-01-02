@@ -74,4 +74,17 @@ export function runCppObjectLifetime(input){
   if(mode==="scope")return scopeTrace(input);
   throw Error("Choose reference aliasing or RAII scope lifetime.");
 }
-export const cppObjectLifetime={cppObjectLifetime:runCppObjectLifetime};
+function vectorReserve(input){
+ const mode=String(input.request??'').trim();
+ if(!['exceed','equal'].includes(mode))throw Error('Choose exceed or equal.');
+ const exceed=mode==='exceed';
+ const source=['#include <vector>','int main() {','  std::vector<int> v{1, 2};','  auto it = v.begin();',`  v.reserve(v.capacity()${exceed?' + 1':''});`,'  // Reacquire after reallocation; never use an invalidated iterator.','}'].join('\n');
+ const frames=[
+  {title:'Create vector',detail:'The vector contains two elements; capacity is implementation dependent.',source_line:3,cells:[{label:'Values',value:'[1, 2]'}]},
+  {title:'Acquire iterator',detail:'it identifies the first element before reserve.',source_line:4,cells:[{label:'Iterator',value:'valid'},{label:'Target',value:'first element'}]},
+  {title:'Request capacity',detail:exceed?'A request above current capacity requires reallocation and invalidates all iterators, pointers and references.':'A request equal to current capacity does not reallocate; existing iterators remain valid.',source_line:5,cells:[{label:'Request',value:exceed?'capacity + 1':'capacity'},{label:'Iterator',value:exceed?'invalidated':'valid'}]},
+  {title:'Continue safely',detail:exceed?'Acquire a new iterator from the vector before using it.':'The existing iterator remains usable because reserve did not reallocate.',source_line:6,cells:[{label:'Next action',value:exceed?'reacquire iterator':'iterator remains valid'}]},
+ ];
+ return {source,frames,result:exceed?'invalidated':'valid'};
+}
+export const cppObjectLifetime={cppObjectLifetime:runCppObjectLifetime,cppVectorReserve:vectorReserve};

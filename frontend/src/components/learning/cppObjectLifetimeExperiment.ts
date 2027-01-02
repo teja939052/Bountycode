@@ -20,6 +20,7 @@ export const cppReferenceProfile={
   ],
 } satisfies TeachingCapabilityProfile;
 
-export const cppObjectLifetimeExperiments:Readonly<Record<typeof cppReferenceLessonId,TeachingCapabilityProfile>>=Object.freeze({
+export const cppObjectLifetimeExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
+  "kinetic.cpp.047.v1": {engine:"cppVectorReserve",title:"When vector reserve invalidates an iterator",predictionLabel:"Predict valid or invalidated",resultLabel:"Iterator after reserve",fields:[{key:"request",label:"Requested capacity",initial:"exceed",help:"Enter exceed for capacity + 1 or equal for the current capacity."}]},
   [cppReferenceLessonId]:cppReferenceProfile,
 });

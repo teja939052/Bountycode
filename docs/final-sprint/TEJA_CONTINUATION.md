@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## C++ vector reserve and iterator validity — 2027-01-02 IST
+
+Remote base `c726990c286aa87df2106f544012ac0af429c8f2`. Added source-bound `kinetic.cpp.047.v1` to the shared replay: prediction, capacity + 1 versus equal capacity, iterator invalidation and safe reacquisition. Capacity is explicitly implementation dependent; the model does not dereference invalid iterators or pretend to be an observed trace. Cohort model bindings 40→41/100, with all learning/release gates still unverified. Native C++ compilation and capacity oracle 1/1, frontend/registry 11/11, source/hash cohort 101/101. Typecheck started but had not returned at checkpoint. No learner state or content approvals changed. Next: reviewed private assessment supply, remaining source-bound scenes, schema v2 integration and real browser/PostgreSQL verification. Revert this commit to roll back.
+
 ## Java compiler and runtime exploration — 2027-01-02 IST
 
 Remote base `0b4fb9101090da1dc571ae8f60eef93311af3af0`. Added source-bound `kinetic.java.001.v1` using the existing shared teaching engine. The learner predicts and compares the authored javac/java sequence under JDK and runtime-only assumptions, with a valid matching source and no preexisting class file. This is a bounded teaching model, not actual compiler execution. Exact cohort model bindings 39→40/100; no learning, independent assessment, review or release gates are certified. Focused model tests 7 passed, UI/registry tests 12 passed, source/hash cohort tests 101 passed. Typecheck was started but did not finish before checkpoint. No content approval or learner state changed. Next: continue private assessment supply, remaining scene families, real browser/PostgreSQL review and full v2 runtime integration. Roll back by reverting this commit.

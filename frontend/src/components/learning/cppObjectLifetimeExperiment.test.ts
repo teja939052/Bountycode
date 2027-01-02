@@ -6,7 +6,7 @@ const example=Object.fromEntries(cppReferenceProfile.fields.map(field=>[field.ke
 
 describe("source-bound C++ object/reference/lifetime capability",()=>{
   it("keeps the exact references source identity and verified example",()=>{
-    expect(Object.keys(cppObjectLifetimeExperiments)).toEqual(["kinetic.cpp.001.v1"]);
+    expect(cppObjectLifetimeExperiments["kinetic.cpp.001.v1"]).toBe(cppReferenceProfile);
     expect(cppReferenceLessonId).toBe("kinetic.cpp.001.v1");
     const result=runCppObjectLifetime(example);
     expect(result.result).toBe(8);
@@ -43,4 +43,14 @@ describe("source-bound C++ object/reference/lifetime capability",()=>{
     expect(()=>runCppObjectLifetime({mode:"scope",resources:"guard,guard",exit:"normal"})).toThrow(/unique name/);
     expect(()=>runCppObjectLifetime({mode:"scope",resources:"guard",exit:"longjmp"})).toThrow(/Choose normal scope exit/);
   });
+});
+
+it("requires a new iterator only when reserve reallocates",async()=>{
+ const {runLab}=await import("../bc2/content_enrichment_v2/engines.mjs");
+ const profile=cppObjectLifetimeExperiments["kinetic.cpp.047.v1"];
+ const original=runLab(profile.engine,{request:"exceed"});
+ expect(original.result).toBe("invalidated");
+ expect(original.source).toContain("v.reserve(v.capacity() + 1)");
+ expect(runLab(profile.engine,{request:"equal"}).result).toBe("valid");
+ expect(()=>runLab(profile.engine,{request:"unknown"})).toThrow(/exceed or equal/);
 });
