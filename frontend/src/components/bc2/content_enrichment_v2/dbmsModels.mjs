@@ -255,4 +255,76 @@ function gradedEnrollment(input){
   for(const [s,c,g] of rows(input.enrollments,3)){const student=integer(s,1,9999),course=integer(c,1,9999),grade=integer(g,0,100),key=student+":"+course;const valid=students.includes(student)&&courses.includes(course)&&!seen.has(key);if(valid){seen.add(key);accepted.push({student,course,grade})}frames.push(frame(valid?"Store enrollment":"Reject enrollment","Grade belongs to the student-course relationship; it is not part of its identity.",[cell("Pair",key),cell("Grade",grade),cell("Accepted rows",accepted.length)]))}
   return {frames,result:accepted.length,rows:accepted};
 }
-export const dbmsModels={gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+function attrSet(raw,empty=false){
+  const s=String(raw??"").trim().toUpperCase();
+  if((!empty&&!s)||!/^([A-Z]*)$/.test(s)||new Set(s).size!==s.length||s.length>6)throw Error("Use up to six distinct letters A–Z.");
+  return [...s].sort().join("");
+}
+const includesAttrs=(a,b)=>[...b].every(x=>a.includes(x));
+const combineAttrs=(a,b)=>[...new Set(a+b)].sort().join("");
+function fdList(raw,universe){
+  const text=String(raw??"").trim();if(!text)return [];
+  const entries=text.split(",");if(entries.length>16)throw Error("Use at most 16 dependencies.");
+  return entries.map(entry=>{const parts=entry.split("->");if(parts.length!==2)throw Error("Use A->B, B->C.");const left=attrSet(parts[0],true),right=attrSet(parts[1]);if(!includesAttrs(universe,left+right))throw Error("Dependency attributes must belong to the relation.");return [left,right]});
+}
+function closureOf(start,fds,trace){
+  let result=start,changed=true;
+  while(changed){changed=false;for(const [left,right] of fds){if(!includesAttrs(result,left))continue;const next=combineAttrs(result,right);if(next!==result){result=next;changed=true;if(trace)trace(left,right,result)}}}
+  return result;
+}
+function subsetsOf(s){return Array.from({length:1<<s.length},(_,mask)=>[...s].filter((_,i)=>mask&(1<<i)).join("")).sort((a,b)=>a.length-b.length||a.localeCompare(b))}
+function fdClosure(input){
+  const relation=attrSet(input.relation),fds=fdList(input.fds,relation),start=attrSet(input.start,true),target=attrSet(input.target??"",true),mode=option(input.mode,["closure","implied","full"]);
+  if(!includesAttrs(relation,start+target))throw Error("Use attributes in the relation.");
+  const frames=[frame("Start attribute closure","Closure begins with the determinant itself.",[cell("Start",start||"∅")])];
+  const closure=closureOf(start,fds,(l,r,s)=>frames.push(frame("Apply a dependency","Its determinant is contained in the current closure.",[cell("Dependency",l+"->"+r),cell("Closure",s)])));
+  let result=closure;
+  if(mode==="implied")result=includesAttrs(closure,target)?"implied":"not implied";
+  if(mode==="full"){const proper=subsetsOf(start).filter(s=>s!==start).find(s=>includesAttrs(closureOf(s,fds),target));result=!includesAttrs(closure,target)?"not implied":proper!==undefined?"partial":"full";frames.push(frame("Check proper subsets","A full dependency is implied by the determinant and not by any proper subset.",[cell("Smaller determinant",proper===undefined?"none":proper||"∅")]))}
+  frames.push(frame("Read the result","Dependencies are inferred from declared rules, not from accidental uniqueness in observed rows.",[cell("Closure",closure||"∅"),cell("Result",result)]));
+  return {frames,result};
+}
+function fdCover(input){
+  const relation=attrSet(input.relation),fds=fdList(input.fds,relation),mode=option(input.mode,["split","remove-attribute","remove-fd"]);
+  let next=fds.map(([l,r])=>[l,r]);const frames=[frame("Read the declared dependency set","The transformation must preserve all implied dependencies.",[cell("Before",fds.map(x=>x.join("->")).join(","))])];
+  if(mode==="split")next=fds.flatMap(([l,r])=>[...r].map(a=>[l,a]));
+  else {
+    const index=integer(input.index,1,fds.length)-1,[l,r]=fds[index];
+    if(mode==="remove-fd"){const remaining=fds.filter((_,i)=>i!==index);if(includesAttrs(closureOf(l,remaining),r))next=remaining;}
+    else {const attr=attrSet(input.attribute);if(attr.length!==1||!l.includes(attr))throw Error("Choose one determinant attribute.");const smaller=l.replace(attr,"");if(includesAttrs(closureOf(smaller,fds),r))next[index]=[smaller,r];}
+  }
+  const result=next.map(([l,r])=>l+"->"+r).join(",");
+  frames.push(frame("Compare equivalent cover","Split RHS, remove only a proven extraneous attribute, or remove only an implied dependency.",[cell("After",result||"∅")]));
+  return {frames,result:result||"empty"};
+}
+function fdNormalForm(input){
+  const relation=attrSet(input.relation),fds=fdList(input.fds,relation),mode=option(input.mode,["2nf","3nf","bcnf"]),sets=subsetsOf(relation);
+  const candidates=[];
+  for(const s of sets)if(includesAttrs(closureOf(s,fds),relation)&&!candidates.some(k=>includesAttrs(s,k)))candidates.push(s);
+  const prime=candidates.reduce(combineAttrs,""),violations=[];
+  for(const left of sets){const right=closureOf(left,fds);for(const a of right){if(left.includes(a))continue;const superkey=includesAttrs(right,relation),isPrime=prime.includes(a),partial=candidates.some(k=>k!==left&&includesAttrs(k,left));
+    if(mode==="2nf"?!isPrime&&partial:mode==="3nf"?!superkey&&!isPrime:!superkey)violations.push((left||"∅")+"->"+a);}}
+  return {frames:[frame("Find minimal candidate keys","Enumerate determinants up to six attributes and calculate closures.",[cell("Keys",candidates.map(k=>k||"∅").join(",")),cell("Prime attributes",prime||"none")]),frame("Check the normal form","2NF checks nonprime dependencies on proper key subsets; 3NF allows prime RHS or superkey determinants; BCNF requires superkey determinants for nontrivial dependencies.",[cell("Normal form",mode),cell("Example violation",violations[0]??"none")])],result:violations.length?"violated":"satisfied"};
+}
+function fdDecomposition(input){
+  const relation=attrSet(input.relation),fds=fdList(input.fds,relation),left=attrSet(input.left),right=attrSet(input.right),mode=option(input.mode,["lossless","preserved"]);
+  if(combineAttrs(left,right)!==relation)throw Error("Components must together equal the relation.");
+  const common=[...left].filter(a=>right.includes(a)).join("");
+  let result,detail,cells;
+  if(mode==="lossless"){
+    const closure=closureOf(common,fds),lossless=includesAttrs(closure,left)||includesAttrs(closure,right);
+    result=lossless?"lossless":"lossy";detail="For a binary decomposition under FDs, the common attributes must determine at least one component.";cells=[cell("Common attributes",common||"∅"),cell("Closure",closure||"∅"),cell("Result",result)];
+  }else{
+    const projected=[];for(const component of [left,right])for(const s of subsetsOf(component)){const implied=[...closureOf(s,fds)].filter(a=>component.includes(a)&&!s.includes(a)).join("");if(implied)projected.push([s,implied]);}
+    const missing=fds.filter(([l,r])=>!includesAttrs(closureOf(l,projected),r));result=missing.length?"not preserved":"preserved";detail="Project implied dependencies into each component, then test whether their union implies every original dependency.";cells=[cell("Original dependencies not implied",missing.map(x=>x.join("->")).join(",")||"none"),cell("Result",result)];
+  }
+  return {frames:[frame("Split the relation","The two components cover the original attribute set.",[cell("Relation",relation),cell("Left",left),cell("Right",right)]),frame("Check decomposition",detail,cells)],result};
+}
+function spuriousJoin(input){
+  const records=rows(input.rows,3).map(parts=>parts.map(name));
+  const unique=new Map(records.map(r=>[r.join(":"),r])),joined=new Map();
+  for(const [a,b] of unique.values())for(const [a2,,c] of unique.values())if(a===a2)joined.set([a,b,c].join(":"),[a,b,c]);
+  const spurious=[...joined].filter(([key])=>!unique.has(key)).map(([,r])=>r);
+  return {frames:[frame("Project AB and AC","Distinct component tuples retain A and one other attribute.",[cell("Original tuples",unique.size)]),frame("Join on A","Without the original B–C pairing, combinations may appear that never existed in the relation.",[cell("Joined tuples",joined.size),cell("Spurious tuples",spurious.map(r=>r.join(":")).join(",")||"none")])],result:spurious.length,rows:spurious};
+}
+export const dbmsModels={fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
