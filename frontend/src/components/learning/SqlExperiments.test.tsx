@@ -427,3 +427,12 @@ it("renders direct range predicate guidance without claiming index use",async()=
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Timestamp filter shape: DIRECT RANGE SHAPE");
   expect(screen.getByRole("region",{name:"Compare direct and wrapped timestamp filters"})).toBeTruthy();
 });
+
+
+it("renders RANK ties and the skipped position",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.086.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict RANK for the selected order ID"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected order rank: 3");
+  expect(screen.getByRole("region",{name:"Rank tied order amounts with gaps"})).toBeTruthy();
+});

@@ -470,3 +470,12 @@ it("distinguishes direct timestamp range from a wrapped column expression",()=>{
  expect(wrapped.frames[1].detail).toContain("DATE(created_at) = day");
  expect(direct.frames.at(-1).detail).toContain("EXPLAIN output");
 });
+
+
+it("ranks tied amounts with gaps, excludes NULL, and returns by ID",()=>{
+ const model=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"12"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({id,amount,rank})=>[id,amount,rank])).toEqual([[10,80,1],[12,20,3],[13,80,1]]);
+ expect(projectPrediction(model,"rank-peer-position")).toBe(3);
+ expect(model.frames[0].rows.map(row=>row[3])).toEqual([1,1,3]);
+});

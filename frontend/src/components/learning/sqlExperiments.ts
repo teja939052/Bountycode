@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.086.v3":{
+    engine:"sqlRankPeers",
+    title:"Rank tied order amounts with gaps",
+    predictionLabel:"Predict RANK for the selected order ID",
+    predictionProjection:"rank-peer-position",
+    resultLabel:"Selected order rank",
+    fields:[
+      {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"RANK orders non-NULL amounts descending; equal amounts share rank and later ranks skip occupied positions."},
+      {key:"inspectId",label:"Order ID to inspect",initial:"12",help:"Output rows are displayed by ID after ranks are calculated by amount."},
+    ],
+  },
+
   "kinetic.sql.extension.085.v3":{
     engine:"sqlSargableRange",
     title:"Compare direct and wrapped timestamp filters",
