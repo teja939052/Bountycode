@@ -58,6 +58,28 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_stack_binary_search_and_average_sources(self):
+        rows = {item["id"]: item for item in placement_literal_rows()}
+        stack = rows["pa-q-0014"]
+        self.assertIn("stack", stack["question"].casefold())
+        self.assertIn("array", [option.casefold() for option in stack["options"]])
+        self.assertEqual(stack["correct_answer"], "Array")
+
+        search = rows["pa-q-0015"]
+        self.assertIn("sorted array", search["question"])
+        self.assertEqual(search["correct_answer"], "O(log n)")
+
+        average = rows["pa-q-0016"]
+        values = [100, 120, 150, 180]
+        mean = Fraction(sum(values), len(values))
+        self.assertEqual(mean, Fraction(275, 2))
+        self.assertEqual(average["correct_answer"], "137.5")
+
+        for row in (stack, search, average):
+            evidence = verify_placement_projection(row)
+            self.assertEqual(evidence["status"], "blocked")
+            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_verbal_near_duplicates_and_missing_passage_remain_blocked(self):
         root = PLACEMENT_SOURCE.parent
         verbal = _static_assignment(root / "aptitude_question_bank.py", "VERBAL_QUESTIONS")
