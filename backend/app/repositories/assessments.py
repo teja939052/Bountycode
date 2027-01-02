@@ -647,13 +647,16 @@ class InterviewSessionRepository(RepositoryBase):
         self,
         session_id: UUID,
         user_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[InterviewSession]:
-        result = await self.session.execute(
-            select(InterviewSession).where(
-                InterviewSession.id == session_id,
-                InterviewSession.user_id == user_id,
-            )
+        statement = select(InterviewSession).where(
+            InterviewSession.id == session_id,
+            InterviewSession.user_id == user_id,
         )
+        if lock:
+            statement = statement.with_for_update()
+        result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 
     async def list_by_user(
