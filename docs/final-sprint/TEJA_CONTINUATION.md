@@ -1,5 +1,11 @@
 # Teja frontend continuation
 
+## December formative guidance recovery — 2027-01-02 IST
+
+- Implementation `4f3c72fee0599c52f9810bae04e78c1844a76c07` on `77ba23062f852a2aeb6c6d99c739b870bf311bd6`: restored original literal answer/duplicate hint filter, kept exact source indices when projecting hint visuals, and restored the persisted consistent acceptance gate for solution visuals. Scoped lesson adaptation to interactive formative choices, leaving independent checks, new session logic, raw sources and release approval untouched.
+- Local: all 3 new dependency-free regression tests passed (0.331s); 2,394 actual Kinetic formative exercises retain a useful guarded hint (one source hint removed from projection). Existing visual integration suite 9 passed, 1 dependency error (SQLAlchemy absent; checkpoint-preview import). Existing released-practice endpoint regression added but not run locally because SQLAlchemy and pytest are unavailable; full CI and real DB/browser remain required. The heuristic only removes literal disclosures/duplicates, not all semantic answer leaks; human review still necessary.
+- No content/release counts changed. Next: integrate reviewed source-bound visuals with shared player and verify current CI, then coordinate 1–5 active branches through canonical contracts; revert the implementation and checkpoint if regressions arise.
+
 ## December trace recovery — 2027-01-02 IST
 
 - Isolated implementation `cd366427fd09cda8bc4d2ae4d12344a7fcaedc2a` on integration base `6536a1cf943b3642aead90dffdf0730d4cbe9d01`: recovered three original bounded, operator-only DSA/pseudocode AST model generators from `archive/dec21-original`; reused the current private visual intake audit's source-blob and record helpers plus canonical walkthrough validator. No runtime, routes, banks, company allocation or trust state changed.
