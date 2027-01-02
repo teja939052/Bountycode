@@ -220,6 +220,15 @@ async def test_catalog_keeps_own_active_reservation_visible_after_exposure_filte
     assert result[0]["available"] == 1
 
 @pytest.mark.asyncio
+async def test_seen_families_carries_formative_exposure_into_assessment(context):
+    uid, row, q, session, _ = context
+    practice_q = {**q, "id": "practice-source"}
+    practice_state = assessment.record_exposure({}, practice_q)
+    session.execute.return_value = SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: [practice_state]))
+    keys = await assessment._seen_families(session, uid, [row])
+    assert assessment.exposure_keys(practice_q) <= keys
+
+@pytest.mark.asyncio
 async def test_exact_exposure_alias_with_different_family_blocks_grade(context):
     uid, row, q, session, writer = context
     q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
