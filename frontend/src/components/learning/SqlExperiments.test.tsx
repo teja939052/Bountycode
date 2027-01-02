@@ -183,3 +183,53 @@ it("renders the scalar subquery cardinality experiment",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scalar subquery result: 42");
   expect(screen.getByRole("region",{name:"Check scalar subquery cardinality"})).toBeTruthy();
 });
+
+
+it("renders IN subquery membership with SQL NULL truth",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.059.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the IN result (TRUE, FALSE, or UNKNOWN)"),{target:{value:"TRUE"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. IN membership truth: TRUE");
+  expect(screen.getByRole("region",{name:"Trace IN subquery membership"})).toBeTruthy();
+});
+
+it("renders the derived table and its outer filter",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.060.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict groups kept by the outer query"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Groups kept by the outer query: 2");
+  expect(screen.getByRole("region",{name:"Filter a derived department table"})).toBeTruthy();
+});
+
+it("renders grouped totals from a named CTE",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.061.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows in the named totals relation"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows selected from the CTE: 3");
+  expect(screen.getByRole("region",{name:"Name and read grouped totals"})).toBeTruthy();
+});
+
+it("renders EXISTS as one result per customer, independent of projection",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.062.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
+  fireEvent.change(screen.getByLabelText("Subquery select-list expression"),{target:{value:"NULL"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
+  expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();
+});
+
+it("renders correlated NOT EXISTS with a NULL child key",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.063.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with no paid order"),{target:{value:"[3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with no paid order: [3]");
+  expect(screen.getByRole("region",{name:"Find customers with no paid order"})).toBeTruthy();
+});
+
+it("renders the per-row correlated department mean",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.064.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict employee IDs above their own department mean"),{target:{value:'["e2","e4"]'}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent('Prediction matched. Employees above department mean: ["e2","e4"]');
+  expect(screen.getByRole("region",{name:"Compare each employee with their department mean"})).toBeTruthy();
+});
