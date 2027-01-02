@@ -8,8 +8,8 @@ export const fixedWindowLessonId="kinetic.dsa.009.v1" as const;
 
 export const fixedWindowProfile={
   engine:"fixedWindow",
-  title:"Keep a fixed window and update it in constant work",
-  predictionLabel:"Predict the maximum sum of two consecutive scores",
+  title:"Keep a fixed window and compare sums and averages",
+  predictionLabel:"Predict the maximum sum for the chosen window length",
   resultLabel:"Maximum window sum",
   fields:[
     {key:"values",label:"Scores in order",initial:"2,5,1,4",help:"Enter up to 32 whole-number scores separated by commas."},

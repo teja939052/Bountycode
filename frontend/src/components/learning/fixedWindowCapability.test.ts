@@ -33,3 +33,26 @@ describe("source-bound fixed-window capability",()=>{
     expect(()=>runLab("fixedWindow",{values:"2,5",k:"3"})).toThrow();
   });
 });
+
+
+describe("fixed-window average transfer",()=>{
+  it.each([
+    {values:"1,2,2",k:"2",best:4,range:"1..2",fraction:"4/2"},
+    {values:"-5,-2,-5",k:"2",best:-7,range:"0..1",fraction:"-7/2"},
+    {values:"2,4,3",k:"3",best:9,range:"0..2",fraction:"9/3"},
+    {values:"1,2,2",k:"1",best:2,range:"1..1",fraction:"2/1"},
+  ])("uses the earliest maximum-sum window and an exact fraction for $values, k=$k",({values,k,best,range,fraction})=>{
+    const run=runLab("fixedWindow",{values,k});
+    expect(run.result).toBe(best);
+    const transfer=run.frames.at(-1);
+    expect(transfer?.title).toBe("Transfer: maximum average");
+    expect(transfer?.detail).toContain(range);
+    expect(transfer?.detail).toContain(fraction);
+    const active=transfer?.cells.filter(cell=>cell.active).map(cell=>cell.label);
+    const start=Number(range.split("..")[0]);
+    expect(active).toEqual(Array.from({length:Number(k)},(_,i)=>String(start+i)));
+  });
+  it("asks about the chosen window length rather than assuming two scores",()=>{
+    expect(fixedWindowProfile.predictionLabel).toContain("chosen window length");
+  });
+});

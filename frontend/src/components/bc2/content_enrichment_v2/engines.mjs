@@ -31,7 +31,7 @@ twoSum(v){const a=csv(v.values),target=num(v.target),f=[],m=new Map();for(let i=
 twoPointers(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<r){const s=a[l]+a[r];f.push(fr(`Compare ${l} and ${r}`,`${a[l]} + ${a[r]} = ${s}. ${s===target?'Found.':s<target?'Move left rightward.':'Move right leftward.'}`,a,[l,r]));if(s===target)return done(f,[l,r]);s<target?l++:r--}return done(f,null)},
 fixedWindow(v){
  const a=csv(v.values),k=num(v.k,1,a.length),f=[];
- let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum;
+ let sum=a.slice(0,k).reduce((total,value)=>total+value,0),best=sum,bestStart=0;
  f.push(fr(`Window 0..${k-1}`,`First complete window: sum ${sum}; best ${best}.`,a,Array.from({length:k},(_,j)=>j)));
  for(let i=k;i<a.length;i++){
   const outgoing=i-k,previous=sum;
@@ -39,9 +39,10 @@ fixedWindow(v){
   f.push(fr(`Remove index ${outgoing}`,`Remove ${a[outgoing]}: ${previous} - (${a[outgoing]}) = ${sum}. The window is incomplete; best remains ${best}.`,a,Array.from({length:k-1},(_,j)=>outgoing+1+j)));
   const remaining=sum;
   sum+=a[i];
-  best=Math.max(best,sum);
+  if(sum>best){best=sum;bestStart=outgoing+1;}
   f.push(fr(`Add index ${i}`,`Add ${a[i]}: ${remaining} + (${a[i]}) = ${sum}. The window is complete; best is ${best}.`,a,Array.from({length:k},(_,j)=>outgoing+1+j)));
  }
+ f.push(fr('Transfer: maximum average',`The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`,a,Array.from({length:k},(_,j)=>bestStart+j)));
  return done(f,best);
 },
 variableWindow(v){const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];let l=0,sum=0,best=0;for(let r=0;r<a.length;r++){sum+=a[r];f.push(fr('Expand',`Add ${a[r]}; sum ${sum}.`,a,[r]));while(l<=r&&sum>k){sum-=a[l++];f.push(fr('Shrink',`New left ${l}; sum ${sum}.`,a,l<=r?[l,r]:[]))}best=Math.max(best,r-l+1);f.push(fr('Valid window',`Length ${r-l+1}; best ${best}.`,a,Array.from({length:r-l+1},(_,j)=>l+j)))}return done(f,best)},
