@@ -16,6 +16,7 @@ from app.services.lesson_service import (
     skill_for_lesson,
     weakness_tier_for,
 )
+from app.services.lesson_assessment import grade_question
 
 
 class LessonService:
@@ -137,14 +138,14 @@ class LessonService:
         for q in questions:
             qid = q.get("id", "")
             user_answer = answers.get(qid)
-            correct_index = q.get("correct_index")
-            correct = user_answer is not None and int(user_answer) == correct_index
+            graded = grade_question(q, user_answer)
+            correct = graded["correct"]
             if correct:
                 correct_count += 1
             results.append({
                 "question_id": qid,
                 "correct": correct,
-                "feedback": q.get("explanation", ""),
+                "feedback": graded["explanation"],
             })
         total = len(questions)
         score = round((correct_count / total) * 100) if total > 0 else 0
