@@ -371,6 +371,17 @@ def test_quantitative_hints_progress_through_signed_rates_and_parts():
     assert "selling price instead" in profit.activities[6].hints[1]
 
 
+def test_compound_interest_hints_and_discover_match_annual_balance_trace():
+    package = _load("aptitude.compound_interest.01")
+    assert package is not None
+    assert all(len(activity.hints) >= 2 and len(set(activity.hints)) == len(activity.hints) for activity in package.activities)
+    discover = package.activities[1]
+    assert "simple and compounded" not in discover.parameters["prompt"].lower()
+    view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+    balances = [state["value"] for state in view["states"] if state["label"].startswith("Balance after period")]
+    assert balances == ["1000", "1100", "1210"]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
