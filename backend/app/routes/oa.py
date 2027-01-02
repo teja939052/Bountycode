@@ -499,8 +499,11 @@ def _marking_for(company: str) -> dict:
     """Resolve the marking scheme for a company exam key (canonical aliases
     included). Always returns a scheme; never invents penalties."""
     key = (company or "").lower().strip()
-    from app.services.question_store import canonical_company_key
-    canon = canonical_company_key(key)
+    canon = {
+        "tcs": "tcs_nqt", "infosys": "infytq", "wipro": "wipro_nlth",
+        "nlth": "wipro_nlth", "amcat": "accenture", "genc": "cognizant",
+        "capgemini_amcat": "capgemini", "ibm_kv": "ibm", "ibm_cv": "ibm",
+    }.get(key, key)
     exam_key = {
         "tcs": "tcs_nqt", "tcs_nqt": "tcs_nqt",
         "infosys": "infytq", "infytq": "infytq",
@@ -1402,7 +1405,7 @@ async def submit_oa_answer(
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    metadata = attempt.attempt_metadata or {}
+    metadata = dict(attempt.attempt_metadata or {})
     if attempt.status == "completed" or metadata.get("status") == "completed":
         raise HTTPException(status_code=400, detail="OA already completed")
 
@@ -1424,8 +1427,8 @@ async def submit_oa_answer(
             pass
 
     # Index question defs by uid
-    qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
-    stored = dict(attempt.attempt_metadata.get("answers", {}))
+    qdefs = {q["question_uid"]: q for q in metadata.get("questions", []) if isinstance(q, dict)}
+    stored = dict(metadata.get("answers", {}))
     received = 0
     for item in req.items:
         qdef = qdefs.get(item.question_uid)
@@ -1444,7 +1447,6 @@ async def submit_oa_answer(
         received += 1
 
     # Update answers in metadata
-    metadata = attempt.attempt_metadata or {}
     metadata["answers"] = stored
     metadata["updated_at"] = datetime.now(timezone.utc).isoformat()
 
