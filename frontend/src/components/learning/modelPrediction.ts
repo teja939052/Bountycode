@@ -1,7 +1,7 @@
 /** Public formative predictions compare the actual computed outcome, not a
  * JavaScript object stringification or a hidden assessment key. */
 export type PredictionValue = number|string|boolean|null|(number|string|boolean|null)[];
-export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count";
+export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count"|"composite-join-keys";
 type ModelOutcome={result:unknown;rows?:unknown};
 const scalar=(x:unknown):x is number|string|boolean|null => x===null||typeof x==="string"||typeof x==="boolean"||(typeof x==="number"&&Number.isFinite(x));
 export function projectPrediction(run:ModelOutcome,projection?:PredictionProjection):PredictionValue {
@@ -15,6 +15,7 @@ export function projectPrediction(run:ModelOutcome,projection?:PredictionProject
   case "acyclic":value=result!==null?"yes":"no";break;
   case "group-keys":value=Array.isArray(result)?result.map(row=>Array.isArray(row)?row[0]:undefined):undefined;break;
   case "stored-row-count":value=Array.isArray(run.rows)?run.rows.length:undefined;break;
+  case "composite-join-keys":value=Array.isArray(result)?result.map(row=>Array.isArray(row)&&Array.isArray(row[0])?row[0].join(":"):undefined):undefined;break;
  }
  if(scalar(value))return value;
  if(Array.isArray(value)&&value.every(scalar))return value;

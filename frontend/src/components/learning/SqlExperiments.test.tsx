@@ -63,3 +63,13 @@ it("preserves a query input error for correction without showing stale rows",asy
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected people: 2");
 });
+
+
+it("matches composite SQL join keys as complete order-line pairs",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.046.v3"/>);
+  const prediction=await screen.findByLabelText('Predict matched order/line keys (JSON list such as ["1:2","2:1"])');
+  fireEvent.change(prediction,{target:{value:'["1:2","2:1"]'}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+  expect(screen.getByRole("region",{name:"Match the complete order-line key"})).toBeTruthy();
+});

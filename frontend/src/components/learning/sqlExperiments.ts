@@ -16,5 +16,19 @@ export const sqlExperiments={
     engine:"sqlRecursiveNumbers",title:"Stop the recursive member",predictionLabel:"Predict the number of emitted rows",resultLabel:"Emitted rows",
     fields:[{key:"start",label:"Anchor value",initial:"1",help:"Choose a whole number from −32 to 32."},{key:"limit",label:"Recursive upper limit",initial:"4",help:"Each row with n < limit emits n + 1. The anchor always appears once. Choose −32 to 32."}],
   },
+
+  "kinetic.sql.extension.046.v3":{
+    engine:"sqlJoin",
+    title:"Match the complete order-line key",
+    predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
+    predictionProjection:"composite-join-keys",
+    resultLabel:"Composite order-line matches",
+    fields:[
+      {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
+      {key:"right",label:"Order ID and line number in table B",initial:"1:2,1:3,2:1",help:"Enter order-id:line-number keys separated by commas."},
+      {key:"keyMode",label:"Join key",initial:"composite",help:"Match both order ID and line number. A partial order-ID match is not a complete key match."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER, LEFT, RIGHT, FULL or CROSS."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

@@ -316,13 +316,19 @@ sqlGroup(v){
  return done(f,result)
 },
 sqlJoin(v){
- const left=csv(v.left,{empty:true,limit:12}),right=csv(v.right,{empty:true,limit:12}),mode=String(v.mode);
+ const composite=String(v.keyMode??'single')==='composite';
+ const left=composite?pairs(v.left,{limit:12,min:-10000,max:10000}):csv(v.left,{empty:true,limit:12});
+ const right=composite?pairs(v.right,{limit:12,min:-10000,max:10000}):csv(v.right,{empty:true,limit:12});
+ const mode=String(v.mode);
  if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
  const placement=v.filterPlacement;
  if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
+ if(composite&&placement!==undefined)throw Error('Composite-key joins do not use the scalar right-key filter.');
  const minimum=placement===undefined?0:num(v.minimumRightKey,-10000,10000);
  const frames=[],usedRight=new Set();
  let joined=[];
+ const matches=(leftKey,rightKey)=>composite?leftKey[0]===rightKey[0]&&leftKey[1]===rightKey[1]:leftKey===rightKey;
+ const keyLabel=key=>Array.isArray(key)?key.join(':'):key;
  const emit=(leftIndex,rightIndex)=>joined.push({
   id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
   values:[leftIndex===null?null:left[leftIndex],rightIndex===null?null:right[rightIndex]],
@@ -333,7 +339,7 @@ sqlJoin(v){
  left.forEach((key,leftIndex)=>{
   const start=joined.length;
   right.forEach((rightKey,rightIndex)=>{
-   if((mode==='CROSS'||key===rightKey)&&(placement!=='ON'||rightKey>=minimum)){
+   if((mode==='CROSS'||matches(key,rightKey))&&(placement!=='ON'||rightKey>=minimum)){
     emit(leftIndex,rightIndex);
     usedRight.add(rightIndex);
    }
@@ -342,7 +348,7 @@ sqlJoin(v){
   const preserved=count===0&&['LEFT','FULL'].includes(mode);
   if(preserved)emit(leftIndex,null);
   const detail=count>0?`Emit ${count} matching row(s).`:preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
-  frames.push(frame(`Process L${leftIndex+1} (key ${key})`,detail,'join'));
+  frames.push(frame(`Process L${leftIndex+1} (key ${keyLabel(key)})`,detail,'join'));
  });
  if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
  if(placement==='WHERE'){

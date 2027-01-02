@@ -27,6 +27,7 @@ it("projects the exact structured results the student was asked to predict",()=>
  expect(projectPrediction({result:{requested:2,yielded:[4,7],stopIteration:false}},"last-iterator-request")).toBe(7);
  expect(projectPrediction({result:{requested:3,yielded:[4,7],stopIteration:true}},"last-iterator-request")).toBe("StopIteration");
  expect(projectPrediction({result:[[3,3,22]]},"group-keys")).toEqual([3]);
+ expect(projectPrediction({result:[[[1,2],[1,2]],[[2,1],[2,1]]]},"composite-join-keys")).toEqual(["1:2","2:1"]);
  expect(projectPrediction({result:null},"acyclic")).toBe("no");
  expect(()=>projectPrediction({result:{unknown:true}})).toThrow(/supported prediction/);
 });
