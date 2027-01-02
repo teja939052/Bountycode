@@ -15,6 +15,14 @@ import {
   Users, Coins, Timer, Activity, ArrowRight,
 } from "lucide-react";
 
+type ProfileReadiness = {
+  score: number | null;
+  status: "assessed" | "not_assessed";
+  readiness_level: string;
+  assessed_skills: number;
+  distinct_skills: number;
+};
+
 const BADGE_ICONS = {
   interview: <Target size={16} />,
   resume: <FileText size={16} />,
@@ -142,7 +150,7 @@ export default function PersonalDashboard() {
 
   // Profile / career
   const [profileStats, setProfileStats] = useState(null);
-  const [profileReadiness, setProfileReadiness] = useState(null);
+  const [profileReadiness, setProfileReadiness] = useState<ProfileReadiness | null>(null);
   const [companyMatches, setCompanyMatches] = useState(null);
 
   // Slower endpoints (loaded in phase 2)
@@ -381,14 +389,14 @@ export default function PersonalDashboard() {
                 ? <PredictorGauge probability={Math.round(readinessScore)} size={200} label="Learning readiness" />
                 : <div role="status" className="flex min-h-[130px] w-full items-center justify-center text-center text-sm text-brand-muted">Not assessed yet. Complete a reviewed independent check to build your readiness evidence.</div>}
               <div className="w-full grid grid-cols-2 gap-2 mt-3">
-                {(profileReadiness?.breakdown && Object.entries(profileReadiness.breakdown)) || (gamReadiness?.categories && Object.entries(gamReadiness.categories)) ? (
-                  Object.entries(profileReadiness?.breakdown || gamReadiness?.categories || {}).slice(0, 4).map(([key, val]) => (
-                    <div key={key} className="text-center">
-                      <div className="text-xs font-bold text-text-primary">{Math.round((Number(val) || 0) * 10) / 10}</div>
-                      <div className="text-[9px] text-brand-muted uppercase tracking-wide">{humanize(key)}</div>
-                    </div>
-                  ))
-                ) : null}
+                {readinessScore !== null && gamReadiness?.categories
+                  ? Object.entries(gamReadiness.categories).slice(0, 4).map(([key, val]) => (
+                      <div key={key} className="text-center">
+                        <div className="text-xs font-bold text-text-primary">{Math.round((Number(val) || 0) * 10) / 10}</div>
+                        <div className="text-[9px] text-brand-muted uppercase tracking-wide">{humanize(key)}</div>
+                      </div>
+                    ))
+                  : null}
               </div>
             </div>
           </motion.div>
