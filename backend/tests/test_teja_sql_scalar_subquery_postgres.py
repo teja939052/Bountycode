@@ -599,3 +599,65 @@ async def test_unique_null_policies_match_postgres_and_lesson_model():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_explicit_insert_update_and_delete_match_postgres_and_models():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_dml_"+uuid4().hex
+    inputs={
+        "insert":{"schemaColumns":"id,price,name","columns":"name,id,price","values":"Pen,1,4"},
+        "update":{"rows":"1:4,2:15,3:20","whereId":"2","newPrice":"25"},
+        "delete":{"rows":"1:Pen,2:Pencil,3:Book","whereId":"2"},
+        "deleteAll":{"rows":"1:Pen,2:Pencil,3:Book","whereId":"ALL"},
+    }
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE products(id integer PRIMARY KEY,price integer NOT NULL,name text NOT NULL)")
+        await connection.execute("CREATE TABLE products_all(id integer PRIMARY KEY,price integer NOT NULL,name text NOT NULL)")
+        inserted=await connection.fetchrow(
+            "INSERT INTO products (name,id,price) VALUES ($1,$2,$3) RETURNING id,name,price",
+            "Pen",1,4)
+        await connection.executemany("INSERT INTO products VALUES ($1,$2,$3)",[(2,15,"Pencil"),(3,20,"Book")])
+        await connection.executemany("INSERT INTO products_all VALUES ($1,$2,$3)",[(1,4,"Pen"),(2,15,"Pencil"),(3,20,"Book")])
+        updated_count=await connection.execute("UPDATE products SET price=$1 WHERE id=$2",25,2)
+        updated=await connection.fetch("SELECT id,price FROM products ORDER BY id")
+        deleted_count=await connection.execute("DELETE FROM products WHERE id=$1",2)
+        remaining=await connection.fetch("SELECT id,name FROM products ORDER BY id")
+        delete_all_count=await connection.execute("DELETE FROM products_all")
+        count=lambda result:int(result.rsplit(" ",1)[1])
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify({insert:runLab('sqlInsertExplicit',input.insert),"
+            "update:runLab('sqlUpdate',input.update),delete:runLab('sqlDelete',input.delete),"
+            "deleteAll:runLab('sqlDelete',input.deleteAll)}));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert (inserted["id"],inserted["name"],inserted["price"])==(
+            modeled["insert"]["rows"][0]["id"],modeled["insert"]["rows"][0]["name"],modeled["insert"]["rows"][0]["price"])
+        assert count(updated_count)==modeled["update"]["result"]==1
+        assert [(row["id"],row["price"]) for row in updated]==[
+            (row["id"],row["price"]) for row in modeled["update"]["rows"]]
+        assert count(deleted_count)==len(modeled["delete"]["deleted"])==1
+        assert [(row["id"],row["name"]) for row in remaining]==[
+            (row["id"],row["value"]) for row in modeled["delete"]["rows"]]
+        assert count(delete_all_count)==len(modeled["deleteAll"]["deleted"])==3
+        assert await connection.fetchval("SELECT count(*) FROM products_all")==0
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
