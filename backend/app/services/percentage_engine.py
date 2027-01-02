@@ -49,12 +49,18 @@ def variant(seed,kind='probe'):
     return scenario(b,u,d)
 
 def probe(s):
-    # Directly discriminate which base the learner uses; not another identical MCQ.
-    t=trace(s); return {'prompt':f'After the first change, which amount should the second percentage use as its base?', 'options':[display(t[0]),display(t[1])]}
+    # Equal bases cannot discriminate the two hypotheses.
+    t = trace(s)
+    if t[0] == t[1]:
+        return {'prompt': 'The original and current amounts are equal here, so this choice cannot distinguish which base you used.',
+                'options': [display(t[0])]}
+    return {'prompt': 'After the first change, which amount should the second percentage use as its base?',
+            'options': [display(t[0]), display(t[1])]}
 
 def evaluate_probe(s,answer,candidates):
     a=number(answer); t=trace(s)
-    if a==t[0] and t[0]!=t[1] and 'original_base' in candidates: return 'supported_original_base'
+    if t[0] == t[1]: return 'uncertain'
+    if a==t[0] and 'original_base' in candidates: return 'supported_original_base'
     if a==t[1]: return 'base_understood_check_arithmetic'
     return 'uncertain'
 
