@@ -172,7 +172,7 @@ function ReplayPlayer({frames:active,source,speed,setSpeed,initialPosition,onCur
       <button type="button" onClick={toggle}>{playing?"Pause":index===active.length-1?"Replay":"Play"}</button>
       <button type="button" disabled={index===active.length-1} onClick={()=>seek(index+1)}>Next</button>
       <button type="button" disabled={index===0&&!playing} onClick={()=>seek(0)}>Reset</button>
-      <label>Speed <select value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{SCENE_SPEEDS.map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
+      <label>Speed <select aria-label="Speed" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{SCENE_SPEEDS.map(n=><option key={n} value={n}>{n}×</option>)}</select></label>
       <span aria-live={playing?"off":"polite"}>{index+1} / {active.length}</span>
       <input aria-label="Jump to illustration step" type="range" min={0} max={active.length-1} value={index} onChange={e=>seek(Number(e.target.value))}/>
     </nav>}
