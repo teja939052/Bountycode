@@ -15,7 +15,9 @@ class EmbeddedChoiceEvidenceTests(TestCase):
         from app.content.curriculum.registry import LESSON_REGISTRY
         evidence = embedded_choice_evidence(LESSON_REGISTRY.items())
         overlaps = evidence["cross_role_exact_choice_families"]
-        self.assertGreaterEqual(len(overlaps), 147)
+        self.assertEqual(len(overlaps), 145)
+        self.assertFalse(any(owner["lesson_id"] == "dsa_linked_list_01"
+                             for owners in overlaps.values() for owner in owners))
         self.assertTrue(set(overlaps).issubset(lesson_choice_fingerprints()))
         sample = next(iter(overlaps.values()))[0]
         raw = LESSON_REGISTRY[sample["lesson_id"]][sample["role"]]

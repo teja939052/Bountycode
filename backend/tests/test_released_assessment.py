@@ -245,3 +245,22 @@ async def test_exact_exposure_alias_with_different_family_blocks_grade(context):
     assert exc.value.status_code == 409
     writer.assert_not_awaited()
     assert not row.completed
+
+@pytest.mark.asyncio
+async def test_start_rejects_exact_choice_alias_before_reserving(context, monkeypatch):
+    uid, prior, q, session, _ = context
+    prior.completed = True
+    prior.simulation_states = assessment.record_exposure(prior.simulation_states, q)
+    alias = {**q, "id": "different-id-same-choice"}
+    keys = assessment.exposure_keys(q)
+    monkeypatch.setattr(assessment, "_sessions", AsyncMock(return_value=[prior]))
+    monkeypatch.setattr(assessment, "_seen", AsyncMock(return_value={q["id"]}))
+    monkeypatch.setattr(assessment, "_seen_families", AsyncMock(return_value=keys))
+    monkeypatch.setattr(assessment, "reserved_assessment_items", AsyncMock(return_value=[alias]))
+    monkeypatch.setattr(assessment, "_languages", AsyncMock(return_value=["python"]))
+    session.execute.return_value = SimpleNamespace(scalar_one_or_none=lambda: uuid4())
+    with pytest.raises(HTTPException) as exc:
+        await assessment.start(session, uid, q["skill_id"])
+    assert exc.value.status_code == 409
+    assessment.reserved_assessment_items.assert_awaited_once_with(session, q["skill_id"], seen_families=keys)
+    assessment.get_grading_question.assert_not_awaited()

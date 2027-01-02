@@ -305,6 +305,15 @@ def inspect_lesson(slug, row, *, registered, source):
                 findings.append("choice_hint_missing")
     if prompts["interactive_practice"] & prompts["assessment"]:
         blockers.append("practice_assessment_exact_reuse")
+    answer_map = row.get("deterministic_answer_key")
+    if isinstance(answer_map, dict):
+        for question in groups["assessment"]:
+            if not isinstance(question, dict):
+                continue
+            item_id = question.get("id")
+            mapped, graded = answer_map.get(item_id), question.get("correct_index")
+            if type(mapped) is int and type(graded) is int and mapped != graded:
+                blockers.append("assessment_answer_map_mismatch")
     if text_key(example.get("problem")) in prompts["interactive_practice"]:
         findings.append("worked_example_reused_as_practice")
     if text_key(example.get("problem")) in prompts["assessment"]:

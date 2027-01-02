@@ -199,6 +199,7 @@ print(acc.get_balance())  # 120''',
     companies=["google", "microsoft", "meta", "netflix", "tcs", "infosys"],
     topic="classes_objects",
 )
+python_oop_classes_01["review_state"] = "unverified"
 
 python_inheritance_01 = _lesson(
     lesson_id="python.oop.inheritance.01",

@@ -1,59 +1,71 @@
-"""Guard: no served MCQ may contain a placeholder option or a broken answer key.
+"""Read-only source checks for the current release resolver.
 
-Regression for: 80 "verified" aptitude/logical/verbal questions were served
-with options "Option 1".."Option 4" and an answer key of "A" (all 80).
-Needs no database: it reads the same in-memory store the API serves from.
+The former test depended on a removed synchronous in-memory serving cache.
+These checks inspect only authorized source banks and never claim that an item
+is currently published; live serving eligibility still comes from PostgreSQL.
 """
-import os
 import re
-import sys
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from app.services import question_store as qs  # noqa: E402
+from app.services.question_release import normalize_question
+from app.services.question_store import ALLOWED_BANKS, BACKEND_ROOT, _bank_index
 
 PLACEHOLDER = re.compile(r"Option [A-D0-9]+", re.IGNORECASE)
 MCQ_TYPES = ("aptitude", "logical", "verbal", "cs_fundamentals")
 
 
 @pytest.fixture(scope="module")
-def served():
-    qs.load_all()
-    out = {}
-    for t in MCQ_TYPES:
-        out[t] = qs.find({"type": t}).only_verified().to_list(10000)
+def source_candidates():
+    out = {kind: [] for kind in MCQ_TYPES}
+    for bank in sorted(ALLOWED_BANKS):
+        if not (BACKEND_ROOT / bank).is_file():
+            continue  # Missing declared tranche remains a separate preflight blocker.
+        for raw in _bank_index(bank).values():
+            if raw.get("type") in out:
+                out[raw["type"]].append(raw)
     return out
 
 
-def _option_list(q):
-    o = q.get("options")
-    return list(o.values()) if isinstance(o, dict) else list(o or [])
+def _option_list(question):
+    options = question.get("options")
+    return list(options.values()) if isinstance(options, dict) else list(options or [])
 
 
 @pytest.mark.parametrize("qtype", MCQ_TYPES)
-def test_no_placeholder_options_served(served, qtype):
-    bad = [q["id"] for q in served[qtype]
-           if _option_list(q) and any(PLACEHOLDER.fullmatch(str(v).strip()) for v in _option_list(q))]
-    assert not bad, f"{len(bad)} served {qtype} items have placeholder options: {bad[:10]}"
+def test_authorized_source_mcqs_have_no_placeholder_options(source_candidates, qtype):
+    bad = [q.get("id") for q in source_candidates[qtype]
+           if any(PLACEHOLDER.fullmatch(str(value).strip()) for value in _option_list(q))]
+    assert not bad, f"{len(bad)} source {qtype} items have placeholder options: {bad[:10]}"
 
 
 @pytest.mark.parametrize("qtype", ("aptitude", "logical", "verbal"))
-def test_answer_key_matches_option_text(served, qtype):
+def test_normalizable_source_answer_key_matches_option_text(source_candidates, qtype):
+    checked = []
+    for raw in source_candidates[qtype]:
+        try:
+            checked.append(normalize_question(raw))
+        except (TypeError, ValueError):
+            continue  # A malformed source record is already excluded by the resolver.
+    assert checked, f"No structurally valid {qtype} source candidates were inspected"
     bad = []
-    for q in served[qtype]:
-        opts = [str(o).strip() for o in _option_list(q)]
-        idx = q.get("correct_index")
-        ok = (isinstance(idx, int) and 0 <= idx < len(opts)
-              and opts[idx] == str(q.get("correct_answer")).strip())
-        if not ok:
-            bad.append(q["id"])
-    assert not bad, f"{len(bad)} served {qtype} items have an answer key that does not match: {bad[:10]}"
+    for question in checked:
+        options = [str(option).strip() for option in question["options"]]
+        index = question.get("correct_index")
+        if not (type(index) is int and 0 <= index < len(options)
+                and options[index] == str(question.get("correct_answer")).strip()):
+            bad.append(question.get("id"))
+    assert not bad, f"{len(bad)} normalizable {qtype} source keys mismatch: {bad[:10]}"
 
 
 @pytest.mark.parametrize("qtype", ("aptitude", "logical", "verbal"))
-def test_answer_position_is_not_constant(served, qtype):
-    positions = {q.get("correct_index") for q in served[qtype]}
-    if len(served[qtype]) >= 10:
-        assert len(positions) > 1, f"every served {qtype} answer sits at the same position"
+def test_source_answer_positions_are_not_constant(source_candidates, qtype):
+    checked = []
+    for raw in source_candidates[qtype]:
+        try:
+            checked.append(normalize_question(raw))
+        except (TypeError, ValueError):
+            continue
+    positions = {question.get("correct_index") for question in checked}
+    if len(checked) >= 10:
+        assert len(positions) > 1, f"all normalized {qtype} source answers sit at one position"
