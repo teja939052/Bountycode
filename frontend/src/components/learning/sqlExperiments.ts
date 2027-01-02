@@ -187,7 +187,7 @@ export const sqlExperiments={
     fields:[
       {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"NULL amounts are excluded. Rows order by amount ascending, then ID to break ties."},
       {key:"inspectId",label:"Order ID to inspect",initial:"13",help:"The output list is shown by ID after row numbers are assigned."},
-      {key:"mode",label:"Ranking function",initial:"ROW_NUMBER"},
+      {key:"mode",label:"Ranking function",initial:"ROW_NUMBER",help:"Choose RANK, DENSE_RANK, or ROW_NUMBER."},
     ],
   },
 
@@ -200,7 +200,7 @@ export const sqlExperiments={
     fields:[
       {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"DENSE_RANK orders non-NULL amounts descending; peers share a rank and each new amount advances by one."},
       {key:"inspectId",label:"Order ID to inspect",initial:"12",help:"Output rows are displayed by ID after ranks are calculated by amount."},
-      {key:"mode",label:"Ranking function",initial:"DENSE_RANK"},
+      {key:"mode",label:"Ranking function",initial:"DENSE_RANK",help:"Choose RANK, DENSE_RANK, or ROW_NUMBER."},
     ],
   },
 
@@ -223,7 +223,7 @@ export const sqlExperiments={
     predictionProjection:"sargable-range-shape",
     resultLabel:"Timestamp filter shape",
     fields:[
-      {key:"column",label:"Indexed timestamp column",initial:"created_at"},
+      {key:"column",label:"Indexed timestamp column",initial:"created_at",help:"Use a simple timestamp column identifier."},
       {key:"shape",label:"Predicate shape",initial:"DIRECT RANGE",help:"Compare ts >= start AND ts < end with DATE(ts) = day where the time-zone/day boundaries are equivalent. Actual index use depends on the optimizer."},
     ],
   },
@@ -258,7 +258,7 @@ export const sqlExperiments={
     predictionProjection:"index-prefix-length",
     resultLabel:"Structurally constrained key positions",
     fields:[
-      {key:"keys",label:"Composite index key order",initial:"tenant_id,created_at"},
+      {key:"keys",label:"Composite index key order",initial:"tenant_id,created_at",help:"List index keys in leading-to-trailing order, separated by commas."},
       {key:"predicate",label:"Predicate shape",initial:"leading-and-next-range",help:"Compare leading equality plus next-key range, leading equality alone, or a predicate on only the second key."},
     ],
   },
@@ -270,10 +270,10 @@ export const sqlExperiments={
     predictionProjection:"transaction-decision",
     resultLabel:"Transaction decision",
     fields:[
-      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
-      {key:"from",label:"Debit account",initial:"A"},
-      {key:"to",label:"Credit account",initial:"B"},
-      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
+      {key:"from",label:"Debit account",initial:"A",help:"Choose an existing debit account."},
+      {key:"to",label:"Credit account",initial:"B",help:"Choose a different existing credit account."},
+      {key:"amount",label:"Transfer amount",initial:"20",help:"Enter a whole transfer amount."},
       {key:"decision",label:"Successful transaction decision",initial:"COMMIT",help:"Both debit and credit belong to one transaction."},
       {key:"failAfterDebit",label:"Simulate credit write failure",initial:"false",help:"When true, the staged debit is rolled back so there is no partial committed transfer."},
     ],
@@ -286,13 +286,13 @@ export const sqlExperiments={
     predictionProjection:"savepoint-result",
     resultLabel:"Savepoint outcome",
     fields:[
-      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50,C:20"},
-      {key:"firstFrom",label:"Earlier debit account",initial:"A"},
-      {key:"firstTo",label:"Earlier credit account",initial:"B"},
-      {key:"firstAmount",label:"Earlier transfer amount",initial:"10"},
-      {key:"optionalFrom",label:"Later debit account",initial:"B"},
-      {key:"optionalTo",label:"Later credit account",initial:"C"},
-      {key:"optionalAmount",label:"Later transfer amount",initial:"15"},
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50,C:20",help:"Use distinct account:balance pairs separated by commas."},
+      {key:"firstFrom",label:"Earlier debit account",initial:"A",help:"Choose the existing account for the earlier debit."},
+      {key:"firstTo",label:"Earlier credit account",initial:"B",help:"Choose a different existing account for the earlier credit."},
+      {key:"firstAmount",label:"Earlier transfer amount",initial:"10",help:"Enter the earlier whole transfer amount."},
+      {key:"optionalFrom",label:"Later debit account",initial:"B",help:"Choose the existing account for the later debit."},
+      {key:"optionalTo",label:"Later credit account",initial:"C",help:"Choose a different existing account for the later credit."},
+      {key:"optionalAmount",label:"Later transfer amount",initial:"15",help:"Enter the later whole transfer amount."},
     ],
   },
 
@@ -303,10 +303,10 @@ export const sqlExperiments={
     predictionProjection:"transaction-decision",
     resultLabel:"Transaction decision",
     fields:[
-      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
-      {key:"from",label:"Debit account",initial:"A"},
-      {key:"to",label:"Credit account",initial:"B"},
-      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
+      {key:"from",label:"Debit account",initial:"A",help:"Choose an existing debit account."},
+      {key:"to",label:"Credit account",initial:"B",help:"Choose a different existing credit account."},
+      {key:"amount",label:"Transfer amount",initial:"20",help:"Enter a whole transfer amount."},
       {key:"decision",label:"Transaction decision",initial:"ROLLBACK",help:"ROLLBACK discards the staged debit and credit; the opening balances remain in this teaching-state model."},
     ],
   },
@@ -318,10 +318,10 @@ export const sqlExperiments={
     predictionProjection:"transaction-decision",
     resultLabel:"Transaction decision",
     fields:[
-      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50"},
-      {key:"from",label:"Debit account",initial:"A"},
-      {key:"to",label:"Credit account",initial:"B"},
-      {key:"amount",label:"Transfer amount",initial:"20"},
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50",help:"Use distinct account:balance pairs separated by commas."},
+      {key:"from",label:"Debit account",initial:"A",help:"Choose an existing debit account."},
+      {key:"to",label:"Credit account",initial:"B",help:"Choose a different existing credit account."},
+      {key:"amount",label:"Transfer amount",initial:"20",help:"Enter a whole transfer amount."},
       {key:"decision",label:"Transaction decision",initial:"COMMIT",help:"COMMIT finalizes the successful debit and credit in this teaching-state model."},
     ],
   },
@@ -333,7 +333,7 @@ export const sqlExperiments={
     predictionProjection:"created-table-row-count",
     resultLabel:"Rows in the new table",
     fields:[
-      {key:"tableName",label:"Table name",initial:"items"},
+      {key:"tableName",label:"Table name",initial:"items",help:"Use a simple table identifier."},
       {key:"columns",label:"Column:type:constraint declarations",initial:"id:INTEGER:PRIMARY KEY,name:VARCHAR(50):NOT NULL",help:"Declare each column's type and constraint. CREATE TABLE defines schema but inserts no rows."},
     ],
   },
@@ -345,7 +345,7 @@ export const sqlExperiments={
     predictionProjection:"deleted-row-count",
     resultLabel:"Rows removed",
     fields:[
-      {key:"rows",label:"Current ID:value rows",initial:"1:expired,2:active,3:cancelled"},
+      {key:"rows",label:"Current ID:value rows",initial:"1:expired,2:active,3:cancelled",help:"Enter comma-separated ID:value rows."},
       {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents a DELETE with no WHERE and removes every row."},
     ],
   },
@@ -357,9 +357,9 @@ export const sqlExperiments={
     predictionProjection:"updated-row-count",
     resultLabel:"Rows changed",
     fields:[
-      {key:"rows",label:"Current ID:price rows",initial:"1:10,2:15,3:20"},
+      {key:"rows",label:"Current ID:price rows",initial:"1:10,2:15,3:20",help:"Enter comma-separated ID:value rows."},
       {key:"whereId",label:"WHERE ID (or ALL for no WHERE)",initial:"1",help:"A numeric ID targets matching rows; ALL represents an UPDATE with no WHERE and targets every row."},
-      {key:"newPrice",label:"New price",initial:"25"},
+      {key:"newPrice",label:"New price",initial:"25",help:"Enter a whole replacement price."},
     ],
   },
 
@@ -372,7 +372,7 @@ export const sqlExperiments={
     fields:[
       {key:"schemaColumns",label:"Table column order",initial:"id,name,price",help:"Change table order to see that the explicit INSERT column list still controls value mapping."},
       {key:"columns",label:"Explicit INSERT columns",initial:"name,id,price",help:"The VALUES list follows this named column list, not the table's physical column order."},
-      {key:"values",label:"VALUES in explicit column order",initial:"Pen,1,4"},
+      {key:"values",label:"VALUES in explicit column order",initial:"Pen,1,4",help:"Supply comma-separated values in the declared INSERT column order."},
     ],
   },
 
@@ -430,8 +430,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Distinct left-only rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
-      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"left",label:"First query values",initial:"1,2,2,NULL,4",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
+      {key:"right",label:"Second query values",initial:"2,3,NULL",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
       {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
     ],
   },
@@ -443,8 +443,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Shared INTERSECT rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
-      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"left",label:"First query values",initial:"1,2,2,NULL",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
+      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
       {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
     ],
   },
@@ -456,8 +456,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Rows preserved by UNION ALL",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2"},
-      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"left",label:"First query values",initial:"1,2,2",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
+      {key:"right",label:"Second query values",initial:"2,3",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
       {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
     ],
   },
@@ -469,8 +469,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Distinct UNION rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,4"},
-      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"left",label:"First query values",initial:"1,2,2,4",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
+      {key:"right",label:"Second query values",initial:"2,3,3,4",help:"Use comma-separated values; repeated values represent separate rows, and NULL is allowed."},
       {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
     ],
   },
