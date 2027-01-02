@@ -101,7 +101,7 @@ try {
       if (lang !== 'python' && process.env.BOUNTYFORGE_IMMEDIATE_RUN !== 'true') {
         try {
           const outcome = status.filter({hasText:lang === 'java'
-            ? /Java runtime ready|deferred|failed/i : /draft ready|deferred|failed/i}).first();
+            ? /Java runtime ready|Java draft ready|deferred|failed/i : /draft ready|deferred|failed/i}).first();
           await outcome.waitFor({timeout:245000});
           const message = await outcome.innerText();
           assert.doesNotMatch(message,/failed/i);
