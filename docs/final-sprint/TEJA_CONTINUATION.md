@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Compare visual-only changes — 2027-01-02 IST
+
+Remote base `4ead4bc5539d4ff0dbf6eace9c6fcfa666ef6763`. The existing computed experiment comparison now detects first recorded differences in boards, graphs, coordinate and other visual data as well as cells and table rows. Comparison remains positional, not an execution trace. Focused frontend tests 13/13; broader backend regression 217 passed and 41 subtests passed; typecheck passed before this narrow comparison change. No content, review, trust or learner state changed. Continue with private assessment supply, v2 integration, remaining source-backed scenes and real browser/PostgreSQL verification. Revert this commit to roll back.
+
 ## Direction and displacement — 2027-01-02 IST
 
 Remote base `0456511447a457549fb4f7d46d199176b90da461`. Added source-bound `kinetic.reasoning.006.v1`: predict final coordinates, replay east/north/west movement on a coordinate diagram, and compare position with accumulated travel distance. Values are bounded; the model is illustrative. Cohort bindings 45→46/100; human review, independent assessment and release gates remain unverified. Focused model 11/11, frontend/registry 17/17, source/hash cohort 101/101. No new typecheck, browser or PostgreSQL verification this batch; no trust or learner state changed. Continue private assessment supply, v2 integration and remaining source-backed scenes. Revert this commit for rollback.

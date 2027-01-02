@@ -15,7 +15,7 @@ type ModelResult = {
 };
 type RunSnapshot = {inputs:Record<string,string>;result:PredictionValue;frames:ModelResult["frames"]};
 
-function firstChangedState(before:ModelResult["frames"],after:ModelResult["frames"]) {
+export function firstChangedState(before:ModelResult["frames"],after:ModelResult["frames"]) {
   for(let index=0;index<Math.max(before.length,after.length);index++) {
     const left=before[index],right=after[index];
     if(!left||!right||left.title!==right.title) return {index,label:"Recorded step",before:left?.title??"No step",after:right?.title??"No step"};
@@ -25,7 +25,9 @@ function firstChangedState(before:ModelResult["frames"],after:ModelResult["frame
       const current=right.cells.find(cell=>cell.label===label)?.value;
       if(previous!==current)return {index,label,before:previous??"Not present",after:current??"Not present"};
     }
-    if(JSON.stringify(left.rows)!==JSON.stringify(right.rows))return {index,label:"Table rows",before:JSON.stringify(left.rows??[]),after:JSON.stringify(right.rows??[])};
+    for(const [label,key] of [["Table rows","rows"],["Board","board"],["Graph","graph"],["Coordinates","coordinate"],["Visual","visual"]] as const){
+      if(JSON.stringify(left[key])!==JSON.stringify(right[key]))return {index,label,before:JSON.stringify(left[key]??null),after:JSON.stringify(right[key]??null)};
+    }
   }
   return null;
 }
