@@ -826,6 +826,16 @@ it("encapsulates an HTTP request through the Internet stack without conflating p
  expect(()=>runLab(profile.engine,{...values,destination:"198.51.100.256"})).toThrow(/IPv4/);
 });
 
+it("binds exact IPv4 width, subnet size and longest-prefix foundation examples",()=>{
+ const width=capabilityProfiles()["kinetic.cn.006.v2"],subnet=capabilityProfiles()["kinetic.cn.007.v2"],routing=capabilityProfiles()["kinetic.cn.010.v2"];
+ expect(runLab(width.engine,Object.fromEntries(width.fields.map(field=>[field.key,field.initial]))).result).toBe(32);
+ expect(runLab(subnet.engine,Object.fromEntries(subnet.fields.map(field=>[field.key,field.initial]))).result).toBe(64);
+ expect(runLab(routing.engine,Object.fromEntries(routing.fields.map(field=>[field.key,field.initial]))).result).toBe("specific");
+ const hostBits=runLab(width.engine,{ip:"192.0.2.10",prefix:"24",mode:"bits"});
+ expect(hostBits.result).toBe(8);
+ expect(()=>runLab(width.engine,{ip:"192.0.2.10",prefix:"33",mode:"width"})).toThrow(/0 to 32/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
