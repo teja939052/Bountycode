@@ -190,12 +190,15 @@ async def check_assessment(slug: str, req: AssessRequest, user=Depends(get_curre
 @router.post("/{slug}/complete")
 async def complete_lesson(slug: str, req: CompleteRequest, user=Depends(get_current_user)):
     svc = _service(slug)
-    result = await svc.complete_lesson(
-        user_id=user["id"],
-        score=req.score,
-        time_spent_seconds=req.time_spent_seconds,
-        role=user.get("role") or user.get("target_role") or "sde",
-    )
+    try:
+        result = await svc.complete_lesson(
+            user_id=user["id"],
+            score=req.score,
+            time_spent_seconds=req.time_spent_seconds,
+            role=user.get("role") or user.get("target_role") or "sde",
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     result["lesson_completed"] = req.score >= svc.get_lesson()["assessment"]["mastery_threshold"]
     # Record lesson completion for funnel observability.
     try:
