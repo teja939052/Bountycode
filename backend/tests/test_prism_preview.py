@@ -1402,3 +1402,8 @@ def test_percentage_return_states_shortcut_conditions():
     assert "(r² ÷ 100) percent of the original amount" in shortcut
     assert "0 ≤ r ≤ 100" in shortcut
     assert any(hint.startswith("Alternative:") for hint in activity.hints)
+
+
+def test_percentage_return_explains_noninvertible_full_decrease():
+    activity = _load("aptitude.successive_percentage.01").activities[6]
+    assert any("100% decrease" in hint and "cannot be recovered uniquely" in hint for hint in activity.hints)
