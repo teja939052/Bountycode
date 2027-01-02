@@ -20,13 +20,19 @@
         "explanation": "In C, every variable lives at a memory address. A pointer variable stores that address instead of a value. The & operator gets an address; the * operator dereferences it (accesses the value at the address).",
         "diagram": "int x = 42;  int *p = &x;  // p holds &x, *p reads x's value through p"
       },
-      "allowed_actions": ["inspect", "reset"],
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "Think of memory as numbered mailboxes. &x gives the mailbox number. *p opens the mailbox at p's number.",
         "The pointer p doesn't contain 42 — it contains the address where 42 is stored."
       ],
-      "misconception_ids": ["c.misconception.pointer_holds_value", "c.misconception.dereference_means_address"],
+      "misconception_ids": [
+        "c.misconception.pointer_holds_value",
+        "c.misconception.dereference_means_address"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -40,19 +46,35 @@
       "parameters": {
         "base_address": 1000,
         "element_size": 4,
-        "array_values": [10, 20, 30, 40, 50],
+        "array_values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
         "initial_pointers": {
           "p": 2
         }
       },
-      "allowed_actions": ["move_pointer", "dereference", "pointer_arithmetic", "assign_through_pointer", "inspect", "reset"],
+      "allowed_actions": [
+        "move_pointer",
+        "dereference",
+        "pointer_arithmetic",
+        "assign_through_pointer",
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [
         "p points to memory cell at index 2 (address 1008, value 30).",
         "Move p to index 0 and dereference — you should see value 10.",
         "Assign through p to change the value at the pointed-to cell."
       ],
-      "misconception_ids": ["c.misconception.pointer_holds_value", "c.misconception.dereference_means_address"],
+      "misconception_ids": [
+        "c.misconception.pointer_holds_value",
+        "c.misconception.dereference_means_address"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -66,21 +88,36 @@
       "parameters": {
         "question": "int arr[5] = {10, 20, 30, 40, 50}; int *p = arr + 2; What is *p?",
         "options": [
-          {"id": "a", "text": "10"},
-          {"id": "b", "text": "20"},
-          {"id": "c", "text": "30"},
-          {"id": "d", "text": "40"}
-        ],
-        "correct_index": 2,
-        "expected_answer": "30"
+          {
+            "id": "a",
+            "text": "10"
+          },
+          {
+            "id": "b",
+            "text": "20"
+          },
+          {
+            "id": "c",
+            "text": "30"
+          },
+          {
+            "id": "d",
+            "text": "40"
+          }
+        ]
       },
-      "allowed_actions": ["select_option", "submit"],
+      "allowed_actions": [
+        "select_option",
+        "submit"
+      ],
       "assessment_ref": "c.pointers.memory.vertical.01.predict.assess",
       "hints": [
         "arr + 2 advances the pointer by 2 elements (2 * sizeof(int) = 8 bytes).",
         "arr points to index 0, so arr + 2 points to index 2, which holds 30."
       ],
-      "misconception_ids": ["c.misconception.pointer_arithmetic_bytes"],
+      "misconception_ids": [
+        "c.misconception.pointer_arithmetic_bytes"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -93,18 +130,21 @@
       "objective": "Write a C function that swaps two integers using pointers.",
       "parameters": {
         "starter_code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    // Write your swap implementation here\n}\n\nint main() {\n    int x = 10, y = 20;\n    swap(&x, &y);\n    printf(\"x=%d, y=%d\\n\", x, y);\n    return 0;\n}",
-        "language": "c",
-        "test_cases": [
-          {"input": [], "expected": "x=20, y=10"}
-        ]
+        "language": "c"
       },
-      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "c.pointers.memory.vertical.01.swap.assess",
       "hints": [
         "Use *a to read/write the value at address a.",
         "Use a temporary variable to hold one value during the swap."
       ],
-      "misconception_ids": ["c.misconception.swap_without_pointers"],
+      "misconception_ids": [
+        "c.misconception.swap_without_pointers"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
@@ -117,22 +157,27 @@
       "objective": "Find and fix the null pointer dereference bug.",
       "parameters": {
         "buggy_code": "#include <stdio.h>\n\nint main() {\n    int *p = NULL;\n    printf(\"Value: %d\\n\", *p);  // BUG: dereferencing NULL\n    return 0;\n}",
-        "language": "c",
-        "expected_failure": "Segmentation fault (null pointer dereference)"
+        "language": "c"
       },
-      "allowed_actions": ["write_code", "run_tests", "submit"],
+      "allowed_actions": [
+        "write_code",
+        "run_tests",
+        "submit"
+      ],
       "assessment_ref": "c.pointers.memory.vertical.01.debug.assess",
       "hints": [
         "Check if p is NULL before dereferencing it.",
         "Add: if (p != NULL) { printf(...); } else { printf(\"p is null\\n\"); }"
       ],
-      "misconception_ids": ["c.misconception.null_dereference"],
+      "misconception_ids": [
+        "c.misconception.null_dereference"
+      ],
       "completion_condition": "student_action_required",
       "personalization_metadata": {}
     },
     {
       "id": "assessment_arena",
-      "intent": "assessment",
+      "intent": "retrieve",
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": true,
@@ -147,9 +192,7 @@
               "Stores x's address in p",
               "Copies x to a new location",
               "Creates a reference to x"
-            ],
-            "correct_index": 1,
-            "explanation": "&x gets the address of x, and p stores that address."
+            ]
           },
           {
             "id": "q2",
@@ -159,13 +202,14 @@
               "Returns garbage",
               "Segmentation fault / undefined behavior",
               "Creates a new object"
-            ],
-            "correct_index": 2,
-            "explanation": "Dereferencing NULL is undefined behavior — typically a segmentation fault."
+            ]
           }
         ]
       },
-      "allowed_actions": ["select_option", "submit"],
+      "allowed_actions": [
+        "select_option",
+        "submit"
+      ],
       "assessment_ref": "c.pointers.memory.vertical.01.assessment.assess",
       "hints": [],
       "misconception_ids": [],
@@ -188,7 +232,10 @@
           "Pointers enable pass-by-reference in C"
         ]
       },
-      "allowed_actions": ["inspect", "reset"],
+      "allowed_actions": [
+        "inspect",
+        "reset"
+      ],
       "assessment_ref": null,
       "hints": [],
       "misconception_ids": [],
