@@ -19,6 +19,7 @@ export default function History() {
   const [activeTab, setActiveTab] = useState("interviews");
   const [data, setData] = useState({ interviews: [], resumes: [], tests: [], challenges: [], sessions: [] });
   const [loading, setLoading] = useState(true);
+  const [aptitudeUnavailable, setAptitudeUnavailable] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -28,10 +29,11 @@ export default function History() {
         const [interviews, resumes, aptitude, coding, systemDesign] = await Promise.all([
           api.get("/api/v1/interview/history").catch(() => ({ interviews: [] })),
           api.get("/api/v1/resume/history").catch(() => ({ resumes: [] })),
-          api.get("/api/v1/aptitude/history").catch(() => ({ tests: [] })),
+          api.get("/api/v1/aptitude/history").catch(() => ({ tests: [], unavailable: true })),
           api.get("/api/v1/coding/history").catch(() => ({ challenges: [] })),
           api.get("/api/v1/system-design/history").catch(() => ({ sessions: [] })),
         ]);
+        setAptitudeUnavailable(aptitude.unavailable === true);
         setData({
           interviews: interviews.interviews || [],
           resumes: resumes.resumes || [],
@@ -69,7 +71,7 @@ export default function History() {
           </motion.div>
           <div className="flex items-center gap-2 text-sm text-gray-500 font-mono">
             <BarChart3 size={16} />
-            {Object.values(data).flat().length} total sessions
+            {Object.values(data).flat().length} {aptitudeUnavailable ? "available sessions" : "total sessions"}
           </div>
         </div>
 
@@ -93,7 +95,7 @@ export default function History() {
                 <tab.icon size={16} />
                 {tab.label}
                 <span className={`text-xs px-1.5 py-0.5 rounded-full ${activeTab === tab.id ? "bg-cyber-blue/70" : "bg-space-panel"}`}>
-                  {count}
+                  {tab.id === "aptitude" && aptitudeUnavailable ? "—" : count}
                 </span>
               </button>
             );
@@ -175,7 +177,7 @@ export default function History() {
         {activeTab === "aptitude" && (
           <StaggerContainer className="space-y-3">
             {data.tests.length === 0 ? (
-              <EmptyState icon={Brain} title="No aptitude tests yet" link="/aptitude" linkText="Take your first test" />
+              <EmptyState icon={Brain} title={aptitudeUnavailable ? "Aptitude history is unavailable" : "No aptitude tests yet"} link="/prepare?area=practice" linkText="Browse practice" />
             ) : (
               data.tests.map((item) => (
                 <StaggerItem key={item._id || item.test_id}>

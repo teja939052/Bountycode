@@ -13,7 +13,7 @@ const routeImportFns = {
   ResumeBuilder: () => import("./ResumeBuilder"),
   ResumeStudio: () => import("./ResumeStudio"),
   ATSOptimizer: () => import("./ATSOptimizer"),
-  AptitudeTest: () => import("./AptitudeTest"),
+  AptitudeTest: () => import("./AptitudeUnavailable"),
   CoverLetter: () => import("./CoverLetter"),
   SystemDesign: () => import("./SystemDesign"),
   CodingChallenge: () => import("./CodingChallenge"),
@@ -144,7 +144,7 @@ const InterviewSession = lazy(() => import("./InterviewSession"));
 const ResumeBuilder = lazy(() => import("./ResumeBuilder"));
 const ResumeStudio = lazy(() => import("./ResumeStudio"));
 const ATSOptimizer = lazy(() => import("./ATSOptimizer"));
-const AptitudeTest = lazy(() => import("./AptitudeTest"));
+const AptitudeTest = lazy(() => import("./AptitudeUnavailable"));
 const CoverLetter = lazy(() => import("./CoverLetter"));
 const SystemDesign = lazy(() => import("./SystemDesign"));
 const CodingChallenge = lazy(() => import("./CodingChallenge"));

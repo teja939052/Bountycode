@@ -74,7 +74,7 @@ const CareerProfile = lazy(() => import("../pages/CareerProfile"));
 const ApplicationTracker = lazy(() => import("../pages/ApplicationTracker"));
 const ResumeATS = lazy(() => import("../pages/ResumeATS"));
 
-const AptitudeTest = lazy(() => import("../pages/AptitudeTest"));
+const AptitudeTest = lazy(() => import("../pages/AptitudeUnavailable"));
 const MockOA = lazy(() => import("../pages/MockOA"));
 const CodingChallenge = lazy(() => import("../pages/CodingChallenge"));
 const DailyDrill = lazy(() => import("../pages/DailyDrill"));
