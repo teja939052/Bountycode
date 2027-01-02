@@ -116,6 +116,68 @@ def test_coordinate_break_matches_diagonal_and_axis_aligned_distances():
     assert [state["value"] for state in view["states"]] == ["6", "8", "10", "4", "6"]
     assert [state["value"] for state in view["contrast"]] == ["0", "8", "8", "1", "6"]
 
+def test_algebra_break_matches_positive_and_zero_discriminants():
+    package = _load("aptitude.algebra.01")
+    assert package is not None
+    activity = package.activities[4]
+    assert "positive and zero discriminants" in activity.parameters["prompt"].lower()
+    assert "negative discriminant" not in activity.parameters["prompt"].lower()
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["1", "2", "3"]
+    assert [state["value"] for state in view["contrast"]] == ["0", "-1", "-1"]
+
+def test_combinations_break_matches_the_empty_selection_contrast():
+    package = _load("aptitude.combinations.01")
+    assert package is not None
+    activity = package.activities[4]
+    assert "choosing 2 from 5" in activity.parameters["prompt"].lower()
+    assert "choosing none" in activity.parameters["prompt"].lower()
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["10"]
+    assert [state["value"] for state in view["contrast"]] == ["1"]
+
+def test_mixture_break_matches_authored_volume_weighting_models():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "2 l and 3 l" in prompt and "equal 3 l volumes" in prompt
+    assert "outside-range" not in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["2/5", "6/5", "5", "32"]
+    assert [state["value"] for state in view["contrast"]] == ["3/5", "6/5", "6", "30"]
+
+def test_powers_break_matches_negative_exponent_and_negative_base_traces():
+    package = _load("aptitude.prism.powers.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "2^-3" in prompt and "(-2)^2" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["2", "-3", "1/8"]
+    assert [state["value"] for state in view["contrast"]] == ["-2", "2", "4"]
+
+def test_estimate_break_matches_discount_and_rounded_baseline_traces():
+    package = _load("aptitude.prism.strategy.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "discounted six-item total" in prompt
+    assert "no-discount rounded estimate" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["1194", "597/10", "11343/10"]
+    assert [state["value"] for state in view["contrast"]] == ["1200", "0", "1200"]
+
+def test_fraction_break_matches_both_authored_addition_traces():
+    package = _load("aptitude.fractions.decimals.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "2/3 + 5/8" in prompt and "1/2 + 1/3" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["24", "16", "15", "31/24"]
+    assert [state["value"] for state in view["contrast"]] == ["6", "3", "2", "5/6"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
