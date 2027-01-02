@@ -381,7 +381,9 @@ def build_report():
         if item["lesson_id"] in duplicate_ids:
             item["findings"] = sorted(set(item["findings"] + ["cross_lesson_exact_prompt_reuse"]))
     return {
-        "scope": "Canonical lesson registry/world slugs and consolidated Kinetic/Forge staged lesson JSON; not the entire question bank.",
+        "scope": "lesson_registry_world_and_kinetic_forge_staging_only",
+        "question_bank_reconciled": False,
+        "question_bank_reconciliation_status": "not_in_scope",
         "registered_slugs": len(registered),
         "staged_kinetic_records": len(staged),
         "unregistered_staged_records": len(set(staged) - registered),
