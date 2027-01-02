@@ -144,6 +144,7 @@ export default function PersonalDashboard() {
   const [gamProfile, setGamProfile] = useState(null);
   const [startup, setStartup] = useState(null);
   const [badges, setBadges] = useState([]);
+  const [badgeCatalogAvailable, setBadgeCatalogAvailable] = useState(false);
   const [skillGraph, setSkillGraph] = useState(null);
   const [weakSkills, setWeakSkills] = useState([]);
   const [gamReadiness, setGamReadiness] = useState(null);
@@ -200,7 +201,13 @@ export default function PersonalDashboard() {
       if (fast[4]?.status === "fulfilled") setWeeklyGoal(fast[4].value);
       if (fast[5]?.status === "fulfilled") setDailyGoalProgress(fast[5].value);
       if (fast[6]?.status === "fulfilled") setGamProfile(fast[6].value);
-      if (fast[7]?.status === "fulfilled") setBadges((fast[7].value as any)?.badges || []);
+      if (fast[7]?.status === "fulfilled") {
+        const catalog = (fast[7].value as any)?.badges;
+        if (Array.isArray(catalog)) {
+          setBadges(catalog);
+          setBadgeCatalogAvailable(true);
+        }
+      }
       if (fast[9]?.status === "fulfilled") setStartup(fast[9].value);
       if (fast[11]?.status === "fulfilled") setSkillGraph(fast[11].value);
       if (fast[12]?.status === "fulfilled") setWeakSkills(fast[12].value || []);
@@ -252,7 +259,7 @@ export default function PersonalDashboard() {
   }, [gamProfile]);
   const earnedBadgeDetails = gamProfile?.badges_details || [];
   const earnedBadgeCount = earnedBadgeDetails.length || earnedBadgeIds.length;
-  const totalBadges = badges.length || 20;
+  const totalBadges = badgeCatalogAvailable ? badges.length : null;
 
   const readinessScore = useMemo<number | null>(() => {
     const value = profileReadiness?.score;
@@ -745,7 +752,7 @@ export default function PersonalDashboard() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className={cardCls}>
           <SectionHeader
             icon={<Award size={14} />}
-            title={`Badges (${earnedBadgeCount}/${totalBadges})`}
+            title={`Badges (${earnedBadgeCount}/${totalBadges ?? "—"})`}
             action={
               <button onClick={() => setShowAllBadges(!showAllBadges)} className="text-xs text-cyber-blue hover:text-cyber-blue/80">
                 {showAllBadges ? "Show Less" : "View All"}
