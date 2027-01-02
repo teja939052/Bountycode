@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.068.v3":{
+    engine:"sqlSetUnion",
+    title:"Find shared distinct result rows",
+    predictionLabel:"Predict the number of distinct shared rows",
+    predictionProjection:"union-row-count",
+    resultLabel:"Shared INTERSECT rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
+      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
+    ],
+  },
+
   "kinetic.sql.extension.067.v3":{
     engine:"sqlSetUnion",
     title:"Append set rows and preserve duplicates",

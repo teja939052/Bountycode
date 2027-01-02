@@ -265,3 +265,12 @@ it("renders UNION ALL with duplicate rows intact",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows preserved by UNION ALL: 5");
   expect(screen.getByRole("region",{name:"Append set rows and preserve duplicates"})).toBeTruthy();
 });
+
+
+it("renders distinct rows shared by INTERSECT inputs",async()=>{
+  render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.068.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of distinct shared rows"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Shared INTERSECT rows: 2");
+  expect(screen.getByRole("region",{name:"Find shared distinct result rows"})).toBeTruthy();
+});

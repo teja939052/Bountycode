@@ -257,16 +257,28 @@ function sqlSetUnion(input){
     });
   }
   const left=read(input.left,"left"),right=read(input.right,"right"),mode=String(input.mode??"UNION");
-  if(!["UNION","UNION ALL"].includes(mode))throw Error("Choose UNION or UNION ALL.");
-  const combined=[...left,...right],seen=new Set(),rows=[];
-  for(let index=0;index<combined.length;index++){
-    const value=combined[index],key=value===null?"NULL":typeof value+":"+String(value),duplicate=seen.has(key);
-    if(mode==="UNION ALL"||!duplicate)rows.push({id:rows.length+1,value,source:index<left.length?"left":"right"});
-    seen.add(key);
+  if(!["UNION","UNION ALL","INTERSECT"].includes(mode))throw Error("Choose UNION, UNION ALL, or INTERSECT.");
+  const keyOf=value=>value===null?"NULL":typeof value+":"+String(value),rightKeys=new Set(right.map(keyOf)),seen=new Set();
+  const rows=[];
+  if(mode==="UNION ALL"){
+    [...left,...right].forEach((value,index)=>rows.push({id:rows.length+1,value,source:index<left.length?"left":"right"}));
+  }else{
+    left.forEach(value=>{
+      const key=keyOf(value),qualifies=mode==="UNION"||rightKeys.has(key);
+      if(qualifies&&!seen.has(key)){
+        rows.push({id:rows.length+1,value,source:mode==="INTERSECT"?"both":"input"});
+        seen.add(key);
+      }
+    });
+    if(mode==="UNION")right.forEach(value=>{
+      const key=keyOf(value);
+      if(!seen.has(key)){rows.push({id:rows.length+1,value,source:"right"});seen.add(key)}
+    });
   }
+  const combined=mode==="UNION ALL"?[...left,...right]:mode==="INTERSECT"?left.filter(value=>rightKeys.has(keyOf(value))):[...left,...right];
   const frames=[
-    frame("Read compatible inputs",`Append ${left.length} left and ${right.length} right row(s). The set operation is ${mode}.`,combined.map((value,index)=>({id:index+1,value:value??"NULL",source:index<left.length?"left":"right"}))),
-    frame(mode==="UNION"?"Remove duplicate rows":"Keep every row",mode==="UNION"?"UNION removes duplicate result rows, including repeated NULL rows.":"UNION ALL retains repetitions from both inputs.",rows),
+    frame("Read compatible inputs",`Read ${left.length} left and ${right.length} right row(s) for ${mode}.`,combined.map((value,index)=>({id:index+1,value:value??"NULL",source:index<left.length?"left":"right"}))),
+    frame(mode==="INTERSECT"?"Keep shared distinct rows":mode==="UNION"?"Remove duplicate rows":"Keep every row",mode==="INTERSECT"?"Keep a value only when it occurs on both sides, then emit it once. NULL is a shared set value when both sides contain NULL.":mode==="UNION"?"UNION removes duplicate result rows.":"UNION ALL retains repetitions from both inputs.",rows),
     frame("Inspect the set result","SQL does not guarantee result ordering without ORDER BY.",rows),
   ];
   return {frames,result:rows.length,rows};
