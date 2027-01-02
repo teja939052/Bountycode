@@ -665,3 +665,27 @@ def test_unpublished_preview_requires_the_nonproduction_feature_flag():
 class TestPrismPreviewGate(unittest.TestCase):
     def test_unpublished_candidate_is_feature_flag_gated_and_formative(self):
         test_unpublished_preview_requires_the_nonproduction_feature_flag()
+
+
+def test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary():
+    hidden_markers = {"Supported", "Contradicted", "Not established"}
+    checked = 0
+    for file in sorted(ROOT.glob("*.json")):
+        if not file.stem.startswith(("english.", "verbal.")):
+            continue
+        package = _load(file.stem)
+        assert package is not None
+        for activity in package.activities:
+            view = teaching_view(activity.parameters)
+            rendered = str(view)
+            assert not any(marker in rendered for marker in hidden_markers), file.stem
+            assert "Interpretation" not in rendered, file.stem
+            assert "Conclusion" not in rendered, file.stem
+            assert "Truthful, conditional acknowledgment" not in rendered, file.stem
+            checked += 1
+    assert checked > 0
+
+
+class TestVerbalRevealBoundary(unittest.TestCase):
+    def test_all_current_verbal_candidates_hide_answer_annotations_until_reveal(self):
+        test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
