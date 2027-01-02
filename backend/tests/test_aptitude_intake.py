@@ -344,3 +344,39 @@ def test_existing_clock_calendar_sources_match_exact_arithmetic_and_expose_dupli
     ).strftime("%A")
     assert rows["CLK-PRACTICE-001"]["question"] == rows["CLK-PRACTICE-006"]["question"]
     assert clock_angle(6, 0) == keyed_number(rows["CLK-PRACTICE-007"]) == keyed_number(rows["CCB-PRACTICE-003"])
+
+
+def test_existing_boat_sources_use_compatible_relative_speeds():
+    """Check existing keys while retaining their unverified source status."""
+    root = PLACEMENT_SOURCE.parent / "content" / "aptitude"
+    sources = [json.loads((root / name).read_text(encoding="utf-8")) for name in
+               ("boats_streams.json", "boats_streams_basics.json")]
+    assert all(source["trust_status"] == "UNVERIFIED" for source in sources)
+    rows = {row["id"]: row for source in sources for row in source["practice"]}
+    assert len(rows) == 14
+
+    def keyed_value(item_id):
+        row = rows[item_id]
+        return Fraction(row["options"][row["correct_answer"]].split()[0])
+
+    # Values come from the stated still-water and stream speeds, in km/h.
+    for item_id, boat, stream, direction in (
+        ("BOAT-PRACTICE-001", 15, 3, 1), ("BOAT-PRACTICE-002", 10, 2, -1),
+        ("BOAT-PRACTICE-006", 10, 2, 1), ("BOAT-PRACTICE-007", 10, 2, -1),
+        ("BST-PRACTICE-001", 12, 3, 1), ("BST-PRACTICE-002", 10, 4, -1),
+        ("BST-PRACTICE-006", 12, 3, 1), ("BST-PRACTICE-007", 12, 3, -1),
+    ):
+        assert boat > stream > 0
+        assert keyed_value(item_id) == boat + direction * stream
+
+    for item_id, downstream, upstream, requested in (
+        ("BOAT-PRACTICE-003", 22, 14, "boat"), ("BOAT-PRACTICE-004", 22, 14, "stream"),
+        ("BST-PRACTICE-003", 20, 12, "boat"), ("BST-PRACTICE-004", 18, 10, "stream"),
+    ):
+        expected = Fraction(downstream + upstream, 2) if requested == "boat" else Fraction(downstream - upstream, 2)
+        assert keyed_value(item_id) == expected
+    assert keyed_value("BOAT-PRACTICE-005") == Fraction(24, 12)
+    assert keyed_value("BST-PRACTICE-005") == Fraction(30, 15)
+    # Equivalent parameters and requested quantity do not constitute fresh independent families.
+    assert keyed_value("BST-PRACTICE-001") == keyed_value("BST-PRACTICE-006")
+    assert keyed_value("BOAT-PRACTICE-002") == keyed_value("BOAT-PRACTICE-007")
