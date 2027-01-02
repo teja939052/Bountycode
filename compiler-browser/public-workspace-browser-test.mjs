@@ -76,21 +76,27 @@ try{
  assert.equal(await input.inputValue(),"7\n");
  complete("actual_input_recovered_after_reload","7\\n");
  const edit=async(code)=>{
-  const fallback=page.locator(".bf-editor-fallback");
-  if(await fallback.count()&&await fallback.isVisible()){await fallback.fill(code);}
-  else{
-   await page.locator(".monaco-editor").waitFor({state:"visible",timeout:30000});
-   await page.locator(".monaco-editor .view-lines").click({position:{x:30,y:10}});
-   await page.keyboard.press("ControlOrMeta+A");
-   await page.keyboard.insertText(code);
-  }
-  // Force blur so the fallback editor may hand off to locally loaded Monaco.
+  // Wait for the production editor handoff, not a transient fallback DOM
+  // that can disappear between focus and typing during lazy import.
+  const editor=page.locator(".monaco-editor");
+  await editor.waitFor({state:"visible",timeout:30000});
+  await editor.locator(".view-lines").click({position:{x:30,y:10}});
+  await page.keyboard.press("ControlOrMeta+A");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.insertText(code);
   await input.focus();
-  await page.waitForFunction(expected=>{
-   try{return JSON.parse(localStorage.getItem("bountycode:public-compiler:v2:guest:python")).code===expected;}catch{return false;}
-  },code,{timeout:10000});
+  try{
+   await page.waitForFunction(expected=>{
+    try{return JSON.parse(localStorage.getItem("bountycode:public-compiler:v2:guest:python")).code===expected;}catch{return false;}
+   },code,{timeout:10000});
+  }catch(error){
+   // This isolated browser has only our public test draft.
+   const observed=await page.evaluate(()=>localStorage.getItem("bountycode:public-compiler:v2:guest:python"));
+   console.error("PUBLIC_COMPILER_EDIT_FIXTURE",JSON.stringify({expected:code,observed,failures}));
+   throw error;
+  }
  };
- await edit("while True:\n    pass");
+ await edit("while True: pass");
  await run.click();
  await page.waitForFunction(()=>document.querySelector(".bf-studio .sr-only")?.textContent?.includes("Runtime phase: executing"),null,{timeout:120000});
  await page.getByRole("button",{name:"Stop execution"}).click();
