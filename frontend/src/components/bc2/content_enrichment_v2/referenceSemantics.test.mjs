@@ -79,3 +79,13 @@ test('Java toolchain models source, bytecode and runtime-only failure honestly',
  assert.equal(runtime.frames[1].cells.find(c=>c.label==='bytecode').value,'not produced');
  assert.throws(()=>runLab('javaToolchain',{className:'X;rm',toolchain:'jdk'}),/class name/);
 });
+
+test('report decomposition validates inputs and keeps formatting independent from calculation',()=>{
+ for(const style of ['plain','labeled']){
+  const r=runLab('reportDecomposition',{values:'4,-6,2',style});
+  assert.equal(r.result,0);
+  assert.equal(r.frames[2].cells.find(c=>c.label==='report').value,style==='plain'?'0':'Total: 0');
+ }
+ assert.throws(()=>runLab('reportDecomposition',{values:'1,,3',style:'plain'}),/whole numbers/);
+ assert.throws(()=>runLab('reportDecomposition',{values:'1001',style:'plain'}),/whole number/);
+});

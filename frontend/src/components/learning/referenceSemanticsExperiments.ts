@@ -50,3 +50,13 @@ export const javaReferenceExperiments={
   ],
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
+
+export const computationalThinkingExperiments={
+ "kinetic.ct.004.v1":{
+  engine:"reportDecomposition",title:"Decompose a report into testable steps",predictionLabel:"Predict the total before formatting",resultLabel:"Calculated total",
+  fields:[
+   {key:"values",label:"Report values",initial:"4,6,2",help:"Enter one to eight comma-separated whole numbers between −1000 and 1000."},
+   {key:"style",label:"Report format",initial:"labeled",help:"Enter labeled or plain; formatting does not change the calculation."},
+  ],
+ },
+} satisfies Record<string,TeachingCapabilityProfile>;

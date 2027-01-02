@@ -19,10 +19,10 @@ import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
-import {pythonReferenceExperiments,javaReferenceExperiments} from "./referenceSemanticsExperiments";
+import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments} from "./referenceSemanticsExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments];
+  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){

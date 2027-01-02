@@ -18,7 +18,7 @@ import {sqlGroupCountExperiments} from "./sqlGroupCountExperiment";
 import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
-import {pythonReferenceExperiments,javaReferenceExperiments} from "./referenceSemanticsExperiments";
+import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments} from "./referenceSemanticsExperiments";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -34,7 +34,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
-  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,
+  ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -57,6 +57,7 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(breakEvenExperiments).map(id=>[id,"quant"])),
   ...Object.fromEntries(Object.keys(pythonReferenceExperiments).map(id=>[id,"python"])),
   ...Object.fromEntries(Object.keys(javaReferenceExperiments).map(id=>[id,"java"])),
+  ...Object.fromEntries(Object.keys(computationalThinkingExperiments).map(id=>[id,"ct"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

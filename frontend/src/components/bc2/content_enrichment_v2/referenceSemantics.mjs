@@ -131,4 +131,20 @@ function javaToolchain(input){
  ];
  return {source,frames,result:compiled?'launched':'not launched'};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain};
+function reportDecomposition(input){
+ const entries=String(input.values??'').split(',').map(v=>v.trim());
+ if(entries.length<1||entries.length>8||entries.some(v=>!/^[-]?\d+$/.test(v)))throw Error('Enter one to eight comma-separated whole numbers.');
+ const values=entries.map((value)=>integer(value,'Entry',-1000,1000));
+ const style=String(input.style??'').trim();
+ if(!['plain','labeled'].includes(style))throw Error('Choose plain or labeled.');
+ const total=values.reduce((a,b)=>a+b,0), formatted=style==='plain'?String(total):`Total: ${total}`;
+ const source=['values = validate(input_values)','total = calculate_total(values)',`report = format_${style}(total)`,'display(report)'].join('\n');
+ const frames=[
+  frame('Validate inputs','Check each entry before calculation. Invalid inputs stop the report.',1,{values:list(values)},['Entry','Status'],values.map(x=>[x,'valid'])),
+  frame('Calculate total','Add the validated values. This step is independent of display style.',2,{values:list(values),total},['Input values','Total'],[[list(values),total]]),
+  frame('Format result','Choose a representation without changing the total.',3,{total,report:formatted},['Total','Report'],[[total,formatted]]),
+  frame('Display report','Present the formatted result to the reader.',4,{output:formatted},['Output'],[[formatted]]),
+ ];
+ return {source,frames,result:total};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain,reportDecomposition};

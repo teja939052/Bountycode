@@ -78,3 +78,16 @@ it("compares a JDK with a runtime when no class file exists",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Sequence result: not launched");
 });
+
+it("separates report calculation from formatting",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.ct.004.v1" skill="computational_thinking.problem_decomposition"/>);
+ const prediction=await screen.findByLabelText("Predict the total before formatting");
+ fireEvent.change(prediction,{target:{value:"12"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Calculated total: 12");
+ fireEvent.change(screen.getByLabelText("Report format"),{target:{value:"plain"}});
+ fireEvent.change(prediction,{target:{value:"12"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Calculated total: 12");
+ expect(screen.getByRole("region",{name:"Compare experiments"})).toHaveTextContent("12 → 12");
+});

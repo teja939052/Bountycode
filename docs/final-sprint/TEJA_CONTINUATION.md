@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Computational thinking report decomposition — 2027-01-02 IST
+
+Remote base `5c32423891985d796e9808c1f082a86f18fcb44e`. Added source-bound `kinetic.ct.004.v1` to the existing shared runtime: validates bounded integer inputs, calculates a total, formats independently, and shows the learner a prediction and before/after comparison. Pseudocode is an authored deterministic teaching model, not actual execution or graded evidence. Cohort model bindings 41→42/100; learning, review and release gates remain unverified. Focused model tests 8/8, frontend and registry 13/13, source/hash cohort 101/101. Previous batch typecheck passed; current typecheck was still running at checkpoint. No trust or learner data changed. Next: reviewed private assessment supply, v2 integration, remaining source-backed scenes, real browser and PostgreSQL checks. Revert this commit for rollback.
+
 ## C++ vector reserve and iterator validity — 2027-01-02 IST
 
 Remote base `c726990c286aa87df2106f544012ac0af429c8f2`. Added source-bound `kinetic.cpp.047.v1` to the shared replay: prediction, capacity + 1 versus equal capacity, iterator invalidation and safe reacquisition. Capacity is explicitly implementation dependent; the model does not dereference invalid iterators or pretend to be an observed trace. Cohort model bindings 40→41/100, with all learning/release gates still unverified. Native C++ compilation and capacity oracle 1/1, frontend/registry 11/11, source/hash cohort 101/101. Typecheck started but had not returned at checkpoint. No learner state or content approvals changed. Next: reviewed private assessment supply, remaining source-bound scenes, schema v2 integration and real browser/PostgreSQL verification. Revert this commit to roll back.
