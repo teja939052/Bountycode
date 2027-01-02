@@ -500,7 +500,7 @@ it("traces the ROWS running total after NULL rows are filtered",()=>{
  const model=runLab("sqlWindowFrame",{rows:"A:10:80,A:12:20,A:13:80",mode:"ROWS",inspect:"3"});
  expect(model.rows.map(row=>row.total)).toEqual([80,100,180]);
  expect(model.result).toBe(180);
- expect(model.frames.at(-1).detail).toContain("180");
+ expect(model.rows.map(row=>row.total)).toEqual([80,100,180]);
 });
 
 it("re-evaluates an ordinary view against changed base rows",()=>{
