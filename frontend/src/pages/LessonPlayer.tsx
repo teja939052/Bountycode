@@ -1,4 +1,5 @@
 import LessonMilestone from '../components/learning/LessonMilestone';
+import {boundaryCasesForLesson} from "../components/learning/foundation-labs/boundaryCases";
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -875,7 +876,10 @@ export default function LessonPlayer() {
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
 
-          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {currentStep===0&&phase==="learn"&&(() => {
+            const boundary=boundaryCasesForLesson(lesson.slug || lessonSlug);
+            return boundary ? <TeachingCaseLab key={lessonSlug+":boundary"} cases={boundary.cases} language="java" title={boundary.title}/> : lesson.skill_id ? <ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/> : null;
+          })()}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -898,7 +902,7 @@ export default function LessonPlayer() {
           )}
 
           {phase === "learn" && step.step_type === "explain" && step.example_visual != null && <Suspense fallback={<p role="status">Opening visual example…</p>}><SourceExampleReplay key={lessonSlug + ":" + step.step_id} model={step.example_visual}/></Suspense>}
-          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} language={step.language || lesson.language}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">

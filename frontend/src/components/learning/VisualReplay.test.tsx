@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import {afterEach,describe,expect,it} from "vitest";
-import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {afterEach,describe,expect,it,vi} from "vitest";
+import {act,cleanup,fireEvent,render,screen} from "@testing-library/react";
 import VisualReplay from "./VisualReplay";
-afterEach(cleanup);
+afterEach(()=>{cleanup();vi.useRealTimers();});
 const frames=[
   {layout:"array" as const,caption:"Initial input",cells:[{label:"index 0",value:"4"}]},
   {layout:"array" as const,caption:"Update state",cells:[{label:"index 0",value:"7"}],source_line:2}
@@ -24,5 +24,68 @@ describe("VisualReplay",()=>{
     rerender(<VisualReplay frames={frames} title="Problem" extra={[[{...frames[0],caption:"Hint state"}]]}/>);
     fireEvent.click(screen.getByRole("button",{name:"Hint 1"}));
     expect(screen.getByText("Hint state")).toBeTruthy();
+  });
+  it("keeps an original hint slot selected if an earlier slot becomes available",()=>{
+    const hint2=[{...frames[0],caption:"Second hint"}];
+    const {rerender}=render(<VisualReplay frames={frames} title="Problem" extra={[null,hint2]}/>);
+    fireEvent.click(screen.getByRole("button",{name:"Hint 2"}));
+    rerender(<VisualReplay frames={frames} title="Problem" extra={[[{...frames[0],caption:"First hint"}],hint2]}/>);
+    expect(screen.getByText("Second hint")).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Hint 2"}).getAttribute("aria-pressed")).toBe("true");
+    rerender(<VisualReplay frames={frames} title="Problem" extra={[[{...frames[0],caption:"First hint"}],null]}/>);
+    expect(screen.getByText("Initial input")).toBeTruthy();
+    rerender(<VisualReplay frames={frames} title="Problem" extra={[null,hint2]}/>);
+    expect(screen.getByText("Initial input")).toBeTruthy();
+  });
+  it("reset cancels playback and returns to the exact initial frame",()=>{
+    vi.useFakeTimers();
+    render(<VisualReplay frames={frames} title="Trace"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Play"}));
+    expect(screen.getByRole("button",{name:"Pause"})).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Reset"}));
+    act(()=>vi.advanceTimersByTime(4000));
+    expect(screen.getByText("Initial input")).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Play"})).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Next"}));
+    fireEvent.click(screen.getByRole("button",{name:"Reset"}));
+    expect(screen.getByText("Initial input")).toBeTruthy();
+  });
+  it("replaced equal-length sequences start clean and cancel old timers",()=>{
+    vi.useFakeTimers();
+    const {rerender}=render(<VisualReplay frames={frames} title="Trace"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Play"}));
+    const replacement=[{...frames[0],caption:"New initial"},{...frames[1],caption:"New result"}];
+    rerender(<VisualReplay frames={replacement} title="Trace"/>);
+    act(()=>vi.advanceTimersByTime(4000));
+    expect(screen.getByText("New initial")).toBeTruthy();
+    expect(screen.queryByText("New result")).toBeNull();
+    expect(screen.getByRole("button",{name:"Play"})).toBeTruthy();
+  });
+  it("keeps the speed selection and stops playback when changing groups",()=>{
+    vi.useFakeTimers();
+    render(<VisualReplay frames={frames} title="Trace" extra={[[{...frames[0],caption:"Hint start"},{...frames[1],caption:"Hint result"}]]}/>);
+    fireEvent.change(screen.getByLabelText("Speed"),{target:{value:"2"}});
+    fireEvent.click(screen.getByRole("button",{name:"Play"}));
+    fireEvent.click(screen.getByRole("button",{name:"Hint 1"}));
+    act(()=>vi.advanceTimersByTime(4000));
+    expect(screen.getByText("Hint start")).toBeTruthy();
+    expect((screen.getByLabelText("Speed") as HTMLSelectElement).value).toBe("2");
+    expect(screen.getByRole("button",{name:"Play"})).toBeTruthy();
+  });
+  it("plays at 1.5×, pauses, and reverses an authored transition",()=>{
+    vi.useFakeTimers();
+    const third={...frames[1],caption:"Third state",cells:[{label:"index 0",value:"9"}]};
+    render(<VisualReplay frames={[...frames,third]} title="Trace"/>);
+    expect((screen.getByLabelText("Speed") as HTMLSelectElement).value).toBe("1.5");
+    fireEvent.click(screen.getByRole("button",{name:"Play"}));
+    act(()=>vi.advanceTimersByTime(799));
+    expect(screen.getByText("Initial input")).toBeTruthy();
+    act(()=>vi.advanceTimersByTime(1));
+    expect(screen.getByText("Update state")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Pause"}));
+    act(()=>vi.advanceTimersByTime(2000));
+    expect(screen.getByText("Update state")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",{name:"Previous"}));
+    expect(screen.getByText("Initial input")).toBeTruthy();
   });
 });
