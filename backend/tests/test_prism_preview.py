@@ -283,6 +283,16 @@ def test_subject_verb_transfer_compares_head_and_nearest_noun():
     assert frames[-1]["cells"][-1]["value"] == "The folders of a form are ready."
 
 
+def test_past_perfect_transfer_renders_event_order_and_completed_sentence():
+    package = _load("english.grammar.tenses.01")
+    assert package is not None
+    activity = package.activities[5]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert frames[0]["cells"][1]["value"] == "train arrived"
+    assert frames[1]["cells"][2]["value"] == "had purchased"
+    assert frames[1]["cells"][3]["value"] == "By the time the train arrived, the passengers had purchased their tickets."
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
