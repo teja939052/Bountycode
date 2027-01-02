@@ -61,6 +61,69 @@ def _membership_worlds(model):
     return [(name_order, world, result) for result, world in sorted(witnesses.items())]
 
 
+def _sufficiency_frames(model, statements):
+    """Project exact positive-integer witnesses for the small authored form."""
+    spec = model.get("sufficiency_model")
+    if not isinstance(spec, dict) or spec.get("domain") != "positive_integers":
+        return []
+    variables, query, rules = spec.get("variables"), spec.get("query"), spec.get("statements")
+    if (not isinstance(variables, list) or len(variables) != 2 or len(set(variables)) != 2
+            or any(not isinstance(name, str) or not name.isidentifier() for name in variables)
+            or query not in variables or not isinstance(rules, list) or len(rules) != len(statements)
+            or not 2 <= len(rules) <= 4):
+        return []
+    for rule in rules:
+        if not isinstance(rule, dict):
+            return []
+        if rule.get("kind") == "sum_equals":
+            if (rule.get("left") not in variables or rule.get("right") not in variables
+                    or type(rule.get("total")) is not int or not 2 <= rule["total"] <= 100):
+                return []
+        elif rule.get("kind") == "equals":
+            if (rule.get("variable") not in variables or type(rule.get("value")) is not int
+                    or not 1 <= rule["value"] <= 100):
+                return []
+        else:
+            return []
+    bound = max(12, *(rule.get("total", rule.get("value", 0)) for rule in rules)) + 1
+    frames = []
+    groups = [([i], f"Statement {i + 1} alone") for i in range(len(rules))]
+    groups.append((list(range(len(rules))), "Statements together"))
+    for selected, label in groups:
+        selected_rules = [rules[i] for i in selected]
+        witnesses = {}
+        for values in product(range(1, bound + 1), repeat=2):
+            assignment = dict(zip(variables, values))
+            def satisfies(rule):
+                if rule["kind"] == "sum_equals":
+                    return assignment[rule["left"]] + assignment[rule["right"]] == rule["total"]
+                return assignment[rule["variable"]] == rule["value"]
+            if all(satisfies(rule) for rule in selected_rules):
+                witnesses.setdefault(assignment[query], assignment)
+        query_bounded = any(rule["kind"] == "sum_equals" and query in (rule["left"], rule["right"])
+                            for rule in selected_rules) or any(
+                                rule["kind"] == "equals" and rule["variable"] == query
+                                for rule in selected_rules)
+        if not witnesses:
+            conclusion = "No positive-integer assignment satisfies this statement set."
+            shown = []
+        elif len(witnesses) > 1:
+            conclusion = "Insufficient: distinct queried values satisfy the statements."
+            shown = list(witnesses.values())[:8]
+        elif query_bounded:
+            conclusion = "Sufficient: these constraints fix the queried value."
+            shown = list(witnesses.values())
+        else:
+            conclusion = "Insufficient: these are examples; the queried value is not bounded by this statement set."
+            shown = list(witnesses.values())
+        rows = [[str(assignment[name]) for name in variables] for assignment in shown]
+        table = {"kind": "table", "label": f"{label} witnesses", "headers": variables, "rows": rows,
+                 "stage": "All rows satisfy the displayed statement(s)."}
+        frames.append(frame(label + ": compare all possible queried values.",
+            [("Statement set", "; ".join(statements[i] for i in selected)), ("Query", query),
+             ("Conclusion", conclusion), ("Witness count shown", len(shown))], "relation", table))
+    return frames
+
 def evidence_frames(parameters, *, reveal_reasoning_models=False):
     model=parameters.get("model_inputs") or {}
     recipe=parameters.get("presentation_recipe")
@@ -132,7 +195,17 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
                 ))
             return frames
         if "statements" in model:
-            return [frame("Compare each statement independently before combining.",[("Domain",model["domain"]),("Requested variable",model["query"]),*(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
+            if "sufficiency_model" in model:
+                if reveal_reasoning_models:
+                    projected = _sufficiency_frames(model, model["statements"])
+                    if projected:
+                        return projected
+                return [frame("Commit which statements fix the queried value before comparing witnesses.",
+                              [("Domain",model["domain"]),("Requested variable",model["query"]),
+                               *(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
+            return [frame("Compare each statement independently before combining.",
+                          [("Domain",model["domain"]),("Requested variable",model["query"]),
+                           *(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
     if source:
         return [frame("Re-read the evidence and compare it with your own explanation.",[("Source",source)],"passage")]
     prompt=parameters.get("question") or parameters.get("prompt")

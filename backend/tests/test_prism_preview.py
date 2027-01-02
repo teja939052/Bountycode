@@ -188,3 +188,42 @@ def test_direction_sense_return_and_transfer_match_their_scenes():
 class TestDirectionSenseReveal(unittest.TestCase):
     def test_direction_scene_and_unit_regression(self):
         test_direction_sense_return_and_transfer_match_their_scenes()
+
+
+def test_data_sufficiency_separates_statements_and_combination():
+    package = _load("reasoning.data_sufficiency.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.data_sufficiency_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "I need to compare cases",
+        "selected_option_id": "uncertain",
+    })
+    assert error is None
+    assert "visual" not in state["view"]["evidence_frames"][0]
+
+    predict = package.activities[2]
+    predict_step = {"id": "prism-preview.data_sufficiency_predict", "title": "Predict",
+                    "simulation_parameters": predict.parameters}
+    predicted, error = check_action(predict_step, None, "prism_commit", {
+        "prism_step_id": predict_step["id"], "prism_response": "Statement one plus two fixes x",
+    })
+    assert error is None
+    frames = predicted["view"]["evidence_frames"]
+    assert len(frames) == 3
+    assert "Insufficient" in frames[0]["cells"][2]["value"]
+    assert "Insufficient" in frames[1]["cells"][2]["value"]
+    assert frames[2]["cells"][2]["value"].startswith("Sufficient")
+    assert frames[2]["visual"]["rows"] == [["6", "4"]]
+
+    transfer = package.activities[5]
+    transfer_frames = teaching_view(transfer.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert "Insufficient" in transfer_frames[0]["cells"][2]["value"]
+    assert transfer_frames[1]["cells"][2]["value"].startswith("Sufficient")
+    assert transfer_frames[1]["visual"]["rows"] == [["7", "1"]]
+
+
+class TestDataSufficiencyReveal(unittest.TestCase):
+    def test_data_sufficiency_regression(self):
+        test_data_sufficiency_separates_statements_and_combination()
