@@ -515,6 +515,9 @@ def _marking_for(company: str) -> dict:
 
 OA_FREE_LIMIT = 1  # mirrors FREE_TIER_COMPANY_MOCK_LIMIT
 OA_ENGINE_VERSION = "2026.11"
+# Stable FK target for all company OA attempts. Session-specific blueprints and
+# private question snapshots are stored on the owned attempt metadata.
+OA_ASSESSMENT_DEFINITION_ID = UUID("c4b3e517-1e2c-4a0f-ae52-aaa000000005")
 
 
 # ---------------------------------------------------------------------------
@@ -606,6 +609,394 @@ def _resolve_blueprint(company: str, role: str) -> Dict[str, float]:
         .values(attempt_metadata=metadata)
     )
     return {"received": len(req.items), "session_id": req.session_id}
+
+
+@router.get("/blueprints")
+async def list_blueprints():
+    """Return available company/role OA blueprints."""
+    return {
+        "blueprints": {
+            k: {"distribution": v, "sections": list(v.keys())}
+            for k, v in OA_BLUEPRINTS.items()
+        }
+    }
+
+
+@router.get("/templates")
+async def list_oa_templates():
+    """Return company OA templates with last_verified_at freshness dates."""
+    try:
+        import json, os
+        path = os.path.join(os.path.dirname(__file__), "..", "data", "company_blueprints.json")
+        with open(path, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+        templates = []
+        for key, bp in doc.get("company_blueprints", {}).items():
+            templates.append({
+                "id": key,
+                "name": bp.get("name", key),
+                "full_name": bp.get("full_name", key),
+                "duration_minutes": bp.get("duration_minutes", 90),
+                "role": bp.get("role", "SDE"),
+                "hiring_tracks": bp.get("hiring_tracks", []),
+                "ctc_range": bp.get("ctc_range", {}),
+                "structure": bp.get("structure", {}),
+                "exam_rules": bp.get("exam_rules", {}),
+                "provenance_status": bp.get("provenance_status", "pattern-relevant"),
+                "last_verified_at": bp.get("last_verified_at"),
+            })
+        return {"templates": templates}
+    except Exception:
+        return {"templates": []}
+
+
+def _load_trusted_packs() -> list:
+    """Load the 10 trusted pack definitions (data artifact, not an engine)."""
+    import json, os
+    path = os.path.join(os.path.dirname(__file__), "..", "data", "trusted_packs.json")
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+        return doc.get("packs", [])
+    except Exception:
+        return []
+
+
+def _verified_stock() -> dict:
+    """Return count of verified questions per type, from the canonical store."""
+    stock = {}
+    try:
+        from app.services import question_store as qs
+        if not qs._questions:
+            qs.load_all()
+        for q in qs._questions:
+            if q.get("trust_status") == "verified":
+                t = q.get("type", "other")
+                stock[t] = stock.get(t, 0) + 1
+    except Exception:
+        pass
+    return stock
+
+
+@router.get("/trusted-packs")
+async def list_trusted_packs():
+    """Read-only list of the 10 trusted placement packs. Each pack runs on the
+    shared independently-verified pool (verified_only=true). Section demand is
+    validated against live verified stock: sections with insufficient verified
+    questions are reported so clients can warn rather than silently backfill
+    with unverified legacy content."""
+    packs = _load_trusted_packs()
+    stock = _verified_stock()
+    mapped = {"aptitude": "aptitude", "logical": "logical", "verbal": "verbal",
+              "cs_fundamentals": "cs_fundamentals", "coding": "coding", "dsa": "coding"}
+    result = []
+    for p in packs:
+        availability = {}
+        all_met = True
+        unmet = []
+        for sec, need in p.get("sections", {}).items():
+            have = stock.get(mapped.get(sec, sec), 0)
+            ok = have >= need
+            availability[sec] = {"needed": need, "verified_available": have, "satisfied": ok}
+            if not ok:
+                all_met = False
+                unmet.append(sec)
+        result.append({
+            "id": p.get("id"),
+            "company": p.get("company"),
+            "stage": p.get("stage"),
+            "role": p.get("role"),
+            "difficulty": p.get("difficulty"),
+            "duration_minutes": p.get("duration_minutes"),
+            "total_questions": p.get("total_questions"),
+            "provenance": p.get("provenance"),
+            "sections": p.get("sections"),
+            "availability": availability,
+            "fully_verified": all_met,
+            "unmet_sections": unmet,
+        })
+    total_verified = sum(stock.values())
+    return {"trusted_packs": result, "verified_total": total_verified, "verified_universe": stock}
+
+
+@router.post("/{company}/start")
+async def start_oa(
+    company: str,
+    req: StartOARequest,
+    user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Start a company OA simulation. Returns the full question set + timer config."""
+    # A student-controlled flag cannot authorize unpublished assessment content.
+    if not req.verified_only:
+        raise HTTPException(422, "Only reviewed, published assessment content is eligible")
+    if user.get("plan") == "free":
+        # count this month's OA attempts
+        start_month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        # Count via PostgreSQL
+        from sqlalchemy import select, func
+        from app.models.assessments import AssessmentAttempt
+        result = await session.execute(
+            select(func.count(AssessmentAttempt.id))
+            .where(AssessmentAttempt.user_id == UUID(user["id"]))
+            .where(AssessmentAttempt.assessment_id == OA_ASSESSMENT_DEFINITION_ID)
+            .where(AssessmentAttempt.attempt_metadata["company"].astext == company.lower())
+            .where(AssessmentAttempt.started_at >= start_month)
+        )
+        used = result.scalar() or 0
+        if used >= OA_FREE_LIMIT:
+            raise HTTPException(
+                status_code=403,
+                detail=f"Free tier OA limit reached ({OA_FREE_LIMIT}). Upgrade to Pro for unlimited company OAs.",
+            )
+
+    blueprint = _resolve_blueprint(company, req.role)
+    exact_dist = _blueprint_exact_distribution(company, req.role)
+    section_durations = _blueprint_section_durations(company, req.role)
+    if exact_dist:
+        exact_total = sum(exact_dist.values())
+        if exact_total > 0 and req.total_questions < exact_total:
+            scale = req.total_questions / exact_total
+            scaled = {}
+            remainder = []
+            for sec, count in exact_dist.items():
+                scaled[sec] = max(1, int(count * scale)) if count > 0 else 0
+                remainder.append((count * scale - scaled[sec], sec))
+            remainder.sort(reverse=True)
+            i = 0
+            while sum(scaled.values()) < req.total_questions:
+                _, sec = remainder[i % len(remainder)]
+                scaled[sec] += 1
+                i += 1
+            dist = {sec: n for sec, n in scaled.items() if n > 0}
+        else:
+            dist = exact_dist
+    else:
+        dist = _distribute(req.total_questions, blueprint)
+    track_key = (req.track or "").strip().lower()
+    dist = _scope_distribution(dist, track_key, req.total_questions)
+    questions = await _build_questions(dist, verified_only=req.verified_only, company=company, section_durations=section_durations)
+
+    if req.verified_only and not questions:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "No independently verified questions available for this blueprint's "
+                "sections. Verified-only assessments require sufficient verified "
+                "stock in every demanded section."
+            ),
+        )
+
+    # Per-question timing budget + pressure-mode penalties. Answer keys
+    # (`_correct_index`, `_explanation`) must REMAIN on the stored session doc
+    # because _score_mcq reads `_correct_index` at completion; the client-safe
+    # payload below strips every `_`-prefixed key.
+    pressure = req.mode == "pressure"
+    for q in questions:
+        if pressure:
+            q["time_limit"] = int(q["time_limit"] * 0.7)
+
+    now = datetime.now(timezone.utc)
+    # Build section-level structure from question list
+    section_groups: Dict[str, List[dict]] = {}
+    for q in questions:
+        sec = q.get("section", "other")
+        section_groups.setdefault(sec, []).append(q)
+    sections = []
+    for sec, qs in section_groups.items():
+        meta = SECTION_META.get(sec, {"label": sec, "minutes": 8})
+        section_time_limit = sum(int(q.get("time_limit", meta["minutes"] * 60)) for q in qs)
+        sections.append({
+            "id": sec,
+            "title": meta.get("label", sec),
+            "type": sec,
+            "question_ids": [q["question_uid"] for q in qs],
+            "time_limit_s": section_time_limit,
+            "started_at": now.isoformat() if sec == list(section_groups.keys())[0] else None,
+            "submitted_at": None,
+            "answers": [],
+        })
+    session_doc = {
+        "user_id": user["id"],
+        "company": company.lower(),
+        "track": track_key or None,
+        "role": req.role,
+        "engine_version": OA_ENGINE_VERSION,
+        "blueprint_version": f"{company.lower()}:{OA_ENGINE_VERSION}",
+        "blueprint": blueprint,
+        "mode": req.mode,
+        "integrity_enabled": req.integrity,
+        "verified_only": req.verified_only,
+        "questions": questions,
+        "sections": sections,
+        "status": "in_progress",
+        "answers": {},
+        "integrity_signals": [],
+        "tab_switch_count": 0,
+        "fullscreen_exits": 0,
+        "started_at": now.isoformat(),
+        "duration_minutes": req.duration_minutes,
+        "ends_at": (now + timedelta(minutes=req.duration_minutes)).isoformat(),
+        "created_at": now.isoformat(),
+        "score_breakdown": {},
+        "review_metadata": {},
+    }
+    safe_questions = [_public_oa_question(q) for q in questions]
+    # Use the canonical AssessmentAttempt owner used by answer, completion,
+    # history, result, and integrity routes. Session-specific private questions
+    # stay in metadata on the authenticated attempt.
+    assessment_service = PostgresAssessmentService(session)
+    definition = await assessment_service.definition_repo.get_by_id(
+        OA_ASSESSMENT_DEFINITION_ID
+    )
+    if not definition:
+        raise HTTPException(503, "OA assessment definition is not provisioned")
+    attempt, _deduplicated = await assessment_service.create_assessment_attempt(
+        user_id=UUID(user["id"]),
+        assessment_id=definition.id,
+        variant_id=f"{company.lower()}:{req.role}",
+    )
+    session_id = str(attempt.id)
+    attempt.attempt_metadata = session_doc
+    await session.flush()
+    rid = request_id_var.get("")
+    logger.info(
+        "assessment.attempt.started",
+        extra=log_context(
+            event="assessment.attempt.started",
+            assessment_type="oa",
+            company=company.lower(),
+            session_id=session_id,
+            request_id=rid,
+        ),
+    )
+
+    scheme = _marking_for(company)
+    struct = _EXAM_STRUCTURE_FOR.get(company.lower())
+    stage_budgets = None
+    if struct:
+        per_stage = {}
+        for q in questions:
+            per_stage[q.get("stage", "")] = per_stage.get(q.get("stage", ""), 0) + int(q.get("time_limit", 0) or 0)
+        stage_budgets = [
+            {"id": s["id"], "title": s["title"],
+             "budget_minutes": round(per_stage.get(s["id"], 0) / 60.0, 1)}
+            for s in struct.get("stages", [])
+        ]
+
+    # Lookup blueprint for exam rules (with alias fallback)
+    _bp = None
+    for _key, _candidate in _BLUEPRINT_DATA.get("company_blueprints", {}).items():
+        if company.lower() == _key.lower() or company.lower() in [c.lower() for c in _candidate.get("companies", [])]:
+            _bp = _candidate
+            break
+    _exam_rules = _bp.get("exam_rules", {}) if _bp else {}
+
+    return {
+        "session_id": session_id,
+        "company": company.lower(),
+        "track": track_key or None,
+        "engine_version": OA_ENGINE_VERSION,
+        "blueprint_version": session_doc["blueprint_version"],
+        "mode": req.mode,
+        "blueprint": blueprint,
+        "marking_scheme": scheme,
+        "stage_budgets": stage_budgets,
+        "exam_structure": (
+            _EXAM_STRUCTURE_FOR.get(company.lower())
+            or _EXAM_STRUCTURE_FOR.get(req.role.lower())
+        ),
+        "duration_minutes": req.duration_minutes,
+        "ends_at": session_doc["ends_at"].isoformat(),
+        "integrity_enabled": req.integrity,
+        "total_questions": len(safe_questions),
+        "questions": safe_questions,
+        "negative_marking": _exam_rules.get("negative_marking"),
+        "back_navigation": _exam_rules.get("back_navigation"),
+        "section_switching": _exam_rules.get("section_switching"),
+    }
+
+    # Beta funnel: track first OA start
+    try:
+        from app.services.analytics_service import track_event
+        asyncio.create_task(track_event(
+            event="beta_oa_start",
+            path=f"/api/v1/oa/{company}/start",
+            user_id=user["id"],
+            meta={"company": company, "role": req.role, "total_questions": len(safe_questions)},
+        ))
+    except Exception:
+        pass
+
+
+@router.post("/answer")
+async def submit_oa_answer(
+    req: SubmitOABatch,
+    user=Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    """Submit one or more OA answers. Records answers + timing for scoring at completion."""
+    try:
+        attempt_id = UUID(req.session_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid session ID")
+
+    assessment_service = PostgresAssessmentService(session)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
+    if not attempt:
+        raise HTTPException(status_code=404, detail="OA session not found")
+    if str(attempt.user_id) != user["id"]:
+        raise HTTPException(status_code=403, detail="Not authorized")
+    if attempt.status == "completed":
+        raise HTTPException(status_code=400, detail="OA already completed")
+
+    # Late-submit guard: past ends_at the window is closed. Mark expired and
+    # refuse (410); the client should call complete to score answered items.
+    ends_at = attempt.completed_at  # AssessmentAttempt doesn't have ends_at, use metadata
+    metadata = attempt.attempt_metadata or {}
+    if metadata.get("ends_at"):
+        try:
+            end = datetime.fromisoformat(str(metadata["ends_at"]))
+            if end.tzinfo is None:
+                end = end.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) > end:
+                raise HTTPException(
+                    status_code=410,
+                    detail="Time window expired. Complete the assessment to score answered questions.",
+                )
+        except HTTPException:
+            raise
+        except Exception:
+            pass
+
+    # Index question defs by uid
+    qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
+    stored = dict(attempt.attempt_metadata.get("answers", {}))
+    for item in req.items:
+        qdef = qdefs.get(item.question_uid)
+        if not qdef:
+            continue
+        stored[item.question_uid] = {
+            "answer": item.answer,
+            "language": item.language,
+            "time_taken": item.time_taken,
+            "test_cases": item.test_cases,
+            "section": qdef["section"],
+            "kind": qdef["kind"],
+            "difficulty": qdef.get("difficulty", "medium"),
+            "topic": qdef.get("topic", ""),
+        }
+
+    # Update answers in metadata
+    metadata = attempt.attempt_metadata or {}
+    metadata["answers"] = stored
+    metadata["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+    attempt.attempt_metadata = metadata
+    await session.flush()
+    return {"received": len(req.items), "session_id": req.session_id}
+
+
 
 
 @router.post("/integrity")
