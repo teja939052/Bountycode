@@ -19,6 +19,29 @@ def test_linked_list_assessment_is_fresh_and_answer_maps_agree():
     assert lesson["review_state"] == "unverified"
 
 
+def test_registered_lesson_answer_maps_match_assessment_keys():
+    from app.content.curriculum.registry import LESSON_REGISTRY
+
+    mismatches = []
+    for slug, raw in LESSON_REGISTRY.items():
+        lesson = raw.model_dump() if hasattr(raw, "model_dump") else raw
+        if not isinstance(lesson, dict) or not isinstance(lesson.get("deterministic_answer_key"), dict):
+            continue
+        assessment = lesson.get("assessment")
+        questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
+        if not isinstance(questions, list):
+            continue
+        for question in questions:
+            if not isinstance(question, dict):
+                continue
+            item_id = question.get("id")
+            keyed = lesson["deterministic_answer_key"].get(item_id)
+            actual = question.get("correct_index")
+            if type(keyed) is int and type(actual) is int and keyed != actual:
+                mismatches.append((slug, item_id, keyed, actual))
+    assert mismatches == []
+
+
 def test_all_step_based_lessons_have_valid_assessment_keys():
     seen_ids = set()
     lesson_count = 0
