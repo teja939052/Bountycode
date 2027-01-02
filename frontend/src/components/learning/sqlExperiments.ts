@@ -113,7 +113,7 @@ export const sqlExperiments={
       {key:"filterPlacement",label:"Predicate placement",initial:"WHERE",help:"WHERE removes NULL-extended left rows after the join. ON preserves them."},
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT first keeps every customer, then WHERE can remove unmatched rows."},
     ],
-  },,
+  },
   "kinetic.sql.extension.053.v3":{
     engine:"sqlJoin",
     title:"Find customers without orders",
