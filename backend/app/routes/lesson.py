@@ -87,7 +87,10 @@ async def get_lesson(slug: str, user=Depends(get_current_user)):
 
 @router.get("/{slug}/step/{step_key:path}")
 async def get_step(slug: str, step_key: str, user=Depends(get_current_user)):
-    step = _service(slug).get_step(step_key)
+    svc = _service(slug)
+    public_lesson = await sanitize_lesson(svc.get_lesson())
+    step = next((candidate for candidate in public_lesson.get("steps", [])
+                 if candidate.get("step_id") == step_key), None)
     if step is None:
         raise HTTPException(status_code=404, detail=f"Step not found: {step_key}")
     return {"step_key": step_key, "step": step}
