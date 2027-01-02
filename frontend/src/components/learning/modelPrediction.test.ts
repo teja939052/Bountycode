@@ -261,3 +261,14 @@ it("models SQL > ALL truth across empty, NULL, true, and false cases",()=>{
  expect(run("NULL","").result).toBe("TRUE");
  expect(projectPrediction(run("10","11,NULL"),"all-comparison-truth")).toBe("FALSE");
 });
+
+
+it("deduplicates UNION values across both inputs, including NULL",()=>{
+ const model=runLab("sqlSetUnion",{left:"1,2,2,NULL",right:"2,3,3,NULL",mode:"UNION"});
+ expect(model.result).toBe(4);
+ expect(model.rows.map(row=>row.value)).toEqual([1,2,null,3]);
+ expect(projectPrediction(model,"union-row-count")).toBe(4);
+ const all=runLab("sqlSetUnion",{left:"1,1,NULL",right:"1,NULL",mode:"UNION ALL"});
+ expect(all.result).toBe(5);
+ expect(all.rows.map(row=>row.value)).toEqual([1,1,null,1,null]);
+});

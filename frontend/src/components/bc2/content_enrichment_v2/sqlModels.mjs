@@ -243,4 +243,33 @@ function sqlAll(input){
   return {frames,result};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll};
+function sqlSetUnion(input){
+  function read(raw,label){
+    const text=String(raw??"").trim(),tokens=text?text.split(","):[];
+    if(tokens.length>32)throw Error(`Use at most 32 ${label} rows.`);
+    return tokens.map(token=>{
+      const value=token.trim();
+      if(!value)throw Error("Set rows cannot be empty.");
+      if(value.toUpperCase()==="NULL")return null;
+      if(/^[+-]?[0-9]+$/.test(value))return whole(value,-100000,100000);
+      if(/^[A-Za-z0-9_-]{1,24}$/.test(value))return value;
+      throw Error("Use integer, short text, or NULL set values.");
+    });
+  }
+  const left=read(input.left,"left"),right=read(input.right,"right"),mode=String(input.mode??"UNION");
+  if(!["UNION","UNION ALL"].includes(mode))throw Error("Choose UNION or UNION ALL.");
+  const combined=[...left,...right],seen=new Set(),rows=[];
+  for(let index=0;index<combined.length;index++){
+    const value=combined[index],key=value===null?"NULL":typeof value+":"+String(value),duplicate=seen.has(key);
+    if(mode==="UNION ALL"||!duplicate)rows.push({id:rows.length+1,value,source:index<left.length?"left":"right"});
+    seen.add(key);
+  }
+  const frames=[
+    frame("Read compatible inputs",`Append ${left.length} left and ${right.length} right row(s). The set operation is ${mode}.`,combined.map((value,index)=>({id:index+1,value:value??"NULL",source:index<left.length?"left":"right"}))),
+    frame(mode==="UNION"?"Remove duplicate rows":"Keep every row",mode==="UNION"?"UNION removes duplicate result rows, including repeated NULL rows.":"UNION ALL retains repetitions from both inputs.",rows),
+    frame("Inspect the set result","SQL does not guarantee result ordering without ORDER BY.",rows),
+  ];
+  return {frames,result:rows.length,rows};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion};

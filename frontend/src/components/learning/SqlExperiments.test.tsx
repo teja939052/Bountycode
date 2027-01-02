@@ -247,3 +247,12 @@ it("renders quantified ALL comparison truth",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. ALL comparison truth: TRUE");
   expect(screen.getByRole("region",{name:"Compare a value with ALL subquery values"})).toBeTruthy();
 });
+
+
+it("renders duplicate removal across UNION inputs",async()=>{
+  render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.066.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of rows after UNION"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct UNION rows: 4");
+  expect(screen.getByRole("region",{name:"Combine sets and remove duplicates"})).toBeTruthy();
+});

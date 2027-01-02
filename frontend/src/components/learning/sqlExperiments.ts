@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.066.v3":{
+    engine:"sqlSetUnion",
+    title:"Combine sets and remove duplicates",
+    predictionLabel:"Predict the number of rows after UNION",
+    predictionProjection:"union-row-count",
+    resultLabel:"Distinct UNION rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,4"},
+      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
+    ],
+  },
+
   "kinetic.sql.extension.065.v3":{
     engine:"sqlAll",
     title:"Compare a value with ALL subquery values",
