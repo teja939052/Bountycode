@@ -1,0 +1,18 @@
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import {afterEach,beforeAll,expect,it} from "vitest";
+import ConceptExperiment from "./ConceptExperiment";
+
+afterEach(cleanup);
+beforeAll(async()=>{await import("./ComputedModelExperiment")});
+
+it("binds the existing round-robin source to editable queue rotation and a prediction",async()=>{
+ render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.007.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Ready jobs and CPU bursts"),{target:{value:"A:5,B:3"}});
+ fireEvent.change(screen.getByLabelText("Time quantum"),{target:{value:"2"}});
+ fireEvent.change(screen.getByLabelText("Predict CPU slice sequence"),{target:{value:"A(2), B(2), A(2), B(1), A(1)"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+ expect(screen.getByRole("status")).toHaveTextContent("CPU slice order: A(2), B(2), A(2), B(1), A(1)");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("Ready before")).toBeInTheDocument();
+});
