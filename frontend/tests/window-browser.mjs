@@ -29,7 +29,7 @@ try{
    assert.ok(await page.getByRole("button",{name:"Next",exact:true}).isEnabled());
    if(item.id.endsWith(".12.v3")){
     // The first recorded frame visibly marks the inspected cell before transfer.
-    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),1);
     await page.getByRole("button",{name:"Next",exact:true}).click();
     await page.getByText("Step 2 of",{exact:false}).waitFor();
    }else{

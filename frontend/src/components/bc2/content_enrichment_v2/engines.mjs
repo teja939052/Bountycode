@@ -463,6 +463,100 @@ sqlGroup(v){
  f.push(fr('HAVING',`Keep groups with ${rule}.`,[],[],{headers,rows:result}));
  return done(f,result)
 },
+sqlJoin(v){
+ const selfManager=v.employees!==undefined,composite=String(v.keyMode??'single')==='composite',predicate=String(v.predicate??'equality');
+ const onFilter=v.onStatus!==undefined||v.minimumRightAmount!==undefined;
+ if(!['equality','range'].includes(predicate))throw Error('Choose equality or range matching.');
+ if(composite&&predicate==='range')throw Error('Choose either composite-key or range matching.');
+ if(selfManager&&(composite||predicate!=='equality'))throw Error('Self-manager joins use employee IDs as equality keys.');
+ if(onFilter&&(v.onStatus===undefined||v.minimumRightAmount===undefined))throw Error('Set both ON status and amount conditions.');
+ if(onFilter&&(composite||predicate!=='equality'))throw Error('Status and amount ON filters require scalar equality keys.');
+ const employeeRecords=selfManager?(()=>{
+  const raw=String(v.employees).trim();
+  if(!raw)throw Error('Enter employee:id:manager-id:name rows.');
+  const rows=raw.split(',');
+  if(rows.length>MAX)throw Error(`Use at most ${MAX} employees.`);
+  const records=rows.map(value=>{
+   const fields=value.split(':');
+   if(fields.length!==3)throw Error('Use employee-id:manager-id-or-NULL:name rows.');
+   const id=num(fields[0],-10000,10000),rawManager=String(fields[1]).trim(),managerId=rawManager.toUpperCase()==='NULL'?null:num(rawManager,-10000,10000),name=String(fields[2]).trim();
+   if(!name)throw Error('Each employee needs a name.');
+   return {id,managerId,name};
+  });
+  if(new Set(records.map(record=>record.id)).size!==records.length)throw Error('Employee IDs must be unique.');
+  return records;
+ })():[];
+ const left=selfManager?employeeRecords:composite?pairs(v.left,{limit:12,min:-10000,max:10000}):csv(v.left,{empty:true,limit:12});
+ const onStatus=String(v.onStatus??'').trim(),minimumRightAmount=onFilter?num(v.minimumRightAmount,-1000,100000):undefined;
+ const rightRecords=onFilter?(()=>{
+  const raw=String(v.right).trim();
+  if(!raw)throw Error('Enter at least one customer:amount:status order row.');
+  const rows=raw.split(',');
+  if(rows.length>MAX)throw Error(`Use at most ${MAX} rows.`);
+  return rows.map(value=>{
+   const fields=value.split(':');
+   if(fields.length!==3)throw Error('Use customer:amount:status order rows.');
+   const customer=num(fields[0],-10000,10000),rawAmount=String(fields[1]).trim(),amount=rawAmount.toUpperCase()==='NULL'?null:num(rawAmount,-1000,100000),status=String(fields[2]).trim();
+   if(!status)throw Error('Each order needs a status.');
+   return {customer,amount,status};
+  });
+ })():[];
+ if(onFilter&&!onStatus)throw Error('Choose a non-empty ON status.');
+ const right=selfManager?employeeRecords.map(record=>record.id):onFilter?rightRecords.map(record=>record.customer):composite||predicate==='range'?pairs(v.right,{limit:12,min:-10000,max:10000}):csv(v.right,{empty:true,limit:12});
+ if(predicate==='range'&&right.some(([low,high])=>low>=high))throw Error('Each range must have low < high.');
+ const mode=String(v.mode);
+ if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
+ if(onFilter&&mode==='CROSS')throw Error('CROSS does not apply an ON relationship filter.');
+ const placement=v.filterPlacement,rawNullFilter=v.whereRightIsNull;
+ if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
+ if(rawNullFilter!==undefined&&!['true','false'].includes(String(rawNullFilter)))throw Error('Choose true or false for the right-key NULL filter.');
+ const whereRightIsNull=String(rawNullFilter??'false')==='true';
+ if(whereRightIsNull&&(placement!=='WHERE'||onFilter))throw Error('Right-key IS NULL requires a WHERE filter without order status/amount filters.');
+ if((composite||predicate==='range')&&placement!==undefined)throw Error('Composite-key and range joins do not use the scalar right-key filter.');
+ if(onFilter&&placement!==undefined&&!['ON','WHERE'].includes(placement))throw Error('Choose ON or WHERE for the status and amount conditions.');
+ const minimum=placement===undefined||onFilter||whereRightIsNull?0:num(v.minimumRightKey,-10000,10000);
+ const rightValues=selfManager?employeeRecords.map(record=>[record.id,record.name]):onFilter?rightRecords.map(record=>[record.customer,record.amount,record.status]):right;
+ const frames=[],usedRight=new Set();
+ let joined=[];
+ const matches=(leftKey,rightKey)=>selfManager?leftKey.managerId!==null&&leftKey.managerId===rightKey:composite?leftKey[0]===rightKey[0]&&leftKey[1]===rightKey[1]:predicate==='range'?leftKey>=rightKey[0]&&leftKey<rightKey[1]:leftKey===rightKey;
+ const onKeeps=index=>!onFilter||placement==='WHERE'||(rightRecords[index].status===onStatus&&rightRecords[index].amount!==null&&rightRecords[index].amount>=minimumRightAmount);
+ const keyLabel=key=>selfManager?key.id+' (manager '+(key.managerId===null?'NULL':key.managerId)+')':Array.isArray(key)?key.join(':'):key;
+ const emit=(leftIndex,rightIndex)=>joined.push({
+  id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
+  values:[leftIndex===null?null:selfManager?[left[leftIndex].id,left[leftIndex].name]:left[leftIndex],rightIndex===null?null:rightValues[rightIndex]],
+ });
+ const frame=(title,detail,stage)=>fr(title,detail,[],[],{
+  headers:selfManager?['Employee','Manager']:onFilter?['Customer ID','Order (customer, amount, status)']:['Left key','Right key'],
+  rows:joined.map(row=>row.values),rowIds:joined.map(row=>row.id),stage,
+ });
+ if(onFilter)frames.push(fr(placement==='WHERE'?'WHERE candidates':'ON',`Evaluate customer ID with status = '${onStatus}' and amount >= ${minimumRightAmount}; NULL amount is not TRUE.${placement==='WHERE'?' Unmatched left rows are removed by the later WHERE.':' Only qualifying orders match; unmatched customers remain.'}`,[],[],{
+  headers:['Order customer','Amount','Status',placement==='WHERE'?'WHERE check':'ON'],
+  rows:rightRecords.map((record,index)=>[record.customer,record.amount,record.status,onKeeps(index)?'keep match':'filter out']),
+ }));
+ left.forEach((key,leftIndex)=>{
+  const start=joined.length;
+  right.forEach((rightKey,rightIndex)=>{
+   if((mode==='CROSS'||matches(key,rightKey))&&onKeeps(rightIndex)&&(placement!=='ON'||rightKey>=minimum)){
+    emit(leftIndex,rightIndex);
+    usedRight.add(rightIndex);
+   }
+  });
+  const count=joined.length-start;
+  const preserved=count===0&&['LEFT','FULL'].includes(mode);
+  if(preserved)emit(leftIndex,null);
+  const detail=count>0?'Emit '+count+' matching row(s)'+(onFilter?' after the ON status and amount conditions':predicate==='range'?'; keep score >= low and < high':'')+'.':preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
+  frames.push(frame('Process L'+(leftIndex+1)+' (key '+keyLabel(key)+')',detail,'join'));
+ });
+ if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
+ if(placement==='WHERE'){
+  const before=joined.length;
+  joined=joined.filter(({values:[,rightValue]})=>whereRightIsNull?rightValue===null:onFilter?rightValue!==null&&rightValue[2]===onStatus&&rightValue[1]!==null&&rightValue[1]>=minimumRightAmount:rightValue!==null&&rightValue>=minimum);
+  const explanation=whereRightIsNull?'Keep only rows where the non-null right key IS NULL; matched rows are discarded.':onFilter?'Remove rows without a paid order of at least '+minimumRightAmount+'. Unmatched left rows and NULL amounts are not TRUE.':'Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.';
+  frames.push(frame('Apply WHERE',explanation,'filter'));
+ }
+ frames.push(frame('Join result',joined.length+' row(s).','result'));
+ return done(frames,joined.map(row=>row.values));
+},
 };
 E.bfs=v=>E.graphTraversal(v,false);E.dfs=v=>E.graphTraversal(v,true);E.lcs=v=>E.stringDP(v,false);E.edit=v=>E.stringDP(v,true);
 Object.assign(E,advanced);
