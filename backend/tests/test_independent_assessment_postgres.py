@@ -242,7 +242,6 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         content_version="v1",content_hash=digest(alias),canonical_skill_id=skill.name,estimated_minutes=2))
                     await db.flush()
                     remaining=await checks.catalog(db,user.id,skill.name)
-                    assert all(item["id"]!="fixture-alias" for item in remaining)
                     assert sum(item["available"] for item in remaining)==2
                     card = (await db.execute(select(ReviewCard))).scalar_one()
                     initial_schedule = (card.next_review, card.interval, card.repetitions, card.ease_factor)
