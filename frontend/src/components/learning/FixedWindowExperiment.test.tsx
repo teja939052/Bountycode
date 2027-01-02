@@ -70,3 +70,18 @@ it("opens the source-bound rolling-sum lesson and requires a prediction before r
  expect(screen.getByText(/Prediction matched.*Maximum window sum: -7/)).toBeTruthy();
  expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
 });
+
+
+it("opens the nonnegative longest-window lesson and rejects negative inputs",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.07.v3"/>);
+ const values=await screen.findByLabelText("Nonnegative values");
+ expect(values).toHaveValue("2,1,3,1,1");
+ const prediction=screen.getByLabelText("Predict the longest valid window length");
+ fireEvent.change(prediction,{target:{value:"3"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Longest valid window length: 3/)).toBeTruthy();
+ fireEvent.change(values,{target:{value:"5,-4"}});
+ fireEvent.change(prediction,{target:{value:"2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("alert")).toHaveTextContent("Use whole numbers from 0 to 10000");
+});
