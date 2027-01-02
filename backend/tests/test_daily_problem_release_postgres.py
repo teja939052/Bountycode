@@ -187,3 +187,31 @@ async def test_concurrent_daily_submissions_create_one_solve_and_one_reward(isol
             XPEventLedger.user_id == user_id,
             XPEventLedger.idempotency_key == f"daily-problem:{daily_problem._today_key()}:{problem['id']}"))
     assert solved == ledger == 1
+
+
+@pytest.mark.asyncio
+async def test_daily_leaderboard_repository_selects_completed_window_and_orders_fastest_first(release_pg):
+    from datetime import datetime, timezone
+
+    factory, user_id = release_pg
+    start = datetime(2027, 1, 2, tzinfo=timezone.utc)
+    end = datetime(2027, 1, 3, tzinfo=timezone.utc)
+    async with factory.begin() as session:
+        session.add_all([
+            SolvedProblem(user_id=user_id, problem_id="slow", problem_type="coding",
+                          status="solved", score=100, time_taken_seconds=90,
+                          created_at=datetime(2027, 1, 2, 12, tzinfo=timezone.utc)),
+            SolvedProblem(user_id=user_id, problem_id="fast", problem_type="coding",
+                          status="solved", score=80, time_taken_seconds=40,
+                          created_at=datetime(2027, 1, 2, 13, tzinfo=timezone.utc)),
+            SolvedProblem(user_id=user_id, problem_id="attempt", problem_type="coding",
+                          status="attempted", score=50, time_taken_seconds=10,
+                          created_at=datetime(2027, 1, 2, 14, tzinfo=timezone.utc)),
+            SolvedProblem(user_id=user_id, problem_id="yesterday", problem_type="coding",
+                          status="solved", score=100, time_taken_seconds=5,
+                          created_at=datetime(2027, 1, 1, 23, 59, tzinfo=timezone.utc)),
+        ])
+        await session.flush()
+        rows = await SolvedProblemRepository(session).list_for_daily_leaderboard(start, end, limit=10)
+
+    assert [row.problem_id for row in rows] == ["fast", "slow"]
