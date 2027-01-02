@@ -779,6 +779,17 @@ it("keeps Git working tree, index, HEAD and remote states distinct",()=>{
  expect(()=>runLab(profile.engine,{operation:"push",base:"v1",edited:"v2"})).toThrow(/Choose edit/);
 });
 
+it("separates OS ready waiting time from total turnaround time",()=>{
+ const waitingProfile=capabilityProfiles()["kinetic.os.009.v2"],turnaroundProfile=capabilityProfiles()["kinetic.os.010.v2"];
+ expect(waitingProfile.engine).toBe("schedulingMeasure");
+ expect(turnaroundProfile.engine).toBe("schedulingMeasure");
+ expect(runLab(waitingProfile.engine,{mode:"waiting",a:"2",b:"11",burst:"5",blocked:"0"}).result).toBe(4);
+ expect(runLab(waitingProfile.engine,{mode:"waiting",a:"2",b:"15",burst:"5",blocked:"4"}).result).toBe(4);
+ expect(runLab(turnaroundProfile.engine,{mode:"turnaround",a:"3",b:"15"}).result).toBe(12);
+ expect(runLab("schedulingMeasure",{mode:"response",a:"2",b:"5"}).result).toBe(3);
+ expect(()=>runLab(waitingProfile.engine,{mode:"waiting",a:"2",b:"5",burst:"4",blocked:"0"})).toThrow(/cannot exceed/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
