@@ -6,6 +6,7 @@ import {representationExperiments} from "./representationExperiments";
 import {oopExperiments} from "./oopExperiments";
 import {osExperiments} from "./osExperiments";
 import {cnExperiments} from "./cnExperiments";
+import {interviewExperiments} from "./interviewExperiments";
 import {dbmsExperiments} from "./dbmsExperiments";
 import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
 import {translationUnitExperiments} from "./translationUnitExperiment";
@@ -36,7 +37,7 @@ export type TeachingCapabilityBinding={
 };
 const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
-  ...oopExperiments,...osExperiments,...cnExperiments,...dbmsExperiments,...weightedGrowthExperiments,
+  ...oopExperiments,...osExperiments,...cnExperiments,...interviewExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,...variableWindowExperiments,...windowFrequencyExperiments,
   ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,...directionExperiments,
 });
@@ -47,6 +48,7 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(oopExperiments).map(id=>[id,"oop"])),
   ...Object.fromEntries(Object.keys(osExperiments).map(id=>[id,"os"])),
   ...Object.fromEntries(Object.keys(cnExperiments).map(id=>[id,"cn"])),
+  ...Object.fromEntries(Object.keys(interviewExperiments).map(id=>[id,"interview"])),
   ...Object.fromEntries(Object.keys(dbmsExperiments).map(id=>[id,"dbms"])),
   ...Object.fromEntries(Object.keys(weightedGrowthExperiments).map(id=>[id,"quant"])),
   ...Object.fromEntries(Object.keys(translationUnitExperiments).map(id=>[id,"c"])),
