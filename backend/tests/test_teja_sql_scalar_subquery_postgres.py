@@ -724,3 +724,51 @@ async def test_create_table_commit_and_rollback_match_postgres_and_models():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_savepoint_rollback_preserves_earlier_pending_work():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_savepoint_"+uuid4().hex
+    inputs={"accounts":"A:100,B:50,C:20","firstFrom":"A","firstTo":"B","firstAmount":"10",
+            "optionalFrom":"B","optionalTo":"C","optionalAmount":"15"}
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE accounts(name text PRIMARY KEY,balance integer NOT NULL)")
+        await connection.executemany("INSERT INTO accounts VALUES ($1,$2)",[("A",100),("B",50),("C",20)])
+        transaction=connection.transaction()
+        await transaction.start()
+        await connection.execute("UPDATE accounts SET balance=balance-10 WHERE name='A'")
+        await connection.execute("UPDATE accounts SET balance=balance+10 WHERE name='B'")
+        await connection.execute("SAVEPOINT optional_work")
+        await connection.execute("UPDATE accounts SET balance=balance-15 WHERE name='B'")
+        await connection.execute("UPDATE accounts SET balance=balance+15 WHERE name='C'")
+        await connection.execute("ROLLBACK TO SAVEPOINT optional_work")
+        actual=await connection.fetch("SELECT name,balance FROM accounts ORDER BY name")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(runLab('sqlSavepoint',input)));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert [(row["name"],row["balance"]) for row in actual]==[
+            (row["account"],row["balance"]) for row in modeled["rows"]]==[("A",90),("B",60),("C",20)]
+        assert modeled["result"]=="ROLLED BACK TO SAVEPOINT"
+        await transaction.commit()
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
