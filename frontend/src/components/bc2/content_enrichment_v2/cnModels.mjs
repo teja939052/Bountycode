@@ -3,10 +3,10 @@ function whole(v,min=0,max=1000){const n=Number(v);if(String(v).trim()===""||!Nu
 function choice(v,options){const s=String(v).trim().toLowerCase();if(!options.includes(s))throw Error("Choose "+options.join(" or ")+".");return s;}
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 function networkLayer(input){
- const layer=choice(input.layer,["physical","link","network","transport"]),medium=choice(input.medium,["fiber","copper","radio"]);
- const unit={physical:"bits",link:"frame",network:"packet",transport:"segment"}[layer];
- const detail={physical:`Encoded bits are carried as ${medium==="fiber"?"optical pulses":medium==="copper"?"electrical signals":"radio signals"}.`,link:"A local Ethernet link carries frames identified by link-layer addresses.",network:"IP routers forward packets between networks.",transport:"In this TCP example ports identify transport endpoints."}[layer];
- return {frames:[step("Inspect the delivery scope",detail,{Layer:layer,Medium:medium}),step("Identify the data unit","The selected abstraction handles this unit in the example.",{Unit:unit})],result:unit};
+ const layer=choice(input.layer,["application","presentation","session","physical","link","network","transport"]),medium=choice(input.medium,["fiber","copper","radio"]);
+ const unit={application:"data",presentation:"data",session:"data",physical:"bits",link:"frame",network:"packet",transport:"segment"}[layer];
+ const detail={application:"Application functions support a user-visible service such as a web request.",presentation:"Representation concerns include encoding, serialization and encryption; real protocols can span layers.",session:"Session functions organize dialogs and checkpoints conceptually; many real systems implement these elsewhere.",physical:`Encoded bits are carried as ${medium==="fiber"?"optical pulses":medium==="copper"?"electrical signals":"radio signals"}.`,link:"A local Ethernet link carries frames identified by link-layer addresses.",network:"IP routers forward packets using logical addresses between networks.",transport:"Transport protocols use ports; TCP is a byte stream and UDP carries datagrams."}[layer];
+ return {frames:[step("Inspect the delivery scope","The OSI model is a conceptual seven-layer reference; real protocol boundaries do not always map one-to-one.",{Layer:layer,Medium:medium}),step("Identify the data unit",detail,{Unit:unit})],result:unit};
 }
 function tcpHandshake(input){
  const received=whole(input.received,0,3),states=["closed","syn sent","syn acknowledged","established"],packets=["SYN","SYN-ACK","ACK"];
@@ -92,10 +92,11 @@ function bridgeLoop(input){
  return {frames:[step("Inspect a triangle of bridges","With all three links forwarding there is a layer-two cycle.",{RedundantLink:redundant}),step("Apply the tree state","A nonforwarding redundant link breaks the forwarding cycle in this fixture.",{Cycle:redundant==="blocked"?"no":"yes"})],result:redundant==="blocked"?"no cycle":"cycle"};
 }
 function dnsAlias(input){
- const kind=choice(input.kind,["cname","mx","ptr"]),host=String(input.host).trim(),target=String(input.target).trim();
+ const kind=choice(input.kind,["a","cname","mx","ptr"]),host=String(input.host).trim(),target=String(input.target).trim();
  const valid=s=>s.length<=253&&s.split(".").every(l=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(l));
- if(!valid(host)||!valid(target))throw Error("Use ordinary DNS labels without a trailing dot.");
- return {frames:[step("Read the resource record",kind==="cname"?"CNAME maps an alias to a canonical hostname. Resolve the target's address separately.":kind==="mx"?"MX identifies a mail exchanger; preference and its address records matter for delivery. This fixture has one exchanger.":"PTR maps a reverse DNS owner name to a hostname. Reverse names are derived from IP addresses.",{Owner:host,Type:kind.toUpperCase()}),step("Inspect record data","This is a supplied record in a teaching fixture, not a live DNS lookup.",{Target:target})],result:target};
+ if(!valid(host))throw Error("Use an ordinary DNS owner name without a trailing dot.");
+ if(kind==="a")ipv4(target);else if(!valid(target))throw Error("Use an ordinary DNS target name without a trailing dot.");
+ return {frames:[step("Read the resource record",kind==="a"?"An A record maps a DNS owner name to an IPv4 address.":kind==="cname"?"CNAME maps an alias to a canonical hostname. Resolve the target's address separately.":kind==="mx"?"MX identifies a mail exchanger; preference and its address records matter for delivery. This fixture has one exchanger.":"PTR maps a reverse DNS owner name to a hostname. Reverse names are derived from IP addresses.",{Owner:host,Type:kind.toUpperCase()}),step("Inspect record data","This is a supplied record in a teaching fixture, not a live DNS lookup.",{Target:target})],result:target};
 }
 function reverseDns(input){
  const address=ipv4(input.ip),parts=ipText(address).split("."),owner=parts.reverse().join(".")+".in-addr.arpa";
