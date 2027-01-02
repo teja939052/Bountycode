@@ -1,4 +1,5 @@
 // Public relational teaching models. SQL is illustrative; reference tests use real databases.
+import {replayPostgresIndexPlan} from './dbmsPostgresReplay.mjs';
 const cell=(label,value)=>({label,value:String(value)});
 function integer(value,min=0,max=9999){
   if(!["string","number"].includes(typeof value)||!String(value).trim()||!Number.isSafeInteger(Number(value))||Number(value)<min||Number(value)>max)throw Error(`Use a whole number from ${min} to ${max}.`);
@@ -365,6 +366,8 @@ function joinStrategy(input){
   const output=[],frames=[],map=new Map(parents.map(id=>[id,true]));
   if(mode==="nested")for(const id of parents){const matches=children.filter(c=>c.parent===id);output.push(...matches.map(c=>({parent:id,child:c.id})));frames.push(frame("Probe child keys for one parent","The conceptual indexed nested-loop join retrieves matching children for this parent. This model computes equality matches, not actual index cost.",[cell("Parent",id),cell("Matching children",matches.map(c=>c.id).join(",")||"none")]))}
   else {frames.push(frame("Build a hash lookup","Build the abstract lookup from the unique department IDs.",[cell("Keys",parents.join(","))]));for(const c of children){const found=map.has(c.parent);if(found)output.push({parent:c.parent,child:c.id});frames.push(frame("Probe the lookup","Probe the employee department ID; unmatched rows do not enter this inner join.",[cell("Child",c.id),cell("Parent",c.parent),cell("Match",found?"yes":"no")]))}}
-  return {frames,result:output.length,rows:output};
+  const observed=mode==="nested"?replayPostgresIndexPlan():null;
+  if(observed)frames.push(...observed.frames);
+  return {frames,result:output.length,rows:output,...(observed?{source:observed.source,observedReplay:observed.observedReplay}:{})};
 }
 export const dbmsModels={walOrdering,checkpointBoundary,logRecovery,indexAccess,secondaryLookup,joinStrategy,fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};

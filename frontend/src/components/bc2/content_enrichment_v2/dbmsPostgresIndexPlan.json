@@ -1,0 +1,39 @@
+{
+  "postgresMajor": 17,
+  "query": "SELECT p.id,c.id FROM parents p JOIN children c ON c.parent_id=p.id WHERE p.id=7",
+  "nodes": [
+    {
+      "type": "Nested Loop",
+      "relation": null,
+      "index": null,
+      "estimatedRows": 200,
+      "actualRows": 200,
+      "loops": 1
+    },
+    {
+      "type": "Seq Scan",
+      "relation": "parents",
+      "index": null,
+      "estimatedRows": 1,
+      "actualRows": 1,
+      "loops": 1
+    },
+    {
+      "type": "Bitmap Heap Scan",
+      "relation": "children",
+      "index": null,
+      "estimatedRows": 200,
+      "actualRows": 200,
+      "loops": 1
+    },
+    {
+      "type": "Bitmap Index Scan",
+      "relation": null,
+      "index": "children_parent_id_idx",
+      "estimatedRows": 200,
+      "actualRows": 200,
+      "loops": 1
+    }
+  ],
+  "rowCount": 200
+}
