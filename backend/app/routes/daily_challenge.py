@@ -94,25 +94,19 @@ async def _get_daily_leaderboard(session: AsyncSession, day_key: str):
     if cached is not None:
         return cached
 
-    # Get solved problems for today ordered by time_taken (fastest first)
-    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    today_end = today_start + timedelta(days=1)
-
+    # Query completed rows for today's UTC window across all learners.
     solved_repo = SolvedProblemRepository(session)
-    results = await solved_repo.list_by_user(UUID("00000000-0000-0000-0000-000000000000"), limit=1000, offset=0)
-    # Filter to today's date
-    today_results = [
-        r for b in results
-        if b.created_at and today_start <= b.created_at < today_end
+    today_results = await solved_repo.list_for_daily_leaderboard(
+        today_start, today_end, limit=10
+    )
+    leaderboard = [
+        {
+            "rank": index + 1,
+            "time_taken": row.time_taken_seconds,
+            "score": row.score,
+        }
+        for index, row in enumerate(today_results)
     ]
-    today_results.sort(key=lambda x: (x.time_taken_seconds or 999999, - (x.score or 0)))
-    leaderboard = []
-    for r in today_results[:10]:
-        leaderboard.append({
-            "user_id": str(r.user_id),
-            "time_taken": r.time_taken_seconds,
-            "score": r.score,
-        })
 
     await cache.set("daily_problem", cache_key, leaderboard, ttl=60)
     return leaderboard
