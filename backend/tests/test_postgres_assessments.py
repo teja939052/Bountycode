@@ -34,7 +34,7 @@ from datetime import datetime, timezone, timedelta
 from uuid import UUID, uuid4
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy import text, select
+from sqlalchemy import text, select, update
 
 from app.models import Base
 from app.models.identity import User
@@ -1108,3 +1108,47 @@ async def test_api_compatibility_service_methods(session, test_user, test_defini
     )
     assert hasattr(meta, 'id')
     assert hasattr(meta, 'company')
+
+
+@pytest.mark.asyncio
+async def test_assessment_attempt_locked_lookup_serializes_competing_completions(isolated_pg_engine):
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as db:
+        user = User(email=f"oa_lock_{uuid4().hex}@example.invalid", password_hash="fixture", name="OA lock")
+        definition = AssessmentDefinition(
+            name=f"oa_lock_{uuid4().hex}", assessment_type="coding", difficulty="medium",
+            time_limit_minutes=30, question_count=1,
+        )
+        db.add_all([user, definition])
+        await db.flush()
+        attempt = AssessmentAttempt(user_id=user.id, assessment_id=definition.id, status="in_progress")
+        db.add(attempt)
+        await db.flush()
+        attempt_id = attempt.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        locked = await AssessmentAttemptRepository(first).get_by_id(attempt_id, lock=True)
+        assert locked is not None and locked.status == "in_progress"
+        waiting = asyncio.create_task(AssessmentAttemptRepository(second).get_by_id(attempt_id, lock=True))
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "a second completion must wait for the attempt lock"
+        await first.execute(
+            update(AssessmentAttempt)
+            .where(AssessmentAttempt.id == attempt_id)
+            .values(status="completed", score=75)
+        )
+        await first.commit()
+        second_read = await asyncio.wait_for(waiting, timeout=2)
+        assert second_read is not None and second_read.status == "completed"
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()
