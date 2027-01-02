@@ -790,6 +790,18 @@ it("separates OS ready waiting time from total turnaround time",()=>{
  expect(()=>runLab(waitingProfile.engine,{mode:"waiting",a:"2",b:"5",burst:"4",blocked:"0"})).toThrow(/cannot exceed/);
 });
 
+it("preserves a process register snapshot across the existing context-switch trace",()=>{
+ const profile=capabilityProfiles()["kinetic.os.003.v2"];
+ expect(profile.engine).toBe("pcbResume");
+ const model=runLab(profile.engine,{pc:"120",other:"300",registers:"SP:900|R1:4"});
+ expect(model.result).toBe(120);
+ expect(model.frames[0].detail).toContain("may disturb caches");
+ expect(model.frames[0].cells).toContainEqual({label:"Saved registers",value:"SP=900, R1=4"});
+ expect(model.frames.at(-1)?.cells).toContainEqual({label:"Restored registers",value:"SP=900, R1=4"});
+ expect(runLab(profile.engine,{pc:"120",other:"300"}).result).toBe(120);
+ expect(()=>runLab(profile.engine,{pc:"120",other:"300",registers:"R1:4|R1:8"})).toThrow(/distinct/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
