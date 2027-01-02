@@ -555,3 +555,26 @@ it("checks Java constructor delegation and named creation policies",()=>{
  expect(runLab("requestBuilder",{url:"",timeout:"1000",header:""}).result).toBe("rejected");
  expect(runLab("requestBuilder",{url:"https://example.com",timeout:"0",header:""}).result).toBe("rejected");
 });
+
+it("checks Java abstraction, dispatch, and reference boundaries",()=>{
+ expect(runLab("abstractShape",{"kind":"shape","radius":"3"}).result).toBe("blocked");
+ expect(runLab("abstractShape",{"kind":"circle","radius":"3"}).result).toBe(9);
+ expect(runLab("printableContract",{"kind":"ticket"}).result).toBe("Ticket");
+ expect(runLab("printableContract",{"kind":"missing"}).result).toBe("blocked");
+ expect(runLab("javaFinalRule",{"target":"class","final":"yes","action":"extend"}).result).toBe("blocked");
+ expect(runLab("javaFinalRule",{"target":"class","final":"yes","action":"mutate"}).result).toBe("allowed");
+ expect(runLab("javaFinalRule",{"target":"method","final":"yes","action":"override"}).result).toBe("blocked");
+ expect(runLab("javaFinalRule",{"target":"method","final":"yes","action":"overload"}).result).toBe("allowed");
+ expect(runLab("javaBinding",{"mode":"overload","declared":"base","actual":"derived"}).result).toBe("base");
+ expect(runLab("javaBinding",{"mode":"override","declared":"base","actual":"derived"}).result).toBe("derived");
+ expect(runLab("javaBinding",{"mode":"static","declared":"base","actual":"derived"}).result).toBe("base");
+ expect(runLab("superValidation",{"balance":"100","amount":"70","limit":"60"}).result).toBe("rejected");
+ expect(runLab("superValidation",{"balance":"100","amount":"50","limit":"60"}).result).toBe("accepted");
+ expect(runLab("superValidation",{"balance":"30","amount":"50","limit":"60"}).result).toBe("rejected");
+ expect(runLab("shapeReference",{"mode":"upcast","actual":"circle","target":"square"}).result).toBe("circle");
+ expect(runLab("shapeReference",{"mode":"downcast","actual":"square","target":"circle"}).result).toBe("blocked");
+ expect(runLab("shapeReference",{"mode":"downcast","actual":"circle","target":"circle"}).result).toBe("allowed");
+ expect(runLab("covariantReturn",{"type":"circle"}).result).toBe("allowed");
+ expect(runLab("covariantReturn",{"type":"unrelated"}).result).toBe("blocked");
+ expect(runLab("shapeCollection",{"sides":"square:3,circle:2"}).result).toBe("9,4");
+});
