@@ -73,8 +73,8 @@ function natFlow(input){
  return {frames:[step("Read outgoing fixture flow","A source NAT/PAT device translates an internal source endpoint to an external endpoint.",{"Internal source":ipText(internal)+":"+port}),step("Record mapping for return traffic","The fixture supplies an allocated external port; real NAT maintains per-flow state.",{"Translated source":ipText(external)+":"+mapped,"Return destination":ipText(internal)+":"+port})],result:ipText(external)+":"+mapped};
 }
 function subnetMath(input){
- const ip=ipv4(input.ip),prefix=whole(input.prefix,0,32),mode=choice(input.mode,["bits","size","network","broadcast"]),block=ipBlock(ip,prefix);
- const value=mode==="bits"?32-prefix:mode==="size"?block.size:mode==="network"?ipText(block.network):prefix>=31?"not conventional":ipText(block.broadcast);
+ const ip=ipv4(input.ip),prefix=whole(input.prefix,0,32),mode=choice(input.mode,["width","bits","size","network","broadcast"]),block=ipBlock(ip,prefix);
+ const value=mode==="width"?32:mode==="bits"?32-prefix:mode==="size"?block.size:mode==="network"?ipText(block.network):prefix>=31?"not conventional":ipText(block.broadcast);
  return {frames:[step("Split the IPv4 address","A prefix fixes the leading bits; a block contains 2^hostBits addresses.",{IP:ipText(ip),Prefix:prefix,"Host bits":32-prefix}),step("Calculate block boundaries","The broadcast interpretation is for ordinary prefixes /0–/30; /31 and /32 do not use the traditional host/broadcast distinction.",{"Network":ipText(block.network),"Block size":block.size,"Last address":ipText(block.broadcast),Result:value})],result:value};
 }
 function routeLookup(input){
