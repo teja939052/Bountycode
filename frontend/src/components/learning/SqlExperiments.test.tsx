@@ -73,3 +73,12 @@ it("matches composite SQL join keys as complete order-line pairs",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
   expect(screen.getByRole("region",{name:"Match the complete order-line key"})).toBeTruthy();
 });
+
+
+it("shows every child match in a one-to-many SQL join",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.047.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of joined rows"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 4");
+  expect(screen.getByRole("region",{name:"Trace one-to-many join rows"})).toBeTruthy();
+});

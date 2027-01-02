@@ -31,3 +31,13 @@ it("projects the exact structured results the student was asked to predict",()=>
  expect(projectPrediction({result:null},"acyclic")).toBe("no");
  expect(()=>projectPrediction({result:{unknown:true}})).toThrow(/supported prediction/);
 });
+
+
+it("keeps every matching child row in a one-to-many join",()=>{
+ const left=[1,2,3],right=[1,1,1,2];
+ const model=runLab("sqlJoin",{left:left.join(","),right:right.join(","),mode:"INNER"});
+ const oracle=left.flatMap(parent=>right.filter(child=>child===parent).map(child=>[parent,child]));
+ expect(model.result).toEqual(oracle);
+ expect(oracle).toEqual([[1,1],[1,1],[1,1],[2,2]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+});

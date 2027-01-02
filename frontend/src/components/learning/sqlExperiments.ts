@@ -30,5 +30,18 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER, LEFT, RIGHT, FULL or CROSS."},
     ],
   },
+
+  "kinetic.sql.extension.047.v3":{
+    engine:"sqlJoin",
+    title:"Trace one-to-many join rows",
+    predictionLabel:"Predict the number of joined rows",
+    predictionProjection:"join-row-count",
+    resultLabel:"Joined row count",
+    fields:[
+      {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
+      {key:"right",label:"Customer IDs in order rows",initial:"1,1,1,2",help:"Enter one customer ID per order row. Duplicate IDs are separate child rows."},
+      {key:"mode",label:"Join type",initial:"INNER",help:"Use INNER to show one result for every matching parent/child pair."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
