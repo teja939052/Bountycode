@@ -295,4 +295,3 @@ class IntakeAuditTests(TestCase):
             (root / VA).unlink()
             with self.assertRaises(FileNotFoundError):
                 audit_directory(root)
-
