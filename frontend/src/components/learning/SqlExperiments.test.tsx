@@ -201,3 +201,12 @@ it("renders the derived table and its outer filter",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Groups kept by the outer query: 2");
   expect(screen.getByRole("region",{name:"Filter a derived department table"})).toBeTruthy();
 });
+
+
+it("renders grouped totals from a named CTE",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.061.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows in the named totals relation"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Rows selected from the CTE: 3");
+  expect(screen.getByRole("region",{name:"Name and read grouped totals"})).toBeTruthy();
+});

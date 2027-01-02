@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.061.v3":{
+    engine:"sqlNamedCte",
+    title:"Name and read grouped totals",
+    predictionLabel:"Predict rows in the named totals relation",
+    predictionProjection:"cte-row-count",
+    resultLabel:"Rows selected from the CTE",
+    fields:[
+      {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
+      {key:"name",label:"CTE name",initial:"totals",help:"The outer SELECT reads this statement-scoped name."},
+    ],
+  },
+
   "kinetic.sql.extension.060.v3":{
     engine:"sqlDerivedTable",
     title:"Filter a derived department table",

@@ -155,4 +155,24 @@ function sqlDerivedTable(input){
   return {frames,result:kept.length,rows:derived,derived:kept};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable};
+function sqlNamedCte(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(",").map(entry=>{const fields=entry.trim().split(":");if(fields.length!==2)throw Error("Use customer:amount rows.");return fields.map(value=>whole(value,-10000,100000))}):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 customer:amount rows.");
+  const name=String(input.name??"").trim();
+  if(!/^[A-Za-z_][A-Za-z0-9_]{0,15}$/.test(name))throw Error("Use a simple SQL CTE name.");
+  const totals=new Map();
+  for(const [customer,amount] of entries){
+    const old=totals.get(customer)||{sum:0,count:0};
+    old.sum+=amount;old.count++;
+    if(!Number.isSafeInteger(old.sum))throw Error("Use smaller amounts.");
+    totals.set(customer,old);
+  }
+  const rows=[...totals].map(([customer,total],index)=>({id:index+1,customer,sum:total.sum,orders:total.count}));
+  const frames=[
+    frame("Name the CTE",`WITH ${name} AS (...) gives the grouped total relation a statement-scoped name. The database may inline or materialize it; this trace makes no physical execution claim.`,rows),
+    frame("Select from the CTE",`The outer SELECT reads the logical rows exposed by ${name}.`,rows),
+  ];
+  return {frames,result:rows.length,rows};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte};

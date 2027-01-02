@@ -208,3 +208,12 @@ it("builds a grouped derived table before applying the outer query",()=>{
  expect(model.frames[0].detail).toContain("relation d(department, n)");
  expect(()=>runLab("sqlDerivedTable",{rows:"East:e1",alias:"d; DROP TABLE x",minCount:"1"})).toThrow("simple SQL table alias");
 });
+
+
+it("names grouped totals in a CTE and reads the logical rows",()=>{
+ const model=runLab("sqlNamedCte",{rows:"1:120,2:40,1:30,3:80",name:"totals"});
+ expect(model.rows.map(({customer,sum,orders})=>[customer,sum,orders])).toEqual([[1,150,2],[2,40,1],[3,80,1]]);
+ expect(projectPrediction(model,"cte-row-count")).toBe(3);
+ expect(model.frames[0].detail).toContain("may inline or materialize");
+ expect(()=>runLab("sqlNamedCte",{rows:"1:2",name:"x;drop"})).toThrow("simple SQL CTE name");
+});
