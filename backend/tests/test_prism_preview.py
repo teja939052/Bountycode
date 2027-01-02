@@ -1342,4 +1342,5 @@ def test_percentage_zero_initial_change_keeps_probe_diagnosis_uncertain():
     assert error is None and state["view"]["diagnostic"]["options"] == ["100"]
     followup, error = check_action(step, state, "prism_probe", payload)
     assert error is None and followup["view"]["probe_outcome"] == "uncertain"
+    assert "original and current bases are equal" in followup["view"]["message"]
     assert "not independent evidence" in check_action(step, followup, "prism_retest", {**payload, "prism_numeric": "270"})[0]["view"]["message"]
