@@ -616,12 +616,15 @@ export default function PersonalDashboard() {
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs text-gray-600 flex items-center gap-1"><Calendar size={12} /> Weekly</span>
-                    <span className="text-[10px] text-gray-500 font-mono">{weeklyGoal?.solved_this_week || 0}/{weeklyGoal?.weekly_goal || 7}</span>
+                    <span className="text-xs text-gray-600 flex items-center gap-1"><Calendar size={12} /> Active study days</span>
+                    <span className="text-[10px] text-gray-500 font-mono">{weeklyGoal?.active_days ?? "—"}/{weeklyGoal?.planned_study_days ?? "—"}</span>
                   </div>
                   <Bar value={weeklyGoal?.percentage || 0} color={weeklyGoal?.goal_met ? "bg-green-500" : "bg-yellow-500"} />
+                  <div className="mt-1.5 text-[10px] text-gray-500">
+                    Weekly plan: {weeklyGoal?.weekly_goal_minutes ?? "—"} min · Time tracked: unavailable
+                  </div>
                   {weeklyGoal?.goal_met && (
-                    <div className="flex items-center gap-1 mt-1.5 text-[10px] text-green-600"><CheckCircle size={11} /> Weekly goal crushed!</div>
+                    <div className="flex items-center gap-1 mt-1.5 text-[10px] text-green-600"><CheckCircle size={11} /> Planned study days reached</div>
                   )}
                 </div>
               </div>
