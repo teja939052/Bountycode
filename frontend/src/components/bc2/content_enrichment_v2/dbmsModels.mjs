@@ -187,4 +187,27 @@ function conceptualEnrollment(input){
     frame("Resolve the Enrollment relationship","Each enrollment references existing entities and a student-course pair may appear only once.",valid.map(([s,c])=>cell("Enrollment",s+":"+c)))
   ],result:valid.length,rows:valid};
 }
-export const dbmsModels={externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+function enrollmentKey(input){
+  const selected=option(input.key,["student","course","student+course"]);
+  const attempts=rows(input.rows,2).map(([s,c])=>[integer(s,1,9999),integer(c,1,9999)]);
+  const accepted=[],seen=new Set(),frames=[frame("Declare the business rule","A student may enroll in several courses, and a course may contain several students. The pair is the declared key, even if sample data happens to be unique.",[cell("Declared key","student+course")])];
+  for(const [s,c] of attempts){const key=s+":"+c,duplicate=seen.has(key);if(!duplicate){seen.add(key);accepted.push([s,c])}frames.push(frame(duplicate?"Reject repeated pair":"Accept distinct pair","Enforce uniqueness only for the complete pair.",[cell("Student",s),cell("Course",c),cell("Accepted rows",accepted.length)]))}
+  const result=selected==="student+course"?"candidate":"neither";
+  frames.push(frame("Classify key","Neither attribute alone is guaranteed unique in every legal instance.",[cell("Selected attributes",selected),cell("Classification",result)]));
+  return {frames,result,rows:accepted};
+}
+function keyChoice(input){
+  const primary=option(input.primary,["id","email"]),selected=option(input.selected,["id","email"]);
+  return {frames:[
+    frame("Declare both candidate keys","ID and non-null unique email are each independently sufficient to identify the row.",[cell("Candidate keys","id, email")]),
+    frame("Choose a primary key","The other declared candidate remains an alternate key.",[cell("Primary",primary),cell("Selected",selected),cell("Classification",selected===primary?"primary":"alternate")])
+  ],result:selected===primary?"primary":"alternate"};
+}
+function identityConstraint(input){
+  const mode=option(input.mode,["surrogate","natural"]),values=String(input.values??"").trim().split(",");
+  if(!values.length||values.length>8||values.some(v=>!/^[A-Za-z0-9-]{1,24}$/.test(v.trim())))throw Error("Use 1–8 simple nonempty identifier tokens.");
+  const accepted=[],seen=new Set(),frames=[frame("Declare the identifying rule",mode==="surrogate"?"Customer ID is generated; tax ID has a separate unique constraint.":"ISBN is the declared natural identifier for a book edition (tokens here are illustrative; ISBN checksum is not validated).",[cell("Primary key",mode==="surrogate"?"generated id":"ISBN"),cell("Business identifier",mode==="surrogate"?"tax ID":"ISBN")])];
+  for(const raw of values){const value=raw.trim(),duplicate=seen.has(value);if(!duplicate){seen.add(value);accepted.push({id:mode==="surrogate"?accepted.length+1:value,business:value})}frames.push(frame(duplicate?"Reject duplicate identifier":"Store distinct identifier",mode==="surrogate"?"A new generated ID cannot waive the tax-ID uniqueness constraint.":"The natural-key uniqueness constraint applies to the ISBN.",[cell("Business identifier",value),cell("Rows",accepted.length)]))}
+  return {frames,result:accepted.length,rows:accepted};
+}
+export const dbmsModels={enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};

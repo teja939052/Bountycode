@@ -571,3 +571,15 @@ it("checks relational abstraction, independence and catalog estimates",()=>{
  expect(runLab("catalogStatistics",{"rows":"1000","percent":"10"}).result).toBe(100);
  expect(runLab("conceptualEnrollment",{"students":"1,2","courses":"10,20","enrollments":"1:10,1:20,2:10,3:10,1:10"}).result).toBe(3);
 });
+
+it("checks declared key minimality, key roles and nullable references",()=>{
+ expect(runLab("declaredKeys",{"rows":"1:anu@example.org:Anu,2:dev@example.org:Dev","emailKey":"0","key":"id+name"}).result).toBe("superkey");
+ expect(runLab("enrollmentKey",{"rows":"1:10,1:20,2:10,1:10","key":"student+course"}).result).toBe("candidate");
+ expect(runLab("enrollmentKey",{"rows":"1:10","key":"student"}).result).toBe("neither");
+ expect(runLab("keyChoice",{"primary":"id","selected":"email"}).result).toBe("alternate");
+ expect(runLab("keyChoice",{"primary":"email","selected":"email"}).result).toBe("primary");
+ expect(runLab("identityConstraint",{"mode":"surrogate","values":"T1,T2,T1"}).result).toBe(2);
+ expect(runLab("identityConstraint",{"mode":"natural","values":"978-1,978-2,978-1"}).result).toBe(2);
+ expect(runLab("sqlForeignKey",{"parents":"1,2","children":"10:1,11:3"}).result).toBe(1);
+ expect(runLab("sqlForeignKey",{"parents":"1,2,3","children":"1:NULL,2:1,3:9"}).result).toBe(2);
+});
