@@ -143,4 +143,48 @@ function atomicUpsert(input){
   const stats={inserted,conflicts,skipped,updated,uniqueEmails:new Set(rows.map(row=>row.email)).size===rows.length};
   return {frames,result:`${rows.length} row(s): ${inserted} inserted, ${conflicts} conflict(s), ${skipped} skipped, ${updated} updated.`,stats,rows:rows.map(row=>({...row})),source:source.join("\n")};
 }
-export const dbmsModels={declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+function externalProjection(input){
+  const role=option(input.role,["payroll","directory"]),salary=integer(input.salary,0,1000000),person=name(input.person);
+  const fields=role==="payroll"?{name:person,salary}:{name:person};
+  return {frames:[
+    frame("Read the conceptual record","The example employee relation has name and salary.",[cell("Name",person),cell("Salary",salary)]),
+    frame("Select the external view","Payroll exposes salary; directory exposes name only. Actual access requires database permissions on the underlying relation and views.",Object.entries(fields).map(([k,v])=>cell(k,v)))
+  ],result:Object.keys(fields).join(",")};
+}
+function storageAbstraction(input){
+  const layout=option(input.layout,["heap","btree"]),id=integer(input.id,1,3);
+  const records=[{id:1,name:"Anu"},{id:2,name:"Dev"},{id:3,name:"Mira"}];
+  return {frames:[
+    frame("Choose a conceptual storage organization","The heap and B-tree are illustrative physical organizations. They do not imply a particular optimizer decision.",[cell("Organization",layout),cell("Query","SELECT name FROM Student WHERE id = "+id)]),
+    frame("Preserve the logical result","The requested row has the same logical values regardless of storage organization. No actual database I/O or timing is measured.",[cell("Name",records[id-1].name)])
+  ],result:records[id-1].name};
+}
+function logicalIndependence(input){
+  const layout=option(input.layout,["single","split"]),id=integer(input.id,1,3);
+  const people=[{id:1,name:"Anu",dept:"IT"},{id:2,name:"Dev",dept:"HR"},{id:3,name:"Mira",dept:"IT"}];
+  const person=people[id-1];
+  return {frames:[
+    frame("Choose internal logical representation","The original relation stores name and department together. A split stores Student and StudentDepartment with matching IDs.",[cell("Representation",layout),cell("Student ID",id)]),
+    frame("Expose the original interface","In this example every student has one department row. A join on the declared ID restores the old projection after the split.",[cell("Name",person.name),cell("Department",person.dept)])
+  ],result:person.name+","+person.dept};
+}
+function catalogStatistics(input){
+  const rows=integer(input.rows,0,1000000),percent=integer(input.percent,0,100),matches=Math.round(rows*percent/100);
+  return {frames:[
+    frame("Read the catalog estimate","This example supplies estimated cardinality and selectivity. A real optimizer consults catalog statistics, which can be stale.",[cell("Estimated rows",rows),cell("Estimated selectivity %",percent)]),
+    frame("Distinguish estimates from execution","Multiply estimated cardinality by selectivity and round to a whole row in this simplified example. The estimate is not actual execution evidence.",[cell("Estimated matching rows",matches),cell("Observed rows","not measured")])
+  ],result:matches};
+}
+function conceptualEnrollment(input){
+  const students=String(input.students).trim().split(",").map(v=>integer(v,1,9999));
+  const courses=String(input.courses).trim().split(",").map(v=>integer(v,1,9999));
+  if(students.length>8||courses.length>8||new Set(students).size!==students.length||new Set(courses).size!==courses.length)throw Error("Use 1–8 distinct student and course IDs.");
+  const pairs=rows(input.enrollments,2).map(([s,c])=>[integer(s,1,9999),integer(c,1,9999)]);
+  const valid=[],seen=new Set();
+  for(const [s,c] of pairs){const key=s+":"+c;if(students.includes(s)&&courses.includes(c)&&!seen.has(key)){seen.add(key);valid.push([s,c]);}}
+  return {frames:[
+    frame("Read the conceptual entities","Student and Course are independent entity sets.",[cell("Student IDs",students.join(",")),cell("Course IDs",courses.join(","))]),
+    frame("Resolve the Enrollment relationship","Each enrollment references existing entities and a student-course pair may appear only once.",valid.map(([s,c])=>cell("Enrollment",s+":"+c)))
+  ],result:valid.length,rows:valid};
+}
+export const dbmsModels={externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
