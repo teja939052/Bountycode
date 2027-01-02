@@ -72,19 +72,11 @@ async def record_activity(
     activity: dict,
     user=Depends(get_current_user),
 ):
-    """Record a role activity and fan-out to mastery/SRS/Diamonds."""
-    from app.services.role_content_service import record_role_activity
-    result = await record_role_activity(
-        user_id=user["id"],
-        role_id=role_id,
-        activity_type=activity.get("type", "exercise"),
-        activity_id=activity.get("activity_id", ""),
-        passed=activity.get("passed", False),
-        score=activity.get("score", 100.0),
-        time_spent=activity.get("time_spent", 0),
-        role=role_id,
+    """Do not accept client-supplied pass or score as learning evidence."""
+    raise HTTPException(
+        status_code=503,
+        detail="Role activity evidence is unavailable until it is bound to a reviewed server-graded encounter",
     )
-    return {"success": True, "data": result}
 
 
 @router.get("/{role_id}/next")
