@@ -13,7 +13,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from app.models.learning import LearningAttempt
 from app.models.gamification import StreakRecord
-from app.services.skill_assessment import get_user_skills, get_readiness_score
+from app.services.skill_assessment import get_user_skills, project_readiness, summarize_skill_progress
 from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 
 router = APIRouter(prefix="/api/v1/progress", tags=["progress"])
@@ -28,13 +28,11 @@ async def get_progress_overview(user=Depends(get_current_user), session: AsyncSe
 
     user_id = UUID(str(uid))
     skills = await get_user_skills(str(uid))
-    readiness = await get_readiness_score(str(uid))
+    readiness = project_readiness(str(uid), skills)
     due_reviews = await get_due_reviews(str(uid), limit=5)
     open_repairs = await get_open_repairs(str(uid))
 
-    mastered = [s for s in skills if s.get("mastery_probability", 0) >= 0.80]
-    developing = [s for s in skills if 0.30 <= s.get("mastery_probability", 0) < 0.80]
-    not_assessed = [s for s in skills if s.get("status") == "insufficient_evidence"]
+    counts = summarize_skill_progress(skills)
     assessed_skills = int(readiness.get("assessed_skills") or 0)
     recent_rows = (await session.execute(
         select(LearningAttempt.id, LearningAttempt.question_id, LearningAttempt.activity_type,
@@ -55,9 +53,9 @@ async def get_progress_overview(user=Depends(get_current_user), session: AsyncSe
     return {
         "user_id": str(uid),
         "total_skills": len(skills),
-        "skills_mastered": len(mastered),
-        "skills_developing": len(developing),
-        "skills_not_assessed": len(not_assessed),
+        "skills_mastered": counts["mastered"],
+        "skills_developing": counts["developing"],
+        "skills_not_assessed": counts["not_assessed"],
         "overall_readiness": readiness.get("overall_readiness") if assessed_skills else None,
         "readiness_level": readiness.get("readiness_level", "not_assessed"),
         "assessed_skills": assessed_skills,
@@ -142,16 +140,16 @@ async def get_topic_progress(user=Depends(get_current_user)):
             topics[topic] = {"skills": [], "avg_mastery": None,
                              "mastered": 0, "assessed_skills": 0, "not_assessed_skills": 0}
         topics[topic]["skills"].append(skill)
-        if skill.get("status") == "insufficient_evidence":
+        if skill.get("status") not in {"mastered", "developing"}:
             topics[topic]["not_assessed_skills"] += 1
             continue
         topics[topic]["assessed_skills"] += 1
-        if skill.get("mastery_probability", 0) >= 0.80:
+        if skill.get("status") == "mastered":
             topics[topic]["mastered"] += 1
 
     for data in topics.values():
         assessed = [skill["mastery_probability"] for skill in data["skills"]
-                    if skill.get("status") != "insufficient_evidence"]
+                    if skill.get("status") in {"mastered", "developing"}]
         if assessed:
             data["avg_mastery"] = round(sum(assessed) / len(assessed) * 100, 1)
 
