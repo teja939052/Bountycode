@@ -50,7 +50,7 @@ def resolve_preview(slug):
             "canonical_skill": package.skill_id, "content_version": package.content_version,
             "estimated_minutes": package.estimated_minutes, "steps": steps, "diamonds": 0}
 
-def teaching_view(parameters):
+def teaching_view(parameters, *, reveal_sequence_next=False):
     """Only called after a formative response is committed. No user-defined fixtures."""
     p = parameters
     model = p.get("model_inputs", {})
@@ -75,7 +75,16 @@ def teaching_view(parameters):
         original = number(p["final_value"]) / ((1+a/100)*(1+b/100))
         return {"kind": "quantitative", "states": [{"label": "Original quantity", "value": str(original)}]}
     if recipe == "reasoning_evidence" and "terms" in model:
-        return {"kind": "quantitative", "states": [{"label": "Next term under constant-difference rule", "value": str(arithmetic_series_next(model["terms"]))}]}
+        terms = model["terms"]
+        next_term = arithmetic_series_next(terms)
+        differences = [right - left for left, right in zip(terms, terms[1:])]
+        states = [{"label": f"Observed term {index + 1}", "value": str(value)}
+                  for index, value in enumerate(terms)]
+        states.extend({"label": f"Difference {index + 1} → {index + 2}", "value": str(value)}
+                      for index, value in enumerate(differences))
+        if reveal_sequence_next:
+            states.append({"label": "Next term under the stated constant-difference rule", "value": str(next_term)})
+        return {"kind": "quantitative", "states": states}
     return {"kind": "evidence", "evidence_frames": evidence_frames(p), "message": "Compare your reasoning with the authored hint. This response is not automatically graded."}
 
 def _percentage_prediction(step):
@@ -145,7 +154,10 @@ def check_action(step, state, action, payload):
             return None, "prism_choice_required"
         if _percentage_prediction(step):
             return _percentage_commit(step,payload)
-        return {"committed": True, "view": teaching_view(step["simulation_parameters"])}, None
+        reveal_sequence_next = step.get("title") not in {"Feel", "Discover"}
+        return {"committed": True, "view": teaching_view(
+            step["simulation_parameters"], reveal_sequence_next=reveal_sequence_next
+        )}, None
     if state and state.get("phase") in {"probe","retest"}:
         return _percentage_followup(state,action,payload) if action in {"prism_probe","prism_retest"} else (None,"prism_followup_required")
     if action == "prism_continue" and state and state.get("committed"):

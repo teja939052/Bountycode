@@ -86,3 +86,28 @@ class TestPrismPreview(unittest.TestCase):
         assert error is None and state["view"]["kind"]=="percentage"
         assert "not independent evidence" in state["view"]["message"]
         assert check_action(step,state,"prism_continue",payload)==(state,None)
+
+def test_number_series_holds_continuation_until_prediction_commit():
+    package = _load("reasoning.number_series.01")
+    assert package is not None
+    for activity in package.activities[:2]:
+        step = {"id": f"prism-preview.number_series_01_{activity.id}",
+                "title": activity.personalization_metadata["golden_stage"],
+                "simulation_parameters": activity.parameters}
+        payload = {"prism_step_id": step["id"], "prism_response": "I compared the terms"}
+        if activity.parameters.get("options"):
+            payload["selected_option_id"] = "uncertain"
+        state, error = check_action(step, None, "prism_commit", payload)
+        assert error is None
+        assert [row["value"] for row in state["view"]["states"]] == ["4", "9", "14", "19", "5", "5", "5"]
+
+    activity = package.activities[2]
+    step = {"id": "prism-preview.number_series_01_predict", "title": "Predict",
+            "simulation_parameters": activity.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "The differences are constant",
+    })
+    assert error is None
+    assert state["view"]["states"][-1] == {
+        "label": "Next term under the stated constant-difference rule", "value": "24"
+    }
