@@ -59,3 +59,53 @@ async def test_scalar_subquery_cardinality_matches_postgres_and_lesson_model():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_in_subquery_null_membership_matches_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_in_subquery_"+uuid4().hex
+    cases=[
+        {"candidate":"3","values":""},
+        {"candidate":"3","values":"2,3,NULL"},
+        {"candidate":"4","values":"2,3,NULL"},
+        {"candidate":"NULL","values":""},
+        {"candidate":"NULL","values":"2"},
+    ]
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE subquery_values(value integer)")
+        observed=[]
+        for case in cases:
+            await connection.execute("DELETE FROM subquery_values")
+            values=[] if not case["values"] else [None if v.strip().upper()=="NULL" else int(v) for v in case["values"].split(",")]
+            if values:
+                await connection.executemany("INSERT INTO subquery_values VALUES ($1)",[(value,) for value in values])
+            result=await connection.fetchval(
+                "SELECT ($1::integer) IN (SELECT value FROM subquery_values)",
+                None if case["candidate"]=="NULL" else int(case["candidate"]))
+            observed.append("UNKNOWN" if result is None else str(result).upper())
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(input=>runLab('sqlInSubquery',input).result)));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert observed==modeled==["FALSE","TRUE","UNKNOWN","FALSE","UNKNOWN"]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
