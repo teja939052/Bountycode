@@ -138,3 +138,12 @@ it("reveals only customers with no matching order in an anti-join",async()=>{
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers without orders: [3]");
 });
+
+
+it("renders employee and manager roles from one table",async()=>{
+  render(<ConceptExperiment skill="sql.self_join" lessonId="kinetic.sql.extension.054.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict employee IDs that have a manager (e.g. [2, 3])"),{target:{value:"[2,3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Employees with a manager: [2,3]");
+  expect(screen.getByRole("region",{name:"Match employees with their managers"})).toBeTruthy();
+});

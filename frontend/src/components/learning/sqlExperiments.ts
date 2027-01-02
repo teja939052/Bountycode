@@ -129,5 +129,17 @@ export const sqlExperiments={
       {key:"whereRightIsNull",label:"Keep unmatched rows",initial:"true",help:"WHERE right-key IS NULL keeps only rows with no order match."},
     ],
   },
+
+  "kinetic.sql.extension.054.v3":{
+    engine:"sqlJoin",
+    title:"Match employees with their managers",
+    predictionLabel:"Predict employee IDs that have a manager (e.g. [2, 3])",
+    predictionProjection:"self-join-reporting-ids",
+    resultLabel:"Employees with a manager",
+    fields:[
+      {key:"employees",label:"Employee ID, manager ID and name",initial:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",help:"Enter employee-id:manager-id-or-NULL:name rows. Manager IDs refer to employee IDs in this same table."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps employees whose manager ID is NULL or does not match an employee."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}

@@ -129,3 +129,18 @@ it("selects only unmatched left rows with WHERE right-key IS NULL",()=>{
  expect(model.frames.at(-1).detail).toContain("non-null right key IS NULL");
  expect(()=>runLab("sqlJoin",{left:"1",right:"1",mode:"LEFT",whereRightIsNull:"true"})).toThrow("Right-key IS NULL requires a WHERE filter");
 });
+
+
+it("joins employee and manager roles from one employees table",()=>{
+ const model=runLab("sqlJoin",{
+  employees:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",
+  mode:"LEFT",
+ });
+ expect(model.result).toEqual([
+  [[1,"Asha"],null],
+  [[2,"Ben"],[1,"Asha"]],
+  [[3,"Chen"],[1,"Asha"]],
+  [[4,"Dev"],null],
+ ]);
+ expect(projectPrediction(model,"self-join-reporting-ids")).toEqual([2,3]);
+});
