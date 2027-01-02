@@ -34,3 +34,24 @@ it("distinguishes global prefix weight from the changed local starting weight",a
  fireEvent.keyDown(screen.getByRole("group",{name:"Replay keyboard controls"}),{key:"End"});
  expect(screen.getByRole("img",{name:/Value arithmetic operations/})).toBeTruthy();
 });
+
+it("explains a signed counterexample without accepting an invalid lower bound",async()=>{
+ render(<ConceptExperiment skill="dsa.prefix_sum" lessonId="kinetic.dsa.pattern.prefix.20.v5"/>);
+ const prediction=await screen.findByLabelText(/Predict the first reaching prefix length/);
+ fireEvent.change(screen.getByLabelText("Signed values"),{target:{value:"4,-6,3"}});
+ fireEvent.change(screen.getByLabelText("Target threshold"),{target:{value:"2"}});
+ fireEvent.change(prediction,{target:{value:"1"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*First reaching length: 1/)).toBeTruthy();
+ fireEvent.keyDown(screen.getByRole("group",{name:"Replay keyboard controls"}),{key:"End"});
+ expect(screen.getByText(/Negative increments break monotonicity/)).toBeTruthy();
+});
+it("supports all equilibrium matches, not only the first",async()=>{
+ render(<ConceptExperiment skill="dsa.prefix_sum" lessonId="kinetic.dsa.pattern.prefix.21.v5"/>);
+ const prediction=await screen.findByLabelText(/Predict the first matching index/);
+ fireEvent.change(screen.getByLabelText("Signed values"),{target:{value:"0,0,0"}});
+ fireEvent.change(screen.getByLabelText("Tie policy"),{target:{value:"all"}});
+ fireEvent.change(prediction,{target:{value:"0,1,2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Balance result: \[0,1,2\]/)).toBeTruthy();
+});

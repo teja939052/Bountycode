@@ -11,6 +11,7 @@ import {cIntegerPromotions} from './cIntegerPromotions.mjs';
 import {breakEvenModels} from './breakEven.mjs';
 import {referenceSemantics} from './referenceSemantics.mjs';
 import {prefixParityQueries,weightedPrefixQueries} from './dsaPrefixRange.mjs';
+import {countPrefixesBelow,firstPrefixReaching,equilibriumIndices} from './dsaPrefixSearch.mjs';
 // BountyCode teaching-only deterministic lab runtime. Never a source of assessment evidence.
 const MAX=32;
 function num(v,min=-100000,max=100000){if(typeof v==='string'&&!v.trim())throw Error('Enter a number.');const x=Number(v);if(!Number.isSafeInteger(x)||x<min||x>max)throw Error(`Use whole numbers from ${min} to ${max}.`);return x}
@@ -462,6 +463,6 @@ Object.assign(E,{dnsResolution});
 Object.assign(E,cIntegerPromotions);
 Object.assign(E,breakEvenModels);
 Object.assign(E,referenceSemantics);
-Object.assign(E,{prefixParityQueries,weightedPrefixQueries});
+Object.assign(E,{prefixParityQueries,weightedPrefixQueries,countPrefixesBelow,firstPrefixReaching,equilibriumIndices});
 export const engineNames=Object.freeze(Object.keys(E).filter(x=>!['graphTraversal','stringDP'].includes(x)));
 export function runLab(name,values){if(!engineNames.includes(name))throw Error('Unknown teaching engine.');const result=E[name](values);if(result.frames.length>600)throw Error('Too many animation frames.');return result}
