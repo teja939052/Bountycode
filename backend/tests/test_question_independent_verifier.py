@@ -23,6 +23,29 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_exact_monthly_mean_and_sorted_binary_search_complexity(self):
+        mean_prompt = "A chart shows sales of 100, 120, 150, and 180 units over four months. What is the average monthly sales?"
+        mean = exact_oracle(mean_prompt)
+        self.assertIsNotNone(mean)
+        self.assertEqual((mean.kind, mean.answer), ("monthly_sales_mean", Fraction(275, 2)))
+        mean_payload = {"type": "mcq", "question": mean_prompt,
+                        "options": ["130", "135", "137.5", "145"], "correct_index": 2,
+                        "correct_answer": "137.5"}
+        self.assertEqual(verify_payload("fixture-monthly-mean", mean_payload)["status"], "passed")
+
+        complexity_prompt = "What is the time complexity of binary search on a sorted array?"
+        complexity = exact_oracle(complexity_prompt)
+        self.assertIsNotNone(complexity)
+        self.assertEqual((complexity.kind, complexity.answer), ("binary_search_sorted_array", "O(log n)"))
+        complexity_payload = {"type": "mcq", "question": complexity_prompt,
+                              "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+                              "correct_index": 1, "correct_answer": "O(log n)"}
+        self.assertEqual(verify_payload("fixture-binary-search", complexity_payload)["status"], "passed")
+
+    def test_monthly_mean_rejects_count_mismatch_and_binary_search_requires_sorted_input(self):
+        self.assertIsNone(exact_oracle("A chart shows sales of 100, 120, and 150 units over four months. What is the average monthly sales?"))
+        self.assertIsNone(exact_oracle("What is the time complexity of binary search on an unsorted array?"))
+
     def test_exact_ratio_count_and_reciprocal_square_identity(self):
         ratio = exact_oracle("The ratio of boys to girls is 7:5 and there are 36 students. How many boys are there?")
         self.assertIsNotNone(ratio)

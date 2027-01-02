@@ -75,10 +75,15 @@ class IntakeAuditTests(TestCase):
         self.assertEqual(mean, Fraction(275, 2))
         self.assertEqual(average["correct_answer"], "137.5")
 
-        for row in (stack, search, average):
+        for row, kind in ((stack, None), (search, "binary_search_sorted_array"),
+                          (average, "monthly_sales_mean")):
             evidence = verify_placement_projection(row)
-            self.assertEqual(evidence["status"], "blocked")
-            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+            if kind is None:
+                self.assertEqual(evidence["status"], "blocked")
+                self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+            else:
+                self.assertEqual(evidence["status"], "passed")
+                self.assertEqual(evidence["oracle_kind"], kind)
 
     def test_placement_verbal_near_duplicates_and_missing_passage_remain_blocked(self):
         root = PLACEMENT_SOURCE.parent

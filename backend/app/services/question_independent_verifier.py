@@ -192,6 +192,29 @@ def exact_oracle(prompt: object) -> Oracle | None:
                       f"The requested {requested} count is {_fmt(selected)} parts = {_fmt(answer)}.",
                       ("Add both ratio parts to get the total number of equal parts.",
                        "Find the people in one part, then multiply by the requested side's parts."))
+    m = _match(rf"a chart shows sales of ({NUM}(?:,\\s*{NUM})*(?:,\\s*and\\s*{NUM})?) units? over ([a-z]+|\\d{{1,2}}) months?\\. what is the average monthly sales\\?", text)
+    if m:
+        values = [_number(value.strip()) for value in re.sub(r",\\s*and\\s*", ",", m[1]).split(",")]
+        month_counts = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                        "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                        "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+                        "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+                        "nineteen": 19, "twenty": 20}
+        month_text = m[2].casefold()
+        months = int(month_text) if month_text.isdigit() else month_counts.get(month_text, 0)
+        if months != len(values) or months < 1 or any(value < 0 for value in values):
+            return None
+        answer = sum(values, Fraction(0)) / months
+        return Oracle("monthly_sales_mean", answer,
+                      (sum(values, Fraction(0)), max(values), min(values), answer * (months - 1)), "units",
+                      f"Add the {months} monthly values = {_fmt(sum(values, Fraction(0)))} units. "
+                      f"Average = {_fmt(sum(values, Fraction(0)))}/{months} = {_fmt(answer, 'units')}.",
+                      ("Include one value for each month.", "Add all months and divide by the number of months."))
+    if _match(r"what is the time complexity of binary search on a sorted array\\?", text):
+        return Oracle("binary_search_sorted_array", "O(log n)", ("O(1)", "O(n)", "O(n log n)"), "",
+                      "Binary search halves the remaining sorted search interval each iteration, so its worst-case time is O(log n).",
+                      ("Each comparison rules out roughly half the remaining positions.",
+                       "Count how many times n can be halved before one position remains."))
     m = _match(rf"if x \\+ 1/x = ({NUM}), what is x\\^2 \\+ 1/x\\^2\\?", text)
     if m:
         reciprocal_sum = _number(m[1])
