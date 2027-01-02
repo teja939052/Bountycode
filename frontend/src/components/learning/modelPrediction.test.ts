@@ -802,6 +802,18 @@ it("preserves a process register snapshot across the existing context-switch tra
  expect(()=>runLab(profile.engine,{pc:"120",other:"300",registers:"R1:4|R1:8"})).toThrow(/distinct/);
 });
 
+it("maps each conceptual OSI layer to its data unit without claiming exact protocol fit",()=>{
+ const profile=capabilityProfiles()["kinetic.cn.001.v2"];
+ expect(profile.engine).toBe("networkLayer");
+ const units={application:"data",presentation:"data",session:"data",transport:"segment",network:"packet",link:"frame",physical:"bits"};
+ for(const [layer,unit] of Object.entries(units)){
+  const model=runLab(profile.engine,{layer,medium:"fiber"});
+  expect(model.result,layer).toBe(unit);
+  expect(model.frames[0].detail).toContain("conceptual seven-layer reference");
+ }
+ expect(runLab(profile.engine,{layer:"physical",medium:"radio"}).frames[1].detail).toContain("radio signals");
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
