@@ -15,8 +15,8 @@ async def test_system_design_evaluation_uses_bounded_formative_reward_score(monk
         assert "not mastery evidence" in instruction
         return "evaluation"
 
-    async def record_practice(user_id, activity, score):
-        calls.append((user_id, activity, score))
+    async def record_practice(user_id, activity, score, **kwargs):
+        calls.append((user_id, activity, score, kwargs))
 
     monkeypatch.setattr(system_design_tests, "chat_completion", chat_completion)
     monkeypatch.setattr(system_design_tests, "parse_json", lambda _raw: {"score": 6.5})
@@ -27,7 +27,15 @@ async def test_system_design_evaluation_uses_bounded_formative_reward_score(monk
         user={"id": "learner-fixture"},
     )
     assert result == {"score": 6.5}
-    assert calls == [("learner-fixture", "system_design", 6.5)]
+    assert len(calls) == 1
+    user_id, activity, score, kwargs = calls[0]
+    assert (user_id, activity, score) == ("learner-fixture", "system_design", 6.5)
+    assert kwargs["metadata"] == {
+        "question_id": "fixture", "time_taken_seconds": 60,
+        "source": "system_design_tests",
+    }
+    assert kwargs["idempotency_key"].startswith("system-design:")
+    assert len(kwargs["idempotency_key"]) == len("system-design:") + 64
 
 
 @pytest.mark.asyncio
