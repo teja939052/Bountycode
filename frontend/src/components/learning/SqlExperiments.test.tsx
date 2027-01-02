@@ -111,6 +111,7 @@ it("shows unmatched left rows with NULL on the right",async()=>{
   fireEvent.change(await screen.findByLabelText("Predict the number of customer rows retained"),{target:{value:"4"}});
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
+  fireEvent.click(screen.getByRole("button",{name:"Next"}));
   expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
 });
 
@@ -213,6 +214,7 @@ it("renders EXISTS as one result per customer, independent of projection",async(
   render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.062.v3"/>);
   fireEvent.change(await screen.findByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"}});
   fireEvent.change(screen.getByLabelText("Subquery select-list expression"),{target:{value:"NULL"}});
+  fireEvent.change(screen.getByLabelText("Predict customer IDs with a paid order"),{target:{value:"[1,2,4]"} });
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
   expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();
