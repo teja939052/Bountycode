@@ -130,3 +130,56 @@ it("shows WHERE removing NULL-extended rows after a LEFT JOIN",async()=>{
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows after WHERE: 2");
 });
+
+
+it("reveals only customers with no matching order in an anti-join",async()=>{
+  render(<ConceptExperiment skill="sql.left_join" lessonId="kinetic.sql.extension.053.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with no order (e.g. [3])"),{target:{value:"[3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers without orders: [3]");
+});
+
+
+it("renders employee and manager roles from one table",async()=>{
+  render(<ConceptExperiment skill="sql.self_join" lessonId="kinetic.sql.extension.054.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict employee IDs that have a manager (e.g. [2, 3])"),{target:{value:"[2,3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Employees with a manager: [2,3]");
+  expect(screen.getByRole("region",{name:"Match employees with their managers"})).toBeTruthy();
+});
+
+
+it("renders all color-size combinations in a CROSS JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.self_join" lessonId="kinetic.sql.extension.055.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of color/size pairs"),{target:{value:"12"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Catalog combinations: 12");
+  expect(screen.getByRole("region",{name:"Build the color and size catalog"})).toBeTruthy();
+});
+
+
+it("shows matched and either-side-only records in a FULL JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.056.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows in the full reconciliation"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Reconciliation rows: 4");
+  expect(screen.getByRole("region",{name:"Reconcile both catalogs"})).toBeTruthy();
+});
+
+
+it("shows unmatched customers retained by a RIGHT JOIN",async()=>{
+  render(<ConceptExperiment skill="sql.inner_join" lessonId="kinetic.sql.extension.057.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict rows after keeping all customers"),{target:{value:"5"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Right-preserved order/customer rows: 5");
+  expect(screen.getByRole("region",{name:"Keep every customer"})).toBeTruthy();
+});
+
+
+it("renders the scalar subquery cardinality experiment",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.058.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the scalar result (number, NULL, or ERROR)"),{target:{value:"42"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scalar subquery result: 42");
+  expect(screen.getByRole("region",{name:"Check scalar subquery cardinality"})).toBeTruthy();
+});
