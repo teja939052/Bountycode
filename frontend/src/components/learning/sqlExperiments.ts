@@ -155,6 +155,17 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.070.v3":{
+    engine:"sqlPrimaryKey",
+    title:"Enforce primary key identity",
+    predictionLabel:"Predict accepted rows under the primary key",
+    predictionProjection:"primary-key-accepted-count",
+    resultLabel:"Accepted primary-key rows",
+    fields:[
+      {key:"rows",label:"Key:value insert attempts",initial:"1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC",help:"Each row is a separate insert attempt. Primary keys must be non-NULL and unique."},
+    ],
+  },
+
   "kinetic.sql.extension.069.v3":{
     engine:"sqlSetUnion",
     title:"Keep rows found only on the left",

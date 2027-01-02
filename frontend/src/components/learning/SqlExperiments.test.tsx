@@ -283,3 +283,12 @@ it("renders distinct rows remaining after EXCEPT",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct left-only rows: 2");
   expect(screen.getByRole("region",{name:"Keep rows found only on the left"})).toBeTruthy();
 });
+
+
+it("renders primary key acceptance and rejection attempts",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.070.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under the primary key"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted primary-key rows: 3");
+  expect(screen.getByRole("region",{name:"Enforce primary key identity"})).toBeTruthy();
+});

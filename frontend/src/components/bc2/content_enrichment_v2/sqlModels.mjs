@@ -284,4 +284,21 @@ function sqlSetUnion(input){
   return {frames,result:rows.length,rows};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion};
+function sqlPrimaryKey(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 key:value insert attempts.");
+  const accepted=[],seen=new Set(),frames=[];
+  entries.forEach((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2)throw Error("Use integer-or-NULL-key:value rows.");
+    const rawKey=fields[0].trim(),value=fields[1].trim(),key=rawKey.toUpperCase()==="NULL"?null:whole(rawKey,-100000,100000);
+    if(!/^[A-Za-z0-9_-]{1,16}$/.test(value))throw Error("Use a short value label.");
+    const duplicate=key!==null&&seen.has(key),status=key===null?"REJECT: primary key cannot be NULL":duplicate?"REJECT: duplicate primary key":"ACCEPT";
+    if(status==="ACCEPT"){seen.add(key);accepted.push({id:accepted.length+1,key,value})}
+    frames.push(frame("Attempt one insert",`Attempt ${index+1} is evaluated independently under standard primary-key rules: ${status}.`,[{id:index+1,key:key??"NULL",value,status}]));
+  });
+  frames.push(frame("Inspect accepted rows",`${accepted.length} row(s) satisfy the non-NULL, unique key constraint.`,accepted));
+  return {frames,result:accepted.length,rows:accepted};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey};

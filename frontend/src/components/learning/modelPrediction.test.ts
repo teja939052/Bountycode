@@ -297,3 +297,13 @@ it("returns distinct left-only rows for EXCEPT, including NULL semantics",()=>{
  expect(projectPrediction(model,"union-row-count")).toBe(2);
  expect(runLab("sqlSetUnion",{left:"NULL,NULL,1",right:"2",mode:"EXCEPT"}).rows.map(row=>row.value)).toEqual([null,1]);
 });
+
+
+it("rejects NULL and duplicate primary keys while accepting unique keys",()=>{
+ const model=runLab("sqlPrimaryKey",{rows:"1:orderA,2:orderB,2:duplicate,NULL:missing,3:orderC"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({key,value})=>[key,value])).toEqual([[1,"orderA"],[2,"orderB"],[3,"orderC"]]);
+ expect(model.frames[2].detail).toContain("duplicate primary key");
+ expect(model.frames[3].detail).toContain("cannot be NULL");
+ expect(projectPrediction(model,"primary-key-accepted-count")).toBe(3);
+});
