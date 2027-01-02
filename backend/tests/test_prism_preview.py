@@ -1292,3 +1292,14 @@ def test_memo_predict_concludes_only_the_stated_priority_and_parts_facts():
     interpretations = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Interpretation"]
     assert "The order matches the due-date priority and its parts are confirmed ready." in interpretations
     assert not any("can be started" in value for value in interpretations)
+
+
+def test_paragraph_transfer_does_not_show_a_completed_order_before_reveal():
+    activity = _load("english.para_jumbles.01").activities[5]
+    hidden = teaching_view(activity.parameters)["evidence_frames"]
+    shown = str(hidden)
+    assert "C → B → A → D" not in shown
+    assert "C precedes B" not in shown
+    assert len(hidden) == 2
+    revealed = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert any("C → B → A → D" in str(frame) for frame in revealed)
