@@ -188,6 +188,21 @@ async def test_catalog_counts_family_variants_once_and_flags_unmapped_ordinary(c
         "skill_id": "python.variables", "available": 2, "next_kind": "ordinary", "unmapped_family_count": 1}]
 
 @pytest.mark.asyncio
+async def test_catalog_passes_persisted_exposures_into_reserved_inventory(context, monkeypatch):
+    uid, _, q, session, _ = context
+    q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
+        "family": "test-only-family", "components": ["python.variables.assignment"]}
+    inventory = AsyncMock(return_value=[q])
+    monkeypatch.setattr(assessment, "reserved_assessment_items", inventory)
+    monkeypatch.setattr(assessment, "_sessions", AsyncMock(return_value=[]))
+    monkeypatch.setattr(assessment, "_languages", AsyncMock(return_value=["python"]))
+    monkeypatch.setattr(assessment, "_seen", AsyncMock(return_value=set()))
+    monkeypatch.setattr(assessment, "_seen_families", AsyncMock(return_value={"persisted-choice-fingerprint"}))
+    session.execute.return_value = SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: ["python.variables"]))
+    await assessment.catalog(session, uid)
+    inventory.assert_awaited_once_with(session, None, seen_families={"persisted-choice-fingerprint"})
+
+@pytest.mark.asyncio
 async def test_exact_exposure_alias_with_different_family_blocks_grade(context):
     uid, row, q, session, writer = context
     q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
