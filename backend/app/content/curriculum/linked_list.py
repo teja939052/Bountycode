@@ -130,8 +130,8 @@ LINKED_LIST_LESSON: Dict[str, Any] = {
     "deterministic_answer_key": {
         "ll_practice_1": 2,
         "ll_practice_2": 0,
-        "ll_assess_1": 1,
-        "ll_assess_2": 1,
+        "ll_assess_1": 2,
+        "ll_assess_2": 0,
         "transfer_task": "Use a doubly linked list where each node has prev and next pointers. To undo, move current = current.prev.",
     },
     "source_provenance": {
@@ -145,7 +145,9 @@ LINKED_LIST_LESSON: Dict[str, Any] = {
             "It is not a claim about a private employer question bank."
         ),
     },
-    "review_state": "human_reviewed",
+    # This authored source changed after its earlier review claim; keep it
+    # non-reviewed until a human rechecks the revised assessment items.
+    "review_state": "unverified",
     "accessibility_metadata": {
         "color_blind_safe": True,
         "screen_reader_friendly": True,
