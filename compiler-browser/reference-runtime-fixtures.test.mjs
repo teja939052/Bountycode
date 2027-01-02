@@ -8,6 +8,7 @@ import {scannerReferenceFixtures,triangularReferenceFixtures} from "./reference-
 import {instrumentSource,terminalRuntimeTrace} from "./host/bountyforge/runtime-trace.mjs";
 import {PYTHON_TRACE_SETUP,projectPythonTrace} from "./host/bountyforge/python-trace.mjs";
 import {PYTHON_AST_SOURCE,projectPythonAst} from "./host/bountyforge/python-ast.mjs";
+import {observedLinePath} from "../frontend/src/utils/runtimeEvidence.mjs";
 
 test("real reference browser fixtures retain source contracts and fail closed for unsupported Java line tracing",()=>{
  const fixtures=scannerReferenceFixtures();assert.equal(fixtures.length,3);
@@ -55,6 +56,10 @@ print(json.dumps({'raw':json.dumps(__bf_trace_events,allow_nan=False),'traceTrun
   const data=JSON.parse(run.stdout);
   const result={success:true,exit_code:0,stdout:data.stdout,trace:{...projectPythonTrace(data),parsedSyntax:projectPythonAst(data.parsedEvidence,source)}};
   check(result);
+  const path=observedLinePath(result.trace.events,result.trace.events.length-1);
+  const n=source.startsWith("n = 4")?6:0;
+  assert.equal(path.visits.filter(v=>v.line===5).length,n);
+  assert.equal(path.edges.filter(e=>e.fromLine===4&&e.toLine===5).reduce((sum,e)=>sum+e.count,0),n);
   assert.throws(()=>check({...result,trace:{...result.trace,events:result.trace.events.filter(e=>e.payload?.phase!=="local-observation")}}),undefined,label+" must reject missing observed locals");
  }
 });

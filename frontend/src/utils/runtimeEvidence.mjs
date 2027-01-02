@@ -153,3 +153,30 @@ export function traceForActiveDraft(result, sourceCode, submittedRevision, activ
  if(!Number.isSafeInteger(submittedRevision)||submittedRevision<0||submittedRevision!==activeRevision)return undefined;
  return normalizeRuntimeTrace(result,sourceCode);
 }
+
+// Observed control-flow projection for validated runtime events. Consecutive
+// line callbacks within one recorded activation are evidence of a transition
+// between callbacks, not a static CFG edge or proof of an expression executing.
+// A call/resume or return/yield discards continuity for that activation.
+export function observedLinePath(events,index) {
+ const latest=new Map(),visits=[],edges=new Map();
+ if(!Array.isArray(events)||!Number.isSafeInteger(index)||index<0)return {visits,edges:[]};
+ for(let step=0;step<=index&&step<events.length&&step<MAX_RUNTIME_EVENTS;step++){
+  const event=events[step],p=event?.payload;
+  if(event?.evidence!=="runtime-trace"||typeof p?.frame!=="string"||typeof p.function!=="string")continue;
+  if((event.kind==="call"&&p.phase==="call-or-resume")||(event.kind==="operation"&&p.phase==="return-or-yield")){
+   latest.delete(p.frame);continue;
+  }
+  if(event.kind!=="operation"||p.phase!=="line-before"||!Number.isSafeInteger(event.line)||event.line<1)continue;
+  const previous=latest.get(p.frame);
+  const visit={step,line:event.line,frame:p.frame,functionName:p.function};
+  if(previous?.functionName===p.function){
+   visit.fromLine=previous.line;
+   const key=JSON.stringify([p.frame,p.function,previous.line,event.line]);
+   const edge=edges.get(key);
+   edges.set(key,{frame:p.frame,functionName:p.function,fromLine:previous.line,toLine:event.line,count:(edge?.count??0)+1,lastStep:step});
+  }
+  visits.push(visit);latest.set(p.frame,visit);
+ }
+ return {visits,edges:[...edges.values()].sort((a,b)=>b.lastStep-a.lastStep)};
+}

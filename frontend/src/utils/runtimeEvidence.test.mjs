@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft} from "./runtimeEvidence.mjs";
+import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft,observedLinePath} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};
 test("bounds output and strips untrusted verdicts",()=>{
@@ -122,4 +122,30 @@ test("parsed AST is exact-draft structural evidence, never an observed event",()
   {nodes:[ast.nodes[0],{...ast.nodes[1],span:{...ast.nodes[1].span,endColumn:8}}]},
  ]){const result=normalizeRuntimeTrace(traceEnvelope([observedEvent("actual",1)],{parsedSyntax:{...ast,...override}}),source);
   assert.equal(result.parsedSyntax,undefined);assert.equal(result.events.length,1);}
+});
+
+
+test("observed line path is prefix-bounded, isolates activations, and never joins separate resume segments",()=>{
+ const callback=(frame,fn,line,phase="line-before")=>({kind:phase==="call-or-resume"?"call":"operation",evidence:"runtime-trace",line,payload:{frame,function:fn,phase}});
+ const events=[
+  callback("outer","f",1,"call-or-resume"),callback("outer","f",2),
+  callback("inner","f",1,"call-or-resume"),callback("inner","f",2),
+  callback("inner","f",3),callback("inner","f",3,"return-or-yield"),
+  callback("outer","f",3),callback("outer","f",2),callback("outer","f",3),
+  callback("outer","f",3,"return-or-yield"),callback("outer","f",3,"call-or-resume"),
+  callback("outer","f",4),{...callback("outer","f",5),evidence:"authored-conceptual"},
+  callback("outer","f",6,"local-observation")
+ ];
+ assert.deepEqual(observedLinePath(events,-1),{visits:[],edges:[]});
+ const prefix=observedLinePath(events,5);
+ assert.deepEqual(prefix.visits.map(v=>[v.frame,v.line,v.fromLine]),[["outer",2,undefined],["inner",2,undefined],["inner",3,2]]);
+ assert.equal(prefix.edges.length,1);
+ const full=observedLinePath(events,events.length);
+ assert.deepEqual(full.visits.map(v=>[v.frame,v.line,v.fromLine]),[
+  ["outer",2,undefined],["inner",2,undefined],["inner",3,2],["outer",3,2],["outer",2,3],["outer",3,2],["outer",4,undefined]
+ ]);
+ assert.deepEqual(full.edges.map(e=>[e.frame,e.fromLine,e.toLine,e.count,e.lastStep]),[
+  ["outer",2,3,2,8],["outer",3,2,1,7],["inner",2,3,1,4]
+ ]);
+ assert.deepEqual(observedLinePath([{kind:"output",line:1,evidence:"runtime-trace",payload:{value:"x"}}],0),{visits:[],edges:[]});
 });

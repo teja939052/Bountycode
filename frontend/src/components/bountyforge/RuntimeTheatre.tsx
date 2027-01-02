@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { CompilerRuntimeTrace, ParsedSyntaxEvidence, VisualEvent } from "../../services/compilerVisualization";
 import {DEFAULT_SCENE_SPEED, SCENE_SPEEDS, useScenePlayback} from "../learning/useScenePlayback";
+import {observedLinePath} from "../../utils/runtimeEvidence.mjs";
 
 type RuntimeTheatreProps = {
   trace: CompilerRuntimeTrace;
@@ -15,7 +16,7 @@ type TheatreScene = {
   calls: string[];
   reads: number;
   outputs: string[];
-  operations: number;
+  observationEvents: number;
 };
 
 function sceneAt(events: VisualEvent[], index: number): TheatreScene {
@@ -25,7 +26,7 @@ function sceneAt(events: VisualEvent[], index: number): TheatreScene {
   const calls: string[] = [];
   let reads = 0;
   const outputs: string[] = [];
-  let operations = 0;
+  let observationEvents = 0;
   events.slice(0, index + 1).forEach((item) => {
     if (item.kind === "variable-write" && typeof item.payload?.name === "string") {
       const value = item.payload.value;
@@ -45,9 +46,9 @@ function sceneAt(events: VisualEvent[], index: number): TheatreScene {
     if (item.kind === "call") calls.push(item.label.replace(/^Observed\s+/i, ""));
     if (item.kind === "memory-read") reads += 1;
     if (item.kind === "output" && item.payload?.value !== undefined) outputs.push(String(item.payload.value));
-    if (item.kind === "operation") operations += 1;
+    if (item.kind === "operation") observationEvents += 1;
   });
-  return { variables: [...variables.entries()], locals:[...locals.values()], allocations, calls, reads, outputs, operations };
+  return { variables: [...variables.entries()], locals:[...locals.values()], allocations, calls, reads, outputs, observationEvents };
 }
 
 function kindTone(kind: VisualEvent["kind"]): string {
@@ -123,6 +124,35 @@ function ParsedSyntaxPanel({syntax,sourceLines,activeLine}:{syntax:ParsedSyntaxE
   </section>;
 }
 
+function ObservedControlFlow({events,index,seek,sourceLines}:{events:VisualEvent[];index:number;seek:(index:number)=>void;sourceLines?:string[]}){
+  const path=useMemo(()=>observedLinePath(events,index),[events,index]);
+  if(!events.some(event=>event.kind==="operation"&&event.payload?.phase==="line-before"))return null;
+  const recent=path.visits.slice(-8);
+  return <section className="mt-4 rounded-xl border border-[#dbe9df] bg-[#fbfdfb] p-3" aria-label="Observed source control flow">
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div><p className="text-sm font-bold text-[#17211b]">Observed line path</p><p className="mt-1 text-xs text-[#526158]">Only recorded before-line callbacks. The arrows connect consecutive observations within an activation; they are not unobserved branches or CPU operations.</p></div>
+      <span className="rounded border border-[#b9d9c3] bg-white px-2 py-1 font-mono text-xs text-[#1f7a5c]">{path.visits.length} line visits</span>
+    </div>
+    {recent.length===0?<p className="mt-3 text-xs text-[#718077]">No line callback reached at this step.</p>:<>
+      <ol className="mt-3 space-y-2" aria-label="Latest eight observed line visits">
+        {recent.map((visit,position)=><li key={visit.step} className="flex min-w-0 items-center gap-2">
+          <div aria-hidden="true" className="w-12 shrink-0 text-right font-mono text-xs text-[#718077]">{visit.fromLine===undefined?"first":`L${visit.fromLine} →`}</div>
+          <button type="button" onClick={()=>seek(visit.step)} aria-current={position===recent.length-1?"step":undefined} aria-label={`Jump to observed line ${visit.line}, event ${visit.step+1}, ${visit.frame}`}
+            className={"min-w-0 flex-1 rounded-lg border p-2 text-left "+(position===recent.length-1?"border-[#1f7a5c] bg-[#f4fbf5]":"border-[#dbe9df] bg-white hover:border-[#1f7a5c]")}>
+            <span className="block break-words font-mono text-xs font-bold text-[#1f7a5c]">L{visit.line} · {visit.functionName} · {visit.frame}</span>
+            {sourceLines?.[visit.line-1]!==undefined&&<span className="mt-1 block whitespace-pre-wrap break-words font-mono text-xs text-[#526158]">{sourceLines[visit.line-1]}</span>}
+          </button>
+        </li>)}
+      </ol>
+      {path.edges.length>0&&<div className="mt-3 overflow-x-auto"><p className="mb-2 text-xs font-bold text-[#526158]">Latest observed transitions · counts so far</p>
+        <table className="w-full text-left text-xs"><thead><tr className="border-b border-[#dbe9df] text-[#718077]"><th scope="col" className="p-1">Lines</th><th scope="col" className="p-1">Activation</th><th scope="col" className="p-1 text-right">Visits</th></tr></thead>
+          <tbody>{path.edges.slice(0,8).map(edge=><tr key={JSON.stringify([edge.frame,edge.functionName,edge.fromLine,edge.toLine])} className="border-b border-[#e3ece5]"><th scope="row" className="p-1 font-mono"><button type="button" onClick={()=>seek(edge.lastStep)} className="rounded px-1 py-1 text-[#315d8f] hover:underline" aria-label={`Jump to latest observed transition from line ${edge.fromLine} to ${edge.toLine}, ${edge.frame}`}>L{edge.fromLine} → L{edge.toLine}</button></th><td className="p-1 break-words font-mono text-[#526158]">{edge.functionName} · {edge.frame}</td><td className="p-1 text-right font-mono font-bold">{edge.count}</td></tr>)}</tbody>
+        </table>
+      </div>}
+    </>}
+  </section>;
+}
+
 function RuntimePlayback({ trace, source }: RuntimeTheatreProps) {
   const [speed, setSpeed] = useState(DEFAULT_SCENE_SPEED);
   const {index, playing, seek, toggle, reset} = useScenePlayback(trace.events.length, speed);
@@ -158,15 +188,16 @@ function RuntimePlayback({ trace, source }: RuntimeTheatreProps) {
           : <p className="mt-2 text-xs text-[#526158]">No source coordinate was emitted for this event.</p>}
       </div>}
       {trace.parsedSyntax&&sourceLines&&<ParsedSyntaxPanel syntax={trace.parsedSyntax} sourceLines={sourceLines} activeLine={event.line} />}
+      <ObservedControlFlow events={trace.events} index={index} seek={seek} sourceLines={sourceLines} />
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <EventLens event={event} playing={playing} />
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4" aria-label="Runtime scene summary">
           <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#718077]">Scene state</p>
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#1f7a5c]">{scene.variables.length+scene.locals.length}</p><p className="text-[10px] font-bold text-[#718077]">observed values</p></div>
-            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#315d8f]">{scene.reads}</p><p className="text-[10px] font-bold text-[#718077]">memory reads</p></div>
-            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#8a5a22]">{scene.operations}</p><p className="text-[10px] font-bold text-[#718077]">operations</p></div>
-            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#6a4c93]">{scene.calls.length}</p><p className="text-[10px] font-bold text-[#718077]">observed calls</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#315d8f]">{scene.reads}</p><p className="text-[10px] font-bold text-[#718077]">reported reads</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#8a5a22]">{scene.observationEvents}</p><p className="text-[10px] font-bold text-[#718077]">observation events</p></div>
+            <div className="rounded-xl border border-[#dbe9df] bg-white p-2"><p className="font-mono text-lg font-black text-[#6a4c93]">{scene.calls.length}</p><p className="text-[10px] font-bold text-[#718077]">call events</p></div>
           </div>
         </div>
       </div>

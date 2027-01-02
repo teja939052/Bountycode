@@ -147,3 +147,27 @@ it("inspects parsed AST spans separately from observed runtime events",()=>{
  expect(screen.getByLabelText("Selected parser source span")).toHaveTextContent('"🙂"');
  expect(screen.getByText("Step 1 / 3")).toBeInTheDocument();
 });
+
+it("shows the actual observed line path and counts only within each activation as replay seeks",()=>{
+ const line=(id:string,frame:string,line:number):CompilerRuntimeTrace["events"][number]=>({
+  id,kind:"operation",line,label:"Reached line "+line,evidence:"runtime-trace",payload:{phase:"line-before",frame,function:"f"}
+ });
+ const recorded:CompilerRuntimeTrace={...trace,events:[
+  line("outer-1","activation-1",1),line("inner-1","activation-2",1),line("inner-2","activation-2",2),
+  line("outer-2","activation-1",2),line("outer-3","activation-1",1),line("outer-4","activation-1",2)
+ ]};
+ render(<RuntimeTheatre trace={recorded} source={"x=1\nprint(x)"}/>);
+ expect(screen.getByRole("region",{name:"Observed source control flow"})).toBeInTheDocument();
+ expect(screen.getByText("1 line visits")).toBeInTheDocument();
+ fireEvent.keyDown(screen.getByRole("region",{name:"BountyForge runtime theatre"}),{key:"End"});
+ expect(screen.getByText("6 line visits")).toBeInTheDocument();
+ expect(screen.getByRole("button",{name:"Jump to latest observed transition from line 1 to 2, activation-1"})).toBeInTheDocument();
+ expect(screen.getByRole("button",{name:"Jump to latest observed transition from line 1 to 2, activation-2"})).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Jump to latest observed transition from line 1 to 2, activation-2"}));
+ expect(screen.getByText("3 line visits")).toBeInTheDocument();
+ expect(screen.getByLabelText("Recorded source line")).toHaveTextContent("2: print(x)");
+ expect(screen.queryByRole("button",{name:"Jump to latest observed transition from line 1 to 2, activation-1"})).not.toBeInTheDocument();
+ expect(screen.getByText("observation events")).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:"Reset runtime replay"}));
+ expect(screen.getByText("1 line visits")).toBeInTheDocument();
+});

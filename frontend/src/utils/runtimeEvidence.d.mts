@@ -10,3 +10,6 @@ export function diagnoseObservation(result:unknown,language:string,code:string):
 export const MAX_RUNTIME_EVENTS:number;
 export function normalizeRuntimeTrace(value:unknown,sourceCode?:string):import("../services/compilerVisualization").CompilerRuntimeTrace|undefined;
 export function traceForActiveDraft(value:unknown,sourceCode:string,submittedRevision:number,activeRevision:number):import("../services/compilerVisualization").CompilerRuntimeTrace|undefined;
+export type ObservedLineVisit={step:number;line:number;frame:string;functionName:string;fromLine?:number};
+export type ObservedLineEdge={frame:string;functionName:string;fromLine:number;toLine:number;count:number;lastStep:number};
+export function observedLinePath(events:import("../services/compilerVisualization").VisualEvent[],index:number):{visits:ObservedLineVisit[];edges:ObservedLineEdge[]};
