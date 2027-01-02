@@ -28,6 +28,35 @@ export const sqlGroupCountProfile={
   ],
 } satisfies TeachingCapabilityProfile;
 
-export const sqlGroupCountExperiments:Readonly<Record<typeof sqlGroupCountLessonId,TeachingCapabilityProfile>>=Object.freeze({
+/** Exact source binding: kinetic.sql.extension.043.v3 (Filter group total).
+ * The teaching model compares grouped SUM(amount) with a strict threshold;
+ * it does not claim to execute the source lesson's SQL.
+ */
+export const sqlGroupTotalLessonId="kinetic.sql.extension.043.v3" as const;
+
+export const sqlGroupTotalProfile={
+  engine:"sqlGroup",
+  title:"Filter groups by total purchase amount",
+  predictionLabel:"Predict customer IDs with totals over the threshold (e.g. [1, 2])",
+  predictionProjection:"group-keys",
+  resultLabel:"Customer groups above the total threshold",
+  fields:[
+    {
+      key:"rows",
+      label:"Customer ID and purchase amount",
+      initial:"1:650,1:500,2:1000,2:100,3:400",
+      help:"Enter customer-ID:amount pairs separated by commas. Each pair is one purchase.",
+    },
+    {
+      key:"sumThreshold",
+      label:"Strict total purchase threshold",
+      initial:"1000",
+      help:"HAVING SUM(amount) > threshold excludes a customer whose total equals the threshold.",
+    },
+  ],
+} satisfies TeachingCapabilityProfile;
+
+export const sqlGroupCountExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   [sqlGroupCountLessonId]:sqlGroupCountProfile,
+  [sqlGroupTotalLessonId]:sqlGroupTotalProfile,
 });

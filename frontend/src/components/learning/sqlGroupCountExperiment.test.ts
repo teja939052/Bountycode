@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
-import {sqlGroupCountExperiments,sqlGroupCountLessonId,sqlGroupCountProfile} from "./sqlGroupCountExperiment";
+import {sqlGroupCountExperiments,sqlGroupCountLessonId,sqlGroupCountProfile,sqlGroupTotalLessonId,sqlGroupTotalProfile} from "./sqlGroupCountExperiment";
 import {validateTeachingCapability} from "./teachingCapabilityRegistry";
 
 function initial(){return Object.fromEntries(sqlGroupCountProfile.fields.map(field=>[field.key,field.initial]))}
