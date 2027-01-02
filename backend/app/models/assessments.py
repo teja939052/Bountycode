@@ -38,6 +38,7 @@ class AssessmentAttempt(Base):
     status: Mapped[str] = mapped_column(String(50), default="in_progress", nullable=False)  # in_progress, completed, abandoned
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    attempt_metadata: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
 
     user: Mapped["User"] = relationship()
@@ -160,9 +161,11 @@ class InterviewSession(Base):
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     interview_type: Mapped[str] = mapped_column(String(50), nullable=False)  # behavioral, technical, mixed
     company: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
+    role: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     difficulty: Mapped[str] = mapped_column(String(50), default="medium", nullable=False)
     status: Mapped[str] = mapped_column(String(50), default="in_progress", nullable=False)  # in_progress, completed, abandoned
     score: Mapped[Optional[float]] = mapped_column(Integer, nullable=True)  # 0-100
+    attempt_metadata: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -224,7 +227,9 @@ class InterviewBooking(Base):
     scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     duration_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=30)
     score: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    ai_feedback: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

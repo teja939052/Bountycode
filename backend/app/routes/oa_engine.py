@@ -5,6 +5,7 @@ from typing import List, Optional, Dict, Any
 from app.middleware.auth import get_current_user
 
 router = APIRouter(prefix="/api/v1/oa", tags=["oa-engine"])
+LEGACY_BLOCKED = "Legacy unreviewed OA sessions are unavailable; use the canonical company assessment endpoint."
 
 
 # Request/Response models
@@ -215,148 +216,26 @@ def get_company_questions(company: str, difficulty: str, category: str = None) -
         questions = GLOBAL_OA_QUESTIONS[company]
     else:
         questions = []
-    
+
     if category:
         questions = [q for q in questions if q["topic"].lower() == category.lower()]
-    
+
     # Filter by difficulty
     if difficulty != "all":
         questions = [q for q in questions if q["difficulty"] == difficulty]
-    
+
     return questions
 
 
 @router.post("/start")
-async def start_oa_test(
-    req: StartOARequest,
-    user=Depends(get_current_user)
-):
-    """
-    Start an Online Assessment (OA) for a specific company.
-    
-    Generates a set of company-style coding questions based on the target company
-    and difficulty level. Questions are drawn from curated question banks.
-    """
-    # Get questions for the specified company and difficulty
-    questions = get_company_questions(req.company, req.difficulty, None)
-    
-    if not questions:
-        raise HTTPException(
-            status_code=404, 
-            detail=f"No OA questions found for company: {req.company}. "
-                   "Supported companies: tcs, infosys, wipro, amazon, google"
-        )
-    
-    # Select requested number of questions (or all available)
-    selected = questions[:req.question_count]
-    
-    # Format questions for frontend
-    formatted_questions = []
-    for i, q in enumerate(selected):
-        formatted_questions.append({
-            "id": q["id"],
-            "index": i,
-            "question": q["question"],
-            "difficulty": q["difficulty"],
-            "topic": q["topic"],
-            "sub_topic": q["sub_topic"],
-            "time_limit": q["time_limit"],
-            "code_template": None,
-        })
-    
-    # Generate test ID
-    test_id = f"oa_{req.company}_{user['id']}_{datetime.now(timezone.utc).timestamp()}"
-    
-    return {
-        "test_id": test_id,
-        "company": req.company,
-        "difficulty": req.difficulty,
-        "question_count": len(formatted_questions),
-        "questions": formatted_questions,
-        "total_available": len(questions),
-        "message": f"Started OA with {len(formatted_questions)} questions for {req.company}",
-    }
-
+async def start_oa_test(req: StartOARequest, user=Depends(get_current_user)):
+    """Legacy in-memory OA start is disabled until its content is canonical."""
+    raise HTTPException(status_code=503, detail=LEGACY_BLOCKED)
 
 @router.post("/{test_id}/submit")
-async def submit_oa_answer(
-    test_id: str,
-    req: SubmitOAAnswer,
-    user=Depends(get_current_user)
-):
-    """
-    Submit an OA answer and get evaluation with readiness update.
-    """
-    # Get the question
-    company = test_id.split("_")[1] if "_" in test_id else "unknown"
-    
-    # In a real implementation, this would:
-    # 1. Execute the code via Piston API
-    # 2. Run test cases
-    # 3. Calculate score
-    # 4. Update skill mastery
-    # 5. Return results
-    
-    # For now, return mock evaluation
-    # Determine if answer is "correct" based on question type
-    is_correct = req.answer.strip().lower().startswith("function") or req.answer.strip().lower().startswith("def ")
-    
-    # Update skill scores in the skill assessment system
-    from app.services.skill_assessment import update_skill_score
-    
-    # Map topics to SDE skills
-    topic_to_skill = {
-        "Arrays": "DSA",
-        "Strings": "Programming",
-        "Trees": "DSA",
-        "Graphs": "DSA",
-        "Dynamic Programming": "DSA",
-    }
-    
-    skill = topic_to_skill.get(req.topic, "DSA") if hasattr(req, 'topic') else "DSA"
-    
-    try:
-        await update_skill_score(
-            user_id=user["id"],
-            category="sde",
-            skill=skill,
-            score=1.0 if is_correct else 0.0,
-            is_correct=is_correct
-        )
-    except Exception as e:
-        import logging
-        logging.getLogger(__name__).warning(f"Failed to update skill score: {e}")
-    
-    # Calculate percentage
-    percentage = 100 if req.question_count > 0 else 0
-    
-    return {
-        "test_id": test_id,
-        "company": company,
-        "score": 1 if is_correct else 0,
-        "total_questions": req.question_count,
-        "percentage": percentage,
-        "is_correct": is_correct,
-        "feedback": (
-            "Great work! Your answer correctly solves the problem." if is_correct
-            else "Don't worry! Review the concept and try again. Watch the solution video."
-        ),
-        "explanation": (
-            "The solution uses [appropriate algorithm] with time complexity O(n) and space complexity O(1)."
-            if is_correct
-            else "Key concept: [review the topic]. Watch the solution and try a similar problem."
-        ),
-        "next_steps": (
-            ["Continue to next question"] if is_correct
-            else ["Review the concept", "Try a similar practice problem"]
-        ),
-        "readiness_update": {
-            "previous": 0,
-            "new": 0,  # Would be calculated from skill graph
-            "message": "Skill mastery updated based on OA performance."
-        }
-    }
-
+async def submit_oa_answer(test_id: str, req: SubmitOAAnswer, user=Depends(get_current_user)):
+    """Legacy heuristic grading is disabled; it is not assessment evidence."""
+    raise HTTPException(status_code=503, detail=LEGACY_BLOCKED)
 
 @router.get("/companies")
 async def get_oa_companies():
@@ -377,60 +256,23 @@ async def get_oa_categories(company: str = "tcs"):
         categories = list(set(q["topic"] for q in GLOBAL_OA_QUESTIONS[company].values()))
     else:
         categories = ["Arrays", "Strings", "Trees", "Graphs"]
-    
+
     return {"company": company, "categories": categories}
 
 
 @router.get("/question/{company}/{category}")
 async def get_oa_question_by_category(
-    company: str,
-    category: str,
-    difficulty: str = "medium",
-    user=Depends(get_current_user)
+    company: str, category: str, difficulty: str = "medium",
+    user=Depends(get_current_user),
 ):
-    """Get a single OA question by company, category, and difficulty."""
-    questions = get_company_questions(company, difficulty, category)
-    
-    if not questions:
-        raise HTTPException(
-            status_code=404,
-            detail=f"No questions found for {company} / {category}"
-        )
-    
-    # Return first question
-    q = questions[0]
-    return {
-        "question": {
-            "id": q["id"],
-            "question": q["question"],
-            "difficulty": q["difficulty"],
-            "topic": q["topic"],
-            "sub_topic": q["sub_topic"],
-            "time_limit": q["time_limit"],
-        }
-    }
-
+    """Do not serve questions from the legacy unreviewed bank."""
+    raise HTTPException(status_code=503, detail=LEGACY_BLOCKED)
 
 @router.post("/{test_id}/complete")
 async def complete_oa_test(
     test_id: str,
     time_taken: int = 0,
-    user=Depends(get_current_user)
+    user=Depends(get_current_user),
 ):
-    """Complete an OA test and get final results."""
-    # Get user's skill graph to calculate readiness
-    from app.services.readiness_engine import compute_readiness
-    
-    readiness = await compute_readiness(user["id"], "sde")
-    
-    return {
-        "test_id": test_id,
-        "score": 0,
-        "total_questions": 0,
-        "percentage": 0,
-        "time_taken": time_taken,
-        "weak_areas": [],
-        "strong_areas": [],
-        "readiness_score": readiness.get("overall", 0),
-        "message": "OA completed. Continue with skill practice and mock interviews.",
-    }
+    """Do not manufacture completion or readiness from a legacy session."""
+    raise HTTPException(status_code=503, detail=LEGACY_BLOCKED)

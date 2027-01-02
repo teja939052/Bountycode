@@ -118,10 +118,13 @@ class AssessmentVariantRepository(RepositoryBase):
 class AssessmentAttemptRepository(RepositoryBase):
     """Repository for assessment attempts — one per user per assessment session."""
 
-    async def get_by_id(self, attempt_id: UUID) -> Optional[AssessmentAttempt]:
-        result = await self.session.execute(
-            select(AssessmentAttempt).where(AssessmentAttempt.id == attempt_id)
-        )
+    async def get_by_id(
+        self, attempt_id: UUID, *, lock: bool = False
+    ) -> Optional[AssessmentAttempt]:
+        statement = select(AssessmentAttempt).where(AssessmentAttempt.id == attempt_id)
+        if lock:
+            statement = statement.with_for_update()
+        result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 
     async def get_by_user(
@@ -129,14 +132,16 @@ class AssessmentAttemptRepository(RepositoryBase):
         user_id: UUID,
         limit: int = 50,
         offset: int = 0,
+        assessment_id: Optional[UUID] = None,
     ) -> List[AssessmentAttempt]:
-        result = await self.session.execute(
+        query = (
             select(AssessmentAttempt)
             .where(AssessmentAttempt.user_id == user_id)
             .order_by(desc(AssessmentAttempt.started_at))
-            .limit(limit)
-            .offset(offset)
         )
+        if assessment_id is not None:
+            query = query.where(AssessmentAttempt.assessment_id == assessment_id)
+        result = await self.session.execute(query.limit(limit).offset(offset))
         return list(result.scalars().all())
 
     async def get_by_user_and_assessment(
@@ -330,10 +335,11 @@ class CodingSubmissionRepository(RepositoryBase):
     time, memory, status) are stored.
     """
 
-    async def get_by_id(self, submission_id: UUID) -> Optional[CodingSubmission]:
-        result = await self.session.execute(
-            select(CodingSubmission).where(CodingSubmission.id == submission_id)
-        )
+    async def get_by_id(self, submission_id: UUID, *, lock: bool = False) -> Optional[CodingSubmission]:
+        stmt = select(CodingSubmission).where(CodingSubmission.id == submission_id)
+        if lock:
+            stmt = stmt.with_for_update()
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
     async def list_by_user(
@@ -643,13 +649,16 @@ class InterviewSessionRepository(RepositoryBase):
         self,
         session_id: UUID,
         user_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[InterviewSession]:
-        result = await self.session.execute(
-            select(InterviewSession).where(
-                InterviewSession.id == session_id,
-                InterviewSession.user_id == user_id,
-            )
+        statement = select(InterviewSession).where(
+            InterviewSession.id == session_id,
+            InterviewSession.user_id == user_id,
         )
+        if lock:
+            statement = statement.with_for_update()
+        result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 
     async def list_by_user(
@@ -844,10 +853,11 @@ class InterviewBookingRepository(RepositoryBase):
     Migrated from MongoDB `interview_bookings` collection.
     """
 
-    async def get_by_id(self, booking_id: UUID) -> Optional[InterviewBooking]:
-        result = await self.session.execute(
-            select(InterviewBooking).where(InterviewBooking.id == booking_id)
-        )
+    async def get_by_id(self, booking_id: UUID, *, lock: bool = False) -> Optional[InterviewBooking]:
+        stmt = select(InterviewBooking).where(InterviewBooking.id == booking_id)
+        if lock:
+            stmt = stmt.with_for_update()
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
     async def list_by_user(
@@ -924,6 +934,11 @@ class SolvedProblemRepository(RepositoryBase):
     Migrated from MongoDB `solved_problems` collection.
     """
 
+    async def lock_user_submission(self, user_id: UUID | str) -> None:
+        """Serialize per-user daily submit checks inside the caller transaction."""
+        uid = UUID(str(user_id))
+        await self.session.execute(select(User.id).where(User.id == uid).with_for_update())
+
     async def get_by_id(self, problem_id: UUID) -> Optional[SolvedProblem]:
         result = await self.session.execute(
             select(SolvedProblem).where(SolvedProblem.id == problem_id)
@@ -942,6 +957,27 @@ class SolvedProblemRepository(RepositoryBase):
             .order_by(desc(SolvedProblem.created_at))
             .limit(limit)
             .offset(offset)
+        )
+        return list(result.scalars().all())
+
+    async def list_for_daily_leaderboard(
+        self,
+        start_at: datetime,
+        end_at: datetime,
+        limit: int = 10,
+    ) -> List[SolvedProblem]:
+        """List completed daily solves in a UTC window, fastest first."""
+        result = await self.session.execute(
+            select(SolvedProblem)
+            .where(SolvedProblem.status == "solved")
+            .where(SolvedProblem.created_at >= start_at)
+            .where(SolvedProblem.created_at < end_at)
+            .order_by(
+                SolvedProblem.time_taken_seconds.asc().nulls_last(),
+                desc(SolvedProblem.score),
+                SolvedProblem.created_at.asc(),
+            )
+            .limit(limit)
         )
         return list(result.scalars().all())
 

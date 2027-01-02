@@ -327,4 +327,44 @@ function spuriousJoin(input){
   const spurious=[...joined].filter(([key])=>!unique.has(key)).map(([,r])=>r);
   return {frames:[frame("Project AB and AC","Distinct component tuples retain A and one other attribute.",[cell("Original tuples",unique.size)]),frame("Join on A","Without the original B–C pairing, combinations may appear that never existed in the relation.",[cell("Joined tuples",joined.size),cell("Spurious tuples",spurious.map(r=>r.join(":")).join(",")||"none")])],result:spurious.length,rows:spurious};
 }
-export const dbmsModels={fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};
+function walOrdering(input){
+  const log=integer(input.log,0,1000),page=integer(input.page,0,1000);
+  const safe=log<page;
+  return {frames:[frame("Track durable ordering","This generic WAL example uses sequence positions: the update log must become durable before its modified data page.",[cell("Log durable at",log),cell("Page durable at",page)]),frame("Check the ordering",safe?"The log is durable before the page.":"The sequence does not establish that the log is durable before the page.",[cell("WAL rule",safe?"holds":"violated")])],result:safe?"holds":"violated"};
+}
+function checkpointBoundary(input){
+  const end=integer(input.end,1,1000),start=integer(input.start,1,end);
+  return {frames:[frame("Locate the recovery marker","A generic recovery checkpoint identifies a recovery-related log position; this is not a PostgreSQL checkpoint implementation.",[cell("Recorded recovery start",start),cell("Log end",end)]),frame("Count candidate log records","The simplified example scans sequence positions from the provided recovery start through the log end. Real systems may need additional transaction or dirty-page information.",[cell("Records in range",end-start+1)])],result:end-start+1};
+}
+function logRecovery(input){
+  const mode=option(input.mode,["redo","undo"]),before=integer(input.before,0,1000),after=integer(input.after,0,1000);
+  const durable=mode==="redo"?before:after,restored=mode==="redo"?after:before;
+  return {frames:[frame("Read crash state",mode==="redo"?"A committed update has a durable log record but its page is still old.":"In this generic undo-logging example, an uncommitted update is present on the page. PostgreSQL MVCC does not use this physical undo algorithm.",[cell("Disk value",durable),cell("Before image",before),cell("After image",after)]),frame("Apply recovery rule",mode==="redo"?"Redo restores the committed after-image.":"Undo restores the before-image for the uncommitted update.",[cell("Recovered value",restored)])],result:restored};
+}
+function indexAccess(input){
+  const mode=option(input.mode,["cluster","secondary","range","hash"]),keys=String(input.keys).trim().split(",").map(v=>integer(v,0,9999));
+  if(keys.length<1||keys.length>12||new Set(keys).size!==keys.length)throw Error("Use 1–12 distinct integer keys.");
+  const low=integer(input.low,0,9999),high=integer(input.high,low,9999);
+  const frames=[frame("Choose an access structure","This is an abstract key-access model. It does not predict the database optimizer, physical page count or wall time.",[cell("Organization",mode),cell("Keys",keys.join(","))])];
+  let result,selected;
+  if(mode==="hash"){selected=keys.filter(k=>k===low);result=selected.length;frames.push(frame("Probe equality","Hash access locates an equality key; the high bound is irrelevant to this lookup. A hash index offers no key ordering for range traversal.",[cell("Matches",selected.join(",")||"none")]))}
+  else {selected=keys.filter(k=>k>=low&&k<=high).sort((a,b)=>a-b);result=selected.length;frames.push(frame("Inspect key interval",mode==="cluster"?"Sorted key locality illustrates clustered organization, without asserting disk pages.":mode==="secondary"?"This secondary-key access returns matching keys independently of the primary row ordering.":"An ordered tree supports continued traversal within a key interval.",[cell("Matching ordered keys",selected.join(",")||"none")]))}
+  return {frames,result,rows:selected};
+}
+function secondaryLookup(input){
+  const records=rows(input.rows,2).map(([id,email])=>({id:integer(id),email:name(email)}));
+  if(new Set(records.map(x=>x.id)).size!==records.length)throw Error("IDs must be unique.");
+  const email=name(input.email),matching=records.filter(x=>x.email===email).map(x=>x.id).sort((a,b)=>a-b);
+  return {frames:[frame("Build an illustrative secondary mapping","A secondary email key maps to the underlying row identifiers, regardless of numeric ID order.",records.slice().sort((a,b)=>a.email.localeCompare(b.email)||a.id-b.id).map(r=>cell(r.email,r.id))),frame("Lookup the email","A nonunique secondary key may locate multiple rows.",[cell("Matched IDs",matching.join(",")||"none")])],result:matching.length,rows:matching};
+}
+function joinStrategy(input){
+  const mode=option(input.mode,["nested","hash"]),parents=String(input.parents).trim().split(",").map(v=>integer(v,1,9999));
+  if(parents.length>8||new Set(parents).size!==parents.length)throw Error("Use distinct parent IDs.");
+  const children=rows(input.children,2).map(([id,parent])=>({id:integer(id,1,9999),parent:integer(parent,1,9999)}));
+  if(new Set(children.map(c=>c.id)).size!==children.length)throw Error("Child IDs must be unique.");
+  const output=[],frames=[],map=new Map(parents.map(id=>[id,true]));
+  if(mode==="nested")for(const id of parents){const matches=children.filter(c=>c.parent===id);output.push(...matches.map(c=>({parent:id,child:c.id})));frames.push(frame("Probe child keys for one parent","The conceptual indexed nested-loop join retrieves matching children for this parent. This model computes equality matches, not actual index cost.",[cell("Parent",id),cell("Matching children",matches.map(c=>c.id).join(",")||"none")]))}
+  else {frames.push(frame("Build a hash lookup","Build the abstract lookup from the unique department IDs.",[cell("Keys",parents.join(","))]));for(const c of children){const found=map.has(c.parent);if(found)output.push({parent:c.parent,child:c.id});frames.push(frame("Probe the lookup","Probe the employee department ID; unmatched rows do not enter this inner join.",[cell("Child",c.id),cell("Parent",c.parent),cell("Match",found?"yes":"no")]))}}
+  return {frames,result:output.length,rows:output};
+}
+export const dbmsModels={walOrdering,checkpointBoundary,logRecovery,indexAccess,secondaryLookup,joinStrategy,fdClosure,fdCover,fdNormalForm,fdDecomposition,spuriousJoin,gradedEnrollment,relationshipRows,derivedAge,addressParts,enrollmentAnomaly,departmentUpdate,enrollmentKey,keyChoice,identityConstraint,externalProjection,storageAbstraction,logicalIndependence,catalogStatistics,conceptualEnrollment,declaredKeys,dependencyUpdate,schemaChange:input=>relationChange(input,true),relationChange:input=>relationChange(input,false),transactionVisibility,atomicUpsert};

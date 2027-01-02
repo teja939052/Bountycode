@@ -1,6 +1,6 @@
 """Contract tests on actual delivered candidate packages (no mocked scores)."""
 import unittest
-from app.content.curriculum.prism_preview import ROOT, _load, teaching_view, check_action
+from app.content.curriculum.prism_preview import ROOT, _load, teaching_view, check_action, resolve_preview
 from app.content.curriculum.prism_models import quantitative_model
 from app.content.curriculum.prism_evidence import evidence_source
 
@@ -352,6 +352,7 @@ class TestCircularSeatingReasoningReveal(unittest.TestCase):
     def test_circular_rotation_and_countermodels(self):
         test_circular_seating_rotation_anchor_and_removed_clue_models()
 
+
 def test_paragraph_order_candidates_obey_only_the_named_constraints():
     package = _load("english.para_jumbles.01")
     assert package is not None
@@ -380,69 +381,6 @@ class TestParagraphOrderingReveal(unittest.TestCase):
     def test_ordering_candidates_remain_explicitly_non_authoritative(self):
         test_paragraph_order_candidates_obey_only_the_named_constraints()
 
-def test_email_reply_examples_preserve_request_without_inventing_completion():
-    package = _load("english.email_etiquette.01")
-    assert package is not None
-    predict = package.activities[2]
-    hidden = teaching_view(predict.parameters)["evidence_frames"]
-    assert not any("Draft reply" in str(frame) for frame in hidden)
-    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
-    examples = [frame["cells"] for frame in revealed if len(frame["cells"]) == 2 and frame["cells"][0]["label"] == "Draft reply"]
-    assert len(examples) == 2
-    assert "Thursday noon" in examples[0][0]["value"]
-    assert "before Wednesday ends" in examples[0][0]["value"]
-    assert "not establish that the work is finished" in examples[1][1]["value"]
-
-
-class TestEmailEtiquetteEvidence(unittest.TestCase):
-    def test_reply_examples_are_post_prediction_and_condition_aware(self):
-        test_email_reply_examples_preserve_request_without_inventing_completion()
-
-def test_mixture_trace_keeps_volume_units_and_exact_weighted_result():
-    package = _load("aptitude.mixtures.alligation.01")
-    assert package is not None
-    predict = package.activities[2]
-    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
-    states = {item["label"]: item["value"] for item in view["states"]}
-    assert states == {
-        "First pure-solute equivalent (L)": "2/5",
-        "Second pure-solute equivalent (L)": "6/5",
-        "Total volume (L)": "5",
-        "Combined concentration (percent)": "32",
-    }
-
-
-class TestMixtureExactUnits(unittest.TestCase):
-    def test_weighted_mixture_trace_retains_units(self):
-        test_mixture_trace_keeps_volume_units_and_exact_weighted_result()
-
-
-def test_quantitative_solution_traces_wait_until_predict_stage():
-    package = _load("aptitude.mixtures.alligation.01")
-    assert package is not None
-    for activity in package.activities[:2]:
-        step = {"id": f"prism-preview.mixture_{activity.id}",
-                "title": activity.personalization_metadata["golden_stage"],
-                "simulation_parameters": activity.parameters}
-        state, error = check_action(step, None, "prism_commit", {
-            "prism_step_id": step["id"], "prism_response": "I will compare the amounts"})
-        assert error is None
-        assert state["view"]["kind"] == "evidence"
-        assert "states" not in state["view"]
-
-    predict = package.activities[2]
-    step = {"id": "prism-preview.mixture_predict", "title": "Predict",
-            "simulation_parameters": predict.parameters}
-    state, error = check_action(step, None, "prism_commit", {
-        "prism_step_id": step["id"], "prism_response": "32 percent"})
-    assert error is None
-    assert state["view"]["kind"] == "quantitative"
-    assert state["view"]["states"][-1] == {"label": "Combined concentration (percent)", "value": "32"}
-
-
-class TestQuantitativeRevealBoundary(unittest.TestCase):
-    def test_worked_states_stay_hidden_until_prediction(self):
-        test_quantitative_solution_traces_wait_until_predict_stage()
 
 def test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries():
     package = _load("english.reading_comp.02")
@@ -503,6 +441,72 @@ class TestTenseEvidence(unittest.TestCase):
         test_past_and_future_perfect_contrasts_have_distinct_event_models()
 
 
+def test_email_reply_examples_preserve_request_without_inventing_completion():
+    package = _load("english.email_etiquette.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)["evidence_frames"]
+    assert not any("Draft reply" in str(frame) for frame in hidden)
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    examples = [frame["cells"] for frame in revealed if len(frame["cells"]) == 2 and frame["cells"][0]["label"] == "Draft reply"]
+    assert len(examples) == 2
+    assert "Thursday noon" in examples[0][0]["value"]
+    assert "before Wednesday ends" in examples[0][0]["value"]
+    assert "not establish that the work is finished" in examples[1][1]["value"]
+
+
+class TestEmailEtiquetteEvidence(unittest.TestCase):
+    def test_reply_examples_are_post_prediction_and_condition_aware(self):
+        test_email_reply_examples_preserve_request_without_inventing_completion()
+
+
+def test_mixture_trace_keeps_volume_units_and_exact_weighted_result():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First pure-solute equivalent (L)": "2/5",
+        "Second pure-solute equivalent (L)": "6/5",
+        "Total volume (L)": "5",
+        "Combined concentration (percent)": "32",
+    }
+
+
+class TestMixtureExactUnits(unittest.TestCase):
+    def test_weighted_mixture_trace_retains_units(self):
+        test_mixture_trace_keeps_volume_units_and_exact_weighted_result()
+
+
+def test_quantitative_solution_traces_wait_until_predict_stage():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    for activity in package.activities[:2]:
+        step = {"id": f"prism-preview.mixture_{activity.id}",
+                "title": activity.personalization_metadata["golden_stage"],
+                "simulation_parameters": activity.parameters}
+        state, error = check_action(step, None, "prism_commit", {
+            "prism_step_id": step["id"], "prism_response": "I will compare the amounts"})
+        assert error is None
+        assert state["view"]["kind"] == "evidence"
+        assert "states" not in state["view"]
+
+    predict = package.activities[2]
+    step = {"id": "prism-preview.mixture_predict", "title": "Predict",
+            "simulation_parameters": predict.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "32 percent"})
+    assert error is None
+    assert state["view"]["kind"] == "quantitative"
+    assert state["view"]["states"][-1] == {"label": "Combined concentration (percent)", "value": "32"}
+
+
+class TestQuantitativeRevealBoundary(unittest.TestCase):
+    def test_worked_states_stay_hidden_until_prediction(self):
+        test_quantitative_solution_traces_wait_until_predict_stage()
+
+
 def test_equal_distance_speed_trace_keeps_compatible_units():
     package = _load("aptitude.speed_distance.01")
     assert package is not None
@@ -561,3 +565,127 @@ def test_pipes_net_rate_and_fill_time_keep_tank_units():
 class TestPipesRateUnits(unittest.TestCase):
     def test_net_tank_rate_inverts_to_fill_hours(self):
         test_pipes_net_rate_and_fill_time_keep_tank_units()
+
+
+def test_percentage_qualifier_separates_percent_from_percentage_points():
+    package = _load("verbal.prism.qualifier.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.qualifier_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "A sample rate is not everyone", "selected_option_id": "no"})
+    assert error is None
+    assert not any("Evidence status" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    annotations = broken[1:]
+    statuses = [frame["cells"][2]["value"] for frame in annotations]
+    reasons = [frame["cells"][3]["value"] for frame in annotations]
+    assert statuses == ["Supported", "Supported", "Contradicted"]
+    assert "30 percentage points" in reasons[1]
+    assert "300%" in reasons[2]
+    assert "A 30 percentage-point difference is not a 30% relative increase." in reasons[2]
+
+
+class TestQualifierArithmetic(unittest.TestCase):
+    def test_break_models_percentage_points_and_relative_change(self):
+        test_percentage_qualifier_separates_percent_from_percentage_points()
+
+
+def test_vocabulary_context_explains_option_evidence_and_break_counterfactual():
+    package = _load("verbal.vocabulary_context.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.vocabulary_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Context matters", "selected_option_id": "yes"})
+    assert error is None
+    assert not any("Evidence status" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    revealed = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    statuses = [frame["cells"][2]["value"] for frame in revealed[1:]]
+    assert statuses == ["Supported", "Contradicted", "Not established"]
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    contrast = [frame for frame in broken if any(cell["label"] == "Counterfactual sentence" for cell in frame["cells"])]
+    assert len(contrast) == 1
+    cells = {cell["label"]: cell["value"] for cell in contrast[0]["cells"]}
+    assert cells["Replacement"] == "detailed"
+    assert cells["Counterfactual sentence"] == "The first proposal was detailed, but the revised one specified every cost and deadline."
+    assert "no longer supplies a clear opposite" in cells["Effect on clue"]
+
+
+class TestVocabularyContextEvidence(unittest.TestCase):
+    def test_context_option_status_and_word_swap(self):
+        test_vocabulary_context_explains_option_evidence_and_break_counterfactual()
+
+
+def test_multisource_memo_cross_references_readiness_and_tie_ambiguity():
+    package = _load("verbal.prism.memo.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.memo_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Deadline is not readiness", "selected_option_id": "no"})
+    assert error is None
+    assert not any("Interpretation" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    hidden = teaching_view(package.activities[2].parameters)["evidence_frames"]
+    assert not any(any(cell["label"] in {"Interpretation", "Conclusion"} for cell in frame["cells"]) for frame in hidden)
+    predicted = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    interpretations = [frame for frame in predicted if any(cell["label"] == "Interpretation" for cell in frame["cells"])]
+    assert len(interpretations) == 3
+    assert "readiness is unknown" in interpretations[2]["cells"][3]["value"]
+    summary = [cell["value"] for frame in predicted for cell in frame["cells"] if cell["label"] == "Conclusion"]
+    assert summary == ["A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."]
+
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    summary = [cell["value"] for frame in broken for cell in frame["cells"] if cell["label"] == "Conclusion"]
+    assert summary == ["A and C are both due tomorrow and ready. Without a tie rule, the memo does not select one unique order."]
+
+
+class TestMemoCrossReference(unittest.TestCase):
+    def test_unknown_readiness_and_nonunique_break_are_preserved(self):
+        test_multisource_memo_cross_references_readiness_and_tie_ambiguity()
+
+
+def test_unpublished_preview_requires_the_nonproduction_feature_flag():
+    from unittest.mock import patch
+
+    slug = "prism-preview.verbal.prism.memo.01"
+    with patch("app.content.lesson_access.preview_enabled", return_value=False):
+        assert resolve_preview(slug) is None
+    with patch("app.content.lesson_access.preview_enabled", return_value=True):
+        lesson = resolve_preview(slug)
+
+    assert lesson is not None
+    assert len(lesson["steps"]) == 7
+    assert all(not step.get("scored") and step.get("assessment_ref") is None for step in lesson["steps"])
+
+
+class TestPrismPreviewGate(unittest.TestCase):
+    def test_unpublished_candidate_is_feature_flag_gated_and_formative(self):
+        test_unpublished_preview_requires_the_nonproduction_feature_flag()
+
+
+def test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary():
+    hidden_markers = {"Supported", "Contradicted", "Not established"}
+    checked = 0
+    for file in sorted(ROOT.glob("*.json")):
+        if not file.stem.startswith(("english.", "verbal.")):
+            continue
+        package = _load(file.stem)
+        assert package is not None
+        for activity in package.activities:
+            view = teaching_view(activity.parameters)
+            rendered = str(view)
+            assert not any(marker in rendered for marker in hidden_markers), file.stem
+            assert "Interpretation" not in rendered, file.stem
+            assert "Conclusion" not in rendered, file.stem
+            assert "Truthful, conditional acknowledgment" not in rendered, file.stem
+            checked += 1
+    assert checked > 0
+
+
+class TestVerbalRevealBoundary(unittest.TestCase):
+    def test_all_current_verbal_candidates_hide_answer_annotations_until_reveal(self):
+        test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()

@@ -1,0 +1,111 @@
+name: Java compiler research
+
+'on':
+  workflow_dispatch:
+    inputs:
+      sdk_sha256:
+        description: Expected Java 21 SDK SHA-256 (leave blank to use the reproducible pinned digest)
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths: [.github/workflows/java-compiler-research.yml, compiler-browser/alternatives/verify-java21-sdk.py, compiler-browser/alternatives/test_verify_java21_sdk.py]
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned Corretto
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/corretto.tar.gz"
+          curl --fail --location --retry 3 --output "$archive" 'https://corretto.aws/downloads/resources/21.0.12.12.1/amazon-corretto-21.0.12.12.1-linux-x64.tar.gz'
+          echo "8785082c2fb999c024c8821e4a7c5391bda28f1667cceadafd78e2965b7669d2  $archive" | sha256sum --check --status
+          mkdir -p "$RUNNER_TEMP/corretto"
+          tar -xzf "$archive" --strip-components=1 -C "$RUNNER_TEMP/corretto"
+          echo "JAVA_HOME=$RUNNER_TEMP/corretto" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/corretto/bin" >> "$GITHUB_PATH"
+      - name: Create reference and SDK manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/java-research"
+          # The SDK builder checks the exact Corretto release; do not weaken it.
+          python3 compiler-browser/alternatives/build-java21-sdk.py "$JAVA_HOME" "$RUNNER_TEMP/java-research/sdk.bin"
+          node compiler-browser/java/java-parity-native.mjs "$RUNNER_TEMP/java-research/oracle.json"
+      - name: Independently verify every SDK class
+        shell: bash
+        env:
+          REQUESTED_SDK_SHA: ${{ inputs.sdk_sha256 }}
+        run: |
+          set -euo pipefail
+          expected="${REQUESTED_SDK_SHA:-166a94a31b37df93761635bba67c854e8851e27ac7553bc81419bef7c29ada56}"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          python3 compiler-browser/alternatives/test_verify_java21_sdk.py
+          python3 compiler-browser/alternatives/verify-java21-sdk.py "$JAVA_HOME/jmods/java.base.jmod" "$RUNNER_TEMP/java-research/sdk.bin" "$expected"
+          echo "BOUNTYFORGE_TEAVM_SDK_SHA256=$expected" >> "$GITHUB_ENV"
+      - name: Check out pinned TeaVM
+        uses: actions/checkout@v4
+        with:
+          repository: konsoletyper/teavm-javac
+          ref: 87a3a42e47e593bf8f2e8dd5aea341df157a04df
+          path: teavm-research
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          npm ci --prefix compiler-browser
+          ln -s compiler-browser/node_modules node_modules
+          npx --prefix compiler-browser playwright install --with-deps chromium
+      - name: Build and test experimental compiler
+        shell: bash
+        env:
+          BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB: '2048'
+          BOUNTYFORGE_TEAVM_JS_PROFILE: stable-0.13.0
+        run: |
+          set -euo pipefail
+          [[ "$BOUNTYFORGE_TEAVM_SDK_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          bash compiler-browser/alternatives/run-static-js-candidate.sh "$GITHUB_WORKSPACE/teavm-research" "$RUNNER_TEMP/java-research/sdk.bin" "$RUNNER_TEMP/java-research/oracle.json" "$RUNNER_TEMP/java-research/results"
+      - name: Build isolated integrated runtime candidate
+        shell: bash
+        env:
+          BOUNTYFORGE_PARENTS: https://bountycode.pages.dev
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_BATCH_POLLS: 'true'
+          BOUNTYFORGE_RISTRETTO_REF: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          BOUNTYFORGE_TEAVM_CERT_DIR: ${{ runner.temp }}/java-research/results
+          BOUNTYFORGE_NATIVE_ORACLE: ${{ runner.temp }}/java-research/oracle.json
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal --target wasm32-wasip3
+          node compiler-browser/build-host.mjs "$RUNNER_TEMP/java-research/runtime-package"
+          node compiler-browser/verify-package.mjs "$RUNNER_TEMP/java-research/runtime-package"
+          node -e 'const fs=require("fs");const p=process.argv[1];const rows=JSON.parse(fs.readFileSync(p+"/runtime-inventory.json"));const size=prefix=>rows.filter(x=>x.path.startsWith(prefix)).reduce((n,x)=>n+x.size,0);fs.writeFileSync(process.argv[2],JSON.stringify({scope:"uncompressed built assets; not transfer size",allBytes:size(""),javaBytes:size("ristretto/")},null,2))' "$RUNNER_TEMP/java-research/runtime-package" "$RUNNER_TEMP/java-research/package-size.json"
+      - name: Save research evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-compiler-research-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/java-research/sdk.bin.json
+            ${{ runner.temp }}/java-research/oracle.json
+            ${{ runner.temp }}/java-research/results/session.log
+            ${{ runner.temp }}/java-research/results/candidate.compile-only.patch
+            ${{ runner.temp }}/java-research/results/*-smoke.json
+            ${{ runner.temp }}/java-research/results/lambda-*.json
+            ${{ runner.temp }}/java-research/results/parity.json
+            ${{ runner.temp }}/java-research/results/summary.json
+            ${{ runner.temp }}/java-research/package-size.json
+            ${{ runner.temp }}/java-research/runtime-package/runtime-inventory.json

@@ -16,6 +16,11 @@ type Step = {
   simulation_parameters?: Record<string, unknown>;
 };
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const isPublicDatum = (v: unknown): boolean =>
+  v === null || ["string", "number", "boolean"].includes(typeof v) ||
+  (Array.isArray(v) && v.every(isPublicDatum));
+const isPublicModelKey = (k: string): boolean =>
+  !/(^|_)(answer|solution|correct|expected|rationale|trace|annotation|status|result|interpretation|outcome)(_|$)/i.test(k);
 const label = (k: string) => k.replace(/_/g, " ");
 function Datum({value}: {value: unknown}) {
   if (Array.isArray(value)) return <ul className="space-y-1">{value.map((item,i) => <li key={i}><Datum value={item}/></li>)}</ul>;
@@ -78,7 +83,7 @@ export default function PrismActivity({step,sessionId,studentId,stepIndex,revisi
   const evidenceRequired=!!evidenceSource&&step.title==="Discover";
   const tokens=evidenceSource?Array.from(evidenceSource.matchAll(/\S+/g),m=>({text:m[0],start:m.index!,end:m.index!+m[0].length})):[];
   const selectEvidence=(i:number)=>{if(busy||view||!evidenceSource)return;if(anchor===null){setAnchor(i);setSpan({start:tokens[i].start,end:tokens[i].end,quote:evidenceSource.slice(tokens[i].start,tokens[i].end)});}else{const start=tokens[Math.min(anchor,i)].start,end=tokens[Math.max(anchor,i)].end;setSpan({start,end,quote:evidenceSource.slice(start,end)});setAnchor(null);}};
-  const shown=Object.entries(input).filter(([k])=>!["model_key","model_name","presentation_recipe"].includes(k));
+  const shown=Object.entries(input).filter(([k,v])=>!["model_key","model_name","presentation_recipe"].includes(k) && isPublicModelKey(k) && isPublicDatum(v));
   return <section className="prism-workspace">
     <div className="prism-paper space-y-4">
     {step.content&&step.content!==step.prompt&&<p className="text-sm">{step.content}</p>}

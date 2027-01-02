@@ -20,6 +20,7 @@ from app.services.code_executor import CodeExecutionEngine
 
 router = APIRouter(prefix="/api/v1/company-mocks", tags=["company-mocks"])
 logger = get_logger(__name__)
+COMPANY_MOCK_ASSESSMENT_DEFINITION_ID = UUID("c4b3e517-1e2c-4a0f-ae52-aaa000000006")
 
 # Company-specific mock test configurations
 COMPANY_MOCK_CONFIGS = {
@@ -378,9 +379,14 @@ async def start_company_mock(
     ends_at = now + timedelta(minutes=config["total_time_minutes"])
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.create_assessment_attempt(
+    definition = await assessment_service.definition_repo.get_by_id(
+        COMPANY_MOCK_ASSESSMENT_DEFINITION_ID
+    )
+    if not definition:
+        raise HTTPException(503, "Company mock assessment definition is not provisioned")
+    attempt, _deduplicated = await assessment_service.create_assessment_attempt(
         user_id=UUID(user["id"]),
-        assessment_id="company_mock",
+        assessment_id=definition.id,
         variant_id=f"{company_id}",
         idempotency_key=f"company_mock_{user['id']}_{company_id}_{now.isoformat()}",
     )
@@ -474,6 +480,8 @@ async def _load_owned_mock_session(
     assessment_service: PostgresAssessmentService,
     session_id: str,
     user_id: str,
+    *,
+    lock: bool = False,
 ):
     """Load a company mock session while enforcing authenticated ownership."""
     try:
@@ -481,7 +489,7 @@ async def _load_owned_mock_session(
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=lock)
     if not attempt:
         raise HTTPException(status_code=404, detail="Session not found")
 
@@ -501,7 +509,7 @@ async def submit_company_mock_answer(
     """Grade an owned mock coding question with the existing hidden-test judge."""
     assessment_service = PostgresAssessmentService(session)
     attempt, metadata = await _load_owned_mock_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if metadata.get("status") != "in_progress":
@@ -646,7 +654,7 @@ async def complete_company_mock(
     """Complete a company mock session idempotently."""
     assessment_service = PostgresAssessmentService(session)
     attempt, metadata = await _load_owned_mock_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if metadata.get("status") == "completed":

@@ -118,16 +118,21 @@ class PostgresAssessmentService:
     async def get_assessment_attempt(
         self,
         attempt_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[AssessmentAttempt]:
-        return await self.attempt_repo.get_by_id(attempt_id)
+        return await self.attempt_repo.get_by_id(attempt_id, lock=lock)
 
     async def get_user_attempts(
         self,
         user_id: UUID,
         limit: int = 50,
         offset: int = 0,
+        assessment_id: Optional[UUID] = None,
     ) -> List[AssessmentAttempt]:
-        return await self.attempt_repo.get_by_user(user_id, limit=limit, offset=offset)
+        return await self.attempt_repo.get_by_user(
+            user_id, limit=limit, offset=offset, assessment_id=assessment_id
+        )
 
     async def complete_assessment(
         self,
@@ -254,8 +259,10 @@ class PostgresAssessmentService:
     async def get_coding_submission(
         self,
         submission_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[CodingSubmission]:
-        return await self.submission_repo.get_by_id(submission_id)
+        return await self.submission_repo.get_by_id(submission_id, lock=lock)
 
     async def list_user_submissions(
         self,
@@ -428,9 +435,13 @@ class PostgresAssessmentService:
         self,
         session_id: UUID,
         user_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[InterviewSession]:
         """Get an interview session with ownership enforcement."""
-        return await self.interview_repo.get_by_id_and_user(session_id, user_id)
+        return await self.interview_repo.get_by_id_and_user(
+            session_id, user_id, lock=lock
+        )
 
     async def list_user_interviews(
         self,

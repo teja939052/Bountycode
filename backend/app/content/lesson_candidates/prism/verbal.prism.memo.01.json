@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.prism.memo.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "verbal.business_communication",
   "title": "multi-source workplace memo",
   "estimated_minutes": 20,
@@ -41,7 +41,30 @@
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "unknown",
+                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+              }
+            ],
+            "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "select_and_explain",
@@ -109,7 +132,30 @@
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "unknown",
+                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+              }
+            ],
+            "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -166,7 +212,30 @@
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "unknown",
+                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+              }
+            ],
+            "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -223,7 +292,30 @@
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "unknown",
+                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+              }
+            ],
+            "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -256,7 +348,7 @@
       "parameters": {
         "prompt": "Change C status to ready and show the choice may no longer be unique without tie rule.",
         "model_inputs": {
-          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
+          "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts ready.",
           "columns": [
             "order",
             "due",
@@ -276,17 +368,40 @@
             [
               "C",
               "tomorrow",
-              "unknown"
+              "ready"
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed."
+              }
+            ],
+            "summary": "A and C are both due tomorrow and ready. Without a tie rule, the memo does not select one unique order."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
         "title": "multi-source workplace memo",
-        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown."
+        "stimulus": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts ready."
       },
       "allowed_actions": [
         "submit",
@@ -368,7 +483,30 @@
             ]
           ],
           "model_name": "multi-source workplace memo",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "decision_trace": {
+            "rows": [
+              {
+                "order": "A",
+                "deadline": "tomorrow",
+                "parts": "ready",
+                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+              },
+              {
+                "order": "B",
+                "deadline": "today",
+                "parts": "missing",
+                "interpretation": "It does not match the memo’s tomorrow priority and parts are not ready."
+              },
+              {
+                "order": "C",
+                "deadline": "tomorrow",
+                "parts": "unknown",
+                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+              }
+            ],
+            "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -407,7 +545,7 @@
       "prd_section": "H3.4/I3.4/J1",
       "named_model": "multi-source workplace memo",
       "proposed_canonical_skill": "verbal.business_communication",
-      "previous_version": null,
+      "previous_version": 1,
       "existing_skill_preserved": false,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.prism.qualifier.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "verbal.reading_comprehension",
   "title": "paraphrase with quantitative qualifier",
   "estimated_minutes": 20,
@@ -24,7 +24,27 @@
             "The survey established why they chose A."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 0.4 = 40%. The statement is about the pilot participants, not everyone."
+            },
+            {
+              "claim": "All participants preferred A.",
+              "status": "Not established",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The passage records a choice by 20 of 50 people. It does not establish preference for all participants."
+            },
+            {
+              "claim": "The survey established why they chose A.",
+              "status": "Contradicted",
+              "evidence": "The survey did not ask why.",
+              "rationale": "The source explicitly says the survey did not ask for reasons."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "select_and_explain",
@@ -75,7 +95,27 @@
             "The survey established why they chose A."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 0.4 = 40%. The statement is about the pilot participants, not everyone."
+            },
+            {
+              "claim": "All participants preferred A.",
+              "status": "Not established",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The passage records a choice by 20 of 50 people. It does not establish preference for all participants."
+            },
+            {
+              "claim": "The survey established why they chose A.",
+              "status": "Contradicted",
+              "evidence": "The survey did not ask why.",
+              "rationale": "The source explicitly says the survey did not ask for reasons."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -115,7 +155,27 @@
             "The survey established why they chose A."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 0.4 = 40%. The statement is about the pilot participants, not everyone."
+            },
+            {
+              "claim": "All participants preferred A.",
+              "status": "Not established",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The passage records a choice by 20 of 50 people. It does not establish preference for all participants."
+            },
+            {
+              "claim": "The survey established why they chose A.",
+              "status": "Contradicted",
+              "evidence": "The survey did not ask why.",
+              "rationale": "The source explicitly says the survey did not ask for reasons."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -155,7 +215,27 @@
             "The survey established why they chose A."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 0.4 = 40%. The statement is about the pilot participants, not everyone."
+            },
+            {
+              "claim": "All participants preferred A.",
+              "status": "Not established",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The passage records a choice by 20 of 50 people. It does not establish preference for all participants."
+            },
+            {
+              "claim": "The survey established why they chose A.",
+              "status": "Contradicted",
+              "evidence": "The survey did not ask why.",
+              "rationale": "The source explicitly says the survey did not ask for reasons."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -184,24 +264,44 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Compare 40% with 40 percentage points and distinguish preference from observed choice.",
+      "objective": "Compare 40% with a 10% baseline: distinguish percentage-point change from relative percentage increase.",
       "parameters": {
-        "prompt": "Compare 40% with 40 percentage points and distinguish preference from observed choice.",
+        "prompt": "Compare 40% with a 10% baseline: distinguish percentage-point change from relative percentage increase.",
         "model_inputs": {
-          "passage": "In the pilot, 20 of 50 participants chose option A. The survey did not ask why.",
+          "passage": "Before the pilot, 10% of participants chose option A. In the pilot, 20 of 50 participants chose option A. The survey did not ask why.",
           "claims": [
-            "40% chose option A.",
-            "All participants preferred A.",
-            "The survey established why they chose A."
+            "During the pilot, 40% chose option A.",
+            "The choice rate rose by 30 percentage points from baseline.",
+            "The relative increase from 10% to 40% was 30%."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "During the pilot, 40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 40% during the pilot."
+            },
+            {
+              "claim": "The choice rate rose by 30 percentage points from baseline.",
+              "status": "Supported",
+              "evidence": "Before the pilot, 10% of participants chose option A. In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The pilot rate is 40%; 40% − 10% = 30 percentage points."
+            },
+            {
+              "claim": "The relative increase from 10% to 40% was 30%.",
+              "status": "Contradicted",
+              "evidence": "Before the pilot, 10% of participants chose option A. In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "Relative increase is (40% − 10%) ÷ 10% = 300%. A 30 percentage-point difference is not a 30% relative increase."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
         "title": "paraphrase with quantitative qualifier",
-        "stimulus": "In the pilot, 20 of 50 participants chose option A. The survey did not ask why."
+        "stimulus": "Before the pilot, 10% of participants chose option A. In the pilot, 20 of 50 participants chose option A. The survey did not ask why."
       },
       "allowed_actions": [
         "submit",
@@ -266,7 +366,27 @@
             "The survey established why they chose A."
           ],
           "model_name": "paraphrase with quantitative qualifier",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "40% chose option A.",
+              "status": "Supported",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "20 ÷ 50 = 0.4 = 40%. The statement is about the pilot participants, not everyone."
+            },
+            {
+              "claim": "All participants preferred A.",
+              "status": "Not established",
+              "evidence": "In the pilot, 20 of 50 participants chose option A.",
+              "rationale": "The passage records a choice by 20 of 50 people. It does not establish preference for all participants."
+            },
+            {
+              "claim": "The survey established why they chose A.",
+              "status": "Contradicted",
+              "evidence": "The survey did not ask why.",
+              "rationale": "The source explicitly says the survey did not ask for reasons."
+            }
+          ]
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -305,7 +425,7 @@
       "prd_section": "H3.4/I3.4/J1",
       "named_model": "paraphrase with quantitative qualifier",
       "proposed_canonical_skill": "verbal.reading_comprehension",
-      "previous_version": null,
+      "previous_version": 1,
       "existing_skill_preserved": false,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

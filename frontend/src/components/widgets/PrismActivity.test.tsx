@@ -25,4 +25,15 @@ describe("PRISM shared runtime",()=>{
   await waitFor(()=>expect(next).toHaveBeenCalledOnce());
   expect(m.submit).toHaveBeenLastCalledWith("session","student","prism_continue",expect.objectContaining({expected_step_index:2,expected_revision:5}));
  });
+ it("keeps nested answer models out of the pre-prediction input panel",async()=>{
+  m.view.mockRejectedValueOnce(new Error("no saved view"));
+  render(<PrismActivity step={{id:"memo_feel",title:"Feel",prompt:"Review the memo",simulation_parameters:{model_inputs:{passage:"Orders due tomorrow: A ready, C unknown.",constraints:["prioritize due tomorrow"],expected_answer:"A",decision_trace:{summary:"A is ready and C is not"},evidence_annotations:[{claim:"All participants preferred A",status:"Contradicted"}],orientation_model:{turns:3}}}}} sessionId="session" studentId="student" stepIndex={0} revision={0} onRevision={()=>{}} onAdvance={()=>{}}/>);
+  expect(await screen.findByText("Orders due tomorrow: A ready, C unknown.")).toBeInTheDocument();
+  expect(screen.getByText("prioritize due tomorrow")).toBeInTheDocument();
+  expect(screen.queryByText("A is ready and C is not")).not.toBeInTheDocument();
+  expect(screen.queryByText("Contradicted")).not.toBeInTheDocument();
+  expect(screen.queryByText("A")).not.toBeInTheDocument();
+  expect(screen.queryByText("3")).not.toBeInTheDocument();
+ });
+
 });

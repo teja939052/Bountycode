@@ -17,6 +17,7 @@ from typing import List, Optional, Dict, Any
 from app.middleware.auth import get_current_user
 from app.services.lesson import LessonService
 from app.services.lesson_service import sanitize_lesson
+from app.content.lesson_access import lesson_available, preview_enabled
 from app.content.curriculum.registry import get_lesson_dict
 from app.services.observability import record_event
 
@@ -69,7 +70,7 @@ def _public_hidden_verdict(result: dict, hidden_result: dict | None, hidden_coun
 
 def _service(slug: str) -> LessonService:
     lesson = get_lesson_dict(slug)
-    if lesson is None:
+    if lesson is None or not lesson_available(lesson, slug, preview=preview_enabled()):
         raise HTTPException(status_code=404, detail=f"Lesson not found: {slug}")
     return LessonService(lesson)
 
@@ -87,7 +88,10 @@ async def get_lesson(slug: str, user=Depends(get_current_user)):
 
 @router.get("/{slug}/step/{step_key:path}")
 async def get_step(slug: str, step_key: str, user=Depends(get_current_user)):
-    step = _service(slug).get_step(step_key)
+    svc = _service(slug)
+    public_lesson = await sanitize_lesson(svc.get_lesson())
+    step = next((candidate for candidate in public_lesson.get("steps", [])
+                 if candidate.get("step_id") == step_key), None)
     if step is None:
         raise HTTPException(status_code=404, detail=f"Step not found: {step_key}")
     return {"step_key": step_key, "step": step}
@@ -186,12 +190,15 @@ async def check_assessment(slug: str, req: AssessRequest, user=Depends(get_curre
 @router.post("/{slug}/complete")
 async def complete_lesson(slug: str, req: CompleteRequest, user=Depends(get_current_user)):
     svc = _service(slug)
-    result = await svc.complete_lesson(
-        user_id=user["id"],
-        score=req.score,
-        time_spent_seconds=req.time_spent_seconds,
-        role=user.get("role") or user.get("target_role") or "sde",
-    )
+    try:
+        result = await svc.complete_lesson(
+            user_id=user["id"],
+            score=req.score,
+            time_spent_seconds=req.time_spent_seconds,
+            role=user.get("role") or user.get("target_role") or "sde",
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     result["lesson_completed"] = req.score >= svc.get_lesson()["assessment"]["mastery_threshold"]
     # Record lesson completion for funnel observability.
     try:

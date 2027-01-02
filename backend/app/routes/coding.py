@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import math
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -175,7 +176,7 @@ async def submit_coding_answer(
     assessment_service = PostgresAssessmentService(session)
 
     try:
-        submission = await assessment_service.get_coding_submission(UUID(req.challenge_id))
+        submission = await assessment_service.get_coding_submission(UUID(req.challenge_id), lock=True)
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid challenge ID")
 
@@ -207,7 +208,11 @@ async def submit_coding_answer(
         raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
     if not test_results.get("success") or test_results.get("total_count") != len(test_cases):
         raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
-    score = test_results["score"]
+    raw_score = test_results.get("score")
+    if (isinstance(raw_score, bool) or not isinstance(raw_score, (int, float))
+            or not math.isfinite(raw_score) or not 0 <= raw_score <= 100):
+        raise HTTPException(status_code=503, detail="Grading unavailable; no score recorded")
+    score = round(float(raw_score), 1)
 
     interviewer_eval = None
     if req.code.strip() and challenge_content.get("company"):
@@ -251,7 +256,11 @@ async def submit_coding_answer(
         question_quality_score = quality_result["score"]
         quality_tier = quality_result["quality_tier"]
 
-    gamification_result = await pg_record_practice(session, user["id"], "coding", score, role=user.get("role") or user.get("target_role") or "sde")
+    gamification_result = await pg_record_practice(
+        session, user["id"], "coding", score / 10,
+        role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"coding-submission:{submission.id}",
+    )
 
     mastery_result = None
     if question:

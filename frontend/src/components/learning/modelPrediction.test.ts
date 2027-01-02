@@ -656,3 +656,180 @@ it("matches bounded LIKE wildcards including empty strings and Unicode",()=>{
  for(const [state,result] of [[",%","TRUE"],[",_","FALSE"],["😀,_","TRUE"],["a".repeat(49)+"b,"+"%a".repeat(24)+"z","FALSE"]] as const)
   expect(runLab("sqlProjection020",{state}).result).toBe(result);
 });
+
+it("uses DENSE_RANK without gaps while preserving RANK behavior",()=>{
+ const dense=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"12",mode:"DENSE_RANK"});
+ expect(dense.result).toBe(2);
+ expect(dense.rows.map(row=>row.rank)).toEqual([1,2,1]);
+ const competition=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"12",mode:"RANK"});
+ expect(competition.result).toBe(3);
+ expect(dense.frames[0].detail).toContain("without gaps");
+});
+
+it("assigns distinct deterministic row numbers and keeps RANK modes",()=>{
+ const numbered=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"13",mode:"ROW_NUMBER"});
+ expect(numbered.result).toBe(3);
+ expect(numbered.rows.map(row=>[row.id,row.rank])).toEqual([[10,2],[12,1],[13,3]]);
+ expect(numbered.frames[0].detail).toContain("ID tie-breaker");
+ expect(runLab("sqlRankPeers",{rows:"10:80,12:20,13:80",inspectId:"12",mode:"RANK"}).result).toBe(3);
+});
+
+it("checks design principle and object collaboration boundaries",()=>{
+ expect(runLab("paymentGateway",{provider:"legacy",amount:"100",available:"yes",inspect:"argument"}).result).toBe(10000);
+ expect(runLab("responsibilitySplit",{"design":"split","change":"format"}).result).toBe("InvoiceFormatter");
+ expect(runLab("responsibilitySplit",{"design":"combined","change":"calculation"}).result).toBe("InvoiceService");
+ expect(runLab("discountPolicy",{"subtotal":"200","policy":"tenpercent"}).result).toBe(180);
+ expect(runLab("discountPolicy",{"subtotal":"20","policy":"fixed"}).result).toBe(0);
+ expect(runLab("accountSubstitution",{"type":"readonly","balance":"50","amount":"10"}).result).toBe("violated");
+ expect(runLab("accountSubstitution",{"type":"writable","balance":"50","amount":"10"}).result).toBe("holds");
+ expect(runLab("deviceContract",{"device":"printer","contract":"print-and-scan"}).result).toBe("mismatch");
+ expect(runLab("deviceContract",{"device":"printer","contract":"print"}).result).toBe("fits");
+ expect(runLab("paymentGateway",{"provider":"legacy","amount":"100","available":"yes"}).result).toBe("accepted");
+ expect(runLab("paymentGateway",{"provider":"wallet","amount":"100","available":"no"}).result).toBe("declined");
+ expect(runLab("repositoryInjection",{"repository":"fake","found":"no"}).result).toBe("missing");
+ expect(runLab("shippingStrategy",{"strategy":"road","weight":"10"}).result).toBe(70);
+ expect(runLab("shippingStrategy",{"strategy":"air","weight":"10"}).result).toBe(170);
+ expect(runLab("observerNotify",{"count":"4","unsubscribe":"1","change":"yes"}).result).toBe(3);
+ expect(runLab("observerNotify",{"count":"4","unsubscribe":"1","change":"no"}).result).toBe(0);
+ expect(runLab("streamDecorator",{"count":"3","logging":"yes"}).result).toBe(3);
+ expect(runLab("streamDecorator",{"count":"3","logging":"no"}).result).toBe(0);
+ expect(runLab("imageProxy",{"displays":"0"}).result).toBe(0);
+ expect(runLab("imageProxy",{"displays":"3"}).result).toBe(1);
+ expect(runLab("deploymentFacade",{"build":"fail","test":"pass"}).result).toBe("build");
+ expect(runLab("deploymentFacade",{"build":"pass","test":"fail"}).result).toBe("build,test");
+ expect(runLab("deploymentFacade",{"build":"pass","test":"pass"}).result).toBe("build,test,publish");
+});
+
+it("checks generic recovery, access paths and join algorithms",()=>{
+ expect(runLab("walOrdering",{"log":"2","page":"3"}).result).toBe("holds");
+ expect(runLab("walOrdering",{"log":"4","page":"3"}).result).toBe("violated");
+ expect(runLab("checkpointBoundary",{"start":"4","end":"10"}).result).toBe(7);
+ expect(runLab("logRecovery",{"mode":"redo","before":"10","after":"20"}).result).toBe(20);
+ expect(runLab("logRecovery",{"mode":"undo","before":"10","after":"20"}).result).toBe(10);
+ expect(runLab("indexAccess",{"mode":"cluster","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(3);
+ expect(runLab("secondaryLookup",{"rows":"30:a@example.org,10:b@example.org,20:a@example.org","email":"a@example.org"}).result).toBe(2);
+ expect(runLab("indexAccess",{"mode":"range","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(3);
+ expect(runLab("indexAccess",{"mode":"hash","keys":"300,100,200,150","low":"100","high":"200"}).result).toBe(1);
+ expect(runLab("joinStrategy",{"mode":"nested","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
+ expect(runLab("joinStrategy",{"mode":"hash","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
+});
+
+it("checks process transitions, POSIX return semantics and scheduler boundaries",()=>{
+ expect(runLab("processState",{state:"waiting",event:"wake"}).result).toBe("ready");
+ expect(()=>runLab("processState",{state:"waiting",event:"dispatch"})).toThrow();
+ expect(runLab("forkReturn",{pid:"42",caller:"parent"}).result).toBe(42);
+ expect(runLab("forkReturn",{pid:"42",caller:"child"}).result).toBe(0);
+ expect(runLab("execImage",{pid:"42",success:"no"}).result).toBe("shell child");
+ expect(runLab("childLifecycle",{status:"7",event:"wait"}).result).toBe(7);
+ expect(runLab("feedbackPriority",{level:"1",used:"2",quantum:"5"}).result).toBe(1);
+ expect(runLab("quantumSlices",{burst:"20",quantum:"20"}).result).toBe(1);
+ expect(runLab("shortestRemaining",{running:"8",arriving:"8"}).result).toBe("running");
+ expect(runLab("memoryAdmission",{capacity:"100",used:"80",request:"20"}).result).toBe("admit");
+});
+
+it("checks safe allocation, wait graph and memory replacement boundaries",()=>{
+ expect(runLab("safeAllocation",{available:"3",tasks:"1:4,1:5",task:"2",request:"1"}).result).toBe("reject");
+ expect(runLab("safeAllocation",{available:"3",tasks:"1:4,1:5",task:"1",request:"1"}).result).toBe("grant");
+ expect(runLab("waitGraph",{mode:"abort",nodes:"A,B,C,D",edges:"A:B,B:A,C:D,D:C",victim:"B"}).result).toBe("cycle");
+ expect(runLab("lockOwnership",{owner:"a",actor:"a",action:"release"}).result).toBe("allowed");
+ expect(runLab("addressTranslation",{pageSize:"4096",address:"4097",a:"12",b:"20",process:"b"}).result).toBe(81921);
+ expect(runLab("memoryFit",{mode:"first",holes:"2,3",request:"4"}).result).toBe("none");
+ expect(runLab("coalesceBlocks",{a:"4",b:"4",adjacent:"no"}).result).toBe(4);
+ expect(runLab("buddySplit",{total:"16",request:"3"}).result).toBe(4);
+ expect(runLab("pageVictim",{mode:"second",entries:"1:1,2:1"}).result).toBe(1);
+ expect(runLab("pageResidency",{mode:"fifo",capacity:"2",sequence:"1,2,3,1,2,3"}).result).toBe(6);
+});
+
+it("checks mutex-protected state, IPC, file names and isolation boundaries",()=>{
+ expect(runLab("counterUpdate",{start:"5",mode:"split"}).result).toBe(6);
+ expect(runLab("counterUpdate",{start:"5",mode:"atomic"}).result).toBe(7);
+ expect(runLab("protectedQueue",{mode:"split",initial:"2"}).result).toBe("inconsistent");
+ expect(runLab("predicateWait",{items:"0",producer:"no",wake:"spurious"}).result).toBe("wait");
+ expect(runLab("barrierArrival",{workers:"4",arrived:"4"}).result).toBe("released");
+ expect(runLab("readWriteLock",{readers:"2",writer:"no",request:"read"}).result).toBe("allowed");
+ expect(runLab("ipcTransfer",{mode:"stream",data:"ab|cde"}).result).toBe(5);
+ expect(runLab("ipcTransfer",{mode:"messages",data:"ab|cde"}).result).toBe(2);
+ expect(runLab("sharedMapping",{initial:"10",write:"20",mode:"private"}).result).toBe(10);
+ expect(runLab("fileNames",{mode:"symbolic",remove:"yes"}).result).toBe("dangling");
+ expect(runLab("journalReplay",{committed:"no",applied:"no"}).result).toBe("skip");
+});
+
+it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
+ expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
+ expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
+ expect(runLab("halfClose",{side:"client",origin:"client"}).result).toBe("blocked");
+ expect(runLab("subnetMath",{ip:"255.255.255.255",prefix:"0",mode:"size"}).result).toBe(4294967296);
+ expect(runLab("subnetMath",{ip:"192.168.1.0",prefix:"31",mode:"broadcast"}).result).toBe("not conventional");
+ expect(runLab("addressClass",{ip:"172.32.1.1"}).result).toBe("other");
+ expect(runLab("routeLookup",{ip:"203.0.113.5",routes:"192.168.0.0/16:wide"}).result).toBe("no route");
+ expect(runLab("localNextHop",{local:"192.168.1.20",destination:"192.168.1.30",prefix:"24",gateway:"192.168.1.1"}).result).toBe("192.168.1.30");
+});
+
+it("checks DNS, DHCP, HTTP and bounded TLS semantics",()=>{
+ expect(runLab("reverseDns",{ip:"192.0.2.1"}).result).toBe("1.2.0.192.in-addr.arpa");
+ expect(runLab("dhcpStage",{completed:"3"}).result).toBe("ACK");
+ expect(runLab("httpMethod",{operation:"patch"}).result).toBe("PATCH");
+ expect(runLab("httpStatus",{scenario:"missing-auth"}).result).toBe(401);
+ expect(runLab("httpStatus",{scenario:"forbidden"}).result).toBe(403);
+ expect(runLab("tlsIdentity",{requested:"example.com",certificate:"example.com",trusted:"yes"}).result).toBe("accepted");
+ expect(runLab("tlsIdentity",{requested:"example.com",certificate:"other.example.com",trusted:"yes"}).result).toBe("rejected");
+ expect(runLab("tlsTrafficKeys",{sender:"K1",receiver:"K2"}).result).toBe("mismatch");
+ expect(runLab("authenticatedRecord",{changed:"no",key:"matching"}).result).toBe("accepted");
+ expect(runLab("authenticatedRecord",{changed:"yes",key:"matching"}).result).toBe("rejected");
+ expect(runLab("forwardSecrecy",{exchange:"ephemeral",compromise:"session"}).result).toBe("at risk");
+});
+
+it("checks interview contracts, invariants, overflow and regression examples",()=>{
+ expect(runLab("pairContract",{values:"2",target:"4",mode:"indices"}).result).toBe("none");
+ expect(runLab("pairBaseline",{values:"2,7,2,7",target:"9"}).result).toBe("matches");
+ expect(runLab("shippingFeasibility",{weights:"2,3,4,2",days:"2",capacity:"5"}).result).toBe("no");
+ expect(runLab("shippingFeasibility",{weights:"2,3,4,2",days:"2",capacity:"6"}).result).toBe("yes");
+ expect(runLab("interviewPrefixInvariant",{values:"1,4,2,5",threshold:"3"}).result).toBe(2);
+ expect(runLab("safeSquare",{m:"46340",x:"2147483647"}).result).toBe("true");
+ expect(runLab("safeSquare",{m:"50000",x:"2147483647"}).result).toBe("false");
+ expect(runLab("maxEarliest",{values:"-3",mode:"value"}).result).toBe(-3);
+ expect(runLab("maxEarliest",{values:"8,3,8",mode:"index"}).result).toBe(0);
+ expect(runLab("dynamicAppend",{n:"8",capacity:"1"}).result).toBe(15);
+ expect(runLab("shrinkTie",{values:"2,8,3,8,1"}).result).toBe("8,8");
+ expect(runLab("regressionLengths",{mode:"buggy",lengths:"0,1,2,5"}).result).toBe(3);
+});
+
+it("distinguishes professional evidence from unsupported assertions",()=>{
+ expect(runLab("interviewCase023",{action:"evidence"}).result).toBe("supported evidence");
+ expect(runLab("interviewCase023",{action:"invent"}).result).toBe("unsupported metric");
+ expect(runLab("interviewCase026",{action:"contract"}).result).toBe("dependency explicit");
+ expect(runLab("interviewCase026",{action:"assume"}).result).toBe("dependency ambiguous");
+ expect(runLab("interviewCase053",{action:"safe"}).result).toBe("data minimized");
+ expect(runLab("interviewCase055",{action:"vague"}).result).toBe("handover incomplete");
+});
+
+it("checks Git state boundaries, test design and controlled release models",()=>{
+ for(const [id,state,result] of [[13,"old,edited,edited","clean"],[14,"old,old,edited","clean"],[19,"include-untracked",2],[24,"off,selected","hidden"],[25,"diverged","not possible"],[26,"conflict",0],[29,"18","eligible"],[30,"8","valid length"],[32,"skip","missing"],[34,"id","fails"],[36,"success","80,60"],[42,"19",1],[43,"changed",1],[44,"10,1,12","fails"],[48,"sha-X,sha-X","matches"],[55,"10",0]] as const){
+  expect(runLab("gitSe"+String(id).padStart(3,"0"),{state}).result).toBe(result);
+ }
+ for(let bad=1;bad<=15;bad++)expect(runLab("gitSe018",{state:String(bad)}).result).toBe(bad);
+});
+
+it("checks SQL scalar projection, three-valued predicates, ordering and aggregates",()=>{
+ for(const [id,state,result] of [[15,"NULL,3","NULL"],[17,"NULL,NULL","NULL"],[18,"NULL,1,2","UNKNOWN"],[19,"3,NULL,3","TRUE"],[20,"a.b,a.b","TRUE"],[20,"aXb,a.b","FALSE"],[20,"abc,a%","TRUE"],[20,"a,a_","FALSE"],[33,"1;4,4,3",2],[34,"",0],[35,"NULL",0],[37,"NULL","NULL"],[38,"1,2",1.5],[41,"NULL",0],[42,"1;A:NULL",1],[43,"0;A:NULL",0]] as const){
+  expect(runLab("sqlProjection"+String(id).padStart(3,"0"),{state}).result).toBe(result);
+ }
+});
+
+it("keeps every currently mapped Chat 3 extension bound to a capability",()=>{
+ const profiles=capabilityProfiles();
+ const ranges=[["sql",14,90],["oop",11,50],["dbms",14,57],["dbms",66,75],["os",14,75],["cn",14,65],["git_se",13,55],["interview",20,70]] as const;
+ for(const [domain,start,end] of ranges)for(let i=start;i<=end;i++){
+  const id="kinetic."+domain+".extension."+String(i).padStart(3,"0")+".v3";
+  expect(profiles[id],id).toBeDefined();
+ }
+ // DBMS 058–065 intentionally not asserted until real PostgreSQL evidence is available.
+});
+
+it("matches bounded LIKE wildcard inputs without exponential backtracking",()=>{
+ expect(runLab("sqlProjection020",{state:",%"}).result).toBe("TRUE");
+ expect(runLab("sqlProjection020",{state:",_"}).result).toBe("FALSE");
+ expect(runLab("sqlProjection020",{state:"😀,_"}).result).toBe("TRUE");
+ expect(runLab("sqlProjection020",{state:"a".repeat(49)+"b,"+"%a".repeat(24)+"z"}).result).toBe("FALSE");
+ expect(()=>runLab("gitSe024",{state:"off,invalid"})).toThrow();
+});

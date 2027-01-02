@@ -7,6 +7,57 @@ from pathlib import Path
 LESSONS_DIR = Path(__file__).resolve().parents[1] / "app" / "data" / "lessons"
 
 
+def test_linked_list_assessment_is_fresh_and_answer_maps_agree():
+    from app.content.curriculum.linked_list import LINKED_LIST_LESSON
+
+    lesson = LINKED_LIST_LESSON
+    practice = {item["question"] for item in lesson["interactive_practice"]}
+    assessment = lesson["assessment"]["questions"]
+    assert practice.isdisjoint(item["question"] for item in assessment)
+    assert all(lesson["deterministic_answer_key"][item["id"]] == item["correct_index"]
+               for item in assessment)
+    assert lesson["review_state"] == "unverified"
+
+
+def test_registered_lesson_answer_maps_match_assessment_keys():
+    from app.content.curriculum.registry import LESSON_REGISTRY
+
+    mismatches = []
+    for slug, raw in LESSON_REGISTRY.items():
+        lesson = raw.model_dump() if hasattr(raw, "model_dump") else raw
+        if not isinstance(lesson, dict) or not isinstance(lesson.get("deterministic_answer_key"), dict):
+            continue
+        assessment = lesson.get("assessment")
+        questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
+        if not isinstance(questions, list):
+            continue
+        for question in questions:
+            if not isinstance(question, dict):
+                continue
+            item_id = question.get("id")
+            assert isinstance(item_id, str) and item_id in lesson["deterministic_answer_key"], (
+                f"{slug}/{item_id} has no deterministic answer-map entry"
+            )
+            keyed = lesson["deterministic_answer_key"][item_id]
+            actual = question.get("correct_index")
+            if type(keyed) is int and type(actual) is int and keyed != actual:
+                mismatches.append((slug, item_id, keyed, actual))
+    assert mismatches == []
+
+
+def test_release_audit_blocks_numeric_assessment_answer_map_drift():
+    from app.scripts.audit_learning_release import inspect_lesson
+
+    question = {"id": "fixture-assessment", "question": "Choose the first value.",
+                "options": ["first", "second"], "correct_index": 0}
+    lesson = {"lesson_id": "audit-answer-map-fixture", "content_version": "v1",
+              "skill_id": "dsa.linked_list", "concept_explanation":{"text":"A small fixture."},
+              "assessment":{"questions":[question]},
+              "deterministic_answer_key":{"fixture-assessment":1}}
+    result = inspect_lesson("audit-answer-map-fixture", lesson, registered=True, source="fixture")
+    assert "assessment_answer_map_mismatch" in result["blockers"]
+
+
 def test_all_step_based_lessons_have_valid_assessment_keys():
     seen_ids = set()
     lesson_count = 0

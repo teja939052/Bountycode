@@ -34,7 +34,7 @@ from datetime import datetime, timezone, timedelta
 from uuid import UUID, uuid4
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy import text, select
+from sqlalchemy import text, select, update
 
 from app.models import Base
 from app.models.identity import User
@@ -1108,3 +1108,147 @@ async def test_api_compatibility_service_methods(session, test_user, test_defini
     )
     assert hasattr(meta, 'id')
     assert hasattr(meta, 'company')
+
+
+@pytest.mark.asyncio
+async def test_assessment_attempt_locked_lookup_serializes_competing_completions(isolated_pg_engine):
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as db:
+        user = User(email=f"oa_lock_{uuid4().hex}@example.invalid", password_hash="fixture", name="OA lock")
+        definition = AssessmentDefinition(
+            name=f"oa_lock_{uuid4().hex}", assessment_type="coding", difficulty="medium",
+            time_limit_minutes=30, question_count=1,
+        )
+        db.add_all([user, definition])
+        await db.flush()
+        attempt = AssessmentAttempt(user_id=user.id, assessment_id=definition.id, status="in_progress")
+        db.add(attempt)
+        await db.flush()
+        attempt_id = attempt.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        locked = await AssessmentAttemptRepository(first).get_by_id(attempt_id, lock=True)
+        assert locked is not None and locked.status == "in_progress"
+        waiting = asyncio.create_task(AssessmentAttemptRepository(second).get_by_id(attempt_id, lock=True))
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "a second completion must wait for the attempt lock"
+        await first.execute(
+            update(AssessmentAttempt)
+            .where(AssessmentAttempt.id == attempt_id)
+            .values(status="completed", score=75)
+        )
+        await first.commit()
+        second_read = await asyncio.wait_for(waiting, timeout=2)
+        assert second_read is not None and second_read.status == "completed"
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()
+
+
+@pytest.mark.asyncio
+async def test_owned_interview_session_locked_lookup_serializes_turn_updates(isolated_pg_engine):
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+    from sqlalchemy import update as sqlalchemy_update
+    from app.repositories.assessments import InterviewSessionRepository
+
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as db:
+        user = User(email=f"chat_lock_{uuid4().hex}@example.invalid", password_hash="fixture", name="Chat lock")
+        db.add(user)
+        await db.flush()
+        row = InterviewSession(
+            user_id=user.id, interview_type="service_chat", company="general",
+            role="Backend Engineer", difficulty="medium", status="active",
+            attempt_metadata={"turn_count": 0, "messages": []},
+        )
+        db.add(row)
+        await db.flush()
+        session_id, user_id = row.id, user.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        locked = await InterviewSessionRepository(first).get_by_id_and_user(
+            session_id, user_id, lock=True
+        )
+        assert locked is not None and locked.status == "active"
+        waiting = asyncio.create_task(
+            InterviewSessionRepository(second).get_by_id_and_user(session_id, user_id, lock=True)
+        )
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "a concurrent turn or completion must wait for the session lock"
+        await first.execute(
+            sqlalchemy_update(InterviewSession)
+            .where(InterviewSession.id == session_id)
+            .values(status="completed", attempt_metadata={"turn_count": 1})
+        )
+        await first.commit()
+        second_read = await asyncio.wait_for(waiting, timeout=2)
+        assert second_read is not None and second_read.status == "completed"
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()
+
+
+@pytest.mark.asyncio
+async def test_owned_interview_session_locked_lookup_serializes_turn_updates(isolated_pg_engine):
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+    from sqlalchemy import update as sqlalchemy_update
+    from app.repositories.assessments import InterviewSessionRepository
+
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as db:
+        user = User(email=f"chat_lock_{uuid4().hex}@example.invalid", password_hash="fixture", name="Chat lock")
+        db.add(user)
+        await db.flush()
+        row = InterviewSession(
+            user_id=user.id, interview_type="service_chat", company="general",
+            role="Backend Engineer", difficulty="medium", status="active",
+            attempt_metadata={"turn_count": 0, "messages": []},
+        )
+        db.add(row)
+        await db.flush()
+        session_id, user_id = row.id, user.id
+
+    first, second = factory(), factory()
+    await first.begin()
+    await second.begin()
+    try:
+        locked = await InterviewSessionRepository(first).get_by_id_and_user(
+            session_id, user_id, lock=True
+        )
+        assert locked is not None and locked.status == "active"
+        waiting = asyncio.create_task(
+            InterviewSessionRepository(second).get_by_id_and_user(session_id, user_id, lock=True)
+        )
+        await asyncio.sleep(0.05)
+        assert not waiting.done(), "a concurrent turn or completion must wait for the session lock"
+        await first.execute(
+            sqlalchemy_update(InterviewSession)
+            .where(InterviewSession.id == session_id)
+            .values(status="completed", attempt_metadata={"turn_count": 1})
+        )
+        await first.commit()
+        second_read = await asyncio.wait_for(waiting, timeout=2)
+        assert second_read is not None and second_read.status == "completed"
+    finally:
+        if first.in_transaction():
+            await first.rollback()
+        if second.in_transaction():
+            await second.rollback()
+        await first.close()
+        await second.close()

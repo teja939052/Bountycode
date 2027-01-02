@@ -22,14 +22,18 @@ def _norm_text(value: Any) -> str:
 
 def _grade_mcq(question: dict, answer: Any) -> Tuple[bool, str]:
     """Grade a multiple-choice question by correct_index."""
-    try:
-        selected = int(answer)
-    except (TypeError, ValueError):
+    if type(answer) is int:
+        selected = answer
+    elif isinstance(answer, str) and re.fullmatch(r"[+-]?\d+", answer.strip()):
+        selected = int(answer.strip())
+    else:
         return False, "No option selected."
     correct = question.get("correct_index")
-    if correct is None:
-        return False, "Question has no answer key on the server."
-    ok = selected == int(correct)
+    options = question.get("options")
+    if (type(correct) is not int or not isinstance(options, list)
+            or len(options) < 2 or not 0 <= correct < len(options)):
+        return False, "Question has no valid answer key on the server."
+    ok = selected == correct
     explanation = question.get("explanation") or ("Correct." if ok else "Incorrect.")
     return ok, explanation
 
@@ -45,12 +49,20 @@ def _grade_fill_blank(question: dict, answer: Any) -> Tuple[bool, str]:
 
 def _grade_order_steps(question: dict, answer: Any) -> Tuple[bool, str]:
     correct_order = question.get("correct_order")
-    if not isinstance(correct_order, list):
+    if (not isinstance(correct_order, list) or not correct_order
+            or not all(type(value) is int and value >= 0 for value in correct_order)
+            or len(set(correct_order)) != len(correct_order)):
         return False, "Question has no order key on the server."
-    try:
-        submitted = [int(x) for x in (answer or [])]
-    except (TypeError, ValueError):
+    if not isinstance(answer, list):
         return False, "Invalid order submission."
+    submitted = []
+    for value in answer:
+        if type(value) is int:
+            submitted.append(value)
+        elif isinstance(value, str) and re.fullmatch(r"[+-]?\d+", value.strip()):
+            submitted.append(int(value.strip()))
+        else:
+            return False, "Invalid order submission."
     ok = submitted == [int(x) for x in correct_order]
     explanation = question.get("explanation") or ("Correct order." if ok else "Order is not correct.")
     return ok, explanation

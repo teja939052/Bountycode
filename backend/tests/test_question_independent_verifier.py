@@ -24,6 +24,107 @@ def source(prompt, **kw):
 
 
 class ExactOracleTests(TestCase):
+    def test_exact_ratio_count_and_reciprocal_square_identity(self):
+        ratio = exact_oracle("The ratio of boys to girls is 7:5 and there are 36 students. How many boys are there?")
+        self.assertIsNotNone(ratio)
+        self.assertEqual((ratio.kind, ratio.answer), ("ratio_count", Fraction(21)))
+        algebra = exact_oracle("If x + 1/x = 5, what is x^2 + 1/x^2?")
+        self.assertIsNotNone(algebra)
+        self.assertEqual((algebra.kind, algebra.answer), ("reciprocal_square_sum", Fraction(23)))
+
+    def test_ratio_count_rejects_fractional_people_and_unstated_grammar(self):
+        self.assertIsNone(exact_oracle("The ratio of boys to girls is 7:5 and there are 35 students. How many boys are there?"))
+        self.assertIsNone(exact_oracle("The ratio of engineers to designers is 7:5 and there are 36 students. How many engineers are there?"))
+
+    def test_exact_successive_discount_train_speed_and_work_grammars(self):
+        cases = [
+            ("A shop offers a 20% discount followed by a 10% discount. What is the effective discount?",
+             Fraction(28), "successive_discount"),
+            ("A train 180 m long crosses a pole in 12 seconds. What is its speed?",
+             Fraction(54), "train_pole_speed"),
+            ("If 6 men can finish a work in 15 days, how many days will 10 men take?",
+             Fraction(9), "inverse_work_rate"),
+        ]
+        for prompt, expected, kind in cases:
+            with self.subTest(kind=kind):
+                oracle = exact_oracle(prompt)
+                self.assertIsNotNone(oracle)
+                self.assertEqual((oracle.answer, oracle.kind), (expected, kind))
+
+    def test_successive_discount_speed_and_work_grammars_reject_invalid_variants(self):
+        invalid = [
+            "A shop offers a 120% discount followed by a 10% discount. What is the effective discount?",
+            "A train 180 m long crosses a pole in 0 seconds. What is its speed?",
+            "If 6 men can finish a work in 15 days, how many days will 0 men take?",
+            "A train 180 m long crosses a 30 m platform in 12 seconds. What is its speed?",
+        ]
+        for prompt in invalid:
+            with self.subTest(prompt=prompt):
+                self.assertIsNone(exact_oracle(prompt))
+
+    def test_exact_savings_change_grammar_verifies_percentage_increase(self):
+        prompt = ("A man spends 75% of his income. Income increases by 20% and expenditure by 10%. "
+                  "What is the percentage increase in savings?")
+        oracle = exact_oracle(prompt)
+        self.assertIsNotNone(oracle)
+        self.assertEqual(oracle.kind, "savings_change_percent")
+        self.assertEqual(oracle.answer, Fraction(50))
+        self.assertIn("relative increase = 50%.", oracle.explanation)
+        payload = {"type": "mcq", "question": prompt,
+                   "options": ["40%", "45%", "50%", "55%"], "correct_index": 2,
+                   "correct_answer": "50%"}
+        verified = verify_payload("fixture-savings", payload)
+        self.assertEqual(verified["status"], "passed")
+        self.assertEqual(verified["oracle_kind"], "savings_change_percent")
+    def test_savings_change_grammar_rejects_unsupported_or_nonincrease_cases(self):
+        unsupported = "A woman spends 75% of her income. Income increases by 20% and expenditure by 10%. What is the percentage increase in savings?"
+        nonincrease = "A man spends 60% of his income. Income increases by 0% and expenditure by 100%. What is the percentage increase in savings?"
+        zero_baseline = "A man spends 100% of his income. Income increases by 20% and expenditure by 10%. What is the percentage increase in savings?"
+        self.assertIsNone(exact_oracle(unsupported))
+        self.assertIsNone(exact_oracle(nonincrease))
+        self.assertIsNone(exact_oracle(zero_baseline))
+
+    def test_current_readable_banks_keep_oracle_proposals_quarantined(self):
+        """Whole-bank property: proposal generation is evidence, never release authority."""
+        from app.services.question_governance import BANK_OWNERSHIP
+
+        backend_root = Path(__file__).resolve().parents[1]
+        banks = {row["bank"] for row in BANK_OWNERSHIP}
+
+        checked = 0
+        unavailable = []
+        for bank in sorted(banks):
+            try:
+                path = (backend_root / bank).resolve()
+                if not path.is_relative_to(backend_root.resolve()):
+                    raise ValueError("bank path escapes backend")
+                records = json.loads(path.read_text(encoding="utf-8-sig"))
+                if isinstance(records, dict):
+                    records = records.get("questions")
+                if not isinstance(records, list):
+                    raise ValueError("unsupported bank envelope")
+            except (OSError, ValueError, TypeError):
+                unavailable.append(bank)
+                continue  # The independent preflight owns missing-bank blockers.
+            for raw in records:
+                if not isinstance(raw, dict):
+                    continue
+                if not placeholder_choices(raw.get("options")):
+                    continue
+                patch = propose_placeholder_patch(raw)
+                if patch is None:
+                    continue
+                evidence = verify_payload(str(raw.get("id")), {**raw, **patch})
+                self.assertEqual(evidence["status"], "passed", raw.get("id"))
+                self.assertFalse(evidence["publication_authorized"], raw.get("id"))
+                self.assertEqual(patch["trust_status"], "UNVERIFIED", raw.get("id"))
+                self.assertEqual(patch["publication_status"], "UNPUBLISHED", raw.get("id"))
+                checked += 1
+        self.assertGreater(checked, 0)
+        # Missing sources remain a separate production preflight gate; this test
+        # must not conceal them by asserting an expected row count.
+        self.assertIsInstance(unavailable, list)
+
     def test_exact_numeric_grammars(self):
         cases = [
             ("What is 20% of 150?", Fraction(30)),

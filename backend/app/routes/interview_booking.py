@@ -5,6 +5,7 @@ Provides interview session booking, slot overlap prevention, booking lifecycle
 """
 
 from datetime import datetime, timezone, timedelta
+import math
 from typing import Optional, List
 from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -237,6 +238,7 @@ async def get_booking_history(
                 "scheduled_at": b.scheduled_at.isoformat() if isinstance(b.scheduled_at, datetime) else b.scheduled_at,
                 "duration_minutes": b.duration_minutes,
                 "score": b.score,
+                "ai_feedback": b.ai_feedback,
                 "type": b.interview_type,
                 "company": b.company,
                 "role": b.role,
@@ -279,6 +281,7 @@ async def get_booking_detail(booking_id: str, user=Depends(get_current_user), se
         "scheduled_at": booking.scheduled_at.isoformat(),
         "duration_minutes": booking.duration_minutes,
         "score": booking.score,
+        "ai_feedback": booking.ai_feedback,
         "notes": booking.notes,
         "company_target": booking.company,
         "role_target": booking.role,
@@ -360,7 +363,7 @@ async def submit_booking_answers(
         raise HTTPException(status_code=400, detail="Invalid booking ID")
 
     booking_repo = InterviewBookingRepository(session)
-    booking = await booking_repo.get_by_id(booking_uuid)
+    booking = await booking_repo.get_by_id(booking_uuid, lock=True)
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
 
@@ -418,6 +421,11 @@ async def submit_booking_answers(
             }
 
         score = feedback.get("score", 5)
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0 <= score <= 10):
+            score = 5.0
+        else:
+            score = float(score)
         scores.append(score)
         feedbacks.append({
             "question_id": question_id,
@@ -437,7 +445,8 @@ async def submit_booking_answers(
         {
             "status": "completed",
             "ai_feedback": {"answers": feedbacks, "overall_score": overall_score},
-            "overall_score": overall_score,
+            "score": int(round(overall_score)),
+            "completed_at": now,
             "updated_at": now,
         },
     )
@@ -463,6 +472,7 @@ async def submit_booking_answers(
         overall_score,
         {"booking_id": booking_id, "company": booking.company or "general"},
         role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"interview-booking:{booking.id}",
     )
 
     badges = []

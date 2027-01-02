@@ -4,6 +4,7 @@ AI Interview Terminal — multi-turn conversational interview with Captain Byte.
 Migrated to PostgreSQL: interview_sessions table.
 """
 from datetime import datetime, timezone
+import math
 from typing import Dict, List, Optional
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
@@ -107,12 +108,14 @@ async def start_chat_interview(
         "role": req.job_role,
         "difficulty": req.difficulty,
         "status": "active",
-        "messages": [],
-        "turn_count": 0,
-        "started_at": now.isoformat(),
-        "completed_at": None,
-        "final_score": None,
-        "report": None,
+        "attempt_metadata": {
+            "messages": [],
+            "turn_count": 0,
+            "started_at": now.isoformat(),
+            "completed_at": None,
+            "final_score": None,
+            "report": None,
+        },
     })
     session_id = str(chat_session.id)
     rid = request_id_var.get("")
@@ -175,12 +178,14 @@ async def _load_own_session(
     assessment_service: PostgresAssessmentService,
     session_id: str,
     user_id: str,
+    *,
+    lock: bool = False,
 ):
     try:
         s_id = UUID(session_id)
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid session ID")
-    chat_session = await assessment_service.get_interview_session(s_id, UUID(user_id))
+    chat_session = await assessment_service.get_interview_session(s_id, UUID(user_id), lock=lock)
     if not chat_session:
         raise HTTPException(status_code=404, detail="Session not found")
     return chat_session, chat_session.attempt_metadata or {}
@@ -227,7 +232,7 @@ async def submit_turn(
     """Submit the candidate's message; returns Captain Byte's next message."""
     assessment_service = PostgresAssessmentService(session)
     chat_session, metadata = await _load_own_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if chat_session.status != "active":
@@ -296,7 +301,7 @@ async def end_session(
     """End the session, produce the evaluation report, feed readiness."""
     assessment_service = PostgresAssessmentService(session)
     chat_session, metadata = await _load_own_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if chat_session.status == "completed":
@@ -351,8 +356,11 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
             "verdict": "Logbook glitch. Run another drill to get clean numbers.",
         }
 
-    score = int(report.get("overall_score") or 60)
-    score = max(0, min(100, score))
+    raw_score = report.get("overall_score", 60)
+    if (isinstance(raw_score, bool) or not isinstance(raw_score, (int, float))
+            or not math.isfinite(raw_score)):
+        raw_score = 60
+    score = max(0, min(100, int(raw_score)))
     now = datetime.now(timezone.utc)
 
     # Store completion in metadata
@@ -391,7 +399,11 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
 
     gamification_result = {"xp_gained": 0}
     try:
-        gamification_result = await pg_record_practice(session, user["id"], "interview", float(score))
+        gamification_result = await pg_record_practice(
+            session, user["id"], "interview", score / 10.0,
+            role=user.get("role") or user.get("target_role") or "sde",
+            idempotency_key=f"interview-chat:{chat_session.id}",
+        )
     except Exception:
         pass
 

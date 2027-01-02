@@ -1,17 +1,16 @@
 """Daily problem — PostgreSQL-backed, no MongoDB."""
-from datetime import datetime, timezone, date as date_type
+from datetime import datetime, timezone
+import hashlib
 from fastapi import APIRouter, Depends, HTTPException
-from typing import Optional
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.middleware.auth import get_current_user
 from app.database import get_session
-from app.services.question_store import find as question_store_find
+from app.services.question_store import find as question_store_find, get_grading_question
 from app.services.code_executor import CodeExecutionEngine
 from app.repositories.assessments import SolvedProblemRepository
 from app.services.postgres_gamification import record_practice as pg_record_practice
-from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/daily-problem", tags=["daily-problem"])
 
@@ -35,34 +34,48 @@ def _today_config():
     return DAILY_CATEGORIES[today.weekday() % len(DAILY_CATEGORIES)]
 
 
-def _is_real_question(q: dict) -> bool:
-    if q.get("trust_status") == "verified":
-        return True
-    title = str(q.get("question_title") or q.get("title") or q.get("question") or "")
-    if "variant" in title.lower():
-        return False
-    source = str(q.get("source") or "")
-    curated = str(q.get("curated_source") or "")
-    sources = q.get("sources") or []
-    if isinstance(sources, str):
-        sources = [sources]
-    combined_sources = source + " " + " ".join(str(s) for s in sources) + " " + curated
-    if "LeetCode" in combined_sources or curated:
-        return True
-    if len(title) > 40:
-        return True
-    return False
+def _stdio_cases(problem: dict, *, include_hidden: bool) -> tuple[list[dict], list[dict]]:
+    """Return only unambiguous stdin/stdout cases supported by this grader."""
+    visible = problem.get("visible_test_cases") or problem.get("testcases") or []
+    hidden = problem.get("hidden_test_cases") or problem.get("hidden_testcases") or []
+    if not isinstance(visible, list) or not isinstance(hidden, list):
+        return [], []
+
+    def valid(case):
+        if not isinstance(case, dict) or not isinstance(case.get("input"), str):
+            return False
+        expected = case.get("expected", case.get("expected_output"))
+        return isinstance(expected, str)
+
+    if any(not valid(case) for case in visible + hidden):
+        return [], []
+    return visible, (hidden if include_hidden else [])
 
 
-def _pick_problem(config: dict, day_key: str):
+async def _pick_problem(config: dict, day_key: str, session: AsyncSession):
+    candidates = await question_store_find(
+        {"type": "coding", "difficulty": config["difficulty"]}, session=session
+    )
+    topic_words = {word.rstrip("s") for word in str(config.get("topic", "")).casefold().replace("&", " ").split()}
+    def matches_topic(q):
+        text = " ".join(str(q.get(field, "")) for field in ("topic", "sub_topic", "pattern")).casefold()
+        words = {word.rstrip("s") for word in text.replace("&", " ").split()}
+        return bool(topic_words) and topic_words <= words
+    candidates = [q for q in candidates if isinstance(q, dict)
+                  and isinstance(q.get("id"), str)
+                  and matches_topic(q)]
+    if not candidates:
+        return None
     seed = int(hashlib.sha256(f"{day_key}:{config['topic']}:{config['difficulty']}".encode()).hexdigest(), 16)
-    verified = question_store_find(query).prefer_verified().to_list()
-    if verified:
-        return verified[seed % len(verified)]
-    all_qs = question_store_find(query).to_list()
-    curated = [q for q in all_qs if _is_real_question(q)]
-    if curated:
-        return curated[seed % len(curated)]
+    offset = seed % len(candidates)
+    ordered = candidates[offset:] + candidates[:offset]
+    for candidate in ordered:
+        problem = await get_grading_question(candidate["id"], session=session)
+        if not isinstance(problem, dict) or problem.get("type") != "coding":
+            continue
+        visible, hidden = _stdio_cases(problem, include_hidden=True)
+        if visible or hidden:
+            return problem
     return None
 
 
@@ -70,7 +83,7 @@ def _pick_problem(config: dict, day_key: str):
 async def get_today_problem(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
     day_key = _today_key()
     config = _today_config()
-    problem = _pick_problem(config, day_key)
+    problem = await _pick_problem(config, day_key, session)
 
     if not problem:
         raise HTTPException(status_code=404, detail="No problem available for today")
@@ -80,22 +93,29 @@ async def get_today_problem(user=Depends(get_current_user), session: AsyncSessio
 
     solved_repo = SolvedProblemRepository(session)
     existing = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
+    day_start = datetime.fromisoformat(day_key).replace(tzinfo=timezone.utc)
     already_completed = any(
-        s.problem_id == problem.get("id") for s in existing
+        s.problem_id == problem.get("id") and s.created_at and s.created_at >= day_start
+        for s in existing
     )
 
+    visible, hidden = _stdio_cases(problem, include_hidden=True)
+    visible_public = [
+        {"input": case["input"], "expected": case.get("expected", case.get("expected_output"))}
+        for case in visible
+    ]
     return {
         "date": day_key,
         "config": config,
         "problem": {
             "id": problem.get("id"),
-            "question_title": title,
+            "question_title": title or problem.get("topic", "Daily coding problem"),
             "statement": statement,
             "difficulty": problem.get("difficulty", "medium"),
             "topics": [problem.get("topic", "")] if problem.get("topic") else [],
             "company": problem.get("company", []),
-            "visible_test_cases": problem.get("visible_test_cases") or problem.get("testcases", []),
-            "hidden_test_cases": problem.get("hidden_test_cases") or problem.get("hidden_testcases", []),
+            "visible_test_cases": visible_public,
+            "hidden_test_count": len(hidden),
             "constraints": problem.get("constraints", []),
             "examples": problem.get("examples", []),
             "hints": problem.get("hints", []),
@@ -118,7 +138,11 @@ async def submit_daily_problem(
     session: AsyncSession = Depends(get_session),
 ):
     day_key = _today_key()
+    config = _today_config()
     solved_repo = SolvedProblemRepository(session)
+    # The reward service also locks this user row. Acquire it before checking
+    # prior submissions so concurrent same-day requests cannot both insert.
+    await solved_repo.lock_user_submission(UUID(user["id"]))
 
     existing_list = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -129,12 +153,20 @@ async def submit_daily_problem(
     if already:
         raise HTTPException(status_code=400, detail="Already completed today's problem")
 
-    problem = question_store_find({"id": problem_id})
-    if not problem:
+    problem = await get_grading_question(problem_id, session=session)
+    if not isinstance(problem, dict):
         raise HTTPException(status_code=404, detail="Problem not found")
+    expected_today = await _pick_problem(config, day_key, session)
+    if not expected_today or expected_today.get("id") != problem_id:
+        raise HTTPException(status_code=409, detail="Problem is not today's released challenge")
 
+    visible, hidden = _stdio_cases(problem, include_hidden=True)
+    test_cases = visible + hidden
+    if not test_cases:
+        raise HTTPException(status_code=422, detail="Problem has no supported grading test cases")
+    if language not in {"python", "java", "cpp", "c"}:
+        raise HTTPException(status_code=422, detail="Unsupported programming language")
     engine = CodeExecutionEngine()
-    test_cases = problem.get("visible_test_cases", []) + problem.get("hidden_test_cases", [])
 
     passed = 0
     total = len(test_cases)
@@ -142,25 +174,24 @@ async def submit_daily_problem(
         result = await engine.execute_code(code, language, case.get("input", ""), timeout=5)
         if result.get("success"):
             actual = result.get("stdout", "").strip()
-            expected = case.get("expected", "").strip()
+            expected = case.get("expected", case.get("expected_output", "")).strip()
             if actual == expected:
                 passed += 1
 
-    all_passed = total == 0 or passed == total
-    xp_gained = 50 if all_passed else max(0, 25 - (total - passed) * 5)
+    all_passed = total > 0 and passed == total
 
     await solved_repo.create({
         "user_id": UUID(user["id"]),
         "problem_id": problem_id,
         "problem_type": "coding",
-        "status": "solved",
-        "score": int(xp_gained / 5),
+        "status": "solved" if all_passed else "attempted",
+        "score": round(100 * passed / total),
         "language": language,
         "time_taken_seconds": 0,
         "attempts": 1,
     })
 
-    score_10 = round(passed / total * 10, 1) if total > 0 else 10.0
+    score_10 = round(passed / total * 10, 1)
     result = await pg_record_practice(
         session,
         user["id"],
@@ -169,6 +200,7 @@ async def submit_daily_problem(
         {"problem_id": problem_id, "language": language,
          "skill_id": "coding.daily", "passed": passed, "total": total},
         role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"daily-problem:{day_key}:{problem_id}",
     )
     xp_gained = int((result or {}).get("xp_gained", 0))
 

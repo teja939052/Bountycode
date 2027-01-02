@@ -20,6 +20,7 @@ from typing import Dict, List, Optional, Any
 from dataclasses import asdict
 from uuid import UUID
 import logging
+import asyncio
 
 from app.middleware.auth import get_current_user
 from app.database import get_session
@@ -39,9 +40,12 @@ except Exception:
 from app.services.readiness_report import generate_readiness_pdf
 from app.services.readiness_engine import compute_readiness
 from app.services.observability import record_event
+from app.services.structured_logging import get_logger, log_context, request_id_var
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/v1/oa", tags=["oa"])
+logger = get_logger(__name__)
 settings = get_settings()
 
 # ---------------------------------------------------------------------------
@@ -495,8 +499,11 @@ def _marking_for(company: str) -> dict:
     """Resolve the marking scheme for a company exam key (canonical aliases
     included). Always returns a scheme; never invents penalties."""
     key = (company or "").lower().strip()
-    from app.services.question_store import canonical_company_key
-    canon = canonical_company_key(key)
+    canon = {
+        "tcs": "tcs_nqt", "infosys": "infytq", "wipro": "wipro_nlth",
+        "nlth": "wipro_nlth", "amcat": "accenture", "genc": "cognizant",
+        "capgemini_amcat": "capgemini", "ibm_kv": "ibm", "ibm_cv": "ibm",
+    }.get(key, key)
     exam_key = {
         "tcs": "tcs_nqt", "tcs_nqt": "tcs_nqt",
         "infosys": "infytq", "infytq": "infytq",
@@ -512,6 +519,7 @@ def _marking_for(company: str) -> dict:
 
 OA_FREE_LIMIT = 1  # mirrors FREE_TIER_COMPANY_MOCK_LIMIT
 OA_ENGINE_VERSION = "2026.11"
+OA_ASSESSMENT_DEFINITION_ID = UUID("c4b3e517-1e2c-4a0f-ae52-aaa000000005")
 
 
 # ---------------------------------------------------------------------------
@@ -880,7 +888,7 @@ async def _build_questions(dist: Dict[str, int], verified_only: bool = True, com
     return out
 
 
-def _correct_position(qdef: dict) -> int:
+def _correct_position(qdef: dict) -> Optional[int]:
     """Resolve a verified MCQ's answer key to a stable option index.
 
     The verified bank uses dict-style options ("A"/"B"/"C"/"D") with
@@ -889,33 +897,50 @@ def _correct_position(qdef: dict) -> int:
     position a student must pick — clients submit the option index, so this
     must match or every letter-answered question misgrades.
     """
-    options = qdef.get("options") or qdef.get("multiple_choice_options") or []
-    correct = qdef.get("_correct_index", qdef.get("correct_index", 0))
-    if isinstance(correct, int):
-        return correct
-    if isinstance(correct, str):
-        if correct.strip().isdigit():
-            return int(correct)
-        keys = list(options.keys()) if isinstance(options, dict) else []
-        if correct in keys:
-            return keys.index(correct)
-    ca = qdef.get("correct_answer")
-    if ca is not None:
-        if isinstance(options, dict):
-            match = next(
-                (k for k, v in options.items()
-                 if str(v).strip().lower() == str(ca).strip().lower()),
-                None,
-            )
-            if match is None:
-                match = ca if ca in options else None
-            if match is not None:
-                return list(options.keys()).index(match)
-        if isinstance(options, list):
-            tokens = [str(o).strip().lower() for o in options]
-            if str(ca).strip().lower() in tokens:
-                return tokens.index(str(ca).strip().lower())
-    return 0
+    options = qdef.get("options") or qdef.get("multiple_choice_options")
+    if isinstance(options, dict):
+        keys = list(options.keys())
+        values = list(options.values())
+    elif isinstance(options, list):
+        keys = []
+        values = options
+    else:
+        return None
+    if not values:
+        return None
+
+    has_key = any(key in qdef for key in ("_correct_index", "correct_index"))
+    correct = qdef.get("_correct_index", qdef.get("correct_index"))
+    if has_key:
+        if isinstance(correct, bool):
+            return None
+        if isinstance(correct, int):
+            return correct if 0 <= correct < len(values) else None
+        if not isinstance(correct, str) or not correct.strip():
+            return None
+        token = correct.strip()
+        if token.isdigit():
+            index = int(token)
+            return index if 0 <= index < len(values) else None
+        if keys:
+            matches = [i for i, key in enumerate(keys) if str(key).strip().lower() == token.lower()]
+            if len(matches) == 1:
+                return matches[0]
+        matches = [i for i, value in enumerate(values) if str(value).strip().lower() == token.lower()]
+        return matches[0] if len(matches) == 1 else None
+
+    correct = qdef.get("correct_answer")
+    if correct is None or isinstance(correct, bool):
+        return None
+    token = str(correct).strip().lower()
+    matches = [i for i, value in enumerate(values) if str(value).strip().lower() == token]
+    if len(matches) == 1:
+        return matches[0]
+    if keys:
+        key_matches = [i for i, key in enumerate(keys) if str(key).strip().lower() == token]
+        if len(key_matches) == 1:
+            return key_matches[0]
+    return None
 
 
 def _user_position(raw, qdef: dict) -> int:
@@ -948,6 +973,8 @@ def _score_mcq(item: SubmitOAItem, qdef: dict, scheme: dict = None) -> float:
     bit-identical to the legacy 100/0 scoring after normalization."""
     scheme = scheme or MARKING_SCHEMES["default"]
     correct = _correct_position(qdef)
+    if correct is None:
+        raise HTTPException(status_code=409, detail="Assessment question has no unambiguous answer key")
     raw = item.answer
     if raw is None or raw == "" or raw == -1:
         return float(scheme["skip"])
@@ -1170,12 +1197,13 @@ async def start_oa(
         start_month = datetime.now(timezone.utc).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
         # Count via PostgreSQL
         from sqlalchemy import select, func
-        from app.models.assessments import OASession
+        from app.models.assessments import AssessmentAttempt
         result = await session.execute(
-            select(func.count(OASession.id))
-            .where(OASession.user_id == UUID(user["id"]))
-            .where(OASession.company == company.lower())
-            .where(OASession.started_at >= start_month)
+            select(func.count(AssessmentAttempt.id))
+            .where(AssessmentAttempt.user_id == UUID(user["id"]))
+            .where(AssessmentAttempt.assessment_id == OA_ASSESSMENT_DEFINITION_ID)
+            .where(AssessmentAttempt.attempt_metadata["company"].astext == company.lower())
+            .where(AssessmentAttempt.started_at >= start_month)
         )
         used = result.scalar() or 0
         if used >= OA_FREE_LIMIT:
@@ -1268,27 +1296,27 @@ async def start_oa(
         "integrity_signals": [],
         "tab_switch_count": 0,
         "fullscreen_exits": 0,
-        "started_at": now,
+        "started_at": now.isoformat(),
         "duration_minutes": req.duration_minutes,
-        "ends_at": now + timedelta(minutes=req.duration_minutes),
-        "created_at": now,
+        "ends_at": (now + timedelta(minutes=req.duration_minutes)).isoformat(),
+        "created_at": now.isoformat(),
         "score_breakdown": {},
         "review_metadata": {},
     }
     safe_questions = [_public_oa_question(q) for q in questions]
-    # Store session in PostgreSQL via OASession
+    # Keep the authenticated OA session and its private question snapshot on
+    # the AssessmentAttempt consumed by answer, completion, and history routes.
     assessment_service = PostgresAssessmentService(session)
-    oa_session = await assessment_service.oa_session_repo.create({
-        "user_id": UUID(user["id"]),
-        "company": company.lower(),
-        "role": req.role,
-        "blueprint": blueprint,
-        "mode": req.mode,
-        "integrity_enabled": req.integrity,
-        "status": "in_progress",
-        "questions": questions,
-    })
-    session_id = str(oa_session.id)
+    definition = await assessment_service.definition_repo.get_by_id(OA_ASSESSMENT_DEFINITION_ID)
+    if not definition:
+        raise HTTPException(503, "OA assessment definition is not provisioned")
+    attempt, _deduplicated = await assessment_service.create_assessment_attempt(
+        user_id=UUID(user["id"]), assessment_id=definition.id,
+        variant_id=f"{company.lower()}:{req.role}",
+    )
+    session_id = str(attempt.id)
+    attempt.attempt_metadata = session_doc
+    await session.flush()
     rid = request_id_var.get("")
     logger.info(
         "assessment.attempt.started",
@@ -1337,7 +1365,7 @@ async def start_oa(
             or _EXAM_STRUCTURE_FOR.get(req.role.lower())
         ),
         "duration_minutes": req.duration_minutes,
-        "ends_at": session_doc["ends_at"].isoformat(),
+        "ends_at": session_doc["ends_at"],
         "integrity_enabled": req.integrity,
         "total_questions": len(safe_questions),
         "questions": safe_questions,
@@ -1372,27 +1400,23 @@ async def submit_oa_answer(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    if attempt.status == "completed":
+    metadata = dict(attempt.attempt_metadata or {})
+    if attempt.status == "completed" or metadata.get("status") == "completed":
         raise HTTPException(status_code=400, detail="OA already completed")
 
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
-    ends_at = attempt.completed_at  # OASession doesn't have ends_at, use metadata
-    metadata = attempt.attempt_metadata or {}
     if metadata.get("ends_at"):
         try:
             end = datetime.fromisoformat(str(metadata["ends_at"]))
             if end.tzinfo is None:
                 end = end.replace(tzinfo=timezone.utc)
             if datetime.now(timezone.utc) > end:
-                await assessment_service.oa_session_repo.update(
-                    attempt.id, {"status": "expired"}
-                )
                 raise HTTPException(
                     status_code=410,
                     detail="Time window expired. Complete the assessment to score answered questions.",
@@ -1403,8 +1427,9 @@ async def submit_oa_answer(
             pass
 
     # Index question defs by uid
-    qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
-    stored = dict(attempt.attempt_metadata.get("answers", {}))
+    qdefs = {q["question_uid"]: q for q in metadata.get("questions", []) if isinstance(q, dict)}
+    stored = dict(metadata.get("answers", {}))
+    received = 0
     for item in req.items:
         qdef = qdefs.get(item.question_uid)
         if not qdef:
@@ -1419,18 +1444,15 @@ async def submit_oa_answer(
             "difficulty": qdef.get("difficulty", "medium"),
             "topic": qdef.get("topic", ""),
         }
+        received += 1
 
     # Update answers in metadata
-    metadata = attempt.attempt_metadata or {}
     metadata["answers"] = stored
     metadata["updated_at"] = datetime.now(timezone.utc).isoformat()
 
-    await session.execute(
-        update(attempt.__class__)
-        .where(attempt.__class__.id == attempt.id)
-        .values(attempt_metadata=metadata)
-    )
-    return {"received": len(req.items), "session_id": req.session_id}
+    attempt.attempt_metadata = metadata
+    await session.flush()
+    return {"received": received, "session_id": req.session_id}
 
 
 @router.post("/integrity")
@@ -1446,13 +1468,15 @@ async def record_integrity_signal(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
     if not attempt:
         raise HTTPException(status_code=404, detail="Session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
     metadata = attempt.attempt_metadata or {}
+    if attempt.status == "completed" or metadata.get("status") == "completed":
+        return {"recorded": False, "note": "assessment is already completed"}
     if not metadata.get("integrity_enabled"):
         return {"recorded": False, "note": "integrity mode not enabled for this session"}
 
@@ -1501,11 +1525,16 @@ async def complete_oa(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
+    if attempt.status == "completed":
+        stored_result = (attempt.attempt_metadata or {}).get("result")
+        if isinstance(stored_result, dict):
+            return stored_result
+        raise HTTPException(status_code=409, detail="OA session was already completed")
 
     metadata = attempt.attempt_metadata or {}
     sess = metadata  # Use metadata as the session data store
@@ -1861,7 +1890,8 @@ async def get_oa_history(
 ):
     assessment_service = PostgresAssessmentService(session)
     attempts = await assessment_service.get_user_attempts(
-        UUID(user["id"]), limit=20, offset=0
+        UUID(user["id"]), limit=20, offset=0,
+        assessment_id=OA_ASSESSMENT_DEFINITION_ID,
     )
 
     out = []
