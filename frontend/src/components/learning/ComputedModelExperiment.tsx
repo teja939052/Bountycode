@@ -12,7 +12,7 @@ type ModelResult = {
   result:unknown;
   rows?:unknown;
   source?:string;
-  observedReplay?:{database:string;major:number};
+  observedReplay?:{database:string;major:number;kind?:"schedule"|"query-plan"};
 };
 type RunSnapshot = {inputs:Record<string,string>;result:PredictionValue;frames:ModelResult["frames"]};
 
@@ -115,6 +115,6 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
         <p className="mt-2 text-xs text-slate-600">Recorded model steps are compared in order; different paths can contain different steps.</p>
       </div>}
     </section>}<VisualReplay title={profile.title} frames={frames} source={run.source}/></>}
-    <p className="text-xs text-slate-600">{run?.observedReplay ? `Recorded ${run.observedReplay.database} ${run.observedReplay.major} teaching schedule: each statement and response was observed in a disposable database. Choose another recorded schedule, predict again and compare. This is not a live database connection.` : "Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace."}</p>
+    <p className="text-xs text-slate-600">{run?.observedReplay?.kind==="query-plan" ? `Captured PostgreSQL ${run.observedReplay.major} EXPLAIN ANALYZE plan from a fixed synthetic reference query. Its plan and row counts are separate from the editable model rows above; other data and settings may produce a different plan.` : run?.observedReplay ? `Recorded ${run.observedReplay.database} ${run.observedReplay.major} teaching schedule: each statement and response was observed in a disposable database. Choose another recorded schedule, predict again and compare. This is not a live database connection.` : "Computed teaching model with bounded inputs. Edit one input, predict again and inspect the state changes. Source highlighting illustrates the model; it is not an observed execution trace."}</p>
   </div>;
 }
