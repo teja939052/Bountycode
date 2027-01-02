@@ -11,7 +11,7 @@ from typing import Optional, Dict, Any
 
 from app.middleware.auth import get_current_user
 from app.services.daily_planner import get_daily_plan
-from app.services.skill_assessment import get_user_skills, get_readiness_score
+from app.services.skill_assessment import get_user_skills, project_readiness, summarize_skill_progress
 from app.services.adaptive_learning import get_next_action as select_next_action
 
 router = APIRouter(prefix="/api/v1/journey", tags=["journey"])
@@ -35,7 +35,8 @@ async def get_journey_state(user=Depends(get_current_user)):
     skills = await get_user_skills(str(uid))
 
     # Readiness
-    readiness = await get_readiness_score(str(uid))
+    readiness = project_readiness(str(uid), skills)
+    counts = summarize_skill_progress(skills)
 
     # Determine next action from today's plan
     next_action = today.get("next_action")
@@ -47,8 +48,8 @@ async def get_journey_state(user=Depends(get_current_user)):
         "readiness": readiness,
         "next_action": next_action,
         "total_skills": len(skills),
-        "mastered_skills": sum(1 for s in skills if s.get("mastery_probability", 0) >= 0.80),
-        "assessed_skills": sum(1 for s in skills if s.get("status") != "insufficient_evidence"),
+        "mastered_skills": counts["mastered"],
+        "assessed_skills": counts["assessed_skills"],
     }
 
 
@@ -78,18 +79,17 @@ async def get_roadmap(company: Optional[str] = None, user=Depends(get_current_us
             "skill_name": s["name"],
             "domain": s.get("topic", ""),
             "topic": s.get("topic", ""),
-            "current_score": round(s.get("mastery_probability", 0) * 100, 1),
+            "current_score": round(s["mastery_probability"] * 100, 1)
+                             if s.get("status") in {"mastered", "developing"} else None,
             "target_score": 80,
-            "status": "mastered" if s.get("mastery_probability", 0) >= 0.80
-                       else ("developing" if s.get("mastery_probability", 0) >= 0.30
-                            else ("assessed" if s.get("status") != "insufficient_evidence"
-                                 else "not_started")),
-            "mastery_probability": s.get("mastery_probability", 0),
+            "status": s["status"] if s.get("status") in {"mastered", "developing"} else "not_started",
+            "mastery_probability": s["mastery_probability"]
+                                   if s.get("status") in {"mastered", "developing"} else None,
             "distinct_questions": s.get("distinct_questions", 0),
             "total_attempts": s.get("total_attempts", 0),
         })
 
-    roadmap.sort(key=lambda x: x["current_score"])
+    roadmap.sort(key=lambda x: (x["current_score"] is not None, x["current_score"] or 0))
 
     return {
         "user_id": str(uid),
