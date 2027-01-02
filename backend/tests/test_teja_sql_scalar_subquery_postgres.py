@@ -273,16 +273,25 @@ async def test_correlated_department_average_matches_postgres_and_lesson_model()
             entries.append((employee,department,None if salary=="NULL" else int(salary)))
         await connection.executemany("INSERT INTO employees VALUES ($1,$2,$3)",entries)
         actual=await connection.fetch(
-            "SELECT e.employee_id FROM employees e WHERE e.salary > (SELECT AVG(d.salary) FROM employees d WHERE d.department=e.department) ORDER BY e.employee_id")
+            "SELECT e.employee_id,e.department,e.salary,"
+            "(SELECT AVG(d.salary) FROM employees d WHERE d.department=e.department) AS department_mean,"
+            "e.salary > (SELECT AVG(d.salary) FROM employees d WHERE d.department=e.department) AS above_mean "
+            "FROM employees e ORDER BY e.employee_id")
         proc=subprocess.run([
             "node","--input-type=module","--eval",
             "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
             "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
-            "console.log(JSON.stringify(runLab('sqlCorrelatedMean',input).result));",ENGINE.as_uri(),
+            "console.log(JSON.stringify(runLab('sqlCorrelatedMean',input)));",ENGINE.as_uri(),
         ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
         modeled=json.loads(proc.stdout)
-        actual_ids=[row["employee_id"] for row in actual]
-        assert actual_ids==modeled==["e2","e4"]
+        actual_rows=[(row["employee_id"],row["department"],row["salary"],
+                      None if row["department_mean"] is None else float(row["department_mean"]),
+                      "UNKNOWN" if row["above_mean"] is None else str(row["above_mean"]).upper())
+                     for row in actual]
+        model_rows=[(row["employee"],row["department"],row["salary"],row["departmentMean"],row["comparison"])
+                    for row in modeled["rows"]]
+        assert actual_rows==model_rows
+        assert modeled["result"]==["e2","e4"]
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
