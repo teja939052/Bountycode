@@ -1,5 +1,15 @@
 const orderedRows={key:"rows",label:"Group, ordering key and value",initial:"A:1:20,A:2:35,A:3:25",help:"Use group:key:value rows separated by commas, up to 12. Input position breaks tied ordering keys."};
 export const sqlExperiments={
+  "kinetic.sql.extension.090.v3":{
+    engine:"sqlActiveUsersView",
+    title:"Read a reusable active users view",
+    predictionLabel:"Predict the number of IDs exposed by the view",
+    resultLabel:"Active user IDs",
+    fields:[
+      {key:"rows",label:"User ID:active rows",initial:"1:1,2:0,3:NULL,4:1",help:"Edit base rows using 1, 0 or NULL for active. The normal view filters active = 1 and exposes only ID."},
+    ],
+  },
+
   "kinetic.sql.extension.089.v3":{
     engine:"sqlWindowFrame",
     title:"Trace a running total by order ID",
