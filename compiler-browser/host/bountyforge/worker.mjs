@@ -1,6 +1,6 @@
 import {conservativeNativeSchedule} from "./native-schedule.mjs";
 import {verifiedNativeResponse} from "./native-stream.mjs";
-import {instrumentSource, terminalRuntimeTrace} from "./runtime-trace.mjs";
+import {instrumentSource, instrumentedRuntimeTrace, terminalRuntimeTrace} from "./runtime-trace.mjs";
 import {PYTHON_TRACE_SETUP,projectPythonTrace} from "./python-trace.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
@@ -246,7 +246,12 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
     ...(runtimeTrace ? {trace: runtimeTrace} : {})
     }});
   };
-  let running = false;
+  let running = false, nativeInstrumented=false;
+  const nativeTrace=(exitCode)=>{
+    const executionMs=performance.now()-start;
+    const observed=instrumentedRuntimeTrace({language,stdout,stderr,exitCode,executionMs,instrumented:nativeInstrumented,truncated:outputTruncated});
+    stderr=observed.stderr; return observed.trace;
+  };
   const stage = name => send({type:"runtime-stage",language,stage:name,elapsedMs:Math.round(performance.now()-start)});
   try {
     send({type:"phase", phase:"initializing"});
@@ -322,6 +327,7 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const compileStart = performance.now();
       const sourceForCompile = trace === true ? instrumentSource(language, code) : {source: code, instrumented: false, supported: [], unsupported: []};
+      nativeInstrumented = sourceForCompile.instrumented;
       if (trace === true) profile.phases.traceInstrumentationSupported = sourceForCompile.supported.length;
       const build = await compile({source:sourceForCompile.source,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
         flags:nativeFlags(language)});
@@ -349,12 +355,12 @@ self.onmessage = async ({data:{type,language,code,stdin,trace}}) => {
       const status = wasi.start(instance);
       append("stdout",out.decode()); append("stderr",err.decode());
       const exitCode=typeof status==="number"?status:0;
-      result(exitCode, undefined, trace === true ? terminalRuntimeTrace({language,stdout,stderr,exitCode,executionMs:performance.now()-start}) : null);
+      result(exitCode, undefined, trace === true ? nativeTrace(exitCode) : null);
     } else { active = false; send({type:"unavailable"}); }
   } catch(error) {
     if (running) {
       stderr=(stderr+"\n"+String(error)).slice(0,CAP);
-      result(1, undefined, trace === true ? terminalRuntimeTrace({language,stdout,stderr,exitCode:1,executionMs:performance.now()-start}) : null);
+      result(1, undefined, trace === true ? (language==="python"?terminalRuntimeTrace({language,stdout,stderr,exitCode:1,executionMs:performance.now()-start,truncated:outputTruncated}):nativeTrace(1)) : null);
     }
     else if (type==="compile-only") {active=false;send({type:"unavailable"});}
     else if (language === "c" || language === "cpp") result(1,String(error));

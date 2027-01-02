@@ -1,6 +1,6 @@
 import { allowedParents, allowedParentSuffixes, splitCc } from "./config.mjs";
 import {createProgramCache,validProgram} from "./cc-program-cache.mjs";
-import {terminalRuntimeTrace} from "./runtime-trace.mjs";
+import {instrumentSource,terminalRuntimeTrace} from "./runtime-trace.mjs";
 const protocol = "bountyforge-v1";
 let active = false;
 let worker;
@@ -129,6 +129,7 @@ addEventListener("message", (event) => {
   if(splitCc&&(m.language==="c"||m.language==="cpp")){
     const started=performance.now();
     let profile={programCacheHit:0},guestStarted=false;
+    const instrumented=m.trace===true&&instrumentSource(m.language,m.code).instrumented;
     const sendProfile=()=>send(origin,{id:m.id,type:"runtime-profile",language:m.language,phases:profile});
     const end=(message,dropCompiler=false)=>{
       if(finished)return;finished=true;clearTimeout(timer);ccGuest?.terminate();ccGuest=undefined;
@@ -155,14 +156,14 @@ addEventListener("message", (event) => {
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
-        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}});
-        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace},[copy.buffer]);}
+        if(moduleCache.hit) moduleCache.promise.then(module=>{if(!finished)ccGuest?.postMessage({module,stdin:m.stdin,language:m.language,trace,instrumented});}).catch(()=>{if(!finished){const copy=bytes.slice();ccGuest?.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace,instrumented},[copy.buffer]);}});
+        else {const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin,language:m.language,trace,instrumented},[copy.buffer]);}
       }catch{end({type:"unavailable"});}
     };
     try{
       send(origin,{id:m.id,type:"phase",phase:"initializing"});
       timer=setTimeout(()=>timeout(false),240000);
-      const cacheMode=m.trace===true?"trace":"normal";
+      const cacheMode=instrumented?"trace-safe-v2":"normal";
       const cached=programs.get(m.language,m.code,cacheMode);
       if(cached){
         profile={programCacheHit:1,runtimePreparationMs:0};
@@ -184,7 +185,7 @@ addEventListener("message", (event) => {
         if(data?.type==="unavailable"){end(data,true);return;}
         if(["runtime-progress","runtime-metrics","runtime-stage","phase"].includes(data?.type))send(origin,{id:m.id,...data});
       };
-      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:"",trace:m.trace===true});
+      ccCompiler.postMessage({type:"compile-only",language:m.language,code:m.code,stdin:"",trace:instrumented});
     }catch{end({type:"unavailable"},true);}
     return;
   }

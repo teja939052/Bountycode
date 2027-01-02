@@ -91,7 +91,9 @@ addEventListener("message", async (event: MessageEvent) => {
   let execution: Worker | undefined;
   let finished=false;
   let timer: ReturnType<typeof setTimeout>;
-  let stdout="", stderr="";
+  let stdout="", stderr="", outputTruncated=false;
+  const traceSource=!prefetch&&m.trace===true?instrumentSource("java",m.code):null;
+  const actualSource=prefetch?"public class Main { public static void main(String[] args) {} }":traceSource?.source??m.code;
   let phase="loading";
   const started=performance.now();
   let phaseAt=started;
@@ -131,10 +133,10 @@ addEventListener("message", async (event: MessageEvent) => {
     else {
       const executionMs=performance.now()-started;
       const observedTrace=m.trace===true&&!diagnostic
-        ? instrumentedRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})
+        ? instrumentedRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs,instrumented:traceSource?.instrumented===true,truncated:outputTruncated})
         : null;
       if (observedTrace) stderr=observedTrace.stderr;
-      send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:executionMs/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes,
+      send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,...(outputTruncated?{output_truncated:true}:{}),compile_error:diagnostic,execution_time:executionMs/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes,
         ...(m.trace===true&&!diagnostic?{trace:observedTrace?.trace || terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})}: {})}});
     }
   }
@@ -146,7 +148,7 @@ addEventListener("message", async (event: MessageEvent) => {
     },Math.max(0,preparation?Math.min(ms,prepEnd-performance.now()):ms));
   }
   function append(stream: "stdout"|"stderr", text: string) {
-    if(stdout.length+stderr.length+text.length>65536) { const message="\nOutput limit exceeded"; stdout=stdout.slice(0,65536-message.length); stderr=stderr.slice(0,65536-stdout.length-message.length)+message;finish("result",1,undefined,true);return; }
+    if(stdout.length+stderr.length+text.length>65536) { outputTruncated=true; const message="\nOutput limit exceeded"; stdout=stdout.slice(0,65536-message.length); stderr=stderr.slice(0,65536-stdout.length-message.length)+message;finish("result",1,undefined,true);return; }
     if(stream==="stdout")stdout+=text;else stderr+=text;
   }
   function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
@@ -233,7 +235,7 @@ addEventListener("message", async (event: MessageEvent) => {
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
-    const cacheKey = prefetch ? "" : await classCacheKey(m.code);
+    const cacheKey = prefetch ? "" : await classCacheKey(actualSource);
     if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
     if (cached) {
@@ -291,9 +293,7 @@ addEventListener("message", async (event: MessageEvent) => {
         compiled=undefined;
       }
     });
-    const source=prefetch
-      ? "public class Main { public static void main(String[] args) {} }"
-      : (m.trace===true ? instrumentSource("java",m.code).source : m.code);
+    const source=actualSource;
     if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
     else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }

@@ -34,6 +34,7 @@ export declare function instrumentedRuntimeTrace(input: {
   exitCode?: number;
   executionMs?: number;
   truncated?: boolean;
+  instrumented?: boolean;
 }): {
   trace: ReturnType<typeof terminalRuntimeTrace>;
   stderr: string;
