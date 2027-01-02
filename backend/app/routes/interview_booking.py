@@ -5,6 +5,7 @@ Provides interview session booking, slot overlap prevention, booking lifecycle
 """
 
 from datetime import datetime, timezone, timedelta
+import math
 from typing import Optional, List
 from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -360,7 +361,7 @@ async def submit_booking_answers(
         raise HTTPException(status_code=400, detail="Invalid booking ID")
 
     booking_repo = InterviewBookingRepository(session)
-    booking = await booking_repo.get_by_id(booking_uuid)
+    booking = await booking_repo.get_by_id(booking_uuid, lock=True)
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
 
@@ -418,6 +419,11 @@ async def submit_booking_answers(
             }
 
         score = feedback.get("score", 5)
+        if (isinstance(score, bool) or not isinstance(score, (int, float))
+                or not math.isfinite(score) or not 0 <= score <= 10):
+            score = 5.0
+        else:
+            score = float(score)
         scores.append(score)
         feedbacks.append({
             "question_id": question_id,
@@ -463,6 +469,7 @@ async def submit_booking_answers(
         overall_score,
         {"booking_id": booking_id, "company": booking.company or "general"},
         role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"interview-booking:{booking.id}",
     )
 
     badges = []
