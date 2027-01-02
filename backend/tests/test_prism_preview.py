@@ -226,6 +226,18 @@ def test_future_perfect_break_uses_future_timeline_evidence():
     assert "future reference point" in activity.parameters["prompt"]
 
 
+def test_memo_transfer_has_concrete_two_record_readiness_evidence():
+    package = _load("verbal.prism.memo.01")
+    assert package is not None
+    activity = package.activities[5]
+    model = activity.parameters["model_inputs"]
+    assert model["rows"] == [["D", "Friday", "pending"], ["E", "Friday", "unknown"]]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert any(frame["caption"] == "Check whether the evidence selects a unique action." for frame in frames)
+    conclusion = next(cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Conclusion")
+    assert conclusion == "Neither order has confirmed ready parts. Ask for a readiness update before deciding what can be dispatched."
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
