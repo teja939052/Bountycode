@@ -90,6 +90,9 @@ async def test_today_projection_never_includes_hidden_test_payload(monkeypatch):
         def __init__(self, session):
             pass
 
+        async def lock_user_submission(self, *args, **kwargs):
+            pass
+
         async def list_by_user(self, *args, **kwargs):
             return []
 
@@ -112,6 +115,9 @@ async def test_today_completion_flag_ignores_previous_day_attempts(monkeypatch):
 
     class Repo:
         def __init__(self, session):
+            pass
+
+        async def lock_user_submission(self, *args, **kwargs):
             pass
 
         async def list_by_user(self, *args, **kwargs):
@@ -139,6 +145,9 @@ async def test_submit_rejects_problem_without_supported_tests_before_execution(m
 
     class Repo:
         def __init__(self, session):
+            pass
+
+        async def lock_user_submission(self, *args, **kwargs):
             pass
 
         async def list_by_user(self, *args, **kwargs):
@@ -179,6 +188,9 @@ async def test_submit_records_only_real_test_results(
 
     class Repo:
         def __init__(self, session):
+            pass
+
+        async def lock_user_submission(self, *args, **kwargs):
             pass
 
         async def list_by_user(self, *args, **kwargs):
