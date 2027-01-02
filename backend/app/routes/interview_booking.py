@@ -443,7 +443,7 @@ async def submit_booking_answers(
         {
             "status": "completed",
             "ai_feedback": {"answers": feedbacks, "overall_score": overall_score},
-            "overall_score": overall_score,
+            "score": int(round(overall_score)),
             "updated_at": now,
         },
     )
