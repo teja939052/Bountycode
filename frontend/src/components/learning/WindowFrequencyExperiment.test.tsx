@@ -51,5 +51,5 @@ it("opens the fixed-window deque source and predicts its maxima",async()=>{
  const prediction=await screen.findByLabelText("Predict the maximum of each complete window (comma-separated)");
  fireEvent.change(prediction,{target:{value:"2,4,4"}});
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
- expect(screen.getByText(/Prediction matched.*Window maxima: \\[2,4,4\\]/)).toBeTruthy();
+ expect(screen.getByText((text)=>text.includes("Prediction matched.")&&text.includes("Window maxima: [2,4,4]"))).toBeTruthy();
 });
