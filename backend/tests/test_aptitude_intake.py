@@ -58,6 +58,27 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_series_answer_is_conditional_on_stated_difference_rule(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0007")
+        terms = [2, 6, 12, 20, 30]
+        differences = [right - left for left, right in zip(terms, terms[1:])]
+        self.assertEqual(differences, [4, 6, 8, 10])
+        conditional_next = terms[-1] + differences[-1] + 2
+        self.assertEqual(conditional_next, 42)
+        self.assertEqual(row["correct_answer"], str(conditional_next))
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
+    def test_placement_coding_row_matches_each_letter_shift(self):
+        row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0008")
+        coded = "".join(chr(ord(letter) + 1) for letter in "DOG")
+        self.assertEqual(coded, "EPH")
+        self.assertEqual(row["correct_answer"], coded)
+        evidence = verify_placement_projection(row)
+        self.assertEqual(evidence["status"], "blocked")
+        self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_ratio_and_reciprocal_identity_rows_match_exact_math(self):
         rows = {item["id"]: item for item in placement_literal_rows()}
         ratio = rows["pa-q-0005"]
