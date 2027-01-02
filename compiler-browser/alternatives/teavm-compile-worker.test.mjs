@@ -116,3 +116,59 @@ test("cold static compiler and verified SDK fetch overlap; invalid bytes prevent
     globalThis.fetch=previousFetch;await rm(root,{recursive:true,force:true});
   }
 });
+
+test("native SDK candidate decodes exact bytes, retains session, and fails closed on corrupt or oversized gzip",async()=>{
+  const {gzipSync}=await import("node:zlib");
+  const root=await mkdtemp(join(tmpdir(),"bountyforge-native-sdk-"));
+  const previousSelf=globalThis.self,previousFetch=globalThis.fetch;
+  const raw=Uint8Array.from({length:512*1024},(_,i)=>i%251);
+  const gzip=gzipSync(raw);
+  let payload=gzip,compiled=0,decoded=0;
+  const messages=[];
+  try{
+    await mkdir(join(root,"vendor"));
+    await writeFile(join(root,"package.json"),'{"type":"module"}');
+    await copyFile(new URL("./teavm-compile-worker.mjs",import.meta.url),join(root,"worker.mjs"));
+    await writeFile(join(root,"vendor/compiler.js"),`
+      export function createCompiler(){
+        return {
+          setSdk(){throw Error("compressed path must not run");},
+          setSdkDecoded(sdk){globalThis.__bfDecodedBytes(sdk)},
+          onDiagnostic(){},clearSourceFiles(){},clearInputClassFiles(){},clearOutputFiles(){},addSourceFile(){},
+          compile(){globalThis.__bfCompileCount();return true;},listOutputFiles(){return ["Main.class"];},
+          getOutputFile(){return new Uint8Array([202,254,186,190,0,0,0,65,0,0])}
+        };
+      }
+    `);
+    globalThis.__bfDecodedBytes=sdk=>{assert.deepEqual(new Uint8Array(sdk.buffer,sdk.byteOffset,sdk.byteLength),raw);decoded++;};
+    globalThis.__bfCompileCount=()=>compiled++;
+    globalThis.fetch=async()=>new Response(payload);
+    globalThis.self={addEventListener(){},postMessage(message){messages.push(message)}};
+    const workerPath=pathToFileURL(join(root,"worker.mjs")).href;
+    await import(workerPath);
+    const run=async id=>{
+      await self.onmessage({data:{id,source:"class Main {}",backend:"js",reuse:true}});
+      return messages.filter(m=>m.id===id);
+    };
+    const first=await run("fresh");
+    assert.equal(first.at(-1).type,"class-files");
+    assert.ok(first.some(m=>m.name==="sdk-inflated"));
+    const warmed=await run("reuse");
+    assert.equal(warmed.at(-1).sessionReused,true);
+    assert.ok(!warmed.some(m=>m.name==="sdk-inflated"));
+    assert.equal(compiled,2);assert.equal(decoded,1);
+    const badCrc=Buffer.from(gzip);badCrc[badCrc.length-8]^=1;
+    const huge=Buffer.from(gzip);huge.writeUInt32LE(65*1024*1024,huge.length-4);
+    const short=Buffer.from(gzip);short.writeUInt32LE(16,short.length-4);
+    for(const [i,body] of [badCrc,huge,short,gzip.subarray(0,10)].entries()){
+      payload=body;
+      await import(workerPath+"?broken="+i);
+      assert.equal((await run("broken"+i)).at(-1).type,"unavailable");
+    }
+    assert.equal(decoded,1);assert.equal(compiled,2);
+  }finally{
+    delete globalThis.__bfDecodedBytes;delete globalThis.__bfCompileCount;
+    if(previousSelf===undefined)delete globalThis.self;else globalThis.self=previousSelf;
+    globalThis.fetch=previousFetch;await rm(root,{recursive:true,force:true});
+  }
+});

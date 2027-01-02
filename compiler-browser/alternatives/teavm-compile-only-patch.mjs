@@ -48,3 +48,18 @@ export function repairWeakReferenceDependencies(source){
  const anchor="    private void transformAnnotationProxyMaker(";
  return once(source,anchor,"\n// Supplement the old JavaScript WeakReference intrinsic dependency edges.\n// Upstream corrected the referent/queue argument mix-up in commit\n// ada75600db93719f4c29c1fd5db54d04bebefe43 (2025-10-12).\n// This uses the earlier dependency API and does not change runtime references.\n// It adds the missing referent edge; it does not replace TeaVM's queue analyzer.\n    private static final class WeakReferenceDependencies\n            extends org.teavm.dependency.AbstractDependencyListener {\n        @Override\n        public void methodReached(org.teavm.dependency.DependencyAgent agent,\n                org.teavm.dependency.MethodDependency method) {\n            if (!method.getMethod().getOwnerName().equals(\"java.lang.ref.WeakReference\")) {\n                return;\n            }\n            switch (method.getMethod().getName()) {\n                case \"<init>\":\n                    if (method.getParameterCount() == 3) {\n                        var field = agent.linkField(new org.teavm.model.FieldReference(\n                                \"java.lang.ref.WeakReference\", \"value\"));\n                        method.getVariable(1).connect(field.getValue());\n                        System.out.println(\"BountyForge WeakReference referent dependency connected\");\n                    }\n                    break;\n                case \"get\":\n                    var field = agent.linkField(new org.teavm.model.FieldReference(\n                            \"java.lang.ref.WeakReference\", \"value\"));\n                    field.getValue().connect(method.getResult());\n                    System.out.println(\"BountyForge WeakReference get dependency connected\");\n                    break;\n                default:\n                    break;\n            }\n        }\n    }\n"+"\n"+anchor);
 }
+
+
+// Optional candidate: native browser inflates the exact verified gzip SDK.
+// Keep the original compressed entry point and the same archive reader and
+// classfile mapping; do not change javac, supported classes or diagnostics.
+export const sdkArchivePath=stem+"ArchiveReader.java";
+export function nativeSdkInflateProjection(compiler,archive){
+ compiler=once(compiler,
+  "    @JSExport\n    public void setSdk(Int8Array content) throws IOException {\n        try (var input = new ArchiveReader(new ByteArrayInputStream(content.copyToJavaArray()))) {",
+  "    @JSExport\n    public void setSdk(Int8Array content) throws IOException {\n        installSdk(content, true);\n    }\n\n    @JSExport\n    public void setSdkDecoded(Int8Array content) throws IOException {\n        installSdk(content, false);\n    }\n\n    private void installSdk(Int8Array content, boolean compressed) throws IOException {\n        try (var input = new ArchiveReader(new ByteArrayInputStream(content.copyToJavaArray()), compressed)) {");
+ archive=once(archive,
+  "    public ArchiveReader(InputStream input) throws IOException {\n        this.input = new DataInputStream(new GZIPInputStream(input));\n    }",
+  "    public ArchiveReader(InputStream input) throws IOException {\n        this(input, true);\n    }\n\n    public ArchiveReader(InputStream input, boolean compressed) throws IOException {\n        this.input = new DataInputStream(compressed ? new GZIPInputStream(input) : input);\n    }");
+ return {[files[0]]:compiler,[sdkArchivePath]:archive};
+}

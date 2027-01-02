@@ -2,6 +2,7 @@
 import {readFileSync,realpathSync,lstatSync,mkdirSync,writeFileSync} from "node:fs";
 import {join,resolve,sep,dirname} from "node:path";
 import {createHash} from "node:crypto";
+import {gunzipSync} from "node:zlib";
 import assert from "node:assert/strict";
 import {validateOracle} from "./java-parity-fixtures.mjs";
 import {lambdaCases} from "../alternatives/lambda-fixtures.mjs";
@@ -29,6 +30,15 @@ export function loadCertifiedCompiler(certDir,oracleFile,sdkHash){
  }
  assert.ok(assets.has("compiler.js")&&assets.has("compile-classlib-teavm.bin"));
  assert.equal(sha(assets.get("compile-classlib-teavm.bin")),sdkHash);
+ const nativeSdkInflate=manifest.profile==="native-sdk-inflate";
+ if(nativeSdkInflate){
+  const compressed=assets.get("compile-classlib-teavm.bin");
+  const decoded=gunzipSync(compressed,{maxOutputLength:64*1024*1024});
+  assert.ok(decoded.length>0&&compressed.readUInt32LE(compressed.length-4)===decoded.length);
+  assert.equal(manifest.decodedSdk?.size,decoded.length);
+  assert.equal(manifest.decodedSdk?.sha256,sha(decoded));
+ }
+
  const oracleBytes=readFileSync(oracleFile),oracleSha256=sha(oracleBytes),fixtures=validateOracle(JSON.parse(oracleBytes));
  function report(name,reuse,selected,rounds){
   const r=readJson(join(cert,name));
@@ -39,6 +49,11 @@ export function loadCertifiedCompiler(certDir,oracleFile,sdkHash){
   assert.equal(r.selected,selected,name);assert.equal(r.rounds,rounds,name);
   assert.equal(r.evidence.length,selected*rounds,name);
   assert.ok(r.evidence.every(e=>e.pass===true&&!e.error&&!e.phases?.some(p=>p.name==="csp-violation")),name);
+  if(nativeSdkInflate)for(const e of r.evidence.filter(e=>e.sessionReused!==true)){
+   const [fetched,inflated,indexed]=["sdk-fetched","sdk-inflated","sdk-indexed"].map(n=>e.phases?.find(p=>p.name===n)?.ms);
+   assert.ok([fetched,inflated,indexed].every(x=>Number.isFinite(x)&&x>=0)&&fetched<=inflated&&inflated<=indexed,name+": native SDK path not verified");
+  }
+
   return r;
  }
  const smokeNames=new Map([["stdin-collections","42"],["eof","1"],["nested-generics","3"],["invalid",null]]);

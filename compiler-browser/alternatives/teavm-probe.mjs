@@ -126,6 +126,12 @@ try{
    const temp=mkdtempSync(join(tmpdir(),"bountyforge-teavm-"));
    try{
      assert.ok(!result.phases?.some(p=>p.name==="csp-violation"),"CSP violation during compilation");
+     if(buildProfile==="native-sdk-inflate"&&result.sessionReused!==true){
+       const fetched=result.phases?.find(p=>p.name==="sdk-fetched")?.ms;
+       const inflated=result.phases?.find(p=>p.name==="sdk-inflated")?.ms;
+       const indexed=result.phases?.find(p=>p.name==="sdk-indexed")?.ms;
+       assert.ok([fetched,inflated,indexed].every(x=>Number.isFinite(x)&&x>=0)&&fetched<=inflated&&inflated<=indexed,"Native SDK inflate path was not executed");
+     }
      if(fixture.invalid){assert.equal(result.type,"compile-error");assert.ok(result.diagnostics.some(d=>d.severity==="error"));}
      else{
        assert.equal(result.type,"class-files");

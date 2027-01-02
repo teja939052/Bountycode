@@ -3,8 +3,9 @@ import {execFileSync} from "node:child_process";
 import {existsSync,realpathSync,mkdirSync,readdirSync,lstatSync,readFileSync,writeFileSync,copyFileSync} from "node:fs";
 import {join,resolve,dirname,relative,sep} from "node:path";
 import {createHash} from "node:crypto";
+import {gunzipSync} from "node:zlib";
 import assert from "node:assert/strict";
-import {projectCompileOnly,files as projectionFiles,scopeListenerPath,repairWeakReferenceDependencies,PIN} from "./teavm-compile-only-patch.mjs";
+import {projectCompileOnly,files as projectionFiles,scopeListenerPath,repairWeakReferenceDependencies,nativeSdkInflateProjection,sdkArchivePath,PIN} from "./teavm-compile-only-patch.mjs";
 const [checkout,verifiedSdk,output]=process.argv.slice(2);
 if(!checkout||!verifiedSdk||!output)throw Error("Usage: node build-teavm-js-probe.mjs PINNED_TEAVM_CHECKOUT VERIFIED_JAVA21_SDK NEW_OUTPUT_DIR");
 if(process.platform==="win32")throw Error("Use WSL/Linux with native Java 21 and Node in the same filesystem namespace");
@@ -32,15 +33,22 @@ if(process.platform==="linux"){
  console.log("Linux available MiB:",Math.floor(available),"Gradle heap MiB:",heapMiB);
 }
 const profile=process.env.BOUNTYFORGE_TEAVM_JS_PROFILE||"baseline";
-assert.ok(["baseline","no-dedupe","readable","diagnostic","diagnostic-no-dedupe","scope-listener-retention","weak-reference-dependency","stable-0.13.0"].includes(profile),"Invalid JS build profile");
+assert.ok(["baseline","no-dedupe","readable","diagnostic","diagnostic-no-dedupe","scope-listener-retention","weak-reference-dependency","native-sdk-inflate","stable-0.13.0"].includes(profile),"Invalid JS build profile");
 const disableLambdaDeduplication=profile==="no-dedupe"||profile==="diagnostic-no-dedupe";
 const diagnostic=profile.startsWith("diagnostic");
 // Retain the previous profile name as an alias for the replacement repair.
-const scopeListenerRetention=profile==="scope-listener-retention"||profile==="weak-reference-dependency";
+const nativeSdkInflate=profile==="native-sdk-inflate";
+const scopeListenerRetention=profile==="scope-listener-retention"||profile==="weak-reference-dependency"||nativeSdkInflate;
+let decodedSdk=null;
+if(nativeSdkInflate){
+ const decoded=gunzipSync(sdkBytes,{maxOutputLength:64*1024*1024});
+ assert.ok(decoded.length>0&&sdkBytes.readUInt32LE(sdkBytes.length-4)===decoded.length,"Invalid single-member SDK length");
+ decodedSdk={size:decoded.length,sha256:createHash("sha256").update(decoded).digest("hex")};
+}
 const readable=diagnostic||profile==="readable"||scopeListenerRetention;
 const stableBackend=profile==="stable-0.13.0";
 const versionPath="gradle/libs.versions.toml";
-const patchedPaths=[...projectionFiles,...(scopeListenerRetention?[scopeListenerPath]:[]),...(stableBackend?[versionPath]:[])];
+const patchedPaths=[...projectionFiles,...(scopeListenerRetention?[scopeListenerPath]:[]),...(stableBackend?[versionPath]:[]),...(nativeSdkInflate?[sdkArchivePath]:[])];
 const started=Date.now();
 const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8";
 const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
@@ -61,6 +69,7 @@ for(const path of patchedPaths){
 }
 const projected=projectCompileOnly(Object.fromEntries(projectionFiles.map(path=>[path,snapshots[path].toString("utf8").replace(/\r\n/g,"\n")])),{disableLambdaDeduplication});
 if(scopeListenerRetention)projected[scopeListenerPath]=repairWeakReferenceDependencies(snapshots[scopeListenerPath].toString("utf8").replace(/\r\n/g,"\n"));
+if(nativeSdkInflate)Object.assign(projected,nativeSdkInflateProjection(projected[projectionFiles[0]],snapshots[sdkArchivePath].toString("utf8").replace(/\r\n/g,"\n")));
 if(stableBackend){
  const original=snapshots[versionPath].toString("utf8");
  const anchor='teavm = "0.13.0-dev-2"';
@@ -115,5 +124,5 @@ function copy(dir){
 }
 copy(sourceDir);
 copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
-writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,teavmVersion:stableBackend?"0.13.0":"0.13.0-dev-2",disableLambdaDeduplication,diagnostic,readable,scopeListenerRetention,weakReferenceDependencyRepair:scopeListenerRetention?"referent-edge-v1":null,projectionEvidence,assets},null,2));
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,teavmVersion:stableBackend?"0.13.0":"0.13.0-dev-2",disableLambdaDeduplication,diagnostic,readable,scopeListenerRetention,weakReferenceDependencyRepair:scopeListenerRetention?"referent-edge-v1":null,projectionEvidence,decodedSdk,assets},null,2));
 console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);

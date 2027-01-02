@@ -17,6 +17,33 @@ async function loadSdk() {
  if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
  return new Int8Array(await response.arrayBuffer());
 }
+// The SDK builder emits one gzip member. The compressed package bytes are
+// verified before this call. Bound output by its recorded gzip length and
+// a hard ceiling; never allocate an unbounded inflated response or retain
+// a second full array of chunks.
+async function inflateSdk(sdk){
+ const bytes=new Uint8Array(sdk.buffer,sdk.byteOffset,sdk.byteLength);
+ if(bytes.length<18||bytes[0]!==31||bytes[1]!==139||bytes[2]!==8)throw Error("Invalid gzip SDK");
+ const size=new DataView(bytes.buffer,bytes.byteOffset+bytes.length-4,4).getUint32(0,true);
+ if(!size||size>64*1024*1024)throw Error("SDK inflate size out of bounds");
+ if(typeof DecompressionStream!=="function")throw Error("Native SDK decompression unavailable");
+ const output=new Uint8Array(size);
+ const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+ let offset=0;
+ try{
+   while(true){
+     const {done,value}=await reader.read();
+     if(done)break;
+     if(offset+value.byteLength>size)throw Error("Inflated SDK exceeds expected size");
+     output.set(value,offset);offset+=value.byteLength;
+   }
+   if(offset!==size)throw Error("Inflated SDK length mismatch");
+ }finally{
+   void reader.cancel().catch(()=>{});
+   reader.releaseLock();
+ }
+ return new Int8Array(output.buffer);
+}
 async function loadCompiler(backend) {
  if(backend==="js")return import("./vendor/compiler.js");
  const {load}=await import("./vendor/compiler.wasm-runtime.js");
@@ -51,7 +78,13 @@ self.onmessage=async({data})=>{
    if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
    compiler=compilerLib.createCompiler();
    loadedBackend=backend;
-   compiler.setSdk(sdk);
+   stage("sdk-fetched");
+   if(typeof compiler.setSdkDecoded==="function"){
+     const decoded=await inflateSdk(sdk);
+     stage("sdk-inflated");
+     compiler.setSdkDecoded(decoded);
+   }else compiler.setSdk(sdk);
+   stage("sdk-indexed");
    compiler.onDiagnostic(d=>{
      if(diagnostics.length<100)diagnostics.push({severity:String(d.severity),message:String(d.message).slice(0,2000),line:Number(d.lineNumber)});
    });
