@@ -137,15 +137,57 @@ async def get_topic_progress(user=Depends(get_current_user)):
 
 
 @router.get("/weekly-goal")
-async def get_weekly_goal(user=Depends(get_current_user)):
-    """Get user's weekly study goal."""
+async def get_weekly_goal(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """Project the saved weekly schedule and persisted active days.
+
+    Learning attempts establish activity days; they do not establish time spent.
+    """
+    from zoneinfo import ZoneInfo
+    from sqlalchemy import func
+    from app.models.identity import User
+
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
+    user_id = UUID(str(uid))
+    account = await session.get(User, user_id)
+    if account is None:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    preferences = ((account.onboarding or {}).get("preparation_preferences_v1") or {})
+    weekday_minutes = preferences.get("weekday_minutes")
+    if not isinstance(weekday_minutes, list) or len(weekday_minutes) != 7 or any(
+        type(minutes) is not int or not 0 <= minutes <= 720 for minutes in weekday_minutes
+    ):
+        weekday_minutes = [30, 30, 30, 30, 30, 0, 0]
+        goal_source = "default_schedule"
+    else:
+        goal_source = "saved_preferences"
+
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    week_start = today - timedelta(days=today.weekday())
+    attempt_day = func.date(func.timezone("Asia/Kolkata", LearningAttempt.created_at))
+    rows = (await session.execute(
+        select(attempt_day).where(
+            LearningAttempt.user_id == user_id,
+            attempt_day >= week_start,
+            attempt_day <= today,
+        ).distinct()
+    )).all()
+    active_days = len({day for (day,) in rows if day is not None})
+    planned_days = sum(minutes > 0 for minutes in weekday_minutes)
+    percentage = round(min(100, active_days / planned_days * 100), 1) if planned_days else 0.0
 
     return {
         "user_id": str(uid),
-        "weekly_goal_minutes": 300,
-        "completed_minutes": 0,
-        "days_studied": 0,
+        "weekly_goal_minutes": sum(weekday_minutes),
+        "planned_study_days": planned_days,
+        "active_days": active_days,
+        "percentage": percentage,
+        "goal_met": bool(planned_days and active_days >= planned_days),
+        "goal_source": goal_source,
+        "completed_minutes": None,
+        "time_tracking_status": "unavailable",
+        "week_start": week_start.isoformat(),
+        "as_of": today.isoformat(),
     }
