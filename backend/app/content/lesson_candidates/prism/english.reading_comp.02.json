@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.reading_comp.02",
-  "content_version": 5,
+  "content_version": 6,
   "skill_id": "verbal.reading_comprehension",
   "title": "Textual evidence and inference",
   "estimated_minutes": 20,
@@ -256,9 +256,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Change 'did not measure' to 'measured' and see which claim changes status; never treat missing evidence as proof of opposite.",
+      "objective": "Compare the claim that cost was measured with the report’s statement; distinguish contradiction from an unsupported causal claim.",
       "parameters": {
-        "prompt": "Change 'did not measure' to 'measured' and see which claim changes status; never treat missing evidence as proof of opposite.",
+        "prompt": "Compare the claim that cost was measured with the report’s statement; distinguish contradiction from an unsupported causal claim.",
         "model_inputs": {
           "passage": "The library piloted longer Saturday hours for four weeks. Visits increased during the pilot. The report did not measure the cost of extending hours.",
           "claims": [
@@ -298,8 +298,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Changing “did not measure” to “measured” changes the cost claim’s status.",
-        "It still does not establish that the pilot caused the entire increase."
+        "The source says the report did not measure the cost; identify the claim that contradicts that sentence.",
+        "Compare the observed increase with the causal claim: timing alone does not establish causation."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
