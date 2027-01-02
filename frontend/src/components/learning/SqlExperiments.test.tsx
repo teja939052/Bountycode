@@ -373,3 +373,12 @@ it("renders rollback restoring the opening transfer balances",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Transaction decision: ROLLBACK");
   expect(screen.getByRole("region",{name:"Roll back an unsuccessful transfer"})).toBeTruthy();
 });
+
+
+it("renders partial rollback to a savepoint",async()=>{
+  render(<ConceptExperiment skill="sql.acid_transactions" lessonId="kinetic.sql.extension.080.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the savepoint outcome"),{target:{value:"ROLLED BACK TO SAVEPOINT"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Savepoint outcome: ROLLED BACK TO SAVEPOINT");
+  expect(screen.getByRole("region",{name:"Undo only work after a savepoint"})).toBeTruthy();
+});

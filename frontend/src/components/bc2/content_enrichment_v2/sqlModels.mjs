@@ -474,4 +474,32 @@ function sqlTransactionDecision(input){
   return {frames,result:decision,rows:final};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision};
+function sqlSavepoint(input){
+  const raw=String(input.accounts??"").trim(),entries=raw?raw.split(","):[];
+  if(entries.length<3||entries.length>12)throw Error("Use 3–12 account:balance rows.");
+  const accounts=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z][A-Za-z0-9_-]{0,15}$/.test(fields[0].trim()))throw Error("Use account:balance rows.");
+    return {account:fields[0].trim(),balance:whole(fields[1],0,1000000)};
+  });
+  if(new Set(accounts.map(row=>row.account)).size!==accounts.length)throw Error("Account names must be unique.");
+  function transfer(state,from,to,amountValue){
+    const amount=whole(amountValue,1,1000000),source=state.find(row=>row.account===String(from).trim()),target=state.find(row=>row.account===String(to).trim());
+    if(!source||!target||source===target)throw Error("Each transfer needs two different existing accounts.");
+    if(source.balance<amount)throw Error("A transfer cannot exceed the source balance.");
+    return state.map(row=>({...row,balance:row.account===source.account?row.balance-amount:row.account===target.account?row.balance+amount:row.balance}));
+  }
+  const snapshot=state=>state.map((row,index)=>({id:index+1,account:row.account,balance:row.balance}));
+  const beforeSavepoint=transfer(accounts,input.firstFrom,input.firstTo,input.firstAmount);
+  const afterOptional=transfer(beforeSavepoint,input.optionalFrom,input.optionalTo,input.optionalAmount);
+  const restored=beforeSavepoint.map(row=>({...row}));
+  const frames=[
+    frame("Stage earlier work","The first transfer is pending in the outer transaction.",snapshot(beforeSavepoint)),
+    frame("Create SAVEPOINT s","Record the current pending state so later work can be undone to this point.",snapshot(beforeSavepoint)),
+    frame("Stage optional work","A second transfer changes the pending state after the savepoint.",snapshot(afterOptional)),
+    frame("ROLLBACK TO SAVEPOINT s","Discard changes after s. Earlier pending work remains; the outer transaction is still open and uncommitted.",snapshot(restored)),
+  ];
+  return {frames,result:"ROLLED BACK TO SAVEPOINT",rows:restored};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint};

@@ -155,6 +155,23 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.080.v3":{
+    engine:"sqlSavepoint",
+    title:"Undo only work after a savepoint",
+    predictionLabel:"Predict the savepoint outcome",
+    predictionProjection:"savepoint-result",
+    resultLabel:"Savepoint outcome",
+    fields:[
+      {key:"accounts",label:"Account:balance rows",initial:"A:100,B:50,C:20"},
+      {key:"firstFrom",label:"Earlier debit account",initial:"A"},
+      {key:"firstTo",label:"Earlier credit account",initial:"B"},
+      {key:"firstAmount",label:"Earlier transfer amount",initial:"10"},
+      {key:"optionalFrom",label:"Later debit account",initial:"B"},
+      {key:"optionalTo",label:"Later credit account",initial:"C"},
+      {key:"optionalAmount",label:"Later transfer amount",initial:"15"},
+    ],
+  },
+
   "kinetic.sql.extension.079.v3":{
     engine:"sqlTransactionDecision",
     title:"Roll back an unsuccessful transfer",
