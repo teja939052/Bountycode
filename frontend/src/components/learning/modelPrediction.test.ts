@@ -532,3 +532,9 @@ it.each([
 ])("checks Java %s access from %s",(modifier,context,expected)=>{
  expect(runLab("javaMemberAccess",{modifier,context}).result).toBe(expected);
 });
+
+it("distinguishes a returned number, list copy and exposed list alias",()=>{
+ expect(runLab("getterExposure",{mode:"value",initial:"50",change:"10"}).result).toBe(50);
+ expect(runLab("getterExposure",{mode:"copy",initial:"2",change:"1"}).result).toBe(2);
+ expect(runLab("getterExposure",{mode:"alias",initial:"2",change:"1"}).result).toBe(3);
+});
