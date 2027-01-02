@@ -3,9 +3,13 @@ from copy import deepcopy
 import asyncio
 
 import pytest
+from fastapi import HTTPException
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
+from app.models.assessments import SolvedProblem
 from app.models.content import QuestionMetadata
+from app.models.gamification import XPEventLedger
 from app.models.identity import User
 from app.routes import daily_problem
 from app.services import question_store
@@ -127,3 +131,59 @@ async def test_daily_submit_user_lock_serializes_concurrent_duplicate_checks(iso
             await second.rollback()
         await first.close()
         await second.close()
+
+
+@pytest.mark.asyncio
+async def test_concurrent_daily_submissions_create_one_solve_and_one_reward(isolated_pg_engine, monkeypatch):
+    factory = async_sessionmaker(isolated_pg_engine, expire_on_commit=False)
+    async with factory.begin() as session:
+        user = User(email="daily-race@example.invalid", name="Daily race", password_hash="fixture")
+        session.add(user)
+        await session.flush()
+        user_id = user.id
+
+    problem = {
+        "id": "daily-race-question", "type": "coding", "topic": "Arrays", "difficulty": "medium",
+        "visible_test_cases": [{"input": "1", "expected": "2"}],
+        "hidden_test_cases": [{"input": "2", "expected": "3"}, {"input": "3", "expected": "4"}],
+    }
+
+    async def get_grading_question(question_id, *, session):
+        return problem if question_id == problem["id"] else None
+
+    async def pick(config, day_key, session):
+        return problem
+
+    class Executor:
+        async def execute_code(self, code, language, stdin, timeout):
+            return {"success": True, "stdout": str(int(stdin) + 1)}
+
+    monkeypatch.setattr(daily_problem, "get_grading_question", get_grading_question)
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "CodeExecutionEngine", Executor)
+
+    async def submit_once():
+        async with factory() as session:
+            try:
+                result = await daily_problem.submit_daily_problem(
+                    problem_id=problem["id"], code="print(int(input()) + 1)", language="python",
+                    user={"id": str(user_id), "role": "sde"}, session=session,
+                )
+                await session.commit()
+                return result
+            except HTTPException as error:
+                await session.rollback()
+                return error
+
+    results = await asyncio.gather(submit_once(), submit_once())
+    successes = [item for item in results if isinstance(item, dict)]
+    conflicts = [item for item in results if isinstance(item, HTTPException)]
+    assert len(successes) == len(conflicts) == 1
+    assert conflicts[0].status_code == 400
+    async with factory() as session:
+        solved = await session.scalar(select(func.count()).select_from(SolvedProblem).where(
+            SolvedProblem.user_id == user_id, SolvedProblem.problem_id == problem["id"]))
+        ledger = await session.scalar(select(func.count()).select_from(XPEventLedger).where(
+            XPEventLedger.user_id == user_id,
+            XPEventLedger.idempotency_key == f"daily-problem:{daily_problem._today_key()}:{problem['id']}"))
+    assert solved == ledger == 1
