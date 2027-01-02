@@ -849,6 +849,16 @@ it("resolves a local ARP MAC while keeping a remote IP destination separate",()=
  expect(()=>runLab(profile.engine,{...values,gatewayMac:"bad"})).toThrow(/six-octet/);
 });
 
+it("expands and canonicalizes IPv6 zero groups while preserving the 128-bit width",()=>{
+ const profile=capabilityProfiles()["kinetic.cn.009.v2"],values=Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+ const model=runLab(profile.engine,values);
+ expect(model.result).toBe(128);
+ expect(model.frames[1].cells).toContainEqual({label:"Normalized",value:"2001:db8::1"});
+ expect(runLab(profile.engine,{mode:"ipv6",address:"2001:db8:0:0:1:0:0:1"}).frames[1].cells).toContainEqual({label:"Normalized",value:"2001:db8::1:0:0:1"});
+ expect(()=>runLab(profile.engine,{mode:"ipv6",address:"2001:::1"})).toThrow(/valid IPv6/);
+ expect(()=>runLab(profile.engine,{mode:"ipv6",address:"2001:db8::1:2:3:4:5:6:7"})).toThrow(/eight 16-bit/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
