@@ -111,3 +111,46 @@ def test_number_series_holds_continuation_until_prediction_commit():
     assert state["view"]["states"][-1] == {
         "label": "Next term under the stated constant-difference rule", "value": "24"
     }
+
+
+def test_syllogism_shows_countermodels_only_after_prediction():
+    package = _load("reasoning.syllogisms.01")
+    assert package is not None
+    for activity in package.activities[:2]:
+        step = {"id": f"prism-preview.syllogisms_01_{activity.id}",
+                "title": activity.personalization_metadata["golden_stage"],
+                "simulation_parameters": activity.parameters}
+        payload = {"prism_step_id": step["id"], "prism_response": "The premises do not settle the query"}
+        if activity.parameters.get("options"):
+            payload["selected_option_id"] = "uncertain"
+        state, error = check_action(step, None, "prism_commit", payload)
+        assert error is None
+        assert len(state["view"]["evidence_frames"]) == 2
+        assert all("visual" not in f for f in state["view"]["evidence_frames"])
+
+    activity = package.activities[2]
+    step = {"id": "prism-preview.syllogisms_01_predict", "title": "Predict",
+            "simulation_parameters": activity.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Not forced: the overlap can be outside A",
+    })
+    assert error is None
+    worlds = state["view"]["evidence_frames"][2:]
+    assert [world["cells"][-1]["value"] for world in worlds] == ["no", "yes"]
+    assert all(world["visual"]["kind"] == "table" for world in worlds)
+    assert all(world["cells"][0]["value"] == "All A are B; Some B are C" for world in worlds)
+    for world in worlds:
+        headers = world["visual"]["headers"]
+        rows = [dict(zip(headers, row)) for row in world["visual"]["rows"]]
+        assert all(row["A"] == "no" or row["B"] == "yes" for row in rows)
+        assert any(row["B"] == "yes" and row["C"] == "yes" for row in rows)
+        query_holds = any(row["A"] == "yes" and row["C"] == "yes" for row in rows)
+        assert query_holds == (world["cells"][-1]["value"] == "yes")
+
+
+class TestPRISMReasoningReveal(unittest.TestCase):
+    def test_number_series_continuation_waits_for_prediction(self):
+        test_number_series_holds_continuation_until_prediction_commit()
+
+    def test_syllogism_countermodels_wait_for_prediction(self):
+        test_syllogism_shows_countermodels_only_after_prediction()

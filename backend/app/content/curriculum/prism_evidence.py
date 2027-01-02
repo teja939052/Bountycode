@@ -1,6 +1,7 @@
 """Public, formative scene projections for non-numeric PRISM teaching.
 No semantic grade, canonical question key, or diagnosis is asserted.
 """
+from itertools import product
 from math import isqrt
 from app.content.curriculum.prism_models import arithmetic_series_next
 
@@ -18,7 +19,49 @@ def evidence_source(parameters):
     stimulus = parameters.get("stimulus")
     return stimulus if isinstance(stimulus,str) and stimulus else None
 
-def evidence_frames(parameters):
+def _membership_worlds(model):
+    """Return bounded witnesses for a small, explicitly authored syllogism."""
+    if not isinstance(model, dict):
+        return []
+    premises = model.get("premise_rules")
+    query = model.get("query_rule")
+    if not isinstance(premises, list) or not 1 <= len(premises) <= 5 or not isinstance(query, dict):
+        return []
+    rules = premises + [query]
+    names = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or set(rule) != {"kind", "left", "right"}:
+            return []
+        if rule["kind"] not in {"all", "some", "no"}:
+            return []
+        if any(not isinstance(rule[key], str) or not rule[key].isidentifier() for key in ("left", "right")):
+            return []
+        names.update((rule["left"], rule["right"]))
+    if not 2 <= len(names) <= 4 or query["kind"] != "some":
+        return []
+
+    def holds(rule, world):
+        joint = [rule["left"] in membership and rule["right"] in membership for membership in world]
+        if rule["kind"] == "all":
+            return all(rule["left"] not in membership or rule["right"] in membership for membership in world)
+        return any(joint) if rule["kind"] == "some" else not any(joint)
+
+    name_order = sorted(names)
+    patterns = [frozenset(name for bit, name in enumerate(name_order) if mask & (1 << bit))
+                for mask in range(1, 1 << len(name_order))]
+    witnesses = {}
+    for size in range(1, 5):
+        for world in product(patterns, repeat=size):
+            if all(holds(rule, world) for rule in premises):
+                result = holds(query, world)
+                if result not in witnesses:
+                    witnesses[result] = world
+                if False in witnesses and True in witnesses:
+                    return [(name_order, witnesses[False], False), (name_order, witnesses[True], True)]
+    return [(name_order, world, result) for result, world in sorted(witnesses.items())]
+
+
+def evidence_frames(parameters, *, reveal_membership_worlds=False):
     model=parameters.get("model_inputs") or {}
     recipe=parameters.get("presentation_recipe")
     source=evidence_source(parameters)
@@ -64,7 +107,23 @@ def evidence_frames(parameters):
         if "observations" in model:
             return [frame("Keep observed facts separate from proposed cause.",[(f"Observation {i+1}",x) for i,x in enumerate(model["observations"])],"relation"),frame("Evaluate the causal interpretation and competing explanations.",[("Claim",model["claim"])],"relation")]
         if "premises" in model:
-            return [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Test the query in every permissible model.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
+            frames = [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Commit whether the premises force the query before exploring example worlds.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
+            syllogism = model.get("membership_model")
+            if not reveal_membership_worlds or not isinstance(syllogism, dict):
+                return frames
+            for index, (world_names, world, query_holds) in enumerate(_membership_worlds(syllogism), 1):
+                rows = [[f"Object {i+1}", *["yes" if name in membership else "no" for name in world_names]]
+                        for i, membership in enumerate(world)]
+                table = {"kind": "table", "label": f"Finite membership model {index}",
+                         "headers": ["Object", *world_names], "rows": rows,
+                         "stage": "Example only; check each premise and query against this membership table."}
+                frames.append(frame(
+                    f"Example world {index}: the query is {'satisfied' if query_holds else 'not satisfied'}.",
+                    [("Premises", "; ".join(model["premises"])), ("Query", model["query"]),
+                     ("Query holds in this world", "yes" if query_holds else "no")],
+                    "relation", table,
+                ))
+            return frames
         if "statements" in model:
             return [frame("Compare each statement independently before combining.",[("Domain",model["domain"]),("Requested variable",model["query"]),*(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
     if source:
