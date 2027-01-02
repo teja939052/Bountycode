@@ -25,6 +25,12 @@ try{
   await page.goto("http://127.0.0.1:5173/tests/window-lab-preview.html");
   await page.getByRole("heading",{name:"Concept",exact:true}).waitFor();
   const prediction=page.getByLabel("Predict the selected result: sum, or earliest start and sum");
+  const continueButton=page.getByRole("button",{name:"Continue",exact:true});
+  assert.ok(await continueButton.isDisabled());
+  await prediction.fill("invalid");
+  await page.getByRole("button",{name:"Build and compare trace"}).click();
+  await page.getByRole("alert").filter({hasText:"Predict one whole-number sum"}).waitFor();
+  assert.ok(await continueButton.isDisabled());
   await prediction.fill("13");
   await page.getByRole("button",{name:"Build and compare trace"}).click();
   await page.getByText(/Prediction matched.*Rolling window result: 13/).waitFor();
@@ -32,6 +38,7 @@ try{
   await page.getByLabel("Window length").fill("2");
   await page.getByLabel("Output contract").fill("start-and-sum");
   assert.equal(await page.getByText(/Rolling window result:/).count(),0);
+  assert.ok(await continueButton.isDisabled());
   await prediction.fill("0,-7");
   await page.getByRole("button",{name:"Build and compare trace"}).click();
   await page.getByText(/Prediction matched.*Rolling window result: \[0,-7\]/).waitFor();
@@ -64,6 +71,7 @@ try{
   assert.equal(await jump.inputValue(),"1");
   assert.equal(await page.getByLabel("Speed",{exact:true}).inputValue(),"2");
   assert.ok(await page.getByRole("button",{name:"Play",exact:true}).isEnabled());
+  assert.ok(await continueButton.isEnabled());
   const traceWidths=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
   assert.ok(traceWidths.body<=traceWidths.viewport+1,`restored notebook overflow at ${viewport.name}: ${JSON.stringify(traceWidths)}`);
   await page.screenshot({path:"window-browser-draft-"+viewport.name+".png",fullPage:true});
@@ -74,8 +82,11 @@ try{
   await page.getByText(/Exploration draft restored in this browser tab/).waitFor();
   assert.equal(await prediction.inputValue(),"0,10");
   assert.equal(await page.getByText(/Rolling window result:/).count(),0);
+  assert.ok(await continueButton.isDisabled());
   assert.equal(await jump.count(),0);
-  await page.getByRole("button",{name:"Continue",exact:true}).click();
+  await page.getByRole("button",{name:"Build and compare trace"}).click();
+  await page.getByText(/Prediction matched.*Rolling window result: \[0,10\]/).waitFor();
+  await continueButton.click();
   await page.getByRole("heading",{name:"Worked example",exact:true}).waitFor();
   assert.equal(received?.expected_step_index,0);
   assert.equal(received?.expected_revision,0);

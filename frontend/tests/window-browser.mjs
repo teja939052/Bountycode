@@ -14,6 +14,12 @@ const cases=[
  {id:"kinetic.dsa.pattern.sliding-window.05.v3",label:"Predict the number of subarrays with at most k distinct values",prediction:"8"},
  {id:"kinetic.dsa.pattern.sliding-window.06.v3",label:"Predict the number of subarrays with exactly k distinct values",prediction:"7"},
  {id:"kinetic.dsa.pattern.sliding-window.12.v3",label:"Predict the two best lengths: nonnegative-only rule, exhaustive search",prediction:"1,2"},
+ {id:"kinetic.dsa.pattern.sliding-window.11.v3",label:"Predict both longest lengths: shrinking rule, exhaustive search",prediction:"2,2"},
+ {id:"kinetic.dsa.pattern.sliding-window.14.v5",label:"Predict distinct counts for each complete window (comma-separated)",prediction:"2,3,3"},
+ {id:"kinetic.dsa.pattern.sliding-window.15.v5",label:"Predict the minimum window start and sum (comma-separated)",prediction:"1,3"},
+ {id:"kinetic.dsa.pattern.sliding-window.16.v5",label:"Predict at-most and exactly-k counts (comma-separated)",prediction:"5,4"},
+ {id:"kinetic.dsa.pattern.sliding-window.17.v5",label:"Predict the number of subarrays containing all required symbols",prediction:"3"},
+ {id:"kinetic.dsa.pattern.sliding-window.18.v5",label:"Predict the longest feasible length",prediction:"4"},
 ];
 const browser=await chromium.launch({headless:true});
 try{
@@ -27,7 +33,20 @@ try{
    assert.ok(await page.getByLabel("Window strategy").count());
    assert.ok(await page.getByRole("button",{name:"Next",exact:true}).isEnabled());
    if(item.id.endsWith(".12.v3")){
-    // The flawed rule has already discarded 5 in its first recorded frame.
+    // The actual first state expands to 5, the next explicitly discards it.
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),1);
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+    await page.getByText(/Discard left.*not guaranteed safe/).waitFor();
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+    await page.locator(".vr-cell[data-active=true]").first().waitFor();
+    await page.getByRole("button",{name:"Next",exact:true}).click();
+    await page.getByText(/missed a valid range/).waitFor();
+   }else if(item.id.endsWith(".17.v5")){
+    // A valid start is unavailable until all required symbols have appeared.
+    assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
+    await page.getByRole("button",{name:"Next",exact:true}).click();
     assert.equal(await page.locator(".vr-cell[data-active=true]").count(),0);
     await page.getByRole("button",{name:"Next",exact:true}).click();
     await page.locator(".vr-cell[data-active=true]").first().waitFor();

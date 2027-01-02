@@ -14,7 +14,7 @@ export function experimentDraftKey(session:{session_id:string;student_id:string;
   return "bountycode.formative-draft.v1:"+JSON.stringify([session.student_id,session.session_id,session.lesson_id,session.version,session.current_step_index,session.revision]);
 }
 function profileIdentity(profile:TeachingCapabilityProfile){
-  return JSON.stringify([profile.engine,profile.title,profile.predictionLabel,profile.resultLabel,profile.predictionProjection,profile.fields]);
+  return JSON.stringify([profile.engine,profile.title,profile.predictionLabel,profile.resultLabel,profile.predictionProjection,profile.fields,...(profile.predictionFormat?[profile.predictionFormat]:[])]);
 }
 export function sameInputs(a:Record<string,string>,b:Record<string,string>,profile:TeachingCapabilityProfile){
   return profile.fields.every(field=>a[field.key]===b[field.key]);

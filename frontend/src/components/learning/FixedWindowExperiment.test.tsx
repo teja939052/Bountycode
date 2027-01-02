@@ -70,6 +70,10 @@ it("opens the source-bound rolling-sum lesson and requires a prediction before r
  expect(screen.getByRole("region",{name:"Compare experiments"})).toBeTruthy();
  fireEvent.change(screen.getByLabelText("Output contract"),{target:{value:"start-and-sum"}});
  expect(screen.queryByText(/Rolling window result:/)).toBeNull();
+ fireEvent.change(screen.getByLabelText("Predict the selected result: sum, or earliest start and sum"),{target:{value:"-7"}});
+ fireEvent.click(button);
+ expect(screen.getByRole("alert")).toHaveTextContent("Predict two whole numbers: index, sum");
+ expect(screen.queryByText(/Rolling window result:/)).toBeNull();
  fireEvent.change(screen.getByLabelText("Predict the selected result: sum, or earliest start and sum"),{target:{value:"0,-7"}});
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Rolling window result: \[0,-7\]/)).toBeTruthy();

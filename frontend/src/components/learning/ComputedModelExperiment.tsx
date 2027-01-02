@@ -2,7 +2,7 @@ import {useCallback,useEffect,useId,useState} from "react";
 import {runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import type {PracticeFrame,VisualGraphic} from "../../services/api/releasedPractice";
 import VisualReplay from "./VisualReplay";
-import {displayPrediction,predictionMatches,projectPrediction,type PredictionValue} from "./modelPrediction";
+import {displayPrediction,predictionMatches,projectPrediction,validWindowPrediction,type PredictionValue} from "./modelPrediction";
 import {toTeachingFrames,type TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 import {defaultExperimentCursor,experimentSignature,readExperimentDraft,sameInputs,writeExperimentDraft,type ExperimentCursor} from "./experimentDraft";
 
@@ -44,6 +44,9 @@ function buildSnapshot(profile:TeachingCapabilityProfile,inputs:Record<string,st
 function savedSignature(last:RunSnapshot|null,comparison:RunSnapshot|null){
   return last?experimentSignature([last.signature,comparison?.signature??null]):null;
 }
+function validPrediction(profile:TeachingCapabilityProfile,inputs:Record<string,string>,prediction:string){
+  return profile.predictionFormat==="window-integer"?validWindowPrediction(prediction,inputs.output):!!prediction.trim();
+}
 function restore(profile:TeachingCapabilityProfile,draftKey?:string){
   const defaults={inputs:Object.fromEntries(profile.fields.map(field=>[field.key,field.initial])),prediction:"",run:null as ModelResult|null,lastRun:null as RunSnapshot|null,comparison:null as RunSnapshot|null,cursor:defaultExperimentCursor,restored:false};
   const draft=readExperimentDraft(draftKey,profile);
@@ -54,12 +57,12 @@ function restore(profile:TeachingCapabilityProfile,draftKey?:string){
     const last=buildSnapshot(profile,draft.lastInputs);
     const comparison=draft.comparisonInputs?buildSnapshot(profile,draft.comparisonInputs).snapshot:null;
     if(draft.signature!==savedSignature(last.snapshot,comparison))return edited;
-    const revealed=draft.revealed&&sameInputs(draft.inputs,draft.lastInputs,profile)&&!!draft.prediction.trim();
+    const revealed=draft.revealed&&sameInputs(draft.inputs,draft.lastInputs,profile)&&validPrediction(profile,draft.inputs,draft.prediction);
     return {...edited,lastRun:last.snapshot,comparison,run:revealed?last.model:null,
       cursor:revealed&&draft.cursor.index<last.model.frames.length?draft.cursor:defaultExperimentCursor};
   }catch{return edited;}
 }
-export default function ComputedModelExperiment({profile,draftKey}:{profile:TeachingCapabilityProfile;draftKey?:string}) {
+export default function ComputedModelExperiment({profile,draftKey,onPredictionCommitChange}:{profile:TeachingCapabilityProfile;draftKey?:string;onPredictionCommitChange?:(committed:boolean)=>void}) {
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const windowGuide:Record<string,{heading:string;body:string}>={
@@ -99,10 +102,15 @@ export default function ComputedModelExperiment({profile,draftKey}:{profile:Teac
     setDraftSaved(writeExperimentDraft(draftKey,profile,{inputs,prediction,lastInputs:lastRun?.inputs??null,
       comparisonInputs:comparison?.inputs??null,revealed:!!run,signature:savedSignature(lastRun,comparison),cursor}));
   },[draftKey,profile,inputs,prediction,lastRun,comparison,run,cursor]);
-  function clear(){setRun(null);setError("");setCursor(defaultExperimentCursor)}
+  useEffect(()=>{onPredictionCommitChange?.(!!run)},[onPredictionCommitChange,run]);
+  function clear(){setRun(null);setError("");setCursor(defaultExperimentCursor);onPredictionCommitChange?.(false)}
   function execute(){
     if(!prediction.trim())return;
     clear();
+    if(!validPrediction(profile,inputs,prediction)){
+      setError(inputs.output==="start-and-sum"?"Predict two whole numbers: index, sum.":"Predict one whole-number sum using the selected output contract.");
+      return;
+    }
     try {
       const next=buildSnapshot(profile,inputs);
       setComparison(lastRun&&!sameInputs(lastRun.inputs,inputs,profile) ? lastRun : null);

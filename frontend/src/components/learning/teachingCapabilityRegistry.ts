@@ -27,7 +27,7 @@ import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkin
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
 export type TeachingCapabilityProfile={
-  engine:string;title:string;predictionLabel?:string;resultLabel?:string;predictionProjection?:PredictionProjection;
+  engine:string;title:string;predictionLabel?:string;resultLabel?:string;predictionProjection?:PredictionProjection;predictionFormat?:"window-integer";
   fields:{key:string;label:string;initial:string;help:string}[];
 };
 export type TeachingCapabilityBinding={

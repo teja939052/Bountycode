@@ -13,6 +13,7 @@ import ExecutionStepper, { supportsProgrammingTrace } from "@/components/widgets
 import ConceptExperiment from "@/components/learning/ConceptExperiment";
 import {experimentDraftKey} from "@/components/learning/experimentDraft";
 import {capabilityBinding} from "@/components/learning/teachingCapabilityRegistry";
+import {rollingWindowLessonId} from "@/components/learning/fixedWindowCapability";
 
 type Step = { title: string; content?: string; prompt?: string; question?: string; instruction?: string; code?: string; visual?: string; step_type?: string; type?: string; widget_id?: string; instructional_intent?: string; simulation_engine_id?: string; simulation_parameters?: Record<string, unknown>; options?: unknown[] };
 type Lesson = { id?: string; slug?: string; title: string; concept?: string; mental_model?: string; description?: string; canonical_skill?: string; skill_id?: string; estimated_minutes?: number; content_version?: string | number; version?: string | number; steps: Step[] };
@@ -62,6 +63,7 @@ function LessonSession({ slug }: { slug: string }) {
   const [guideVisible, setGuideVisible] = useState(true);
   const [choice, setChoice] = useState<number | null>(null);
   const [response, setResponse] = useState("");
+  const [windowPredictionCommitted,setWindowPredictionCommitted]=useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const generation = useRef(0);
   const actionLock = useRef(false);
@@ -71,7 +73,7 @@ function LessonSession({ slug }: { slug: string }) {
     const controller = new AbortController();
     const current = () => generation.current === epoch && !controller.signal.aborted;
     setStatus("loading"); setReason(""); setLesson(null); setSession(null); setView(null);
-    setIndex(0); setFeedback(null); setChoice(null); setResponse(""); setPending(false); actionLock.current = false;
+    setIndex(0); setWindowPredictionCommitted(false); setFeedback(null); setChoice(null); setResponse(""); setPending(false); actionLock.current = false;
     async function load() {
       try {
         if (!slug) throw new Error("No lesson selected.");
@@ -157,9 +159,13 @@ function LessonSession({ slug }: { slug: string }) {
   const connectedModel = status === "ready" && !!step && hasModel(step);
   const finishModel = connectedModel && ((isMath && !canText && Array.isArray(view?.history) && view.history.length > 0) || (isConstraint && view?.can_complete === true) || (canTrace && view?.completed === true && !step?.prompt && !step?.question));
   const canContinue = teachingKinds.has(kind) && !step?.simulation_engine_id && !options.length && !isMath && !isConstraint && !isTrace;
+  // Exact reviewed-behavior candidate only. This is a local formative
+  // prerequisite, not server-authoritative assessment/learning evidence.
+  const requiresWindowPrediction=canContinue&&index===0&&slug===rollingWindowLessonId&&lesson?.skill_id==="dsa.sliding_window";
+
 
   async function submit(action: string, payload: Record<string, unknown> = {}) {
-    if (!session || status !== "ready" || !lesson || actionLock.current) return;
+    if (!session || status !== "ready" || !lesson || actionLock.current || action==="continue"&&requiresWindowPrediction&&!windowPredictionCommitted) return;
     const epoch = generation.current;
     const current = () => epoch === generation.current;
     actionLock.current = true; setPending(true); setFeedback(null); setReason("");
@@ -176,7 +182,7 @@ function LessonSession({ slug }: { slug: string }) {
         }
         const nextIndex = result.current_step_index;
         if (nextIndex !== index + 1 || nextIndex >= lesson.steps.length || result.completed !== false) throw new Error("Unexpected server cursor");
-        setView(null); setChoice(null); setResponse(""); setIndex(nextIndex);
+        setView(null); setChoice(null); setResponse(""); setWindowPredictionCommitted(false); setIndex(nextIndex);
         const next = lesson.steps[nextIndex];
         if (hasModel(next)) {
           try {
@@ -242,7 +248,7 @@ function LessonSession({ slug }: { slug: string }) {
               </div>
               <h2 ref={heading} tabIndex={-1} id="lesson-step-heading" className="text-xl font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{step.title}</h2>
               {step.content && <p className="whitespace-pre-wrap leading-relaxed">{text(step.content)}</p>}
-              {index===0 && lesson.skill_id && capabilityBinding(slug) && <ConceptExperiment key={slug} skill={lesson.skill_id} lessonId={slug} draftKey={status==="ready"&&session?experimentDraftKey(session):undefined}/>}
+              {index===0 && kind!=="assessment" && lesson.skill_id && capabilityBinding(slug) && <ConceptExperiment key={slug} skill={lesson.skill_id} lessonId={slug} draftKey={status==="ready"&&session?experimentDraftKey(session):undefined} onPredictionCommitChange={requiresWindowPrediction?setWindowPredictionCommitted:undefined}/>}
               {step.instruction && <p className="text-sm">{text(step.instruction)}</p>}
               {step.visual && <p className="rounded-lg bg-surface-elevated p-3 whitespace-pre-wrap break-words">{text(step.visual)}</p>}
               {step.code && !isTrace && <pre className="overflow-x-auto rounded-xl border border-border bg-surface p-4 text-sm">{text(step.code)}</pre>}
@@ -261,7 +267,10 @@ function LessonSession({ slug }: { slug: string }) {
                 <Button type="submit" disabled={status !== "ready" || pending || !response.trim()}>Submit response</Button>
               </form>}
               {finishModel && <Button disabled={pending} onClick={() => void submit(isConstraint && kind === "practice" ? "submit_assignment" : "exploration_complete", isConstraint && kind === "practice" ? {submitted_assignment:view?.assignment} : {})}>Finish teaching activity</Button>}
-              {canContinue && status === "ready" && <Button disabled={pending} onClick={() => void submit("continue")}>Continue</Button>}
+              {canContinue && status === "ready" && <>
+                {requiresWindowPrediction&&!windowPredictionCommitted&&<p className="text-sm text-text-secondary" id="window-prediction-requirement">Predict the result and compare the trace before continuing. This is formative exploration, not a mastery check.</p>}
+                <Button disabled={pending||requiresWindowPrediction&&!windowPredictionCommitted} aria-describedby={requiresWindowPrediction&&!windowPredictionCommitted?"window-prediction-requirement":undefined} onClick={() => void submit("continue")}>Continue</Button>
+              </>}
               {status === "ready" && !canContinue && !canChoice && !canText && !canTrace && !connectedModel && <p role="status" className="rounded-lg border border-border p-3 text-sm">This activity requires a compatible server or grader contract. No completion can be recorded here.</p>}
               {feedback && <p role="status" className="rounded-lg border border-border p-3 text-sm">{feedback.correct === true ? "Response accepted: " : feedback.correct === false ? "Try again: " : ""}{feedback.feedback}</p>}
               {pending && <p role="status" className="text-sm">Waiting for the server…</p>}

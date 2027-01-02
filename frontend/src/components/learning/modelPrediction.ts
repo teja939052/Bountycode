@@ -37,3 +37,14 @@ export function predictionMatches(input:string,value:PredictionValue):boolean {
  if(typeof value==="boolean")return normalized.toLowerCase()===String(value);
  return normalized===value;
 }
+
+// Format check for the rolling-window transfer; never compares with an answer.
+export function validWindowPrediction(input:string,output:string){
+ const value=input.trim();
+ if(output==="sum")return /^[+-]?\d+$/.test(value)&&Number.isSafeInteger(Number(value));
+ if(output!=="start-and-sum")return false;
+ try{
+  const pair=JSON.parse(value.startsWith("[")?value:"["+value+"]");
+  return Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger);
+ }catch{return false;}
+}
