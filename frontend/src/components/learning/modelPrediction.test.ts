@@ -114,3 +114,74 @@ it("shows a null-rejecting WHERE after LEFT JOIN and removes unmatched customers
  expect(on.result).toEqual([[1,[1,80,"paid"]],[2,null],[3,null],[4,[4,80,"paid"]]]);
  expect(projectPrediction(on,"join-row-count")).toBe(4);
 });
+
+
+it("selects only unmatched left rows with WHERE right-key IS NULL",()=>{
+ const model=runLab("sqlJoin",{
+  left:"1,2,3,4",
+  right:"1,1,2,4",
+  mode:"LEFT",
+  filterPlacement:"WHERE",
+  whereRightIsNull:"true",
+ });
+ expect(model.result).toEqual([[3,null]]);
+ expect(projectPrediction(model,"group-keys")).toEqual([3]);
+ expect(model.frames.at(-1).detail).toContain("non-null right key IS NULL");
+ expect(()=>runLab("sqlJoin",{left:"1",right:"1",mode:"LEFT",whereRightIsNull:"true"})).toThrow("Right-key IS NULL requires a WHERE filter");
+});
+
+
+it("joins employee and manager roles from one employees table",()=>{
+ const model=runLab("sqlJoin",{
+  employees:"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev",
+  mode:"LEFT",
+ });
+ expect(model.result).toEqual([
+  [[1,"Asha"],null],
+  [[2,"Ben"],[1,"Asha"]],
+  [[3,"Chen"],[1,"Asha"]],
+  [[4,"Dev"],null],
+ ]);
+ expect(projectPrediction(model,"self-join-reporting-ids")).toEqual([2,3]);
+});
+
+
+it("forms each ordered pair in a 3 by 4 CROSS JOIN",()=>{
+ const colors=["red","blue","green"],sizes=["S","M","L","XL"];
+ const model=runLab("sqlJoin",{left:colors.join(","),right:sizes.join(","),mode:"CROSS"});
+ const oracle=colors.flatMap(color=>sizes.map(size=>[color,size]));
+ expect(model.result).toEqual(oracle);
+ expect(model.result).toHaveLength(12);
+ expect(projectPrediction(model,"join-row-count")).toBe(12);
+});
+
+
+it("preserves matched and unmatched records from both sides of a FULL JOIN",()=>{
+ const model=runLab("sqlJoin",{left:"A,B,C",right:"B,C,D",mode:"FULL"});
+ expect(model.result).toEqual([["A",null],["B","B"],["C","C"],[null,"D"]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+});
+
+
+it("preserves every right-side customer and null-extends missing orders",()=>{
+ const model=runLab("sqlJoin",{left:"1,1,3",right:"1,2,3,4",mode:"RIGHT"});
+ expect(model.result).toEqual([[1,1],[1,1],[3,3],[null,2],[null,4]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(5);
+ expect(model.result.filter(([,customer])=>customer!==null).map(([,customer])=>customer)).toContain(2);
+ expect(model.result.filter(([order])=>order===null).map(([,customer])=>customer)).toEqual([2,4]);
+});
+
+
+it("models scalar subquery zero, one, and multiple row cardinality",()=>{
+ const empty=runLab("sqlScalarSubquery",{values:""});
+ expect(empty.result).toBeNull();
+ expect(projectPrediction(empty,"scalar-subquery-result")).toBeNull();
+ expect(empty.frames.at(-1).detail).toContain("UNKNOWN");
+ const one=runLab("sqlScalarSubquery",{values:"42"});
+ expect(one.result).toBe(42);
+ expect(projectPrediction(one,"scalar-subquery-result")).toBe(42);
+ const many=runLab("sqlScalarSubquery",{values:"42,43"});
+ expect(many.result).toBe("ERROR: scalar subquery returned more than one row");
+ expect(many.frames.at(-1).detail).toContain("cannot return more than one row");
+ expect(()=>runLab("sqlScalarSubquery",{values:Array(13).fill("1").join(",")})).toThrow("Use at most 12 subquery result rows.");
+});
