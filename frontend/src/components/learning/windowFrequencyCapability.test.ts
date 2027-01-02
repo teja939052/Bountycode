@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {frequencyWindowLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {frequencyWindowLessonId,frequencyWindowTransferLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [frequencyWindowLessonId,signedWindowLessonId]){
+  for(const id of [frequencyWindowLessonId,frequencyWindowTransferLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -46,4 +46,12 @@ describe("fixed frequency and signed-window teaching models",()=>{
   expect(()=>runLab("signedWindowComparison",{values:"1,no",k:"0"})).toThrow();
   expect(()=>runLab("signedWindowComparison",{values:Array(33).fill(0).join(","),k:"0"})).toThrow();
  });
+});
+
+it("reuses fixed-frequency behavior for the source v5 cases and repeated outgoing/incoming keys",()=>{
+ const profile=windowFrequencyExperiments[frequencyWindowTransferLessonId];
+ const defaults=Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
+ expect(runLab(profile.engine,defaults).result).toEqual([2,3,3]);
+ expect(runLab(profile.engine,{values:"4,4,4,5",k:"2"}).result).toEqual([1,1,2]);
+ expect(runLab(profile.engine,{values:"1,2,1",k:"2"}).result).toEqual([2,2]);
 });

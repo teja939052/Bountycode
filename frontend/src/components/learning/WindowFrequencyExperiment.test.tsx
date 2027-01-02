@@ -16,3 +16,12 @@ it("opens the signed counterexample and compares both answers",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Rule and exhaustive lengths: \[1,2\]/)).toBeTruthy();
 });
+
+it("opens the v5 fixed-frequency transfer with its own source example",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.14.v5"/>);
+ const prediction=await screen.findByLabelText("Predict distinct counts for each complete window (comma-separated)");
+ expect(screen.getByLabelText("Values in order")).toHaveValue("1,2,1,3,2");
+ fireEvent.change(prediction,{target:{value:"2,3,3"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Distinct counts: \[2,3,3\]/)).toBeTruthy();
+});
