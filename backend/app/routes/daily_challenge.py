@@ -94,6 +94,9 @@ async def _get_daily_leaderboard(session: AsyncSession, day_key: str):
     if cached is not None:
         return cached
 
+    today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_end = today_start + timedelta(days=1)
+
     # Query completed rows for today's UTC window across all learners.
     solved_repo = SolvedProblemRepository(session)
     today_results = await solved_repo.list_for_daily_leaderboard(
