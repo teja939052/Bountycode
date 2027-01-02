@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.syllogisms.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "reasoning.syllogisms",
   "title": "All/some/no syllogism",
   "estimated_minutes": 20,
@@ -141,9 +141,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "From all A are B and no B are C, determine whether any A may be C.",
+      "objective": "Under the stated premises, is some A necessarily C?",
       "parameters": {
-        "prompt": "From all A are B and no B are C, determine whether any A may be C.",
+        "prompt": "All A are B and some B are C. Is the claim 'some A are C' necessarily true?",
         "model_inputs": {
           "premises": [
             "All A are B",
@@ -315,13 +315,13 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "All reviewers are staff; no staff are external. Can a reviewer be external?",
+      "objective": "All reviewers are staff. No staff are external. Do these premises force the conclusion that some reviewers are external?",
       "parameters": {
-        "prompt": "All reviewers are staff; no staff are external. Can a reviewer be external?",
+        "prompt": "All reviewers are staff. No staff are external. Do these premises force the conclusion that some reviewers are external?",
         "model_inputs": {
           "premises": [
             "All reviewers are staff",
-            "Some staff are external"
+            "No staff are external"
           ],
           "query": "Some reviewers are external",
           "universe_note": "A finite example can show possibility; it cannot establish the claim for every case.",
@@ -329,18 +329,18 @@
             "premise_rules": [
               {
                 "kind": "all",
-                "left": "reviewer",
+                "left": "reviewers",
                 "right": "staff"
               },
               {
-                "kind": "some",
+                "kind": "no",
                 "left": "staff",
                 "right": "external"
               }
             ],
             "query_rule": {
               "kind": "some",
-              "left": "reviewer",
+              "left": "reviewers",
               "right": "external"
             }
           }
@@ -464,3 +464,4 @@
   },
   "prerequisites": []
 }
+
