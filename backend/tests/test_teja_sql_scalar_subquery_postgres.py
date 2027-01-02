@@ -436,3 +436,52 @@ async def test_intersect_and_except_deduplicate_and_match_null_rows_in_postgres(
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_check_constraint_false_and_unknown_match_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_check_truth_"+uuid4().hex
+    rows="a:-1,b:0,c:5,d:NULL"
+    cases=[{"rows":rows,"mode":"CHECK"},{"rows":rows,"mode":"CHECK + NOT NULL"}]
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        observed=[]
+        for mode,table in (("CHECK","check_only"),("CHECK + NOT NULL","check_not_null")):
+            suffix=" NOT NULL" if mode.endswith("NOT NULL") else ""
+            await connection.execute(f"CREATE TABLE {table}(id text PRIMARY KEY, price integer{suffix} CHECK(price >= 0))")
+            accepted=[]
+            for entry in rows.split(","):
+                row_id,raw_price=entry.split(":")
+                price=None if raw_price.upper()=="NULL" else int(raw_price)
+                try:
+                    async with connection.transaction():
+                        await connection.execute(f"INSERT INTO {table} VALUES ($1,$2)",row_id,price)
+                except asyncpg.PostgresError:
+                    continue
+                accepted.append(row_id)
+            observed.append(accepted)
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const cases=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(cases.map(input=>runLab('sqlCheckConstraint',input).rows.map(row=>row.row))));",ENGINE.as_uri(),
+        ],input=json.dumps(cases),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert observed==modeled==[["b","c","d"],["b","c"]]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
