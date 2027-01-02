@@ -140,6 +140,9 @@ async def submit_daily_problem(
     day_key = _today_key()
     config = _today_config()
     solved_repo = SolvedProblemRepository(session)
+    # The reward service also locks this user row. Acquire it before checking
+    # prior submissions so concurrent same-day requests cannot both insert.
+    await solved_repo.lock_user_submission(UUID(user["id"]))
 
     existing_list = await solved_repo.list_by_user(UUID(user["id"]), limit=1000, offset=0)
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
