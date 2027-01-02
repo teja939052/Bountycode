@@ -7,6 +7,15 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe001(input){
+  const operation=choice(input.operation,['edit','stage','commit']),base=String(input.base??'').trim(),edited=String(input.edited??'').trim();
+  if(!base||!edited||base===edited||base.includes('\n')||edited.includes('\n'))throw Error('Enter two distinct, nonempty single-line file snapshots.');
+  const state=operation==='edit'?{head:base,index:base,work:edited}:operation==='stage'?{head:base,index:edited,work:edited}:{head:edited,index:edited,work:edited};
+  const staged=state.head!==state.index,unstaged=state.index!==state.work;
+  const detail=operation==='edit'?'Editing changes the working tree only; the index and current commit stay unchanged.':operation==='stage'?'Staging copies the working snapshot into the index; HEAD remains the previous commit.':'Committing records the staged snapshot in HEAD; no remote publication occurs.';
+  const outcome=staged&&unstaged?'staged and unstaged changes':staged?'staged change, not committed':unstaged?'unstaged change only':'clean local commit; remote unchanged';
+  return {frames:[step('Inspect the current commit','The file starts with the same snapshot at HEAD, in the index and in the working tree.',{HEAD:base,Index:base,'Working tree':base,Remote:'unchanged'}),step(operation==='edit'?'Edit the working file':operation==='stage'?'Stage the edited snapshot':'Commit the staged snapshot',detail,{HEAD:state.head,Index:state.index,'Working tree':state.work,'Staged change':staged?'yes':'no','Unstaged change':unstaged?'yes':'no',Remote:'unchanged'})],result:outcome};
+ },
  gitSe013(input){const [h,i,w]=triple(input.state); return trace('Working-tree diff',{'HEAD':h,Index:i,Working:w},'git diff compares index to working tree, not HEAD.',{Before:i,After:w},i===w?'clean':'changed');},
  gitSe014(input){const [h,i,w]=triple(input.state); return trace('Staged diff',{HEAD:h,Index:i,Working:w},'git diff --cached compares HEAD to index.',{Before:h,After:i},h===i?'clean':'changed');},
  gitSe015(input){const v=choice(input.state,['a','b','c']),ids=['a','b','c'],out=ids.slice(0,ids.indexOf(v)+1).reverse(); return trace('Select reference',{Start:v},'Walk reachable parents from selected commit.',{History:out.map(x=>x+':'+subjects[x]).join(' → ')},out.join(','));},
