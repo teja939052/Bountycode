@@ -330,10 +330,11 @@ class CodingSubmissionRepository(RepositoryBase):
     time, memory, status) are stored.
     """
 
-    async def get_by_id(self, submission_id: UUID) -> Optional[CodingSubmission]:
-        result = await self.session.execute(
-            select(CodingSubmission).where(CodingSubmission.id == submission_id)
-        )
+    async def get_by_id(self, submission_id: UUID, *, lock: bool = False) -> Optional[CodingSubmission]:
+        stmt = select(CodingSubmission).where(CodingSubmission.id == submission_id)
+        if lock:
+            stmt = stmt.with_for_update()
+        result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
     async def list_by_user(
