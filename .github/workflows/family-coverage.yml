@@ -57,9 +57,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - name: Test WINDOW semantics, resume and registry
-        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/variableWindowCapability.test.ts src/components/learning/windowFrequencyCapability.test.ts src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/LessonLearningHandoff.test.tsx src/pages/WindowRuntimeResume.test.tsx src/components/learning/WindowResumeLink.test.tsx
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/variableWindowCapability.test.ts src/components/learning/windowFrequencyCapability.test.ts src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/LessonLearningHandoff.test.tsx src/pages/WindowRuntimeResume.test.tsx src/components/learning/WindowResumeLink.test.tsx src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx
       - name: Existing teaching engine regression suite
-        run: node --test src/components/bc2/content_enrichment_v2/engines.test.mjs
+        run: node --test src/components/bc2/content_enrichment_v2/*.test.mjs
       - name: Typecheck frontend
         run: npm run typecheck
 
