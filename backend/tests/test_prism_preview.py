@@ -505,3 +505,25 @@ def test_quantitative_solution_traces_wait_until_predict_stage():
 class TestQuantitativeRevealBoundary(unittest.TestCase):
     def test_worked_states_stay_hidden_until_prediction(self):
         test_quantitative_solution_traces_wait_until_predict_stage()
+
+
+def test_equal_distance_speed_trace_keeps_compatible_units():
+    package = _load("aptitude.speed_distance.01")
+    assert package is not None
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First travel time (h)": "2",
+        "Second travel time (h)": "1",
+        "Total distance (km)": "120",
+        "Average speed (km/h)": "40",
+    }
+    contrast = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["contrast"]
+    contrast_states = {item["label"]: item["value"] for item in contrast}
+    assert contrast_states["Average speed (km/h)"] == "45"
+
+
+class TestAverageSpeedUnits(unittest.TestCase):
+    def test_equal_distance_average_speed_uses_total_time(self):
+        test_equal_distance_speed_trace_keeps_compatible_units()

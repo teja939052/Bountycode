@@ -92,7 +92,15 @@ def quantitative_model(key: str, p: Mapping) -> list[dict]:
         return _state(("Inflow per hour",F(1,a)),("Outflow per hour",F(-1,b)),("Net rate",rate),("Fill hours",1/rate if rate>0 else "cannot fill from empty"))
     if key == "speed":
         a,b=_ints(p["distances"],2,positive=True);x,y=_ints(p["speeds"],2,positive=True);t,u=F(a,x),F(b,y)
-        return _state(("First time",t),("Second time",u),("Total distance",a+b),("Average speed",F(a+b)/(t+u)))
+        distance_unit=p.get("distance_unit","distance units")
+        speed_unit=p.get("speed_unit","distance units/hour")
+        compatible={"km":("km/h","h"),"m":("m/s","s")}
+        if (not isinstance(distance_unit,str) or distance_unit not in compatible
+                or speed_unit!=compatible[distance_unit][0]):
+            raise ValueError("distance and speed units must use a supported matching pair")
+        time_unit=compatible[distance_unit][1]
+        return _state((f"First travel time ({time_unit})",t),(f"Second travel time ({time_unit})",u),
+                      (f"Total distance ({distance_unit})",a+b),(f"Average speed ({speed_unit})",F(a+b)/(t+u)))
     if key == "train":
         a,b,x=_pos(p["train_m"]),_int(p["platform_m"],lo=0),_pos(p["speed_mps"])
         return _state(("Clearance distance",a+b),("Seconds",F(a+b,x)))
