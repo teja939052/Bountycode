@@ -38,6 +38,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const id=useId();
   const initial=()=>Object.fromEntries(profile.fields.map(field=>[field.key,field.initial]));
   const windowGuide:Record<string,{heading:string;body:string}>={
+    fixedWindowBounds:{heading:"Start and end",body:"A window [start, end) includes its start but excludes its end. Zero-length windows are excluded here."},
     fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
     shortestPositiveWindow:{heading:"Shrink while feasible",body:"After the sum reaches the target, record the range before removing its left value. This model requires positive values."},
     variableWindow:{heading:"A flexible range",body:"Expand right; when the sum exceeds the limit, shrink left. This rule requires nonnegative values."},

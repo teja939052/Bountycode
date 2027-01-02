@@ -83,3 +83,12 @@ it.each([
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(text=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
 });
+
+
+it("opens the fixed-window boundary source and predicts the number of ranges",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.01.v3"/>);
+ const prediction=await screen.findByLabelText("Predict the number of valid nonempty windows");
+ fireEvent.change(prediction,{target:{value:"3"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Valid windows: 3/)).toBeTruthy();
+});

@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {fixedWindowBoundsLessonId,longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
+  for(const id of [fixedWindowBoundsLessonId,longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -170,5 +170,22 @@ describe("no-repeat and replacement-budget WINDOW models",()=>{
  it("rejects symbols outside the declared alphabet and invalid budgets",()=>{
   expect(()=>runLab("replacementBudgetWindow",{values:"0,3",k:"1"})).toThrow();
   expect(()=>runLab("replacementBudgetWindow",{values:"0,1",k:"-1"})).toThrow();
+ });
+});
+
+
+describe("fixed-window half-open boundaries",()=>{
+ it("matches the source example and lists all legal starts",()=>{
+  const run=runLab("fixedWindowBounds",{n:"5",k:"3"});
+  expect(run.result).toBe(3);
+  expect(run.frames.at(-1)?.rows).toEqual([[0,3],[1,4],[2,5]]);
+  expect(run.frames.at(-1)?.cells.filter(cell=>cell.active).map(cell=>cell.label)).toEqual(["2","3","4"]);
+  expect(runLab("fixedWindowBounds",{n:"6",k:"4"}).result).toBe(3);
+ });
+ it("handles zero, oversized and whole-array windows explicitly",()=>{
+  expect(runLab("fixedWindowBounds",{n:"0",k:"0"}).result).toBe(0);
+  expect(runLab("fixedWindowBounds",{n:"2",k:"3"}).result).toBe(0);
+  expect(runLab("fixedWindowBounds",{n:"5",k:"5"}).result).toBe(1);
+  expect(()=>runLab("fixedWindowBounds",{n:"33",k:"1"})).toThrow();
  });
 });

@@ -1,6 +1,7 @@
 import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 // These unreviewed sources use different algorithms and result contracts.
+export const fixedWindowBoundsLessonId="kinetic.dsa.pattern.sliding-window.01.v3";
 export const longestUniqueWindowLessonId="kinetic.dsa.pattern.sliding-window.09.v3";
 export const replacementBudgetWindowLessonId="kinetic.dsa.pattern.sliding-window.10.v3";
 export const windowAverageThresholdLessonId="kinetic.dsa.pattern.sliding-window.13.v5";
@@ -11,6 +12,14 @@ export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
 export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
+ [fixedWindowBoundsLessonId]:{
+  engine:"fixedWindowBounds",title:"List the valid fixed-width windows",
+  predictionLabel:"Predict the number of valid nonempty windows",resultLabel:"Valid windows",
+  fields:[
+   {key:"n",label:"Number of values",initial:"5",help:"Choose a whole number from 0 to 32."},
+   {key:"k",label:"Window length",initial:"3",help:"Choose a whole number from 0 to 32. Zero-length windows are excluded."},
+  ],
+ },
  [longestUniqueWindowLessonId]:{
   engine:"longestUniqueWindow",title:"Find the longest range without repeated values",
   predictionLabel:"Predict the longest no-repeat range length",resultLabel:"Longest no-repeat length",

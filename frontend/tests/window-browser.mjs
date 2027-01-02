@@ -3,6 +3,7 @@ import {pathToFileURL} from "node:url";
 const {chromium}=await import(pathToFileURL(process.env.RUNNER_TEMP+"/window-browser-tools/node_modules/playwright/index.mjs").href);
 
 const cases=[
+ {id:"kinetic.dsa.pattern.sliding-window.01.v3",label:"Predict the number of valid nonempty windows",prediction:"3"},
  {id:"kinetic.dsa.pattern.sliding-window.02.v3",label:"Predict the maximum sum for the chosen window length",prediction:"13"},
  {id:"kinetic.dsa.pattern.sliding-window.07.v3",label:"Predict the longest valid window length",prediction:"3"},
  {id:"kinetic.dsa.pattern.sliding-window.08.v3",label:"Predict the shortest valid window length",prediction:"2"},

@@ -170,6 +170,18 @@ replacementBudgetWindow(v){
  frames.at(-1).detail+=` Earliest best range is ${bestStart}..${bestStart+best-1}.`;
  return done(frames,best);
 },
+fixedWindowBounds(v){
+ const n=num(v.n,0,32),k=num(v.k,0,32),cells=Array.from({length:n},(_,i)=>i),frames=[],ranges=[];
+ if(k===0||k>n){
+  frames.push(fr('No valid nonempty window',k===0?'This source contract excludes zero-length windows.':`Length ${k} exceeds ${n} values.`,cells,[],{headers:['Start','End (exclusive)'],rows:[],stage:'Boundary'}));
+  return done(frames,0);
+ }
+ for(let start=0;start<=n-k;start++){
+  const end=start+k;ranges.push([start,end]);
+  frames.push(fr(`Window [${start}, ${end})`,`Start ${start} is valid; end ${end} is exclusive. There are ${n}-${k}+1 = ${n-k+1} legal starts.`,cells,Array.from({length:k},(_,i)=>start+i),{headers:['Start','End (exclusive)'],rows:ranges.map(range=>[...range]),stage:'Half-open ranges'}));
+ }
+ return done(frames,n-k+1);
+},
 variableWindow(v){
  const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
  let l=0,sum=0,best=0;
