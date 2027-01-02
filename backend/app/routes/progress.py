@@ -3,9 +3,16 @@
 Uses Session 2 intelligence services for real skill mastery data.
 """
 
+from datetime import datetime, timedelta, timezone
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from app.middleware.auth import get_current_user
 from app.database import get_session
+from app.models.learning import LearningAttempt
+from app.models.gamification import StreakRecord
 from app.services.skill_assessment import get_user_skills, get_readiness_score
 from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 
@@ -43,32 +50,62 @@ async def get_progress_overview(user=Depends(get_current_user)):
 
 
 @router.get("/heatmap")
-async def get_heatmap(user=Depends(get_current_user)):
-    """Get activity heatmap data."""
+async def get_heatmap(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """Get activity days from persisted learner attempts."""
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
-    # Return empty heatmap structure — actual activity dates would come
-    # from learning_attempts table
+    user_id = UUID(str(uid))
+    cutoff = datetime.now(timezone.utc) - timedelta(days=364)
+    rows = (await session.execute(
+        select(LearningAttempt.created_at).where(
+            LearningAttempt.user_id == user_id,
+            LearningAttempt.created_at >= cutoff,
+        )
+    )).all()
+    counts = {}
+    for (created_at,) in rows:
+        if created_at is None:
+            continue
+        if created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        day = created_at.astimezone(timezone.utc).date().isoformat()
+        counts[day] = counts.get(day, 0) + 1
+    heatmap = [{"date": day, "count": counts[day], "total": counts[day]}
+               for day in sorted(counts)]
     return {
         "user_id": str(uid),
-        "heatmap": [],
+        "heatmap": heatmap,
+        "active_days": len(heatmap),
+        "total_activities": sum(counts.values()),
+        "window_days": 365,
     }
 
 
 @router.get("/streak")
-async def get_streak(user=Depends(get_current_user)):
-    """Get user's study streak."""
+async def get_streak(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    """Get user's persisted study streak."""
     uid = user.get("id") or user.get("_id")
     if not uid:
         raise HTTPException(status_code=401, detail="Unauthenticated")
 
+    record = await session.get(StreakRecord, UUID(str(uid)))
+    last_date = record.last_practice_date if record else None
+    current_streak = int(record.current_streak or 0) if record else 0
+    today = datetime.now(timezone.utc).date()
+    if last_date:
+        try:
+            if datetime.fromisoformat(last_date).date() < today - timedelta(days=1):
+                current_streak = 0
+        except ValueError:
+            current_streak = 0
+            last_date = None
     return {
         "user_id": str(uid),
-        "current_streak": 0,
-        "longest_streak": 0,
-        "last_study_date": None,
+        "current_streak": current_streak,
+        "longest_streak": int(record.longest_streak or 0) if record else 0,
+        "last_study_date": last_date,
     }
 
 
