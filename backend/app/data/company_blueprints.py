@@ -40,7 +40,29 @@ def _has_source_evidence(blueprint: Dict[str, Any]) -> bool:
         return False
     return True
 
+def verified_blueprints() -> Dict[str, Dict[str, Any]]:
+    """Return source-declared blueprints that satisfy the metadata gate."""
+    entries = company_blueprints.get("company_blueprints", {})
+    if not isinstance(entries, dict):
+        return {}
+    return {
+        key: value for key, value in entries.items()
+        if isinstance(key, str) and isinstance(value, dict) and _has_source_evidence(value)
+    }
+
+
 def get_blueprint(company: str) -> Dict[str, Any] | None:
-    """Return a blueprint by company key, or None."""
-    blueprint = company_blueprints.get("company_blueprints", {}).get(company.lower())
-    return blueprint if isinstance(blueprint, dict) and _has_source_evidence(blueprint) else None
+    """Resolve a validated exact key or an unambiguous company alias."""
+    key = company.lower()
+    entries = verified_blueprints()
+    raw = company_blueprints.get("company_blueprints", {})
+    if isinstance(raw, dict) and key in raw:
+        return entries.get(key)
+    matches = []
+    for candidate in entries.values():
+        aliases = candidate.get("companies", [])
+        if isinstance(aliases, list) and any(
+            isinstance(alias, str) and alias.lower() == key for alias in aliases
+        ):
+            matches.append(candidate)
+    return matches[0] if len(matches) == 1 else None
