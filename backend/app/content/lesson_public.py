@@ -20,18 +20,25 @@ _PRIVATE_KEYS = frozenset({
 })
 
 
-def _redact(value: Any) -> Any:
+def _redact(value: Any, sensitive: bool = False) -> Any:
     if isinstance(value, dict):
+        step_type = value.get("step_type")
+        legacy_type = value.get("type")
+        sensitive = (sensitive or value.get("scored") is True or
+                     (isinstance(step_type, str) and step_type in {
+                         "predict", "predict_output", "assessment", "mastery", "retrieve",
+                         "transfer", "debug", "build", "code_lab", "sql_lab", "practice",
+                     }) or (isinstance(legacy_type, str) and legacy_type in {"quiz", "exercise"}))
         return {
-            key: _redact(child)
+            key: _redact(child, sensitive or key == "assessment")
             for key, child in value.items()
-            if key not in _PRIVATE_KEYS
+            if key not in _PRIVATE_KEYS and not (sensitive and key == "expected")
             # Legacy lessons use this field for a count. Never expose actual
             # test cases if a producer supplies a list or object instead.
             and (key != "hidden_tests" or (type(child) is int and child >= 0))
         }
     if isinstance(value, list):
-        return [_redact(child) for child in value]
+        return [_redact(child, sensitive) for child in value]
     return value
 
 

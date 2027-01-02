@@ -48,3 +48,18 @@ def test_hidden_test_payloads_never_cross_public_boundary():
     assert public["steps"][1]["nested"] == {}
     assert "hidden_tests" not in public["steps"][2]
     assert "hidden_tests" not in public["steps"][3]
+
+
+def test_expected_is_private_within_scored_steps_and_assessment_only():
+    source = {"steps": [
+        {"step_type": "explain", "expected": "public teaching input"},
+        {"step_type": "predict", "nested": [{"expected": "secret"}]},
+        {"scored": True, "parameters": {"nested": {"expected": 42}}},
+    ], "assessment": {"questions": [{"nested": {"expected": "private"}}]}}
+    original = deepcopy(source)
+    public = public_lesson_content(source)
+    assert source == original
+    assert public["steps"][0]["expected"] == "public teaching input"
+    assert public["steps"][1]["nested"] == [{}]
+    assert public["steps"][2]["parameters"]["nested"] == {}
+    assert public["assessment"]["questions"][0]["nested"] == {}

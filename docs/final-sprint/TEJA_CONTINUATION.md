@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Context-aware assessment projection — 2027-01-02 IST
+
+Remote base `1c711e89ca198673c1d5047d6586eca6e6a9f50d`. Public lesson projection now recursively withholds `expected` inside scored activities, assessment trees, prediction and other evaluated steps, while preserving it in ordinary unscored explanatory content. Projection remains a structured-field guard, not semantic inspection of authored prose or proof of all endpoint privacy. Source immutability and nested assessed cases are covered. Focused backend public boundary, adapter, package, Prism, assessment and source/hash cohort suites: 177 passed +41 subtests. No content, release approvals or learner data changed. Continue canonical private assessment binding, v2 runtime and real browser/PostgreSQL verification. Revert this commit for rollback.
+
 ## Scored package metadata privacy — 2027-01-02 IST
 
 Remote base `b0cc07e1f7ebe87416b0820fe7aaefbd0ad34f7c`. Backend and frontend scored activity validators now reject nested `expected` and grading material in activity personalization metadata as well as parameters. Existing unscored teaching state remains compatible. This is a structured-field guard, not semantic review of prose or a claim that every API is private. Focused backend 88 passed +41 subtests; frontend 16 passed. Recomputed inventory: 548 files, 541 parsed/structurally clear and 534 structural+semantic clear; seven schema rejects, including newly detected `aptitude.probability.01`, `aptitude.probability.without_replacement.01`, `sql.normalization.fds.01`. Leave their scored material blocked until verified private assessment bindings exist. No data, approvals or release gates changed. Next: inspect actual canonical reviewed private family supply and resolve safely; continue v2 runtime and browser/PostgreSQL verification. Roll back by reverting this commit.
