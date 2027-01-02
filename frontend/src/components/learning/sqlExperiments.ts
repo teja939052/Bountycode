@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.073.v3":{
+    engine:"sqlCheckConstraint",
+    title:"Check the price domain",
+    predictionLabel:"Predict accepted rows under CHECK",
+    predictionProjection:"check-accepted-count",
+    resultLabel:"Accepted CHECK rows",
+    fields:[
+      {key:"rows",label:"Row ID:price values",initial:"a:-1,b:0,c:5,d:NULL",help:"CHECK(price >= 0) rejects negative prices. A NULL comparison is UNKNOWN."},
+      {key:"mode",label:"Constraint",initial:"CHECK",help:"CHECK accepts UNKNOWN; add NOT NULL to reject NULL prices."},
+    ],
+  },
+
   "kinetic.sql.extension.072.v3":{
     engine:"sqlUniqueConstraint",
     title:"Enforce alternate key uniqueness",

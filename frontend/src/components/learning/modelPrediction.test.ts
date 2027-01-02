@@ -328,3 +328,15 @@ it("enforces unique non-NULL values and exposes both NULL policies",()=>{
  expect(notDistinct.rows.map(row=>row.row)).toEqual(["a","b","d"]);
  expect(projectPrediction(distinct,"unique-accepted-count")).toBe(4);
 });
+
+
+it("models CHECK UNKNOWN acceptance and separate NOT NULL rejection",()=>{
+ const rows="a:-1,b:0,c:5,d:NULL";
+ const check=runLab("sqlCheckConstraint",{rows,mode:"CHECK"});
+ const required=runLab("sqlCheckConstraint",{rows,mode:"CHECK + NOT NULL"});
+ expect(check.result).toBe(3);
+ expect(check.rows.map(row=>row.row)).toEqual(["b","c","d"]);
+ expect(required.result).toBe(2);
+ expect(required.rows.map(row=>row.row)).toEqual(["b","c"]);
+ expect(check.frames[3].detail).toContain("is UNKNOWN");
+});

@@ -310,3 +310,12 @@ it("renders UNIQUE duplicate checks with explicit NULL policy",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted UNIQUE rows: 4");
   expect(screen.getByRole("region",{name:"Enforce alternate key uniqueness"})).toBeTruthy();
 });
+
+
+it("renders CHECK and NULL constraint behavior",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.073.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted rows under CHECK"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted CHECK rows: 3");
+  expect(screen.getByRole("region",{name:"Check the price domain"})).toBeTruthy();
+});

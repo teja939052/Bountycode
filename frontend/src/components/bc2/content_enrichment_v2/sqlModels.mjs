@@ -339,4 +339,24 @@ function sqlUniqueConstraint(input){
   return {frames,result:accepted.length,rows:accepted};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint};
+function sqlCheckConstraint(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 row-id:price-or-NULL values.");
+  const mode=String(input.mode??"CHECK");
+  if(!["CHECK","CHECK + NOT NULL"].includes(mode))throw Error("Choose CHECK or CHECK + NOT NULL.");
+  const accepted=[],frames=[];
+  entries.forEach((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[0].trim()))throw Error("Use row-id:price-or-NULL values.");
+    const id=fields[0].trim(),rawPrice=fields[1].trim(),price=rawPrice.toUpperCase()==="NULL"?null:whole(rawPrice,-100000,100000);
+    const check=price===null?"UNKNOWN":price>=0?"TRUE":"FALSE";
+    const valid=(check!=="FALSE")&&(mode!=="CHECK + NOT NULL"||price!==null);
+    const status=valid?"ACCEPT":check==="FALSE"?"REJECT: CHECK is FALSE":"REJECT: NOT NULL is violated";
+    if(valid)accepted.push({id:accepted.length+1,row:id,price:price??"NULL"});
+    frames.push(frame("Evaluate CHECK",`Row ${id}: price >= 0 is ${check}. CHECK rejects FALSE and accepts UNKNOWN; ${mode} result: ${status}.`,[{id:index+1,row:id,price:price??"NULL",check,status}]));
+  });
+  frames.push(frame("Inspect accepted rows",`${accepted.length} row(s) satisfy ${mode}.`,accepted));
+  return {frames,result:accepted.length,rows:accepted};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint};
