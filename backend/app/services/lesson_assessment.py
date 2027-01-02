@@ -49,12 +49,20 @@ def _grade_fill_blank(question: dict, answer: Any) -> Tuple[bool, str]:
 
 def _grade_order_steps(question: dict, answer: Any) -> Tuple[bool, str]:
     correct_order = question.get("correct_order")
-    if not isinstance(correct_order, list):
+    if (not isinstance(correct_order, list) or not correct_order
+            or not all(type(value) is int and value >= 0 for value in correct_order)
+            or len(set(correct_order)) != len(correct_order)):
         return False, "Question has no order key on the server."
-    try:
-        submitted = [int(x) for x in (answer or [])]
-    except (TypeError, ValueError):
+    if not isinstance(answer, list):
         return False, "Invalid order submission."
+    submitted = []
+    for value in answer:
+        if type(value) is int:
+            submitted.append(value)
+        elif isinstance(value, str) and re.fullmatch(r"[+-]?\d+", value.strip()):
+            submitted.append(int(value.strip()))
+        else:
+            return False, "Invalid order submission."
     ok = submitted == [int(x) for x in correct_order]
     explanation = question.get("explanation") or ("Correct order." if ok else "Order is not correct.")
     return ok, explanation
@@ -146,3 +154,4 @@ def progressive_hints(step: dict, hints_used: int) -> Dict[str, Any]:
         "exhausted": remaining == 0,
         "awards_mastery": False,
     }
+
