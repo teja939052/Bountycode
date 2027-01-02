@@ -241,4 +241,87 @@ function shapeCollection(input) {
   }
   return {frames,result:squareArea+","+circleCoefficient};
 }
-export const oopModels={abstractShape,printableContract,javaFinalRule,javaBinding,superValidation,shapeReference,covariantReturn,shapeCollection,pointConstruction,namedMoneyFactory,requestBuilder,orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function responsibilitySplit(input) {
+  const design=choice(input.design,["combined","split"]),change=choice(input.change,["calculation","format"]);
+  const affected=design==="combined"?"InvoiceService":change==="calculation"?"InvoiceCalculator":"InvoiceFormatter";
+  return {frames:[
+    teachingStep("Identify responsibilities","Calculation determines totals; formatting determines presentation.",{Design:design,Change:change}),
+    teachingStep("Locate the change","In this example the split isolates each reason to change.",{Component:affected})
+  ],result:affected};
+}
+function discountPolicy(input) {
+  const subtotal=integer(input.subtotal,0,100000),policy=choice(input.policy,["none","tenpercent","fixed"]);
+  const discount=policy==="none"?0:policy==="fixed"?Math.min(50,subtotal):Math.floor(subtotal/10);
+  return {frames:[
+    teachingStep("Choose a discount implementation","Each policy implements the same discount contract; add a policy without editing checkout calculation.",{Policy:policy,Subtotal:subtotal}),
+    teachingStep("Apply the policy","The no-discount, ten-percent (rounded down), and fixed-50 policies produce bounded discounts.",{Discount:discount,Total:subtotal-discount})
+  ],result:subtotal-discount};
+}
+function accountSubstitution(input) {
+  const type=choice(input.type,["writable","readonly"]),balance=integer(input.balance,0,1000),amount=integer(input.amount,1,1000);
+  const actual=type==="writable"?balance+amount:balance;
+  return {frames:[
+    teachingStep("Read the base contract","A valid positive deposit promises to increase the balance by that amount.",{Balance:balance,Deposit:amount,Expected:balance+amount}),
+    teachingStep("Check substituted behavior",type==="readonly"?"This read-only implementation refuses the deposit and violates the writable contract.":"The writable implementation fulfills the deposit promise.",{Type:type,Actual:actual,Contract:actual===balance+amount?"holds":"violated"})
+  ],result:actual===balance+amount?"holds":"violated"};
+}
+function deviceContract(input) {
+  const device=choice(input.device,["printer","multifunction"]),contract=choice(input.contract,["print","print-and-scan"]);
+  const fits=contract==="print"||device==="multifunction";
+  return {frames:[
+    teachingStep("Inspect supported operations","A printer supports print; a multifunction device also supports scan.",{Device:device,Operations:device==="printer"?"print":"print, scan"}),
+    teachingStep("Compare required interface",fits?"The device can fulfill all required methods.":"The combined interface requires an unrelated scan method from a print-only device.",{Contract:contract,Decision:fits?"fits":"mismatch"})
+  ],result:fits?"fits":"mismatch"};
+}
+function paymentGateway(input) {
+  const provider=choice(input.provider,["card","wallet","legacy"]),amount=integer(input.amount,1,10000),available=choice(input.available,["yes","no"])==="yes";
+  const inspect=choice(input.inspect??"outcome",["outcome","argument"]);
+  return {frames:[
+    teachingStep("Call the payment contract","Checkout passes amount in whole rupees to PaymentGateway. Provider selection is outside checkout.",{Provider:provider,Rupees:amount}),
+    teachingStep("Translate at the boundary",provider==="legacy"?"This example adapter converts rupees to paise for the legacy API.":"The example provider accepts whole rupees.",{"Provider argument":provider==="legacy"?amount*100:amount,Unit:provider==="legacy"?"paise":"rupees"}),
+    teachingStep("Return a modeled outcome","Only the injected example gateway's availability determines this result; no payment is sent.",{Outcome:available?"accepted":"declined"})
+   ],result:inspect==="argument"?(provider==="legacy"?amount*100:amount):(available?"accepted":"declined")};
+}
+function repositoryInjection(input) {
+  const repository=choice(input.repository,["real","fake"]),found=choice(input.found,["yes","no"])==="yes";
+  return {frames:[
+    teachingStep("Construct the service","The service receives a Repository interface in its constructor.",{Injected:repository}),
+    teachingStep("Look up a record","A test can supply a fake with a controlled result; this model sends no database request.",{Result:found?"found":"missing"})
+  ],result:found?"found":"missing"};
+}
+function shippingStrategy(input) {
+  const strategy=choice(input.strategy,["road","air"]),weight=integer(input.weight,1,100);
+  const rate=strategy==="road"?5:12,base=strategy==="road"?20:50,fee=base+rate*weight;
+  return {frames:[
+    teachingStep("Select a shipping strategy","The example shipping calculator depends on a pricing contract.",{Strategy:strategy,Weight:weight}),
+    teachingStep("Evaluate selected pricing","Illustrative pricing is base + rate × weight.",{Base:base,Rate:rate,Fee:fee})
+  ],result:fee};
+}
+function observerNotify(input) {
+  const count=integer(input.count,0,12),unsubscribe=integer(input.unsubscribe,0,count),change=choice(input.change,["yes","no"]);
+  const notifications=change==="yes"?count-unsubscribe:0;
+  return {frames:[
+    teachingStep("Register observers","Each remaining registration receives one notification when the model changes in this example.",{Registered:count,Removed:unsubscribe,Remaining:count-unsubscribe}),
+    teachingStep("Publish the state change","No notification is emitted when no state change occurs.",{Changed:change,Notifications:notifications})
+  ],result:notifications};
+}
+function streamDecorator(input) {
+  const count=integer(input.count,0,12),logging=choice(input.logging,["yes","no"])==="yes";
+  return {frames:[
+    teachingStep("Compose the stream","A logging wrapper implements the same stream contract and delegates writes.",{Wrapper:logging?"logging":"none",Writes:count}),
+    teachingStep("Forward calls","Each write reaches the base stream once; the logging wrapper adds one log entry per write.",{"Base writes":count,"Log entries":logging?count:0})
+  ],result:logging?count:0};
+}
+function imageProxy(input) {
+  const displays=integer(input.displays,0,12);
+  return {frames:[
+    teachingStep("Create the stand-in","The proxy exists without loading the image.",{Loads:0}),
+    teachingStep("Request display","This lazy proxy loads on the first display and caches the image for subsequent displays.",{Displays:displays,Loads:displays>0?1:0})
+  ],result:displays>0?1:0};
+}
+function deploymentFacade(input) {
+  const build=choice(input.build,["pass","fail"]),test=choice(input.test,["pass","fail"]);
+  const stages=build==="fail"?["build"]:test==="fail"?["build","test"]:["build","test","publish"];
+  return {frames:stages.map(stage=>teachingStep("Coordinate "+stage,"The example facade stops on a failed prerequisite; no real build or deployment is executed.",{Stage:stage,Result:stage==="build"?build:stage==="test"?test:"modeled"})),result:stages.join(",")};
+}
+export const oopModels={responsibilitySplit,discountPolicy,accountSubstitution,deviceContract,paymentGateway,repositoryInjection,shippingStrategy,observerNotify,streamDecorator,imageProxy,deploymentFacade,abstractShape,printableContract,javaFinalRule,javaBinding,superValidation,shapeReference,covariantReturn,shapeCollection,pointConstruction,namedMoneyFactory,requestBuilder,orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
