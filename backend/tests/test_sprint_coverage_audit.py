@@ -461,3 +461,15 @@ def test_semantic_diagnostics_are_bounded_and_survive_cache_hits(tmp_path):
     }
     assert not any("message" in issue or "input" in issue for issue in expected[0]["issues"])
     assert cache.hits == 1
+
+
+def test_c_pointer_visual_parameters_match_existing_widget_contract():
+    path = audit.ROOT / "backend/app/content/lesson_packages/c.pointers.memory.vertical.01.json"
+    package = audit.LessonPackage.model_validate_json(path.read_bytes())
+    activity = next(activity for activity in package.activities if activity.id == "interactive_lab")
+
+    assert activity.parameters["array_size"] == len(activity.parameters["initial_values"])
+    assert activity.parameters["initial_values"] == activity.parameters["array_values"]
+    errors = [issue for issue in audit.validate_semantic(package)
+              if issue.activity_id == "interactive_lab" and issue.severity == "error"]
+    assert not errors
