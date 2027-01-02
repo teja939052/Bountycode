@@ -564,4 +564,31 @@ function sqlSargableRange(input){
   return {frames,result};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics,sqlSargableRange};
+function sqlRankPeers(input){
+  const raw=String(input.rows??"").trim(),entries=raw?raw.split(","):[];
+  if(!entries.length||entries.length>32)throw Error("Use 1–32 order-id:amount-or-NULL rows.");
+  const parsed=entries.map(entry=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2)throw Error("Use order-id:amount-or-NULL rows.");
+    const id=whole(fields[0],1,100000),value=fields[1].trim(),amount=value.toUpperCase()==="NULL"?null:whole(value,-100000,100000);
+    return {id,amount};
+  });
+  if(new Set(parsed.map(row=>row.id)).size!==parsed.length)throw Error("Order IDs must be unique.");
+  const order=parsed.filter(row=>row.amount!==null).sort((a,b)=>b.amount-a.amount||a.id-b.id);
+  let lastAmount=null,currentRank=0;
+  const traced=order.map((row,index)=>{
+    if(index===0||row.amount!==lastAmount)currentRank=index+1;
+    lastAmount=row.amount;
+    return {...row,rank:currentRank};
+  });
+  const ranked=traced.slice().sort((a,b)=>a.id-b.id);
+  const inspect=whole(input.inspectId,1,100000),selected=ranked.find(row=>row.id===inspect);
+  const trace=traced.map((row,index)=>({id:index+1,orderId:row.id,amount:row.amount,rank:row.rank}));
+  const frames=[
+    frame("Rank non-NULL amounts","RANK gives peers the same position and leaves gaps after ties; NULL amounts are filtered out first.",trace),
+    frame("Order output by ID","The outer result is sorted by order ID, independently of the ordering used to calculate rank.",ranked),
+  ];
+  return {frames,result:selected?.rank??null,rows:ranked};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics,sqlSargableRange,sqlRankPeers};
