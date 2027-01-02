@@ -12,6 +12,7 @@ import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-s
 import {patchRunnerStdin,patchRunnerSplit,patchRunnerLimits,patchRunnerStages} from "./java/split-runner-patch.mjs";
 import {patchPrimeExecution} from "./java/prime-execution-patch.mjs";
 import {patchGuestExecutionProfile} from "./java/guest-execution-profile-patch.mjs";
+import {patchWasmDispatchFast,DISPATCH_PATH} from "./java/wasm-dispatch-fast-patch.mjs";
 import {patchStringCoderIntrinsics,assertStringCoderJdk,STRING_CODER_PIN} from "./java/string-coder-intrinsics-patch.mjs";
 import {matchCachedRunner, addNoJshellGuard} from "./java/runtime-stamp.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,8 @@ const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="tr
 const profileJava=process.env.BOUNTYFORGE_JAVA_PROFILE_METHODS==="true";
 const profileGuestJava=process.env.BOUNTYFORGE_JAVA_PROFILE_EXECUTION==="true";
 const stringCoderIntrinsics=process.env.BOUNTYFORGE_JAVA_STRING_CODER_INTRINSICS==="true";
+const fastJavaDispatch=process.env.BOUNTYFORGE_JAVA_WASM_DISPATCH_FAST==="true";
+if(fastJavaDispatch&&(!primeJava||profileJava||profileGuestJava||reuseRistrettoRuntime||reuseJavaFileManager||stringCoderIntrinsics))throw Error("Fast WASM dispatch requires a new noninstrumented disposable prime Java build without other interpreter experiments");
 if(stringCoderIntrinsics&&(!primeJava||profileJava||profileGuestJava||reuseRistrettoRuntime||process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true"))throw Error("String coder intrinsic requires a fresh pinned, noninstrumented disposable prime Java build");
 if(profileGuestJava&&(!primeJava||profileJava||reuseRistrettoRuntime))throw Error("Guest method profiling requires a new disposable prime Java build, without compiler profiling");
 if(profileJava && (!splitJava || freshJava || skipJava)) throw Error("Java method profiling requires persistent split compiler workers");
@@ -66,6 +69,7 @@ const parentSuffixes=(process.env.BOUNTYFORGE_PARENT_SUFFIXES||"").split(",").fi
 });
 if(!parents.length) throw new Error("Set BOUNTYFORGE_PARENTS to allowed application origins.");
 if((profileGuestJava||stringCoderIntrinsics)&&(parentSuffixes.length||parents.some(origin=>new URL(origin).hostname!=="127.0.0.1")))throw Error("Guest diagnostics and String coder intrinsics are restricted to exact HTTPS loopback parents");
+if(fastJavaDispatch&&(parentSuffixes.length||parents.some(origin=>new URL(origin).hostname!=="127.0.0.1")))throw Error("Experimental WASM dispatch requires exact HTTPS loopback parents");
 if (existsSync(out) && readdirSync(out).length) throw new Error("Build into a new or empty output directory.");
 mkdirSync(out,{recursive:true});
 cpSync(join(root,"host"),out,{recursive:true});
@@ -348,6 +352,17 @@ try {
     }
     const runtimeStamp=join(web,"generated/bountyforge-runtime-build.sha256");
     const runtimeHashParts=[];
+    const dispatchPath=join(upstream,DISPATCH_PATH);
+    let dispatchOriginal,dispatchPatched;
+    if(fastJavaDispatch){
+      dispatchOriginal=readFileSync(dispatchPath);
+      const originalBlob=execFileSync("git",["hash-object",DISPATCH_PATH],{cwd:upstream,encoding:"utf8"}).trim();
+      const pinnedBlob=execFileSync("git",["rev-parse",RISTRETTO_REF+":"+DISPATCH_PATH],{cwd:upstream,encoding:"utf8"}).trim();
+      if(originalBlob!==pinnedBlob)throw Error("Unexpected modified upstream dispatch source");
+      dispatchPatched=patchWasmDispatchFast(dispatchOriginal.toString("utf8"));
+      runtimeHashParts.push("java-wasm-dispatch-fast-v1",dispatchPatched);
+      console.log("Verified WASM dispatch candidate",createHash("sha256").update(dispatchPatched).digest("hex"));
+    }
     if(stringCoderIntrinsics)runtimeHashParts.push("java-string-coder-intrinsics-v1",readFileSync(join(upstream,stringSource)));
     if(reuseJavaFileManager){
       runtimeHashParts.push("java-file-manager-reuse-v1");
@@ -377,9 +392,9 @@ try {
       const cached=existsSync(runtimeStamp)?readFileSync(runtimeStamp,"utf8").trim():"missing";
       const runnerBytes=readFileSync(rust);
       const runnerLf=runnerBytes.toString("utf8").replace(/\r\n/g,"\n");
-      const simpleStamp=!reuseJavaFileManager&&!profileJava&&!profileGuestJava&&!stringCoderIntrinsics;
+      const simpleStamp=!reuseJavaFileManager&&!profileJava&&!profileGuestJava&&!stringCoderIntrinsics&&!fastJavaDispatch;
       console.error(JSON.stringify({reason:"Java runtime build mismatch",cached,expected:runtimeKey,
-        upstream:RISTRETTO_REF,root:RISTRETTO_ROOT,splitJava,limitJava,reuseJdkImage,reuseJavaFileManager,profileJava,profileGuestJava,stringCoderIntrinsics,
+        upstream:RISTRETTO_REF,root:RISTRETTO_ROOT,splitJava,limitJava,reuseJdkImage,reuseJavaFileManager,profileJava,profileGuestJava,stringCoderIntrinsics,fastJavaDispatch,
         runnerSha256:createHash("sha256").update(runnerBytes).digest("hex"),
         ...(simpleStamp?{lfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf).digest("hex"),
           crlfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf.replace(/\n/g,"\r\n")).digest("hex")}:{})
@@ -396,7 +411,17 @@ try {
         writeFileSync(jdksPath,JSON.stringify([java21],null,2)+"\n");
         writeFileSync(languagesPath,"{}\n");
         if(!reuseJdkImage) run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
-        run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+
+        if(fastJavaDispatch){
+          try {
+            writeFileSync(dispatchPath,dispatchPatched);
+            run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+          } finally {
+            writeFileSync(dispatchPath,dispatchOriginal);
+          }
+        } else {
+          run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+        }
         writeFileSync(runtimeStamp,runtimeKey+"\n");
       } else {
         const cachedRuntime=join(web,"public/runtime");

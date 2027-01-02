@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {assertPreparedRunEvidence,summarizePrimeSpeed,PRIME_SPEED_PREFIX} from "./java/prime-browser-metrics.mjs";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
+import {dispatchFixtures} from "./java/dispatch-parity-fixtures.mjs";
 import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
 import {startLoopbackParent} from "./loopback-parent.mjs";
 import {assertPythonReadyProfile,summarizePythonWarm,PYTHON_WARM_PREFIX,pythonWarmInput} from "./python-prime-metrics.mjs";
@@ -13,14 +14,14 @@ const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split("
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-prime","python-prime","cc-warm","cc-function","cc-pch"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity","java-stress","java-security","java-dispatch","java-prime","python-prime","cc-warm","cc-function","cc-pch"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 let inventorySha256=null;
 const ignoredCertificateErrors=process.env.BROWSER_IGNORE_CERT_ERRORS==="true";
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
-if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-prime"||mode==="python-prime"||mode==="cc-warm"||mode==="cc-pch")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
+if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="java-dispatch"||mode==="java-prime"||mode==="python-prime"||mode==="cc-warm"||mode==="cc-pch")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
 const ccFunction=mode==="cc-function";
 const ccPch=mode==="cc-pch";
 const ccWarm=mode==="cc-warm"||ccFunction||ccPch;
@@ -61,6 +62,7 @@ const staticJava=process.env.BOUNTYFORGE_EXPECT_STATIC_JAVA==="true";
 if(staticJava&&!splitJava)throw Error("Static compiler requires split Java");
 const resourceLimits=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 if(mode==="java-security"&&(!resourceLimits||!splitJava||languages.length!==1||languages[0]!=="java"))throw Error("Security suite requires bounded split Java");
+if(mode==="java-dispatch"&&(!resourceLimits||!splitJava||languages.length!==1||languages[0]!=="java"||repetitions!==1||process.env.BOUNTYFORGE_LOOPBACK_HARNESS!=="true"))throw Error("Dispatch suite requires one bounded isolated Java schedule");
 if(mode==="java-stress"&&(languages.length!==1||languages[0]!=="java"||!splitJava))throw Error("Java stress requires Java-only split workers");
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 if(primeJava&&(!resourceLimits||freshJava))throw Error("Prime certification requires resource-limited disposable Java");
@@ -272,7 +274,7 @@ try {
       ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/timed out|deadline exceeded|runtime unavailable/i);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ];
-    if(language==="java"&&splitJava&&mode!=="java-parity"&&mode!=="java-stress"&&mode!=="java-security"&&mode!=="java-prime") {
+    if(language==="java"&&splitJava&&mode!=="java-parity"&&mode!=="java-stress"&&mode!=="java-security"&&mode!=="java-dispatch"&&mode!=="java-prime") {
       cases.push(["static state and filesystem isolation",`import java.nio.file.*; public class Main { static int x=0; public static void main(String[] args) throws Exception { Path p=Path.of("/tmp/bountyforge-state"); System.out.println(++x + ":" + Files.exists(p)); Files.writeString(p,"private"); } }`,"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1:false");}]);
       cases.push(cases[cases.length-1]);
       const cachedSource=`import java.util.*; public class Main { public static void main(String[] args) { Scanner s=new Scanner(System.in); System.out.println(s.nextInt()+1); } }`;
@@ -429,6 +431,12 @@ try {
         assert.equal(r.class_cache_hit,0,"Distinct source must compile");
         assert.equal(r.stdout.replace(/\r\n/g,"\n"),c.expected,"Native Java output mismatch");
       }],repetition:1});
+    }else if(mode==="java-dispatch"){
+      for(const fixture of dispatchFixtures)schedule.push({test:[fixture.label,fixture.source,"",r=>{
+        assert.equal(r.success,true);assert.equal(r.exit_code,0);
+        assert.equal(r.class_cache_hit,0,"Dispatch fixture must compile distinct source");
+        assert.equal(r.stdout.replace(/\r\n/g,"\n"),fixture.expected);
+      }],repetition:1});
     }else if(mode==="java-security"){
       const good=(expected)=>r=>{assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);};
       const tests=[
@@ -572,6 +580,7 @@ try {
   if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples+Number(expectStringCoder))throw Error("Incomplete pristine-VM schedule");
   if(pythonPrime&&evidence.length!==10+pythonWarmSamples)throw Error("Incomplete Python pristine-interpreter schedule");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
+  if(mode==="java-dispatch"&&evidence.length!==dispatchFixtures.length)throw Error("Incomplete dispatch parity suite");
   if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");
   if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
   if(ccFunction&&evidence.length!==languages.reduce((n,l)=>n+functionLabels(l).length,0))throw Error("Incomplete C/C++ function suite");
