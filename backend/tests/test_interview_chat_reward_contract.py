@@ -51,7 +51,12 @@ async def test_interview_chat_normalizes_reward_and_uses_session_idempotency(
     monkeypatch.setattr(interview_chat, "PostgresAssessmentService", AssessmentService)
     monkeypatch.setattr(interview_chat, "_load_own_session", load_own_session)
     monkeypatch.setattr(interview_chat, "chat_completion", chat_completion)
-    monkeypatch.setattr(interview_chat, "parse_json", lambda _raw: {"overall_score": percent})
+    monkeypatch.setattr(interview_chat, "parse_json", lambda _raw: {
+        "overall_score": percent,
+        "breakdown": {"communication": percent, "technical_depth": percent,
+                      "problem_solving": percent, "pace_and_precision": percent},
+        "strengths": ["clear"], "improvements": ["add detail"], "verdict": "Keep going.",
+    })
     monkeypatch.setattr(interview_chat, "pg_record_practice", record_practice)
 
     result = await interview_chat.end_session(
