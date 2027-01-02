@@ -445,3 +445,5 @@ def test_release_audit_declares_question_bank_out_of_scope():
     assert report["scope"] == "lesson_registry_world_and_kinetic_forge_staging_only"
     assert report["question_bank_reconciled"] is False
     assert report["question_bank_reconciliation_status"] == "not_in_scope"
+    assert report["question_bank_source_inventory"]["release_eligible_count"] is None
+    assert report["question_bank_source_inventory"]["declared_banks"] > 0
