@@ -96,7 +96,7 @@ async def test_oa_answer_route_persists_only_session_questions(release_pg):
         await session.flush()
         attempt_id = attempt.id
 
-    async with factory() as session:
+    async with factory.begin() as session:
         response = await oa.submit_oa_answer(
             oa.SubmitOABatch(session_id=str(attempt_id), items=[
                 oa.SubmitOAItem(question_uid="aptitude-0", answer="B", time_taken=12),
@@ -149,3 +149,41 @@ async def test_oa_assessment_definition_migration_is_idempotent(isolated_pg_engi
             assert row == ("Online Assessment Session", "mock_oa", True)
         finally:
             await transaction.rollback()
+
+
+@pytest.mark.asyncio
+async def test_oa_start_persists_private_questions_and_returns_safe_projection(release_pg, monkeypatch):
+    factory, user_id = release_pg
+    question = {
+        "question_uid": "aptitude-0", "section": "aptitude", "section_label": "Numerical Ability",
+        "kind": "mcq", "question": "Choose the correct value.", "options": ["one", "two"],
+        "_correct_index": 1, "_explanation": "Private rationale.",
+        "trust_status": "verified", "time_limit": 120,
+    }
+    monkeypatch.setattr(oa, "_resolve_blueprint", lambda *_: {"aptitude": 1})
+    monkeypatch.setattr(oa, "_blueprint_exact_distribution", lambda *_: None)
+    monkeypatch.setattr(oa, "_distribute", lambda *_: {"aptitude": 1})
+    monkeypatch.setattr(oa, "_scope_distribution", lambda distribution, *_: distribution)
+    async def build_questions(*_args, **_kwargs):
+        return [dict(question)]
+    monkeypatch.setattr(oa, "_build_questions", build_questions)
+
+    async with factory.begin() as session:
+        session.add(AssessmentDefinition(
+            id=oa.OA_ASSESSMENT_DEFINITION_ID, name="OA session fixture", assessment_type="mock_oa",
+            difficulty="mixed", time_limit_minutes=90, question_count=20,
+        ))
+        await session.flush()
+        result = await oa.start_oa(
+            "general", oa.StartOARequest(total_questions=5, duration_minutes=10),
+            user={"id": str(user_id), "plan": "pro"}, session=session,
+        )
+        attempt = await session.get(AssessmentAttempt, oa.UUID(result["session_id"]))
+
+    assert result["ends_at"]
+    assert result["total_questions"] == 1
+    assert "_correct_index" not in result["questions"][0]
+    assert "_explanation" not in result["questions"][0]
+    assert attempt.assessment_id == oa.OA_ASSESSMENT_DEFINITION_ID
+    assert attempt.attempt_metadata["questions"][0]["_correct_index"] == 1
+    assert attempt.attempt_metadata["questions"][0]["_explanation"] == "Private rationale."
