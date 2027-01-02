@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.probability.without_replacement.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "aptitude.probability",
   "title": "Without replacement",
   "estimated_minutes": 20,
@@ -48,7 +48,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "For two red draws, both events must occur in sequence.",
+        "After drawing a red without replacement, the total and red count both decrease."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -89,7 +90,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "First red chance is 3/5.",
+        "If that red is removed, the next red chance is 2/4; multiply along the branch."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -127,7 +129,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Write the chance of red on draw one.",
+        "Condition on red having occurred, then update the counts for draw two."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -168,7 +171,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "Multiply 3/5 by 2/4 to get 3/10 for two reds.",
+        "For one red and four blue, two-red probability is zero because only one red exists."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -214,7 +218,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "With 3 red and 2 blue, the conditional second-red chance becomes 2/4 after a red.",
+        "With 1 red and 4 blue, drawing the only red leaves zero reds for draw two."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -250,7 +255,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "Use the first-draw fraction from the original counts.",
+        "Update both numerator and denominator after the first draw before multiplying."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -288,7 +294,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Count favorable and total outcomes after each draw; no replacement."
+        "Without replacement changes the contents after each draw.",
+        "Multiply conditional probabilities along the desired path; do not keep the original fraction for draw two."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
