@@ -15,3 +15,12 @@ it("binds the OSI source to seven editable layer and data-unit predictions",asyn
  fireEvent.click(screen.getByRole("button",{name:"Next"}));
  expect(screen.getByText(/IP routers forward packets/)).toBeInTheDocument();
 });
+
+it("traces TCP encapsulation from application data through an IP packet and link frame",async()=>{
+ render(<ConceptExperiment skill="networking.tcp_ip_stack" lessonId="kinetic.cn.002.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict encapsulation path"),{target:{value:"application data → segment → IP packet → link frame"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched.");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText(/TCP provides a byte stream/)).toBeInTheDocument();
+});
