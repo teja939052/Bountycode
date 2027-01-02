@@ -762,3 +762,12 @@ it("checks interview contracts, invariants, overflow and regression examples",()
  expect(runLab("shrinkTie",{values:"2,8,3,8,1"}).result).toBe("8,8");
  expect(runLab("regressionLengths",{mode:"buggy",lengths:"0,1,2,5"}).result).toBe(3);
 });
+
+it("distinguishes professional evidence from unsupported assertions",()=>{
+ expect(runLab("interviewCase023",{action:"evidence"}).result).toBe("supported evidence");
+ expect(runLab("interviewCase023",{action:"invent"}).result).toBe("unsupported metric");
+ expect(runLab("interviewCase026",{action:"contract"}).result).toBe("dependency explicit");
+ expect(runLab("interviewCase026",{action:"assume"}).result).toBe("dependency ambiguous");
+ expect(runLab("interviewCase053",{action:"safe"}).result).toBe("data minimized");
+ expect(runLab("interviewCase055",{action:"vague"}).result).toBe("handover incomplete");
+});
