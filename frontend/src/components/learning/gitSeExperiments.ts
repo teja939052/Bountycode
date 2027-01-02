@@ -1,4 +1,5 @@
 export const gitSeExperiments={
+  "kinetic.git_se.003.v2": {"engine":"gitSe003","title":"Follow two local commits","predictionLabel":"Predict the second commit's parent","resultLabel":"Parent commit","fields":[{"key":"first","label":"First commit snapshot","initial":"v1","help":"Enter a nonempty single-line snapshot."},{"key":"second","label":"Second commit snapshot","initial":"v2","help":"Enter a different snapshot."}]},
   "kinetic.git_se.001.v2": {
     "engine": "gitSe001",
     "title": "Move a file through Git's three local states",
