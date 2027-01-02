@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft,observedLinePath} from "./runtimeEvidence.mjs";
+import {normalizeBrowserObservation,canCompareObservation,normalizeRuntimePhase,runtimeProfile,runIdentity,diagnoseObservation,MAX_OUTPUT,normalizeRuntimeTrace,MAX_RUNTIME_EVENTS,traceForActiveDraft,observedLinePath,capturePracticeRun,compareCapturedRuns} from "./runtimeEvidence.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 const sample={success:true,stdout:"42",stderr:"",exit_code:0,execution_time:.1};
 test("bounds output and strips untrusted verdicts",()=>{
@@ -148,4 +148,20 @@ test("observed line path is prefix-bounded, isolates activations, and never join
   ["outer",2,3,2,8],["outer",3,2,1,7],["inner",2,3,1,4]
  ]);
  assert.deepEqual(observedLinePath([{kind:"output",line:1,evidence:"runtime-trace",payload:{value:"x"}}],0),{visits:[],edges:[]});
+});
+
+test("captured run comparison preserves exact streams, Unicode code points, status, and input boundaries",()=>{
+ const capture=(stdout,extra={},code="print(1)",stdin="3\n")=>capturePracticeRun("python",code,stdin,{...sample,source:"browser-practice",verified:false,output_truncated:false,stdout,...extra});
+ const reference=capture("🙂\nAda Rao\n");
+ const current=capture("🙂\nAda  Rao\n",{},"print(2)");
+ assert.deepEqual(compareCapturedRuns(reference,current),{kind:"stream-difference",stream:"stdout",line:2,column:5,offset:6,reference:"R",current:" "});
+ assert.deepEqual(compareCapturedRuns(capture("🙂x"),capture("🙂y")),{kind:"stream-difference",stream:"stdout",line:1,column:2,offset:1,reference:"x",current:"y"});
+ assert.deepEqual(compareCapturedRuns(capture("x"),capture("x\n")),{kind:"stream-difference",stream:"stdout",line:1,column:2,offset:1,reference:null,current:"\n"});
+ assert.equal(compareCapturedRuns(capture("x"),capture("x",{},"print(9)","4\n")).kind,"different-input");
+ assert.equal(compareCapturedRuns(capture("x"),capture("x",{stderr:"error",success:false,exit_code:1})).stream,"stderr");
+ assert.equal(compareCapturedRuns(capture(""),capture("",{compile_error:"SyntaxError",success:false,exit_code:1})).stream,"compiler diagnostic");
+ assert.deepEqual(compareCapturedRuns(capture("x"),capture("x",{exit_code:1,success:false})),{kind:"status-difference",reference:"success (exit 0)",current:"failure (exit 1)"});
+ assert.equal(compareCapturedRuns(reference,capture("🙂\nAda Rao\n",{},"print(9)")).kind,"match");
+ for(const bad of [{exit_code:124},{output_truncated:true},{verified:true},{engine:"quick"},{engine:"server"},{source:"server"}])assert.equal(capture("",bad),null);
+ assert.equal(compareCapturedRuns(reference,null).kind,"unavailable");
 });

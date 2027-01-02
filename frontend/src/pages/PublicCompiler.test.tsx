@@ -493,3 +493,56 @@ describe("authenticated execution studio",()=>{
     expect(screen.queryByRole("region",{name:"Execution Studio"})).not.toBeInTheDocument();
   });
 });
+
+describe("captured run comparison in the authenticated execution studio",()=>{
+  beforeEach(()=>{runMock.mockReset();useAuthStore.setState({user:{id:"compare-student"} as AuthUser,loading:false});});
+  afterEach(()=>{cleanup();setAuthToken(null);localStorage.clear();vi.restoreAllMocks();vi.clearAllMocks();vi.unstubAllEnvs();});
+  it("pins only a real complete observation, compares identical input, refuses changed input and clears on account change",async()=>{
+    runMock.mockResolvedValueOnce({...result("🙂\nAda Rao\n"),output_truncated:false})
+      .mockResolvedValueOnce({...result("🙂\nAda  Rao\n"),output_truncated:false})
+      .mockResolvedValueOnce({...result("different input"),output_truncated:false});
+    workspace();
+    fireEvent.change(screen.getByRole("textbox",{name:"Source code"}),{target:{value:"print(input())"}});
+    fireEvent.change(screen.getByRole("textbox",{name:"Standard input"}),{target:{value:"Ada Rao\n"}});
+    expect(screen.queryByRole("region",{name:"Compare captured practice runs"})).not.toBeInTheDocument();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    fireEvent.click(screen.getByRole("button",{name:"Pin run as reference"}));
+    expect(screen.getByText(/Captured stdout, stderr, compiler diagnostic and exit status match/)).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox",{name:"Source code"}),{target:{value:"print(input().replace(' ','  '))"}});
+    expect(screen.getByRole("button",{name:"Replace pinned run"})).toBeDisabled();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(screen.getByText("First captured stdout difference · line 2, column 5")).toBeInTheDocument();
+    expect(screen.getByLabelText("Pinned run source")).toHaveTextContent("print(input())");
+    fireEvent.change(screen.getByRole("textbox",{name:"Standard input"}),{target:{value:"new\n"}});
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(screen.getByText(/Input differs from the pinned run/)).toBeInTheDocument();
+    act(()=>useAuthStore.setState({user:{id:"other-account"} as AuthUser,loading:false}));
+    expect(screen.queryByRole("region",{name:"Compare captured practice runs"})).not.toBeInTheDocument();
+  });
+  it("does not reuse previous captured output after a transport failure or cancelled run",async()=>{
+    runMock.mockResolvedValueOnce({...result("old output"),output_truncated:false}).mockRejectedValueOnce(new Error("Runtime unavailable"));
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    fireEvent.click(screen.getByRole("button",{name:"Pin run as reference"}));
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(screen.getByText(/Run the current source to compare complete captured results/)).toBeInTheDocument();
+    expect(screen.getByRole("button",{name:"Replace pinned run"})).toBeDisabled();
+    expect(screen.queryByText(/Captured stdout, stderr, compiler diagnostic and exit status match/)).not.toBeInTheDocument();
+    const pending=deferred();
+    runMock.mockReturnValueOnce(pending.promise);
+    fireEvent.click(screen.getByRole("button",{name:"Run code"}));
+    fireEvent.click(screen.getByRole("button",{name:"Stop execution"}));
+    await act(async()=>pending.resolve({...result("late result"),output_truncated:false}));
+    expect(screen.getByRole("button",{name:"Replace pinned run"})).toBeDisabled();
+    expect(screen.queryByText("late result")).not.toBeInTheDocument();
+  });
+  it("does not allow a clipped output or terminated run to be pinned",async()=>{
+    runMock.mockResolvedValueOnce({...result("partial"),output_truncated:true})
+      .mockResolvedValueOnce({...result(""),output_truncated:false,exit_code:124,success:false});
+    workspace();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(screen.queryByRole("button",{name:"Pin run as reference"})).not.toBeInTheDocument();
+    await act(async()=>fireEvent.click(screen.getByRole("button",{name:"Run code"})));
+    expect(screen.queryByRole("button",{name:"Pin run as reference"})).not.toBeInTheDocument();
+  });
+});

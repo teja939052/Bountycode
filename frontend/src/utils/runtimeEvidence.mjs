@@ -180,3 +180,32 @@ export function observedLinePath(events,index) {
  }
  return {visits,edges:[...edges.values()].sort((a,b)=>b.lastStep-a.lastStep)};
 }
+
+// Ephemeral user-pinned observation, not a hidden solution, a trusted grade,
+// or a trace comparison. Do not accept truncated/terminated/foreign results.
+export function capturePracticeRun(language,code,stdin,result){
+ if(!languages.has(language)||typeof code!=="string"||code.length>120000||typeof stdin!=="string"||stdin.length>50000||
+    result?.source!=="browser-practice"||result.verified!==false||result.output_truncated!==false||
+    result.exit_code===124||result.engine==="quick"||result.engine==="server")return null;
+ let observed;
+ try{observed=normalizeBrowserObservation(result);}catch{return null;}
+ if(observed.output_truncated)return null;
+ return {language,code,stdin,stdout:observed.stdout,stderr:observed.stderr,compileError:observed.compile_error??"",exitCode:observed.exit_code,success:observed.success};
+}
+// Exact captured text (including whitespace/line endings). Code-point and LF
+// coordinates refer to the compared stream, never a source line or chronology.
+export function compareCapturedRuns(reference,current){
+ if(!reference||!current)return {kind:"unavailable"};
+ if(reference.language!==current.language||reference.stdin!==current.stdin)return {kind:"different-input"};
+ for(const [field,label] of [["stdout","stdout"],["stderr","stderr"],["compileError","compiler diagnostic"]]){
+  const a=Array.from(reference[field]),b=Array.from(current[field]);let offset=0,line=1,column=1;
+  while(offset<a.length&&offset<b.length&&a[offset]===b[offset]){
+   if(a[offset]==="\n"){line++;column=1;}else column++;
+   offset++;
+  }
+  if(offset!==a.length||offset!==b.length)return {kind:"stream-difference",stream:label,line,column,offset,reference:a[offset]??null,current:b[offset]??null};
+ }
+ if(reference.exitCode!==current.exitCode||reference.success!==current.success)
+  return {kind:"status-difference",reference:`${reference.success?"success":"failure"} (exit ${reference.exitCode})`,current:`${current.success?"success":"failure"} (exit ${current.exitCode})`};
+ return {kind:"match"};
+}

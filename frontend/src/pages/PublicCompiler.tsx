@@ -19,7 +19,7 @@ import {
 import { compilerApi } from "../services/api/coding";
 import useAuthStore from "../store/authStore";
 import type { CompilerRuntimeTrace } from "../services/compilerVisualization";
-import { traceForActiveDraft } from "../utils/runtimeEvidence.mjs";
+import { traceForActiveDraft,capturePracticeRun,compareCapturedRuns,type CapturedPracticeRun } from "../utils/runtimeEvidence.mjs";
 
 // Keep the landing compiler small; load replay only for an explicit student trace.
 const RuntimeTheatre = lazy(() => import("../components/bountyforge/RuntimeTheatre"));
@@ -199,6 +199,31 @@ export default function PublicCompiler() {
   );
 }
 
+function CapturedRunComparisonPanel({current,reference,setReference,canPin}:{current:CapturedPracticeRun|null;reference:CapturedPracticeRun|null;setReference:(r:CapturedPracticeRun|null)=>void;canPin:boolean}){
+  const comparison=compareCapturedRuns(reference,current);
+  const show=(value:string|null)=>value===null?"end of stream":JSON.stringify(value);
+  if(!current&&!reference)return null;
+  return <section className="mt-4 rounded-2xl border border-[#dbe9df] bg-white p-4 text-[#17211b]" aria-label="Compare captured practice runs">
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div><h2 className="text-sm font-bold">Compare captured runs</h2><p className="mt-1 text-xs text-[#526158]">Pin an actual run, edit the code, and run again with the exact same input. This compares captured text and status, not a grade or an inferred execution path.</p></div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={!current||!canPin} onClick={()=>current&&setReference(current)} className="rounded-lg border border-[#b9d9c3] px-3 py-2 text-xs font-bold text-[#1f7a5c] disabled:opacity-50">{reference?"Replace pinned run":"Pin run as reference"}</button>
+        {reference&&<button type="button" onClick={()=>setReference(null)} className="rounded-lg border border-[#dbe9df] px-3 py-2 text-xs">Clear pinned run</button>}
+      </div>
+    </div>
+    {reference&&<div className="mt-3 space-y-3">
+      <details className="rounded-lg border border-[#dbe9df] bg-[#fbfdfb] p-2 text-xs"><summary className="cursor-pointer font-bold">Inspect pinned source and input</summary><pre aria-label="Pinned run source" className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-words font-mono">{reference.code}</pre><pre aria-label="Pinned run input" className="mt-2 max-h-24 overflow-auto whitespace-pre-wrap break-words font-mono">{reference.stdin||"(empty input)"}</pre></details>
+      {!canPin||!current?<p role="status" className="text-xs text-[#526158]">Run the current source to compare complete captured results.</p>:
+      <div role="status" className="rounded-lg border border-[#dbe9df] bg-[#fbfdfb] p-3 text-xs">
+        {comparison.kind==="different-input"?<p>Input differs from the pinned run. Use the exact same input to compare.</p>:
+         comparison.kind==="match"?<p>Captured stdout, stderr, compiler diagnostic and exit status match. This does not establish correctness.</p>:
+         comparison.kind==="stream-difference"?<><p className="font-bold text-[#8a5a22]">First captured {comparison.stream} difference · line {comparison.line}, column {comparison.column}</p><p className="mt-1 text-[#526158]">Unicode code-point coordinate within the stream, not a source line. Streams are compared in display order, not event chronology.</p><div className="mt-2 grid gap-2 sm:grid-cols-2"><div><p className="text-[#526158]">Pinned</p><pre className="font-mono">{show(comparison.reference)}</pre></div><div><p className="text-[#526158]">Latest</p><pre className="font-mono">{show(comparison.current)}</pre></div></div></>:
+         comparison.kind==="status-difference"?<><p className="font-bold text-[#8a5a22]">Captured exit status differs</p><p className="mt-1">Pinned: {comparison.reference}</p><p>Latest: {comparison.current}</p></>:null}
+      </div>}
+    </div>}
+  </section>;
+}
+
 function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; draftOwner: string }) {
   const hasLanguage = isLanguage(rawLanguage);
   const language: LanguageId = hasLanguage ? rawLanguage : "python";
@@ -231,6 +256,8 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
   const [outputTruncated, setOutputTruncated] = useState(false);
   const [runSnapshot, setRunSnapshot] = useState<{code:string;stdin:string}|null>(null);
   const [runtimeTrace, setRuntimeTrace] = useState<CompilerRuntimeTrace | null>(null);
+  const [capturedRun,setCapturedRun]=useState<CapturedPracticeRun|null>(null);
+  const [pinnedRun,setPinnedRun]=useState<CapturedPracticeRun|null>(null);
   const [traceNotice, setTraceNotice] = useState("");
   const draftRevision = useRef(0);
   const executionStudio = draftOwner !== "guest" && !examplesPage;
@@ -586,6 +613,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     const revision = draftRevision.current;
     const traceRequested = requestTrace && executionStudio;
     setRuntimeTrace(null);
+    setCapturedRun(null);
     setTraceNotice(traceRequested ? "Collecting supported runtime events…" : "");
     const runStarted = performance.now();
     const controller = new AbortController();
@@ -666,6 +694,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
           setTraceNotice("Observed trace is unavailable for this run. The actual compiler output and diagnostics are still shown.");
         }
       }
+      if(executionStudio)setCapturedRun(capturePracticeRun(language,code,stdin,result));
       setOutput(result.stdout || (result.success ? "(program completed with no output)" : ""));
       setStderr(result.stderr || "");
       setOutputTruncated(Boolean(result.output_truncated));
@@ -751,6 +780,8 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
     setStderr("");
     setOutputTruncated(false);
     setRunSnapshot(null);
+    setCapturedRun(null);
+    setPinnedRun(null);
     setPhase("connecting");
     removeDraft(storageKey);
   };
@@ -911,6 +942,7 @@ function CompilerWorkspace({ rawLanguage, draftOwner }: { rawLanguage?: string; 
             {prepareMessage && <p role="status" className="bf-preparation">{prepareMessage}</p>}
           </aside>
         </div>
+        {executionStudio&&<CapturedRunComparisonPanel current={capturedRun} reference={pinnedRun} setReference={setPinnedRun} canPin={!running&&!resultIsStale}/>}
         {executionStudio && (runtimeTrace || traceNotice) && <section aria-label="Execution Studio" className="mt-4 rounded-2xl border border-[#dbe9df] bg-white p-4 text-[#17211b]">
           <h2 className="text-lg font-bold">Execution Studio</h2>
           <p className="mt-1 text-xs text-[#526158]">Trace events are bounded observations from this exact source and input. Browser practice does not grade your work.</p>

@@ -13,3 +13,7 @@ export function traceForActiveDraft(value:unknown,sourceCode:string,submittedRev
 export type ObservedLineVisit={step:number;line:number;frame:string;functionName:string;fromLine?:number};
 export type ObservedLineEdge={frame:string;functionName:string;fromLine:number;toLine:number;count:number;lastStep:number};
 export function observedLinePath(events:import("../services/compilerVisualization").VisualEvent[],index:number):{visits:ObservedLineVisit[];edges:ObservedLineEdge[]};
+export type CapturedPracticeRun={language:"c"|"cpp"|"python"|"java";code:string;stdin:string;stdout:string;stderr:string;compileError:string;exitCode:number;success:boolean};
+export type CapturedRunComparison={kind:"unavailable"|"different-input"|"match"}|{kind:"stream-difference";stream:string;line:number;column:number;offset:number;reference:string|null;current:string|null}|{kind:"status-difference";reference:string;current:string};
+export function capturePracticeRun(language:string,code:string,stdin:string,result:unknown):CapturedPracticeRun|null;
+export function compareCapturedRuns(reference:CapturedPracticeRun|null,current:CapturedPracticeRun|null):CapturedRunComparison;
