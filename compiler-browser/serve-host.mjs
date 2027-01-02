@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 const root=realpathSync(resolve(process.env.BOUNTYFORGE_ROOT||dirname(fileURLToPath(import.meta.url))));
 const policy=JSON.parse(readFileSync(resolve(root,"host-policy.json"),"utf8"));
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".wasm":"application/wasm",".json":"application/json",".css":"text/css; charset=utf-8",".txt":"text/plain; charset=utf-8",".rs":"text/plain; charset=utf-8",".zip":"application/zip",".tar":"application/x-tar"};
+const rootAssets=new Set(["/runtime-inventory.json","/host-policy.json","/runtime-register.mjs","/runtime-service-worker.js"]);
 const handle=(req,res)=>{
   res.setHeader("Content-Security-Policy",policy.csp);
   res.setHeader("X-Content-Type-Options","nosniff");
@@ -17,13 +18,13 @@ const handle=(req,res)=>{
   let file;
   try{
     const path=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
-    if(!path.startsWith("/bountyforge/")&&!path.startsWith("/ristretto/")&&path!=="/runtime-inventory.json"&&path!=="/host-policy.json"){res.writeHead(404);res.end();return;}
+    if(!path.startsWith("/bountyforge/")&&!path.startsWith("/ristretto/")&&!rootAssets.has(path)){res.writeHead(404);res.end();return;}
     // Decode before checking segments: encoded slashes must not allow an
     // approved URL prefix to escape into another package directory.
     if(path.includes("\\")||path.split("/").some(s=>s===".."||s==="."))throw Error("not found");
     const entry=path==="/bountyforge/"||path==="/ristretto/bountyforge/"?path+"index.html":path;
     file=realpathSync(resolve(root,"."+entry));
-    const allowedFile=path==="/runtime-inventory.json"||path==="/host-policy.json"?file===resolve(root,"."+path):
+    const allowedFile=rootAssets.has(path)?file===resolve(root,"."+path):
       file.startsWith(resolve(root,path.startsWith("/bountyforge/")?"bountyforge":"ristretto")+sep);
     if(!allowedFile||!file.startsWith(root+sep)||!statSync(file).isFile()) throw Error("not found");
   }catch{res.writeHead(404);res.end();return;}

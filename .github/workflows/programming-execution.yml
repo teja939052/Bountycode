@@ -14,6 +14,8 @@ on:
       - "compiler-browser/java/**"
       - "compiler-browser/build-host.mjs"
       - "compiler-browser/full-python-trace-smoke.mjs"
+      - "compiler-browser/smoke.mjs"
+      - "compiler-browser/serve-host*.mjs"
       - "compiler-browser/python-worker-lifecycle.test.mjs"
       - "frontend/src/components/bc2/content_enrichment_v2/javaScannerCursor*"
       - "frontend/src/components/learning/javaScannerCursorExperiment.ts"
@@ -48,7 +50,7 @@ jobs:
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
       - name: Real Python trace and host protocol regressions
         working-directory: .
-        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/serve-host.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend
@@ -77,3 +79,60 @@ jobs:
       - name: Compile-check experimental Java runner for the browser WASI target
         working-directory: ristretto-prime-check
         run: cargo check --locked -p ristretto_playground --target wasm32-wasip3
+  java-prime-local-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build isolated pinned compiler package (no deployment)
+        env:
+          BOUNTYFORGE_PARENTS: https://127.0.0.1:8443
+          BOUNTYFORGE_RISTRETTO_REF: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_RESOURCE_LIMITS: 'true'
+          BOUNTYFORGE_JAVA_PRIME_VM: 'true'
+          BOUNTYFORGE_JAVA_NO_JSHELL: 'true'
+        run: node compiler-browser/build-host.mjs "$RUNNER_TEMP/bountyforge-prime"
+      - name: Install pinned browser test dependencies
+        working-directory: compiler-browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Actual browser pristine-VM parity, cancellation and recovery
+        env:
+          BOUNTYFORGE_LANGUAGES: java
+          BOUNTYFORGE_MODE: java-prime
+          BOUNTYFORGE_LOOPBACK_HARNESS: 'true'
+          BOUNTYFORGE_JAVA_SPLIT_WORKERS: 'true'
+          BOUNTYFORGE_JAVA_RESOURCE_LIMITS: 'true'
+          BROWSER_IGNORE_CERT_ERRORS: 'true'
+        run: |
+          set -euo pipefail
+          openssl req -x509 -newkey rsa:2048 -sha256 -days 1 -nodes -subj '/CN=127.0.0.1' -keyout "$RUNNER_TEMP/prime-key.pem" -out "$RUNNER_TEMP/prime-cert.pem"
+          BOUNTYFORGE_ROOT="$RUNNER_TEMP/bountyforge-prime" TLS_KEY="$RUNNER_TEMP/prime-key.pem" TLS_CERT="$RUNNER_TEMP/prime-cert.pem" HOST=127.0.0.1 PORT=9443 node compiler-browser/serve-host.mjs > "$RUNNER_TEMP/prime-host.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null
+          BOUNTYFORGE_REPORT="$RUNNER_TEMP/java-prime-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+      - name: Preserve actual isolated run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-prime-local-browser
+          path: |
+            ${{ runner.temp }}/java-prime-browser.json
+            ${{ runner.temp }}/prime-host.log
+          if-no-files-found: warn
