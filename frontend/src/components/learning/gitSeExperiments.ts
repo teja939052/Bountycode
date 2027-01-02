@@ -1,4 +1,15 @@
 export const gitSeExperiments={
+  "kinetic.git_se.001.v2": {
+    "engine": "gitSe001",
+    "title": "Move a file through Git's three local states",
+    "predictionLabel": "Predict repository status",
+    "resultLabel": "Observed state",
+    "fields": [
+      {"key":"operation","label":"Git operation","initial":"edit","help":"Choose edit, stage or commit."},
+      {"key":"base","label":"Committed file snapshot","initial":"v1","help":"The file content currently recorded by HEAD."},
+      {"key":"edited","label":"Edited file snapshot","initial":"v2","help":"A distinct file content after the edit."}
+    ]
+  },
   "kinetic.git_se.extension.013.v3": {
     "engine": "gitSe013",
     "title": "Inspect uncommitted changes",
