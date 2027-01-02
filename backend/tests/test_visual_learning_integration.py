@@ -70,6 +70,62 @@ class VisualLearningIntegrationTest(unittest.TestCase):
         invalid["frames"][0]["correct_index"] = 1
         self.assertIsNone(validate_walkthrough(invalid, "2"))
 
+    def test_practice_visuals_fail_closed_for_unreleased_and_assessment_items(self):
+        frame = {"layout": "relation", "caption": "Compare quantities",
+                 "cells": [{"label": "part", "value": "2"}, {"label": "whole", "value": "5"}]}
+        q = {"format": "single", "assessment_only": False, "trust_status": "TRUSTED",
+             "serving_status": "PUBLISHED", "version": "v1", "hints": ["Compare each part to the whole."],
+             "practice_visuals": {"version": "practice-visual-v2", "review_status": "HUMAN_REVIEWED",
+                 "neutral": [frame], "hints": [[frame]], "solution": None, "solution_sequence": None}}
+        self.assertIsNotNone(practice_visuals(q, hints_used=0, answered=False))
+        for changed in (
+            {"assessment_only": True}, {"trust_status": "UNVERIFIED"},
+            {"serving_status": "DRAFT"}, {"cognitive_protocol": {"version": 1}},
+            {"cognitive_check": {"version": 1}},
+        ):
+            with self.subTest(changed=changed):
+                self.assertIsNone(practice_visuals({**q, **changed}, hints_used=0, answered=False))
+
+    def test_hint_projection_exposes_only_the_requested_prefix_and_keeps_source_immutable(self):
+        frames = [
+            {"layout": "relation", "caption": "Compare the quantities",
+             "cells": [{"label": "part", "value": "2"}, {"label": "whole", "value": "5"}]},
+            {"layout": "relation", "caption": "Use a common whole",
+             "cells": [{"label": "part", "value": "4"}, {"label": "whole", "value": "10"}]},
+        ]
+        q = {"format": "single", "assessment_only": False, "trust_status": "TRUSTED",
+             "serving_status": "PUBLISHED", "hints": ["Compare part to whole.", "Scale to tenths."],
+             "practice_visuals": {"version": "practice-visual-v2", "review_status": "HUMAN_REVIEWED",
+                 "neutral": [frames[0]], "hints": [[frames[0]], [frames[1]]],
+                 "solution": None, "solution_sequence": None}}
+        original = deepcopy(q)
+        projection = practice_visuals(q, hints_used=1, answered=False, hint_indices=[1, 0])
+        self.assertEqual(projection["hint_sequences"], [[frames[1]]])
+        self.assertEqual(projection["hints"], [frames[1]])
+        self.assertNotIn("solution_sequence", projection)
+        self.assertEqual(q, original)
+
+    def test_formative_walkthrough_requires_a_consistent_accepted_verdict(self):
+        frame = {"layout": "array", "caption": "Choice trace", "cells": [{"label": "result", "value": "2"}]}
+        q = {"format": "single", "assessment_only": False, "trust_status": "TRUSTED",
+             "serving_status": "PUBLISHED", "version": "v1", "options": ["1", "2"], "correct_index": 1,
+             "hints": [], "practice_walkthrough": {"version": "practice-walkthrough-v1",
+                 "review_status": "HUMAN_REVIEWED", "title": "Check the result", "answer": "2",
+                 "frames": [frame, frame], "complexity": None}}
+        base = {"verdict": {"status": "accepted", "correct": True},
+                "submission": {"operation_id": "op-1", "option_id": "1"}}
+        row = SimpleNamespace(completed=True, content_version="v1", step_results=base)
+        self.assertIn("walkthrough", practice_review(q, row))
+        cases = [
+            {"verdict": {"status": "accepted", "correct": False}, "submission": base["submission"]},
+            {"verdict": {"status": "rejected", "correct": True}, "submission": base["submission"]},
+            {"verdict": base["verdict"], "submission": {"option_id": "1"}},
+        ]
+        for state in cases:
+            with self.subTest(state=state):
+                row.step_results = state
+                self.assertIsNone(practice_review(q, row))
+
     def test_checkpoint_preview_is_safe_and_release_gated(self):
         from app.content.curriculum.checkpoint_preview import checkpoint_preview
         from app.content.curriculum.mission_rollout import checkpoint_groups
