@@ -682,3 +682,16 @@ it("checks generic recovery, access paths and join algorithms",()=>{
  expect(runLab("joinStrategy",{"mode":"nested","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
  expect(runLab("joinStrategy",{"mode":"hash","parents":"1,2,3","children":"10:1,11:1,12:3,13:9"}).result).toBe(3);
 });
+
+it("checks process transitions, POSIX return semantics and scheduler boundaries",()=>{
+ expect(runLab("processState",{state:"waiting",event:"wake"}).result).toBe("ready");
+ expect(()=>runLab("processState",{state:"waiting",event:"dispatch"})).toThrow();
+ expect(runLab("forkReturn",{pid:"42",caller:"parent"}).result).toBe(42);
+ expect(runLab("forkReturn",{pid:"42",caller:"child"}).result).toBe(0);
+ expect(runLab("execImage",{pid:"42",success:"no"}).result).toBe("shell child");
+ expect(runLab("childLifecycle",{status:"7",event:"wait"}).result).toBe(7);
+ expect(runLab("feedbackPriority",{level:"1",used:"2",quantum:"5"}).result).toBe(1);
+ expect(runLab("quantumSlices",{burst:"20",quantum:"20"}).result).toBe(1);
+ expect(runLab("shortestRemaining",{running:"8",arriving:"8"}).result).toBe("running");
+ expect(runLab("memoryAdmission",{capacity:"100",used:"80",request:"20"}).result).toBe("admit");
+});
