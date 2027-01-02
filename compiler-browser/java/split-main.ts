@@ -10,6 +10,7 @@ const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
 const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
+const primeVm: boolean = __BOUNTYFORGE_PRIME_VM__;
 const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21:"+ (staticCompilerPath??"legacy");
@@ -24,9 +25,12 @@ let compiler: Worker | undefined;
 let compilerRuns = 0;
 let executionWorker: Worker | undefined;
 // An unused execution worker may load trusted worker code while the editor
-// is open. It has no student source, class files, stdin or JVM instance.
+// is open. It never has student source, class files, or stdin. The opt-in
+// prime-VM build additionally boots the trusted empty Java VM.
 let spareExecution: Worker | undefined;
 let spareUrl: string | undefined;
+let spareVmReady=false;
+let spareVmPrepareMs=0;
 let spareExpiry: ReturnType<typeof setTimeout> | undefined;
 let cancelActive: (() => void) | undefined;
 let activeDraft: {id:string;origin:string;cancel:()=>void} | undefined;
@@ -74,25 +78,48 @@ function dropSpareExecution() {
   spareExecution?.terminate();
   spareExecution=undefined;
   spareUrl=undefined;
+  spareVmReady=false;spareVmPrepareMs=0;
 }
-function primeExecution(url:string) {
+function primeExecution(url:string,assets:Assets) {
   if(persistentAssetWorker || document.hidden || spareExecution)return;
+  // Preparing a full VM costs considerably more memory than a blank worker.
+  // In this experiment, require positive evidence of desktop-class capacity.
+  if(primeVm){
+    const device=navigator as Navigator & {deviceMemory?:number};
+    if((device.deviceMemory??0)<8 || (device.hardwareConcurrency??0)<4)return;
+  }
   try {
     const spare=startWorker(url);
     spareExecution=spare;spareUrl=url;
     const failed=()=>{if(spareExecution===spare)dropSpareExecution();};
     spare.onerror=spare.onmessageerror=failed;
     spareExpiry=setTimeout(failed,60000);
+    if(primeVm){
+      spare.onmessage=({data})=>{
+        if(spareExecution!==spare)return;
+        if(data?.type==="prepare-ready" && Number.isFinite(data.elapsedMs) && data.elapsedMs>=0){
+          spareVmReady=true;spareVmPrepareMs=data.elapsedMs;
+        }else if(data?.type==="prepare-failed")failed();
+      };
+      // Only immutable runtime assets are sent. The worker generates the
+      // internal preparation action itself; no source, classes or stdin.
+      const copies=assets.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
+      spare.postMessage({prepareExecution:true,assets:copies},copies.map(([,bytes])=>bytes.buffer));
+    }
   }catch{dropSpareExecution();}
 }
 function takeExecution(url:string) {
-  if(spareExecution&&spareUrl===url) {
+  // Never wait on or send student bytes to a partially initialized VM.
+  // The unprepared split path remains the safe fallback.
+  if(spareExecution&&spareUrl===url&&(!primeVm||spareVmReady)) {
     const worker=spareExecution;
+    const vmPrepared=spareVmReady,vmPrepareMs=spareVmPrepareMs;
     clearTimeout(spareExpiry);spareExecution=undefined;spareUrl=undefined;
-    return {worker,primed:true};
+    spareVmReady=false;spareVmPrepareMs=0;
+    return {worker,primed:true,vmPrepared,vmPrepareMs};
   }
   dropSpareExecution();
-  return {worker:startWorker(url),primed:false};
+  return {worker:startWorker(url),primed:false,vmPrepared:false,vmPrepareMs:0};
 }
 function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
@@ -116,7 +143,7 @@ function disposeRuntime() {
 }
 addEventListener("pagehide",disposeRuntime);
 addEventListener("visibilitychange",()=>{if(document.hidden)dropSpareExecution();});
-const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null};
+const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaStaticCompiler:staticCompilerPath!==null};
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -137,6 +164,7 @@ addEventListener("message", async (event: MessageEvent) => {
   let finished=false;
   let timer: ReturnType<typeof setTimeout>;
   let executionUrl:string|undefined;
+  let executionAssets:Assets|undefined;
   cancelActive=()=>{finished=true;clearTimeout(timer);execution?.terminate();};
   let stdout="", stderr="", outputTruncated=false;
   const traceSource=!prefetch&&!precompile&&m.trace===true?instrumentSource("java",m.code):null;
@@ -189,7 +217,7 @@ addEventListener("message", async (event: MessageEvent) => {
       send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,...(outputTruncated?{output_truncated:true}:{}),compile_error:diagnostic,execution_time:executionMs/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes,
         ...(!precompile&&m.trace===true&&!diagnostic?{trace:observedTrace?.trace || terminalRuntimeTrace({language:"java",stdout,stderr,exitCode:exit,executionMs})}: {})}});
     }
-    if(type==="result"&&exit===0&&m.prepareNext===true&&executionUrl)primeExecution(executionUrl);
+    if(type==="result"&&exit===0&&m.prepareNext===true&&executionUrl&&executionAssets)primeExecution(executionUrl,executionAssets);
   }
   // An edit may terminate only its compile worker. Keep verified immutable
   // assets and exact-source cache entries, and never begin a guest.
@@ -289,7 +317,8 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     const [url,assets]=await retained;
     if(finished)return;
-    executionUrl=url;
+    executionUrl=url;executionAssets=assets;
+    if(primeVm&&(prefetch||precompile)&&m.prepareNext===true)primeExecution(url,assets);
     if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
@@ -310,11 +339,17 @@ addEventListener("message", async (event: MessageEvent) => {
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
       const hadExecutionWorker = Boolean(executionWorker);
+      let guestHasAssets=hadExecutionWorker;
       if(persistentAssetWorker)execution=executionWorker??=startWorker(url);
       else {
         const prepared=takeExecution(url);
         execution=prepared.worker;
         profile.guestPrimed=Number(prepared.primed);
+        if(primeVm){
+          profile.guestVmPrepared=Number(prepared.vmPrepared);
+          if(prepared.vmPrepared)profile.guestVmPrepareMs=Math.round(prepared.vmPrepareMs);
+        }
+        guestHasAssets=prepared.vmPrepared;
       }
       const runId=++nextId;
       let running=false;
@@ -324,7 +359,7 @@ addEventListener("message", async (event: MessageEvent) => {
         else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
         else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
       });
-      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
+      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},guestHasAssets ? undefined : assets);
     };
     if (cached) {
       profile.compilerReused=0;

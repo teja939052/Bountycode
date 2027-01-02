@@ -13,7 +13,7 @@ const origin="https://student.example";
 const source="public class Main { public static void main(String[] args) { System.out.println(42); } }";
 const changed=source.replace("42","43");
 const classBytes=[202,254,186,190,0,0,0,65,0,1];
-function setup({hidden=false,staticCompiler=null,loadRuntime}={}) {
+function setup({hidden=false,staticCompiler=null,primeVm=false,deviceMemory=8,hardwareConcurrency=8,loadRuntime}={}) {
   const events=[],workers=[],messages=[],timers=new Map();
   let timerId=0,clock=0,loads=0;
   const parent={postMessage(message,target){messages.push({message,target});}};
@@ -29,7 +29,8 @@ function setup({hidden=false,staticCompiler=null,loadRuntime}={}) {
     __BOUNTYFORGE_PARENTS__:[origin],__BOUNTYFORGE_PARENT_SUFFIXES__:[],
     __BOUNTYFORGE_FRESH_REACTOR__:false,__BOUNTYFORGE_SHARE_MODULES__:false,
     __BOUNTYFORGE_PERSISTENT_ASSETS__:false,__BOUNTYFORGE_RESOURCE_LIMITS__:false,
-    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,
+    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,
+    navigator:{deviceMemory,hardwareConcurrency},
     Worker,parent,document,location:{href:"https://runtime.example/ristretto/bountyforge/"},
     URL,TextEncoder,Uint8Array,crypto:webcrypto,WebAssembly,
     addEventListener(name,fn){events.push([name,fn]);},
@@ -198,4 +199,68 @@ test("certified static compiler draft produces class-cache hits, not a second co
   await h.request("run","trace",source,{trace:true});
   assert.equal(compiler.requests.length,2);
   assert.equal(compiler.last().source,source+"\n// instrumented");
+});
+
+test("opt-in empty VM warms with assets only, then accepts exactly one cached guest without resending assets",async()=>{
+  const h=setup({primeVm:true,loadRuntime:()=>[["jdk.zip",new Uint8Array([1,2,3])]]});
+  assert.equal(h.messages[0].message.javaPrimeVm,true);
+  await h.request("precompile","draft",source,{stdin:"secret input"});
+  const [spare,compiler]=h.workers;
+  assert.equal(spare.requests.length,1);
+  assert.equal(spare.requests[0].prepareExecution,true);
+  assert.equal(spare.requests[0].request,undefined);
+  assert.deepEqual([...spare.requests[0].assets[0][1]],[1,2,3]);
+  assert.equal(compiler.last().action,"compile");
+  assert.equal(compiler.last().stdin,"");
+  spare.emit({type:"prepare-ready",elapsedMs:1234});
+  h.compile(compiler);
+  await h.request("run","first",source,{stdin:"41"});
+  assert.equal(spare.last().action,"run");
+  assert.equal(spare.last().stdin,"41");
+  assert.equal(spare.requests.at(-1).assets,undefined);
+  h.run(spare,"42");
+  assert.equal(spare.terminated,true);
+  const profile=h.received("first","runtime-profile").at(-1).phases;
+  assert.equal(profile.classCacheHit,1);
+  assert.equal(profile.guestVmPrepared,1);
+  assert.equal(profile.guestVmPrepareMs,1234);
+  const next=h.workers.at(-1);
+  assert.notEqual(next,spare);
+  assert.equal(next.requests[0].prepareExecution,true);
+  assert.equal(next.requests[0].request,undefined);
+  next.emit({type:"prepare-ready",elapsedMs:900});
+  await h.request("run","second",source,{stdin:"99"});
+  assert.equal(next.last().stdin,"99");
+  h.run(next,"100");
+  assert.equal(next.terminated,true);
+  assert.equal(compiler.requests.length,1);
+});
+
+test("pending or failed VM preparation falls back to the normal disposable cold path",async()=>{
+  for(const failed of [false,true]){
+    const h=setup({primeVm:true,loadRuntime:()=>[["jdk.zip",new Uint8Array([1])]]});
+    await h.request("precompile","draft");
+    const [spare,compiler]=h.workers;
+    h.compile(compiler);
+    if(failed)spare.emit({type:"prepare-failed"});
+    await h.request("run","fallback");
+    assert.equal(spare.terminated,true);
+    assert.equal(spare.requests.length,1);
+    const cold=h.workers.at(-1);
+    assert.notEqual(cold,spare);
+    assert.equal(cold.last().action,"run");
+    assert.equal(cold.requests[0].assets.length,1);
+    h.run(cold,"42");
+    assert.equal(h.received("fallback","runtime-profile").at(-1).phases.guestVmPrepared,0);
+  }
+});
+
+test("empty VM preparation is not attempted without known memory and CPU capacity",async()=>{
+  for(const platform of [{deviceMemory:4},{hardwareConcurrency:2},{deviceMemory:0}]){
+    const h=setup({primeVm:true,...platform});
+    await h.request("precompile","draft");
+    assert.equal(h.workers.length,1);
+    h.compile(h.workers[0]);
+    assert.equal(h.workers.length,1);
+  }
 });

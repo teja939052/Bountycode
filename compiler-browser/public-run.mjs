@@ -9,6 +9,7 @@ const editDelay = Number(process.env.BOUNTYFORGE_EDIT_PAUSE_MS || 0);
 assert(Number.isInteger(repeats) && repeats >= 2 && repeats <= 100);
 assert(Number.isSafeInteger(editDelay) && editDelay >= 0 && editDelay <= 60000);
 const gate = process.env.BOUNTYFORGE_REQUIRE_SPEED_GATE === 'true';
+const requirePrimedJava = process.env.BOUNTYFORGE_REQUIRE_PRIMED_JAVA === 'true';
 const entry = process.env.BOUNTYFORGE_EXPECT_ENTRY;
 const expectedInventory = process.env.BOUNTYFORGE_EXPECT_INVENTORY_SHA256;
 const budgets = {c:1000,cpp:1000,python:250,java:250};
@@ -134,6 +135,11 @@ try {
         });
         const bodies = await Promise.all(transfers.slice(from));
         timings.push(runMs);
+        if(requirePrimedJava && lang==='java' && i>0){
+          assert.equal(profile?.guestVmPrepared,1,'Warm Java sample did not consume a ready empty JVM');
+          assert(Number.isFinite(profile?.['executionStage_execution-vm-prepared']), 'Missing trusted Rust prepared-VM marker');
+          assert(Number.isFinite(profile?.guestVmPrepareMs), 'Missing background VM preparation timing');
+        }
         console.log(JSON.stringify({lang,input,beforeRunMs,runMs,wallMs,result,assets,bodies,violations,profile}));
       }
       const warm = timings.slice(1).sort((a,b)=>a-b);
@@ -142,7 +148,7 @@ try {
       const speedPass=p95<budgets[lang];
       console.log(JSON.stringify({lang,editDelay,metric:'browser-click-to-output-dom-ms',
         first:timings[0],warmSamples:warm.length,p50:percentile(.5),p95,max:warm.at(-1),
-        budgetMs:budgets[lang],speedPass,gate,expectedInventory}));
+        budgetMs:budgets[lang],speedPass,gate,requirePrimedJava,expectedInventory}));
       assert(assets > 0);
       await verifyInventory(page);
       if (gate) assert(speedPass,`${lang} warm p95 ${p95}ms exceeds strict ${budgets[lang]}ms target`);

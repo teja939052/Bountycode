@@ -12,6 +12,7 @@ on:
       - "frontend/src/components/bountyforge/**"
       - "compiler-browser/host/bountyforge/**"
       - "compiler-browser/java/**"
+      - "compiler-browser/build-host.mjs"
       - "compiler-browser/full-python-trace-smoke.mjs"
       - "compiler-browser/python-worker-lifecycle.test.mjs"
       - "frontend/src/components/bc2/content_enrichment_v2/javaScannerCursor*"
@@ -47,10 +48,32 @@ jobs:
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
       - name: Real Python trace and host protocol regressions
         working-directory: .
-        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend
         run: npm run typecheck
       - name: Build compiler and application bundles
         run: npm run build
+  java-prime-runner-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact Java runner source
+        uses: actions/checkout@v4
+        with:
+          repository: theseus-rs/ristretto
+          ref: bbdaa31e1c0761cb10c019d67e80d3484429f4e0
+          path: ristretto-prime-check
+          persist-credentials: false
+      - name: Verify and apply production source-patch functions
+        run: node compiler-browser/java/prime-execution-source-check.mjs ristretto-prime-check/web/runner/src/lib.rs ristretto-prime-check/web/runner/src/lib.rs
+      - name: Compile-check experimental Java runner for the browser WASI target
+        working-directory: ristretto-prime-check
+        run: cargo check --locked -p ristretto_playground --target wasm32-wasip3
