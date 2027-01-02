@@ -412,6 +412,7 @@ def test_existing_age_source_uses_positive_ages_and_consistent_time_shifts():
 
 def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
     """Audit original draft rows without emitting their choices or keys."""
+    import math
     import re
 
     pack = QA
@@ -424,6 +425,9 @@ def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
         "QA-453": "2c13a3ef103d20ae42c9f133e75778f809befb69da36a3721d1722cd857c5f90",
         "QA-454": "55c5e01c77fd8ddb7416f82e386a6980d9f002421257e491e7f79f5c3772e13c",
         "QA-455": "49abf66963a6dcc43623ff6b6dec62d6321604dafa0111a5ea4e1c373abe95ac",
+        "QA-456": "9a353a3185c03fe24f85f67f84bcd90c34c557d591c6abb3476ca9261b818b5e",
+        "QA-457": "a861f4e1319dc3100f84406e7747249cdcca8b84f444f41baff945f3a7984f07",
+        "QA-458": "653a0cdc86c9ebfc234a9db19a8714fcf3c59e548681b12e9c9a2d2f93bf66d6",
     }
     from scripts.audit_aptitude_intake import _source_projection
 
@@ -462,6 +466,31 @@ def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
                 raise AssertionError(f"{identifier}: invalid selling amount or rate")
             total_cost = selling / (1 + profit / 100) + selling / (1 - loss / 100)
             expected = (2 * selling - total_cost) / total_cost * 100
+        elif identifier == "QA-456" and len(numbers) == 5:
+            first, second, moved, new_first, new_second = numbers
+            denominator = new_second * first - new_first * second
+            if min(numbers) <= 0 or denominator == 0:
+                raise AssertionError(f"{identifier}: invalid ratio constraints")
+            scale = moved * (new_second + new_first) / denominator
+            if scale.denominator != 1 or first * scale - moved <= 0 or second * scale + moved <= 0:
+                raise AssertionError(f"{identifier}: invalid team-size solution")
+            expected = (first + second) * scale
+        elif identifier == "QA-457" and len(numbers) == 5:
+            first, second, third, fourth, total = numbers
+            if min(numbers) <= 0:
+                raise AssertionError(f"{identifier}: invalid ratios or total")
+            expected = total * second * fourth / (first * third + second * third + second * fourth)
+        elif identifier == "QA-458" and len(numbers) == 4:
+            r1, m1, r2, m2 = numbers
+            if any(value.denominator != 1 for value in numbers):
+                raise AssertionError(f"{identifier}: noninteger remainder parameters")
+            r1, m1, r2, m2 = map(int, numbers)
+            if not (m1 > 1 and m2 > 1 and 0 <= r1 < m1 and 0 <= r2 < m2):
+                raise AssertionError(f"{identifier}: invalid remainder constraints")
+            solutions = [x for x in range(1, math.lcm(m1, m2) + 1) if x % m1 == r1 and x % m2 == r2]
+            if len(solutions) != 1:
+                raise AssertionError(f"{identifier}: no unique residue in the cycle")
+            expected = Fraction(solutions[0])
         else:
             raise AssertionError(f"{identifier}: unexpected numeric structure")
         choices = []
@@ -479,6 +508,11 @@ def test_existing_percentage_source_reviews_are_hash_bound_and_exact():
                     choices.append(Fraction(0))
                 else:
                     raise AssertionError(f"{identifier}: unsupported choice semantics")
+            elif identifier in {"QA-456", "QA-457", "QA-458"}:
+                match = re.fullmatch(r"([\d,]+)(?:\s+(?:units|members|people))?", choice.strip(), flags=re.I)
+                if not match:
+                    raise AssertionError(f"{identifier}: unsupported numeric choice format")
+                choices.append(Fraction(match.group(1).replace(",", "")))
             else:
                 match = re.fullmatch(r"(?:Rs\.?\s*)?(-?[\d,]+(?:\.\d+)?)\s*%?", choice.strip())
                 if not match:
