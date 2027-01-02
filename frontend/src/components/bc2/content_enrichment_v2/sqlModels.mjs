@@ -537,4 +537,16 @@ function sqlIndexMaintenance(input){
   return {frames,result:maintained,rows:structures};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance};
+function sqlExplainSemantics(input){
+  const command=String(input.command??"EXPLAIN");
+  if(!["EXPLAIN","EXPLAIN ANALYZE"].includes(command))throw Error("Choose EXPLAIN or EXPLAIN ANALYZE.");
+  const analyzes=command==="EXPLAIN ANALYZE",result=analyzes?"EXECUTES QUERY; REQUIRES LIVE DB":"PLANNED STRATEGY ONLY";
+  const frames=[
+    frame("Choose inspection command",`${command} requests plan information. Exact syntax and support vary by DBMS.`,[{id:1,command}]),
+    frame(analyzes?"Execution behavior":"Plan behavior",analyzes?"EXPLAIN ANALYZE executes the statement in supporting DBMSs and reports observed information; this teaching model does not execute it.":"EXPLAIN requests a planned strategy; it does not provide this model with a real plan.",[{id:1,behavior:result}]),
+    frame("Avoid invented plan evidence","Actual operators, estimates, runtime and row counts require the target DBMS and its EXPLAIN output.",[{id:1,plan:"not fetched"}]),
+  ];
+  return {frames,result};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey,sqlUniqueConstraint,sqlCheckConstraint,sqlInsertExplicit,sqlUpdate,sqlDelete,sqlCreateTable,sqlTransactionDecision,sqlSavepoint,sqlIndexPrefix,sqlIndexMaintenance,sqlExplainSemantics};

@@ -1,7 +1,7 @@
 /** Public formative predictions compare the actual computed outcome, not a
  * JavaScript object stringification or a hidden assessment key. */
 export type PredictionValue = number|string|boolean|null|(number|string|boolean|null)[];
-export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count"|"composite-join-keys"|"join-row-count"|"self-join-reporting-ids"|"scalar-subquery-result"|"in-subquery-truth"|"derived-table-group-count"|"cte-row-count"|"exists-customer-ids"|"correlated-mean-ids"|"all-comparison-truth"|"union-row-count"|"primary-key-accepted-count"|"foreign-key-accepted-count"|"unique-accepted-count"|"check-accepted-count"|"insert-row-count"|"updated-row-count"|"deleted-row-count"|"created-table-row-count"|"transaction-decision"|"savepoint-result"|"index-prefix-length"|"index-maintenance-count";
+export type PredictionProjection = "promoted-and-stored"|"break-even-units"|"last-iterator-request"|"acyclic"|"group-keys"|"stored-row-count"|"composite-join-keys"|"join-row-count"|"self-join-reporting-ids"|"scalar-subquery-result"|"in-subquery-truth"|"derived-table-group-count"|"cte-row-count"|"exists-customer-ids"|"correlated-mean-ids"|"all-comparison-truth"|"union-row-count"|"primary-key-accepted-count"|"foreign-key-accepted-count"|"unique-accepted-count"|"check-accepted-count"|"insert-row-count"|"updated-row-count"|"deleted-row-count"|"created-table-row-count"|"transaction-decision"|"savepoint-result"|"index-prefix-length"|"index-maintenance-count"|"explain-mode";
 type ModelOutcome={result:unknown;rows?:unknown};
 const scalar=(x:unknown):x is number|string|boolean|null => x===null||typeof x==="string"||typeof x==="boolean"||(typeof x==="number"&&Number.isFinite(x));
 export function projectPrediction(run:ModelOutcome,projection?:PredictionProjection):PredictionValue {
@@ -38,6 +38,7 @@ export function projectPrediction(run:ModelOutcome,projection?:PredictionProject
   case "savepoint-result":value=result;break;
   case "index-prefix-length":value=result;break;
   case "index-maintenance-count":value=result;break;
+  case "explain-mode":value=result;break;
  }
  if(scalar(value))return value;
  if(Array.isArray(value)&&value.every(scalar))return value;

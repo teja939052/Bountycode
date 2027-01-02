@@ -409,3 +409,12 @@ it("renders additional index maintenance for writes",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Indexes maintained by this mutation: 3");
   expect(screen.getByRole("region",{name:"Trace index storage and write work"})).toBeTruthy();
 });
+
+
+it("renders EXPLAIN without claiming a real plan",async()=>{
+  render(<ConceptExperiment skill="sql.indexes" lessonId="kinetic.sql.extension.084.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict EXPLAIN behavior"),{target:{value:"PLANNED STRATEGY ONLY"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Plan inspection mode: PLANNED STRATEGY ONLY");
+  expect(screen.getByRole("region",{name:"Inspect a database execution plan"})).toBeTruthy();
+});

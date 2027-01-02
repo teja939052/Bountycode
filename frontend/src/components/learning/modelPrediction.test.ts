@@ -448,3 +448,14 @@ it("shows index maintenance tradeoffs without inventing performance cost",()=>{
  expect(run("INSERT","0").result).toBe(0);
  expect(run("INSERT").frames.at(-1).detail).toContain("No actual query plan or runtime cost is predicted");
 });
+
+
+it("distinguishes planned strategy from execution without fabricating a plan",()=>{
+ const plan=runLab("sqlExplainSemantics",{command:"EXPLAIN"});
+ const analyze=runLab("sqlExplainSemantics",{command:"EXPLAIN ANALYZE"});
+ expect(plan.result).toBe("PLANNED STRATEGY ONLY");
+ expect(analyze.result).toBe("EXECUTES QUERY; REQUIRES LIVE DB");
+ expect(plan.frames.at(-1).detail).toContain("Actual operators");
+ expect(analyze.frames[1].detail).toContain("does not execute it");
+ expect(projectPrediction(plan,"explain-mode")).toBe("PLANNED STRATEGY ONLY");
+});

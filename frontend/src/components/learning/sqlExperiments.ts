@@ -155,6 +155,17 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.084.v3":{
+    engine:"sqlExplainSemantics",
+    title:"Inspect a database execution plan",
+    predictionLabel:"Predict EXPLAIN behavior",
+    predictionProjection:"explain-mode",
+    resultLabel:"Plan inspection mode",
+    fields:[
+      {key:"command",label:"Plan inspection command",initial:"EXPLAIN",help:"EXPLAIN requests a plan; EXPLAIN ANALYZE executes the statement in supporting DBMSs. Actual plan details require a live DBMS and differ by dialect."},
+    ],
+  },
+
   "kinetic.sql.extension.083.v3":{
     engine:"sqlIndexMaintenance",
     title:"Trace index storage and write work",
