@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "verbal.prism.memo.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "verbal.business_communication",
   "title": "multi-source workplace memo",
   "estimated_minutes": 20,
@@ -48,7 +48,7 @@
                 "order": "A",
                 "deadline": "tomorrow",
                 "parts": "ready",
-                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+                "interpretation": "The order matches the due-date priority and its parts are confirmed ready."
               },
               {
                 "order": "B",
@@ -60,7 +60,7 @@
                 "order": "C",
                 "deadline": "tomorrow",
                 "parts": "unknown",
-                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+                "interpretation": "It matches the priority, but parts readiness is unknown."
               }
             ],
             "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
@@ -140,7 +140,7 @@
                 "order": "A",
                 "deadline": "tomorrow",
                 "parts": "ready",
-                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+                "interpretation": "The order matches the due-date priority and its parts are confirmed ready."
               },
               {
                 "order": "B",
@@ -152,7 +152,7 @@
                 "order": "C",
                 "deadline": "tomorrow",
                 "parts": "unknown",
-                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+                "interpretation": "It matches the priority, but parts readiness is unknown."
               }
             ],
             "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
@@ -186,9 +186,9 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Which order can be started under stated priority and readiness facts? Explain what remains unknown.",
+      "objective": "Which order is due tomorrow and has confirmed ready parts? Explain what remains unknown.",
       "parameters": {
-        "prompt": "Which order can be started under stated priority and readiness facts? Explain what remains unknown.",
+        "prompt": "Which order is due tomorrow and has confirmed ready parts? Explain what remains unknown.",
         "model_inputs": {
           "passage": "Memo: prioritize orders due tomorrow. Table: order A due tomorrow, parts ready; order B due today, parts missing; order C due tomorrow, parts status unknown.",
           "columns": [
@@ -221,7 +221,7 @@
                 "order": "A",
                 "deadline": "tomorrow",
                 "parts": "ready",
-                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+                "interpretation": "The order matches the due-date priority and its parts are confirmed ready."
               },
               {
                 "order": "B",
@@ -233,7 +233,7 @@
                 "order": "C",
                 "deadline": "tomorrow",
                 "parts": "unknown",
-                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+                "interpretation": "It matches the priority, but parts readiness is unknown."
               }
             ],
             "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
@@ -251,8 +251,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "A is due tomorrow and ready; C is due tomorrow but readiness is unknown.",
-        "Name what can be started and state what remains unresolved."
+        "A is due tomorrow and its parts are ready; C is due tomorrow but parts readiness is unknown.",
+        "Identify the record meeting both stated conditions without assuming other requirements for starting."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -302,7 +302,7 @@
                 "order": "A",
                 "deadline": "tomorrow",
                 "parts": "ready",
-                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+                "interpretation": "The order matches the due-date priority and its parts are confirmed ready."
               },
               {
                 "order": "B",
@@ -314,7 +314,7 @@
                 "order": "C",
                 "deadline": "tomorrow",
                 "parts": "unknown",
-                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+                "interpretation": "It matches the priority, but parts readiness is unknown."
               }
             ],
             "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
@@ -534,7 +534,7 @@
                 "order": "A",
                 "deadline": "tomorrow",
                 "parts": "ready",
-                "interpretation": "Priority matches and readiness is confirmed; it can be started under the stated facts."
+                "interpretation": "The order matches the due-date priority and its parts are confirmed ready."
               },
               {
                 "order": "B",
@@ -546,7 +546,7 @@
                 "order": "C",
                 "deadline": "tomorrow",
                 "parts": "unknown",
-                "interpretation": "It matches the priority, but readiness is unknown; do not assume it can be started."
+                "interpretation": "It matches the priority, but parts readiness is unknown."
               }
             ],
             "summary": "A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."
