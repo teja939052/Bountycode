@@ -15,5 +15,13 @@ class TestEngine(unittest.TestCase):
     def test_invalid(self):
         for x in ['NaN','Infinity',True,-1]:
             with self.assertRaises(ValueError): scenario(x)
+    def test_equal_bases_do_not_imply_which_base_was_used(self):
+        s = scenario(100, 0, 20)
+        question = probe(s)
+        self.assertEqual(question['options'], ['100'])
+        self.assertIn('cannot distinguish', question['prompt'])
+        self.assertEqual(evaluate_probe(s, 100, ['original_base']), 'uncertain')
+        self.assertEqual(evaluate_probe(s, 100, ['unclassified']), 'uncertain')
+
     def test_no_forced_diagnosis(self): self.assertEqual(diagnose(scenario(),42)['candidates'],['unclassified'])
 if __name__=='__main__': unittest.main()
