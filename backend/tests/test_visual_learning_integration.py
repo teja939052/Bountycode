@@ -133,6 +133,10 @@ class VisualLearningIntegrationTest(unittest.TestCase):
                                   {"value": 0.5, "label": "half", "status": "focus"}]}
         self.assertEqual(graphic(proportion), proportion)
         self.assertEqual(graphic(number_line), number_line)
+        compass = {"kind": "compass", "label": "Arrow", "orientation_degrees": 270}
+        self.assertEqual(graphic(compass), compass)
+        self.assertIsNone(graphic({**compass, "orientation_degrees": 45}))
+        self.assertIsNone(graphic({**compass, "answer": "left"}))
         self.assertIsNone(graphic({**proportion, "percent": 101}))
         self.assertIsNone(graphic({**proportion, "answer": 36}))
         self.assertIsNone(graphic({**number_line, "points": [number_line["points"][0],

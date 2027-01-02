@@ -6,9 +6,7 @@ export type VisualGraphic =
  | {kind:"indexed_array";label:string;items:string[];changed:number[]}
  | {kind:"network";nodes:{id:string;label:string;x:number;y:number;status?:"idle"|"active"|"checked"|"match"}[];edges:{from:string;to:string}[];directed:boolean}
  | {kind:"coordinates";x:number;y:number;extent:number}
- // Computed teaching-only analytical series. Not an observed benchmark or
- // authorization for the server to send private visual solution material.
- | {kind:"analytical_growth";label:string;unit:string;focus:number;series:{name:string;formula:string;points:{n:number;value:number}[]}[]}
+ | {kind:"compass";label:string;orientation_degrees:0|90|180|270}
  | {kind:"clock";hour:number;minute:number}
  | {kind:"proportion_bar";label:string;base:number;percent:number}
  | {kind:"number_line";label:string;min:number;max:number;points:{value:number;label:string;status?:"given"|"focus"|"comparison"}[]};

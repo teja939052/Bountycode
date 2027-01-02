@@ -150,6 +150,16 @@ describe("VisualReplay",()=>{
     fireEvent.click(screen.getByRole("button",{name:"Previous"}));
     expect(screen.getByText("Initial input")).toBeTruthy();
   });
+  it("renders table visuals supplied by the shared teaching frame adapter",()=>{
+    render(<VisualReplay frames={[{layout:"relation",caption:"A changed relation.",cells:[],visuals:[{
+      kind:"table",label:"Relation state",headers:["Key","Value"],rows:[["A","NULL"],["A","7"]],row_ids:["left-1","left-1"],stage:"After left join",
+    }]}]} title="Relation"/>);
+    const table=screen.getByRole("table",{name:"Relation state"});
+    expect(within(table).getByText("After left join")).toBeTruthy();
+    expect(within(table).getAllByText("A")).toHaveLength(2);
+    expect(within(table).getByText("NULL")).toBeTruthy();
+    expect(within(table).getByText("7")).toBeTruthy();
+  });
   it("renders proportion bars and number lines with accessible numerical labels",()=>{
     render(<VisualReplay title="Quantitative models" frames={[{layout:"relation",caption:"Compare a part with its base.",cells:[],
       visual:{kind:"proportion_bar",label:"Requested share",base:240,percent:15},visuals:[{
@@ -161,16 +171,6 @@ describe("VisualReplay",()=>{
     const line=screen.getByRole("img",{name:"Locate the comparison values: zero at 0, half at 0.5, whole at 1"});
     expect(within(line).getByText("half")).toBeTruthy();
     expect(line.querySelector('[data-status="focus"]')).toBeTruthy();
-  });
-  it("renders table visuals supplied by the shared teaching frame adapter",()=>{
-    render(<VisualReplay frames={[{layout:"relation",caption:"A changed relation.",cells:[],visuals:[{
-      kind:"table",label:"Relation state",headers:["Key","Value"],rows:[["A","NULL"],["A","7"]],row_ids:["left-1","left-1"],stage:"After left join",
-    }]}]} title="Relation"/>);
-    const table=screen.getByRole("table",{name:"Relation state"});
-    expect(within(table).getByText("After left join")).toBeTruthy();
-    expect(within(table).getAllByText("A")).toHaveLength(2);
-    expect(within(table).getByText("NULL")).toBeTruthy();
-    expect(within(table).getByText("7")).toBeTruthy();
   });
 });
 
@@ -185,4 +185,11 @@ it("shows active window cells and updates them while stepping",()=>{
  fireEvent.click(screen.getByRole("button",{name:"Next"}));
  expect(screen.getByText("1 · active").closest(".vr-cell")).toHaveAttribute("data-active","true");
  expect(screen.queryByText("0 · active")).toBeNull();
+});
+
+it("renders a compass orientation with an accessible direction and angle",()=>{
+  render(<VisualReplay title="Arrow rotation" frames={[{layout:"timeline",caption:"After the third turn",cells:[{label:"Direction",value:"left"}],
+    visual:{kind:"compass",label:"Arrow",orientation_degrees:270}}]}/>);
+  expect(screen.getByRole("img",{name:"Arrow: arrow facing left, 270 degrees clockwise from up"})).toBeTruthy();
+  expect(screen.getByText("W")).toBeTruthy();
 });

@@ -19,6 +19,10 @@ def graphic(raw):
     def number(x,low,high):
         return type(x) in (int,float) and low<=x<=high and math.isfinite(x)
     kind=raw.get("kind")
+    if kind=="compass" and set(raw)=={"kind","label","orientation_degrees"}:
+        if (text(raw["label"],32) and type(raw["orientation_degrees"]) is int
+                and raw["orientation_degrees"] in (0,90,180,270)):
+            return deepcopy(raw)
     if kind=="proportion_bar" and set(raw)=={"kind","label","base","percent"}:
         if (text(raw["label"],32) and number(raw["base"],0.000001,10**9)
                 and number(raw["percent"],0,100)):

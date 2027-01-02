@@ -262,3 +262,29 @@ def test_causal_candidate_shows_alternative_graphs_after_prediction():
 class TestCausalReasoningReveal(unittest.TestCase):
     def test_causal_alternatives_are_visualized_after_prediction(self):
         test_causal_candidate_shows_alternative_graphs_after_prediction()
+
+\ndef test_rotation_candidate_gates_three_turn_compass_trace():
+    package = _load("reasoning.prism.visual_rotation.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.rotation_feel", "title": "Feel",
+            "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Orientation can change",
+        "selected_option_id": "yes",
+    })
+    assert error is None
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters, reveal_reasoning_models=True)
+    assert [frame["visual"]["orientation_degrees"] for frame in view["evidence_frames"]] == [0,90,180,270]
+    broken = package.activities[4]
+    comparison = teaching_view(broken.parameters, reveal_reasoning_models=True)["evidence_frames"][-2:]
+    assert [frame["visual"]["orientation_degrees"] for frame in comparison] == [180,270]
+    transfer = package.activities[5]
+    transfer_frames = teaching_view(transfer.parameters,reveal_reasoning_models=True)["evidence_frames"]
+    assert transfer_frames[-1]["visual"]["orientation_degrees"] == 90
+
+class TestRotationReasoningReveal(unittest.TestCase):
+    def test_rotation_compass_trace_and_comparison(self):
+        test_rotation_candidate_gates_three_turn_compass_trace()
