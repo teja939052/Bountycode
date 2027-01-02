@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.059.v3":{
+    engine:"sqlInSubquery",
+    title:"Trace IN subquery membership",
+    predictionLabel:"Predict the IN result (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"in-subquery-truth",
+    resultLabel:"IN membership truth",
+    fields:[
+      {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
+      {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
+    ],
+  },
+
   "kinetic.sql.extension.058.v3":{
     engine:"sqlScalarSubquery",
     title:"Check scalar subquery cardinality",

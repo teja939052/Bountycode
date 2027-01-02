@@ -107,4 +107,31 @@ function sqlScalarSubquery(input){
   return {frames,result};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery};
+function sqlInSubquery(input){
+  const raw=String(input.values??"").trim();
+  const values=raw?raw.split(",").map(value=>value.trim().toUpperCase()==="NULL"?null:whole(value,-100000,100000)):[];
+  if(values.length>12)throw Error("Use at most 12 subquery result rows.");
+  const candidateRaw=String(input.candidate??"").trim();
+  const candidate=candidateRaw.toUpperCase()==="NULL"?null:whole(candidateRaw,-100000,100000);
+  const frames=[frame("Read the subquery result","IN compares the candidate with each value in the one-column result; NULL comparisons can be UNKNOWN.",values.map((value,index)=>({id:index+1,value})))];
+  let result;
+  if(values.length===0){
+    result="FALSE";
+    frames.push(frame("Check empty membership","No row can match, so IN an empty subquery is FALSE, including when the candidate is NULL.",[{id:1,candidate,value:"empty set",membership:result}]));
+  }else if(candidate===null){
+    result="UNKNOWN";
+    frames.push(frame("Compare NULL candidate","NULL equals no value as TRUE; with a nonempty subquery, membership is UNKNOWN.",[{id:1,candidate:"NULL",value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else if(values.includes(candidate)){
+    result="TRUE";
+    frames.push(frame("Find a matching value",candidate+" matches a non-NULL subquery value, so IN is TRUE.",[{id:1,candidate,value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else if(values.includes(null)){
+    result="UNKNOWN";
+    frames.push(frame("No match, but NULL is present","No value matches, and comparing with a subquery NULL is UNKNOWN; WHERE does not keep this row.",[{id:1,candidate,value:values.map(value=>value??"NULL").join(", "),membership:result}]));
+  }else{
+    result="FALSE";
+    frames.push(frame("No membership match","Every non-NULL value differs from the candidate, so IN is FALSE.",[{id:1,candidate,value:values.join(", "),membership:result}]));
+  }
+  return {frames,result};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery};

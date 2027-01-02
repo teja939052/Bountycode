@@ -185,3 +185,16 @@ it("models scalar subquery zero, one, and multiple row cardinality",()=>{
  expect(many.frames.at(-1).detail).toContain("cannot return more than one row");
  expect(()=>runLab("sqlScalarSubquery",{values:Array(13).fill("1").join(",")})).toThrow("Use at most 12 subquery result rows.");
 });
+
+
+it("models SQL IN subquery TRUE, FALSE, and UNKNOWN including NULL",()=>{
+ const run=(candidate,values)=>runLab("sqlInSubquery",{candidate,values});
+ expect(projectPrediction(run("7","2,7,NULL"),"in-subquery-truth")).toBe("TRUE");
+ expect(run("7","2,7,NULL").result).toBe("TRUE");
+ expect(run("7","2,NULL").result).toBe("UNKNOWN");
+ expect(run("7","2,3").result).toBe("FALSE");
+ expect(run("NULL","2,3").result).toBe("UNKNOWN");
+ expect(run("NULL","").result).toBe("FALSE");
+ expect(run("7","").result).toBe("FALSE");
+ expect(()=>run("7",Array(13).fill("1").join(","))).toThrow("Use at most 12 subquery result rows.");
+});

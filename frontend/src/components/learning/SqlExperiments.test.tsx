@@ -183,3 +183,12 @@ it("renders the scalar subquery cardinality experiment",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Scalar subquery result: 42");
   expect(screen.getByRole("region",{name:"Check scalar subquery cardinality"})).toBeTruthy();
 });
+
+
+it("renders IN subquery membership with SQL NULL truth",async()=>{
+  render(<ConceptExperiment skill="sql.subqueries" lessonId="kinetic.sql.extension.059.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the IN result (TRUE, FALSE, or UNKNOWN)"),{target:{value:"TRUE"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. IN membership truth: TRUE");
+  expect(screen.getByRole("region",{name:"Trace IN subquery membership"})).toBeTruthy();
+});
