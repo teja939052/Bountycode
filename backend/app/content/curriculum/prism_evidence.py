@@ -131,8 +131,21 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
     source=evidence_source(parameters)
     if recipe=="language_evidence":
         if model.get("rows") and model.get("columns"):
-            return [frame("Read the memo separately from the records.",[("Memo",model["passage"])],"passage"),
+            frames=[frame("Read the memo separately from the records.",[("Memo",model["passage"])],"passage"),
                     *[frame("Read one record without assuming missing values.",zip(model["columns"],row),"array") for row in model["rows"]]]
+            analysis=model.get("decision_trace")
+            if (reveal_reasoning_models and isinstance(analysis,dict)
+                    and isinstance(analysis.get("rows"),list) and len(analysis["rows"])<=12
+                    and isinstance(analysis.get("summary"),str) and analysis["summary"]):
+                for item in analysis["rows"]:
+                    if (not isinstance(item,dict) or set(item)!={"order","deadline","parts","interpretation"}
+                            or any(not isinstance(item[key],str) or not item[key] for key in item)):
+                        continue
+                    frames.append(frame("Cross-reference the instruction and this record.",
+                        [("Order",item["order"]),("Deadline",item["deadline"]),("Parts",item["parts"]),
+                         ("Interpretation",item["interpretation"])],"array"))
+                frames.append(frame("Check whether the evidence selects a unique action.",[("Conclusion",analysis["summary"])],"relation"))
+            return frames
         if "sentences" in model:
             frames=[frame("Compare sentence links, not a guessed unique ordering.",model["sentences"].items(),"passage"),
                     frame("Test the explicit ordering constraints.",[(f"Constraint {i+1}",c) for i,c in enumerate(model["constraints"])],"flow")]

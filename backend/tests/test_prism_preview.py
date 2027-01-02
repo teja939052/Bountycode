@@ -617,3 +617,30 @@ def test_vocabulary_context_explains_option_evidence_and_break_counterfactual():
 class TestVocabularyContextEvidence(unittest.TestCase):
     def test_context_option_status_and_word_swap(self):
         test_vocabulary_context_explains_option_evidence_and_break_counterfactual()
+
+
+def test_multisource_memo_cross_references_readiness_and_tie_ambiguity():
+    package = _load("verbal.prism.memo.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.memo_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Deadline is not readiness", "selected_option_id": "no"})
+    assert error is None
+    assert not any("Interpretation" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    predicted = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    interpretations = [frame for frame in predicted if any(cell["label"] == "Interpretation" for cell in frame["cells"])]
+    assert len(interpretations) == 3
+    assert "readiness is unknown" in interpretations[2]["cells"][3]["value"]
+    summary = [cell["value"] for frame in predicted for cell in frame["cells"] if cell["label"] == "Conclusion"]
+    assert summary == ["A is confirmed ready. C is due tomorrow but readiness is unknown, so do not assume it is ready."]
+
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    summary = [cell["value"] for frame in broken for cell in frame["cells"] if cell["label"] == "Conclusion"]
+    assert summary == ["A and C are both due tomorrow and ready. Without a tie rule, the memo does not select one unique order."]
+
+
+class TestMemoCrossReference(unittest.TestCase):
+    def test_unknown_readiness_and_nonunique_break_are_preserved(self):
+        test_multisource_memo_cross_references_readiness_and_tie_ambiguity()
