@@ -226,3 +226,29 @@ def test_package_inventory_reports_schema_paths_without_echoing_invalid_values(t
                             "lesson_id", "skill_id"],
     }]
     assert "PRIVATE INVALID INPUT SENTINEL" not in json.dumps(report["schema_rejected_packages"])
+
+
+def test_schema_reject_diagnostics_stay_out_of_mechanical_cache(tmp_path):
+    directory = tmp_path / "packages"
+    directory.mkdir()
+    (directory / "broken.json").write_text(json.dumps({
+        "schema_version": 1,
+        "title": "PRIVATE INVALID INPUT SENTINEL",
+    }), encoding="utf-8")
+    cache_dir = tmp_path.parent / f"{tmp_path.name}-validation-cache"
+    cache = audit.MechanicalValidationCache(cache_dir, tmp_path, "test-context")
+
+    first = audit.package_inventory(directory, {"code.variables"}, cache)
+    second = audit.package_inventory(directory, {"code.variables"}, cache)
+
+    expected = [{
+        "file": "broken.json",
+        "error_types": ["missing"],
+        "error_locations": ["activities", "content_version", "estimated_minutes", "experience",
+                            "lesson_id", "skill_id"],
+    }]
+    assert first["schema_rejected_packages"] == second["schema_rejected_packages"] == expected
+    assert cache.misses == 2
+    assert cache.hits == 0
+    assert not list(cache_dir.glob("*.json"))
+    assert "PRIVATE INVALID INPUT SENTINEL" not in json.dumps(second["schema_rejected_packages"])
