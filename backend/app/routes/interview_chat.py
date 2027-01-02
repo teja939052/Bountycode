@@ -176,12 +176,14 @@ async def _load_own_session(
     assessment_service: PostgresAssessmentService,
     session_id: str,
     user_id: str,
+    *,
+    lock: bool = False,
 ):
     try:
         s_id = UUID(session_id)
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid session ID")
-    chat_session = await assessment_service.get_interview_session(s_id, UUID(user_id))
+    chat_session = await assessment_service.get_interview_session(s_id, UUID(user_id), lock=lock)
     if not chat_session:
         raise HTTPException(status_code=404, detail="Session not found")
     return chat_session, chat_session.attempt_metadata or {}
@@ -228,7 +230,7 @@ async def submit_turn(
     """Submit the candidate's message; returns Captain Byte's next message."""
     assessment_service = PostgresAssessmentService(session)
     chat_session, metadata = await _load_own_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if chat_session.status != "active":
@@ -297,7 +299,7 @@ async def end_session(
     """End the session, produce the evaluation report, feed readiness."""
     assessment_service = PostgresAssessmentService(session)
     chat_session, metadata = await _load_own_session(
-        assessment_service, session_id, user["id"]
+        assessment_service, session_id, user["id"], lock=True
     )
 
     if chat_session.status == "completed":
