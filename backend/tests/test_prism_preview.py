@@ -1450,3 +1450,12 @@ def test_data_sufficiency_rejects_inconsistent_statement_set():
     assert frames[-1]["cells"][2]["value"] == "No positive-integer assignment satisfies this statement set."
     assert frames[-1]["visual"]["rows"] == []
     assert "at least one assignment" in _load("reasoning.data_sufficiency.01").activities[2].hints[1]
+
+
+def test_vocabulary_transfer_counterclaim_uses_conflicting_noise_evidence():
+    activity = _load("verbal.vocabulary_context.01").activities[5]
+    annotations = activity.parameters["model_inputs"]["evidence_annotations"]
+    contradiction = next(item for item in annotations if item["status"] == "Contradicted")
+    assert contradiction["claim"] == "In this sentence, tranquil means loud."
+    assert "quiet" in contradiction["evidence"]
+    assert "quiet-atmosphere" in contradiction["rationale"]
