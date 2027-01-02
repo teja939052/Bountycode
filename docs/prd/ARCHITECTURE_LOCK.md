@@ -1,5 +1,8 @@
 # BountyCode — composable learning intelligence / delivery lock
 
+## Founder update — six-chat continuous delivery (2027-01-02 IST)
+The [six-chat sprint index and assignments](../final-sprint/six-chat/README.md) lock five temporary implementation branches plus `codex/final-teja` as the sole integration branch. Teja remains sole founder; six isolated sessions own programming/execution, DSA/shared visuals, SQL/CS, aptitude/reasoning, canonical learning intelligence, and platform/integration. This explicitly supersedes the older one-active-branch execution instruction and historical owner/time-box text only. Read your assigned prompt and durable checkpoint at each restart. January 2–8 is the sprint target; no daily work cap, no new architecture, no quality/review/eligibility bypass, no production/main/BountyOps or live DB changes. No forced pushes or destructive cleanup. Preserve original PRD, secure content separation, evidence-based measured continuation rule and per-family visual quality review. No mandatory founder Git commands if authorized GitHub tools are available.
+
 ## Founder update — solo execution and creative direction (2027-01-01 IST)
 
 One active product development branch: `codex/final-teja`. Teja owns frontend, backend, content, release engineering and the entire learner journey. Jagadeesh's historical commits and the recovery content work are integrated; the former branch responsibilities in this lock and linked documents now describe engineering boundaries, not people or separate worktrees. No new experimental branches, no architectural renaming. Main, production and BountyOps remain separate and untouched.
