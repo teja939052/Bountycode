@@ -21,7 +21,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Match the complete order-line key",
     predictionLabel:'Predict matched order/line keys (JSON list such as ["1:2","2:1"])',
-    predictionProjection:"composite-join-keys" as const as const,
+    predictionProjection:"composite-join-keys" as const,
     resultLabel:"Composite order-line matches",
     fields:[
       {key:"left",label:"Order ID and line number in table A",initial:"1:1,1:2,2:1",help:"Enter order-id:line-number keys separated by commas."},
@@ -35,7 +35,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Trace one-to-many join rows",
     predictionLabel:"Predict the number of joined rows",
-    predictionProjection:"join-row-count" as const as const,
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in the parent table",initial:"1,2,3",help:"Enter one customer ID per parent row."},
@@ -48,7 +48,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Place scores in half-open bands",
     predictionLabel:"Predict scores that match a band (e.g. [50, 59, 60])",
-    predictionProjection:"group-keys" as const as const,
+    predictionProjection:"group-keys" as const,
     resultLabel:"Scores matched to bands",
     fields:[
       {key:"left",label:"Scores to match",initial:"49,50,59,60,75",help:"Enter scores separated by commas. A score can match more than one overlapping range."},
@@ -62,7 +62,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Use the customer relationship predicate",
     predictionLabel:"Predict joined row count",
-    predictionProjection:"join-row-count" as const as const,
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Joined row count",
     fields:[
       {key:"left",label:"Customer IDs in customer table",initial:"1,2,3",help:"Enter one customer ID per customer row."},
@@ -75,7 +75,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Retain unmatched customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const as const,
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs in the customer table",initial:"1,2,3",help:"Enter every customer ID; LEFT JOIN keeps all of these rows."},
@@ -88,7 +88,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"Filter order matches while retaining customers",
     predictionLabel:"Predict the number of customer rows retained",
-    predictionProjection:"join-row-count" as const as const,
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows retained",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
@@ -103,7 +103,7 @@ export const sqlExperiments={
     engine:"sqlJoin",
     title:"See WHERE reject unmatched left rows",
     predictionLabel:"Predict customer rows after the WHERE filter",
-    predictionProjection:"join-row-count" as const as const,
+    predictionProjection:"join-row-count" as const,
     resultLabel:"Customer rows after WHERE",
     fields:[
       {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
@@ -188,6 +188,75 @@ export const sqlExperiments={
       {key:"left",label:"Inventory item IDs",initial:"A,B,C",help:"Every item appears in the FULL OUTER result."},
       {key:"right",label:"Shipment item IDs",initial:"B,C,D",help:"Matched item IDs appear once; unmatched shipment IDs remain too."},
       {key:"mode",label:"Join type",initial:"FULL",help:"FULL preserves matched rows and unmatched rows from both sides; the missing side is NULL."},
+    ],
+  },,
+  "kinetic.sql.extension.064.v3":{
+    engine:"sqlCorrelatedMean",
+    title:"Compare each employee with their department mean",
+    predictionLabel:"Predict employee IDs above their own department mean",
+    predictionProjection:"correlated-mean-ids" as const,
+    resultLabel:"Employees above department mean",
+    fields:[
+      {key:"employees",label:"Employee:department:salary rows",initial:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL",help:"Each employee is compared with AVG(salary) from that employee's department. NULL salaries are ignored by AVG; an all-NULL department produces NULL."},
+    ],
+  },,
+  "kinetic.sql.extension.063.v3":{
+    engine:"sqlExists",
+    title:"Find customers with no paid order",
+    predictionLabel:"Predict customer IDs with no paid order",
+    predictionProjection:"exists-customer-ids" as const,
+    resultLabel:"Customers with no paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each customer for whom the correlated subquery has no paid row."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",help:"Use order-id:customer-id-or-NULL:amount-or-NULL:status. A NULL customer ID cannot equal an outer customer ID."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"NOT EXISTS checks only whether the correlated query returns rows."},
+      {key:"mode",label:"Existence test",initial:"NOT EXISTS",help:"NOT EXISTS is true only when this customer has no matching paid order."},
+    ],
+  },,
+  "kinetic.sql.extension.062.v3":{
+    engine:"sqlExists",
+    title:"Keep customers with a paid order",
+    predictionLabel:"Predict customer IDs with a paid order",
+    predictionProjection:"exists-customer-ids" as const,
+    resultLabel:"Customers with a paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each qualifying customer at most once."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid",help:"Use order-id:customer-id:amount-or-NULL:status rows. EXISTS checks qualifying row presence, not the projected value."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"Try 1, NULL, or amount. EXISTS returns the same Boolean result for the same rows."},
+    ],
+  },,
+  "kinetic.sql.extension.061.v3":{
+    engine:"sqlNamedCte",
+    title:"Name and read grouped totals",
+    predictionLabel:"Predict rows in the named totals relation",
+    predictionProjection:"cte-row-count" as const,
+    resultLabel:"Rows selected from the CTE",
+    fields:[
+      {key:"rows",label:"Customer:amount order rows",initial:"1:120,2:40,1:30,3:80",help:"The WITH query groups orders by customer and sums amounts into a named totals relation."},
+      {key:"name",label:"CTE name",initial:"totals",help:"The outer SELECT reads this statement-scoped name."},
+    ],
+  },,
+  "kinetic.sql.extension.060.v3":{
+    engine:"sqlDerivedTable",
+    title:"Filter a derived department table",
+    predictionLabel:"Predict groups kept by the outer query",
+    predictionProjection:"derived-table-group-count" as const,
+    resultLabel:"Groups kept by the outer query",
+    fields:[
+      {key:"rows",label:"Department:employee rows",initial:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",help:"The inner GROUP BY counts employees per department before the outer filter runs."},
+      {key:"alias",label:"Derived table alias",initial:"d",help:"The parenthesized FROM query is named d for the outer query."},
+      {key:"minCount",label:"Minimum count in outer WHERE",initial:"2",help:"Keep derived rows where d.n is at least this count."},
+    ],
+  },,
+  "kinetic.sql.extension.059.v3":{
+    engine:"sqlInSubquery",
+    title:"Trace IN subquery membership",
+    predictionLabel:"Predict the IN result (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"in-subquery-truth" as const,
+    resultLabel:"IN membership truth",
+    fields:[
+      {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
+      {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
     ],
   },
 };
