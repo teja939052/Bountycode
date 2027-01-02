@@ -467,8 +467,8 @@ export default function PersonalDashboard() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: "Passed attempts", value: overview?.total_solved ?? pd?.total_solved ?? 0, icon: <CheckCircle size={18} />, color: "text-green-600", bg: "bg-green-500/10" },
-            { label: "Pass rate", value: overview?.acceptance_rate == null ? "—" : `${overview.acceptance_rate}%`, icon: <Percent size={18} />, color: "text-blue-600", bg: "bg-blue-500/10" },
-            { label: "Submissions", value: overview?.total_submissions || 0, icon: <Code2 size={18} />, color: "text-purple-600", bg: "bg-purple-500/10" },
+            { label: "Pass rate", value: (overview?.acceptance_rate ?? pd?.acceptance_rate) == null ? "—" : `${overview?.acceptance_rate ?? pd?.acceptance_rate}%`, icon: <Percent size={18} />, color: "text-blue-600", bg: "bg-blue-500/10" },
+            { label: "Submissions", value: overview?.total_submissions ?? pd?.total_submissions ?? 0, icon: <Code2 size={18} />, color: "text-purple-600", bg: "bg-purple-500/10" },
             { label: "Badges", value: `${earnedBadgeCount}/${totalBadges}`, icon: <Award size={18} />, color: "text-orange-600", bg: "bg-orange-500/10" },
           ].map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.05 }}
