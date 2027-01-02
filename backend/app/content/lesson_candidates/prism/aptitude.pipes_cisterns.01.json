@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.pipes_cisterns.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "aptitude.pipes_cisterns",
   "title": "Inlet and outlet",
   "estimated_minutes": 20,
@@ -48,7 +48,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "A fill time and a drain time are not rates to add directly.",
+        "Translate each into tank per hour, then keep inflow positive and outflow negative."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -89,7 +90,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "A 6-hour inlet contributes 1/6 tank/hour.",
+        "A 12-hour outlet removes 1/12 tank/hour, so the net rate is their difference."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -127,7 +129,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Find the signed net rate with both pipes open.",
+        "Invert a positive tank-per-hour rate to get hours per tank."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -168,7 +171,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "Net rate = 1/6 − 1/12 = 1/12 tank/hour.",
+        "Time to fill one empty tank is 1 ÷ (1/12) = 12 hours."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -213,7 +217,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "At 6 hours each, inflow and outflow are both 1/6 tank/hour.",
+        "The net rate is zero, so an initially empty tank never fills under this model."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -249,7 +254,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "The inlet supplies 1/8 and outlet removes 1/24 tank/hour.",
+        "Subtract to get the net rate, then take its reciprocal for fill time."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -287,7 +293,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Assume constant rates even as water level changes, and no overflow."
+        "Positive net rate fills the tank; zero net rate does not accumulate water.",
+        "A negative net rate drains an initially empty tank model and has no positive fill time."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
