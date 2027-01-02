@@ -695,3 +695,16 @@ it("checks process transitions, POSIX return semantics and scheduler boundaries"
  expect(runLab("shortestRemaining",{running:"8",arriving:"8"}).result).toBe("running");
  expect(runLab("memoryAdmission",{capacity:"100",used:"80",request:"20"}).result).toBe("admit");
 });
+
+it("checks safe allocation, wait graph and memory replacement boundaries",()=>{
+ expect(runLab("safeAllocation",{available:"3",tasks:"1:4,1:5",task:"2",request:"1"}).result).toBe("reject");
+ expect(runLab("safeAllocation",{available:"3",tasks:"1:4,1:5",task:"1",request:"1"}).result).toBe("grant");
+ expect(runLab("waitGraph",{mode:"abort",nodes:"A,B,C,D",edges:"A:B,B:A,C:D,D:C",victim:"B"}).result).toBe("cycle");
+ expect(runLab("lockOwnership",{owner:"a",actor:"a",action:"release"}).result).toBe("allowed");
+ expect(runLab("addressTranslation",{pageSize:"4096",address:"4097",a:"12",b:"20",process:"b"}).result).toBe(81921);
+ expect(runLab("memoryFit",{mode:"first",holes:"2,3",request:"4"}).result).toBe("none");
+ expect(runLab("coalesceBlocks",{a:"4",b:"4",adjacent:"no"}).result).toBe(4);
+ expect(runLab("buddySplit",{total:"16",request:"3"}).result).toBe(4);
+ expect(runLab("pageVictim",{mode:"second",entries:"1:1,2:1"}).result).toBe(1);
+ expect(runLab("pageResidency",{mode:"fifo",capacity:"2",sequence:"1,2,3,1,2,3"}).result).toBe(6);
+});
