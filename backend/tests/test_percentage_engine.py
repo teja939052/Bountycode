@@ -64,3 +64,17 @@ def test_equal_up_then_down_shortcut_agrees_with_exact_trace():
 def test_full_decrease_loses_original_amount_information():
     finals = [trace(scenario(base, 20, 100))[-1] for base in (50, 100, 500)]
     assert finals == [0, 0, 0]
+
+
+def test_registered_percentage_engine_keeps_equal_base_probe_uncertain():
+    from app.services.lesson_runtime import PercentageLaboratoryEngine
+
+    engine = PercentageLaboratoryEngine()
+    state = engine.initialize({"base": 100, "up": 0, "down": 20}, seed=1)
+    state = engine.transition(state, "predict", {"answer": "100"})
+    state = engine.transition(state, "next_step", {})
+    state = engine.transition(state, "next_step", {})
+    assert "probe" in engine.allowed_actions(state)
+    state = engine.transition(state, "probe", {"probe_answer": "100"})
+    assert engine.public_view(state)["probe_finding"] == "uncertain"
+    assert engine.public_view(state)["retest_passed"] is False
