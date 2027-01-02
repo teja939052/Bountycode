@@ -538,3 +538,10 @@ it("distinguishes a returned number, list copy and exposed list alias",()=>{
  expect(runLab("getterExposure",{mode:"copy",initial:"2",change:"1"}).result).toBe(2);
  expect(runLab("getterExposure",{mode:"alias",initial:"2",change:"1"}).result).toBe(3);
 });
+
+it("updates both order fields only when cancellation is accepted",()=>{
+ const inputs={time:"100",previousTime:"50"};
+ expect(runLab("orderCancel",{...inputs,status:"open"}).result).toBe("cancelled,100");
+ expect(runLab("orderCancel",{...inputs,status:"shipped"}).result).toBe("shipped,none");
+ expect(runLab("orderCancel",{...inputs,status:"cancelled"}).result).toBe("cancelled,50");
+});
