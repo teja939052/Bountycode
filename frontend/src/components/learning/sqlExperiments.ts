@@ -266,8 +266,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count" as const,
     resultLabel:"Distinct UNION rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,4"},
-      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"left",label:"First query values",help:"Enter comma-separated values from the first query. Duplicate values and NULL are removed by UNION.",initial:"1,2,2,4"},
+      {key:"right",label:"Second query values",help:"Enter comma-separated values from the second query. Values already present on the left are not repeated by UNION.",initial:"2,3,3,4"},
       {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
     ],
   },
@@ -289,8 +289,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count" as const,
     resultLabel:"Shared INTERSECT rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
-      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"left",label:"First query values",help:"Enter values from the first query. INTERSECT keeps values that also occur on the right.",initial:"1,2,2,NULL"},
+      {key:"right",label:"Second query values",help:"Enter values from the second query. Duplicate copies do not duplicate INTERSECT output.",initial:"2,3,2,NULL,NULL"},
       {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
     ],
   },
@@ -301,8 +301,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count" as const,
     resultLabel:"Rows preserved by UNION ALL",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2"},
-      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"left",label:"First query values",help:"Enter comma-separated values from the first query. Every duplicate row is preserved.",initial:"1,2,2"},
+      {key:"right",label:"Second query values",help:"Enter comma-separated values from the second query. UNION ALL appends every row, including duplicates.",initial:"2,3"},
       {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
     ],
   },
@@ -313,8 +313,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count" as const,
     resultLabel:"Distinct left-only rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
-      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"left",label:"First query values",help:"Enter values from the left query. EXCEPT removes any value that appears on the right.",initial:"1,2,2,NULL,4"},
+      {key:"right",label:"Second query values",help:"Enter values from the right query. Matching values are removed from the distinct left-side output.",initial:"2,3,NULL"},
       {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
     ],
   },
