@@ -58,6 +58,28 @@ def audit(*rows, pack=QA):
 
 
 class IntakeAuditTests(TestCase):
+    def test_placement_discount_speed_and_work_rows_match_exact_units(self):
+        rows = {item["id"]: item for item in placement_literal_rows()}
+        discount = rows["pa-q-0001"]
+        effective_discount = (1 - Fraction(4, 5) * Fraction(9, 10)) * 100
+        self.assertEqual(effective_discount, Fraction(28))
+        self.assertEqual(discount["correct_answer"], "28%")
+
+        train = rows["pa-q-0002"]
+        speed_kmh = Fraction(180, 12) * Fraction(18, 5)
+        self.assertEqual(speed_kmh, Fraction(54))
+        self.assertEqual(train["correct_answer"], "54 km/h")
+
+        work = rows["pa-q-0003"]
+        total_worker_days = 6 * 15
+        self.assertEqual(Fraction(total_worker_days, 10), Fraction(9))
+        self.assertEqual(work["correct_answer"], "9 days")
+
+        for row in (discount, train, work):
+            evidence = verify_placement_projection(row)
+            self.assertEqual(evidence["status"], "blocked")
+            self.assertEqual(evidence["blocked_reason"], "no_exact_deterministic_oracle")
+
     def test_placement_savings_row_matches_exact_fraction_arithmetic(self):
         row = next(item for item in placement_literal_rows() if item.get("id") == "pa-q-0017")
         original_income = Fraction(100)
