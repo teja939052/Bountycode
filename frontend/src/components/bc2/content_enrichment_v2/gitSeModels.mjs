@@ -7,6 +7,14 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe007(input){
+  const stage=choice(input.stage,['inspect','edit','stage','complete']);
+  const frames=[step('Inspect conflicting edits','Git cannot automatically reconcile these overlapping changes. Decide which behavior is intended before editing.',{Base:'limit=10',Ours:'limit=12',Theirs:'limit=15',State:'unmerged'})];
+  if(stage!=='inspect')frames.push(step('Edit a resolution','The fixture selects limit=15 after reviewing the intended behavior. Editing alone does not stage the resolution.',{File:'limit=15',Index:'unmerged'}));
+  if(stage==='stage'||stage==='complete')frames.push(step('Stage the resolved file','Staging records the chosen resolution in the index; run relevant checks before completing the merge.',{Index:'resolved',Checks:'required'}));
+  if(stage==='complete')frames.push(step('Complete the merge','This fixture assumes checks passed and all conflicts are resolved. Completing the merge records both parents.',{Parents:'ours, theirs',State:'merge complete'}));
+  return {frames,result:stage==='inspect'||stage==='edit'?'unmerged':stage==='stage'?'staged':'merge complete'};
+ },
  gitSe006(input){
   const outcome=choice(input.outcome,['clean','conflict']);
   const clean=outcome==='clean';
