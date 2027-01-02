@@ -458,3 +458,22 @@ def test_email_reply_examples_preserve_request_without_inventing_completion():
 class TestEmailEtiquetteEvidence(unittest.TestCase):
     def test_reply_examples_are_post_prediction_and_condition_aware(self):
         test_email_reply_examples_preserve_request_without_inventing_completion()
+
+
+def test_mixture_trace_keeps_volume_units_and_exact_weighted_result():
+    package = _load("aptitude.mixtures.alligation.01")
+    assert package is not None
+    predict = package.activities[2]
+    view = teaching_view(predict.parameters)
+    states = {item["label"]: item["value"] for item in view["states"]}
+    assert states == {
+        "First pure-solute equivalent (L)": "2/5",
+        "Second pure-solute equivalent (L)": "6/5",
+        "Total volume (L)": "5",
+        "Combined concentration (percent)": "32",
+    }
+
+
+class TestMixtureExactUnits(unittest.TestCase):
+    def test_weighted_mixture_trace_retains_units(self):
+        test_mixture_trace_keeps_volume_units_and_exact_weighted_result()
