@@ -676,11 +676,17 @@ async def complete_oa(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
     if not attempt:
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
+
+    if attempt.status == "completed":
+        stored_result = (attempt.attempt_metadata or {}).get("result")
+        if isinstance(stored_result, dict):
+            return stored_result
+        raise HTTPException(status_code=409, detail="OA session was already completed")
 
     metadata = attempt.attempt_metadata or {}
     sess = metadata  # Use metadata as the session data store
