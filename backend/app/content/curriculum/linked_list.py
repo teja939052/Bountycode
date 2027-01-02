@@ -99,18 +99,18 @@ LINKED_LIST_LESSON: Dict[str, Any] = {
             {
                 "id": "ll_assess_1",
                 "type": "mcq",
-                "question": "In a linked list, each node contains:",
-                "options": ["Only data", "Only next pointer", "Data and next pointer", "Data, next pointer, and previous pointer"],
+                "question": "Assume a singly linked list has at least three nodes. Starting at the head, which node is reached after following next twice?",
+                "options": ["The head", "The second node", "The third node", "The tail in every list"],
                 "correct_index": 2,
-                "explanation": "A singly linked list node contains data and a next pointer to the next node.",
+                "explanation": "Each next link advances by one node, so following two links reaches the third node when it exists.",
             },
             {
                 "id": "ll_assess_2",
                 "type": "mcq",
-                "question": "What is the time complexity to insert at the beginning of a linked list?",
-                "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+                "question": "Without a tail pointer, what is the worst-case time to find the node just before the tail?",
+                "options": ["O(n)", "O(1)", "O(log n)", "O(n²)"],
                 "correct_index": 0,
-                "explanation": "Insertion at the beginning is O(1) - create node, point it to current head, update head pointer.",
+                "explanation": "A singly linked list must be followed from the head until the node before the tail is found.",
             },
         ],
     },
@@ -130,8 +130,8 @@ LINKED_LIST_LESSON: Dict[str, Any] = {
     "deterministic_answer_key": {
         "ll_practice_1": 2,
         "ll_practice_2": 0,
-        "ll_assess_1": 1,
-        "ll_assess_2": 1,
+        "ll_assess_1": 2,
+        "ll_assess_2": 0,
         "transfer_task": "Use a doubly linked list where each node has prev and next pointers. To undo, move current = current.prev.",
     },
     "source_provenance": {
@@ -145,7 +145,9 @@ LINKED_LIST_LESSON: Dict[str, Any] = {
             "It is not a claim about a private employer question bank."
         ),
     },
-    "review_state": "human_reviewed",
+    # This authored source changed after its earlier review claim; keep it
+    # non-reviewed until a human rechecks the revised assessment items.
+    "review_state": "unverified",
     "accessibility_metadata": {
         "color_blind_safe": True,
         "screen_reader_friendly": True,
