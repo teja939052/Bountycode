@@ -17,6 +17,7 @@ on:
       - "compiler-browser/cc-pch-policy*.mjs"
       - "compiler-browser/full-python-trace-smoke.mjs"
       - "compiler-browser/smoke.mjs"
+      - "compiler-browser/loopback-parent*.mjs"
       - "compiler-browser/serve-host*.mjs"
       - "compiler-browser/python-worker-lifecycle.test.mjs"
       - "compiler-browser/foundation-trace-fixtures.test.mjs"
@@ -53,7 +54,7 @@ jobs:
         run: node --test src/utils/runtimeEvidence.test.mjs src/components/bc2/content_enrichment_v2/javaScannerCursor.test.mjs src/components/bc2/content_enrichment_v2/triangularPairLoops.test.mjs
       - name: Real Python trace and host protocol regressions
         working-directory: .
-        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/java/prime-browser-metrics.test.mjs compiler-browser/cc-pch-policy.test.mjs compiler-browser/serve-host.test.mjs compiler-browser/foundation-trace-fixtures.test.mjs
+        run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/java/prime-browser-metrics.test.mjs compiler-browser/cc-pch-policy.test.mjs compiler-browser/serve-host.test.mjs compiler-browser/loopback-parent.test.mjs compiler-browser/foundation-trace-fixtures.test.mjs
       - name: Compiler and execution studio regressions
         run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
       - name: Typecheck frontend
@@ -138,7 +139,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9443/runtime-inventory.json > /dev/null
-          BOUNTYFORGE_REPORT="$RUNNER_TEMP/java-prime-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
+          BOUNTYFORGE_HARNESS_TLS_KEY="$RUNNER_TEMP/prime-key.pem" BOUNTYFORGE_HARNESS_TLS_CERT="$RUNNER_TEMP/prime-cert.pem" BOUNTYFORGE_REPORT="$RUNNER_TEMP/java-prime-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9443
       - name: Actual browser C++ guarded PCH reuse and normal fallback
         if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.browser_dependencies.outcome == 'success' }}
         env:
@@ -158,7 +159,7 @@ jobs:
             sleep 1
           done
           curl --fail --silent --insecure --max-time 2 https://127.0.0.1:9444/runtime-inventory.json > /dev/null
-          BOUNTYFORGE_REPORT="$RUNNER_TEMP/cc-pch-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9444
+          BOUNTYFORGE_HARNESS_TLS_KEY="$RUNNER_TEMP/pch-key.pem" BOUNTYFORGE_HARNESS_TLS_CERT="$RUNNER_TEMP/pch-cert.pem" BOUNTYFORGE_REPORT="$RUNNER_TEMP/cc-pch-browser.json" node compiler-browser/smoke.mjs https://127.0.0.1:8443 https://127.0.0.1:9444
       - name: Preserve actual isolated run evidence
         if: always()
         uses: actions/upload-artifact@v4

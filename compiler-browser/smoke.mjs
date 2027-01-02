@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {assertPreparedRunEvidence,summarizePrimeSpeed,PRIME_SPEED_PREFIX} from "./java/prime-browser-metrics.mjs";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
 import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
+import {startLoopbackParent} from "./loopback-parent.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
@@ -93,7 +94,7 @@ if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browser
 const browser=await browserType.launch(launchOptions);
 const context=await browser.newContext({ignoreHTTPSErrors:ignoredCertificateErrors});
 const page=await context.newPage();
-if(loopbackHarness)await page.route(app+"/",route=>route.fulfill({status:200,contentType:"text/html",body:"<!doctype html><html><head><title>Isolated compiler test parent</title></head><body></body></html>"}));
+let closeLoopbackParent;
 let lifecycle=[];
 function lifecycleEvent(kind,url="") {
   const item={kind,url,ms:Math.round(performance.now())};
@@ -214,6 +215,9 @@ async function run(language,code,stdin,precompile=false) {
   }
 }
 try {
+  if(loopbackHarness)closeLoopbackParent=await startLoopbackParent(app,host,{
+    keyPath:process.env.BOUNTYFORGE_HARNESS_TLS_KEY,certPath:process.env.BOUNTYFORGE_HARNESS_TLS_CERT
+  });
   const inventory=await page.request.get(host+"/runtime-inventory.json",{timeout:15000,ignoreHTTPSErrors:ignoredCertificateErrors,maxRedirects:0});
   assert.equal(inventory.status(),200,"Cannot bind report to runtime inventory");
   const bytes=await inventory.body();
@@ -221,8 +225,16 @@ try {
   assert.ok(Array.isArray(listed)&&listed.length>0,"Invalid runtime inventory");
   inventorySha256=createHash("sha256").update(bytes).digest("hex");
   saveReport();
-  await page.goto(app,{waitUntil:"domcontentloaded"});
+  const navigation=await page.goto(app,{waitUntil:"domcontentloaded"});
   assert.equal(new URL(page.url()).origin,app,"Frontend redirected to a different origin");
+  if(loopbackHarness){
+    assert.equal(navigation?.status(),200,"Local HTTPS parent did not load");
+    const peer=await navigation.serverAddr();
+    assert.equal(peer?.ipAddress,"127.0.0.1","Parent must come from a real loopback network response");
+    assert.equal(peer?.port,Number(new URL(app).port),"Unexpected parent socket");
+    assert.equal(await page.evaluate(()=>isSecureContext),true,"Local parent is not a secure context");
+    console.log("LOOPBACK_HTTPS_PARENT",JSON.stringify(peer));
+  }
   if(primeJava||ccPch){
     const device=await page.evaluate(()=>({memory:navigator.deviceMemory??null,threads:navigator.hardwareConcurrency??null}));
     console.log("PREPARATION_DEVICE",JSON.stringify(device));
@@ -453,6 +465,7 @@ try {
       }
       saveReport();
       if(watchdogFailed)throw Error("Browser watchdog failure: report saved; aborting remaining certification cases");
+      if(loopbackHarness&&runEvidence?.error==="runtime handshake deadline exceeded")throw Error("Local runtime handshake failed: report saved; aborting invalid test environment");
       if(primeJava&&result?.success&&!label.startsWith("prime:immediate ")&&!(primeImmediateSamples&&label===PRIME_SPEED_PREFIX+primeSpeedSamples+" ready"))await new Promise(resolve=>setTimeout(resolve,primePauseMs));
     }
   }
@@ -472,6 +485,7 @@ try {
     if(strictPrimeSpeed)assert.equal(speed.speedPass,true,"Java measured warm p95 failed target");
   }
 }finally{
+  if(closeLoopbackParent)await closeLoopbackParent();
   if(watchdogFailed){
     let closeTimer;
     const closed=await Promise.race([
