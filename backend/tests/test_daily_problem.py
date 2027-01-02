@@ -100,3 +100,59 @@ async def test_submit_rejects_problem_without_supported_tests_before_execution(m
             problem_id="released-code-1", code="print(1)", language="python",
             user={"id": str(uuid4())}, session=object())
     assert error.value.status_code == 422
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("second_output,expected_status,expected_passed", [
+    ("3", "solved", True),
+    ("wrong", "attempted", False),
+])
+async def test_submit_records_only_real_test_results(
+    monkeypatch, second_output, expected_status, expected_passed,
+):
+    uid = str(uuid4())
+    problem = {
+        "id": "released-code-1", "type": "coding", "topic": "Arrays",
+        "visible_test_cases": [{"input": "1", "expected": "2"}],
+        "hidden_test_cases": [{"input": "2", "expected": "3"}],
+    }
+    stored = []
+    practice = []
+
+    async def grading_question(*args, **kwargs):
+        return problem
+
+    async def pick(*args, **kwargs):
+        return problem
+
+    class Repo:
+        def __init__(self, session):
+            pass
+
+        async def list_by_user(self, *args, **kwargs):
+            return []
+
+        async def create(self, record):
+            stored.append(record)
+
+    class Executor:
+        async def execute_code(self, code, language, stdin, timeout):
+            return {"success": True, "stdout": "2\n" if stdin == "1" else second_output + "\n"}
+
+    async def record_practice(session, user_id, activity, score, metadata, *, role):
+        practice.append({"score": score, "metadata": metadata})
+        return {"xp_gained": 11}
+
+    monkeypatch.setattr(daily_problem, "get_grading_question", grading_question)
+    monkeypatch.setattr(daily_problem, "_pick_problem", pick)
+    monkeypatch.setattr(daily_problem, "SolvedProblemRepository", Repo)
+    monkeypatch.setattr(daily_problem, "CodeExecutionEngine", Executor)
+    monkeypatch.setattr(daily_problem, "pg_record_practice", record_practice)
+    result = await daily_problem.submit_daily_problem(
+        problem_id="released-code-1", code="print(2)", language="python",
+        user={"id": uid}, session=object())
+    assert result["all_passed"] is expected_passed
+    assert result["passed_count"] == (2 if expected_passed else 1)
+    assert stored[0]["status"] == expected_status
+    assert practice[0]["metadata"]["total"] == 2
+    assert result["xp_gained"] == 11
