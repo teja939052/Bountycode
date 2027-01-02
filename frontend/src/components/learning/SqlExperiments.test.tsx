@@ -292,3 +292,12 @@ it("renders primary key acceptance and rejection attempts",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted primary-key rows: 3");
   expect(screen.getByRole("region",{name:"Enforce primary key identity"})).toBeTruthy();
 });
+
+
+it("renders parent reference checks and nullable foreign keys",async()=>{
+  render(<ConceptExperiment skill="sql.constraints" lessonId="kinetic.sql.extension.071.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict accepted child rows"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Accepted child rows: 3");
+  expect(screen.getByRole("region",{name:"Validate child references"})).toBeTruthy();
+});

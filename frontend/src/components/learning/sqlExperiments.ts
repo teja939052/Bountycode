@@ -155,6 +155,18 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.071.v3":{
+    engine:"sqlForeignKey",
+    title:"Validate child references",
+    predictionLabel:"Predict accepted child rows",
+    predictionProjection:"foreign-key-accepted-count",
+    resultLabel:"Accepted child rows",
+    fields:[
+      {key:"parents",label:"Existing parent primary keys",initial:"1,2,3",help:"Referenced parent keys are unique and non-NULL."},
+      {key:"children",label:"Child ID:parent key rows",initial:"a:1,b:NULL,c:4,d:2",help:"A NULL foreign key requires no parent match; every non-NULL key must exist in the parent set."},
+    ],
+  },
+
   "kinetic.sql.extension.070.v3":{
     engine:"sqlPrimaryKey",
     title:"Enforce primary key identity",

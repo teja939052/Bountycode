@@ -307,3 +307,12 @@ it("rejects NULL and duplicate primary keys while accepting unique keys",()=>{
  expect(model.frames[3].detail).toContain("cannot be NULL");
  expect(projectPrediction(model,"primary-key-accepted-count")).toBe(3);
 });
+
+
+it("accepts nullable foreign keys and rejects missing parent references",()=>{
+ const model=runLab("sqlForeignKey",{parents:"1,2,3",children:"a:1,b:NULL,c:4,d:2"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({child,parent})=>[child,parent])).toEqual([["a",1],["b","NULL"],["d",2]]);
+ expect(model.frames[2].detail).toContain("parent 4 is missing");
+ expect(projectPrediction(model,"foreign-key-accepted-count")).toBe(3);
+});

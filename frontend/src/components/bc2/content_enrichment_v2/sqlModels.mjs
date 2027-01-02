@@ -301,4 +301,23 @@ function sqlPrimaryKey(input){
   return {frames,result:accepted.length,rows:accepted};
 }
 
-export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey};
+function sqlForeignKey(input){
+  const rawParents=String(input.parents??"").trim(),parents=rawParents?rawParents.split(",").map(value=>whole(value,-100000,100000)):[];
+  if(!parents.length||parents.length>32)throw Error("Use 1–32 non-NULL parent keys.");
+  if(new Set(parents).size!==parents.length)throw Error("Referenced parent keys must be unique.");
+  const raw=String(input.children??"").trim(),entries=raw?raw.split(","):[];
+  if(entries.length>32)throw Error("Use at most 32 child rows.");
+  const accepted=[],frames=[];
+  entries.forEach((entry,index)=>{
+    const fields=entry.trim().split(":");
+    if(fields.length!==2||!/^[A-Za-z0-9_-]{1,16}$/.test(fields[0].trim()))throw Error("Use child-id:parent-key-or-NULL rows.");
+    const child=fields[0].trim(),rawParent=fields[1].trim(),parent=rawParent.toUpperCase()==="NULL"?null:whole(rawParent,-100000,100000);
+    const valid=parent===null||parents.includes(parent),status=valid?"ACCEPT":"REJECT: referenced parent does not exist";
+    if(valid)accepted.push({id:accepted.length+1,child,parent:parent??"NULL",reference:parent===null?"no parent required":"matched parent"});
+    frames.push(frame("Check foreign key reference",`Child ${child}: ${parent===null?"NULL is allowed without a parent row":valid?"parent "+parent+" exists":"parent "+parent+" is missing"}; ${status}.`,[{id:index+1,child,parent:parent??"NULL",status}]));
+  });
+  frames.push(frame("Inspect accepted children",`${accepted.length} child row(s) satisfy the foreign key rule.`,accepted));
+  return {frames,result:accepted.length,rows:accepted};
+}
+
+export const sqlModels={sqlLag,sqlWindowFrame,sqlTopN,sqlRecursiveNumbers,sqlScalarSubquery,sqlInSubquery,sqlDerivedTable,sqlNamedCte,sqlExists,sqlCorrelatedMean,sqlAll,sqlSetUnion,sqlPrimaryKey,sqlForeignKey};
