@@ -420,80 +420,46 @@ pythonGenerator(v){
 },
 aggregate(v){const a=csv(v.values),op=String(v.op),f=[];if(!['sum','product','count even','maximum'].includes(op))throw Error('Choose operation.');let total=op==='product'?1:op==='maximum'?-Infinity:0;for(let i=0;i<a.length;i++){const x=a[i];total=op==='product'?total*x:op==='maximum'?Math.max(total,x):op==='count even'?total+(x%2===0?1:0):total+x;if(!Number.isSafeInteger(total))throw Error('Use smaller numbers.');f.push(fr(`Process ${x}`,`Running ${op}: ${total}.`,a,[i],{headers:['Accumulator'],rows:[[total]]}))}return done(f,total)},
 sqlFilter(v){const a=pairs(v.rows,{min:-1000,max:100000}),threshold=num(v.threshold,-1000,100000),op=String(v.op);if(!['>','>=','='].includes(op))throw Error('Choose comparison.');const r=[],f=[];for(const [id,x] of a){const keep=op==='>'?x>threshold:op==='>='?x>=threshold:x===threshold;if(keep)r.push([id,x]);f.push(fr(`Row ${id}`,`${x} ${op} ${threshold}: ${keep?'TRUE; keep':'FALSE; discard'}.`,[],[],{headers:['ID','Value'],rows:r.map(x=>[...x])}))}return done(f,r)},
-sqlGroup(v){const a=pairs(v.rows,{min:-1000,max:100000}),m=new Map(),f=[],min=num(v.minCount,1,32);for(const [key,x] of a){const old=m.get(key)||[0,0];m.set(key,[old[0]+1,old[1]+x]);f.push(fr(`Group ${key}`,'Accumulate count and sum.',[],[],{headers:['Group','Count','Sum'],rows:[...m].map(([k,[n,s]])=>[k,n,s])}))}const r=[...m].filter(([,a])=>a[0]>=min).map(([k,[n,s]])=>[k,n,s]);f.push(fr('HAVING',`Keep groups with count at least ${min}.`,[],[],{headers:['Group','Count','Sum'],rows:r}));return done(f,r)},
-sqlJoin(v){
- const composite=String(v.keyMode??'single')==='composite',predicate=String(v.predicate??'equality');
- const onFilter=v.onStatus!==undefined||v.minimumRightAmount!==undefined;
- if(!['equality','range'].includes(predicate))throw Error('Choose equality or range matching.');
- if(composite&&predicate==='range')throw Error('Choose either composite-key or range matching.');
- if(onFilter&&(v.onStatus===undefined||v.minimumRightAmount===undefined))throw Error('Set both ON status and amount conditions.');
- if(onFilter&&(composite||predicate!=='equality'))throw Error('Status and amount ON filters require scalar equality keys.');
- const left=composite?pairs(v.left,{limit:12,min:-10000,max:10000}):csv(v.left,{empty:true,limit:12});
- const onStatus=String(v.onStatus??'').trim(),minimumRightAmount=onFilter?num(v.minimumRightAmount,-1000,100000):undefined;
- const rightRecords=onFilter?(()=>{
-  const raw=String(v.right).trim();
-  if(!raw)throw Error('Enter at least one customer:amount:status order row.');
-  const rows=raw.split(',');
-  if(rows.length>MAX)throw Error(`Use at most ${MAX} rows.`);
-  return rows.map(value=>{
-   const fields=value.split(':');
-   if(fields.length!==3)throw Error('Use customer:amount:status order rows.');
-   const customer=num(fields[0],-10000,10000),rawAmount=String(fields[1]).trim(),amount=rawAmount.toUpperCase()==='NULL'?null:num(rawAmount,-1000,100000),status=String(fields[2]).trim();
-   if(!status)throw Error('Each order needs a status.');
+sqlGroup(v){
+ const bySum=v.sumThreshold!==undefined,byAverage=v.avgThreshold!==undefined,useWhere=v.whereStatus!==undefined;
+ if(bySum&&byAverage)throw Error('Choose one aggregate filter.');
+ let inputRows=[],frames=[];
+ if(useWhere){
+  const selected=String(v.whereStatus).trim().toLowerCase();
+  if(!['paid','unpaid'].includes(selected))throw Error('Choose paid or unpaid for the WHERE status.');
+  const raw=String(v.rows).trim();
+  if(!raw)throw Error('Enter at least one customer:amount:status row.');
+  const parts=raw.split(',');
+  if(parts.length>MAX)throw Error(`Use at most ${MAX} rows.`);
+  const records=parts.map(part=>{
+   const fields=part.split(':');
+   if(fields.length!==3)throw Error('Use customer:amount:paid or customer:amount:unpaid rows.');
+   const customer=num(fields[0],-10000,10000),amount=num(fields[1],-1000,100000),status=String(fields[2]).trim().toLowerCase();
+   if(!['paid','unpaid'].includes(status))throw Error('Each row status must be paid or unpaid.');
    return {customer,amount,status};
   });
- })():[];
- if(onFilter&&!onStatus)throw Error('Choose a non-empty ON status.');
- const right=onFilter?rightRecords.map(record=>record.customer):composite||predicate==='range'?pairs(v.right,{limit:12,min:-10000,max:10000}):csv(v.right,{empty:true,limit:12});
- if(predicate==='range'&&right.some(([low,high])=>low>=high))throw Error('Each range must have low < high.');
- const mode=String(v.mode);
- if(!['INNER','LEFT','RIGHT','FULL','CROSS'].includes(mode))throw Error('Choose join mode.');
- if(onFilter&&mode==='CROSS')throw Error('CROSS does not apply an ON relationship filter.');
- const placement=v.filterPlacement;
- if(placement!==undefined&&(mode!=='LEFT'||!['ON','WHERE'].includes(placement)))throw Error('Choose ON or WHERE for the LEFT JOIN filter.');
- if((composite||predicate==='range')&&placement!==undefined)throw Error('Composite-key and range joins do not use the scalar right-key filter.');
- if(onFilter&&placement!==undefined)throw Error('Use the status and amount fields for ON filtering.');
- const minimum=placement===undefined?0:num(v.minimumRightKey,-10000,10000);
- const rightValues=onFilter?rightRecords.map(record=>[record.customer,record.amount,record.status]):right;
- const frames=[],usedRight=new Set();
- let joined=[];
- const matches=(leftKey,rightKey)=>composite?leftKey[0]===rightKey[0]&&leftKey[1]===rightKey[1]:predicate==='range'?leftKey>=rightKey[0]&&leftKey<rightKey[1]:leftKey===rightKey;
- const onKeeps=index=>!onFilter||(rightRecords[index].status===onStatus&&rightRecords[index].amount!==null&&rightRecords[index].amount>=minimumRightAmount);
- const keyLabel=key=>Array.isArray(key)?key.join(':'):key;
- const emit=(leftIndex,rightIndex)=>joined.push({
-  id:`${leftIndex===null?'–':'L'+(leftIndex+1)} / ${rightIndex===null?'–':'R'+(rightIndex+1)}`,
-  values:[leftIndex===null?null:left[leftIndex],rightIndex===null?null:rightValues[rightIndex]],
- });
- const frame=(title,detail,stage)=>fr(title,detail,[],[],{
-  headers:onFilter?['Customer ID','Order (customer, amount, status)']:['Left key','Right key'],
-  rows:joined.map(row=>row.values),rowIds:joined.map(row=>row.id),stage,
- });
- if(onFilter)frames.push(fr('ON',`Match customer ID and status = '${onStatus}' and amount >= ${minimumRightAmount}; NULL amount is not TRUE.`,[],[],{
-  headers:['Order customer','Amount','Status','ON'],
-  rows:rightRecords.map((record,index)=>[record.customer,record.amount,record.status,onKeeps(index)?'keep match':'filter out']),
- }));
- left.forEach((key,leftIndex)=>{
-  const start=joined.length;
-  right.forEach((rightKey,rightIndex)=>{
-   if((mode==='CROSS'||matches(key,rightKey))&&onKeeps(rightIndex)&&(placement!=='ON'||rightKey>=minimum)){
-    emit(leftIndex,rightIndex);
-    usedRight.add(rightIndex);
-   }
-  });
-  const count=joined.length-start;
-  const preserved=count===0&&['LEFT','FULL'].includes(mode);
-  if(preserved)emit(leftIndex,null);
-  const detail=count>0?'Emit '+count+' matching row(s)'+(onFilter?' after the ON status and amount conditions':predicate==='range'?'; keep score >= low and < high':'')+'.':preserved?'No right row satisfies ON. Keep the left row with NULL on the right.':'No right match.';
-  frames.push(frame('Process L'+(leftIndex+1)+' (key '+keyLabel(key)+')',detail,'join'));
- });
- if(['RIGHT','FULL'].includes(mode))right.forEach((_,index)=>{if(!usedRight.has(index))emit(null,index)});
- if(placement==='WHERE'){
-  const before=joined.length;
-  joined=joined.filter(({values:[,rightKey]})=>rightKey!==null&&rightKey>=minimum);
-  frames.push(frame('Apply WHERE','Remove '+(before-joined.length)+' row(s). WHERE keeps only TRUE. Comparing NULL to '+minimum+' yields UNKNOWN.','filter'));
+  inputRows=records.filter(row=>row.status===selected).map(row=>[row.customer,row.amount]);
+  frames.push(fr('WHERE',`Keep rows where status = '${selected}' before grouping.`,[],[],{
+   headers:['Customer','Amount','Status','WHERE'],
+   rows:records.map(row=>[row.customer,row.amount,row.status,row.status===selected?'keep':'filter out']),
+  }));
+ }else{
+  inputRows=pairs(v.rows,{min:-1000,max:100000}).map(([key,value])=>[key,value]);
  }
- frames.push(frame('Join result',joined.length+' row(s).','result'));
- return done(frames,joined.map(row=>row.values));
+ const m=new Map(),f=frames,hasHaving=bySum||byAverage||v.minCount!==undefined;
+ const threshold=byAverage?decimal(v.avgThreshold,-1000,100000):bySum?num(v.sumThreshold,-32000,3200000):v.minCount!==undefined?num(v.minCount,1,32):undefined;
+ const headers=byAverage?['Group','Count','Sum','Average']:['Group','Count','Sum'];
+ const rows=()=>[...m].map(([key,[count,sum]])=>byAverage?[key,count,sum,sum/count]:[key,count,sum]);
+ for(const [key,value] of inputRows){
+  const old=m.get(key)||[0,0];
+  m.set(key,[old[0]+1,old[1]+value]);
+  f.push(fr(`Group ${key}`,'Accumulate count and sum after WHERE filtering.',[],[],{headers,rows:rows()}));
+ }
+ const result=[...m].filter(([,aggregate])=>!hasHaving?true:byAverage?aggregate[1]/aggregate[0]>=threshold:bySum?aggregate[1]>threshold:aggregate[0]>=threshold)
+  .map(([key,[count,sum]])=>byAverage?[key,count,sum,sum/count]:[key,count,sum]);
+ const rule=!hasHaving?'no HAVING filter; keep every nonempty group':byAverage?`average at least ${threshold}`:bySum?`sum greater than ${threshold}`:`count at least ${threshold}`;
+ f.push(fr('HAVING',`Keep groups with ${rule}.`,[],[],{headers,rows:result}));
+ return done(f,result)
 },
 };
 E.bfs=v=>E.graphTraversal(v,false);E.dfs=v=>E.graphTraversal(v,true);E.lcs=v=>E.stringDP(v,false);E.edit=v=>E.stringDP(v,true);

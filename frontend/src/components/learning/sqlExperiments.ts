@@ -98,5 +98,21 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps customers with no qualifying order and shows NULL for the right side."},
     ],
   },
+
+  "kinetic.sql.extension.052.v3":{
+    engine:"sqlJoin",
+    title:"See WHERE reject unmatched left rows",
+    predictionLabel:"Predict customer rows after the WHERE filter",
+    predictionProjection:"join-row-count",
+    resultLabel:"Customer rows after WHERE",
+    fields:[
+      {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Start with every customer in a LEFT JOIN."},
+      {key:"right",label:"Order customer, amount and status",initial:"1:80:paid,1:NULL:pending,2:20:paid,4:80:paid",help:"Enter customer:amount:status rows. Amount can be NULL."},
+      {key:"onStatus",label:"Required order status",initial:"paid",help:"The WHERE filter requires this status after the join."},
+      {key:"minimumRightAmount",label:"Minimum order amount",initial:"50",help:"The WHERE filter requires amount at least this value. NULL is not TRUE."},
+      {key:"filterPlacement",label:"Predicate placement",initial:"WHERE",help:"WHERE removes NULL-extended left rows after the join. ON preserves them."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT first keeps every customer, then WHERE can remove unmatched rows."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
