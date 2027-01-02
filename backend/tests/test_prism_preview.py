@@ -1479,3 +1479,18 @@ def test_percentage_candidate_flags_proposed_probe_and_guided_practice_reuse():
     if same_scenario:
         assert "do not reserve" in probe["exposure_warning"]
         assert metadata["fresh_retest"]["status"] == "BLOCKED"
+
+
+def test_percentage_misconception_reference_is_known_but_not_bound_as_evidence():
+    from app.services.misconception_intelligence import MISCONCEPTIONS
+
+    package = _load("aptitude.successive_percentage.01")
+    metadata = package.personalization_metadata
+    diagnostic = metadata["golden_candidate"]["diagnostic_candidate"]
+    identifier = diagnostic["existing_misconception_id"]
+    assert identifier == "aptitude.percentage_base"
+    assert MISCONCEPTIONS[identifier].subject == "aptitude"
+    assert MISCONCEPTIONS[identifier].alternative_explanations
+    assert diagnostic["status"] == "BLOCKED_PENDING_REVIEWED_PROBE_BINDING"
+    assert metadata["independent_assessment_eligible"] is False
+    assert all(not activity.scored and activity.assessment_ref is None for activity in package.activities)
