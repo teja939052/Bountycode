@@ -1,4 +1,11 @@
 # Chat 4 — Aptitude, logical reasoning, verbal and communication
+
+## Immediate execution order after consolidation
+1. Recompute raw allocation gap and exact-skill audit; historic preflight quant shortfall 158, logical 6, verbal 4, not fixed generation quotas. Prioritize high campus-frequency concepts and existing source-backed Prism candidates; use strict deterministic exact rational/constraints oracles already integrated, preserve ambiguity rejection and fail-closed behavior. Do not replace verified oracles, fabricate answers, or turn questions into generic arithmetic templates.
+2. Complete representative percentage/ratio, time/work, clocks, permutation/probability, seating/constraints and verbal passage pathways. Each question gets concept intuition and visual relationship, exact units, alternate valid method/shortcut conditions, progressive hints, verified answer, visual explanation steps and misconception/repair mapping; formula sheets, topic mind maps, delayed review. Logical uniqueness and verbal evidence first, no misleading animations. Use Ch2 shared playback and Ch6 mature palette.
+3. Reconcile all 608 outcomes and 5,240 candidate items; ensure distinct independent pools, source mapping, difficulty, skill, validated keys, alternative methods and genuinely independent fresh retest. Preserve company-specific relevance with dated sources, distinguish authentic authorized from generic practice. Send workpacks to Ch5, never self-approve or invent employer claims.
+4. Verify actual learner end-to-end with Ch5 canonical independent assessment/repair/revision/mastery and Ch6 routing. Progressive overload from intuition through timed OA; accessibility/mobile/meaningful visual quality measured. Prioritize only real gaps and repeat by family after acceptance.
+
 **Branch:** sprint/aptitude-reasoning. **Integration:** codex/final-teja. Read [common contract](README.md) and [checkpoint](checkpoints/04.md) if present. Use authorized GitHub tools; no manual founder Git.
 ## Scope and learning
 338 quant, 139 reasoning, 131 verbal outcomes = 608, plus allocated slots. Targets: quant 1,200 formative + 1,200 independent, reasoning 785 + 685, verbal 735 + 635; total 5,240. Recover actual question and lesson sources; reconcile coverage.
