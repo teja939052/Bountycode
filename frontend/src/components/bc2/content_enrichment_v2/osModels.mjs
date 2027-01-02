@@ -46,6 +46,19 @@ function agingPriority(input){
  return {frames:[step("Read the initial priority","In this example lower numbers mean higher priority. Each complete aging interval raises priority by one.",{Priority:base,Wait:wait,Interval:interval}),step("Apply bounded aging","Priority cannot improve beyond zero.",{Boost:boost,Priority:priority})],result:priority};
 }
 function shortestRemaining(input){
+ if(input.jobs!==undefined){
+  const spec=String(input.jobs).split(",").map(part=>part.trim());
+  if(spec.length<2||spec.length>8)throw Error("Enter 2–8 ready jobs as ID:burst pairs.");
+  const queue=spec.map((part,order)=>{const match=/^([A-Za-z][A-Za-z0-9_]*):(\d+)$/.exec(part);if(!match)throw Error("Use distinct job IDs and positive whole CPU bursts, such as A:6,B:2,C:4.");return {id:match[1],burst:whole(match[2],1,1000),order};});
+  if(new Set(queue.map(job=>job.id)).size!==queue.length)throw Error("Job IDs must be distinct.");
+  const total=queue.reduce((sum,job)=>sum+job.burst,0);if(total>10000)throw Error("Keep the total CPU burst at or below 10000 units.");
+  const remaining=[...queue],sequence=[],frames=[step("Inspect ready jobs","All jobs arrive at time 0 with known bursts; this is nonpreemptive SJF.",{Ready:remaining.map(job=>`${job.id}:${job.burst}`).join(" → ")})];let time=0;
+  while(remaining.length){
+   const ready=remaining.map(job=>`${job.id}:${job.burst}`).join(" → "),chosen=remaining.reduce((best,job)=>job.burst<best.burst?job:best),index=remaining.indexOf(chosen);remaining.splice(index,1);sequence.push(chosen.id);
+   frames.push(step(`Run ${chosen.id}`,"Choose the shortest ready burst; once started, this job runs to completion.",{Ready:ready,Selected:chosen.id,Burst:chosen.burst,Start:time,Completion:time+chosen.burst}));time+=chosen.burst;
+  }
+  return {frames,result:sequence.join(", ")};
+ }
  const running=whole(input.running,1,1000),arriving=whole(input.arriving,1,1000),winner=arriving<running?"arriving":"running";
  return {frames:[step("Compare remaining CPU work","The ready job with the shortest remaining burst is preferred; equal bursts retain the running task.",{Running:running,Arriving:arriving}),step("Select next CPU task","A shorter arriving burst preempts the current task.",{Selected:winner})],result:winner};
 }
