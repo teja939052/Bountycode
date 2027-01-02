@@ -51,15 +51,6 @@ ASSESSMENT_TRACK_LABELS: Dict[str, str] = {
 router = APIRouter(prefix="/api/v1/academy/plan", tags=["academy-plan"])
 
 
-def _get_diagnostic_repo(session):
-    from app.repositories.learning import AcademyDiagnosticSessionRepository
-    return AcademyDiagnosticSessionRepository(session)
-
-def _get_plan_repo(session):
-    from app.repositories.learning import AcademyLearningPlanRepository
-    return AcademyLearningPlanRepository(session)
-
-
 def _level_path(diagnostic: Dict[str, Any] | None, scores: Dict[str, int]) -> tuple[int, List[dict]]:
     observed = [score for score in scores.values() if score >= 0]
     overall = (diagnostic or {}).get("overall_score")
