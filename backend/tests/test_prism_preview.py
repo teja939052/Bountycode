@@ -1431,3 +1431,22 @@ def test_mixture_equal_concentration_exception_to_unequal_weights():
     states = quantitative_model("mixture", {"volumes": [2, 7], "concentrations": [30, 30], "volume_unit": "L"})
     assert next(state["value"] for state in states if state["label"] == "Combined concentration (percent)") == "30"
     assert "both concentrations are equal" in package.activities[6].hints[1]
+
+
+def test_data_sufficiency_rejects_inconsistent_statement_set():
+    parameters = {
+        "presentation_recipe": "reasoning_evidence",
+        "model_inputs": {
+            "domain": "positive integers", "variables": ["x", "y"], "query": "x",
+            "statements": ["x+y=2", "y=2"],
+            "sufficiency_model": {
+                "domain": "positive_integers", "variables": ["x", "y"], "query": "x",
+                "statements": [{"kind": "sum_equals", "left": "x", "right": "y", "total": 2},
+                               {"kind": "equals", "variable": "y", "value": 2}],
+            },
+        },
+    }
+    frames = teaching_view(parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert frames[-1]["cells"][2]["value"] == "No positive-integer assignment satisfies this statement set."
+    assert frames[-1]["visual"]["rows"] == []
+    assert "at least one assignment" in _load("reasoning.data_sufficiency.01").activities[2].hints[1]
