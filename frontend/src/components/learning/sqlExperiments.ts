@@ -282,5 +282,29 @@ export const sqlExperiments={
       {key:"values",label:"Values returned by the subquery",initial:"2,5,9",help:"Use comma-separated integers and/or NULL, or leave empty to model an empty subquery."},
     ],
   },
+  "kinetic.sql.extension.068.v3":{
+    engine:"sqlSetUnion",
+    title:"Find shared distinct result rows",
+    predictionLabel:"Predict the number of distinct shared rows",
+    predictionProjection:"union-row-count" as const,
+    resultLabel:"Shared INTERSECT rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
+      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
+    ],
+  },
+  "kinetic.sql.extension.067.v3":{
+    engine:"sqlSetUnion",
+    title:"Append set rows and preserve duplicates",
+    predictionLabel:"Predict the number of rows after UNION ALL",
+    predictionProjection:"union-row-count" as const,
+    resultLabel:"Rows preserved by UNION ALL",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2"},
+      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
