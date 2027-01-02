@@ -10,6 +10,7 @@ import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
 import {translationUnitExperiments} from "./translationUnitExperiment";
 import {successivePercentageExperiments} from "./successivePercentageExperiment";
 import {fixedWindowExperiments} from "./fixedWindowCapability";
+import {variableWindowExperiments} from "./variableWindowCapability";
 import {cppObjectLifetimeExperiments} from "./cppObjectLifetimeExperiment";
 import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
 import {cppRAIIExperiments} from "./cppRAIIExperiment";
@@ -22,7 +23,7 @@ import {breakEvenExperiments} from "./breakEvenExperiment";
 import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments} from "./referenceSemanticsExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments];
+  const sets=[backtrackingExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,variableWindowExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){

@@ -45,7 +45,23 @@ fixedWindow(v){
  f.push(fr('Transfer: maximum average',`The earliest maximum-sum window is ${bestStart}..${bestStart+k-1}. All windows have length ${k}, so the maximum average is exactly ${best}/${k}; compare sums before dividing.`,a,Array.from({length:k},(_,j)=>bestStart+j)));
  return done(f,best);
 },
-variableWindow(v){const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];let l=0,sum=0,best=0;for(let r=0;r<a.length;r++){sum+=a[r];f.push(fr('Expand',`Add ${a[r]}; sum ${sum}.`,a,[r]));while(l<=r&&sum>k){sum-=a[l++];f.push(fr('Shrink',`New left ${l}; sum ${sum}.`,a,l<=r?[l,r]:[]))}best=Math.max(best,r-l+1);f.push(fr('Valid window',`Length ${r-l+1}; best ${best}.`,a,Array.from({length:r-l+1},(_,j)=>l+j)))}return done(f,best)},
+variableWindow(v){
+ const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
+ let l=0,sum=0,best=0;
+ const active=(r)=>Array.from({length:Math.max(0,r-l+1)},(_,j)=>l+j);
+ for(let r=0;r<a.length;r++){
+  sum+=a[r];
+  f.push(fr('Expand',`Add index ${r}: ${a[r]}; sum ${sum}; limit ${k}. ${sum>k?'Shrink until valid.':'The window is valid.'}`,a,active(r)));
+  while(l<=r&&sum>k){
+   const removed=l,old=sum;
+   sum-=a[l++];
+   f.push(fr('Shrink',`Remove index ${removed}: ${old} - ${a[removed]} = ${sum}. Left is now ${l}.`,a,active(r)));
+  }
+  best=Math.max(best,r-l+1);
+  f.push(fr('Valid window',`Sum ${sum} is at most ${k}. Length ${r-l+1}; best ${best}.`,a,active(r)));
+ }
+ return done(f,best);
+},
 kadane(v){const a=csv(v.values),f=[];let cur=a[0],best=cur;for(let i=0;i<a.length;i++){if(i)cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);f.push(fr(`End at ${i}`,`Best ending here: ${cur}; global best: ${best}.`,a,[i]))}return done(f,best)},
 binary(v){const a=sorted(csv(v.values)),target=num(v.target),f=[];let l=0,r=a.length-1;while(l<=r){const m=l+Math.floor((r-l)/2),x=a[m];f.push(fr(`Inspect midpoint ${m}`,`Search bounds ${l}..${r}; ${x===target?'match':x<target?'discard left half':'discard right half'}.`,a,[m]));if(x===target)return done(f,m);x<target?l=m+1:r=m-1}return done(f,-1)},
 insertion(v){const a=csv(v.values),f=[fr('Initial array','Start with a sorted prefix of one element.',[...a])];for(let i=1;i<a.length;i++){const key=a[i];let j=i-1;while(j>=0&&a[j]>key){a[j+1]=a[j];f.push(fr('Shift larger element',`Hold ${key} separately; shift index ${j}.`,[...a],[j,j+1]));j--}a[j+1]=key;f.push(fr('Insert held value',`Sorted prefix ends at index ${i}.`,[...a],[j+1]))}return done(f,a)},

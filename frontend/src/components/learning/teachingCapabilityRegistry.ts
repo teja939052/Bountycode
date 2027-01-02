@@ -9,6 +9,7 @@ import {weightedGrowthExperiments} from "./weightedGrowthExperiment";
 import {translationUnitExperiments} from "./translationUnitExperiment";
 import {successivePercentageExperiments} from "./successivePercentageExperiment";
 import {fixedWindowExperiments} from "./fixedWindowCapability";
+import {variableWindowExperiments} from "./variableWindowCapability";
 import {cppObjectLifetimeExperiments} from "./cppObjectLifetimeExperiment";
 import {dnsResolutionExperiments} from "./dnsResolutionExperiment";
 import {cppRAIIExperiments} from "./cppRAIIExperiment";
@@ -33,7 +34,7 @@ export type TeachingCapabilityBinding={
 const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...backtrackingExperiments,...sqlExperiments,...representationExperiments,
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
-  ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,
+  ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,...variableWindowExperiments,
   ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,...directionExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
@@ -46,6 +47,7 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(translationUnitExperiments).map(id=>[id,"c"])),
   ...Object.fromEntries(Object.keys(successivePercentageExperiments).map(id=>[id,"quant"])),
   ...Object.fromEntries(Object.keys(fixedWindowExperiments).map(id=>[id,"dsa"])),
+  ...Object.fromEntries(Object.keys(variableWindowExperiments).map(id=>[id,"dsa"])),
   ...Object.fromEntries(Object.keys(cppObjectLifetimeExperiments).map(id=>[id,"cpp"])),
   ...Object.fromEntries(Object.keys(dnsResolutionExperiments).map(id=>[id,"cn"])),
   ...Object.fromEntries(Object.keys(cppRAIIExperiments).map(id=>[id,"cpp"])),

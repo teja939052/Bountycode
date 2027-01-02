@@ -40,6 +40,6 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - name: Test fixed-window semantics and registry
-        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/variableWindowCapability.test.ts
       - name: Typecheck frontend
         run: npm run typecheck
