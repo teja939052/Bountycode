@@ -299,8 +299,18 @@ def package_inventory(directory: Path, skill_ids: set[str],
                "semantic_error_count": 0, "semantic_warning_count": 0}
         try:
             package = LessonPackage.model_validate_json(raw)
-        except (ValidationError, ValueError):
+        except ValidationError as exc:
             row["structural_errors"] = ["schema_rejected"]
+            # Keep diagnostics actionable without printing invalid input values.
+            safe_errors = exc.errors(include_input=False)
+            row["schema_error_types"] = sorted({str(error.get("type", "validation_error")) for error in safe_errors})
+            row["schema_error_locations"] = sorted({
+                ".".join(str(part) for part in error.get("loc", ())) for error in safe_errors
+            })
+        except ValueError:
+            row["structural_errors"] = ["schema_rejected"]
+            row["schema_error_types"] = ["invalid_json_or_value"]
+            row["schema_error_locations"] = []
         else:
             row["lesson_id"] = package.lesson_id
             row["schema_version"] = package.schema_version
@@ -343,6 +353,11 @@ def package_inventory(directory: Path, skill_ids: set[str],
             "structural_and_semantic_checks_clear": sum(not r["structural_errors"] and
                 not r["semantic_error_count"] and not r["semantic_warning_count"] for r in rows),
             "structural_blockers": dict(Counter(e for r in rows for e in r["structural_errors"])),
+            "schema_rejected_packages": [
+                {"file": r["file"], "error_types": r.get("schema_error_types", []),
+                 "error_locations": r.get("schema_error_locations", [])}
+                for r in rows if "schema_rejected" in r["structural_errors"]
+            ],
             "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
             "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
             "schema_version_counts": dict(Counter(str(r["schema_version"]) for r in rows if "schema_version" in r)),

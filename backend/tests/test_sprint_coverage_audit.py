@@ -208,3 +208,21 @@ def test_affected_components_detect_add_delete_missing_and_route_only_existing_t
     assert not result["missing_test_paths"]
     assert result["full_integrated_release_checks_required"]
     assert not result["tests_executed_by_plan"] and not result["review_credit"]
+
+def test_package_inventory_reports_schema_paths_without_echoing_invalid_values(tmp_path):
+    directory = tmp_path / "packages"
+    directory.mkdir()
+    (directory / "broken.json").write_text(json.dumps({
+        "schema_version": 1,
+        "title": "PRIVATE INVALID INPUT SENTINEL",
+    }), encoding="utf-8")
+
+    report = audit.package_inventory(directory, {"code.variables"})
+    assert report["structural_blockers"] == {"schema_rejected": 1}
+    assert report["schema_rejected_packages"] == [{
+        "file": "broken.json",
+        "error_types": ["missing"],
+        "error_locations": ["activities", "content_version", "estimated_minutes", "experience",
+                            "lesson_id", "skill_id"],
+    }]
+    assert "PRIVATE INVALID INPUT SENTINEL" not in json.dumps(report["schema_rejected_packages"])
