@@ -100,3 +100,9 @@ def test_route_parity():
             if not _matches(link, patterns, redirects):
                 dead.append(f"{tsx.relative_to(SRC)} -> {link}")
     assert dead == [], f"Dead internal links (no App route):\n" + "\n".join(sorted(set(dead)))
+
+
+def test_today_alias_reaches_student_today_area():
+    patterns, redirects = _extract_routes(_read(APP_TSX))
+    assert "/prepare" in patterns
+    assert redirects["/today"] == "/prepare?area=today"

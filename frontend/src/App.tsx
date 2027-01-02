@@ -769,6 +769,7 @@ function AnimatedRoutes() {
         {/* Removed-page redirects (August 2026 cleanup) — keep old links alive */}
         <Route path="/academy" element={<Navigate to="/prepare?area=journey" replace />} />
         <Route path="/journey" element={<Navigate to="/prepare?area=journey" replace />} />
+        <Route path="/today" element={<Navigate to="/prepare?area=today" replace />} />
         <Route path="/company-prep" element={<Navigate to="/prepare?area=companies" replace />} />
         <Route path="/quiz" element={<Navigate to="/question-bank" replace />} />
         <Route path="/levels" element={<Navigate to="/tower" replace />} />
