@@ -772,3 +772,52 @@ async def test_savepoint_rollback_preserves_earlier_pending_work():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_failed_second_write_rolls_back_atomic_transfer():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_atomic_failure_"+uuid4().hex
+    inputs={"accounts":"A:100,B:50","from":"A","to":"B","amount":"20",
+            "decision":"COMMIT","failAfterDebit":"true"}
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE accounts(name text PRIMARY KEY,balance integer NOT NULL CHECK(name <> 'B' OR balance <= 60))")
+        await connection.executemany("INSERT INTO accounts VALUES ($1,$2)",[("A",100),("B",50)])
+        transaction=connection.transaction()
+        await transaction.start()
+        await connection.execute("UPDATE accounts SET balance=balance-20 WHERE name='A'")
+        try:
+            await connection.execute("UPDATE accounts SET balance=balance+20 WHERE name='B'")
+        except asyncpg.CheckViolationError:
+            await transaction.rollback()
+        else:
+            await transaction.commit()
+            raise AssertionError("the second write should violate the fixture's balance bound")
+        actual=await connection.fetch("SELECT name,balance FROM accounts ORDER BY name")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(runLab('sqlTransactionDecision',input)));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        assert [(row["name"],row["balance"]) for row in actual]==[
+            (row["account"],row["balance"]) for row in modeled["rows"]]==[("A",100),("B",50)]
+        assert modeled["result"]=="ROLLBACK"
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
