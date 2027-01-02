@@ -1344,3 +1344,15 @@ def test_percentage_zero_initial_change_keeps_probe_diagnosis_uncertain():
     assert error is None and followup["view"]["probe_outcome"] == "uncertain"
     assert "original and current bases are equal" in followup["view"]["message"]
     assert "not independent evidence" in check_action(step, followup, "prism_retest", {**payload, "prism_numeric": "270"})[0]["view"]["message"]
+
+
+def test_prism_candidates_reference_known_canonical_skills():
+    from app.services.skill_taxonomy import all_canonical_ids
+
+    canonical = all_canonical_ids()
+    assert canonical
+    for file in PACKAGES:
+        package = _load(file.stem)
+        assert package is not None
+        assert package.skill_id in canonical, file.stem
+        assert set(package.prerequisites).issubset(canonical), file.stem
