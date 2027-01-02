@@ -53,6 +53,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
 const DailyChallengeEntry = lazy(() => import("./pages/DailyChallengeEntry"));
+const CompanyTrackPage = lazy(() => import("./pages/CompanyTrack"));
 const ReferenceMissionPage = lazy(() => import("./pages/ReferenceMissionPage"));
 const LessonLab = lazy(() => import("./pages/LessonLab"));
 const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
@@ -782,6 +783,7 @@ function AnimatedRoutes() {
 
         {/* Six primary navigation hubs (canonical destinations) */}
         <Route path="/company-tracks" element={<Navigate to="/prepare?area=companies" replace />} />
+        <Route path="/company-tracks/:company" element={<ProtectedRoute><CompanyTrackPage /></ProtectedRoute>} />
 
         {/* Parameterized removed-page redirects */}
         <Route path="/tracks/:param" element={<Navigate to="/company-tracks" replace />} />
