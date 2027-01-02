@@ -266,3 +266,17 @@ def test_probability_lesson_keeps_scored_answer_out_of_public_package():
         package, skill_ids=set(audit.all_canonical_ids()),
         prerequisite_skills=set(audit.all_canonical_ids()),
     )
+
+
+def test_without_replacement_probability_keeps_scored_answer_private():
+    path = audit.ROOT / "backend/app/content/lesson_packages/aptitude.probability.without_replacement.01.json"
+    package = audit.LessonPackage.model_validate_json(path.read_bytes())
+
+    scored = [activity for activity in package.activities if activity.scored]
+    assert len(scored) == 1
+    assert scored[0].assessment_ref == "aptitude.probability.without_replacement.01.assess"
+    assert "expected" not in scored[0].parameters
+    assert not audit.validate_lesson_package(
+        package, skill_ids=set(audit.all_canonical_ids()),
+        prerequisite_skills=set(audit.all_canonical_ids()),
+    )
