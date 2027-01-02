@@ -32,10 +32,7 @@ from app.data.aptitude_question_bank import (
 from app.data.behavioral_question_bank import get_random_question, get_questions_by_category
 from app.config import get_settings
 
-try:
-    from app.data.company_blueprints import company_blueprints as _BLUEPRINT_DATA
-except Exception:
-    _BLUEPRINT_DATA = {"company_blueprints": {}}
+from app.data.company_blueprints import get_blueprint, verified_blueprints
 
 from app.services.readiness_report import generate_readiness_pdf
 from app.services.readiness_engine import compute_readiness
@@ -356,7 +353,7 @@ def _load_blueprint_structures() -> dict:
     _EXAM_STRUCTURE_FOR format. Falls back to hardcoded structures on error."""
     loaded = {}
     try:
-        for key, bp in _BLUEPRINT_DATA.get("company_blueprints", {}).items():
+        for key, bp in verified_blueprints().items():
             structure = bp.get("structure", {})
             stages = []
             for stage_key, stage_label in [("foundation", "Foundation"), ("advanced", "Advanced")]:
@@ -392,7 +389,8 @@ def _load_blueprint_structures() -> dict:
                 }
                 # Also register aliases
                 for alias in bp.get("companies", []):
-                    loaded[alias] = loaded[key]
+                    if isinstance(alias, str) and get_blueprint(alias) is bp:
+                        loaded[alias.lower()] = loaded[key]
     except Exception:
         pass
     return loaded
@@ -419,13 +417,7 @@ def _blueprint_section_durations(company: str, role: str) -> Dict[str, int]:
     """Return per-section total time budgets (seconds) from company_blueprints.json.
     Empty dict if no blueprint or no duration data."""
     try:
-        bp = _BLUEPRINT_DATA.get("company_blueprints", {}).get(company.lower())
-        if not bp:
-            # Try aliases (e.g. "tcs" -> "tcs_nqt")
-            for key, candidate in _BLUEPRINT_DATA.get("company_blueprints", {}).items():
-                if company.lower() in [c.lower() for c in candidate.get("companies", [])]:
-                    bp = candidate
-                    break
+        bp = get_blueprint(company)
         if not bp:
             return {}
         structure = bp.get("structure", {})
@@ -446,13 +438,7 @@ def _blueprint_exact_distribution(company: str, role: str) -> Optional[Dict[str,
     """Return exact section question counts from company_blueprints.json when available.
     Returns None if the blueprint has no exact counts."""
     try:
-        bp = _BLUEPRINT_DATA.get("company_blueprints", {}).get(company.lower())
-        if not bp:
-            # Try aliases (e.g. "tcs" -> "tcs_nqt")
-            for key, candidate in _BLUEPRINT_DATA.get("company_blueprints", {}).items():
-                if company.lower() in [c.lower() for c in candidate.get("companies", [])]:
-                    bp = candidate
-                    break
+        bp = get_blueprint(company)
         if not bp:
             return None
         structure = bp.get("structure", {})
@@ -1343,11 +1329,7 @@ async def start_oa(
         ]
 
     # Lookup blueprint for exam rules (with alias fallback)
-    _bp = None
-    for _key, _candidate in _BLUEPRINT_DATA.get("company_blueprints", {}).items():
-        if company.lower() == _key.lower() or company.lower() in [c.lower() for c in _candidate.get("companies", [])]:
-            _bp = _candidate
-            break
+    _bp = get_blueprint(company)
     _exam_rules = _bp.get("exam_rules", {}) if _bp else {}
 
     return {
