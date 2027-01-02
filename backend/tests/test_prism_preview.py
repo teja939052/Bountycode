@@ -227,3 +227,38 @@ def test_data_sufficiency_separates_statements_and_combination():
 class TestDataSufficiencyReveal(unittest.TestCase):
     def test_data_sufficiency_regression(self):
         test_data_sufficiency_separates_statements_and_combination()
+
+
+def test_causal_candidate_shows_alternative_graphs_after_prediction():
+    package = _load("reasoning.prism.causal.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.causal_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "Association is not enough",
+        "selected_option_id": "no",
+    })
+    assert error is None
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+
+    predict = package.activities[2]
+    predict_step = {"id": "prism-preview.causal_predict", "title": "Predict",
+                    "simulation_parameters": predict.parameters}
+    state, error = check_action(predict_step, None, "prism_commit", {
+        "prism_step_id": predict_step["id"], "prism_response": "Experience may explain both",
+    })
+    assert error is None
+    graphs = [frame["visual"] for frame in state["view"]["evidence_frames"] if frame.get("visual")]
+    assert [graph["kind"] for graph in graphs] == ["network", "network"]
+    first_edges = {(edge["from"], edge["to"]) for edge in graphs[0]["edges"]}
+    second_edges = {(edge["from"], edge["to"]) for edge in graphs[1]["edges"]}
+    assert ("confounder", "treatment") in first_edges & second_edges
+    assert ("confounder", "outcome") in first_edges & second_edges
+    assert ("treatment", "outcome") in first_edges
+    assert ("treatment", "outcome") not in second_edges
+
+
+class TestCausalReasoningReveal(unittest.TestCase):
+    def test_causal_alternatives_are_visualized_after_prediction(self):
+        test_causal_candidate_shows_alternative_graphs_after_prediction()

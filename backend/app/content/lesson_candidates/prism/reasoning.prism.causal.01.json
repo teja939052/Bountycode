@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.prism.causal.01",
-  "content_version": 1,
+  "content_version": 2,
   "skill_id": "reasoning.analytical_reasoning",
   "title": "Evaluate causal confounder",
   "estimated_minutes": 20,
@@ -23,7 +23,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "select_and_explain",
@@ -73,7 +78,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -111,7 +121,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -149,7 +164,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -187,7 +207,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -256,7 +281,12 @@
           ],
           "claim": "Tool T causes faster completion",
           "model_name": "Evaluate causal confounder",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Tool T use",
+            "confounder": "Team experience",
+            "outcome": "Completion time (lower is faster)"
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -294,7 +324,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "Evaluate causal confounder",
       "proposed_canonical_skill": "reasoning.analytical_reasoning",
-      "previous_version": null,
+      "previous_version": 1,
       "existing_skill_preserved": false,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",
