@@ -132,14 +132,16 @@ class AssessmentAttemptRepository(RepositoryBase):
         user_id: UUID,
         limit: int = 50,
         offset: int = 0,
+        assessment_id: Optional[UUID] = None,
     ) -> List[AssessmentAttempt]:
-        result = await self.session.execute(
+        query = (
             select(AssessmentAttempt)
             .where(AssessmentAttempt.user_id == user_id)
             .order_by(desc(AssessmentAttempt.started_at))
-            .limit(limit)
-            .offset(offset)
         )
+        if assessment_id is not None:
+            query = query.where(AssessmentAttempt.assessment_id == assessment_id)
+        result = await self.session.execute(query.limit(limit).offset(offset))
         return list(result.scalars().all())
 
     async def get_by_user_and_assessment(
