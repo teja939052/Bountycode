@@ -56,7 +56,7 @@ def test_reverse_percentage():
 def test_constraint_transfers():
     expected = {"reasoning.seating.linear.01": ("Q",4), "reasoning.seating.circular.01": ("R",4), "reasoning.prism.schedule.01": ("Deploy",2)}
     for key,(entity,seat) in expected.items():
-        view=teaching_view(_load(key).activities[5].parameters)
+        view=teaching_view(_load(key).activities[5].parameters,reveal_reasoning_models=True)
         assert view["count"]>=1
         assert all(board[entity]==seat for board in view["boards"])
 
@@ -288,3 +288,27 @@ class TestCausalReasoningReveal(unittest.TestCase):
 class TestRotationReasoningReveal(unittest.TestCase):
     def test_rotation_compass_trace_and_comparison(self):
         test_rotation_candidate_gates_three_turn_compass_trace()
+
+\ndef test_linear_seating_gates_answers_and_compares_solution_counts():
+    package = _load("reasoning.seating.linear.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id":"prism-preview.seating_feel","title":"Feel","simulation_parameters":feel.parameters}
+    state,error=check_action(feel_step,None,"prism_commit",{
+        "prism_step_id":feel_step["id"],"prism_response":"Clues may leave multiple orders","selected_option_id":"no"})
+    assert error is None and state["view"]["kind"]=="evidence"
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+    predicted = teaching_view(package.activities[2].parameters,reveal_reasoning_models=True)
+    assert predicted["count"]==1
+    assert predicted["boards"][0]=={"A":2,"B":3,"C":1,"D":4}
+    broken = teaching_view(package.activities[4].parameters,reveal_reasoning_models=True)
+    assert broken["count"]==1
+    assert [case["count"] for case in broken["contrasts"]]==[2,0]
+    seat_two={entity for board in broken["contrasts"][0]["boards"] for entity,seat in board.items() if seat==2}
+    assert seat_two=={"A","B"}
+    assert broken["contrasts"][1]["boards"]==[]
+
+
+class TestSeatingReasoningReveal(unittest.TestCase):
+    def test_linear_seating_prediction_and_contrast_models(self):
+        test_linear_seating_gates_answers_and_compares_solution_counts()

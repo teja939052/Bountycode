@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.seating.linear.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "reasoning.seating_arrangements",
   "title": "Linear seating facing same way",
   "estimated_minutes": 20,
@@ -365,7 +365,73 @@
             }
           ],
           "model_name": "Linear seating facing same way",
-          "presentation_recipe": "constraint_board"
+          "presentation_recipe": "constraint_board",
+          "contrast_cases": [
+            {
+              "label": "Remove the C-before-A clue",
+              "entities": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "seats": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "constraints": [
+                {
+                  "kind": "fixed",
+                  "entity": "D",
+                  "seat": 4
+                },
+                {
+                  "kind": "immediate_left",
+                  "left": "A",
+                  "right": "B"
+                }
+              ]
+            },
+            {
+              "label": "Add the conflicting A-before-C clue",
+              "entities": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "seats": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "constraints": [
+                {
+                  "kind": "fixed",
+                  "entity": "D",
+                  "seat": 4
+                },
+                {
+                  "kind": "immediate_left",
+                  "left": "A",
+                  "right": "B"
+                },
+                {
+                  "kind": "before",
+                  "left": "C",
+                  "right": "A"
+                },
+                {
+                  "kind": "before",
+                  "left": "A",
+                  "right": "C"
+                }
+              ]
+            }
+          ]
         },
         "presentation_recipe": "constraint_board",
         "response_mode": "arrange_and_explain",
@@ -590,7 +656,7 @@
       "prd_section": "H3.3/I3.3/J1",
       "named_model": "Linear seating facing same way",
       "proposed_canonical_skill": "reasoning.seating_arrangements",
-      "previous_version": 2,
+      "previous_version": 3,
       "existing_skill_preserved": true,
       "source_provenance": "Original formative teaching design aligned to pinned PRD; pattern relevant only; no employer attribution.",
       "learning_mode": "formative_only",

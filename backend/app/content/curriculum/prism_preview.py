@@ -61,12 +61,31 @@ def teaching_view(parameters, *, reveal_sequence_next=False, reveal_reasoning_mo
         return {"kind": "quantitative", "states": states,
                 "contrast": quantitative_model(p["model_key"], contrast) if contrast else []}
     if recipe == "constraint_board":
+        if not reveal_reasoning_models:
+            clues = model.get("constraints", [])
+            return {"kind": "evidence", "evidence_frames": [{
+                "layout": "relation", "caption": "Commit your predicted arrangement before viewing the solver trace.",
+                "cells": [{"label": f"Clue {index + 1}", "value": str(clue)} for index, clue in enumerate(clues)],
+            }]}
         boards = valid_arrangements(model["entities"], model["seats"], model["constraints"])
-        contrast = p.get("contrast_inputs")
-        count = None
-        if contrast:
-            count = len(valid_arrangements(contrast["entities"], contrast["seats"], contrast["constraints"]))
-        return {"kind": "constraint", "count": len(boards), "boards": boards[:8], "contrast_count": count}
+        raw_contrasts = model.get("contrast_cases")
+        if not isinstance(raw_contrasts, list):
+            legacy = p.get("contrast_inputs")
+            raw_contrasts = ([{"label": "Contrast case", **legacy}] if isinstance(legacy, dict) else [])
+        contrasts = []
+        for item in raw_contrasts[:4]:
+            if not isinstance(item, dict):
+                continue
+            case = {key: item[key] for key in ("entities", "seats", "constraints") if key in item}
+            try:
+                contrast_boards = valid_arrangements(case["entities"], case["seats"], case["constraints"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            contrasts.append({"label": str(item.get("label", "Contrast case")),
+                              "count": len(contrast_boards), "boards": contrast_boards[:8]})
+        count = contrasts[0]["count"] if contrasts else None
+        return {"kind": "constraint", "count": len(boards), "boards": boards[:8],
+                "contrast_count": count, "contrasts": contrasts}
     if p.get("problem_type") == "successive_percentage":
         s = scenario(p["base_value"], p["first_change"], -p["second_change"])
         return {"kind": "percentage", **scene(s, 2)}
