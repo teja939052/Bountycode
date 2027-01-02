@@ -109,4 +109,14 @@ function javaMemberAccess(input) {
   ];
   return {frames,result:allowed?"allowed":"blocked"};
 }
-export const oopModels={javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function getterExposure(input) {
+  const mode=choice(input.mode,["value","copy","alias"]);
+  const initial=integer(input.initial,0,1000),change=integer(input.change,0,1000);
+  const internal=mode==="alias"?initial+change:initial;
+  const frames=[
+    {title:"Read the value",detail:mode==="value"?"The getter returns a primitive number. There is no public setter.":"A getter returns a list; compare a new list with the internal list reference.",cells:[cell("Internal",initial),cell("Getter mode",mode)]},
+    {title:"Change the caller's result",detail:mode==="alias"?"The caller holds the internal list reference, so adding items changes the object.":mode==="copy"?"The caller changes a separate list; the internal list remains unchanged. A shallow copy does not copy mutable elements.":"Changing the caller's numeric variable does not mutate the account.",cells:[cell("Caller value or size",initial+change),cell("Internal value or size",internal)]}
+  ];
+  return {frames,result:internal};
+}
+export const oopModels={getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
