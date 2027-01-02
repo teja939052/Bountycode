@@ -155,7 +155,17 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
                     "timeline",{"kind":"indexed_array","label":"Candidate sentence order","items":list(order),"changed":[]}))
             return frames
         if "earlier_event" in model:
-            return [frame("Place the earlier event before the past reference.",[("Earlier event",model["earlier_event"]),("Later reference",model["past_reference"])],"timeline")]
+            frames=[frame("Place the earlier event before the past reference.",[("Earlier event",model["earlier_event"]),("Later reference",model["past_reference"])],"timeline")]
+            spec=model.get("tense_model")
+            if reveal_reasoning_models and isinstance(spec,dict):
+                earlier=spec.get("earlier_event"); later=spec.get("later_event"); form=spec.get("correct_form")
+                prefix=spec.get("sentence_prefix"); suffix=spec.get("sentence_suffix")
+                if all(isinstance(value,str) and value for value in (earlier,later,form,prefix,suffix)):
+                    frames.append(frame("Order the two events before selecting the tense.",
+                        [("Earlier completed event",earlier),("Reference event",later),
+                         ("Tense form",form),("Completed sentence",f"{prefix} {form} {suffix}")],"timeline",
+                        {"kind":"indexed_array","label":"Event order","items":[earlier,later],"changed":[]}))
+            return frames
         if "head" in model:
             frames=[frame("Separate the head noun from nearby nouns.",[("Head",model["head"]),("Intervening phrase",model["intervening"]),("Sentence",model["sentence"])],"passage")]
             spec=model.get("agreement_model")

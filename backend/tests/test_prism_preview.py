@@ -420,3 +420,22 @@ def test_subject_verb_agreement_compares_head_number_after_prediction():
 class TestSubjectVerbEvidence(unittest.TestCase):
     def test_head_number_drives_agreement_after_reveal(self):
         test_subject_verb_agreement_compares_head_number_after_prediction()
+
+
+def test_past_and_future_perfect_contrasts_have_distinct_event_models():
+    package = _load("english.grammar.tenses.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    predicted = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert predicted[1]["cells"][2]["value"] == "had submitted"
+    assert predicted[1]["cells"][3]["value"] == "By the time the meeting began, the team had submitted the report."
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert broken[1]["cells"][2]["value"] == "will have submitted"
+    assert broken[1]["cells"][3]["value"] == "By the time the meeting begins tomorrow, the team will have submitted the report."
+
+
+class TestTenseEvidence(unittest.TestCase):
+    def test_future_contrast_uses_future_reference_and_future_perfect(self):
+        test_past_and_future_perfect_contrasts_have_distinct_event_models()
