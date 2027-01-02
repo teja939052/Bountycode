@@ -185,3 +185,62 @@ it("models scalar subquery zero, one, and multiple row cardinality",()=>{
  expect(many.frames.at(-1).detail).toContain("cannot return more than one row");
  expect(()=>runLab("sqlScalarSubquery",{values:Array(13).fill("1").join(",")})).toThrow("Use at most 12 subquery result rows.");
 });
+
+
+it("models SQL IN subquery TRUE, FALSE, and UNKNOWN including NULL",()=>{
+ const run=(candidate,values)=>runLab("sqlInSubquery",{candidate,values});
+ expect(projectPrediction(run("7","2,7,NULL"),"in-subquery-truth")).toBe("TRUE");
+ expect(run("7","2,7,NULL").result).toBe("TRUE");
+ expect(run("7","2,NULL").result).toBe("UNKNOWN");
+ expect(run("7","2,3").result).toBe("FALSE");
+ expect(run("NULL","2,3").result).toBe("UNKNOWN");
+ expect(run("NULL","").result).toBe("FALSE");
+ expect(run("7","").result).toBe("FALSE");
+ expect(()=>run("7",Array(13).fill("1").join(","))).toThrow("Use at most 12 subquery result rows.");
+});
+
+it("builds a grouped derived table before applying the outer query",()=>{
+ const model=runLab("sqlDerivedTable",{rows:"East:e1,East:e2,West:w1,North:n1,North:n2,North:n3",alias:"d",minCount:"2"});
+ expect(model.rows.map(({department,n})=>[department,n])).toEqual([["East",2],["West",1],["North",3]]);
+ expect(model.derived.map(({department,n})=>[department,n])).toEqual([["East",2],["North",3]]);
+ expect(model.result).toBe(2);
+ expect(model.frames[0].detail).toContain("relation d(department, n)");
+ expect(()=>runLab("sqlDerivedTable",{rows:"East:e1",alias:"d; DROP TABLE x",minCount:"1"})).toThrow("simple SQL table alias");
+});
+
+it("names grouped totals in a CTE and reads the logical rows",()=>{
+ const model=runLab("sqlNamedCte",{rows:"1:120,2:40,1:30,3:80",name:"totals"});
+ expect(model.rows.map(({customer,sum,orders})=>[customer,sum,orders])).toEqual([[1,150,2],[2,40,1],[3,80,1]]);
+ expect(projectPrediction(model,"cte-row-count")).toBe(3);
+ expect(model.frames[0].detail).toContain("may inline or materialize");
+ expect(()=>runLab("sqlNamedCte",{rows:"1:2",name:"x;drop"})).toThrow("simple SQL CTE name");
+});
+
+it("keeps each customer once when any paid order exists regardless of select list",()=>{
+ const input={customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid"};
+ const selectOne=runLab("sqlExists",{...input,selectValue:"1"});
+ const selectNull=runLab("sqlExists",{...input,selectValue:"NULL"});
+ const selectAmount=runLab("sqlExists",{...input,selectValue:"amount"});
+ expect(selectOne.result).toEqual([1,2,4]);
+ expect(selectNull.result).toEqual(selectOne.result);
+ expect(selectAmount.result).toEqual(selectOne.result);
+ expect(projectPrediction(selectOne,"exists-customer-ids")).toEqual([1,2,4]);
+ expect(selectOne.frames.at(-1).detail).toContain("one customer ID");
+});
+
+it("finds customers with no correlated paid order and ignores NULL child keys",()=>{
+ const model=runLab("sqlExists",{customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",selectValue:"1",mode:"NOT EXISTS"});
+ expect(model.result).toEqual([3]);
+ expect(projectPrediction(model,"exists-customer-ids")).toEqual([3]);
+ const allNoMatch=runLab("sqlExists",{customers:"2,3",orders:"10:NULL:80:paid",selectValue:"NULL",mode:"NOT EXISTS"});
+ expect(allNoMatch.result).toEqual([2,3]);
+});
+
+it("compares employees to their own department mean with SQL NULL behavior",()=>{
+ const model=runLab("sqlCorrelatedMean",{employees:"e1:A:100,e2:A:200,e3:B:50,e4:B:150,e5:C:NULL,e6:C:NULL"});
+ expect(model.result).toEqual(["e2","e4"]);
+ expect(model.rows.map(({employee,departmentMean,comparison})=>[employee,departmentMean,comparison])).toEqual([
+  ["e1",150,"FALSE"],["e2",150,"TRUE"],["e3",100,"FALSE"],["e4",100,"TRUE"],["e5",null,"UNKNOWN"],["e6",null,"UNKNOWN"],
+ ]);
+ expect(projectPrediction(model,"correlated-mean-ids")).toEqual(["e2","e4"]);
+});
