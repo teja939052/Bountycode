@@ -1,12 +1,12 @@
 """Interview chat persistence contract against an isolated PostgreSQL schema."""
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from sqlalchemy import select
 
 from app.models.assessments import InterviewSession
 from app.routes import interview_chat
-from tests.pg_release_fixture import release_pg
+from tests.pg_release_fixture import isolated_pg_engine, release_pg
 
 
 @pytest.mark.asyncio
@@ -41,3 +41,35 @@ async def test_interview_chat_start_and_reload_persist_role_and_transcript(relea
     assert result["session"]["messages"][0]["content"] == created["opener"]
     assert stored is not None and stored.role == "Backend Engineer"
     assert stored.attempt_metadata["messages"][0]["content"] == created["opener"]
+
+
+@pytest.mark.asyncio
+async def test_interview_chat_migration_adds_jsonb_metadata_and_role_idempotently(isolated_pg_engine):
+    from pathlib import Path
+
+    from sqlalchemy import text
+
+    schema = "interview_chat_migration_" + uuid4().hex
+    migration = (
+        Path(__file__).resolve().parents[1]
+        / "supabase/migrations/20270102134500_interview_chat_session_metadata.sql"
+    ).read_text()
+    async with isolated_pg_engine.connect() as connection:
+        transaction = await connection.begin()
+        try:
+            await connection.execute(text(f"CREATE SCHEMA {schema}"))
+            await connection.execute(text(f"SET LOCAL search_path TO {schema}"))
+            await connection.execute(text("CREATE TABLE interview_sessions (id uuid PRIMARY KEY)"))
+            statements = [part.strip() for part in migration.split(";") if part.strip()]
+            for statement in statements:
+                await connection.execute(text(statement))
+            for statement in statements:
+                await connection.execute(text(statement))
+            columns = dict((await connection.execute(text(
+                "SELECT column_name, data_type FROM information_schema.columns "
+                "WHERE table_schema = :schema AND table_name = 'interview_sessions'"
+            ), {"schema": schema})).all())
+            assert columns["role"] == "character varying"
+            assert columns["attempt_metadata"] == "jsonb"
+        finally:
+            await transaction.rollback()
