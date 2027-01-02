@@ -11,7 +11,7 @@ Migrated from MongoDB collections:
 import hashlib
 import random
 from datetime import datetime, timezone, timedelta, date as date_type
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Body, Depends, HTTPException
 from typing import Optional, List
 from uuid import UUID, uuid4
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -26,9 +26,9 @@ from app.repositories.learning import DailyChallengeUserRepository
 from app.repositories.identity import UserRepository
 from app.models.identity import User
 from app.models.gamification import GamificationProfile
-from sqlalchemy import update
+from sqlalchemy import update\nfrom pydantic import BaseModel
 
-router = APIRouter(prefix="/api/v1/daily", tags=["daily-challenge"])
+class DailyChallengeSubmission(BaseModel):\n    problem_id: str\n    code: str\n    language: str\n\n\nrouter = APIRouter(prefix="/api/v1/daily", tags=["daily-challenge"])
 
 # Alias for router registry compatibility
 challenge_router = router
@@ -138,14 +138,20 @@ async def get_daily_challenge(user=Depends(get_current_user), session: AsyncSess
 
 @router.post("/challenge/submit")
 async def submit_daily_challenge(
-    problem_id: str,
-    code: str,
-    language: str,
+    problem_id: Optional[str] = None,
+    code: Optional[str] = None,
+    language: Optional[str] = None,
+    payload: Optional[DailyChallengeSubmission] = Body(default=None),
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
     """Grade the released daily challenge with the canonical private test set."""
     from app.routes import daily_problem
+
+    if payload is not None:
+        problem_id, code, language = payload.problem_id, payload.code, payload.language
+    if not problem_id or code is None or not language:
+        raise HTTPException(status_code=422, detail="problem_id, code, and language are required")
 
     result = await daily_problem.submit_daily_problem(
         problem_id=problem_id,
