@@ -140,6 +140,36 @@ windowAverageThreshold(v){
  }
  return done(frames,count);
 },
+longestUniqueWindow(v){
+ const a=csv(v.values),last=new Map(),frames=[];
+ let left=0,best=0,bestStart=0;
+ for(let right=0;right<a.length;right++){
+  const x=a[right],previous=last.has(x)?last.get(x):-1,old=left;
+  left=Math.max(left,previous+1);last.set(x,right);
+  const length=right-left+1;if(length>best){best=length;bestStart=left}
+  frames.push(fr(`Inspect index ${right}`,`Value ${x} was last at ${previous}. Left moves from ${old} to ${left} and never backward; current length ${length}, best ${best}.`,a,Array.from({length},(_,i)=>left+i),{headers:['Value','Last index'],rows:[...last].map(([value,index])=>[value,index]),stage:'Last seen positions'}));
+ }
+ frames.at(-1).detail+=` Earliest longest range is ${bestStart}..${bestStart+best-1}.`;
+ return done(frames,best);
+},
+replacementBudgetWindow(v){
+ const a=csv(v.values,{min:0,max:2}),k=num(v.k,0,32),counts=[0,0,0],frames=[];
+ let left=0,best=0,bestStart=0;
+ const active=right=>Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i);
+ const snap=(title,detail,right)=>frames.push(fr(title,detail,a,active(right),{headers:['Symbol','Count'],rows:counts.map((count,index)=>[index,count]),stage:'Current symbol frequencies'}));
+ for(let right=0;right<a.length;right++){
+  counts[a[right]]++;
+  snap('Expand',`Add symbol ${a[right]}. Replacements needed: ${right-left+1-Math.max(...counts)}; budget ${k}.`,right);
+  while(right-left+1-Math.max(...counts)>k){
+   const removed=left;counts[a[left++]]--;
+   snap('Shrink',`Remove index ${removed}; recompute the most frequent symbol before checking again.`,right);
+  }
+  const length=right-left+1;if(length>best){best=length;bestStart=left}
+  snap('Valid window',`Length ${length}; replace ${length-Math.max(...counts)} value(s). Best length ${best}.`,right);
+ }
+ frames.at(-1).detail+=` Earliest best range is ${bestStart}..${bestStart+best-1}.`;
+ return done(frames,best);
+},
 variableWindow(v){
  const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
  let l=0,sum=0,best=0;

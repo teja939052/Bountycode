@@ -1,6 +1,8 @@
 import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 // These unreviewed sources use different algorithms and result contracts.
+export const longestUniqueWindowLessonId="kinetic.dsa.pattern.sliding-window.09.v3";
+export const replacementBudgetWindowLessonId="kinetic.dsa.pattern.sliding-window.10.v3";
 export const windowAverageThresholdLessonId="kinetic.dsa.pattern.sliding-window.13.v5";
 export const windowMaximumLessonId="kinetic.dsa.pattern.sliding-window.03.v3";
 export const frequencyWindowLessonId="kinetic.dsa.pattern.sliding-window.04.v3";
@@ -9,6 +11,19 @@ export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
 export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
+ [longestUniqueWindowLessonId]:{
+  engine:"longestUniqueWindow",title:"Find the longest range without repeated values",
+  predictionLabel:"Predict the longest no-repeat range length",resultLabel:"Longest no-repeat length",
+  fields:[{key:"values",label:"Values in order",initial:"1,2,1,3",help:"Enter 1–32 whole numbers between -10000 and 10000."}],
+ },
+ [replacementBudgetWindowLessonId]:{
+  engine:"replacementBudgetWindow",title:"Keep replacements within a budget",
+  predictionLabel:"Predict the longest range within the replacement budget",resultLabel:"Longest valid range length",
+  fields:[
+   {key:"values",label:"Symbols in order",initial:"0,1,0,2,0",help:"Enter 1–32 symbols; each symbol must be 0, 1 or 2."},
+   {key:"k",label:"Replacement budget",initial:"1",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
  [windowAverageThresholdLessonId]:{
   engine:"windowAverageThreshold",title:"Compare window averages without rounding",
   predictionLabel:"Predict how many window averages meet the threshold",resultLabel:"Qualifying windows",

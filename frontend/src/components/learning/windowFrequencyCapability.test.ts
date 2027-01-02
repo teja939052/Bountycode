@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
+  for(const id of [longestUniqueWindowLessonId,replacementBudgetWindowLessonId,windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -137,5 +137,38 @@ describe("exact average-threshold WINDOW model",()=>{
  it("rejects nonpositive denominators and invalid windows",()=>{
   expect(()=>runLab("windowAverageThreshold",{values:"1,2",k:"2",numerator:"1",denominator:"0"})).toThrow();
   expect(()=>runLab("windowAverageThreshold",{values:"1,2",k:"3",numerator:"1",denominator:"1"})).toThrow();
+ });
+});
+
+
+describe("no-repeat and replacement-budget WINDOW models",()=>{
+ it("reproduces source examples and never moves left backwards",()=>{
+  expect(runLab("longestUniqueWindow",{values:"1,2,1,3"}).result).toBe(3);
+  expect(runLab("longestUniqueWindow",{values:"4,4,4"}).result).toBe(1);
+  const repeat=runLab("longestUniqueWindow",{values:"1,2,2,1"});
+  expect(repeat.result).toBe(2);
+  expect(repeat.frames.at(-1)?.detail).toContain("Left moves from 2 to 2");
+  expect(runLab("replacementBudgetWindow",{values:"0,1,0,2,0",k:"1"}).result).toBe(3);
+  expect(runLab("replacementBudgetWindow",{values:"0,1,0,2,0",k:"2"}).result).toBe(5);
+ });
+ it("agrees with brute force for every short alphabet sequence",()=>{
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x});
+   let unique=0;
+   for(let i=0;i<n;i++)for(let j=i;j<n;j++)if(new Set(a.slice(i,j+1)).size===j-i+1)unique=Math.max(unique,j-i+1);
+   expect(runLab("longestUniqueWindow",{values:a.join(",")}).result).toBe(unique);
+   for(let k=0;k<=3;k++){
+    let best=0;
+    for(let i=0;i<n;i++)for(let j=i;j<n;j++){
+     const segment=a.slice(i,j+1),counts=[0,0,0];segment.forEach(x=>counts[x]++);
+     if(segment.length-Math.max(...counts)<=k)best=Math.max(best,segment.length);
+    }
+    expect(runLab("replacementBudgetWindow",{values:a.join(","),k:String(k)}).result).toBe(best);
+   }
+  }
+ });
+ it("rejects symbols outside the declared alphabet and invalid budgets",()=>{
+  expect(()=>runLab("replacementBudgetWindow",{values:"0,3",k:"1"})).toThrow();
+  expect(()=>runLab("replacementBudgetWindow",{values:"0,1",k:"-1"})).toThrow();
  });
 });

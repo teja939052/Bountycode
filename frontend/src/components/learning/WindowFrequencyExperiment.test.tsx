@@ -71,3 +71,15 @@ it("opens the exact average-threshold source and checks a prediction",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Qualifying windows: 2/)).toBeTruthy();
 });
+
+
+it.each([
+ ["kinetic.dsa.pattern.sliding-window.09.v3","Predict the longest no-repeat range length","3","Longest no-repeat length: 3"],
+ ["kinetic.dsa.pattern.sliding-window.10.v3","Predict the longest range within the replacement budget","3","Longest valid range length: 3"],
+])("opens the source-bound WINDOW lesson %s",async(id,label,value,result)=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId={id}/>);
+ const prediction=await screen.findByLabelText(label);
+ fireEvent.change(prediction,{target:{value}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(text=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
+});
