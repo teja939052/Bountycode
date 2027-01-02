@@ -46,6 +46,29 @@ def test_zero_probability_condition_is_undefined():
     assert result[2]["value"] == "0"
 
 
+def test_pythagorean_break_keeps_the_right_angle_condition_explicit():
+    package = _load("aptitude.prism.plane_geometry.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "right-triangle leg pairs 6, 8 and 3, 4" in prompt
+    assert "assumes a right angle" in prompt
+    assert "no hypotenuse for a non-right triangle" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["100", "10"]
+    assert [state["value"] for state in view["contrast"]] == ["25", "5"]
+
+def test_coordinate_break_matches_diagonal_and_axis_aligned_distances():
+    package = _load("aptitude.prism.coordinate.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "diagonal" in prompt and "axis-aligned" in prompt
+    assert "manhattan" not in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["6", "8", "10", "4", "6"]
+    assert [state["value"] for state in view["contrast"]] == ["0", "8", "8", "1", "6"]
+
 def test_algebra_break_matches_positive_and_zero_discriminants():
     package = _load("aptitude.algebra.01")
     assert package is not None
