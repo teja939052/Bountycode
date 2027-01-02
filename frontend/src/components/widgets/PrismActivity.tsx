@@ -25,8 +25,8 @@ function Datum({value}: {value: unknown}) {
 function Visual({view}: {view: PrismView}) {
   const {frames,extra}=prismFrames(view);
   return <div className="space-y-3">
-    {view.kind!=="percentage" && frames.length>0 && <VisualReplay frames={frames} extra={extra} extraLabels={["Contrast case"]} title="Explore the model"/>}
-    {view.kind==="constraint" && <p>{view.count} valid arrangement(s). {Number(view.count)>8?"Showing the first eight.":""}{view.contrast_count!=null?" Contrast: "+view.contrast_count+" valid arrangements.":""}</p>}
+    {view.kind!=="percentage" && frames.length>0 && <VisualReplay frames={frames} extra={extra} extraLabels={view.contrasts?.map(c=>c.label)??["Contrast case"]} title="Explore the model"/>}
+    {view.kind==="constraint" && <p>{view.count} valid arrangement(s). {Number(view.count)>8?"Showing the first eight.":""}{view.contrasts?.map(c=>` ${c.label}: ${c.count} valid arrangement(s).`)}{!view.contrasts?.length&&view.contrast_count!=null?" Contrast: "+view.contrast_count+" valid arrangements.":""}</p>}
     {view.kind==="percentage" && <PercentageScene nodes={view.nodes??[]} edges={view.edges??[]}/>}
     {view.message && <p>{view.message}</p>}
   </div>;

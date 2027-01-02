@@ -17,3 +17,13 @@ describe("PRISM shared visual replay projection",()=>{
   expect(frames[2].cells[2].value).toBe("96");
  });
 });
+
+it("shows contrast arrangements and explicit zero-solution cases",()=>{
+ const {frames,extra}=prismFrames({kind:"constraint",count:1,boards:[{A:2,B:3,C:1,D:4}],contrasts:[
+  {label:"Removed clue",count:2,boards:[{A:1,B:2,C:3,D:4},{A:2,B:3,C:1,D:4}]},
+  {label:"Conflicting clue",count:0,boards:[]},
+ ]});
+ expect(frames[0].cells.map(c=>c.value)).toEqual(["C","A","B","D"]);
+ expect(extra[0][0].caption).toContain("Removed clue");
+ expect(extra[1][0].cells[0].value).toBe("0");
+});
