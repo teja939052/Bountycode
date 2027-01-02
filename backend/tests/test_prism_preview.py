@@ -7,8 +7,14 @@ from app.content.curriculum.prism_evidence import evidence_source
 PACKAGES = sorted(ROOT.glob("*.json"))
 
 def test_inventory():
-    assert len(PACKAGES) == 41
-    assert sum(len(_load(f.stem).activities) for f in PACKAGES) == 287
+    assert PACKAGES
+    assert (ROOT / "aptitude.successive_percentage.01.json") in PACKAGES
+    for file in PACKAGES:
+        package = _load(file.stem)
+        assert package is not None
+        assert [activity.personalization_metadata.get("golden_stage") for activity in package.activities] == [
+            "Feel", "Discover", "Predict", "Build", "Break", "Transfer", "Return"
+        ]
 
 def verify_stage_checkpoints(file):
     package = _load(file.stem)
