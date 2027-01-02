@@ -157,7 +157,24 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
         if "earlier_event" in model:
             return [frame("Place the earlier event before the past reference.",[("Earlier event",model["earlier_event"]),("Later reference",model["past_reference"])],"timeline")]
         if "head" in model:
-            return [frame("Separate the head noun from nearby nouns.",[("Head",model["head"]),("Intervening phrase",model["intervening"]),("Sentence",model["sentence"])],"passage")]
+            frames=[frame("Separate the head noun from nearby nouns.",[("Head",model["head"]),("Intervening phrase",model["intervening"]),("Sentence",model["sentence"])],"passage")]
+            spec=model.get("agreement_model")
+            if not reveal_reasoning_models or not isinstance(spec,dict):
+                return frames
+            def agreement_case(case,label):
+                head=case.get("head"); number=case.get("head_number"); phrase=case.get("intervening_phrase")
+                nearest=case.get("nearest_noun"); correct=case.get("correct_form"); competing=case.get("competing_form"); predicate=case.get("predicate")
+                if (not all(isinstance(value,str) and value for value in (head,number,phrase,nearest,correct,competing,predicate))
+                        or number not in {"singular","plural"}):
+                    return None
+                sentence=f"The {head} {phrase} {correct} {predicate}."
+                bare=f"The {head} {correct} {predicate}."
+                return frame(label,[("Subject head",f"{head} ({number})"),("Intervening phrase",phrase),
+                    ("Remove the phrase temporarily",bare),("Nearest noun",nearest),("Agreeing form",correct),
+                    ("Competing form",competing),("Completed sentence",sentence)],"passage")
+            primary=agreement_case(spec,"Test the head noun, not the nearest noun.")
+            contrast=agreement_case(spec.get("contrast",{}),"Change the head number and compare.")
+            return frames+[item for item in (primary,contrast) if item is not None]
         if source:
             fields=[("Evidence",source)]
             if "target" in model: fields.append(("Target word",model["target"]))

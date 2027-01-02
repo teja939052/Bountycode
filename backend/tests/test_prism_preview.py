@@ -399,3 +399,24 @@ def test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries(
 class TestReadingComprehensionEvidence(unittest.TestCase):
     def test_annotations_require_reveal_and_preserve_exact_spans(self):
         test_reading_comprehension_evidence_annotations_keep_exact_claim_boundaries()
+
+
+def test_subject_verb_agreement_compares_head_number_after_prediction():
+    package = _load("english.grammar.subject_verb.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)
+    assert len(hidden["evidence_frames"]) == 1
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert len(revealed) == 3
+    primary = revealed[1]["cells"]
+    contrast = revealed[2]["cells"]
+    assert primary[0]["value"] == "list (singular)"
+    assert primary[-1]["value"] == "The list of requested files is on the desk."
+    assert contrast[0]["value"] == "lists (plural)"
+    assert contrast[-1]["value"] == "The lists of a file are on the desk."
+
+
+class TestSubjectVerbEvidence(unittest.TestCase):
+    def test_head_number_drives_agreement_after_reveal(self):
+        test_subject_verb_agreement_compares_head_number_after_prediction()
