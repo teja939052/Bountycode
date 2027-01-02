@@ -339,6 +339,16 @@ def test_syllogism_hints_progress_from_subset_to_countermodel():
     assert "every model" in package.activities[6].hints[1]
 
 
+def test_data_sufficiency_hints_separate_statement_sets_and_query():
+    package = _load("reasoning.data_sufficiency.01")
+    assert package is not None
+    for activity in package.activities:
+        assert len(activity.hints) >= 2
+        assert len(set(activity.hints)) == len(activity.hints)
+    assert "Do not use y=4" in package.activities[4].hints[1]
+    assert "fixes the requested value directly" in package.activities[5].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
