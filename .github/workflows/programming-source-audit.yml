@@ -1,0 +1,101 @@
+name: Programming source inventory (operator only)
+on:
+  push:
+    branches: [sprint/programming-execution]
+    paths:
+      - ".github/workflows/programming-source-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: programming-source-inventory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-inventory:
+    if: github.ref == 'refs/heads/sprint/programming-execution'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install existing read-only source verifier dependencies
+        run: pip install -r requirements.txt
+      - name: Reconcile actual programming ledger and existing source review pool (aggregate only)
+        run: |
+          set -euo pipefail
+          umask 077
+          private="$(mktemp -d "$RUNNER_TEMP/programming-source.XXXXXX")"
+          trap 'rm -rf "$private"' EXIT
+          status=0
+          python -m scripts.release_preflight --include-unverified --allocation --output "$private/review.json" > "$private/preflight.log" 2>&1 || status=$?
+          # The known missing declared tranche can produce an incomplete report
+          # and exit 1. No raw operator report, source rows, answer keys, question
+          # IDs, private repair patches, or source artifacts are emitted.
+          python - "$private/review.json" "$status" <<'PY'
+          from collections import Counter
+          import csv, json, re, sys
+          from pathlib import Path
+          report_path = Path(sys.argv[1])
+          if not report_path.is_file():
+              raise SystemExit("Existing verifier failed before producing an operator report; no inventory claim.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          a = report["allocation"]
+          summary = a["summary"]
+          group = "programming_ct_pseudocode"
+          plan = summary["purpose_review_plan"][group]
+          roles = ("formative_candidate_review", "independent_candidate_review")
+          selected = [row for row in a["jagadeesh_question_review_queue"] if row["review_group"] == group and row["purpose_plan"] in roles]
+          ids = {row["question_id"] for row in selected}
+          counts = Counter(row["purpose_plan"] for row in selected)
+          source_bound = sum(any(isinstance(occ.get("source_hash"), str) and re.fullmatch(r"[0-9a-f]{64}",occ["source_hash"]) and isinstance(occ.get("source_index"),int) for occ in row["occurrences"]) for row in selected)
+          independent_embedded = sum(row["purpose_plan"] == roles[1] and any(occ["kind"] == "embedded" for occ in row["occurrences"]) for row in selected)
+          features = Counter()
+          for row in selected:
+              for feature in {key for occ in row["occurrences"] for key, present in occ.get("feature_presence",{}).items() if present is True}:
+                  features[feature] += 1
+          ledger = list(csv.DictReader(open("../docs/final-sprint/module-design/programming.tsv",encoding="utf-8"),delimiter="\t"))
+          cohorts = {key:summary["lesson_cohorts"][key] for key in ("ct","pseudocode","c","cpp","python","java")}
+          target = sum(row["target"] for row in cohorts.values())
+          actual = {
+              "source_commit": __import__("os").environ["GITHUB_SHA"],
+              "declared_bank_scan_complete": report["complete_for_scope"],
+              "preflight_exit": int(sys.argv[2]),
+              "named_design_rows": len(ledger),
+              "unique_design_refs": len({row["design_ref"] for row in ledger}),
+              "design_mapping_status": dict(Counter(row["mapping_status"] for row in ledger)),
+              "teaching_slots_target": target,
+              "raw_cohorts": cohorts,
+              "formative_review_shortlist": counts[roles[0]],
+              "independent_review_shortlist": counts[roles[1]],
+              "unique_selected_ids": len(ids),
+              "selected_with_source_index_and_hash":source_bound,
+              "independent_embedded_exposure":independent_embedded,
+              "source_feature_presence_only":dict(sorted(features.items())),
+              "topic_review":summary["company_topic_review_coverage"]["topic_review_by_group"][group],
+              "publication_authorized":False,
+              "approved_by_this_report":summary["approved_by_this_report"],
+          }
+          print("PROGRAMMING_SOURCE_INVENTORY",json.dumps(actual,sort_keys=True))
+          # These checks concern recovered source identity, not verified answers.
+          assert len(ledger)==len({r["design_ref"] for r in ledger})==223
+          assert target==738
+          assert counts[roles[0]]==plan["formative_review_shortlist"]
+          assert counts[roles[1]]==plan["independent_review_shortlist"]
+          assert len(ids)==len(selected)==source_bound
+          assert independent_embedded==0
+          assert not any(row["publication_authorized"] for row in selected)
+          assert summary["approved_by_this_report"]==0
+          if report["complete_for_scope"]:
+              assert int(sys.argv[2])==0
+          else:
+              assert int(sys.argv[2])==1
+          PY
