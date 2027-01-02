@@ -33,3 +33,39 @@ def test_teaching_acknowledgement_is_not_scored():
     result=evaluate({"step_type":"explain"},"continue",{})
     assert result.correct is None and result.max_score==0
     assert result.next_state==LessonState.TRANSITIONING
+
+
+def test_cpp_dispatch_resolves_declaring_class_and_preserves_prior_frame():
+    from app.services.simulation_engines import CppPolymorphismEngine
+    engine = CppPolymorphismEngine()
+    initial = engine.initialize({
+        "classes": [
+            {"name": "Base", "virtual_methods": [{"name": "speak"}],
+             "non_virtual_methods": [{"name": "label"}]},
+            {"name": "Derived", "base": "Base", "virtual_methods": [{"name": "speak"}],
+             "non_virtual_methods": [{"name": "label"}]},
+            {"name": "Leaf", "base": "Derived"},
+        ],
+        "objects": [{"id": "p", "static_type": "Base", "dynamic_type": "Leaf"},
+                    {"id": "leaf", "static_type": "Leaf", "dynamic_type": "Leaf"}],
+    }, seed=1)
+    virtual = engine.transition(initial, "call_virtual", {"object_id": "p", "method_name": "speak"})
+    static = engine.transition(virtual, "call_non_virtual", {"object_id": "p", "method_name": "label"})
+    inherited = engine.transition(static, "call_non_virtual", {"object_id": "leaf", "method_name": "label"})
+    assert initial["last_call"] is None
+    assert engine.public_view(virtual)["last_call"]["resolved_in"] == "Derived"
+    assert engine.public_view(static)["last_call"]["resolved_in"] == "Base"
+    assert engine.public_view(inherited)["last_call"]["resolved_in"] == "Derived"
+    missing = engine.transition(virtual, "call_virtual", {"object_id": "p", "method_name": "missing"})
+    assert engine.public_view(missing)["last_call"]["resolved_in"] is None
+
+
+def test_cpp_dispatch_malformed_cycle_terminates():
+    from app.services.simulation_engines import CppPolymorphismEngine
+    engine = CppPolymorphismEngine()
+    initial = engine.initialize({
+        "classes": [{"name": "A", "base": "B"}, {"name": "B", "base": "A"}],
+        "objects": [{"id": "p", "static_type": "A", "dynamic_type": "B"}],
+    }, seed=1)
+    result = engine.transition(initial, "call_virtual", {"object_id": "p", "method_name": "unknown"})
+    assert result["last_call"]["resolved_in"] is None

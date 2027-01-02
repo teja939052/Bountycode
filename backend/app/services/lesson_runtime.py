@@ -226,7 +226,8 @@ def _runtime_packages():
     for path in sorted(directory.glob("*.json")):
         try:
             package = LessonPackage.model_validate_json(path.read_text(encoding="utf-8"))
-            if not validate_lesson_package(package, skill_ids=set()) and package.lesson_id not in packages:
+            if (package.schema_version == 1 and not validate_lesson_package(package, skill_ids=set())
+                    and package.lesson_id not in packages):
                 packages[package.lesson_id] = package
         except (ValueError, OSError):
             continue

@@ -371,14 +371,14 @@ export function validateLessonPackage(raw: unknown): LessonPackage {
   }
 
   const schemaVersion = raw["schema_version"];
-  if (schemaVersion !== undefined && (!Number.isInteger(schemaVersion) || (schemaVersion as number) < 1)) {
+  if (schemaVersion !== undefined && schemaVersion !== 1) {
     errors.push({
       lesson_id: "",
       activity_id: null,
       field_path: "schema_version",
       category: "schema",
-      message: "schema_version must be a positive integer",
-      expected: "integer >= 1",
+      message: "unsupported student lesson package schema version",
+      expected: "1",
     });
   }
 

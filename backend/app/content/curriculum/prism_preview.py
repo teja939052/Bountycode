@@ -19,7 +19,7 @@ def _load(original):
     if not file.is_file():
         return None
     package = LessonPackage.model_validate_json(file.read_text(encoding="utf-8"))
-    if package.lesson_id != original or validate_lesson_package(package, skill_ids=set()):
+    if package.schema_version != 1 or package.lesson_id != original or validate_lesson_package(package, skill_ids=set()):
         return None
     if any(a.scored or a.assessment_ref for a in package.activities):
         return None

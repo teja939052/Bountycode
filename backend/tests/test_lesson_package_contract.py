@@ -201,3 +201,66 @@ def test_prerequisite_uses_exact_referenced_lesson_skill(dependent, source):
     assert previous.skill_id in package.prerequisites
     assert source not in package.prerequisites
     assert package.skill_id not in package.prerequisites
+
+
+def _recipe_candidate():
+    return _base_package(schema_version=2, activities=[
+        Activity(id="manipulate", intent="discover", widget_id="slider", objective="Change the discount rate",
+                 parameters={"min": 0, "max": 100, "step": 5, "initial": 20},
+                 allowed_actions=["move_slider"], hints=["Compare the discount with the original price."],
+                 completion_condition="rate_changed", choreography={"recipe_id": "discover_by_manipulation",
+                   "anchors": ["min", "max", "step", "initial"], "required_actions": ["move_slider"]}),
+        Activity(id="predict", intent="predict", widget_id="numerical_entry", objective="Predict the final price",
+                 parameters={"question": "What remains after a 20 percent discount on 100?"},
+                 allowed_actions=["enter_value", "submit"], hints=["Subtract the discount from the original price."],
+                 completion_condition="prediction_committed", choreography={"recipe_id": "predict_then_reveal",
+                   "anchors": ["question"], "required_actions": ["enter_value", "submit"]}),
+    ])
+
+
+def test_v2_candidate_mechanical_recipe_gate_and_legacy_runtime_boundary():
+    from app.tools.validate_curriculum_semantic import validate_recipe_depth
+    candidate = _recipe_candidate()
+    assert validate_recipe_depth(candidate) == []
+    with pytest.raises(ValueError, match="legacy runtime"):
+        package_to_lesson_definition(candidate)
+    with pytest.raises(ValidationError, match="choreography"):
+        _base_package(schema_version=2)
+    with pytest.raises(ValidationError):
+        _base_package(schema_version=3)
+
+
+@pytest.mark.parametrize("defect,field", [
+    ("missing_action", "choreography.required_actions"),
+    ("invalid_recipe", "choreography.recipe_id"),
+    ("missing_anchor", "choreography.anchors"),
+    ("unsupported_widget", "choreography.recipe_id"),
+    ("reveal", "parameters"),
+    ("repeated_hint", "hints"),
+    ("generic_hint", "hints"),
+    ("no_prediction", "activities"),
+    ("invalid_slider", "parameters"),
+])
+def test_recipe_depth_rejects_known_mechanical_defects(defect, field):
+    from app.tools.validate_curriculum_semantic import validate_semantic
+    candidate = _recipe_candidate()
+    discover, predict = candidate.activities
+    if defect == "missing_action":
+        predict.allowed_actions.remove("submit")
+    elif defect == "invalid_recipe":
+        predict.choreography.recipe_id = "made_up"
+    elif defect == "missing_anchor":
+        predict.parameters.pop("question")
+    elif defect == "unsupported_widget":
+        predict.widget_id = "code_sandbox"
+    elif defect == "reveal":
+        predict.parameters["correct_answer"] = 80
+    elif defect == "repeated_hint":
+        predict.hints = [discover.hints[0].upper().rstrip(".")]
+    elif defect == "generic_hint":
+        predict.hints = ["Think carefully!"]
+    elif defect == "no_prediction":
+        candidate.activities.pop()
+    elif defect == "invalid_slider":
+        discover.parameters["step"] = 0
+    assert any(e.field_path == field and e.severity == "error" for e in validate_semantic(candidate))

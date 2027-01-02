@@ -702,6 +702,21 @@ class CppPolymorphismEngine(SimulationEngine):
             return ["reset"]
         return ["call_virtual", "call_non_virtual", "slice_object", "inspect", "reset"]
 
+    @staticmethod
+    def _resolve_method(classes: dict, start: str, method: str, kind: str) -> Optional[str]:
+        """Walk the actual class hierarchy; return the declaring class, not an authored label."""
+        seen = set()
+        current = start
+        while current and current not in seen:
+            seen.add(current)
+            cls = classes.get(current)
+            if cls is None:
+                return None
+            if method in cls[kind]:
+                return current
+            current = cls.get("base")
+        return None
+
     def transition(self, state: Dict[str, Any], action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         new_state = dict(state)
 
@@ -711,24 +726,13 @@ class CppPolymorphismEngine(SimulationEngine):
             if obj_id in new_state["objects"]:
                 obj = new_state["objects"][obj_id]
                 dynamic_cls = obj["dynamic_type"]
-                cls = new_state["classes"].get(dynamic_cls)
-                resolved = None
-                current = dynamic_cls
-                while current:
-                    if method_name in current.get("virtual_methods", {}):
-                        resolved = current["virtual_methods"][method_name]
-                        break
-                    base = current.get("base")
-                    if base:
-                        current = new_state["classes"].get(base)
-                    else:
-                        break
+                resolved = self._resolve_method(new_state["classes"], dynamic_cls, method_name, "virtual_methods")
                 new_state["last_call"] = {
                     "object_id": obj_id,
                     "static_type": obj["static_type"],
                     "dynamic_type": dynamic_cls,
                     "method": method_name,
-                    "resolved_in": resolved.get("class") if resolved else None,
+                    "resolved_in": resolved,
                     "virtual": True,
                 }
 
@@ -738,14 +742,13 @@ class CppPolymorphismEngine(SimulationEngine):
             if obj_id in new_state["objects"]:
                 obj = new_state["objects"][obj_id]
                 static_cls = obj["static_type"]
-                cls = new_state["classes"].get(static_cls)
-                resolved = cls.get("non_virtual_methods", {}).get(method_name) if cls else None
+                resolved = self._resolve_method(new_state["classes"], static_cls, method_name, "non_virtual_methods")
                 new_state["last_call"] = {
                     "object_id": obj_id,
                     "static_type": static_cls,
                     "dynamic_type": obj["dynamic_type"],
                     "method": method_name,
-                    "resolved_in": resolved.get("class") if resolved else None,
+                    "resolved_in": resolved,
                     "virtual": False,
                 }
 

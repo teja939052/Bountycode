@@ -25,6 +25,10 @@ describe("lesson package network boundary", () => {
     expect(() => validateLessonPackage({ ...lesson(), content_version: version })).toThrow();
   });
 
+  it.each([2, 3])("does not adapt unsupported authoring schema %s to a legacy student scene", (version) => {
+    expect(() => validateLessonPackage({ ...lesson(), schema_version: version })).toThrow();
+  });
+
   it.each([0, 1.5, Infinity, NaN])("rejects invalid estimated minutes %s", (minutes) => {
     expect(() => validateLessonPackage({ ...lesson(), estimated_minutes: minutes })).toThrow();
   });

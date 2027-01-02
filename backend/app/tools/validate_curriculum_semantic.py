@@ -9,12 +9,14 @@ correctness.
 import json
 import os
 import sys
+import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from app.content.lesson_package import LessonPackage, validate_lesson_package
+from app.content.lesson_package import LessonPackage, validate_lesson_package, _has_private_scored_parameters
 from app.services.skill_taxonomy import all_canonical_ids
 from app.content.curriculum_manifest import (
     SIMULATION_ENGINE_TYPES,
@@ -183,9 +185,97 @@ WIDGET_CAPABILITY_CONTRACTS = {
 }
 
 
+# Authoring recipes over existing widget interactions. These mechanical
+# checks cannot certify renderer behavior, pedagogical review or release.
+RECIPE_CONTRACTS = {
+    "synchronized_trace": ({"discover", "compare", "debug"}, {"execution_stepper"}, {"program"}, {"step_forward", "step_backward"}),
+    "discover_by_manipulation": ({"discover"}, {"slider"}, {"min", "max", "step", "initial"}, {"move_slider"}),
+    "predict_then_reveal": ({"predict"}, {"decision_card", "numerical_entry"}, {"question"}, set()),
+    "relational_matching": ({"discover", "construct"}, {"table_manipulation"}, {"tables"}, {"join"}),
+    "constraint_elimination": ({"discover", "construct"}, {"constraint_puzzle"}, {"entities", "positions", "constraints"}, {"assign_entity", "check_constraint"}),
+    "build_incrementally": ({"construct", "debug"}, {"code_sandbox"}, {"language"}, {"write_code", "run_tests"}),
+    "retrieval_before_reveal": ({"retrieve"}, {"decision_card", "numerical_entry"}, {"question"}, set()),
+}
+
+
+def normalized_hint(text: str) -> str:
+    return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
+
+
+def validate_recipe_depth(lesson: LessonPackage) -> list[SemanticError]:
+    """Validate candidate recipe contracts without certifying learning depth."""
+    if lesson.schema_version != 2:
+        return []
+    errors = []
+    hints = {}
+    committed_prediction = False
+    active_construction = False
+
+    def reject(act, field, message):
+        errors.append(SemanticError(lesson.lesson_id, act.id, field, message, "error"))
+
+    for act in lesson.activities:
+        recipe = act.choreography
+        if recipe is None:
+            reject(act, "choreography", "Missing activity recipe")
+            continue
+        contract = RECIPE_CONTRACTS.get(recipe.recipe_id)
+        if contract is None or recipe.version != 1:
+            reject(act, "choreography.recipe_id", "Unknown recipe/version")
+            continue
+        intents, widgets, anchors, actions = contract
+        if act.intent not in intents or act.widget_id not in widgets:
+            reject(act, "choreography.recipe_id", "Recipe incompatible with activity intent or widget")
+        params = act.parameters
+        if not anchors.issubset(recipe.anchors) or any(
+            k not in params or params[k] in (None, "", [], {}) for k in recipe.anchors
+        ):
+            reject(act, "choreography.anchors", "Recipe must anchor to actual nonempty scenario parameters")
+        required = set(recipe.required_actions)
+        supported = actions | {"submit"}
+        if recipe.recipe_id in {"predict_then_reveal", "retrieval_before_reveal"}:
+            supported |= {"select_option" if act.widget_id == "decision_card" else "enter_value"}
+        if not actions.issubset(required) or not required.issubset(act.allowed_actions) or not required.issubset(supported):
+            reject(act, "choreography.required_actions", "Required interaction is absent from the activity")
+        if recipe.recipe_id == "discover_by_manipulation":
+            values = [params.get(k) for k in ("min", "max", "step", "initial")]
+            if not all(type(v) in (int, float) for v in values) or not (values[0] < values[1] and values[2] > 0 and values[0] <= values[3] <= values[1]):
+                reject(act, "parameters", "Slider requires bounded numeric range, step and initial value")
+        if recipe.recipe_id in {"predict_then_reveal", "retrieval_before_reveal"}:
+            response = "select_option" if act.widget_id == "decision_card" else "enter_value"
+            if response not in required or "submit" not in required:
+                reject(act, "choreography.required_actions", "Prediction/retrieval requires a response and explicit commit")
+            elif recipe.recipe_id == "predict_then_reveal":
+                committed_prediction = True
+            if act.widget_id == "decision_card" and (not isinstance(params.get("options"), list) or len(params["options"]) < 2):
+                reject(act, "parameters.options", "Choice prediction needs at least two options")
+            if "expected" in params or _has_private_scored_parameters(params):
+                reject(act, "parameters", "Prediction/retrieval must not contain pre-commit reveal material")
+        elif recipe.recipe_id in {"discover_by_manipulation", "relational_matching", "constraint_elimination", "build_incrementally"}:
+            active_construction = True
+        if not act.objective.strip() or not (act.completion_condition or "").strip():
+            reject(act, "completion_condition", "A measurable objective and completion condition are required")
+        if act.scored and act.hints:
+            reject(act, "hints", "Scored activities cannot expose pedagogical hints before submission")
+        for hint in act.hints:
+            normalized = normalized_hint(hint)
+            if not normalized or normalized in {"think carefully", "try again", "read the question", "keep trying"}:
+                reject(act, "hints", "Generic or empty hints do not teach the objective")
+            elif normalized in hints and hints[normalized] != normalized_hint(act.objective):
+                reject(act, "hints", "Repeated hint across distinct activity objectives requires review")
+            else:
+                hints[normalized] = normalized_hint(act.objective)
+    if lesson.experience in {"discovery_lab", "concept_journey"}:
+        if not committed_prediction:
+            reject(lesson.activities[0], "activities", "Teaching journey requires prediction before reveal")
+        if not active_construction:
+            reject(lesson.activities[0], "activities", "Teaching journey requires meaningful manipulation or construction")
+    return errors
+
+
 def validate_semantic(lesson: LessonPackage) -> list[SemanticError]:
     """Run semantic validation on a lesson package."""
-    errors: list[SemanticError] = []
+    errors: list[SemanticError] = validate_recipe_depth(lesson)
 
     for act in lesson.activities:
         widget_id = act.widget_id

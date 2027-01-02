@@ -37,6 +37,9 @@ if _LESSON_PACKAGE_DIR.exists():
     for _pkg_file in sorted(_LESSON_PACKAGE_DIR.glob("*.json")):
         try:
             _pkg = LessonPackage.model_validate_json(_pkg_file.read_text(encoding="utf-8"))
+            if _pkg.schema_version != 1:
+                # Authoring v2 is candidate-only until its renderer and release gates are integrated.
+                continue
             _errors = validate_lesson_package(
                 _pkg,
                 skill_ids=set(),

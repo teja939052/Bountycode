@@ -66,6 +66,22 @@ class PackageValidationError(BaseModel):
 # ─── Activity ───────────────────────────────────────────────────────────────
 
 
+class ChoreographyRecipe(BaseModel):
+    """Versioned authoring constraints; never executable content."""
+
+    recipe_id: str = Field(..., min_length=1)
+    version: int = Field(1, ge=1, le=1, strict=True)
+    anchors: List[str] = Field(..., min_length=1, max_length=12)
+    required_actions: List[str] = Field(..., min_length=1, max_length=12)
+
+    @field_validator("anchors", "required_actions")
+    @classmethod
+    def _nonempty_unique(cls, values: List[str]) -> List[str]:
+        if any(not v.strip() or v != v.strip() for v in values) or len(set(values)) != len(values):
+            raise ValueError("recipe anchors and actions must be nonempty and unique")
+        return values
+
+
 class Activity(BaseModel):
     """One ordered or bounded activity within a lesson."""
 
@@ -77,6 +93,7 @@ class Activity(BaseModel):
     objective: str = Field("", description="Learning objective for this activity")
     parameters: Dict[str, Any] = Field(default_factory=dict, description="Validated simulation parameters")
     allowed_actions: List[str] = Field(default_factory=list, description="Actions the student may take")
+    choreography: Optional[ChoreographyRecipe] = None
     assessment_ref: Optional[str] = Field(
         None,
         description="Private assessment reference resolved server-side (scored activities only)",
@@ -128,7 +145,7 @@ class Activity(BaseModel):
 class LessonPackage(BaseModel):
     """A validated, versioned lesson package."""
 
-    schema_version: int = Field(1, ge=1, description="Schema version of the package format")
+    schema_version: int = Field(1, ge=1, le=2, strict=True, description="Schema version of the package format")
     lesson_id: str = Field(..., min_length=1, description="Stable lesson identity")
     content_version: int = Field(1, ge=1, description="Content version for the lesson")
     skill_id: str = Field(..., min_length=1, description="Canonical skill identity")
@@ -151,6 +168,10 @@ class LessonPackage(BaseModel):
 
     @model_validator(mode="after")
     def _unique_activity_ids(self) -> "LessonPackage":
+        if self.schema_version == 2 and any(a.choreography is None for a in self.activities):
+            raise ValueError("schema v2 requires an activity-level choreography recipe")
+        if self.schema_version == 1 and any(a.choreography is not None for a in self.activities):
+            raise ValueError("schema v1 cannot declare choreography")
         ids = [a.id for a in self.activities]
         if len(ids) != len(set(ids)):
             dupes = {i for i in ids if ids.count(i) > 1}
@@ -343,6 +364,8 @@ def package_to_lesson_definition(package: LessonPackage) -> Dict[str, Any]:
     against the versioned lesson-package schema. Scored activities expose no
     answers; the backend resolves assessment_ref at evaluation time.
     """
+    if package.schema_version != 1:
+        raise ValueError("candidate choreography cannot be adapted to the legacy runtime")
     return {
         "id": package.lesson_id,
         "title": package.title,
