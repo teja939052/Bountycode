@@ -1,27 +1,33 @@
 // Source-bound authored simulations. Bounded arithmetic is exact in JS safe
 // integers; no claim about observed traces, VM storage or benchmark timings.
 const MAX=32;
-const integer=(raw,min,max,label)=>{
+export const boundedPrefixInteger=(raw,min,max,label)=>{
  const text=String(raw??"").trim(),value=Number(text);
  if(!/^[+-]?\d+$/.test(text)||!Number.isSafeInteger(value)||value<min||value>max)throw Error(`${label}: enter a whole number from ${min} to ${max}.`);
  return value;
 };
-function inputs(input) {
- const raw=String(input.values??"").trim();
- const a=raw?raw.split(",").map(value=>integer(value,-10000,10000,"Value")):[];
- if(a.length>MAX)throw Error("Use at most 32 values.");
- const queryText=String(input.ranges??"").trim(),parts=queryText.split(",");
+export function parsePrefixValues(rawValue) {
+ const raw=String(rawValue??"").trim(),parts=raw?raw.split(","):[];
+ if(parts.length>MAX)throw Error("Use at most 32 values.");
+ return parts.map(value=>boundedPrefixInteger(value,-10000,10000,"Value"));
+}
+export function parsePrefixRanges(rawRanges,n,allowEmpty=true) {
+ const queryText=String(rawRanges??"").trim(),parts=queryText.split(",");
  if(!queryText||parts.length>8)throw Error("Enter 1–8 ranges as left:right.");
- const queries=parts.map(part=>{
+ return parts.map(part=>{
   const split=part.split(":");if(split.length!==2)throw Error("Use left:right for each half-open range.");
-  const l=integer(split[0],0,a.length,"Left boundary"),r=integer(split[1],l,a.length,"Right boundary");
+  const l=boundedPrefixInteger(split[0],0,allowEmpty?n:n-1,"Left boundary");
+  const r=boundedPrefixInteger(split[1],allowEmpty?l:l+1,n,"Right boundary");
   return [l,r];
  });
- return {a,queries};
+}
+function inputs(input) {
+ const a=parsePrefixValues(input.values);
+ return {a,queries:parsePrefixRanges(input.ranges,a.length)};
 }
 function prefixRange(input,weighted){
  const {a,queries}=inputs(input),n=a.length;
- const start=weighted?integer(input.start,0,1,"Start weight"):0;
+ const start=weighted?boundedPrefixInteger(input.start,0,1,"Start weight"):0;
  const p=[0],w=weighted?[0]:null,frames=[],result=[],directResults=[];
  let buildOps=0,queryOps=0,directOps=0;
  const source=[
