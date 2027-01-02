@@ -763,6 +763,22 @@ it("schedules all known ready bursts nonpreemptively in shortest-job order",()=>
  expect(()=>runLab(profile.engine,{jobs:"A:6,A:2"})).toThrow(/distinct/);
 });
 
+it("keeps Git working tree, index, HEAD and remote states distinct",()=>{
+ const profile=capabilityProfiles()["kinetic.git_se.001.v2"];
+ expect(profile.engine).toBe("gitSe001");
+ const edit=runLab(profile.engine,{operation:"edit",base:"v1",edited:"v2"});
+ expect(edit.result).toBe("unstaged change only");
+ expect(edit.frames.at(-1)?.cells).toContainEqual({label:"Staged change",value:"no"});
+ const stage=runLab(profile.engine,{operation:"stage",base:"v1",edited:"v2"});
+ expect(stage.result).toBe("staged change, not committed");
+ expect(stage.frames.at(-1)?.cells).toContainEqual({label:"HEAD",value:"v1"});
+ const commit=runLab(profile.engine,{operation:"commit",base:"v1",edited:"v2"});
+ expect(commit.result).toBe("clean local commit; remote unchanged");
+ expect(commit.frames.at(-1)?.cells).toContainEqual({label:"HEAD",value:"v2"});
+ expect(commit.frames.at(-1)?.cells).toContainEqual({label:"Remote",value:"unchanged"});
+ expect(()=>runLab(profile.engine,{operation:"push",base:"v1",edited:"v2"})).toThrow(/Choose edit/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
