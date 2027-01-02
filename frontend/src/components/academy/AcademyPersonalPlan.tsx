@@ -75,8 +75,13 @@ export default function AcademyPersonalPlan() {
             Skills to build for {roleLabel}
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600">
-            {plan.personalization_note || "Your longer-term priorities are based on your profile and available assessment signals."}
+            {plan.personalization_note || "Your priorities reflect saved preferences and available learning evidence."}
           </p>
+          {typeof plan.weekly_minutes === "number" && (
+            <p className="mt-2 text-xs font-semibold text-slate-500">
+              Weekly planning budget: {plan.weekly_minutes} minutes{plan.as_of ? ` · Updated ${plan.as_of}` : ""}
+            </p>
+          )}
           {plan.learning_strategy && (
             <div className="mt-3 max-w-2xl rounded-xl border border-slate-200 bg-slate-50 p-3">
               <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Your study approach</p>
@@ -178,7 +183,11 @@ export default function AcademyPersonalPlan() {
       ) : (
         <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5">
           <p className="font-semibold text-slate-900">Your roadmap is not ready yet</p>
-          <p className="mt-1 text-sm text-slate-600">Complete your learner profile and baseline diagnostic to create a useful starting point.</p>
+          <p className="mt-1 text-sm text-slate-600">
+            {plan.curriculum_summary?.required === 0
+              ? "No canonical skills are in scope for these preferences yet. Update your learning goals or check back as reviewed content becomes available."
+              : "No eligible curriculum rows are available for this saved scope yet. Your planner and recorded progress remain available."}
+          </p>
           <Link to="/academy#academy-profile" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-emerald-700">
             Set up your profile <ArrowRight size={14} />
           </Link>
@@ -207,7 +216,7 @@ export default function AcademyPersonalPlan() {
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
         <p className="text-xs text-slate-500">
-          Companies: {targetCompanies.join(", ") || "Choose target companies in your profile"}
+          Target companies: {targetCompanies.join(", ") || (plan.target_company_count > 0 ? `${plan.target_company_count} saved` : "Choose target companies in your profile")}
         </p>
         <p className="text-xs text-slate-500">This is a roadmap, not your daily task queue.</p>
       </div>
