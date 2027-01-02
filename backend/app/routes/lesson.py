@@ -189,24 +189,9 @@ async def check_assessment(slug: str, req: AssessRequest, user=Depends(get_curre
 
 @router.post("/{slug}/complete")
 async def complete_lesson(slug: str, req: CompleteRequest, user=Depends(get_current_user)):
-    svc = _service(slug)
-    try:
-        result = await svc.complete_lesson(
-            user_id=user["id"],
-            score=req.score,
-            time_spent_seconds=req.time_spent_seconds,
-            role=user.get("role") or user.get("target_role") or "sde",
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=409, detail=str(exc)) from exc
-    result["lesson_completed"] = req.score >= svc.get_lesson()["assessment"]["mastery_threshold"]
-    # Record lesson completion for funnel observability.
-    try:
-        await record_event(
-            user["id"],
-            "first_lesson_completed",
-            {"lesson_slug": slug, "score": req.score},
-        )
-    except Exception:
-        pass
-    return result
+    """Reject client-scored completion until an owned assessment encounter exists."""
+    _service(slug)
+    raise HTTPException(
+        status_code=503,
+        detail="Verified lesson completion requires an owned server-graded assessment encounter",
+    )
