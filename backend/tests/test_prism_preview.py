@@ -1227,3 +1227,39 @@ def test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
 class TestVerbalRevealBoundary(unittest.TestCase):
     def test_all_current_verbal_candidates_hide_answer_annotations_until_reveal(self):
         test_verbal_candidate_views_keep_answer_annotations_behind_reveal_boundary()
+
+
+def test_stage_hints_follow_their_own_models_and_examples():
+    combinations = _load("aptitude.combinations.01").activities[5]
+    assert combinations.parameters["model_inputs"]["n"] == 7
+    assert "7×6×5" in combinations.hints[1]
+    assert teaching_view(combinations.parameters, reveal_reasoning_models=True)["states"][-1]["value"] == "35"
+
+    fractions = _load("aptitude.fractions.decimals.01").activities[5]
+    assert fractions.parameters["model_inputs"]["fractions"] == [[3, 4], [2, 5]]
+    assert "15/20 and 8/20" in fractions.hints[1]
+    assert teaching_view(fractions.parameters, reveal_reasoning_models=True)["states"][-1]["value"] == "23/20"
+
+    circular = _load("reasoning.seating.circular.01")
+    view = teaching_view(circular.activities[4].parameters, reveal_reasoning_models=True)
+    assert view["count"] == 1 and view["contrasts"][0]["count"] == 2
+    assert all(board["A"] == 0 and board["C"] == 2 for board in view["contrasts"][0]["boards"])
+    assert "modulo four" in circular.activities[3].hints[0]
+
+    rotation = _load("reasoning.prism.visual_rotation.01").activities[2]
+    assert rotation.parameters["model_inputs"]["orientation_model"]["start_degrees"] == 0
+    assert "Start at 0°" in rotation.hints[0]
+
+    qualifier = _load("verbal.prism.qualifier.01")
+    for activity in qualifier.activities[:4]:
+        assert "10% baseline" not in " ".join(activity.hints)
+        assert "10%" not in activity.parameters["model_inputs"]["passage"]
+
+    vocabulary = _load("verbal.vocabulary_context.01")
+    for activity in vocabulary.activities[1:5]:
+        assert "tranquil" not in " ".join(activity.hints).lower()
+        assert "vague" in activity.parameters["model_inputs"]["passage"]
+
+    reading = _load("english.reading_comp.02").activities[4]
+    assert "Change 'did not measure'" not in reading.parameters["prompt"]
+    assert "contradict" in " ".join(reading.hints)
