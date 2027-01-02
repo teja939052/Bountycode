@@ -1,5 +1,3 @@
-from contextlib import asynccontextmanager
-
 import pytest
 
 from app.services import profile_stats
