@@ -120,94 +120,23 @@ async def _get_daily_leaderboard(session: AsyncSession, day_key: str):
 
 @router.get("/challenge")
 async def get_daily_challenge(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
-    """Get today's daily challenge — weakness-based mission."""
-    solved_repo = SolvedProblemRepository(session)
-    gamification_repo = None  # Will use GamificationProfileRepository lazily
-    uid = UUID(user["id"])
+    """Return the canonical released daily coding problem in the legacy API shape."""
+    from app.routes import daily_problem
 
-    today = datetime.now(timezone.utc).date().isoformat()
-
-    # Check if user already completed today's challenge
-    dcu_repo = DailyChallengeUserRepository(session)
-    existing = await dcu_repo.get_by_user_and_date(UUID(uid), date_type.fromisoformat(today))
-
-    if existing:
-        return {
-            "status": "already_completed",
-            "score": existing.score,
-            "completed_at": existing.completed_at.isoformat() if existing.completed_at else None,
-        }
-
-    # Load user skill graph for weakness-based selection
-    # Use gamification profile for target_company
-    gamification_repo = None  # Will load via UserRepository gamification relationship
-
-    # Get user's gamification profile
-    user_repo = UserRepository(session)
-    db_user = await user_repo.get_by_id(uid)
-    target_company = None
-    skill_graph = {}
-    if db_user:
-        # Weak domains - use a default set since skill_graph is separate
-        weak_domains = ["aptitude", "dsa", "coding"]
-
-    # Build daily mission: 1 problem per weak domain
-    from app.services import question_store
-    mission_problems = []
-    used_ids = set()
-    for domain in weak_domains[:3]:
-        pool = question_store.find({
-            "topic": domain,
-            "type": {"$in": ["coding", "aptitude"]},
-        }).prefer_verified().to_list()
-        pool.sort(key=lambda q: (0 if q.get("difficulty") == "easy" else 1, 0 if q.get("id") not in used_ids else 1))
-        if pool:
-            q = pool[0]
-            used_ids.add(q.get("id"))
-            mission_problems.append({
-                "id": str(q.get("id", "")),
-                "question_title": q.get("question_title"),
-                "statement": q.get("statement", q.get("question", "")),
-                "difficulty": q.get("difficulty"),
-                "topics": q.get("topics", [q.get("topic", domain)]),
-                "company": (q.get("companies") or [None])[0],
-                "visible_test_cases": q.get("visible_test_cases", []),
-                "constraints": q.get("constraints", []),
-                "examples": q.get("examples", []),
-                "hints": q.get("hints", []),
-                "type": q.get("type", "coding"),
-                "domain": domain,
-            })
-
-    # Fallback: if no weak-domain problems found, use generic pool
-    if not mission_problems:
-        pool = question_store.find({"type": "coding"}).prefer_verified().to_list()
-        if pool:
-            q = pool[0]
-            mission_problems.append({
-                "id": str(q.get("id", "")),
-                "question_title": q.get("question_title"),
-                "statement": q.get("statement", q.get("question", "")),
-                "difficulty": q.get("difficulty"),
-                "topics": q.get("topics", [q.get("topic", "general")]),
-                "company": (q.get("companies") or [None])[0],
-                "visible_test_cases": q.get("visible_test_cases", []),
-                "constraints": q.get("constraints", []),
-                "examples": q.get("examples", []),
-                "hints": q.get("hints", []),
-                "type": q.get("type", "coding"),
-                "domain": "general",
-            })
-
+    result = await daily_problem.get_today_problem(user=user, session=session)
+    problem = result["problem"]
     return {
-        "status": "new",
-        "today": today,
-        "mission_problems": mission_problems,
-        "weak_domains": weak_domains[:3],
+        "status": "already_completed" if result.get("already_completed") else "new",
+        "today": result["date"],
+        "problem": problem,
+        "mission_problems": [{**problem, "domain": "coding"}],
+        "weak_domains": ["coding"],
+        "score": 100 if result.get("already_completed") else None,
+        "completed_at": None,
     }
 
 
-@router.post("/submit")
+@router.post("/challenge/submit")
 async def submit_daily_challenge(
     problem_id: str,
     code: str,
@@ -215,50 +144,40 @@ async def submit_daily_challenge(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
-    """Submit a daily challenge solution."""
-    uid = user["id"]
-    today = datetime.now(timezone.utc).date().isoformat()
+    """Grade the released daily challenge with the canonical private test set."""
+    from app.routes import daily_problem
 
-    dcu_repo = DailyChallengeUserRepository(session)
-    existing = await dcu_repo.get_by_user_and_date(UUID(uid), date_type.fromisoformat(today))
-    if existing:
-        raise HTTPException(status_code=400, detail="Daily challenge already completed today")
+    result = await daily_problem.submit_daily_problem(
+        problem_id=problem_id,
+        code=code,
+        language=language,
+        user=user,
+        session=session,
+    )
+    total = int(result.get("total_cases") or 0)
+    passed = int(result.get("passed_count") or 0)
+    score = round(100 * passed / total) if total else 0
 
-    # Simple scoring: if code submitted, mark as completed with score
-    score = 8.0 if code and len(code.strip()) > 0 else 0.0
-
-    # Record solved problem
-    solved_repo = SolvedProblemRepository(session)
-    await solved_repo.create({
-        "user_id": uid,
-        "problem_id": problem_id,
-        "problem_type": "coding",
-        "status": "solved",
-        "score": int(score * 10),
-        "language": language,
-        "time_taken_seconds": 0,
-        "attempts": 1,
-    })
-
-    # Record daily challenge completion
-    await dcu_repo.create({
-        "user_id": uid,
-        "challenge_date": date_type.fromisoformat(today),
-        "challenge_type": "coding",
-        "status": "completed",
-        "score": int(score * 10),
-        "completed_at": datetime.now(timezone.utc),
-    })
-
-    # Gamification
-    gamification_result = await pg_record_practice(session, uid, "daily_challenge", score, role=user.get("role") or user.get("target_role") or "sde")
+    if result.get("all_passed"):
+        dcu_repo = DailyChallengeUserRepository(session)
+        await dcu_repo.create({
+            "user_id": UUID(user["id"]),
+            "challenge_date": date_type.fromisoformat(daily_problem._today_key()),
+            "challenge_type": "coding",
+            "status": "completed",
+            "score": score,
+            "completed_at": datetime.now(timezone.utc),
+        })
 
     return {
-        "status": "completed",
+        "status": "completed" if result.get("all_passed") else "attempted",
+        "all_passed": bool(result.get("all_passed")),
         "score": score,
-        "xp_gained": gamification_result.get("xp_gained", 0),
-        "level": gamification_result.get("level", 1),
-        "badges": gamification_result.get("new_badges", []),
+        "passed_count": passed,
+        "total_cases": total,
+        "xp_gained": result.get("xp_gained", 0),
+        "level": None,
+        "badges": [],
     }
 
 
