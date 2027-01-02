@@ -1,5 +1,18 @@
 const orderedRows={key:"rows",label:"Group, ordering key and value",initial:"A:1:20,A:2:35,A:3:25",help:"Use group:key:value rows separated by commas, up to 12. Input position breaks tied ordering keys."};
 export const sqlExperiments={
+  "kinetic.sql.extension.089.v3":{
+    engine:"sqlWindowFrame",
+    title:"Trace a running total by order ID",
+    predictionLabel:"Predict the running total at the selected row",
+    resultLabel:"Running total",
+    fields:[
+      {key:"rows",label:"Group:order ID:amount rows",initial:"A:10:80,A:12:20,A:13:80",help:"The WHERE clause excludes order 11 because its amount is NULL. The remaining rows share one window and are ordered by ID."},
+      {key:"mode",label:"Window frame",initial:"ROWS",help:"ROWS from unbounded preceding through the current row includes every earlier row and the current row."},
+      {key:"inspect",label:"Inspect sorted result row",initial:"3",help:"Choose the position in ID order. The source fixture has running totals 80, 100 and 180."},
+    ],
+  },
+
+
   "kinetic.expansion01.sql.001.v1":{
     engine:"sqlLag",title:"Track the predecessor in each partition",predictionLabel:"Predict the inspected row's change",resultLabel:"Inspected change",
     fields:[orderedRows,{key:"inspect",label:"Inspect sorted result row",initial:"3",help:"Choose a row from 1 to the number of input rows. Predict NULL for a row without a predecessor."}],
