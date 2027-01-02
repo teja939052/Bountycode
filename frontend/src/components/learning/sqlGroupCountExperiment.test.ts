@@ -17,8 +17,8 @@ function oracle(rows:string,minCount:number){
 }
 
 describe("source-bound grouped COUNT/HAVING capability",()=>{
-  it("binds only the exact count-filter lesson through the existing SQL group engine",()=>{
-    expect(Object.keys(sqlGroupCountExperiments)).toEqual([sqlGroupCountLessonId]);
+  it("keeps count and total bindings on their exact lesson IDs",()=>{
+    expect(Object.keys(sqlGroupCountExperiments)).toEqual([sqlGroupCountLessonId,sqlGroupTotalLessonId]);
     expect(sqlGroupCountLessonId).toBe("kinetic.sql.extension.042.v3");
     expect(sqlGroupCountProfile.engine).toBe("sqlGroup");
     expect(validateTeachingCapability(sqlGroupCountProfile,engineNames)).toEqual([]);
