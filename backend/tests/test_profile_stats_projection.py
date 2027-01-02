@@ -21,13 +21,19 @@ async def test_profile_stats_aggregates_only_assessed_canonical_skills(monkeypat
         async def get_profile_dict(self, user_id):
             return {"level": 3, "xp": 210, "diamonds": 30}
 
-    @asynccontextmanager
-    async def session():
-        yield object()
+    class Session:
+        async def __aenter__(self):
+            return object()
+
+        async def __aexit__(self, exc_type, exc, tb):
+            return False
+
+    def session_factory():
+        return Session()
 
     monkeypatch.setattr(profile_stats, "get_user_skills", skills)
     monkeypatch.setattr(profile_stats, "PostgresGamificationService", GamificationService)
-    monkeypatch.setattr(profile_stats, "get_session", session)
+    monkeypatch.setattr(profile_stats, "get_session_factory", lambda: session_factory)
 
     result = await profile_stats.get_profile_stats("00000000-0000-0000-0000-000000000001")
     assert result["status"] == "assessed"
