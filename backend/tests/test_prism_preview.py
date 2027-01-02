@@ -293,6 +293,17 @@ def test_past_perfect_transfer_renders_event_order_and_completed_sentence():
     assert frames[1]["cells"][3]["value"] == "By the time the train arrived, the passengers had purchased their tickets."
 
 
+def test_reading_transfer_marks_unmeasured_errors_not_established():
+    package = _load("english.reading_comp.02")
+    assert package is not None
+    activity = package.activities[5]
+    frames = teaching_view(activity.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    statuses = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Evidence status"]
+    spans = [cell["value"] for frame in frames for cell in frame["cells"] if cell["label"] == "Exact source span"]
+    assert statuses == ["Not established", "Not established"]
+    assert spans == ["Both classes completed assigned tasks sooner.", "The memo did not record error rates."]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
