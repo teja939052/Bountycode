@@ -16,7 +16,7 @@ def context(monkeypatch):
         "correct_index":1,"explanation":"B is correct.","hints":["Private hint"],
         "_release_source":{"bank":"fixture","sha256":"a"*64}}
     row.simulation_states["assessment_release_binding"]=assessment.reservation_binding(q)
-    session=SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda:row)),flush=AsyncMock())
+    session=SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda:row, scalars=lambda:SimpleNamespace(all=lambda:[]))),flush=AsyncMock())
     monkeypatch.setattr(assessment,"_lock_user",AsyncMock())
     monkeypatch.setattr(assessment,"get_grading_question",AsyncMock(return_value=q))
     writer=AsyncMock(return_value={"bkt_updated":True,"mastery_after":"level_1","event_id":str(uuid4()),"xp_awarded":15})
@@ -186,3 +186,21 @@ async def test_catalog_counts_family_variants_once_and_flags_unmapped_ordinary(c
     session.execute.return_value = SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: ["python.variables"]))
     assert await assessment.catalog(session, uid) == [{
         "skill_id": "python.variables", "available": 2, "next_kind": "ordinary", "unmapped_family_count": 1}]
+
+@pytest.mark.asyncio
+async def test_exact_exposure_alias_with_different_family_blocks_grade(context):
+    uid, row, q, session, writer = context
+    q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
+        "family": "test-only-family", "components": ["python.variables.assignment"]}
+    row.simulation_states["assessment_release_binding"] = assessment.reservation_binding(q)
+    row.simulation_states = assessment.record_exposure(row.simulation_states, q)
+    prior = {**q, "id": "different-id", "options": list(reversed(q["options"])),
+             "cognitive_mapping": {**q["cognitive_mapping"], "family": "different-reviewed-label"}}
+    exposed = assessment.record_exposure({}, prior)
+    session.execute.side_effect = [SimpleNamespace(scalar_one_or_none=lambda: row),
+        SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: [exposed]))]
+    with pytest.raises(HTTPException) as exc:
+        await assessment.answer(session, uid, row.id, uuid4(), "1", "1")
+    assert exc.value.status_code == 409
+    writer.assert_not_awaited()
+    assert not row.completed

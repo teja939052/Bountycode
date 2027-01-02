@@ -13,11 +13,10 @@ import hashlib
 import math
 import re
 
-from app.services.question_release import digest
+from app.services.question_release import digest, placeholder_choices
 
-SERVICE_VERSION = "question-independent-verifier.v2-exact"
+SERVICE_VERSION = "question-independent-verifier.v3-exact"
 NUM = r"[-+]?\d{1,9}(?:\.\d{1,6})?"
-PLACEHOLDER = re.compile(r"\s*(?:option|choice)\s*\d+\s*", re.I)
 
 
 @dataclass(frozen=True)
@@ -28,12 +27,6 @@ class Oracle:
     unit: str
     explanation: str
     hints: tuple[str, ...]
-
-
-def placeholder_choices(options) -> bool:
-    values = list(options.values()) if isinstance(options, dict) else options
-    return (isinstance(values, list) and len(values) >= 2
-            and all(isinstance(v, str) and PLACEHOLDER.fullmatch(v) for v in values))
 
 
 def _number(s: str) -> Fraction:
@@ -138,6 +131,25 @@ def exact_oracle(prompt: object) -> Oracle | None:
         return Oracle("combined_work", answer, (a+b, (a+b)/2, a, b, a*b, abs(a-b)),
                       "days", f"Combined rate = 1/{_fmt(a)} + 1/{_fmt(b)} jobs per day. Time = reciprocal of this rate = {_fmt(answer, 'days')}.",
                       ("Treat the entire task as one job.", "Add the two daily work rates, then take the reciprocal."))
+    # The reviewed grammar is explicitly reciprocal and pairwise. Do not
+    # infer that a generic greeting, meeting or contest is an unordered pair.
+    pair_patterns = (
+        r"how many matches occur if (\d{1,3}) teams each play every other team once\?",
+        r"how many duels occur if (\d{1,3}) fencers each duel every other once\?",
+        r"how many games occur if (\d{1,3}) players each meet every other player once\?",
+        r"how many matches if each pair of (\d{1,3}) teams plays exactly once\?",
+    )
+    for pattern in pair_patterns:
+        m = _match(pattern, text)
+        if m:
+            n = int(m[1])
+            if not 2 <= n <= 100:
+                return None
+            answer = Fraction(n * (n - 1), 2)
+            return Oracle("unordered_pairs", answer,
+                          (Fraction(n * (n - 1)), Fraction(n - 1), Fraction(n * n), Fraction(n * (n + 1), 2)),
+                          "", f"Each of the {n} participants has {n-1} opponents. Each reciprocal pair is counted twice, so divide {n} × {n-1} by 2 = {_fmt(answer)}.",
+                          ("Count possible opponents for one participant.", "Divide the total participant-opponent count by two because each pair is counted twice."))
     m = _match(r"in how many ways can (\d{1,2}) distinct [a-z]+ be arranged (?:on a shelf|in a row)\?", text)
     if m:
         n = int(m[1])

@@ -3,7 +3,7 @@
 Only hash-bound, live released questions with explicit human-reviewed mappings
 can enter this protocol. Diagnosis is a candidate, not a calibrated probability.
 """
-from .cognitive_evidence import mapping_snapshot
+from .cognitive_evidence import mapping_snapshot, family_available
 from .cognitive_lab import validate_lab
 from .question_release import release_identity
 
@@ -161,7 +161,7 @@ def select_item(items, history, seen_ids, seen_families, *, preferred=None, comp
     available=[]
     for q in items:
         m=protocol_item(q)
-        if m and q["id"] not in seen_ids and m["family"] not in seen_families:
+        if m and q["id"] not in seen_ids and family_available(q, seen_families):
             available.append((q,m))
     options=[(q,m) for q,m in available if m["role"]==role and (target is None or target==m["discriminator"])]
     if role=="diagnostic":

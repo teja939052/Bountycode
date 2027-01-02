@@ -14,7 +14,7 @@ from app.services.question_release import release_identity
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.services.cognitive_evidence import record_exposure, observed_families, family_available, mapping_snapshot
+from app.services.cognitive_evidence import record_exposure, observed_exposure_keys, exposure_keys, family_available, mapping_snapshot
 from app.services.cognitive_checks import reservation, priority, check_mapping
 from app.services.cognitive_check_runtime import history as check_history
 from app.services.study_horizon import selected_languages
@@ -54,7 +54,7 @@ async def _seen_families(session, uid, assessment_rows):
     practice_states = (await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id == uid, LearningSession.state != STATE
     ))).scalars().all()
-    return observed_families([r.simulation_states for r in assessment_rows] + list(practice_states))
+    return observed_exposure_keys([r.simulation_states for r in assessment_rows] + list(practice_states))
 
 
 def reservation_binding(q):
@@ -82,13 +82,12 @@ def reservation_matches(row, q):
 
 
 async def family_conflict(session, uid, row, q):
-    mapping = mapping_snapshot(q)
-    if mapping is None:
+    if not exposure_keys(q):
         return False
     states = (await session.execute(select(LearningSession.simulation_states).where(
         LearningSession.user_id == uid, LearningSession.id != row.id
     ))).scalars().all()
-    return mapping["family"] in observed_families(states)
+    return not family_available(q, observed_exposure_keys(states))
 
 
 def verified_submission(row, q, *, encounter_id, option_id, score, grading_version):
