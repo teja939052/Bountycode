@@ -4,6 +4,16 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.016.v3":{engine:"javaMemberAccess",title:"Check private field access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"private",help:"Try private, protected, package, or public."},
+    {key:"context",label:"Caller context",initial:"same package",help:"Try declaring class, same package, outside subclass, or outside unrelated."}]},
+  "kinetic.oop.extension.017.v3":{engine:"javaMemberAccess",title:"Check protected subclass access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"protected",help:"Protected also permits access within the same package."},
+    {key:"context",label:"Caller context",initial:"outside subclass",help:"The cross-package subclass accesses its inherited member through its own receiver."}]},
+  "kinetic.oop.extension.018.v3":{engine:"javaMemberAccess",title:"Check package-private access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
+    {key:"modifier",label:"Member modifier",initial:"package",help:"Package represents a member declared without an access modifier."},
+    {key:"context",label:"Caller context",initial:"same package",help:"Compare same package with outside subclass or outside unrelated."}]},
+
 
   "kinetic.oop.extension.011.v3":{engine:"objectBalances",title:"Change one account, inspect both objects",predictionLabel:"Predict balances A,B",resultLabel:"Balances A,B",fields:balances},
   "kinetic.oop.extension.012.v3":{engine:"classCounter",title:"Follow one shared construction counter",predictionLabel:"Predict Account.created",resultLabel:"Accounts constructed",fields:[
