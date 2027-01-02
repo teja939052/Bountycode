@@ -120,3 +120,25 @@ async def test_daily_leaderboard_uses_completed_utc_rows_and_omits_user_ids(monk
     ]
     assert all("user_id" not in entry for entry in result)
     assert cache_values["leaderboard:Arrays:2027-01-02"] == result
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("completed", "attempted", "score", "status"), [
+    (True, True, 73, "completed"),
+    (False, True, 50, "attempted"),
+    (False, False, None, "new"),
+])
+async def test_daily_legacy_projection_uses_persisted_status_and_score(
+    monkeypatch, completed, attempted, score, status,
+):
+    async def get_today_problem(*, user, session):
+        return {
+            "date": "2027-01-02", "problem": {"id": "released-1"},
+            "already_completed": completed, "already_attempted": attempted,
+            "score": score, "completed_at": None,
+        }
+
+    monkeypatch.setattr(daily_problem, "get_today_problem", get_today_problem)
+    result = await daily_challenge.get_daily_challenge(user={"id": str(uuid4())}, session=object())
+    assert result["status"] == status
+    assert result["score"] == score
