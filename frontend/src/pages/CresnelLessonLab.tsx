@@ -232,7 +232,7 @@ function LessonSession({ slug }: { slug: string }) {
           {status === "finished" ? <Card hover={false} className="space-y-3">
             <h2 className="text-xl font-semibold">Guided learning finished</h2>
             <p>Completing a teaching activity does not establish mastery. Independent assessment and progress are separate server-owned processes.</p>
-            {capabilityBinding(slug)?.domain==="dsa" && <Button onClick={() => navigate("/lessons/"+encodeURIComponent(slug))}>Review lesson and take its check</Button>}
+            {["dsa.sliding_window","dsa.fixed_sliding_window"].includes(lesson.skill_id??"") && capabilityBinding(slug) && <Button onClick={() => navigate("/lessons/"+encodeURIComponent(slug))}>Review lesson and take its check</Button>}
             <Button onClick={() => navigate("/prepare?area=journey")}>Return to learning journey</Button>
           </Card> : step && <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <section className="min-w-0 space-y-5 rounded-2xl border border-border bg-surface p-4 sm:p-6" aria-labelledby="lesson-step-heading">
