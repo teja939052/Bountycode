@@ -7,6 +7,10 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe010(input){
+  const outcome=choice(input.outcome,['clean','conflict']);
+  return {frames:[step('Inspect published history','Commit B introduced the change; later commit C remains in the published history.',{History:'A → B → C',Head:'C'}),step('Apply the inverse change',outcome==='clean'?'A successful revert adds a new commit R after C; the old commits remain reachable.':'The inverse change conflicts with later work. Resolve the conflict before completing the revert.',{History:outcome==='clean'?'A → B → C → R':'A → B → C',State:outcome==='clean'?'new commit':'conflict'})],result:outcome==='clean'?'new commit':'conflict'};
+ },
  gitSe008(input){
   const action=choice(input.action,['inspect','fetch']);
   return {frames:[step('Inspect local and remote references','The remote has advanced to B since the last fetch; local main and origin/main still point to A.',{'Remote main':'B','origin/main':'A','local main':'A'}),step(action==='fetch'?'Fetch remote changes':'Keep the current references',action==='fetch'?'Fetch updates the remote-tracking reference. It does not merge B into local main.':'No fetch has occurred; the remote-tracking reference may be stale.',{'Remote main':'B','origin/main':action==='fetch'?'B':'A','local main':'A'})],result:action==='fetch'?'B':'A'};
