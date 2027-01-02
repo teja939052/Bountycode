@@ -481,6 +481,16 @@ class RepairMissionRepository(RepositoryBase):
         result = await self.session.execute(query.order_by(desc(RepairMission.created_at)))
         return result.scalars().all()
 
+    async def get_active_by_user(self, user_id: UUID) -> List[RepairMission]:
+        """Include unfinished repairs that the learner has already started."""
+        result = await self.session.execute(
+            select(RepairMission).where(
+                RepairMission.user_id == user_id,
+                RepairMission.status.in_(["open", "in_progress"]),
+            ).order_by(desc(RepairMission.created_at))
+        )
+        return result.scalars().all()
+
     async def get_open_by_user_and_skill(
         self,
         user_id: UUID,
