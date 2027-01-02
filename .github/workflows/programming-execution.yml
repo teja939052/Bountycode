@@ -9,6 +9,7 @@ on:
       - "frontend/src/services/compilerVisual*"
       - "frontend/src/utils/runtimeEvidence*"
       - "frontend/src/pages/PublicCompiler*"
+      - "frontend/src/pages/CodeWorkspace*"
       - "frontend/src/components/bountyforge/**"
       - "compiler-browser/host/bountyforge/**"
       - "compiler-browser/host/runtime-service-worker*"
@@ -65,7 +66,7 @@ jobs:
         working-directory: .
         run: node --test compiler-browser/host/bountyforge/python-trace.test.mjs compiler-browser/host/bountyforge/runtime-trace.test.mjs compiler-browser/python-worker-lifecycle.test.mjs compiler-browser/python-initialization.test.mjs compiler-browser/python-prime-metrics.test.mjs compiler-browser/python-ast.test.mjs compiler-browser/java/split-main-lifecycle.test.mjs compiler-browser/java/primed-execution-worker.test.mjs compiler-browser/java/prime-browser-metrics.test.mjs compiler-browser/java/early-modules.test.mjs compiler-browser/java/module-handoff.test.mjs compiler-browser/java/wasm-cache.test.mjs compiler-browser/java/storage-budget.test.mjs compiler-browser/java/runtime-asset-read.test.mjs compiler-browser/host/runtime-service-worker.test.mjs compiler-browser/alternatives/teavm-compile-worker.test.mjs compiler-browser/cc-pch-policy.test.mjs compiler-browser/serve-host.test.mjs compiler-browser/loopback-parent.test.mjs compiler-browser/foundation-trace-fixtures.test.mjs compiler-browser/reference-runtime-fixtures.test.mjs
       - name: Compiler and execution studio regressions
-        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/services/browserCompiler.test.ts src/services/browserCompiler.warmup.test.ts src/services/compilerBackgroundWarmup.test.ts src/services/compilerVisualization.test.ts src/services/compilerVisualCache.test.ts src/components/bountyforge/AlgorithmArena.test.tsx src/components/bountyforge/RuntimeTheatre.test.tsx src/pages/PublicCompiler.test.tsx src/pages/CodeWorkspace.test.tsx
       - name: Typecheck frontend
         run: npm run typecheck
       - name: Build compiler and application bundles
