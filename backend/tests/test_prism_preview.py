@@ -33,7 +33,8 @@ def verify_stage_checkpoints(file):
             assert check_action(step, None, "prism_commit", {**payload, "selected_option_id":"invalid"})[1] == "prism_choice_required"
         state, error = check_action(step, None, "prism_commit", payload)
         assert not error and state["committed"] is True
-        assert state["view"]["kind"] == teaching_view(p)["kind"]
+        reveal = step["title"] not in {"Feel", "Discover"}
+        assert state["view"]["kind"] == teaching_view(p,reveal_reasoning_models=reveal)["kind"]
         if state["view"]["kind"]=="evidence":
             assert state["view"]["evidence_frames"]
         assert check_action(step, state, "prism_commit", payload)[1] == "prism_action_not_allowed"
@@ -263,7 +264,8 @@ class TestCausalReasoningReveal(unittest.TestCase):
     def test_causal_alternatives_are_visualized_after_prediction(self):
         test_causal_candidate_shows_alternative_graphs_after_prediction()
 
-\ndef test_rotation_candidate_gates_three_turn_compass_trace():
+
+def test_rotation_candidate_gates_three_turn_compass_trace():
     package = _load("reasoning.prism.visual_rotation.01")
     assert package is not None
     feel = package.activities[0]
@@ -275,21 +277,26 @@ class TestCausalReasoningReveal(unittest.TestCase):
     })
     assert error is None
     assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+
     predict = package.activities[2]
     view = teaching_view(predict.parameters, reveal_reasoning_models=True)
     assert [frame["visual"]["orientation_degrees"] for frame in view["evidence_frames"]] == [0,90,180,270]
+
     broken = package.activities[4]
     comparison = teaching_view(broken.parameters, reveal_reasoning_models=True)["evidence_frames"][-2:]
     assert [frame["visual"]["orientation_degrees"] for frame in comparison] == [180,270]
+
     transfer = package.activities[5]
     transfer_frames = teaching_view(transfer.parameters,reveal_reasoning_models=True)["evidence_frames"]
     assert transfer_frames[-1]["visual"]["orientation_degrees"] == 90
+
 
 class TestRotationReasoningReveal(unittest.TestCase):
     def test_rotation_compass_trace_and_comparison(self):
         test_rotation_candidate_gates_three_turn_compass_trace()
 
-\ndef test_linear_seating_gates_answers_and_compares_solution_counts():
+
+def test_linear_seating_gates_answers_and_compares_solution_counts():
     package = _load("reasoning.seating.linear.01")
     assert package is not None
     feel = package.activities[0]
@@ -297,10 +304,12 @@ class TestRotationReasoningReveal(unittest.TestCase):
     state,error=check_action(feel_step,None,"prism_commit",{
         "prism_step_id":feel_step["id"],"prism_response":"Clues may leave multiple orders","selected_option_id":"no"})
     assert error is None and state["view"]["kind"]=="evidence"
-    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+    assert all("board" not in frame for frame in state["view"]["evidence_frames"])
+
     predicted = teaching_view(package.activities[2].parameters,reveal_reasoning_models=True)
     assert predicted["count"]==1
     assert predicted["boards"][0]=={"A":2,"B":3,"C":1,"D":4}
+
     broken = teaching_view(package.activities[4].parameters,reveal_reasoning_models=True)
     assert broken["count"]==1
     assert [case["count"] for case in broken["contrasts"]]==[2,0]
@@ -312,3 +321,33 @@ class TestRotationReasoningReveal(unittest.TestCase):
 class TestSeatingReasoningReveal(unittest.TestCase):
     def test_linear_seating_prediction_and_contrast_models(self):
         test_linear_seating_gates_answers_and_compares_solution_counts()
+
+
+def test_circular_seating_rotation_anchor_and_removed_clue_models():
+    package = _load("reasoning.seating.circular.01")
+    assert package is not None
+    feel=package.activities[0]
+    step={"id":"prism-preview.circular_feel","title":"Feel","simulation_parameters":feel.parameters}
+    state,error=check_action(step,None,"prism_commit",{
+        "prism_step_id":step["id"],"prism_response":"Rotation preserves relative order","selected_option_id":"no"})
+    assert error is None and state["view"]["kind"]=="evidence"
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+
+    predicted=teaching_view(package.activities[2].parameters,reveal_reasoning_models=True)
+    assert predicted["count"]==1
+    assert predicted["boards"][0]=={"A":0,"B":1,"C":2,"D":3}
+    broken=teaching_view(package.activities[4].parameters,reveal_reasoning_models=True)
+    assert broken["count"]==1 and broken["contrasts"][0]["count"]==2
+    assert {board["B"] for board in broken["contrasts"][0]["boards"]}=={1,3}
+    transferred=teaching_view(package.activities[5].parameters,reveal_reasoning_models=True)
+    assert transferred["count"]==6
+    assert {board["R"] for board in transferred["boards"]}=={4}
+
+    from app.content.curriculum.prism_models import valid_arrangements
+    with unittest.TestCase().assertRaises(ValueError):
+        valid_arrangements(["A","B","C","D","E"],[0,1,2,3,4],[{"kind":"opposite","left":"A","right":"C"}])
+
+
+class TestCircularSeatingReasoningReveal(unittest.TestCase):
+    def test_circular_rotation_and_countermodels(self):
+        test_circular_seating_rotation_anchor_and_removed_clue_models()
