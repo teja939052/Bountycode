@@ -3,7 +3,7 @@ from collections import defaultdict
 from typing import Any, Dict
 from uuid import UUID
 
-from app.database import get_session
+from app.database import get_session_factory
 from app.services.skill_assessment import get_user_skills
 from app.services.postgres_gamification import PostgresGamificationService
 
@@ -11,7 +11,7 @@ from app.services.postgres_gamification import PostgresGamificationService
 async def get_profile_stats(user_id: str) -> Dict[str, Any]:
     """Return observed skill summaries; never synthesize absent scores."""
     uid = UUID(str(user_id))
-    async with get_session() as session:
+    async with get_session_factory()() as session:
         skills = await get_user_skills(str(uid), session=session)
         gamification = await PostgresGamificationService(session).get_profile_dict(uid)
 
