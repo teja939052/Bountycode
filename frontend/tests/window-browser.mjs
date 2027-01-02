@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import {chromium} from "playwright";
+import {pathToFileURL} from "node:url";
+const {chromium}=await import(pathToFileURL(process.env.RUNNER_TEMP+"/window-browser-tools/node_modules/playwright/index.mjs").href);
 
 const cases=[
  {id:"kinetic.dsa.pattern.sliding-window.02.v3",label:"Predict the maximum sum for the chosen window length",prediction:"13"},
