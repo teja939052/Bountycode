@@ -163,6 +163,28 @@ async def test_legacy_lesson_routes_refuse_unreleased_content(monkeypatch):
 
 
 @pytest.mark.asyncio
+async def test_client_score_cannot_complete_lesson_without_owned_assessment(monkeypatch):
+    from fastapi import HTTPException
+    from app.routes import lesson as lesson_route
+
+    raw = {"slug": "released-fixture", "title": "Released", "trust_status": "TRUSTED",
+           "publication_status": "PUBLISHED", "version": "v1", "skill_id": "coding.variables",
+           "steps": [], "assessment": {"mastery_threshold": 0.7}}
+    monkeypatch.setattr(lesson_route, "get_lesson_dict", lambda slug: raw if slug == "released-fixture" else None)
+    monkeypatch.setattr(lesson_route, "lesson_available", lambda *args, **kwargs: True)
+
+    async def reject_score_only_completion(self, **kwargs):
+        raise ValueError("Verified lesson completion requires an owned assessment encounter")
+
+    monkeypatch.setattr(lesson_route.LessonService, "complete_lesson", reject_score_only_completion)
+    with pytest.raises(HTTPException) as error:
+        await lesson_route.complete_lesson(
+            "released-fixture", lesson_route.CompleteRequest(score=100), user={"id": "student"})
+    assert error.value.status_code == 409
+    assert "owned assessment encounter" in error.value.detail
+
+
+@pytest.mark.asyncio
 async def test_unreleased_route_refuses_production(authored, monkeypatch):
     from app.routes.lessons import get_lesson_route, list_all_lessons
     monkeypatch.setattr(service, "preview_enabled", lambda: False)
