@@ -1402,12 +1402,12 @@ async def submit_oa_answer(
         raise HTTPException(status_code=404, detail="OA session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
-    if attempt.status == "completed":
+    metadata = attempt.attempt_metadata or {}
+    if attempt.status == "completed" or metadata.get("status") == "completed":
         raise HTTPException(status_code=400, detail="OA already completed")
 
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
-    metadata = attempt.attempt_metadata or {}
     if metadata.get("ends_at"):
         try:
             end = datetime.fromisoformat(str(metadata["ends_at"]))
@@ -1426,6 +1426,7 @@ async def submit_oa_answer(
     # Index question defs by uid
     qdefs = {q["question_uid"]: q for q in attempt.attempt_metadata.get("questions", []) if isinstance(q, dict)}
     stored = dict(attempt.attempt_metadata.get("answers", {}))
+    received = 0
     for item in req.items:
         qdef = qdefs.get(item.question_uid)
         if not qdef:
@@ -1440,6 +1441,7 @@ async def submit_oa_answer(
             "difficulty": qdef.get("difficulty", "medium"),
             "topic": qdef.get("topic", ""),
         }
+        received += 1
 
     # Update answers in metadata
     metadata = attempt.attempt_metadata or {}
@@ -1448,7 +1450,7 @@ async def submit_oa_answer(
 
     attempt.attempt_metadata = metadata
     await session.flush()
-    return {"received": len(req.items), "session_id": req.session_id}
+    return {"received": received, "session_id": req.session_id}
 
 
 @router.post("/integrity")
