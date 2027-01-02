@@ -489,3 +489,12 @@ it("uses DENSE_RANK without gaps while preserving RANK behavior",()=>{
  expect(competition.result).toBe(3);
  expect(dense.frames[0].detail).toContain("without gaps");
 });
+
+
+it("assigns distinct deterministic row numbers and keeps RANK modes",()=>{
+ const numbered=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"13",mode:"ROW_NUMBER"});
+ expect(numbered.result).toBe(3);
+ expect(numbered.rows.map(row=>[row.id,row.rank])).toEqual([[10,2],[12,1],[13,3]]);
+ expect(numbered.frames[0].detail).toContain("ID tie-breaker");
+ expect(runLab("sqlRankPeers",{rows:"10:80,12:20,13:80",inspectId:"12",mode:"RANK"}).result).toBe(3);
+});
