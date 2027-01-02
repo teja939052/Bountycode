@@ -5,6 +5,15 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("binds CPU-only waiting time and keeps it distinct from turnaround",async()=>{
+ render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.009.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict ready-queue waiting time"),{target:{value:"4"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Waiting time: 4");
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("Waiting")).toBeInTheDocument();
+});
+
 it("binds the existing nonpreemptive SJF foundation to a completion trace",async()=>{
  render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.006.v2"/>);
  fireEvent.change(await screen.findByLabelText("Ready jobs and CPU bursts"),{target:{value:"A:6,B:2,C:4"}});
