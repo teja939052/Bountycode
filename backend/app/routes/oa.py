@@ -621,13 +621,15 @@ async def record_integrity_signal(
         raise HTTPException(status_code=400, detail="Invalid session ID")
 
     assessment_service = PostgresAssessmentService(session)
-    attempt = await assessment_service.get_assessment_attempt(attempt_id)
+    attempt = await assessment_service.get_assessment_attempt(attempt_id, lock=True)
     if not attempt:
         raise HTTPException(status_code=404, detail="Session not found")
     if str(attempt.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
 
     metadata = attempt.attempt_metadata or {}
+    if attempt.status == "completed" or metadata.get("status") == "completed":
+        return {"recorded": False, "note": "assessment is already completed"}
     if not metadata.get("integrity_enabled"):
         return {"recorded": False, "note": "integrity mode not enabled for this session"}
 
