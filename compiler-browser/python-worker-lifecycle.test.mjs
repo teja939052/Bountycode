@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import {createProgramCache,validProgram} from "./host/bountyforge/cc-program-cache.mjs";
+import {instrumentSource,terminalRuntimeTrace} from "./host/bountyforge/runtime-trace.mjs";
 
 // The production bridge imports generated configuration. Evaluate the actual
 // bridge body with a deterministic parent, worker and timer harness rather than
@@ -28,8 +30,7 @@ function setup() {
     parent, Worker: FakeWorker, URL, performance,
     document:{hidden:false}, location:{ancestorOrigins:[origin]},
     allowedParents:[origin], allowedParentSuffixes:[], splitCc:true,
-    createProgramCache:()=>new Map(), validProgram:()=>true,
-    terminalRuntimeTrace:()=>undefined,
+    createProgramCache,validProgram,instrumentSource,terminalRuntimeTrace,
     addEventListener:(type,fn)=>listeners.set(type,fn),
     setTimeout:(fn,ms)=>{const id=++nextId;timers.set(id,{fn,ms});return id;},
     clearTimeout:id=>timers.delete(id),
@@ -98,4 +99,28 @@ test("dispose and visibility changes discard unused spares", () => {
   send({type:"prime-python",id:"second",language:"python"});
   send({type:"dispose",id:"dispose"});
   assert.equal(workers[1].terminated,true);
+});
+
+test("native split bridge passes the exact supported instrumentation decision and separates normal compiled bytes",()=>{
+ const {workers,send}=setup();
+ const source="int main(void) {\n int x=2;\n x+=3;\n return 0;\n}";
+ const bytes=new Uint8Array([0,97,115,109,1,0,0,0]);
+ send({type:"run",id:"trace",language:"c",code:source,stdin:"",trace:true});
+ const compiler=workers[0];
+ assert.equal(compiler.requests.at(-1).trace,true);
+ compiler.emit({type:"compiled-program",bytes});
+ const guest=workers[1];
+ assert.equal(guest.requests.at(-1).instrumented,true);assert.equal(guest.requests.at(-1).trace,true);
+ guest.emit({type:"running"});guest.emit({type:"result",result:{success:true,stdout:"",stderr:"",exit_code:0}});
+ send({type:"run",id:"normal",language:"c",code:source,stdin:"",trace:false});
+ assert.equal(compiler.requests.length,2);
+ assert.equal(compiler.requests.at(-1).trace,false);
+});
+test("unsupported native source compiles unchanged yet still requests terminal evidence",()=>{
+ const {workers,send}=setup();
+ const source="int main() {\n int x=0;\n if(0)\n x=3;\n return 0;\n}";
+ send({type:"run",id:"trace",language:"c",code:source,stdin:"",trace:true});
+ const compiler=workers[0];assert.equal(compiler.requests.at(-1).code,source);assert.equal(compiler.requests.at(-1).trace,false);
+ compiler.emit({type:"compiled-program",bytes:new Uint8Array([0,97,115,109,1,0,0,0])});
+ const guest=workers[1];assert.equal(guest.requests.at(-1).trace,true);assert.equal(guest.requests.at(-1).instrumented,false);
 });
