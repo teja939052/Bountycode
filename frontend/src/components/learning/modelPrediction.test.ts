@@ -747,3 +747,18 @@ it("checks DNS, DHCP, HTTP and bounded TLS semantics",()=>{
  expect(runLab("authenticatedRecord",{changed:"yes",key:"matching"}).result).toBe("rejected");
  expect(runLab("forwardSecrecy",{exchange:"ephemeral",compromise:"session"}).result).toBe("at risk");
 });
+
+it("checks interview contracts, invariants, overflow and regression examples",()=>{
+ expect(runLab("pairContract",{values:"2",target:"4",mode:"indices"}).result).toBe("none");
+ expect(runLab("pairBaseline",{values:"2,7,2,7",target:"9"}).result).toBe("matches");
+ expect(runLab("shippingFeasibility",{weights:"2,3,4,2",days:"2",capacity:"5"}).result).toBe("no");
+ expect(runLab("shippingFeasibility",{weights:"2,3,4,2",days:"2",capacity:"6"}).result).toBe("yes");
+ expect(runLab("interviewPrefixInvariant",{values:"1,4,2,5",threshold:"3"}).result).toBe(2);
+ expect(runLab("safeSquare",{m:"46340",x:"2147483647"}).result).toBe("true");
+ expect(runLab("safeSquare",{m:"50000",x:"2147483647"}).result).toBe("false");
+ expect(runLab("maxEarliest",{values:"-3",mode:"value"}).result).toBe(-3);
+ expect(runLab("maxEarliest",{values:"8,3,8",mode:"index"}).result).toBe(0);
+ expect(runLab("dynamicAppend",{n:"8",capacity:"1"}).result).toBe(15);
+ expect(runLab("shrinkTie",{values:"2,8,3,8,1"}).result).toBe("8,8");
+ expect(runLab("regressionLengths",{mode:"buggy",lengths:"0,1,2,5"}).result).toBe(3);
+});
