@@ -156,6 +156,18 @@ export const sqlExperiments:Readonly<Record<string,TeachingCapabilityProfile>>={
     ],
   },
 
+  "kinetic.sql.extension.087.v3":{
+    engine:"sqlRankPeers",
+    title:"Rank distinct order amounts without gaps",
+    predictionLabel:"Predict DENSE_RANK for the selected order ID",
+    predictionProjection:"rank-peer-position",
+    resultLabel:"Selected order rank",
+    fields:[
+      {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"DENSE_RANK orders non-NULL amounts descending; equal amounts share rank and each new amount advances it by one."},
+      {key:"inspectId",label:"Order ID to inspect",initial:"12",help:"Output rows are displayed by ID after ranks are calculated by amount."},
+      {key:"mode",label:"Ranking rule",initial:"DENSE_RANK",help:"Compare DENSE_RANK, which has no gaps, with RANK, which skips positions after ties."},
+    ],
+  },
   "kinetic.sql.extension.086.v3":{
     engine:"sqlRankPeers",
     title:"Rank tied order amounts with gaps",

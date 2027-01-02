@@ -438,3 +438,11 @@ it("renders RANK ties and the skipped position",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected order rank: 3");
   expect(screen.getByRole("region",{name:"Rank tied order amounts with gaps"})).toBeTruthy();
 });
+
+it("renders DENSE_RANK without skipped positions",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.087.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict DENSE_RANK for the selected order ID"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected order rank: 2");
+  expect(screen.getByRole("region",{name:"Rank distinct order amounts without gaps"})).toBeTruthy();
+});
