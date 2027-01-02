@@ -125,6 +125,7 @@ def test_evidence_projection_filters_owner_and_does_not_guess_family():
         "correct":True,"attempt_id":"x"}},hints_used={})
     rows=from_sessions([row,SimpleNamespace(**{**vars(row),"user_id":"b"})],"a")
     assert len(rows)==1 and rows[0].family is None
+    assert rows[0].event == "x"  # The canonical attempt, not the lesson-session ID.
     assert evidence_coverage(rows)["unmapped_checks"]==1
 
 
