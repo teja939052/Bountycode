@@ -6,7 +6,9 @@ public teaching examples. These tests deliberately do not certify mastery.
 from collections import Counter
 from copy import deepcopy
 import json
+from pathlib import Path
 import sqlite3
+import subprocess
 
 import pytest
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
@@ -139,3 +141,43 @@ def test_sql_result_table_is_json_safe():
     res=SQLEngine.verify_read_only_query("CREATE TABLE t(a INTEGER);","INSERT INTO t VALUES(1);",query,query)
     assert res.is_correct and res.student_results==[{"binary_value":"0xff","large_value":"inf"}]
     json.dumps(res.student_results,allow_nan=False)
+
+
+def _run_sql_join_model(values):
+    root=Path(__file__).resolve().parents[2]
+    engine=(root/"frontend/src/components/bc2/content_enrichment_v2/engines.mjs").as_uri()
+    proc=subprocess.run([
+        "node","--input-type=module","--eval",
+        "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+        "const values=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "console.log(JSON.stringify(runLab('sqlJoin',values).result));",engine,
+    ],input=json.dumps(values),text=True,capture_output=True,check=True,timeout=15)
+    return json.loads(proc.stdout)
+
+def test_self_join_teaching_trace_matches_actual_sql_rows():
+    employees=[(1,None,"Asha"),(2,1,"Ben"),(3,1,"Chen"),(4,None,"Dev")]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE employees(id INTEGER PRIMARY KEY, manager_id INTEGER REFERENCES employees(id), name TEXT NOT NULL)")
+        db.executemany("INSERT INTO employees VALUES (?, ?, ?)",employees)
+        actual=db.execute("SELECT e.id,e.name,m.id,m.name FROM employees e LEFT JOIN employees m ON e.manager_id=m.id ORDER BY e.id").fetchall()
+    model=_run_sql_join_model({"employees":"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev","mode":"LEFT"})
+    flattened=[(left[0],left[1],*(right if right is not None else (None,None))) for left,right in model]
+    assert flattened==actual==[(1,"Asha",None,None),(2,"Ben",1,"Asha"),(3,"Chen",1,"Asha"),(4,"Dev",None,None)]
+
+def test_cross_join_teaching_trace_matches_actual_sql_pairs():
+    colors=[("red",),("blue",),("green",)]; sizes=[("S",),("M",),("L",),("XL",)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE colors(name TEXT NOT NULL)"); db.execute("CREATE TABLE sizes(label TEXT NOT NULL)")
+        db.executemany("INSERT INTO colors VALUES (?)",colors); db.executemany("INSERT INTO sizes VALUES (?)",sizes)
+        actual=db.execute("SELECT c.name,s.label FROM colors c CROSS JOIN sizes s ORDER BY c.rowid,s.rowid").fetchall()
+    model=_run_sql_join_model({"left":"red,blue,green","right":"S,M,L,XL","mode":"CROSS"})
+    assert [tuple(row) for row in model]==actual and len(actual)==12
+
+def test_full_outer_join_trace_matches_actual_sql_reconciliation():
+    inventory=[("A",),("B",),("C",)]; shipments=[("B",),("C",),("D",)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE inventory(item_id TEXT NOT NULL)"); db.execute("CREATE TABLE shipments(item_id TEXT NOT NULL)")
+        db.executemany("INSERT INTO inventory VALUES (?)",inventory); db.executemany("INSERT INTO shipments VALUES (?)",shipments)
+        actual=db.execute("SELECT i.item_id,s.item_id FROM inventory i FULL OUTER JOIN shipments s ON i.item_id=s.item_id ORDER BY COALESCE(i.item_id,s.item_id)").fetchall()
+    model=_run_sql_join_model({"left":"A,B,C","right":"B,C,D","mode":"FULL"})
+    assert [tuple(row) for row in model]==actual==[("A",None),("B","B"),("C","C"),(None,"D")]
