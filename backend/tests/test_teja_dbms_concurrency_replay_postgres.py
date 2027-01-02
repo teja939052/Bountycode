@@ -17,6 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "frontend/src/components/bc2/content_enrichment_v2/dbmsPostgresObservations.json"
+PLAN_FIXTURE = ROOT / "frontend/src/components/bc2/content_enrichment_v2/dbmsPostgresIndexPlan.json"
 ENGINE = FIXTURE.with_name("engines.mjs")
 EXPECTED = {
     "nonrepeatable": {"read committed": 20, "repeatable read": 10},
@@ -291,6 +292,27 @@ async def test_postgres_explain_observes_indexed_nested_loop_query_plan():
         rows=await connection.fetch(
             "SELECT p.id AS parent_id,c.id AS child_id FROM parents p JOIN children c ON c.parent_id=p.id WHERE p.id=7 ORDER BY c.id")
         assert len(rows)==200 and all(row["parent_id"]==7 for row in rows)
+        major=int(await connection.fetchval("SHOW server_version_num"))//10000
+        observed={
+            "postgresMajor":major,
+            "query":"SELECT p.id,c.id FROM parents p JOIN children c ON c.parent_id=p.id WHERE p.id=7",
+            "nodes":[{"type":node["Node Type"],"relation":node.get("Relation Name"),
+                      "index":node.get("Index Name"),"estimatedRows":node.get("Plan Rows"),
+                      "actualRows":node.get("Actual Rows"),"loops":node.get("Actual Loops")}
+                     for node in nodes],
+            "rowCount":len(rows),
+        }
+        output=os.environ.get("BOUNTYCODE_DBMS_PLAN_CAPTURE_PATH")
+        if output:
+            with Path(output).open("x",encoding="utf-8") as file:
+                json.dump(observed,file,indent=2)
+                file.write("\n")
+        else:
+            fixture=json.loads(PLAN_FIXTURE.read_text(encoding="utf-8"))
+            assert observed["rowCount"]==fixture["rowCount"]==200
+            assert observed["query"]==fixture["query"]
+            if observed["postgresMajor"]==fixture["postgresMajor"]:
+                assert observed["nodes"]==fixture["nodes"]
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
