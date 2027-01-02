@@ -151,3 +151,44 @@ async def test_derived_table_group_filter_matches_postgres_and_lesson_model():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_named_cte_grouped_totals_match_postgres_and_lesson_model():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_named_cte_"+uuid4().hex
+    inputs={"rows":"1:120,2:40,1:30,3:80","name":"totals"}
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE orders(customer_id integer NOT NULL,amount integer NOT NULL)")
+        entries=[tuple(map(int,row.split(":"))) for row in inputs["rows"].split(",")]
+        await connection.executemany("INSERT INTO orders VALUES ($1,$2)",entries)
+        actual=await connection.fetch(
+            "WITH totals AS (SELECT customer_id,SUM(amount) AS total FROM orders GROUP BY customer_id) "
+            "SELECT customer_id,total FROM totals ORDER BY customer_id")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "console.log(JSON.stringify(runLab('sqlNamedCte',input)));",ENGINE.as_uri(),
+        ],input=json.dumps(inputs),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        actual_rows=[(row["customer_id"],row["total"]) for row in actual]
+        model_rows=[(row["customer"],row["sum"]) for row in modeled["rows"]]
+        assert actual_rows==model_rows==[(1,150),(2,40),(3,80)]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
