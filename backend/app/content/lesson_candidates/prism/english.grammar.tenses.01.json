@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.grammar.tenses.01",
-  "content_version": 4,
+  "content_version": 5,
   "skill_id": "verbal.grammar",
   "title": "Past perfect ordering",
   "estimated_minutes": 20,
@@ -229,9 +229,8 @@
             "will have submitted",
             "will submit"
           ],
-          "past_reference": "meeting began",
           "earlier_event": "submit report",
-          "model_name": "Past perfect ordering",
+          "model_name": "Future perfect ordering",
           "presentation_recipe": "language_evidence",
           "tense_model": {
             "earlier_event": "submit report",
@@ -239,12 +238,14 @@
             "correct_form": "will have submitted",
             "sentence_prefix": "By the time the meeting begins tomorrow, the team",
             "sentence_suffix": "the report."
-          }
+          },
+          "future_reference": "meeting begins tomorrow",
+          "past_reference": "meeting begins tomorrow (future reference point)"
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
-        "title": "Past perfect ordering",
+        "title": "Future perfect ordering",
         "stimulus": "By the time the meeting begins tomorrow, the team ___ the report."
       },
       "allowed_actions": [
@@ -253,7 +254,7 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Look for past reference and earlier completion; avoid unnecessary past perfect."
+        "Locate the future reference point, then ask whether the report will already be complete by then. “Will have submitted” marks completion before that point."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
