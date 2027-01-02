@@ -351,3 +351,32 @@ def test_circular_seating_rotation_anchor_and_removed_clue_models():
 class TestCircularSeatingReasoningReveal(unittest.TestCase):
     def test_circular_rotation_and_countermodels(self):
         test_circular_seating_rotation_anchor_and_removed_clue_models()
+
+
+def test_paragraph_order_candidates_obey_only_the_named_constraints():
+    package = _load("english.para_jumbles.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.para_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "The order may not be unique", "selected_option_id": "yes"})
+    assert error is None
+    assert all("visual" not in frame for frame in state["view"]["evidence_frames"])
+
+    predict = package.activities[2]
+    step = {"id": "prism-preview.para_predict", "title": "Predict", "simulation_parameters": predict.parameters}
+    predicted, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "A before B before C"})
+    assert error is None
+    frames = predicted["view"]["evidence_frames"]
+    orders = [frame["visual"]["items"] for frame in frames if frame.get("visual")]
+    assert len(orders) == 4
+    assert all(order.index("A") < order.index("B") < order.index("C") for order in orders)
+    assert {order.index("D") for order in orders} == {0, 1, 2, 3}
+    assert all("does not prove semantic coherence" in frame["cells"][1]["value"]
+               for frame in frames if frame.get("visual"))
+
+
+class TestParagraphOrderingReveal(unittest.TestCase):
+    def test_ordering_candidates_remain_explicitly_non_authoritative(self):
+        test_paragraph_order_candidates_obey_only_the_named_constraints()

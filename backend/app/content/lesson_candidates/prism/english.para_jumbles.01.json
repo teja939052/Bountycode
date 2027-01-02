@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.para_jumbles.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "verbal.para_jumbles",
   "title": "Paragraph coherence with exception",
   "estimated_minutes": 20,
@@ -29,7 +29,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "select_and_explain",
@@ -85,7 +103,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -129,7 +165,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -173,7 +227,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -217,7 +289,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -248,7 +338,26 @@
       "objective": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
       "parameters": {
         "prompt": "Order: introduce a policy, describe its usual process, qualify an exception, state how to request exception.",
-        "model_inputs": {},
+        "model_inputs": {
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
@@ -292,7 +401,25 @@
             "D elaborates ordinary process; alternate coherent orders may exist"
           ],
           "model_name": "Paragraph coherence with exception",
-          "presentation_recipe": "language_evidence"
+          "presentation_recipe": "language_evidence",
+          "ordering_model": {
+            "sentence_ids": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "must_precede": [
+              [
+                "A",
+                "B"
+              ],
+              [
+                "B",
+                "C"
+              ]
+            ]
+          }
         },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
@@ -352,5 +479,8 @@
       "prior_prerequisites": []
     }
   },
-  "prerequisites": []
+  "prerequisites": [],
+  "prism_candidate": {
+    "previous_version": 2
+  }
 }

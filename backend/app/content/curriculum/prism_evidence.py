@@ -1,6 +1,7 @@
 """Public, formative scene projections for non-numeric PRISM teaching.
 No semantic grade, canonical question key, or diagnosis is asserted.
 """
+from itertools import permutations
 from itertools import product
 from math import isqrt
 from app.content.curriculum.prism_models import arithmetic_series_next
@@ -133,8 +134,26 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
             return [frame("Read the memo separately from the records.",[("Memo",model["passage"])],"passage"),
                     *[frame("Read one record without assuming missing values.",zip(model["columns"],row),"array") for row in model["rows"]]]
         if "sentences" in model:
-            return [frame("Compare sentence links, not a guessed unique ordering.",model["sentences"].items(),"passage"),
+            frames=[frame("Compare sentence links, not a guessed unique ordering.",model["sentences"].items(),"passage"),
                     frame("Test the explicit ordering constraints.",[(f"Constraint {i+1}",c) for i,c in enumerate(model["constraints"])],"flow")]
+            spec=model.get("ordering_model")
+            if not isinstance(spec,dict) or not reveal_reasoning_models:
+                return frames
+            ids=spec.get("sentence_ids"); edges=spec.get("must_precede")
+            if (not isinstance(ids,list) or not 2<=len(ids)<=7 or len(set(ids))!=len(ids)
+                    or any(not isinstance(value,str) or value not in model["sentences"] for value in ids)
+                    or not isinstance(edges,list) or len(edges)>20):
+                return frames
+            if any(not isinstance(edge,list) or len(edge)!=2 or edge[0] not in ids or edge[1] not in ids or edge[0]==edge[1] for edge in edges):
+                return frames
+            orders=[order for order in permutations(ids)
+                    if all(order.index(left)<order.index(right) for left,right in edges)]
+            for index,order in enumerate(orders[:24],1):
+                frames.append(frame(
+                    f"Constraint-compatible candidate {index}; review whether the discourse remains coherent.",
+                    [("Sentence order"," → ".join(order)),("Constraint check","All named precedence constraints hold; this does not prove semantic coherence.")],
+                    "timeline",{"kind":"indexed_array","label":"Candidate sentence order","items":list(order),"changed":[]}))
+            return frames
         if "earlier_event" in model:
             return [frame("Place the earlier event before the past reference.",[("Earlier event",model["earlier_event"]),("Later reference",model["past_reference"])],"timeline")]
         if "head" in model:
