@@ -259,13 +259,7 @@ async def get_user_progress(user=Depends(get_current_user), session: AsyncSessio
     progress_repo = UserLearningProgressRepository(session)
     module_repo = LearningModuleRepository(session)
 
-    all_progress = await progress_repo.list_by_user(user_id, limit=100, offset=0)
-    completed_count = 0
-    for progress in all_progress:
-        module = await module_repo.get_by_id(progress.module_id)
-        if module and len(module.steps) > 0 and len(progress.completed_steps) == len(module.steps):
-            completed_count += 1
-
+    completed_count = await progress_repo.count_completed_modules_by_user(user_id)
     total_modules = await module_repo.count(filters={})
     overall_pct = round((completed_count / total_modules * 100), 1) if total_modules > 0 else 0.0
     profile = await session.get(GamificationProfile, user_id)
@@ -333,17 +327,8 @@ async def get_recommendations(
     if target_company:
         query["company_tags"] = target_company
 
-    if completed_modules:
-        oid_list = []
-        for mid in completed_modules:
-            try:
-                oid_list.append(UUID(mid))
-            except Exception:
-                pass
-        if oid_list:
-            query["_id"] = {"$nin": oid_list}
-
-    modules = await module_repo.list(filters=query, limit=10, offset=0)
+    modules = await module_repo.list(filters=query, limit=50, offset=0)
+    modules = [module for module in modules if module.id not in completed_modules][:10]
 
     recommendations = []
     for module in modules:
