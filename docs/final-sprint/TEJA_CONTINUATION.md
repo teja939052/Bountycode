@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Legacy placement source boundary — 2027-01-02 IST
+
+Remote base `b31dc349e2576ad1391a532a64ded82d7fdc3cce`. The legacy placement-questions endpoints no longer directly serve or count an unreviewed static bank outside the canonical release resolver. The Indian company mock start now fails closed instead of calling an obsolete synchronous question-store interface. The company page reports errors rather than presenting a failed response as a started mock. These legacy question and mock endpoints are temporarily unavailable; company information and canonical released practice remain separate. Focused placement, aptitude, released assessment/practice and release contract tests 50/50 passed. Typecheck started but had not returned at checkpoint; no physical browser or PostgreSQL verification. No source bank, release approval or learner data changed. Next: bind reviewed company mock blueprints to canonical released independent families and durable timed sessions; verify provenance and full student journey. Revert this commit only if equivalent release gating is installed.
+
 ## Disabled aptitude endpoint dependency cleanup — 2027-01-02 IST
 
 Remote base `ff4ffe37c496110dd8003a9989a7e4b2cd722028`. Removed direct database session dependencies from the disabled timed-aptitude endpoints; authentication continues to use its own session dependency. With authentication overridden in a focused test, disabled endpoints do not acquire an extra session. Legacy routes remain unavailable pending verified replacement. Focused legacy boundary and released assessment/practice suites 23/23 passed. Typecheck for prior batch passed. No assessment data or release state changed. Next: canonical timed aptitude design, reviewed question families and authenticated PostgreSQL/browser checks. Revert this commit to roll back.

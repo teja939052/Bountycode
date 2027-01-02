@@ -36,6 +36,7 @@ export default function IndianPlacement() {
   const [mockStarted, setMockStarted] = useState(false);
   const [mockSections, setMockSections] = useState(null);
   const [mockLoading, setMockLoading] = useState(false);
+  const [mockError, setMockError] = useState("");
 
   useEffect(() => {
     loadCompanies();
@@ -61,6 +62,7 @@ export default function IndianPlacement() {
     setSelected(companyId);
     setActiveTab('overview');
     setMockStarted(false);
+    setMockError("");
     setMockSections(null);
     setReadinessData(null);
     try {
@@ -80,6 +82,7 @@ export default function IndianPlacement() {
 
   const startMock = async () => {
     setMockLoading(true);
+    setMockError("");
     try {
       const res = await fetch('/api/v1/indian-placement/start-mock', {
         method: 'POST',
@@ -88,9 +91,12 @@ export default function IndianPlacement() {
         body: JSON.stringify({ company_id: selected }),
       });
       const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Unable to start the mock test.");
       setMockSections(data);
       setMockStarted(true);
-    } catch {}
+    } catch (error) {
+      setMockError(error instanceof Error ? error.message : "Unable to start the mock test.");
+    }
     setMockLoading(false);
   };
 
@@ -105,7 +111,7 @@ export default function IndianPlacement() {
           <h1 className="section-header text-2xl sm:text-3xl mb-2">
             Indian Company <span className="text-cyber-blue">Mock Tests</span>
           </h1>
-          <p className="text-gray-500 text-xs sm:text-sm font-mono">Real placement patterns from TCS, Infosys, Wipro & more</p>
+          <p className="text-gray-500 text-xs sm:text-sm font-mono">Explore company preparation topics and practice</p>
         </motion.div>
 
         {!selected ? (
@@ -261,9 +267,9 @@ export default function IndianPlacement() {
                       <div className="text-4xl mb-3">🎯</div>
                       <h3 className="text-lg font-display font-bold text-text-primary mb-2">Start Mock Test</h3>
                       <p className="text-xs text-gray-500 mb-4 max-w-md mx-auto">
-                        Simulate the actual {company?.name || selected} placement test with real patterns,
-                        timed sections, and scoring.
+                        Company mock tests require reviewed questions and a verified assessment session.
                       </p>
+                      {mockError && <p role="alert" className="mb-3 text-sm text-red-700">{mockError}</p>}
                       <button
                         onClick={startMock}
                         disabled={mockLoading}
