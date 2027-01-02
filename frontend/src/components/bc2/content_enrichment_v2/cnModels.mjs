@@ -92,10 +92,11 @@ function bridgeLoop(input){
  return {frames:[step("Inspect a triangle of bridges","With all three links forwarding there is a layer-two cycle.",{RedundantLink:redundant}),step("Apply the tree state","A nonforwarding redundant link breaks the forwarding cycle in this fixture.",{Cycle:redundant==="blocked"?"no":"yes"})],result:redundant==="blocked"?"no cycle":"cycle"};
 }
 function dnsAlias(input){
- const kind=choice(input.kind,["cname","mx","ptr"]),host=String(input.host).trim(),target=String(input.target).trim();
+ const kind=choice(input.kind,["a","cname","mx","ptr"]),host=String(input.host).trim(),target=String(input.target).trim();
  const valid=s=>s.length<=253&&s.split(".").every(l=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(l));
- if(!valid(host)||!valid(target))throw Error("Use ordinary DNS labels without a trailing dot.");
- return {frames:[step("Read the resource record",kind==="cname"?"CNAME maps an alias to a canonical hostname. Resolve the target's address separately.":kind==="mx"?"MX identifies a mail exchanger; preference and its address records matter for delivery. This fixture has one exchanger.":"PTR maps a reverse DNS owner name to a hostname. Reverse names are derived from IP addresses.",{Owner:host,Type:kind.toUpperCase()}),step("Inspect record data","This is a supplied record in a teaching fixture, not a live DNS lookup.",{Target:target})],result:target};
+ if(!valid(host))throw Error("Use an ordinary DNS owner name without a trailing dot.");
+ if(kind==="a")ipv4(target);else if(!valid(target))throw Error("Use an ordinary DNS target name without a trailing dot.");
+ return {frames:[step("Read the resource record",kind==="a"?"An A record maps a DNS owner name to an IPv4 address.":kind==="cname"?"CNAME maps an alias to a canonical hostname. Resolve the target's address separately.":kind==="mx"?"MX identifies a mail exchanger; preference and its address records matter for delivery. This fixture has one exchanger.":"PTR maps a reverse DNS owner name to a hostname. Reverse names are derived from IP addresses.",{Owner:host,Type:kind.toUpperCase()}),step("Inspect record data","This is a supplied record in a teaching fixture, not a live DNS lookup.",{Target:target})],result:target};
 }
 function reverseDns(input){
  const address=ipv4(input.ip),parts=ipText(address).split("."),owner=parts.reverse().join(".")+".in-addr.arpa";
