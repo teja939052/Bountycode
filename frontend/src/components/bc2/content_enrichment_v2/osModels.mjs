@@ -155,4 +155,66 @@ function pageVictim(input){
  frames.push(step("Choose victim","LRU picks oldest last use; future-optimal picks farthest next use. Ties retain initial order.",{Victim:victim.page}));
  return {frames,result:victim.page};
 }
-export const osModels={addressTranslation,fragmentation,memoryFit,coalesceBlocks,buddySplit,pageResidency,pageVictim,lockOwnership,holdAndWait,waitGraph,safeAllocation,lockOrder,pcbResume,processState,childLifecycle,forkReturn,execImage,orphanCase,memoryAdmission,timerSlice,dispatchDelay,agingPriority,shortestRemaining,feedbackPriority,quantumSlices,schedulingMeasure,deadlineOrder};
+function counterUpdate(input){
+ const start=whole(input.start),mode=choice(input.mode,["atomic","split"]);
+ const frames=[step("Read initial counter","Two threads each increment once under the illustrated ordering.",{Counter:start})];
+ if(mode==="atomic"){frames.push(step("Atomic fetch-add A","The operation is indivisible in this model.",{Counter:start+1}),step("Atomic fetch-add B","B observes the already incremented state.",{Counter:start+2}))}
+ else{frames.push(step("Read in both threads","Both reads happen before either write.",{A:start,B:start}),step("Write both results","Each stores the same incremented value; one increment is lost.",{Counter:start+1}))}
+ return {frames,result:start+(mode==="atomic"?2:1)};
+}
+function protectedQueue(input){
+ const mode=choice(input.mode,["protected","split"]),initial=whole(input.initial,0,8),count=initial+1;
+ return {frames:[step("Inspect the queue invariant","In this example the count equals the number of stored items.",{Items:initial,Count:initial}),step("Append and update metadata",mode==="protected"?"The protected observer can see state only after both updates.":"An unprotected observer reads after append but before the count update.",{Items:count,Count:mode==="protected"?count:initial})],result:mode==="protected"?"consistent":"inconsistent"};
+}
+function predicateWait(input){
+ const items=whole(input.items,0,8),producer=choice(input.producer,["yes","no"]),wake=choice(input.wake,["normal","spurious"]);
+ const after=items+(producer==="yes"?1:0);
+ return {frames:[step("Check the queue predicate","A consumer must check the predicate while holding the associated lock.",{Items:items}),step("Inspect the wakeup","A notification or a spurious wakeup is not proof that the queue is nonempty; recheck the predicate.",{Producer:producer,Wake:wake,Items:after}),step("Proceed or continue waiting","A consumer can dequeue only when the predicate holds.",{Result:after>0?"consume":"wait"})],result:after>0?"consume":"wait"};
+}
+function barrierArrival(input){
+ const workers=whole(input.workers,1,12),arrived=whole(input.arrived,0,workers);
+ return {frames:[step("Arrive at phase boundary","Every participating worker must reach this barrier before the next phase starts.",{Workers:workers,Arrived:arrived}),step("Check rendezvous",arrived===workers?"All participants arrived; the barrier releases.":"Early participants remain waiting.",{Remaining:workers-arrived,State:arrived===workers?"released":"waiting"})],result:arrived===workers?"released":"waiting"};
+}
+function semaphorePool(input){
+ const permits=whole(input.permits,0,12),requests=whole(input.requests,0,12),releases=whole(input.releases,0,Math.min(permits,requests));
+ return {frames:[step("Acquire pool permits","Each successful acquire consumes a permit; excess requests wait in this simplified nonblocking snapshot.",{Permits:permits,Requests:requests,Acquired:Math.min(permits,requests)}),step("Return permits","The fixture releases permits from acquired resources; this result is available count before a waiting request resumes.",{Releases:releases,Available:permits-Math.min(permits,requests)+releases})],result:permits-Math.min(permits,requests)+releases};
+}
+function spinWait(input){
+ const release=whole(input.release,0,100),attempts=whole(input.attempts,1,100);
+ return {frames:[step("Poll the lock","The fixture tests once per discrete tick from zero, with no real CPU timing measured.",{"Release tick":release,"Maximum polls":attempts}),step("Count polls","The first poll at or after release succeeds; earlier polls consume CPU in the busy-wait model.",{Polls:Math.min(release+1,attempts),Acquired:release<attempts?"yes":"no"})],result:Math.min(release+1,attempts)};
+}
+function readWriteLock(input){
+ const readers=whole(input.readers,0,12),writer=choice(input.writer,["yes","no"]),request=choice(input.request,["read","write"]);
+ if(readers&&writer==="yes")throw Error("A held writer excludes readers.");
+ const allowed=writer==="no"&&(request==="read"||readers===0);
+ return {frames:[step("Inspect lock holders","Multiple shared readers can coexist; a writer requires exclusive ownership.",{Readers:readers,Writer:writer}),step("Check the request","This model checks compatibility only, without fairness or queue policy.",{Request:request,Decision:allowed?"allowed":"blocked"})],result:allowed?"allowed":"blocked"};
+}
+function ipcTransfer(input){
+ const mode=choice(input.mode,["stream","messages"]),raw=String(input.data??"");if(raw.length>80||!/^[\x20-\x7e]*$/.test(raw))throw Error("Use at most 80 printable ASCII characters.");
+ const parts=raw.split("|"),joined=parts.join("");
+ const size=mode==="stream"?joined.length:parts.length;
+ return {frames:[step("Write to IPC channel","This fixture uses ASCII text and separates write calls with |. A byte stream does not preserve write boundaries; a message channel preserves individual messages.",{Mode:mode,Writes:parts.length}),step("Inspect receiver data",mode==="stream"?"The receiver sees an ordered stream of bytes, possibly read in different chunk sizes.":"The receiver sees discrete messages.",{Data:mode==="stream"?joined:parts.join(" / "),Result:size})],result:size};
+}
+function sharedMapping(input){
+ const initial=whole(input.initial),write=whole(input.write),mode=choice(input.mode,["shared","private"]);
+ return {frames:[step("Map a buffer into two processes","The same underlying shared memory can be mapped at different virtual addresses.",{A:initial,B:initial}),step("Write through mapping A","The fixture compares shared visibility with private copy-on-write; synchronizing concurrent access is a separate concern.",{A:write,B:mode==="shared"?write:initial})],result:mode==="shared"?write:initial};
+}
+function signalNotice(input){
+ const handler=choice(input.handler,["default","handle","ignore"]);
+ return {frames:[step("Deliver SIGTERM","A POSIX termination signal requests termination; it can be caught or ignored.",{Disposition:handler}),step("Inspect disposition","Default terminates; a custom handler determines subsequent behavior; ignored delivery leaves the process running.",{Result:handler==="default"?"terminates":handler==="handle"?"handler runs":"ignored"})],result:handler==="default"?"terminates":handler==="handle"?"handler runs":"ignored"};
+}
+function fileNames(input){
+ const mode=choice(input.mode,["hard","rename","symbolic"]),remove=choice(input.remove,["yes","no"]);
+ const result=mode==="hard"?"same inode":mode==="rename"?"same inode":remove==="yes"?"dangling":"resolves";
+ return {frames:[step("Inspect the names",mode==="hard"?"Two hard-link directory entries reference the same inode.":mode==="rename"?"A directory entry maps a filename to an inode.":"A symbolic link stores a target path, not the target inode.",{Mode:mode,TargetRemoved:remove}),step("Resolve after the operation",mode==="hard"?"Removing one hard-link name leaves the other link to the inode.":mode==="rename"?"This same-filesystem rename changes the name mapping without changing the inode.":"Removing the target path makes this symlink dangling.",{Result:result})],result};
+}
+function journalReplay(input){
+ const committed=choice(input.committed,["yes","no"]),applied=choice(input.applied,["yes","no"]);
+ const result=committed==="yes"&&applied==="no"?"replay":"skip";
+ return {frames:[step("Inspect the illustrative metadata journal","The fixture uses a simplified redo-only metadata journal. It does not describe all filesystem recovery semantics.",{Committed:committed,Applied:applied}),step("Recover the committed transaction","A durable committed record not yet applied is replayed; uncommitted or already applied records do not need this model's replay.",{Action:result})],result};
+}
+function kernelSeparation(input){
+ const mode=choice(input.mode,["vm","container"]),count=whole(input.count,1,12);
+ return {frames:[step("Inspect isolation boundary","This conventional model counts one host kernel plus separate guest kernels for virtual machines. Containers share the host kernel.",{Mode:mode,Workloads:count}),step("Count kernels","Container isolation does not create a separate guest kernel.",{Kernels:mode==="vm"?count+1:1})],result:mode==="vm"?count+1:1};
+}
+export const osModels={counterUpdate,protectedQueue,predicateWait,barrierArrival,semaphorePool,spinWait,readWriteLock,ipcTransfer,sharedMapping,signalNotice,fileNames,journalReplay,kernelSeparation,addressTranslation,fragmentation,memoryFit,coalesceBlocks,buddySplit,pageResidency,pageVictim,lockOwnership,holdAndWait,waitGraph,safeAllocation,lockOrder,pcbResume,processState,childLifecycle,forkReturn,execImage,orphanCase,memoryAdmission,timerSlice,dispatchDelay,agingPriority,shortestRemaining,feedbackPriority,quantumSlices,schedulingMeasure,deadlineOrder};
