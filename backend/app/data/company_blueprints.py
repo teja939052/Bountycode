@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date
 from typing import Dict, Any
 
 _PATH = os.path.join(os.path.dirname(__file__), "company_blueprints.json")
@@ -21,6 +22,25 @@ except Exception:
     company_blueprints = {"company_blueprints": {}}
 
 
+def _has_source_evidence(blueprint: Dict[str, Any]) -> bool:
+    """Require dated provenance; a label alone never establishes authorization."""
+    sources = blueprint.get("sources")
+    verified = blueprint.get("last_verified")
+    status = blueprint.get("provenance_status")
+    if not isinstance(sources, list) or not sources or any(
+        not isinstance(source, str) or not source.startswith("https://")
+        for source in sources
+    ):
+        return False
+    if status not in {"pattern_relevant", "authorized_sample"}:
+        return False
+    try:
+        date.fromisoformat(verified)
+    except (TypeError, ValueError):
+        return False
+    return True
+
 def get_blueprint(company: str) -> Dict[str, Any] | None:
     """Return a blueprint by company key, or None."""
-    return company_blueprints.get("company_blueprints", {}).get(company.lower())
+    blueprint = company_blueprints.get("company_blueprints", {}).get(company.lower())
+    return blueprint if isinstance(blueprint, dict) and _has_source_evidence(blueprint) else None
