@@ -52,6 +52,7 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
+const DailyChallengeEntry = lazy(() => import("./pages/DailyChallengeEntry"));
 const ReferenceMissionPage = lazy(() => import("./pages/ReferenceMissionPage"));
 const LessonLab = lazy(() => import("./pages/LessonLab"));
 const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
@@ -542,6 +543,7 @@ function AnimatedRoutes() {
             </FeatureErrorBoundary>
           }
         />
+        <Route path="/daily-challenge" element={<DailyChallengeEntry />} />
         <Route
           path="/problem-of-the-day"
           element={
