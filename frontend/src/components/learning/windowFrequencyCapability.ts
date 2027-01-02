@@ -3,6 +3,8 @@ import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 // These unreviewed sources use different algorithms and result contracts.
 export const frequencyWindowLessonId="kinetic.dsa.pattern.sliding-window.04.v3";
 export const frequencyWindowTransferLessonId="kinetic.dsa.pattern.sliding-window.14.v5";
+export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
+export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
  [frequencyWindowLessonId]:{
@@ -21,6 +23,22 @@ export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilit
   fields:[
    {key:"values",label:"Values in order",initial:"1,2,1,3,2",help:"Enter 1–32 whole numbers between -10000 and 10000."},
    {key:"k",label:"Window length",initial:"3",help:"Choose a length from 1 through the number of values."},
+  ],
+ },
+ [atMostDistinctLessonId]:{
+  engine:"atMostDistinct",title:"Count windows with at most k distinct values",
+  predictionLabel:"Predict the number of subarrays with at most k distinct values",resultLabel:"Valid subarrays",
+  fields:[
+   {key:"values",label:"Values in order",initial:"1,2,1,3",help:"Enter 1–32 whole numbers between -10000 and 10000."},
+   {key:"k",label:"Distinct-value limit",initial:"2",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
+ [exactDistinctLessonId]:{
+  engine:"exactDistinct",title:"Count exactly k distinct values by subtraction",
+  predictionLabel:"Predict the number of subarrays with exactly k distinct values",resultLabel:"Exact-count subarrays",
+  fields:[
+   {key:"values",label:"Values in order",initial:"1,2,1,2,3",help:"Enter 1–32 whole numbers between -10000 and 10000."},
+   {key:"k",label:"Distinct-value count",initial:"2",help:"Choose a whole number from 0 to 32."},
   ],
  },
  [signedWindowLessonId]:{

@@ -6,6 +6,8 @@ const cases=[
  {id:"kinetic.dsa.pattern.sliding-window.02.v3",label:"Predict the maximum sum for the chosen window length",prediction:"13"},
  {id:"kinetic.dsa.pattern.sliding-window.07.v3",label:"Predict the longest valid window length",prediction:"3"},
  {id:"kinetic.dsa.pattern.sliding-window.04.v3",label:"Predict distinct counts for each complete window (comma-separated)",prediction:"2,3"},
+ {id:"kinetic.dsa.pattern.sliding-window.05.v3",label:"Predict the number of subarrays with at most k distinct values",prediction:"8"},
+ {id:"kinetic.dsa.pattern.sliding-window.06.v3",label:"Predict the number of subarrays with exactly k distinct values",prediction:"7"},
  {id:"kinetic.dsa.pattern.sliding-window.12.v3",label:"Predict the two best lengths: nonnegative-only rule, exhaustive search",prediction:"1,2"},
 ];
 const browser=await chromium.launch({headless:true});

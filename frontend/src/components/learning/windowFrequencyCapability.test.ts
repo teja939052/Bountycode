@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {frequencyWindowLessonId,frequencyWindowTransferLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [frequencyWindowLessonId,frequencyWindowTransferLessonId,signedWindowLessonId]){
+  for(const id of [frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -54,4 +54,37 @@ it("reuses fixed-frequency behavior for the source v5 cases and repeated outgoin
  expect(runLab(profile.engine,defaults).result).toEqual([2,3,3]);
  expect(runLab(profile.engine,{values:"4,4,4,5",k:"2"}).result).toEqual([1,1,2]);
  expect(runLab(profile.engine,{values:"1,2,1",k:"2"}).result).toEqual([2,2]);
+});
+
+
+describe("at-most and exact distinct subarrays",()=>{
+ it("reproduces both source examples and the zero boundary",()=>{
+  expect(runLab("atMostDistinct",{values:"1,2,1,3",k:"2"}).result).toBe(8);
+  expect(runLab("exactDistinct",{values:"1,2,1,2,3",k:"2"}).result).toBe(7);
+  expect(runLab("exactDistinct",{values:"1,1,2",k:"1"}).result).toBe(4);
+  expect(runLab("atMostDistinct",{values:"1,2",k:"0"}).result).toBe(0);
+  expect(runLab("exactDistinct",{values:"1,2",k:"0"}).result).toBe(0);
+ });
+ it("matches independent enumeration on short arrays including duplicate and negative values",()=>{
+  for(let n=1;n<=5;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x-1});
+   for(let k=0;k<=4;k++){
+    let atMost=0,exact=0;
+    for(let left=0;left<n;left++)for(let right=left;right<n;right++){
+     const size=new Set(a.slice(left,right+1)).size;
+     if(size<=k)atMost++;
+     if(size===k)exact++;
+    }
+    expect(runLab("atMostDistinct",{values:a.join(","),k:String(k)}).result).toBe(atMost);
+    expect(runLab("exactDistinct",{values:a.join(","),k:String(k)}).result).toBe(exact);
+   }
+  }
+ });
+ it("exposes the active frequencies and exact-count subtraction",()=>{
+  const run=runLab("exactDistinct",{values:"1,2,1",k:"1"});
+  expect(run.frames.at(-1)?.rows).toEqual([["At most 1",3],["At most 0",0],["Exactly 1",3]]);
+  expect(run.frames[0].rows).toEqual([[1,1]]);
+  expect(()=>runLab("atMostDistinct",{values:"1,2",k:"-1"})).toThrow();
+  expect(()=>runLab("exactDistinct",{values:"1,2",k:"33"})).toThrow();
+ });
 });

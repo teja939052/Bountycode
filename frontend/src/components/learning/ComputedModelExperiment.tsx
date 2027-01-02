@@ -41,6 +41,8 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
     variableWindow:{heading:"A flexible range",body:"Expand right; when the sum exceeds the limit, shrink left. This rule requires nonnegative values."},
     frequencyWindow:{heading:"A moving frequency table",body:"Track only values in the active range. A key disappears when its count becomes zero."},
+    atMostDistinct:{heading:"Count valid suffixes",body:"Shrink until the distinct count fits. Each suffix ending at the right boundary adds one subarray."},
+    exactDistinct:{heading:"Exactly by subtraction",body:"Count at most k distinct values, then subtract the count with at most k−1."},
     signedWindowComparison:{heading:"Test the assumption",body:"Compare the shrinking rule with exhaustive search; negative values can make a discarded start useful again."},
   };
   const guide=windowGuide[profile.engine];
@@ -69,7 +71,8 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
   const frames:PracticeFrame[]=run?toTeachingFrames(run.frames.map(frame=>({
     ...frame,...(frame.board?{visual:{kind:"board",label:profile.title,...frame.board} as const}:{})
   })),profile.title):[];
-  return <div className="space-y-4">\n    {guide&&<aside aria-label="Window strategy" className="rounded-xl border border-[#b9cce2] bg-[#eef5fc] p-4 text-[#1f3654]"><p className="text-xs font-semibold uppercase tracking-wider">Window strategy</p><h4 className="mt-1 font-semibold">{guide.heading}</h4><p className="mt-1 text-sm leading-relaxed">{guide.body}</p></aside>}
+  return <div className="space-y-4">
+    {guide&&<aside aria-label="Window strategy" className="rounded-xl border border-[#b9cce2] bg-[#eef5fc] p-4 text-[#1f3654]"><p className="text-xs font-semibold uppercase tracking-wider">Window strategy</p><h4 className="mt-1 font-semibold">{guide.heading}</h4><p className="mt-1 text-sm leading-relaxed">{guide.body}</p></aside>}
     <form className="space-y-4" onSubmit={event=>{event.preventDefault();execute()}}>
       <div className="grid gap-4 sm:grid-cols-2">
       {profile.fields.map(field=><label className="block text-sm font-medium" key={field.key}>

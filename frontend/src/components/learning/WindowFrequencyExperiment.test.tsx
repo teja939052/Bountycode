@@ -32,3 +32,15 @@ it("explains the signed-input assumption and accepts all bounded list input",asy
  expect(await screen.findByRole("complementary",{name:"Window strategy"})).toHaveTextContent("negative values");
  expect(screen.getByLabelText("Signed values")).toHaveAttribute("maxLength","256");
 });
+
+
+it.each([
+ ["kinetic.dsa.pattern.sliding-window.05.v3","Predict the number of subarrays with at most k distinct values","8","Valid subarrays: 8"],
+ ["kinetic.dsa.pattern.sliding-window.06.v3","Predict the number of subarrays with exactly k distinct values","7","Exact-count subarrays: 7"],
+])("opens the distinct-window source %s and checks a prediction",async(id,label,value,result)=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId={id}/>);
+ const prediction=await screen.findByLabelText(label);
+ fireEvent.change(prediction,{target:{value}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText((text)=>text.includes("Prediction matched.")&&text.includes(result))).toBeTruthy();
+});

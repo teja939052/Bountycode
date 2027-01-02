@@ -22,7 +22,38 @@ function fr(title,detail,values=[],active=[],extra={}){return {title,detail,cell
 function done(frames,result){if(!frames.length)frames.push(fr('Initial or terminal state','No intermediate transitions are needed for this input.'));return {frames,result}}
 function sorted(a){if(a.some((x,i)=>i&&x<a[i-1]))throw Error('Enter values in nondecreasing order.');return a}
 function graph(v,weighted=false){const n=num(v.n,1,12);const edges=String(v.edges).trim()?String(v.edges).split(',').map(s=>{const a=s.split(':');if(a.length!==(weighted?3:2))throw Error(weighted?'Use from:to:weight.':'Use from:to.');return [num(a[0],0,n-1),num(a[1],0,n-1),...(weighted?[num(a[2],0,1000)]:[])]}):[];if(edges.length>48)throw Error('Use at most 48 edges.');return {n,edges}}
+// Count nonempty subarrays. Each valid suffix ending at right contributes one.
+// Separate passes are needed for exactly-k; these teaching frames expose the
+// current frequency map, not the server-owned assessment state.
+function distinctWindowModel(v,exact){
+ const a=csv(v.values),k=num(v.k,0,32),frames=[];
+ function pass(limit){
+  if(limit<0){
+   frames.push(fr('No nonempty windows',`At most ${limit} distinct values is defined as zero.`,a,[],{headers:['Value','Count'],rows:[],stage:'Boundary'}));
+   return 0;
+  }
+  let left=0,total=0;
+  const counts=new Map();
+  for(let right=0;right<a.length;right++){
+   const x=a[right];counts.set(x,(counts.get(x)||0)+1);
+   while(counts.size>limit){
+    const old=a[left++],remaining=counts.get(old)-1;
+    if(remaining===0)counts.delete(old);else counts.set(old,remaining);
+   }
+   const contribution=right-left+1;total+=contribution;
+   frames.push(fr(`At most ${limit}: end ${right}`,`Window ${left}..${right} has ${counts.size} distinct values. Add ${contribution} valid suffix(es); total ${total}.`,a,Array.from({length:contribution},(_,i)=>left+i),{headers:['Value','Count'],rows:[...counts].map(([value,count])=>[value,count]),stage:`At most ${limit}`}));
+  }
+  return total;
+ }
+ const upper=pass(k);
+ if(!exact)return done(frames,upper);
+ const lower=pass(k-1),result=upper-lower;
+ frames.push(fr('Exactly by subtraction',`At most ${k}: ${upper}; at most ${k-1}: ${lower}. Exactly ${k}: ${upper} − ${lower} = ${result}.`,a,[],{headers:['Count','Subarrays'],rows:[[`At most ${k}`,upper],[`At most ${k-1}`,lower],[`Exactly ${k}`,result]],stage:'Compare counts'}));
+ return done(frames,result);
+}
 const E={
+atMostDistinct(v){return distinctWindowModel(v,false)},
+exactDistinct(v){return distinctWindowModel(v,true)},
 scan(v){const a=csv(v.values),target=num(v.target),f=[];for(let i=0;i<a.length;i++){f.push(fr(`Inspect index ${i}`,`${a[i]} ${a[i]===target?'matches':'does not match'} ${target}.`,a,[i]));if(a[i]===target)return done(f,i)}return done(f,-1)},
 frequency(v){const a=csv(v.values),m=new Map(),f=[];a.forEach((x,i)=>{m.set(x,(m.get(x)||0)+1);f.push(fr(`Count ${x}`,`Frequency of ${x}: ${m.get(x)}.`,a,[i],{rows:[...m].map(([key,count])=>[key,count]),headers:['Value','Count']}))});return done(f,Object.fromEntries(m))},
 prefix(v){const a=csv(v.values),p=[0],f=[fr('Start with sentinel','P[0] = 0.',p)];a.forEach((x,i)=>{p.push(p.at(-1)+x);f.push(fr(`Include index ${i}`,`Add ${x} to the previous prefix.`,[...p],[i+1]))});const l=num(v.left,0,a.length-1),r=num(v.right,l,a.length-1),res=p[r+1]-p[l];f.push(fr('Query',`P[${r+1}] − P[${l}] = ${res}`,[...p],[l,r+1]));return done(f,res)},
