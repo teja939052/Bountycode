@@ -326,6 +326,13 @@ def test_existing_clock_calendar_sources_match_exact_arithmetic_and_expose_dupli
                                    ("CCB-PRACTICE-007", 10, 10)):
         assert keyed_number(rows[item_id]) == clock_angle(hour, minute)
 
+    assert keyed_number(rows["CCB-PRACTICE-001"]) == Fraction(360, 60)
+    assert keyed_number(rows["CCB-PRACTICE-002"]) == Fraction(360, 12)
+    # Count overlaps in [12:00, next 12:00); including both endpoints double-counts noon/midnight.
+    overlap_interval = Fraction(360, 1) / (Fraction(6) - Fraction(1, 2))
+    overlaps = [n * overlap_interval for n in range(12) if n * overlap_interval < 12 * 60]
+    assert len(overlaps) == keyed_number(rows["CLK-PRACTICE-003"])
+
     for item_id in ("CLK-PRACTICE-004", "CCB-PRACTICE-004"):
         assert keyed_number(rows[item_id]) == 365 % 7
     for item_id, years in (("CLK-PRACTICE-005", (1900, 2001, 2010, 2016)),
