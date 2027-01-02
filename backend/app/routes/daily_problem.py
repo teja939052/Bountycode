@@ -197,6 +197,7 @@ async def submit_daily_problem(
         {"problem_id": problem_id, "language": language,
          "skill_id": "coding.daily", "passed": passed, "total": total},
         role=user.get("role") or user.get("target_role") or "sde",
+        idempotency_key=f"daily-problem:{day_key}:{problem_id}",
     )
     xp_gained = int((result or {}).get("xp_gained", 0))
 
