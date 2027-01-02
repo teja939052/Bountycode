@@ -133,4 +133,36 @@ function orderCancel(input) {
     {title:"Apply the transition",detail:"The model updates status and cancellation time as one in-memory operation. It does not model database transactions or concurrency.",cells:[cell("Status",nextStatus),cell("Cancellation time",cancelledAt??"none")]}
   ],result:nextStatus+","+(cancelledAt??"none")};
 }
-export const oopModels={orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
+function teachingStep(title,detail,values) {
+  return {title,detail,cells:Object.entries(values).map(([label,value])=>cell(label,value))};
+}
+function pointConstruction(input) {
+  const form=choice(input.form,["default","coordinates"]);
+  const x=integer(input.x,-1000,1000),y=integer(input.y,-1000,1000);
+  const px=form==="default"?0:x,py=form==="default"?0:y;
+  return {frames:[
+    teachingStep("Select the constructor","Java resolves the constructor by its argument list.",{"Call":form==="default"?"new Point()":`new Point(${x}, ${y})`}),
+    teachingStep("Initialize through one path",form==="default"?"Point() delegates to this(0, 0). The two-argument constructor owns field initialization.":"Point(int x, int y) initializes both fields directly.",{"Constructor":`Point(${px}, ${py})`}),
+    teachingStep("Inspect the new object","Both creation forms initialize a Point with independent instance fields.",{x:px,y:py})
+  ],result:`${px},${py}`};
+}
+function namedMoneyFactory(input) {
+  const rupees=integer(input.rupees,-100000,100000);
+  const accepted=rupees>=0;
+  return {frames:[
+    teachingStep("Call the named factory","Money.ofRupees documents the unit. This example Money type accepts only nonnegative amounts.",{rupees}),
+    teachingStep("Validate before creation",accepted?"Convert whole rupees into paise and create the value.":"Reject a negative amount before construction.",{"Result":accepted?`${rupees*100} paise`:"rejected"})
+  ],result:accepted?rupees*100:"rejected"};
+}
+function requestBuilder(input) {
+  const url=String(input.url??"").trim(),timeout=integer(input.timeout,0,60000);
+  const header=String(input.header??"").trim();
+  if(url.length>200||header.length>80)throw Error("Keep URL under 200 and header under 80 characters.");
+  const valid=/^https?:\/\/[^\s/]+(?:\/[^\s]*)?$/.test(url)&&timeout>0;
+  return {frames:[
+    teachingStep("Collect configuration","Builder calls stage the values without making a network request.",{"URL":url||"missing","Timeout ms":timeout,"Header":header||"none"}),
+    teachingStep("Validate at build()",valid?"The example builder requires an HTTP(S) URL and a positive timeout.":"The example builder rejects a missing or invalid HTTP(S) URL or zero timeout.",{"Result":valid?"built":"rejected"}),
+    teachingStep("Inspect the result","A successful build snapshots configuration; no request has been sent.",{"Request":valid?"created":"not created"})
+  ],result:valid?"built":"rejected"};
+}
+export const oopModels={pointConstruction,namedMoneyFactory,requestBuilder,orderCancel,getterExposure,javaMemberAccess,objectBalances:input=>objectMutation(input,false),instanceReceiver:input=>objectMutation(input,true),classCounter,guardedWithdrawal:withdrawal,javaAccessBoundary:accessBoundary};
