@@ -565,3 +565,28 @@ def test_pipes_net_rate_and_fill_time_keep_tank_units():
 class TestPipesRateUnits(unittest.TestCase):
     def test_net_tank_rate_inverts_to_fill_hours(self):
         test_pipes_net_rate_and_fill_time_keep_tank_units()
+
+
+def test_percentage_qualifier_separates_percent_from_percentage_points():
+    package = _load("verbal.prism.qualifier.01")
+    assert package is not None
+    feel = package.activities[0]
+    step = {"id": "prism-preview.qualifier_feel", "title": "Feel", "simulation_parameters": feel.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "A sample rate is not everyone", "selected_option_id": "no"})
+    assert error is None
+    assert not any("Evidence status" in str(frame) for frame in state["view"]["evidence_frames"])
+
+    broken = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)["evidence_frames"]
+    annotations = broken[1:]
+    statuses = [frame["cells"][2]["value"] for frame in annotations]
+    reasons = [frame["cells"][3]["value"] for frame in annotations]
+    assert statuses == ["Supported", "Supported", "Contradicted"]
+    assert "30 percentage points" in reasons[1]
+    assert "300%" in reasons[2]
+    assert "A 30 percentage-point difference is not a 30% relative increase." in reasons[2]
+
+
+class TestQualifierArithmetic(unittest.TestCase):
+    def test_break_models_percentage_points_and_relative_change(self):
+        test_percentage_qualifier_separates_percent_from_percentage_points()

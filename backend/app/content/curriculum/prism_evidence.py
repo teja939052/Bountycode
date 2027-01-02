@@ -192,12 +192,15 @@ def evidence_frames(parameters, *, reveal_reasoning_models=False):
             annotations=model.get("evidence_annotations")
             if reveal_reasoning_models and isinstance(annotations,list) and len(annotations)<=12:
                 for item in annotations:
-                    if (not isinstance(item,dict) or set(item)!={"claim","status","evidence"}
-                            or any(not isinstance(item[key],str) or not item[key] for key in item)
-                            or item["evidence"] not in source):
+                    required={"claim","status","evidence"}
+                    if (not isinstance(item,dict) or not required.issubset(item) or set(item)-required-{"rationale"}
+                            or any(not isinstance(item[key],str) or not item[key] for key in required)
+                            or item["evidence"] not in source
+                            or ("rationale" in item and (not isinstance(item["rationale"],str) or not item["rationale"]))):
                         continue
-                    result.append(frame("Compare the exact source span with the claim; preserve what the text does and does not establish.",
-                        [("Claim",item["claim"]),("Exact source span",item["evidence"]),("Evidence status",item["status"])],"passage"))
+                    cells=[("Claim",item["claim"]),("Exact source span",item["evidence"]),("Evidence status",item["status"])]
+                    if "rationale" in item: cells.append(("Reasoning",item["rationale"]))
+                    result.append(frame("Compare the exact source span with the claim; preserve what the text does and does not establish.",cells,"passage"))
             elif not isinstance(annotations,list) and model.get("claims"):
                 result += [frame("Check this claim against the source; distinguish stated, contradicted and not established.",[("Source",source),("Claim",claim)],"passage") for claim in model["claims"]]
             if model.get("constraints"): result.append(frame("Preserve the stated requirements.",[(f"Requirement {i+1}",x) for i,x in enumerate(model["constraints"])],"flow"))
