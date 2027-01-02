@@ -127,6 +127,19 @@ shortestPositiveWindow(v){
  frames.push(fr('Shortest result',bestStart===null?'No nonempty range reaches the target.':`Earliest shortest range ${bestStart}..${bestStart+best-1} has length ${best}.`,a,bestStart===null?[]:Array.from({length:best},(_,j)=>bestStart+j)));
  return done(frames,result);
 },
+windowAverageThreshold(v){
+ const a=csv(v.values),k=num(v.k,1,a.length),p=num(v.numerator,-10000,10000),q=num(v.denominator,1,10000),frames=[];
+ let sum=0,count=0;
+ for(let i=0;i<a.length;i++){
+  sum+=a[i];
+  if(i>=k)sum-=a[i-k];
+  const left=Math.max(0,i-k+1),full=i>=k-1;
+  if(full&&q*sum>=p*k)count++;
+  const detail=full?`Sum ${sum}; compare ${q} × ${sum} = ${q*sum} with ${p} × ${k} = ${p*k}. ${q*sum>=p*k?'Meets':'Below'} the threshold; count ${count}.`:`Sum ${sum}; the window is not full yet.`;
+  frames.push(fr(`End at index ${i}`,detail,a,Array.from({length:i-left+1},(_,j)=>left+j),{headers:['Measure','Value'],rows:[['Window sum',sum],['Required threshold',`${p}/${q}`],['Qualifying windows',count]],stage:'Exact threshold comparison'}));
+ }
+ return done(frames,count);
+},
 variableWindow(v){
  const a=csv(v.values,{min:0}),k=num(v.k,0,100000),f=[];
  let l=0,sum=0,best=0;

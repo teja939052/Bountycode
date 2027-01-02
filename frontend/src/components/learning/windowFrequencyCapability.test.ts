@@ -1,11 +1,11 @@
 import {describe,expect,it} from "vitest";
 import {engineNames,runLab} from "../bc2/content_enrichment_v2/engines.mjs";
 import {capabilityBinding,validateTeachingCapability} from "./teachingCapabilityRegistry";
-import {windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
+import {windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId,windowFrequencyExperiments} from "./windowFrequencyCapability";
 
 describe("fixed frequency and signed-window teaching models",()=>{
  it("binds exact source lessons through registered teaching engines",()=>{
-  for(const id of [windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
+  for(const id of [windowAverageThresholdLessonId,windowMaximumLessonId,frequencyWindowLessonId,frequencyWindowTransferLessonId,atMostDistinctLessonId,exactDistinctLessonId,signedWindowLessonId]){
    const profile=windowFrequencyExperiments[id];
    expect(capabilityBinding(id)?.recipeId).toBe(profile.engine);
    expect(validateTeachingCapability(profile,engineNames)).toEqual([]);
@@ -113,5 +113,29 @@ describe("fixed-window maximum deque",()=>{
   expect(run.frames.some(frame=>frame.title==="Expire candidate"&&frame.detail.includes("Index 0"))).toBe(true);
   expect(()=>runLab("windowMax",{values:"1,2",k:"0"})).toThrow();
   expect(()=>runLab("windowMax",{values:"1,2",k:"3"})).toThrow();
+ });
+});
+
+
+describe("exact average-threshold WINDOW model",()=>{
+ it("matches source examples and equality at a fractional threshold",()=>{
+  expect(runLab("windowAverageThreshold",{values:"2,2,2,2,5,5",k:"3",numerator:"3",denominator:"1"}).result).toBe(2);
+  expect(runLab("windowAverageThreshold",{values:"1,2,3,4",k:"2",numerator:"3",denominator:"1"}).result).toBe(1);
+  const exact=runLab("windowAverageThreshold",{values:"1,2,1",k:"2",numerator:"3",denominator:"2"});
+  expect(exact.result).toBe(2);
+  expect(exact.frames.at(-1)?.detail).toContain("Meets the threshold");
+ });
+ it("matches brute-force rational comparisons for signed short arrays",()=>{
+  for(let n=1;n<=4;n++)for(let mask=0;mask<3**n;mask++){
+   let m=mask;const a=Array.from({length:n},()=>{const x=m%3;m=Math.floor(m/3);return x-1});
+   for(let k=1;k<=n;k++)for(let p=-2;p<=2;p++)for(let q=1;q<=3;q++){
+    const count=Array.from({length:n-k+1},(_,i)=>a.slice(i,i+k).reduce((x,y)=>x+y,0)).filter(sum=>q*sum>=p*k).length;
+    expect(runLab("windowAverageThreshold",{values:a.join(","),k:String(k),numerator:String(p),denominator:String(q)}).result).toBe(count);
+   }
+  }
+ });
+ it("rejects nonpositive denominators and invalid windows",()=>{
+  expect(()=>runLab("windowAverageThreshold",{values:"1,2",k:"2",numerator:"1",denominator:"0"})).toThrow();
+  expect(()=>runLab("windowAverageThreshold",{values:"1,2",k:"3",numerator:"1",denominator:"1"})).toThrow();
  });
 });

@@ -1,6 +1,7 @@
 import type {TeachingCapabilityProfile} from "./teachingCapabilityRegistry";
 
 // These unreviewed sources use different algorithms and result contracts.
+export const windowAverageThresholdLessonId="kinetic.dsa.pattern.sliding-window.13.v5";
 export const windowMaximumLessonId="kinetic.dsa.pattern.sliding-window.03.v3";
 export const frequencyWindowLessonId="kinetic.dsa.pattern.sliding-window.04.v3";
 export const frequencyWindowTransferLessonId="kinetic.dsa.pattern.sliding-window.14.v5";
@@ -8,6 +9,16 @@ export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
 export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
+ [windowAverageThresholdLessonId]:{
+  engine:"windowAverageThreshold",title:"Compare window averages without rounding",
+  predictionLabel:"Predict how many window averages meet the threshold",resultLabel:"Qualifying windows",
+  fields:[
+   {key:"values",label:"Values in order",initial:"2,2,2,2,5,5",help:"Enter 1–32 whole numbers between -10000 and 10000."},
+   {key:"k",label:"Window length",initial:"3",help:"Choose a length from 1 through the number of values."},
+   {key:"numerator",label:"Threshold numerator",initial:"3",help:"Enter a whole number from -10000 to 10000."},
+   {key:"denominator",label:"Threshold denominator",initial:"1",help:"Enter a positive whole number from 1 to 10000."},
+  ],
+ },
  [windowMaximumLessonId]:{
   engine:"windowMax",title:"Keep maximum candidates in a decreasing deque",
   predictionLabel:"Predict the maximum of each complete window (comma-separated)",resultLabel:"Window maxima",

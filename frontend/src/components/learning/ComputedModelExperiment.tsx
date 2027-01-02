@@ -41,6 +41,7 @@ export default function ComputedModelExperiment({profile}:{profile:TeachingCapab
     fixedWindow:{heading:"A fixed-width range",body:"Keep the width constant. Remove the outgoing value, then add the incoming value."},
     shortestPositiveWindow:{heading:"Shrink while feasible",body:"After the sum reaches the target, record the range before removing its left value. This model requires positive values."},
     variableWindow:{heading:"A flexible range",body:"Expand right; when the sum exceeds the limit, shrink left. This rule requires nonnegative values."},
+    windowAverageThreshold:{heading:"Compare exact ratios",body:"For positive q, average ≥ p/q exactly when q × sum ≥ p × window length; no rounding is needed."},
     windowMax:{heading:"Keep useful candidates",body:"Expire indices outside the range; remove smaller or equal candidates from the back. The front holds the maximum."},
     frequencyWindow:{heading:"A moving frequency table",body:"Track only values in the active range. A key disappears when its count becomes zero."},
     atMostDistinct:{heading:"Count valid suffixes",body:"Shrink until the distinct count fits. Each suffix ending at the right boundary adds one subarray."},

@@ -62,3 +62,12 @@ it("opens the shortest positive-window lesson and requires its prediction",async
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByText(/Prediction matched.*Shortest valid window length: 2/)).toBeTruthy();
 });
+
+
+it("opens the exact average-threshold source and checks a prediction",async()=>{
+ render(<ConceptExperiment skill="dsa.sliding_window" lessonId="kinetic.dsa.pattern.sliding-window.13.v5"/>);
+ const prediction=await screen.findByLabelText("Predict how many window averages meet the threshold");
+ fireEvent.change(prediction,{target:{value:"2"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByText(/Prediction matched.*Qualifying windows: 2/)).toBeTruthy();
+});
