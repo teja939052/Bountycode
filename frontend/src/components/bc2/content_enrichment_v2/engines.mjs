@@ -97,15 +97,26 @@ frequencyWindow(v){
 },
 signedWindowComparison(v){
  const a=csv(v.values),limit=num(v.k,-100000,100000),frames=[];
- let left=0,sum=0,fast=0,exhaustive=0;
+ const nonnegative=a.every(x=>x>=0);
+ let left=0,sum=0,fast=0,exhaustive=0,updates=0,suffixAdds=0;
+ const snapshot=(title,detail,right)=>frames.push(fr(title,detail,a,Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i),{
+  headers:['Method','Best recorded length','Sum updates'],
+  rows:[['Nonnegative-only rule',fast,updates],['Exhaustive signed search',exhaustive,suffixAdds]],
+  stage:'Compare assumptions and counted sum updates',
+ }));
  for(let right=0;right<a.length;right++){
-  sum+=a[right];
-  while(left<=right&&sum>limit){sum-=a[left];left++}
+  const previous=sum;sum+=a[right];updates++;
+  snapshot('Expand right',`Add a[${right}] = ${a[right]}: ${previous} → ${sum}. ${a[right]<0?'Expansion decreased the sum: discarded starts may become feasible again.':'This expansion cannot decrease the sum.'}`,right);
+  while(left<=right&&sum>limit){
+   const removed=left,old=sum;sum-=a[left++];updates++;
+   snapshot('Discard left',`Sum ${old} exceeds limit ${limit}. Remove a[${removed}] = ${a[removed]}: sum becomes ${sum}. ${a[removed]<0?'Removing a negative value increases the sum.':nonnegative?'Nonnegative input makes this discard permanent for future right endpoints.':'This discard is not guaranteed safe for signed input.'}`,right);
+  }
   fast=Math.max(fast,right-left+1);
   let candidate=0;
-  for(let start=right;start>=0;start--){candidate+=a[start];if(candidate<=limit)exhaustive=Math.max(exhaustive,right-start+1)}
-  frames.push(fr(`Compare through index ${right}`,`Nonnegative-only rule: length ${fast}; exhaustive signed search: length ${exhaustive}. ${a.some(x=>x<0)?'Negative values can invalidate discarded starts.':'The input is nonnegative.'}`,a,Array.from({length:Math.max(0,right-left+1)},(_,i)=>left+i),{headers:['Method','Best length'],rows:[['Nonnegative-only rule',fast],['Exhaustive signed search',exhaustive]],stage:'Compare assumptions'}));
+  for(let start=right;start>=0;start--){candidate+=a[start];suffixAdds++;if(candidate<=limit)exhaustive=Math.max(exhaustive,right-start+1)}
+  snapshot(`Compare through index ${right}`,`Nonnegative-only rule: length ${fast}; exhaustive signed search: length ${exhaustive}. ${nonnegative?'The nonnegative assumption holds.':fast!==exhaustive?'A discarded start was needed: the rule has missed a valid range.':'Agreement on this prefix does not validate the rule for signed values.'}`,right);
  }
+ snapshot('Operation count and validity',`On this input the rule uses ${updates} additions/subtractions; exhaustive search uses ${suffixAdds} additions. These are counted model operations, not timings. For length n the rule takes n through 2n sum updates (O(n)); exhaustive search takes n(n+1)/2 (O(n²)). Both use O(1) auxiliary algorithm storage, excluding the input and recorded teaching trace. ${nonnegative?'Only the nonnegative assumption justifies the optimized result.':'Use the exhaustive answer for this signed input, even if the rule happens to agree.'}`,a.length-1);
  return done(frames,[fast,exhaustive]);
 },
 shortestPositiveWindow(v){

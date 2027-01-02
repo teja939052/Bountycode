@@ -10,6 +10,7 @@ export const frequencyWindowLessonId="kinetic.dsa.pattern.sliding-window.04.v3";
 export const frequencyWindowTransferLessonId="kinetic.dsa.pattern.sliding-window.14.v5";
 export const atMostDistinctLessonId="kinetic.dsa.pattern.sliding-window.05.v3";
 export const exactDistinctLessonId="kinetic.dsa.pattern.sliding-window.06.v3";
+export const monotonicFeasibilityLessonId="kinetic.dsa.pattern.sliding-window.11.v3";
 export const signedWindowLessonId="kinetic.dsa.pattern.sliding-window.12.v3";
 export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
  [fixedWindowBoundsLessonId]:{
@@ -83,6 +84,17 @@ export const windowFrequencyExperiments:Readonly<Record<string,TeachingCapabilit
   fields:[
    {key:"values",label:"Values in order",initial:"1,2,1,2,3",help:"Enter 1–32 whole numbers between -10000 and 10000."},
    {key:"k",label:"Distinct-value count",initial:"2",help:"Choose a whole number from 0 to 32."},
+  ],
+ },
+ // Same verified behavior as the signed counterexample; start from the
+ // source's nonnegative example and let a learner change its sign assumptions.
+ [monotonicFeasibilityLessonId]:{
+  engine:"signedWindowComparison",title:"Test why monotonic window feasibility matters",
+  predictionLabel:"Predict both longest lengths: shrinking rule, exhaustive search",
+  resultLabel:"Rule and exhaustive lengths",
+  fields:[
+   {key:"values",label:"Values in order",initial:"2,3,1",help:"Enter 1–32 whole numbers between -10000 and 10000. Try 5,-4 with limit 2 to break the nonnegative assumption."},
+   {key:"k",label:"Maximum allowed sum",initial:"5",help:"Enter a whole-number limit from -100000 to 100000."},
   ],
  },
  [signedWindowLessonId]:{
