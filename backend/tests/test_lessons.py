@@ -122,6 +122,27 @@ async def test_lesson_routes_return_sanitized_payloads(authored):
 
 
 @pytest.mark.asyncio
+async def test_individual_step_route_never_returns_grading_keys(authored, monkeypatch):
+    from app.routes import lesson as lesson_route
+
+    raw = authored
+    raw["steps"].append({
+        "step_id": "assessment-private", "step_type": "assessment",
+        "prompt": "Choose the correct option.", "options": ["A", "B"],
+        "correct_index": 1, "correct_answer": "B", "answer": "B",
+        "expected_answer": "B", "explanation": "The second option wins.",
+        "repair_steps": ["Use option B."],
+    })
+    monkeypatch.setattr(lesson_route, "get_lesson_dict", lambda slug: raw if slug == "fixture" else None)
+
+    result = await lesson_route.get_step("fixture", "assessment-private", user={"id": "student"})
+    assert result["step_key"] == "assessment-private"
+    assert_no_private(result["step"])
+    assert "explanation" not in result["step"]
+    assert "repair_steps" not in result["step"]
+
+
+@pytest.mark.asyncio
 async def test_unreleased_route_refuses_production(authored, monkeypatch):
     from app.routes.lessons import get_lesson_route, list_all_lessons
     monkeypatch.setattr(service, "preview_enabled", lambda: False)
