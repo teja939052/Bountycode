@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_session
 from app.middleware.auth import get_current_user
+from app.services.profile_stats import get_profile_stats, update_integrations
 
 router = APIRouter(prefix="/api/v1/profile", tags=["profile"])
 
@@ -23,7 +24,10 @@ async def update_integration(payload: dict, user=Depends(get_current_user)):
     username = payload.get("username", "")
     if platform not in ("github", "leetcode"):
         raise HTTPException(status_code=400, detail="Supported platforms: github, leetcode")
-    return await update_integrations(user["id"], platform, username)
+    try:
+        return await update_integrations(user["id"], platform, username)
+    except ValueError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @router.get("/readiness-score")
