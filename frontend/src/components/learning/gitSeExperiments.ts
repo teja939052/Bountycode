@@ -1,4 +1,5 @@
 export const gitSeExperiments={
+  "kinetic.git_se.005.v2": {"engine":"gitSe005","title":"Compare merge histories","predictionLabel":"Predict merge commit or fast-forward","resultLabel":"Merge outcome","fields":[{"key":"history","label":"Branch history","initial":"diverged","help":"Choose diverged or linear. Assume the merge succeeds and fast-forward is allowed."}]},
   "kinetic.git_se.004.v2": {"engine":"gitSe004","title":"Follow a branch pointer","predictionLabel":"Predict feature branch commit","resultLabel":"Feature points to","fields":[{"key":"action","label":"Branch action","initial":"create","help":"Choose create or commit; feature is checked out for the commit."}]},
   "kinetic.git_se.003.v2": {"engine":"gitSe003","title":"Follow two local commits","predictionLabel":"Predict the second commit's parent","resultLabel":"Parent commit","fields":[{"key":"first","label":"First commit snapshot","initial":"v1","help":"Enter a nonempty single-line snapshot."},{"key":"second","label":"Second commit snapshot","initial":"v2","help":"Enter a different snapshot."}]},
   "kinetic.git_se.001.v2": {
