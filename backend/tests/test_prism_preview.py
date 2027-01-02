@@ -1263,3 +1263,14 @@ def test_stage_hints_follow_their_own_models_and_examples():
     reading = _load("english.reading_comp.02").activities[4]
     assert "Change 'did not measure'" not in reading.parameters["prompt"]
     assert "contradict" in " ".join(reading.hints)
+
+
+def test_paragraph_transfer_supplies_sentences_and_linked_order():
+    activity = _load("english.para_jumbles.01").activities[5]
+    model = activity.parameters["model_inputs"]
+    assert set(model["sentences"]) == {"A", "B", "C", "D"}
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    candidates = [frame for frame in view["evidence_frames"] if frame["caption"].startswith("Constraint-compatible candidate")]
+    assert len(candidates) == 1
+    assert candidates[0]["cells"][0]["value"] == "C → B → A → D"
+    assert "does not prove semantic coherence" in candidates[0]["cells"][1]["value"]
