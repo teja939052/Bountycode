@@ -14,7 +14,8 @@ def test_legacy_aptitude_entry_and_grading_paths_fail_closed():
     app.include_router(aptitude_tests.router)
     app.dependency_overrides[get_current_user] = lambda: {"id": str(uuid4())}
     async def no_db():
-        yield object()
+        raise AssertionError("disabled routes must not acquire a database session")
+        yield
     app.dependency_overrides[get_session] = no_db
     client = TestClient(app)
     fake_id = str(uuid4())

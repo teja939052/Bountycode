@@ -1,9 +1,7 @@
 """Legacy aptitude endpoints retained as explicit unavailable boundaries."""
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import Optional
-from sqlalchemy.ext.asyncio import AsyncSession
 from app.middleware.auth import get_current_user
-from app.database import get_session
 
 router = APIRouter(prefix="/api/v1/aptitude-tests", tags=["aptitude-tests"])
 
@@ -90,7 +88,6 @@ async def start_aptitude_test(
     config: str = "standard",
     difficulty: Optional[str] = None,
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Start a new aptitude test with timer."""
     raise HTTPException(status_code=409, detail="Legacy aptitude tests are unavailable. Use the released assessment or practice flow.")
@@ -103,7 +100,6 @@ async def submit_answer(
     answer: str,
     time_taken: Optional[float] = None,
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Submit an answer for a specific question in the test."""
     raise HTTPException(status_code=409, detail="Legacy aptitude tests are unavailable. Use the released assessment or practice flow.")
@@ -113,7 +109,6 @@ async def submit_answer(
 async def complete_test(
     test_id: str,
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Complete the aptitude test and get results."""
     raise HTTPException(status_code=409, detail="Legacy aptitude tests are unavailable. Use the released assessment or practice flow.")
@@ -124,7 +119,6 @@ async def get_test_history(
     category: Optional[str] = None,
     limit: int = Query(20, ge=1, le=50),
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Get user's aptitude test history."""
     raise HTTPException(status_code=409, detail="Legacy aptitude results are unavailable pending verification.")
@@ -133,7 +127,6 @@ async def get_test_history(
 @router.get("/stats")
 async def get_aptitude_stats(
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Get comprehensive aptitude statistics."""
     raise HTTPException(status_code=409, detail="Legacy aptitude results are unavailable pending verification.")
@@ -144,7 +137,6 @@ async def get_leaderboard(
     timeframe: str = "all",
     category: Optional[str] = None,
     limit: int = Query(20, ge=1, le=100),
-    session: AsyncSession = Depends(get_session),
 ):
     """Get aptitude test leaderboard."""
     raise HTTPException(status_code=409, detail="Legacy aptitude results are unavailable pending verification.")
@@ -153,7 +145,6 @@ async def get_leaderboard(
 @router.get("/leaderboard/my-rank")
 async def get_my_rank(
     user=Depends(get_current_user),
-    session: AsyncSession = Depends(get_session),
 ):
     """Get user's current rank on the leaderboard."""
     raise HTTPException(status_code=409, detail="Legacy aptitude results are unavailable pending verification.")
