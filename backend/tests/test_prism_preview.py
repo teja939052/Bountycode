@@ -404,7 +404,7 @@ def test_percentage_and_data_interpretation_hints_follow_denominator_rules():
     data = _load("aptitude.data_interpretation.01")
     assert percentage is not None and data is not None
     assert len(percentage.activities[0].hints) == 2
-    assert len(percentage.activities[6].hints) == 2
+    assert len(percentage.activities[6].hints) >= 2
     assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in data.activities)
     assert "0/0" in data.activities[4].hints[0]
     assert "30 ÷ (30+20) = 60%" in data.activities[3].hints[1]
@@ -1392,3 +1392,13 @@ def test_quantitative_transfer_examples_have_exact_worked_results():
         view = teaching_view(package.activities[5].parameters, reveal_reasoning_models=True)
         actual = {state["label"]: state["value"] for state in view["states"]}
         assert all(actual.get(label) == value for label, value in target.items()), lesson_id
+
+
+def test_percentage_return_states_shortcut_conditions():
+    activity = _load("aptitude.successive_percentage.01").activities[6]
+    shortcut = next(hint for hint in activity.hints if hint.startswith("Shortcut:"))
+    assert "same r%" in shortcut
+    assert "updated amount" in shortcut
+    assert "(r² ÷ 100) percent of the original amount" in shortcut
+    assert "0 ≤ r ≤ 100" in shortcut
+    assert any(hint.startswith("Alternative:") for hint in activity.hints)
