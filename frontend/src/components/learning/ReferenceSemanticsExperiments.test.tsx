@@ -66,3 +66,15 @@ it("same Java hash does not imply equal lookup keys",async()=>{
  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Lookup result: NULL");
 });
+
+it("compares a JDK with a runtime when no class file exists",async()=>{
+ render(<ConceptExperiment lessonId="kinetic.java.001.v1" skill="java.jvm_architecture"/>);
+ const prediction=await screen.findByLabelText("Predict launched or not launched");
+ fireEvent.change(prediction,{target:{value:"launched"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Sequence result: launched");
+ fireEvent.change(screen.getByLabelText("Available tools"),{target:{value:"runtime"}});
+ fireEvent.change(prediction,{target:{value:"not launched"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Sequence result: not launched");
+});

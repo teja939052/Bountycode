@@ -26,6 +26,13 @@ export const pythonReferenceExperiments={
  },
 } satisfies Record<string,TeachingCapabilityProfile>;
 export const javaReferenceExperiments={
+ "kinetic.java.001.v1":{
+  engine:"javaToolchain",title:"From Java source to a running class",predictionLabel:"Predict launched or not launched",resultLabel:"Sequence result",
+  fields:[
+   {key:"className",label:"Public class name",initial:"Hello",help:"Use an uppercase initial and up to 20 letters or digits."},
+   {key:"toolchain",label:"Available tools",initial:"jdk",help:"Enter jdk or runtime; assume the class file is initially absent."},
+  ],
+ },
  "kinetic.java.023.v1":{
   engine:"javaHashLookup",title:"Hash codes narrow a lookup; equality selects the key",predictionLabel:"Predict the lookup value, or NULL",resultLabel:"Lookup result",
   fields:[

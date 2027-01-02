@@ -117,4 +117,18 @@ function javaHashLookup(input){
  ];
  return {source,frames,result};
 }
-export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup};
+function javaToolchain(input){
+ const name=String(input.className??'').trim();
+ if(!/^[A-Z][A-Za-z0-9]{0,19}$/.test(name))throw Error('Use a class name beginning with an uppercase letter, followed by letters or digits.');
+ const mode=String(input.toolchain??'').trim();
+ if(!['jdk','runtime'].includes(mode))throw Error('Choose jdk or runtime.');
+ const compiled=mode==='jdk';
+ const source=`javac ${name}.java\njava ${name}`;
+ const frames=[
+  frame('Start with Java source','A source file contains the class. This model assumes a valid matching public class.',1,{source:`${name}.java`,toolchain:mode},['Artifact','Available'],[[`${name}.java`,'yes']]),
+  frame('Compile source',compiled?'The JDK provides javac, which translates source to class bytecode.':'A runtime-only installation does not supply the javac compiler.',1,{compiler:compiled?'available':'unavailable',bytecode:compiled?`${name}.class`:'not produced'},['Tool','Result'],[['javac',compiled?`${name}.class`:'unavailable']]),
+  frame('Launch class',compiled?'The java launcher starts a JVM to load and execute the compiled class.':'Without an existing class file, this sequence cannot launch the class.',2,{launcher:'java',result:compiled?'launched':'not launched'},['Command','Result'],[[`java ${name}`,compiled?'launched':'not launched']]),
+ ];
+ return {source,frames,result:compiled?'launched':'not launched'};
+}
+export const referenceSemantics={pythonComprehension:comprehension,pythonDefaultList:defaults,javaPassByValue,pythonNames,javaHashLookup,javaToolchain};

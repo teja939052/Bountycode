@@ -1,5 +1,9 @@
 # Teja frontend continuation
 
+## Java compiler and runtime exploration — 2027-01-02 IST
+
+Remote base `0b4fb9101090da1dc571ae8f60eef93311af3af0`. Added source-bound `kinetic.java.001.v1` using the existing shared teaching engine. The learner predicts and compares the authored javac/java sequence under JDK and runtime-only assumptions, with a valid matching source and no preexisting class file. This is a bounded teaching model, not actual compiler execution. Exact cohort model bindings 39→40/100; no learning, independent assessment, review or release gates are certified. Focused model tests 7 passed, UI/registry tests 12 passed, source/hash cohort tests 101 passed. Typecheck was started but did not finish before checkpoint. No content approval or learner state changed. Next: continue private assessment supply, remaining scene families, real browser/PostgreSQL review and full v2 runtime integration. Roll back by reverting this commit.
+
 ## Experiment comparison correction — 2027-01-02 IST
 
 Remote base `8e2884693687620d77be26ee92fe57968c64f468`. Re-running a computed experiment with unchanged inputs now clears the previous comparison instead of presenting stale results. Focused `ReferenceSemanticsExperiments.test.tsx` passed 6/6. No curriculum or release gates changed. Next: continue the previous checkpoint, including private assessment supply and v2 runtime integration. Roll back by reverting this commit.

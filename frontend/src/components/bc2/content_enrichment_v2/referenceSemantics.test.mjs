@@ -68,3 +68,14 @@ test('Java String content equality and hash collisions match native HashMap look
   }
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('Java toolchain models source, bytecode and runtime-only failure honestly',()=>{
+ const jdk=runLab('javaToolchain',{className:'Hello',toolchain:'jdk'});
+ assert.equal(jdk.result,'launched');
+ assert.match(jdk.source,/javac Hello\.java\njava Hello/);
+ assert.equal(jdk.frames[1].cells.find(c=>c.label==='bytecode').value,'Hello.class');
+ const runtime=runLab('javaToolchain',{className:'Hello',toolchain:'runtime'});
+ assert.equal(runtime.result,'not launched');
+ assert.equal(runtime.frames[1].cells.find(c=>c.label==='bytecode').value,'not produced');
+ assert.throws(()=>runLab('javaToolchain',{className:'X;rm',toolchain:'jdk'}),/class name/);
+});
