@@ -81,6 +81,18 @@ def test_ratio_break_matches_its_two_authored_partition_models():
     assert [state["value"] for state in view["states"]] == ["7", "12", "24", "60"]
     assert [state["value"] for state in view["contrast"]] == ["6", "2", "4", "8"]
 
+def test_compound_interest_break_matches_one_and_two_year_traces():
+    package = _load("aptitude.compound_interest.01")
+    assert package is not None
+    activity = package.activities[4]
+    assert "one-year" in activity.parameters["prompt"].lower()
+    assert "two-year" in activity.parameters["prompt"].lower()
+    assert "simple interest" not in activity.parameters["prompt"].lower()
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert view["kind"] == "quantitative"
+    assert [state["value"] for state in view["states"]] == ["1000", "1100", "1210", "210"]
+    assert [state["value"] for state in view["contrast"]] == ["1000", "1100", "100"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
