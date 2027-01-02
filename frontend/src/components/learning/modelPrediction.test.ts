@@ -752,6 +752,17 @@ it("rotates unfinished ready jobs to the tail for the existing round-robin sourc
  expect(()=>runLab(profile.engine,{jobs:"A:5,B:3",quantum:"0"})).toThrow(/whole number/);
 });
 
+it("schedules all known ready bursts nonpreemptively in shortest-job order",()=>{
+ const profile=capabilityProfiles()["kinetic.os.006.v2"];
+ expect(profile.engine).toBe("shortestRemaining");
+ const model=runLab(profile.engine,{jobs:"A:6,B:2,C:4"});
+ expect(model.result).toBe("B, C, A");
+ expect(model.frames.slice(1).map(frame=>frame.cells.find(cell=>cell.label==="Completion")?.value)).toEqual(["2","6","12"]);
+ expect(runLab(profile.engine,{jobs:"A:4,B:4,C:2"}).result).toBe("C, A, B");
+ expect(runLab(profile.engine,{running:"8",arriving:"2"}).result).toBe("arriving");
+ expect(()=>runLab(profile.engine,{jobs:"A:6,A:2"})).toThrow(/distinct/);
+});
+
 it("checks network delivery, TCP and IPv4 forwarding boundaries",()=>{
  expect(runLab("byteAck",{start:"100",length:"50",gap:"yes"}).result).toBe(100);
  expect(runLab("retransmit",{delivered:"yes",acked:"yes"}).result).toBe(1);
