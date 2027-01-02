@@ -15,6 +15,8 @@ from app.repositories.learning import (
     UserLearningProgressRepository,
 )
 from app.models.learning import LearningModule, UserLearningProgress
+from app.models.gamification import GamificationProfile, StreakRecord, XPEventLedger
+from app.services.gamification_core import normalize_badge_ids
 from app.services.postgres_gamification import record_practice as pg_record_practice
 
 router = APIRouter(prefix="/api/v1/learning-modules", tags=["Learning Modules"])
@@ -257,35 +259,48 @@ async def get_user_progress(user=Depends(get_current_user), session: AsyncSessio
     module_repo = LearningModuleRepository(session)
 
     all_progress = await progress_repo.list_by_user(user_id, limit=100, offset=0)
-
     completed_count = 0
-    total_xp = 0
-    all_badges = []
-
-    for p in all_progress:
-        module = await module_repo.get_by_id(p.module_id)
-        if not module:
-            continue
-        completed_steps = p.completed_steps
-        total_steps = len(module.steps)
-        if total_steps > 0 and len(completed_steps) == total_steps:
+    for progress in all_progress:
+        module = await module_repo.get_by_id(progress.module_id)
+        if module and len(module.steps) > 0 and len(progress.completed_steps) == len(module.steps):
             completed_count += 1
-        total_xp += p.xp_earned
-        badge = p.badge_unlocked
-        if badge and badge not in all_badges:
-            all_badges.append(badge)
 
     total_modules = await module_repo.count(filters={})
     overall_pct = round((completed_count / total_modules * 100), 1) if total_modules > 0 else 0.0
+    profile = await session.get(GamificationProfile, user_id)
+    streak = await session.get(StreakRecord, user_id)
+
+    utc_today = datetime.now(timezone.utc).date()
+    current_streak = int(streak.current_streak or 0) if streak else 0
+    last_practice = streak.last_practice_date if streak else None
+    if last_practice:
+        try:
+            if datetime.fromisoformat(last_practice).date() < utc_today - timedelta(days=1):
+                current_streak = 0
+        except (TypeError, ValueError):
+            current_streak = 0
+            last_practice = None
+
+    day_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    xp_today = (await session.execute(
+        select(func.coalesce(func.sum(XPEventLedger.xp_awarded), 0)).where(
+            XPEventLedger.user_id == user_id,
+            XPEventLedger.created_at >= day_start,
+        )
+    )).scalar_one()
 
     return {
         "success": True,
         "completed_modules": completed_count,
         "total_modules": total_modules,
         "overall_progress_pct": overall_pct,
-        "current_streak": 0,  # Streak tracked in gamification profile
-        "xp_earned_today": total_xp,
-        "badges": all_badges,
+        "completion_basis": "instructional_steps",
+        "current_streak": current_streak,
+        "longest_streak": int(streak.longest_streak or 0) if streak else 0,
+        "xp_earned_today": int(xp_today or 0),
+        "total_xp": int(profile.xp) if profile else None,
+        "badges": normalize_badge_ids(profile.badges) if profile else [],
+        "gamification_status": "available" if profile else "not_initialized",
     }
 
 
