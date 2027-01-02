@@ -36,3 +36,35 @@ def test_oa_valid_mcq_score_still_uses_resolved_key():
     item = SubmitOAItem(question_uid="q1", answer="B")
     question = {"options": {"A": "first", "B": "second"}, "correct_index": "B"}
     assert _score_mcq(item, question) > 0
+
+
+@pytest.mark.asyncio
+async def test_completed_oa_retry_returns_persisted_result_after_locked_lookup(monkeypatch):
+    from uuid import uuid4
+
+    from app.routes import oa
+
+    attempt_id = uuid4()
+    user_id = uuid4()
+    stored_result = {"session_id": str(attempt_id), "overall_readiness": 72}
+    calls = []
+
+    class Service:
+        def __init__(self, session):
+            pass
+
+        async def get_assessment_attempt(self, requested_id, *, lock=False):
+            calls.append((requested_id, lock))
+            return type("Attempt", (), {
+                "user_id": user_id,
+                "status": "completed",
+                "attempt_metadata": {"result": stored_result},
+            })()
+
+    monkeypatch.setattr(oa, "PostgresAssessmentService", Service)
+    result = await oa.complete_oa(
+        str(attempt_id), body=None, user={"id": str(user_id)}, session=object()
+    )
+
+    assert calls == [(attempt_id, True)]
+    assert result is stored_result
