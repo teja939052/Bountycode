@@ -56,6 +56,11 @@ def teaching_view(parameters, *, reveal_sequence_next=False, reveal_reasoning_mo
     model = p.get("model_inputs", {})
     recipe = p.get("presentation_recipe")
     if recipe == "quantitative_state":
+        if not reveal_reasoning_models:
+            return {"kind": "evidence", "evidence_frames": [{
+                "layout": "relation", "caption": "Commit your prediction before viewing the worked quantitative trace.",
+                "cells": [{"label": "Model", "value": model.get("model_name", "Quantitative model")}],
+            }]}
         states = quantitative_model(p["model_key"], model)
         contrast = p.get("contrast_inputs")
         return {"kind": "quantitative", "states": states,
@@ -90,6 +95,11 @@ def teaching_view(parameters, *, reveal_sequence_next=False, reveal_reasoning_mo
         s = scenario(p["base_value"], p["first_change"], -p["second_change"])
         return {"kind": "percentage", **scene(s, 2)}
     if p.get("problem_type") == "reverse_successive_percentage":
+        if not reveal_reasoning_models:
+            return {"kind": "evidence", "evidence_frames": [{
+                "layout": "relation", "caption": "Commit a prediction before reversing the percentage changes.",
+                "cells": [{"label": "Given final quantity", "value": str(p["final_value"])}],
+            }]}
         a, b = number(p["first_change"]), number(p["second_change"])
         original = number(p["final_value"]) / ((1+a/100)*(1+b/100))
         return {"kind": "quantitative", "states": [{"label": "Original quantity", "value": str(original)}]}
