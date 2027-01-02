@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.successive_percentage.01",
-  "content_version": 5,
+  "content_version": 6,
   "skill_id": "aptitude.successive_percentage",
   "title": "Successive Percentage Changes — The Changing Base",
   "estimated_minutes": 25,
@@ -241,7 +241,9 @@
       "assessment_ref": null,
       "hints": [
         "Review only if needed: a percentage is a fraction of its specified base. A move from 20% to 25% is 5 percentage points, not a 5% relative increase.",
-        "A relative percentage change divides the difference by the original rate; a percentage-point change subtracts the two percentages."
+        "A relative percentage change divides the difference by the original rate; a percentage-point change subtracts the two percentages.",
+        "Alternative: calculate each change as a fraction of its own current amount, then add the signed changes in units.",
+        "Shortcut: for a rise of r% followed by a fall of the same r% on the updated amount, the net decrease is (r² ÷ 100) percent of the original amount. It requires equal rate magnitudes and the stated order; 0 ≤ r ≤ 100 for this model."
       ],
       "misconception_ids": [
         "aptitude.percentage_base"
@@ -278,7 +280,8 @@
         "A percentage is a fraction of a specified base.",
         "For each change, multiply the current amount by (1 + signed_rate/100).",
         "Net relative change compares final with initial; percentage points compare two percentage values.",
-        "Reverse only nonzero multipliers; a 100% decrease loses information."
+        "Reverse only nonzero multipliers; a 100% decrease loses information.",
+        "For a rise and then an equal percentage fall on the updated base, net decrease = r²/100 percent; the shortcut assumes equal rate magnitudes and successive changes."
       ],
       "diagnostic_candidate": {
         "existing_misconception_id": "aptitude.percentage_base",
