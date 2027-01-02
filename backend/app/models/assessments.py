@@ -38,6 +38,7 @@ class AssessmentAttempt(Base):
     status: Mapped[str] = mapped_column(String(50), default="in_progress", nullable=False)  # in_progress, completed, abandoned
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    attempt_metadata: Mapped[dict] = mapped_column(JSONB, default=dict, server_default=text("'{}'::jsonb"), nullable=False)
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(255), nullable=True, index=True)
 
     user: Mapped["User"] = relationship()
