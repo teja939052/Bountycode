@@ -504,6 +504,17 @@ def test_partnership_powers_and_estimation_hints_keep_exact_conditions():
     assert "base zero" in powers.activities[5].hints[1]
 
 
+def test_reasoning_hint_depth_preserves_rules_and_countermodels():
+    keys = ["reasoning.direction_sense.01", "reasoning.number_series.01", "reasoning.prism.causal.01", "reasoning.prism.schedule.01", "reasoning.prism.visual_rotation.01"]
+    for key in keys:
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+    assert "without a rule alone" not in _load("reasoning.number_series.01").activities[4].hints[0]
+    assert "different rules" in _load("reasoning.number_series.01").activities[4].hints[1]
+    assert "without a direct tool effect" in _load("reasoning.prism.causal.01").activities[4].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
