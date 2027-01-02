@@ -629,6 +629,8 @@ def test_multisource_memo_cross_references_readiness_and_tie_ambiguity():
     assert error is None
     assert not any("Interpretation" in str(frame) for frame in state["view"]["evidence_frames"])
 
+    hidden = teaching_view(package.activities[2].parameters)["evidence_frames"]
+    assert not any(any(cell["label"] in {"Interpretation", "Conclusion"} for cell in frame["cells"]) for frame in hidden)
     predicted = teaching_view(package.activities[2].parameters, reveal_reasoning_models=True)["evidence_frames"]
     interpretations = [frame for frame in predicted if any(cell["label"] == "Interpretation" for cell in frame["cells"])]
     assert len(interpretations) == 3
