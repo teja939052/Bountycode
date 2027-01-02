@@ -187,3 +187,35 @@ async def test_oa_start_persists_private_questions_and_returns_safe_projection(r
     assert attempt.assessment_id == oa.OA_ASSESSMENT_DEFINITION_ID
     assert attempt.attempt_metadata["questions"][0]["_correct_index"] == 1
     assert attempt.attempt_metadata["questions"][0]["_explanation"] == "Private rationale."
+
+
+@pytest.mark.asyncio
+async def test_oa_history_excludes_non_oa_assessment_attempts(release_pg):
+    factory, user_id = release_pg
+    async with factory.begin() as session:
+        oa_definition = AssessmentDefinition(
+            id=oa.OA_ASSESSMENT_DEFINITION_ID, name="OA history fixture", assessment_type="mock_oa",
+            difficulty="mixed", time_limit_minutes=90, question_count=20,
+        )
+        unrelated_definition = AssessmentDefinition(
+            name="Unrelated company mock", assessment_type="company_mock",
+            difficulty="mixed", time_limit_minutes=180, question_count=3,
+        )
+        session.add_all([oa_definition, unrelated_definition])
+        await session.flush()
+        session.add_all([
+            AssessmentAttempt(
+                user_id=user_id, assessment_id=oa_definition.id, status="completed", score=73,
+                attempt_metadata={"company": "general", "status": "completed", "result": {"overall_readiness": 73}},
+            ),
+            AssessmentAttempt(
+                user_id=user_id, assessment_id=unrelated_definition.id, status="completed", score=88,
+                attempt_metadata={"company": "google", "status": "completed", "result": {"overall_readiness": 88}},
+            ),
+        ])
+        await session.flush()
+        result = await oa.get_oa_history(user={"id": str(user_id)}, session=session)
+
+    assert len(result["sessions"]) == 1
+    assert result["sessions"][0]["company"] == "general"
+    assert result["sessions"][0]["overall_readiness"] == 73
