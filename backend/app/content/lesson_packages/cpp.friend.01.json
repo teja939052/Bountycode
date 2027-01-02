@@ -74,9 +74,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "cpp.classes.encapsulation.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "cpp.encapsulation",
+      "previous_prerequisites": [
+        "cpp.classes.encapsulation.01"
+      ],
+      "rationale": [
+        "Exact source lesson cpp.classes.encapsulation.01 declares cpp.encapsulation. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "cpp.classes.encapsulation.01"
+    "coding.encapsulation",
+    "cpp.classes_objects"
   ]
 }

@@ -88,9 +88,20 @@
     "objective_hint": "SQL INNER JOIN vs LEFT JOIN",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "structural_binding_recovery": {
+      "previous_skill_id": "sql.inner_join",
+      "previous_prerequisites": [
+        "sql.select.fundamentals.01"
+      ],
+      "rationale": [
+        "Existing sql.select.fundamentals.02 and sql.select.01 both teach SELECT projection and use sql.select_projection."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "sql.select.fundamentals.01"
+    "sql.select_projection"
   ]
 }

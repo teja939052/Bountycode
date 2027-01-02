@@ -90,9 +90,23 @@
     "objective_hint": "Counting Nested Loops: Total Inner-Body Executions",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "computational_thinking.nested_loops.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.nested_loops",
+      "previous_prerequisites": [
+        "computational_thinking.nested_loops.01"
+      ],
+      "rationale": [
+        "Exact source lesson computational_thinking.nested_loops.01 declares coding.nested_loops. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "computational_thinking.nested_loops.01"
+    "coding.for_loops"
   ]
 }

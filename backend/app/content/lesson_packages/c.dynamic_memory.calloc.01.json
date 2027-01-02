@@ -3,7 +3,7 @@
   "lesson_id": "c.dynamic_memory.calloc.01",
   "content_version": 1,
   "skill_id": "c.dynamic_memory",
-  "title": "C calloc \u2014 Zero-initialized Allocation",
+  "title": "C calloc — Zero-initialized Allocation",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -68,9 +68,23 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "c.dynamic_memory.malloc.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "c.dynamic_memory",
+      "previous_prerequisites": [
+        "c.dynamic_memory.malloc.01"
+      ],
+      "rationale": [
+        "Exact source lesson c.dynamic_memory.malloc.01 declares c.dynamic_memory. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "c.dynamic_memory.malloc.01"
+    "c.memory_addresses"
   ]
 }

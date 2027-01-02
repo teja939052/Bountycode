@@ -3,7 +3,7 @@
   "lesson_id": "java.collections.hashmap.01",
   "content_version": 1,
   "skill_id": "java.collections_framework",
-  "title": "Java HashMap \u2014 Key-Value Storage",
+  "title": "Java HashMap — Key-Value Storage",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -60,9 +60,25 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "java.collections.list.02"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "java.collections_framework",
+      "previous_prerequisites": [
+        "java.collections.list.02"
+      ],
+      "rationale": [
+        "Exact source lesson java.collections.list.02 declares java.collections_framework. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "java.collections.list.02"
+    "coding.dictionaries",
+    "coding.lists",
+    "coding.sets"
   ]
 }

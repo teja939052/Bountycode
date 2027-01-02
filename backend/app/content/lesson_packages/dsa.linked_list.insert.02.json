@@ -92,9 +92,21 @@
     "objective_hint": "Linked List Insertion",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "dsa.linked_list.traversal.02"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "dsa.linked_list",
+      "previous_prerequisites": [
+        "dsa.linked_list.traversal.02"
+      ],
+      "rationale": [
+        "Exact source lesson dsa.linked_list.traversal.02 declares dsa.linked_list. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
-  "prerequisites": [
-    "dsa.linked_list.traversal.02"
-  ]
+  "prerequisites": []
 }

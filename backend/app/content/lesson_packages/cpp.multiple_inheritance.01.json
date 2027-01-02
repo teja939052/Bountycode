@@ -3,7 +3,7 @@
   "lesson_id": "cpp.multiple_inheritance.01",
   "content_version": 1,
   "skill_id": "cpp.inheritance",
-  "title": "C++ Multiple Inheritance \u2014 Diamond Problem",
+  "title": "C++ Multiple Inheritance — Diamond Problem",
   "estimated_minutes": 25,
   "experience": "discovery_lab",
   "activities": [
@@ -112,9 +112,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "cpp.classes.inheritance.02"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "cpp.inheritance",
+      "previous_prerequisites": [
+        "cpp.classes.inheritance.02"
+      ],
+      "rationale": [
+        "Exact source lesson cpp.classes.inheritance.02 declares cpp.inheritance. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "cpp.classes.inheritance.02"
+    "coding.inheritance",
+    "cpp.classes_objects"
   ]
 }

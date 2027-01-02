@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lesson_id": "internet.foundations.url.01",
   "content_version": 1,
-  "skill_id": "internet.foundations",
+  "skill_id": "internet.http_https",
   "title": "URL Structure",
   "estimated_minutes": 7,
   "experience": "discovery_lab",
@@ -54,11 +54,20 @@
   "misconception_ids": [],
   "completion_condition": "all_activities_complete",
   "personalization_metadata": {
-    "canonical_skill": "internet.foundations",
+    "canonical_skill": "internet.http_https",
     "objective_hint": "URL Structure",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "structural_binding_recovery": {
+      "previous_skill_id": "internet.foundations",
+      "previous_prerequisites": [],
+      "rationale": [
+        "Source explicitly identifies scheme, host, path and query of HTTPS URL; no dedicated URL skill in taxonomy."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": []
 }

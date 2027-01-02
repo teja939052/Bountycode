@@ -162,9 +162,21 @@
     "objective_hint": "State Tracing: Swapping Two Variables Needs a Temporary",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "computational_thinking.state_trace_assignment.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.variables",
+      "previous_prerequisites": [
+        "computational_thinking.state_trace_assignment.01"
+      ],
+      "rationale": [
+        "Exact source lesson computational_thinking.state_trace_assignment.01 declares coding.variables. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
-  "prerequisites": [
-    "computational_thinking.state_trace_assignment.01"
-  ]
+  "prerequisites": []
 }

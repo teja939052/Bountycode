@@ -3,7 +3,7 @@
   "lesson_id": "java.methods.01",
   "content_version": 1,
   "skill_id": "java.classes_objects_java",
-  "title": "Java Methods \u2014 Definition and Invocation",
+  "title": "Java Methods — Definition and Invocation",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -74,9 +74,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "java.classes.objects.02"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "java.classes_objects_java",
+      "previous_prerequisites": [
+        "java.classes.objects.02"
+      ],
+      "rationale": [
+        "Exact source lesson java.classes.objects.02 declares java.classes_objects_java. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "java.classes.objects.02"
+    "coding.classes",
+    "coding.encapsulation"
   ]
 }

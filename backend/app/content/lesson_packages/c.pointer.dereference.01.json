@@ -76,10 +76,22 @@
     "objective_hint": "Pointer Dereference Repair",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "structural_binding_recovery": {
+      "previous_skill_id": "c.pointers",
+      "previous_prerequisites": [
+        "c.variables",
+        "c.memory_model"
+      ],
+      "rationale": [
+        "Existing canonical graph for c.pointers explicitly requires coding.memory_model."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
     "c.variables",
-    "c.memory_model"
+    "coding.memory_model"
   ]
 }

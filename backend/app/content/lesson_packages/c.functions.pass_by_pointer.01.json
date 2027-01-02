@@ -3,7 +3,7 @@
   "lesson_id": "c.functions.pass_by_pointer.01",
   "content_version": 1,
   "skill_id": "coding.functions",
-  "title": "C Functions \u2014 Pass by Pointer",
+  "title": "C Functions — Pass by Pointer",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -66,9 +66,25 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "c.functions.pass_by_value.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.functions",
+      "previous_prerequisites": [
+        "c.functions.pass_by_value.01"
+      ],
+      "rationale": [
+        "Exact source lesson c.functions.pass_by_value.01 declares coding.functions. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "c.functions.pass_by_value.01"
+    "coding.conditions",
+    "coding.types",
+    "coding.variables"
   ]
 }

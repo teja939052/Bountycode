@@ -3,7 +3,7 @@
   "lesson_id": "python.collections.lists.methods.01",
   "content_version": 1,
   "skill_id": "coding.lists",
-  "title": "Python List Methods \u2014 append, pop, insert",
+  "title": "Python List Methods — append, pop, insert",
   "estimated_minutes": 15,
   "experience": "discovery_lab",
   "activities": [
@@ -63,9 +63,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "python.collections.lists.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.lists",
+      "previous_prerequisites": [
+        "python.collections.lists.01"
+      ],
+      "rationale": [
+        "Exact source lesson python.collections.lists.01 declares coding.lists. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "python.collections.lists.01"
+    "coding.loops",
+    "coding.variables"
   ]
 }

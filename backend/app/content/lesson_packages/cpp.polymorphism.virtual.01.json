@@ -200,9 +200,24 @@
     "objective_hint": "C++ Virtual vs Non-Virtual Method Resolution",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "cpp.polymorphism.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "cpp.polymorphism",
+      "previous_prerequisites": [
+        "cpp.polymorphism.01"
+      ],
+      "rationale": [
+        "Exact source lesson cpp.polymorphism.01 declares cpp.polymorphism. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "cpp.polymorphism.01"
+    "coding.polymorphism",
+    "cpp.inheritance"
   ]
 }

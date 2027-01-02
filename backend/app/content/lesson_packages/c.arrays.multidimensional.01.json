@@ -3,7 +3,7 @@
   "lesson_id": "c.arrays.multidimensional.01",
   "content_version": 1,
   "skill_id": "c.arrays_c",
-  "title": "C 2D Arrays \u2014 Row-Major Layout",
+  "title": "C 2D Arrays — Row-Major Layout",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -66,9 +66,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "c.arrays.bounds.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "c.arrays_c",
+      "previous_prerequisites": [
+        "c.arrays.bounds.01"
+      ],
+      "rationale": [
+        "Exact source lesson c.arrays.bounds.01 declares c.arrays_c. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "c.arrays.bounds.01"
+    "c.loops",
+    "c.variables"
   ]
 }

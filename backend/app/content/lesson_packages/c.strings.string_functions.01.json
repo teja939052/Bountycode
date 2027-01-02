@@ -3,7 +3,7 @@
   "lesson_id": "c.strings.string_functions.01",
   "content_version": 1,
   "skill_id": "c.strings_c",
-  "title": "C String Functions \u2014 strcpy, strlen, strcmp",
+  "title": "C String Functions — strcpy, strlen, strcmp",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -74,9 +74,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "c.strings.null_terminator.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "c.strings_c",
+      "previous_prerequisites": [
+        "c.strings.null_terminator.01"
+      ],
+      "rationale": [
+        "Exact source lesson c.strings.null_terminator.01 declares c.strings_c. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "c.strings.null_terminator.01"
+    "c.arrays_c",
+    "c.pointers"
   ]
 }

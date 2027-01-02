@@ -74,9 +74,24 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "cpp.templates.function.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "cpp.templates",
+      "previous_prerequisites": [
+        "cpp.templates.function.01"
+      ],
+      "rationale": [
+        "Exact source lesson cpp.templates.function.01 declares cpp.templates. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "cpp.templates.function.01"
+    "coding.functions",
+    "cpp.classes_objects"
   ]
 }

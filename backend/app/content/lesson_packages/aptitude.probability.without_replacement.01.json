@@ -133,9 +133,23 @@
     "objective_hint": "Probability Without Replacement: Changing Sample Space",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "aptitude.probability.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "aptitude.probability",
+      "previous_prerequisites": [
+        "aptitude.probability.01"
+      ],
+      "rationale": [
+        "Exact source lesson aptitude.probability.01 declares aptitude.probability. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "aptitude.probability.01"
+    "aptitude.permutations_combinations"
   ]
 }

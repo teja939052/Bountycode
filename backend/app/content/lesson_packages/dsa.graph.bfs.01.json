@@ -70,9 +70,23 @@
     "objective_hint": "Graph BFS: Level-by-Level Exploration with a Queue",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "dsa.stack_queue.lifo_fifo.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "dsa.bfs",
+      "previous_prerequisites": [
+        "dsa.stack_queue.lifo_fifo.01"
+      ],
+      "rationale": [
+        "Exact source lesson dsa.stack_queue.lifo_fifo.01 declares dsa.stack."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "dsa.stack_queue.lifo_fifo.01"
+    "dsa.stack"
   ]
 }

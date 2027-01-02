@@ -3,7 +3,7 @@
   "lesson_id": "java.arrays.multidimensional.01",
   "content_version": 1,
   "skill_id": "coding.arrays",
-  "title": "Java 2D Arrays \u2014 Arrays of Arrays",
+  "title": "Java 2D Arrays — Arrays of Arrays",
   "estimated_minutes": 20,
   "experience": "discovery_lab",
   "activities": [
@@ -66,9 +66,23 @@
     "hint_reference": null,
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "java.arrays.02"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.arrays",
+      "previous_prerequisites": [
+        "java.arrays.02"
+      ],
+      "rationale": [
+        "Exact source lesson java.arrays.02 declares coding.arrays. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "java.arrays.02"
+    "coding.lists"
   ]
 }

@@ -129,9 +129,21 @@
     "objective_hint": "Invariant: Running Sum Equals Sum of Seen Elements",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "computational_thinking.correctness_invariants.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "pseudocode.invariant_identification",
+      "previous_prerequisites": [
+        "computational_thinking.correctness_invariants.01"
+      ],
+      "rationale": [
+        "Exact source lesson computational_thinking.correctness_invariants.01 declares pseudocode.invariant_identification. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
-  "prerequisites": [
-    "computational_thinking.correctness_invariants.01"
-  ]
+  "prerequisites": []
 }

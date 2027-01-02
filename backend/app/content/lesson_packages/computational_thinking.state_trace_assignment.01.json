@@ -134,9 +134,21 @@
     "objective_hint": "State Tracing: Assignment Changes Variable Values",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "computational_thinking.variables_and_state.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.variables",
+      "previous_prerequisites": [
+        "computational_thinking.variables_and_state.01"
+      ],
+      "rationale": [
+        "Exact source lesson computational_thinking.variables_and_state.01 declares coding.variables. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
-  "prerequisites": [
-    "computational_thinking.variables_and_state.01"
-  ]
+  "prerequisites": []
 }

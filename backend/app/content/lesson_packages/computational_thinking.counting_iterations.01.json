@@ -90,9 +90,24 @@
     "objective_hint": "Counting: How Many Times Does the Loop Run?",
     "repair_suitable": false,
     "transfer_suitable": true,
-    "independent_assessment_eligible": true
+    "independent_assessment_eligible": true,
+    "prerequisite_lesson_ids": [
+      "computational_thinking.repetition_and_loops.01"
+    ],
+    "structural_binding_recovery": {
+      "previous_skill_id": "coding.loops",
+      "previous_prerequisites": [
+        "computational_thinking.repetition_and_loops.01"
+      ],
+      "rationale": [
+        "Exact source lesson computational_thinking.repetition_and_loops.01 declares coding.loops. Same-skill dependency retained as original source sequence; canonical upstream skills only, no self mastery edge."
+      ],
+      "review_status": "REVIEW_REQUIRED",
+      "publication_authorized": false
+    }
   },
   "prerequisites": [
-    "computational_thinking.repetition_and_loops.01"
+    "coding.conditions",
+    "coding.variables"
   ]
 }
