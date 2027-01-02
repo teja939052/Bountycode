@@ -6,7 +6,9 @@ public teaching examples. These tests deliberately do not certify mastery.
 from collections import Counter
 from copy import deepcopy
 import json
+from pathlib import Path
 import sqlite3
+import subprocess
 
 import pytest
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
@@ -69,6 +71,27 @@ async def test_actual_sql_formative_service(slug,step,monkeypatch):
 def test_duplicate_result_column_names_preserve_values():
     res=SQLEngine.verify_read_only_query("CREATE TABLE t(a INTEGER,b INTEGER);","INSERT INTO t VALUES(1,2);","SELECT a AS id,b AS id FROM t","SELECT a AS id,b AS id FROM t")
     assert res.is_correct and res.student_results==[{"id":1,"id_2":2}]
+
+def test_self_join_teaching_trace_matches_actual_sql_rows():
+    employees=[(1,None,"Asha"),(2,1,"Ben"),(3,1,"Chen"),(4,None,"Dev")]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE employees(id INTEGER PRIMARY KEY, manager_id INTEGER REFERENCES employees(id), name TEXT NOT NULL)")
+        db.executemany("INSERT INTO employees VALUES (?, ?, ?)",employees)
+        actual=db.execute("SELECT e.id,e.name,m.id,m.name FROM employees e LEFT JOIN employees m ON e.manager_id=m.id ORDER BY e.id").fetchall()
+    root=Path(__file__).resolve().parents[2]
+    engine=(root/"frontend/src/components/bc2/content_enrichment_v2/engines.mjs").as_uri()
+    proc=subprocess.run([
+        "node","--input-type=module","--eval",
+        "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+        "const values=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "console.log(JSON.stringify(runLab('sqlJoin',values).result));",engine,
+    ],input=json.dumps({"employees":"1:NULL:Asha,2:1:Ben,3:1:Chen,4:NULL:Dev","mode":"LEFT"}),
+       text=True,capture_output=True,check=True,timeout=15)
+    model=json.loads(proc.stdout)
+    flattened=[(left[0],left[1],*(right if right is not None else (None,None))) for left,right in model]
+    assert flattened==actual==[
+        (1,"Asha",None,None),(2,"Ben",1,"Asha"),(3,"Chen",1,"Asha"),(4,"Dev",None,None)
+    ]
 
 def test_reject_unknown_dialect_and_invalid_fixture():
     lab=deepcopy(next(iter(CANDIDATES["cs_sql_basics"]["formative_sql_labs"])))
