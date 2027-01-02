@@ -32,6 +32,34 @@ export const sqlGroupCountProfile={
  * The teaching model compares grouped SUM(amount) with a strict threshold;
  * it does not claim to execute the source lesson's SQL.
  */
+/** Exact source binding: kinetic.sql.extension.044.v3 (Filter group average).
+ * The existing grouped model compares SUM/COUNT with an inclusive threshold;
+ * its displayed average is a deterministic teaching projection.
+ */
+export const sqlGroupAverageLessonId="kinetic.sql.extension.044.v3" as const;
+
+export const sqlGroupAverageProfile={
+  engine:"sqlGroup",
+  title:"Filter groups by average score",
+  predictionLabel:"Predict class IDs with average at least the threshold (e.g. [1, 3])",
+  predictionProjection:"group-keys",
+  resultLabel:"Classes meeting the average threshold",
+  fields:[
+    {
+      key:"rows",
+      label:"Class ID and student score",
+      initial:"1:70,1:50,2:59,2:59,3:60",
+      help:"Enter class-ID:score pairs separated by commas. Each pair is one student's score.",
+    },
+    {
+      key:"avgThreshold",
+      label:"Minimum class average",
+      initial:"60",
+      help:"HAVING AVG(score) >= threshold includes a class whose average equals the threshold.",
+    },
+  ],
+} satisfies TeachingCapabilityProfile;
+
 export const sqlGroupTotalLessonId="kinetic.sql.extension.043.v3" as const;
 
 export const sqlGroupTotalProfile={
@@ -59,4 +87,5 @@ export const sqlGroupTotalProfile={
 export const sqlGroupCountExperiments:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   [sqlGroupCountLessonId]:sqlGroupCountProfile,
   [sqlGroupTotalLessonId]:sqlGroupTotalProfile,
+  [sqlGroupAverageLessonId]:sqlGroupAverageProfile,
 });
