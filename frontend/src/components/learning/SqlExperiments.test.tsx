@@ -274,3 +274,12 @@ it("renders distinct rows shared by INTERSECT inputs",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Shared INTERSECT rows: 2");
   expect(screen.getByRole("region",{name:"Find shared distinct result rows"})).toBeTruthy();
 });
+
+
+it("renders distinct rows remaining after EXCEPT",async()=>{
+  render(<ConceptExperiment skill="sql.union_operations" lessonId="kinetic.sql.extension.069.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of EXCEPT rows"),{target:{value:"2"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Distinct left-only rows: 2");
+  expect(screen.getByRole("region",{name:"Keep rows found only on the left"})).toBeTruthy();
+});

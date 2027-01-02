@@ -155,6 +155,19 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.069.v3":{
+    engine:"sqlSetUnion",
+    title:"Keep rows found only on the left",
+    predictionLabel:"Predict the number of EXCEPT rows",
+    predictionProjection:"union-row-count",
+    resultLabel:"Distinct left-only rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
+      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
+    ],
+  },
+
   "kinetic.sql.extension.068.v3":{
     engine:"sqlSetUnion",
     title:"Find shared distinct result rows",
