@@ -924,6 +924,11 @@ class SolvedProblemRepository(RepositoryBase):
     Migrated from MongoDB `solved_problems` collection.
     """
 
+    async def lock_user_submission(self, user_id: UUID | str) -> None:
+        """Serialize per-user daily submit checks inside the caller transaction."""
+        uid = UUID(str(user_id))
+        await self.session.execute(select(User.id).where(User.id == uid).with_for_update())
+
     async def get_by_id(self, problem_id: UUID) -> Optional[SolvedProblem]:
         result = await self.session.execute(
             select(SolvedProblem).where(SolvedProblem.id == problem_id)
