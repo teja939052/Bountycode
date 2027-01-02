@@ -104,3 +104,22 @@ test("diagnostics retain actual <student> filename coordinates from Full Python"
  assert.equal(diagnostic.line,2);
  assert.equal(diagnostic.reportedType,"ZeroDivisionError");
 });
+
+test("parsed AST is exact-draft structural evidence, never an observed event",()=>{
+ const source='x="🙂"';
+ let hash=2166136261;for(let i=0;i<source.length;i++){hash^=source.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ const ast={version:"bountyforge-parsed-ast-v1",evidence:"parsed-ast",language:"python",parser:"CPython ast",sourceHash:(hash>>>0).toString(16).padStart(8,"0"),sourceLength:source.length,truncated:false,
+  nodes:[{id:0,parent:null,kind:"Module",field:"root"},{id:1,parent:0,kind:"Constant",field:"body[0]",span:{startLine:1,startColumn:3,endLine:1,endColumn:7}}]};
+ const value=traceEnvelope([observedEvent("actual",1)],{parsedSyntax:ast});
+ assert.deepEqual(normalizeRuntimeTrace(value,source).parsedSyntax,ast);
+ assert.equal(normalizeRuntimeTrace(value,source).events.length,1);
+ assert.equal(normalizeRuntimeTrace(value,'y="🙂"').parsedSyntax,undefined);
+ assert.equal(traceForActiveDraft(value,source,1,2),undefined);
+ for(const override of [
+  {evidence:"runtime-trace"},{language:"java"},{sourceHash:"00000000"},{sourceLength:0},
+  {nodes:[ast.nodes[0],{...ast.nodes[1],parent:1}]},
+  {nodes:[ast.nodes[0],{...ast.nodes[1],span:{...ast.nodes[1].span,startColumn:5}}]}, // splits surrogate pair
+  {nodes:[ast.nodes[0],{...ast.nodes[1],span:{...ast.nodes[1].span,endColumn:8}}]},
+ ]){const result=normalizeRuntimeTrace(traceEnvelope([observedEvent("actual",1)],{parsedSyntax:{...ast,...override}}),source);
+  assert.equal(result.parsedSyntax,undefined);assert.equal(result.events.length,1);}
+});

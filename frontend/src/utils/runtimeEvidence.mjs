@@ -75,6 +75,40 @@ export function diagnoseObservation(result,language,code){
 const TRACE_KINDS = new Set(["allocation","loop-check","memory-read","variable-write","output","operation","call","diagnostic","complete"]);
 export const MAX_RUNTIME_EVENTS = 256;
 
+// Only exact-source, bounded, parent-before-child parser evidence. A malformed
+// AST is omitted independently; it must not invalidate actual runtime events.
+function normalizeParsedSyntax(raw,sourceCode){
+ if(typeof sourceCode!=="string"||sourceCode.length>65536||!raw||
+    raw.version!=="bountyforge-parsed-ast-v1"||raw.evidence!=="parsed-ast"||
+    raw.language!=="python"||raw.parser!=="CPython ast"||raw.sourceLength!==sourceCode.length||
+    typeof raw.truncated!=="boolean"||!Array.isArray(raw.nodes)||raw.nodes.length<1||raw.nodes.length>256)return undefined;
+ let hash=2166136261;for(let i=0;i<sourceCode.length;i++){hash^=sourceCode.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ if(raw.sourceHash!==(hash>>>0).toString(16).padStart(8,"0"))return undefined;
+ const lines=sourceCode.split(/\r\n|\r|\n/),nodes=[],depth=[];
+ const coordinate=(line,col)=>{
+  if(!Number.isSafeInteger(line)||line<1||line>lines.length||!Number.isSafeInteger(col)||col<1||col>lines[line-1].length+1)return false;
+  // Never accept an end/start in the middle of a surrogate pair.
+  const ch=lines[line-1].charCodeAt(col-1),previous=lines[line-1].charCodeAt(col-2);
+  return !(ch>=0xdc00&&ch<=0xdfff&&previous>=0xd800&&previous<=0xdbff);
+ };
+ for(const n of raw.nodes){
+  const id=nodes.length;
+  if(!n||n.id!==id||typeof n.kind!=="string"||!/^\w{1,64}$/.test(n.kind)||
+     typeof n.field!=="string"||!/^[A-Za-z_]\w{0,47}(?:\[\d{1,6}\])?$/.test(n.field)||
+     (id===0?n.kind!=="Module"||n.parent!==null||n.field!=="root":!Number.isSafeInteger(n.parent)||n.parent<0||n.parent>=id))return undefined;
+  depth[id]=id===0?0:depth[n.parent]+1;if(depth[id]>32)return undefined;
+  let span;
+  if(n.span!==undefined){
+   if(!n.span||typeof n.span!=="object")return undefined;
+   const {startLine,startColumn,endLine,endColumn}=n.span;
+   if(!coordinate(startLine,startColumn)||!coordinate(endLine,endColumn)||endLine<startLine||endLine===startLine&&endColumn<startColumn)return undefined;
+   span={startLine,startColumn,endLine,endColumn};
+  }
+  nodes.push({id,parent:n.parent,field:n.field,kind:n.kind,...(span?{span}:{})});
+ }
+ return {version:"bountyforge-parsed-ast-v1",evidence:"parsed-ast",language:"python",parser:"CPython ast",sourceHash:raw.sourceHash,sourceLength:sourceCode.length,truncated:raw.truncated,nodes};
+}
+
 export function normalizeRuntimeTrace(value, sourceCode) {
  const raw=value && typeof value==="object" && !Array.isArray(value) ? value.trace : undefined;
  if(!raw || typeof raw!=="object" || Array.isArray(raw) ||
@@ -108,8 +142,9 @@ export function normalizeRuntimeTrace(value, sourceCode) {
   events.push({id:item.id,kind:item.kind,label:item.label.slice(0,180),evidence:"runtime-trace",
     ...(item.line!==undefined?{line:item.line}:{}),...(payload?{payload}:{})});
  }
+ const parsedSyntax=normalizeParsedSyntax(raw.parsedSyntax,sourceCode);
  return {version:"bountyforge-runtime-v1",evidence:"runtime-trace",complete:raw.complete&&!truncated,
-  truncated,executionMs:raw.executionMs,events};
+  truncated,executionMs:raw.executionMs,events,...(parsedSyntax?{parsedSyntax}:{})};
 }
 
 /** A trace belongs to the submitted draft revision, not just equal text.

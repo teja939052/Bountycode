@@ -133,3 +133,17 @@ it("retains same-named Python locals in separate recorded activations without cl
  expect(screen.getByText(/history, not a live stack/)).toBeInTheDocument();
  view.unmount();
 });
+
+it("inspects parsed AST spans separately from observed runtime events",()=>{
+ const source='x="🙂"';
+ const parsedSyntax:NonNullable<CompilerRuntimeTrace["parsedSyntax"]>={version:"bountyforge-parsed-ast-v1",evidence:"parsed-ast",language:"python",parser:"CPython ast",sourceHash:"test-only",sourceLength:source.length,truncated:false,nodes:[
+  {id:0,parent:null,kind:"Module",field:"root"},
+  {id:1,parent:0,kind:"Constant",field:"body[0]",span:{startLine:1,startColumn:3,endLine:1,endColumn:7}}
+ ]};
+ render(<RuntimeTheatre trace={{...trace,parsedSyntax}} source={source}/>);
+ expect(screen.getByRole("region",{name:"Parsed Python abstract syntax tree"})).toBeInTheDocument();
+ expect(screen.getByText(/Structure, not execution/)).toBeInTheDocument();
+ fireEvent.click(screen.getByRole("button",{name:/Constant body/}));
+ expect(screen.getByLabelText("Selected parser source span")).toHaveTextContent('"🙂"');
+ expect(screen.getByText("Step 1 / 3")).toBeInTheDocument();
+});

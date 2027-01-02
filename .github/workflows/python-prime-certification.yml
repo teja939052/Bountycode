@@ -5,6 +5,8 @@ on:
     paths:
       - ".github/workflows/python-prime-certification.yml"
       - "compiler-browser/host/bountyforge/python-initialization.mjs"
+      - "compiler-browser/host/bountyforge/python-ast.mjs"
+      - "compiler-browser/python-ast.test.mjs"
       - "compiler-browser/python-prime-metrics*.mjs"
   workflow_dispatch:
 permissions:
@@ -29,7 +31,7 @@ jobs:
       - name: Verify measurement and isolation contracts
         working-directory: compiler-browser
         run: |
-          node --test python-initialization.test.mjs python-prime-metrics.test.mjs python-worker-lifecycle.test.mjs
+          node --test python-initialization.test.mjs python-prime-metrics.test.mjs python-worker-lifecycle.test.mjs python-ast.test.mjs
           npm ci
           npx playwright install --with-deps chromium
       - name: Build exact pinned Pyodide runtime package without Java

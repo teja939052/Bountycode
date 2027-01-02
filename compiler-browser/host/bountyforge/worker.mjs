@@ -2,6 +2,7 @@ import {conservativeNativeSchedule} from "./native-schedule.mjs";
 import {verifiedNativeResponse} from "./native-stream.mjs";
 import {instrumentSource, instrumentedRuntimeTrace, terminalRuntimeTrace} from "./runtime-trace.mjs";
 import {PYTHON_TRACE_SETUP,projectPythonTrace} from "./python-trace.mjs";
+import {PYTHON_AST_SOURCE,MAX_PYTHON_AST_SOURCE,projectPythonAst} from "./python-ast.mjs";
 import {createPythonInitialization} from "./python-initialization.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
@@ -243,10 +244,10 @@ self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
     ...(outputTruncated ? {output_truncated:true} : {}),
     ...(compile_error ? {compile_error:compile_error.slice(0,CAP)} : {}),
     execution_time:(performance.now()-start)/1000,
-    ...(runtimeTrace ? {trace: runtimeTrace} : {})
+    ...(runtimeTrace ? {trace: {...runtimeTrace,...(parsedSyntax?{parsedSyntax}:{})}} : {})
     }});
   };
-  let running = false, nativeInstrumented=false;
+  let running = false, nativeInstrumented=false, parsedSyntax;
   const nativeTrace=(exitCode)=>{
     const executionMs=performance.now()-start;
     const observed=instrumentedRuntimeTrace({language,stdout,stderr,exitCode,executionMs,instrumented:nativeInstrumented,truncated:outputTruncated});
@@ -282,7 +283,18 @@ self.onmessage = async ({data:{type,language,code,stdin,trace,preparePch}}) => {
         try { Object.defineProperty(self,key,{value:undefined,writable:false,configurable:false}); } catch { /* CSP remains the network boundary */ }
       }
       running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
-      if (trace === true) enablePythonTrace(py);
+      if (trace === true) {
+        // A real parser result, independent of runtime callbacks. A parse
+        // failure never substitutes for the subsequent authoritative compile.
+        if(code.length<=MAX_PYTHON_AST_SOURCE&&(typeof code.isWellFormed!=="function"||code.isWellFormed())){
+          try{
+            py.globals.set("__bf_ast_source",code);
+            parsedSyntax=projectPythonAst(String(py.runPython(PYTHON_AST_SOURCE)),code);
+          }catch{ /* no structural evidence on parser failure */ }
+          finally{try{py.globals.delete("__bf_ast_source");}catch{}}
+        }
+        enablePythonTrace(py);
+      }
       let compiledOk = false;
       try {
         // Compile explicitly, then execute in a fresh Python globals mapping.

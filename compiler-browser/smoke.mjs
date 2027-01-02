@@ -160,7 +160,7 @@ const empty={
   java:'public class Main {public static void main(String[] args) throws Exception{System.out.println(System.in.read()==-1?1:0);}}'
 };
 let failures=0;
-async function run(language,code,stdin,precompile=false) {
+async function run(language,code,stdin,precompile=false,trace=false) {
   const started=performance.now();
   lifecycle=[];
   let timer;
@@ -176,7 +176,7 @@ async function run(language,code,stdin,precompile=false) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile,trace})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuseJava=language==="java"&&splitJava;
     const reusePython=language==="python"&&pythonPrime;
@@ -206,7 +206,7 @@ async function run(language,code,stdin,precompile=false) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reusePython&&(e.data.pythonSingleUse!==true||e.data.pythonPrime!==true||e.data.pythonPersistent!==false)){fail("Requested single-use Python prime runtime not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||Boolean(e.data.javaExecutionDiagnostic)!==expectExecutionProfile||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...((primeJava||reusePython)?{prepareNext:true}:{})},host);}
+      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reusePython&&(e.data.pythonSingleUse!==true||e.data.pythonPrime!==true||e.data.pythonPersistent!==false)){fail("Requested single-use Python prime runtime not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||Boolean(e.data.javaExecutionDiagnostic)!==expectExecutionProfile||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,trace,...((primeJava||reusePython)?{prepareNext:true}:{})},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -228,7 +228,7 @@ async function run(language,code,stdin,precompile=false) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,pythonPrime,precompile,expectExecutionProfile,trace})]);
   } catch(error) {
     return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {
@@ -336,7 +336,23 @@ try {
         ["python:runtime SyntaxError",'raise SyntaxError("runtime sentinel")',"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(!r.compile_error);assert.match(r.stderr,/runtime sentinel/);}],
         ["python:loop timeout",loops.python,"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}],
         ["python:recovery cold",code,"-9\n",success("-8",false)],
-        ["python:recovery prepared",code,"1\n",success("2",true)]
+        ["python:recovery prepared",code,"1\n",success("2",true)],
+        ["python:parsed AST and observed trace",'def f():\n    return "🙂" + "值"\nprint(f())',"",r=>{
+          assert.equal(r.success,true);assert.equal(r.stdout.trim(),"🙂值");
+          assert.equal(r.trace?.evidence,"runtime-trace");
+          assert.ok(r.trace.events.some(e=>e.kind==="call"&&e.payload?.function==="f"));
+          assert.ok(r.trace.events.every(e=>e.evidence==="runtime-trace"));
+          const ast=r.trace.parsedSyntax;
+          assert.equal(ast?.evidence,"parsed-ast");assert.equal(ast.parser,"CPython ast");assert.equal(ast.truncated,false);
+          const constants=ast.nodes.filter(n=>n.kind==="Constant");
+          assert.deepEqual(constants[0].span,{startLine:2,startColumn:12,endLine:2,endColumn:16});
+          assert.deepEqual(constants[1].span,{startLine:2,startColumn:19,endLine:2,endColumn:22});
+          assert.ok(ast.nodes.some(n=>n.kind==="Add"&&!n.span));
+        },false,true],
+        ["python:invalid AST source",errors.python,"",r=>{
+          assert.equal(r.success,false);assert.ok(r.compile_error);assert.equal(r.trace?.parsedSyntax,undefined);
+          assert.equal(r.trace?.evidence,"runtime-trace");
+        },false,true]
       );
       for(const test of tests)schedule.push({test,repetition:1});
     }else if(ccPch){
@@ -440,7 +456,7 @@ try {
       if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
       if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
     }
-    for(const {test:[label,source,input,check,precompile=false],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
+    for(const {test:[label,source,input,check,precompile=false,trace=false],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
       let result, runEvidence;
       const startedAt=performance.now();
       try{
@@ -448,7 +464,7 @@ try {
         const varied=language==="java"&&label==="stdin and standard libraries"&&repetition>1;
         const variant=varied?source.replace("q.add(42)","q.add("+(repetition+100)+")"):source;
         const runInput=varied?String(repetition+99)+"\n":input;
-        runEvidence=await run(language,variant,runInput,precompile);
+        runEvidence=await run(language,variant,runInput,precompile,trace);
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result,runEvidence);
@@ -543,7 +559,7 @@ try {
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
   if(primeJava&&evidence.length!==9+primeSpeedSamples+primeImmediateSamples)throw Error("Incomplete pristine-VM schedule");
-  if(pythonPrime&&evidence.length!==8+pythonWarmSamples)throw Error("Incomplete Python pristine-interpreter schedule");
+  if(pythonPrime&&evidence.length!==10+pythonWarmSamples)throw Error("Incomplete Python pristine-interpreter schedule");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
   if(ccPch&&evidence.length!==7)throw Error("Incomplete PCH qualification");
   if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");

@@ -4,6 +4,17 @@ export type VisualEvidence = "static-analysis" | "runtime-trace" | "authored-con
 
 export type VisualEventKind = "allocation" | "loop-check" | "memory-read" | "variable-write" | "output" | "operation" | "call" | "diagnostic" | "complete";
 
+// Parsed structural evidence is separate from observed execution events.
+export type ParsedSyntaxEvidence = {
+  version: "bountyforge-parsed-ast-v1";
+  evidence: "parsed-ast";
+  language: "python";
+  parser: "CPython ast";
+  sourceHash: string;
+  sourceLength: number;
+  truncated: boolean;
+  nodes: Array<{id:number;parent:number|null;field:string;kind:string;span?:{startLine:number;startColumn:number;endLine:number;endColumn:number}}>;
+};
 export type CompilerRuntimeTrace = {
   version: "bountyforge-runtime-v1";
   evidence: "runtime-trace";
@@ -11,6 +22,7 @@ export type CompilerRuntimeTrace = {
   truncated: boolean;
   events: VisualEvent[];
   executionMs: number;
+  parsedSyntax?: ParsedSyntaxEvidence;
 };
 
 export type VisualEvent = {

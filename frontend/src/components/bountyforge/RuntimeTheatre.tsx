@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import type { CompilerRuntimeTrace, VisualEvent } from "../../services/compilerVisualization";
+import type { CompilerRuntimeTrace, ParsedSyntaxEvidence, VisualEvent } from "../../services/compilerVisualization";
 import {DEFAULT_SCENE_SPEED, SCENE_SPEEDS, useScenePlayback} from "../learning/useScenePlayback";
 
 type RuntimeTheatreProps = {
@@ -91,6 +91,38 @@ export default function RuntimeTheatre({ trace, source }: RuntimeTheatreProps) {
   return <RuntimePlayback key={JSON.stringify([trace, source])} trace={trace} source={source} />;
 }
 
+function ParsedSyntaxPanel({syntax,sourceLines,activeLine}:{syntax:ParsedSyntaxEvidence;sourceLines:string[];activeLine?:number}){
+  const [selected,setSelected]=useState(0);
+  const depth:number[]=[];
+  for(const node of syntax.nodes)depth[node.id]=node.parent===null?0:(depth[node.parent]??0)+1;
+  const node=syntax.nodes[selected],span=node?.span;
+  const excerpt=span?sourceLines.slice(span.startLine-1,span.endLine).map((line,i,rows)=>
+    line.slice(i===0?span.startColumn-1:0,i===rows.length-1?span.endColumn-1:undefined)).join("\n"):undefined;
+  return <section className="mt-4 rounded-xl border border-[#cbdcf2] bg-[#f5f9ff] p-3" aria-label="Parsed Python abstract syntax tree">
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div><p className="font-bold text-sm text-[#315d8f]">Parsed Python AST</p><p className="mt-1 text-xs text-[#526158]">CPython parser · {syntax.nodes.length} nodes{syntax.truncated?" · bounded prefix":""}. Structure, not execution or proof of successful compilation.</p></div>
+      <span className="rounded border border-[#cbdcf2] bg-white px-2 py-1 text-[10px] text-[#315d8f]">{syntax.evidence}</span>
+    </div>
+    <p className="mt-2 text-xs text-[#526158]">Blue rows overlap the recorded source line; this does not prove that a node executed. Select a node to inspect its parser span.</p>
+    <div className="mt-2 grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <ol className="max-h-56 space-y-1 overflow-auto rounded-lg border border-[#cbdcf2] bg-white p-2" aria-label="AST parent and child nodes">
+        {syntax.nodes.map(item=>{
+          const location=item.span;
+          const overlaps=activeLine!==undefined&&location!==undefined&&activeLine>=location.startLine&&(activeLine<location.endLine||activeLine===location.endLine&&location.endColumn>1);
+          return <li key={item.id} style={{paddingLeft:Math.min(depth[item.id],8)*9}}><button type="button" aria-pressed={selected===item.id} onClick={()=>setSelected(item.id)}
+            className={"flex w-full flex-wrap items-baseline gap-x-2 rounded px-2 py-1 text-left font-mono text-xs "+(selected===item.id?"ring-1 ring-[#315d8f] ":"")+(overlaps?"bg-[#e0ecfb] text-[#23456e]":"text-[#526158] hover:bg-[#f5f9ff]")}>
+            <span className="font-bold">{item.kind}</span><span>{item.field}</span>{location&&<span className="text-[10px]">{location.startLine}:{location.startColumn}–{location.endLine}:{location.endColumn}</span>}
+          </button></li>;
+        })}
+      </ol>
+      <div className="min-w-0 text-xs">
+        <p className="font-mono font-bold text-[#315d8f]">{node?.kind} · {node?.field}</p>
+        {span?<><p className="mt-1 text-[#526158]">Source {span.startLine}:{span.startColumn} to {span.endLine}:{span.endColumn} (end exclusive)</p><pre aria-label="Selected parser source span" className="mt-2 max-h-44 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[#17211b] p-2 font-mono text-[#e7f4ea]">{excerpt}</pre></>:<p className="mt-2 text-[#526158]">The parser supplied no source span for this structural node.</p>}
+      </div>
+    </div>
+  </section>;
+}
+
 function RuntimePlayback({ trace, source }: RuntimeTheatreProps) {
   const [speed, setSpeed] = useState(DEFAULT_SCENE_SPEED);
   const {index, playing, seek, toggle, reset} = useScenePlayback(trace.events.length, speed);
@@ -125,6 +157,7 @@ function RuntimePlayback({ trace, source }: RuntimeTheatreProps) {
         {sourceLine !== undefined ? <pre aria-label="Recorded source line" className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#17211b] p-3 font-mono text-xs text-[#e7f4ea]">{event.line}: {sourceLine}</pre>
           : <p className="mt-2 text-xs text-[#526158]">No source coordinate was emitted for this event.</p>}
       </div>}
+      {trace.parsedSyntax&&sourceLines&&<ParsedSyntaxPanel syntax={trace.parsedSyntax} sourceLines={sourceLines} activeLine={event.line} />}
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <EventLens event={event} playing={playing} />
         <div className="rounded-2xl border border-[#dbe9df] bg-[#fbfdfb] p-4" aria-label="Runtime scene summary">
