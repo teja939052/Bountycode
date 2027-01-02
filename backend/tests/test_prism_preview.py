@@ -414,6 +414,23 @@ def test_work_and_pipe_hints_preserve_rate_units_and_signs():
     assert "net rate is zero" in pipes.activities[4].hints[1]
 
 
+def test_weighted_mean_probability_and_geometry_hints_match_exact_traces():
+    specs = {
+        "aptitude.averages.weighted.01": (["74", "70"], "closer to the larger group"),
+        "aptitude.probability.without_replacement.01": (["3/10", "0"], "only one red exists"),
+        "aptitude.geometry.mensuration.01": (["60", "70"], "square units")
+    }
+    for key, (expected, hint_fragment) in specs.items():
+        package = _load(key)
+        assert package is not None
+        assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in package.activities)
+        view = teaching_view(package.activities[4].parameters, reveal_reasoning_models=True)
+        values = [state["value"] for state in view["states"] if state["label"] in {"Combined mean", "Both red probability", "Area"}]
+        contrast = [state["value"] for state in view["contrast"] if state["label"] in {"Combined mean", "Both red probability", "Area"}]
+        assert values == [expected[0]] and contrast == [expected[1]]
+        assert hint_fragment in package.activities[3].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
