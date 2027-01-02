@@ -118,8 +118,10 @@ class PostgresAssessmentService:
     async def get_assessment_attempt(
         self,
         attempt_id: UUID,
+        *,
+        lock: bool = False,
     ) -> Optional[AssessmentAttempt]:
-        return await self.attempt_repo.get_by_id(attempt_id)
+        return await self.attempt_repo.get_by_id(attempt_id, lock=lock)
 
     async def get_user_attempts(
         self,
