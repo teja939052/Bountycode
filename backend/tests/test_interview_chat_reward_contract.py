@@ -35,9 +35,10 @@ async def test_interview_chat_normalizes_reward_and_uses_session_idempotency(
         async def execute(self, statement):
             calls["updated"] = statement
 
-    async def load_own_session(service, wanted_id, wanted_user):
+    async def load_own_session(service, wanted_id, wanted_user, *, lock=False):
         assert wanted_id == str(session_id)
         assert wanted_user == str(user_id)
+        assert lock is True
         return chat_session, metadata
 
     async def chat_completion(*args, **kwargs):
