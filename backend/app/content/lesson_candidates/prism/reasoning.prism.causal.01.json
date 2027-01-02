@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.prism.causal.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "reasoning.analytical_reasoning",
   "title": "Evaluate causal confounder",
   "estimated_minutes": 20,
@@ -240,10 +240,23 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Two classes with more practice also use different books. What evidence would help isolate book effect?",
+      "objective": "Compare book and practice differences; identify evidence that could isolate the book effect.",
       "parameters": {
-        "prompt": "Two classes with more practice also use different books. What evidence would help isolate book effect?",
-        "model_inputs": {},
+        "prompt": "Compare book and practice differences; identify evidence that could isolate the book effect.",
+        "model_inputs": {
+          "observations": [
+            "Class A used the revised book, practiced for 6 hours, and averaged 82 on the assessment.",
+            "Class B used the earlier book, practiced for 2 hours, and averaged 70 on the assessment."
+          ],
+          "claim": "The revised book caused the higher assessment score.",
+          "model_name": "Book effect with practice-time confounding",
+          "presentation_recipe": "reasoning_evidence",
+          "causal_variables": {
+            "treatment": "Book version assigned",
+            "confounder": "Practice time and prior preparation",
+            "outcome": "Assessment score"
+          }
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
