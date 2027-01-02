@@ -4,6 +4,11 @@ const balances=[
   {key:"amount",label:"Deposit amount",initial:"5",help:"A whole number from 0 to 1000."},
 ];
 export const oopExperiments={
+  "kinetic.oop.extension.019.v3":{engine:"guardedWithdrawal",title:"Guard the account invariant",predictionLabel:"Predict the final balance",resultLabel:"Final balance",fields:[
+    {key:"balance",label:"Initial balance",initial:"50",help:"Use a nonnegative whole number."},
+    {key:"amount",label:"Withdrawal amount",initial:"70",help:"An excessive or negative withdrawal is rejected before mutation."},
+    {key:"mode",label:"Update method",initial:"guarded",help:"Compare guarded withdrawal with direct mutation."}]},
+
   "kinetic.oop.extension.016.v3":{engine:"javaMemberAccess",title:"Check private field access",predictionLabel:"Predict allowed or blocked",resultLabel:"Access",fields:[
     {key:"modifier",label:"Member modifier",initial:"private",help:"Try private, protected, package, or public."},
     {key:"context",label:"Caller context",initial:"same package",help:"Try declaring class, same package, outside subclass, or outside unrelated."}]},
