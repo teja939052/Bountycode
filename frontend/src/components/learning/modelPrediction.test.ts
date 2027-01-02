@@ -604,3 +604,14 @@ it("checks design principle and object collaboration boundaries",()=>{
  expect(runLab("deploymentFacade",{"build":"pass","test":"fail"}).result).toBe("build,test");
  expect(runLab("deploymentFacade",{"build":"pass","test":"pass"}).result).toBe("build,test,publish");
 });
+
+it("checks relational abstraction, independence and catalog estimates",()=>{
+ expect(runLab("externalProjection",{"role":"directory","person":"Anu","salary":"100"}).result).toBe("name");
+ expect(runLab("externalProjection",{"role":"payroll","person":"Anu","salary":"100"}).result).toBe("name,salary");
+ expect(runLab("storageAbstraction",{"layout":"heap","id":"2"}).result).toBe("Dev");
+ expect(runLab("storageAbstraction",{"layout":"btree","id":"2"}).result).toBe("Dev");
+ expect(runLab("logicalIndependence",{"layout":"single","id":"2"}).result).toBe("Dev,HR");
+ expect(runLab("logicalIndependence",{"layout":"split","id":"2"}).result).toBe("Dev,HR");
+ expect(runLab("catalogStatistics",{"rows":"1000","percent":"10"}).result).toBe(100);
+ expect(runLab("conceptualEnrollment",{"students":"1,2","courses":"10,20","enrollments":"1:10,1:20,2:10,3:10,1:10"}).result).toBe(3);
+});
