@@ -16,7 +16,7 @@ type SkillGraph = {
 };
 
 type Readiness = {
-  overall_readiness: number;
+  overall_readiness: number | null;
   readiness_level: string;
   category_scores: Record<string, number>;
   categories: Record<string, { score: number; weight: number; details?: Record<string, any> }>;
@@ -328,7 +328,7 @@ export default function SkillGraph() {
               {readiness && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    { label: "Overall Readiness", value: `${Math.round(readiness.overall_readiness)}%`, sub: readiness.readiness_level, color: "text-indigo-600" },
+                    { label: "Overall Readiness", value: readiness.overall_readiness == null ? "Not assessed" : `${Math.round(readiness.overall_readiness)}%`, sub: readiness.readiness_level, color: "text-indigo-600" },
                     { label: "Strong Domains", value: readiness.strong_domains_count, sub: "mastered areas", color: "text-emerald-600" },
                     { label: "Weak Areas", value: readiness.weak_areas_count, sub: "needs focus", color: "text-amber-600" },
                     { label: "Categories", value: Object.keys(readiness.category_scores || {}).length, sub: "tracked", color: "text-text-primary" },
