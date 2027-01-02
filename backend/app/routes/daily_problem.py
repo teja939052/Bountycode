@@ -67,12 +67,16 @@ async def _pick_problem(config: dict, day_key: str, session: AsyncSession):
     if not candidates:
         return None
     seed = int(hashlib.sha256(f"{day_key}:{config['topic']}:{config['difficulty']}".encode()).hexdigest(), 16)
-    candidate = candidates[seed % len(candidates)]
-    problem = await get_grading_question(candidate["id"], session=session)
-    if not isinstance(problem, dict) or problem.get("type") != "coding":
-        return None
-    visible, hidden = _stdio_cases(problem, include_hidden=True)
-    return problem if visible or hidden else None
+    offset = seed % len(candidates)
+    ordered = candidates[offset:] + candidates[:offset]
+    for candidate in ordered:
+        problem = await get_grading_question(candidate["id"], session=session)
+        if not isinstance(problem, dict) or problem.get("type") != "coding":
+            continue
+        visible, hidden = _stdio_cases(problem, include_hidden=True)
+        if visible or hidden:
+            return problem
+    return None
 
 
 @router.get("/today")
