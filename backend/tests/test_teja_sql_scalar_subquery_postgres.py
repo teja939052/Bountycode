@@ -821,3 +821,59 @@ async def test_failed_second_write_rolls_back_atomic_transfer():
     finally:
         await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         await connection.close()
+
+
+@pytest.mark.asyncio
+async def test_rank_peers_and_running_total_match_postgres_windows():
+    url=os.environ.get("SUPABASE_DB_URL","")
+    parsed=urlsplit(url)
+    cluster=os.environ.get("BOUNTYCODE_TEST_CLUSTER_NAME","")
+    if (parsed.scheme!="postgresql+asyncpg" or parsed.hostname not in {"127.0.0.1","localhost"}
+            or parsed.path!="/bountycode_test" or parsed.username!="bountyops_test"
+            or not cluster.startswith("bountycode-release-") or parsed.query or parsed.fragment):
+        pytest.fail("Use the maintained disposable PostgreSQL release runner")
+    connection=await asyncpg.connect(url.replace("postgresql+asyncpg://","postgresql://",1),timeout=10)
+    schema="teja_window_rank_"+uuid4().hex
+    rank_rows="10:80,11:NULL,12:20,13:80"
+    window_rows="A:10:80,A:12:20,A:13:80"
+    try:
+        identity=await connection.fetchrow(
+            "SELECT current_database(), current_user, host(inet_server_addr()), current_setting('cluster_name')")
+        assert tuple(identity)==("bountycode_test","bountyops_test",
+                                 os.environ["BOUNTYCODE_TEST_SERVER_ADDRESS"],cluster)
+        await connection.execute(f"CREATE SCHEMA {schema}")
+        await connection.execute(f"SET search_path TO {schema}")
+        await connection.execute("SET statement_timeout='5s'")
+        await connection.execute("CREATE TABLE orders(id integer PRIMARY KEY,amount integer)")
+        entries=[(int(order),None if amount=="NULL" else int(amount)) for order,amount in
+                 (row.split(":") for row in rank_rows.split(","))]
+        await connection.executemany("INSERT INTO orders VALUES ($1,$2)",entries)
+        sql={
+            "RANK":"SELECT id,RANK() OVER (ORDER BY amount DESC) AS position FROM orders WHERE amount IS NOT NULL ORDER BY id",
+            "DENSE_RANK":"SELECT id,DENSE_RANK() OVER (ORDER BY amount DESC) AS position FROM orders WHERE amount IS NOT NULL ORDER BY id",
+            "ROW_NUMBER":"SELECT id,ROW_NUMBER() OVER (ORDER BY amount ASC,id ASC) AS position FROM orders WHERE amount IS NOT NULL ORDER BY id",
+        }
+        actual={mode:[tuple(row.values()) for row in await connection.fetch(query)] for mode,query in sql.items()}
+        await connection.execute("CREATE TABLE window_rows(grp text NOT NULL,order_id integer PRIMARY KEY,amount integer NOT NULL)")
+        windows=[tuple([group,int(order),int(amount)]) for group,order,amount in
+                 (row.split(":") for row in window_rows.split(","))]
+        await connection.executemany("INSERT INTO window_rows VALUES ($1,$2,$3)",windows)
+        actual_window=await connection.fetch(
+            "SELECT grp,order_id,amount,SUM(amount) OVER (PARTITION BY grp ORDER BY order_id "
+            "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM window_rows ORDER BY grp,order_id")
+        proc=subprocess.run([
+            "node","--input-type=module","--eval",
+            "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+            "const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+            "const ranks=Object.fromEntries(['RANK','DENSE_RANK','ROW_NUMBER'].map(mode=>[mode,runLab('sqlRankPeers',{rows:input.rankRows,inspectId:'12',mode}).rows.map(row=>[row.id,row.rank])]));"
+            "const window=runLab('sqlWindowFrame',{rows:input.windowRows,mode:'ROWS',inspect:'3'});"
+            "console.log(JSON.stringify({ranks,window:window.rows.map(row=>[row.group,row.key,row.value,row.total])}));",ENGINE.as_uri(),
+        ],input=json.dumps({"rankRows":rank_rows,"windowRows":window_rows}),text=True,capture_output=True,check=True,timeout=15)
+        modeled=json.loads(proc.stdout)
+        for mode in sql:
+            assert actual[mode]==[tuple(row) for row in modeled["ranks"][mode]]
+        assert [(row["grp"],row["order_id"],row["amount"],row["running_total"]) for row in actual_window]==[
+            tuple(row) for row in modeled["window"]]==[("A",10,80,80),("A",12,20,100),("A",13,80,180)]
+    finally:
+        await connection.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+        await connection.close()
