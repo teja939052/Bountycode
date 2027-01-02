@@ -238,6 +238,7 @@ async def get_booking_history(
                 "scheduled_at": b.scheduled_at.isoformat() if isinstance(b.scheduled_at, datetime) else b.scheduled_at,
                 "duration_minutes": b.duration_minutes,
                 "score": b.score,
+                "ai_feedback": b.ai_feedback,
                 "type": b.interview_type,
                 "company": b.company,
                 "role": b.role,
@@ -445,6 +446,7 @@ async def submit_booking_answers(
             "status": "completed",
             "ai_feedback": {"answers": feedbacks, "overall_score": overall_score},
             "score": int(round(overall_score)),
+            "completed_at": now,
             "updated_at": now,
         },
     )
