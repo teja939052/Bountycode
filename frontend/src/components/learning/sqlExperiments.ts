@@ -258,6 +258,29 @@ export const sqlExperiments={
       {key:"candidate",label:"Candidate department ID",initial:"7",help:"Use an integer or NULL."},
       {key:"values",label:"IDs returned by the subquery",initial:"2,7,NULL",help:"Use comma-separated integer IDs, NULL, or no values. A nonmatch with a NULL result is UNKNOWN, so WHERE does not keep it."},
     ],
+  },,
+  "kinetic.sql.extension.066.v3":{
+    engine:"sqlSetUnion",
+    title:"Combine sets and remove duplicates",
+    predictionLabel:"Predict the number of rows after UNION",
+    predictionProjection:"union-row-count" as const,
+    resultLabel:"Distinct UNION rows",
+    fields:[
+      {key:"left",label:"First query values",initial:"1,2,2,4"},
+      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
+    ],
+  },,
+  "kinetic.sql.extension.065.v3":{
+    engine:"sqlAll",
+    title:"Compare a value with ALL subquery values",
+    predictionLabel:"Predict the ALL comparison (TRUE, FALSE, or UNKNOWN)",
+    predictionProjection:"all-comparison-truth" as const,
+    resultLabel:"ALL comparison truth",
+    fields:[
+      {key:"candidate",label:"Candidate value",initial:"10",help:"The comparison is candidate > ALL (subquery values). Use an integer or NULL."},
+      {key:"values",label:"Values returned by the subquery",initial:"2,5,9",help:"Use comma-separated integers and/or NULL, or leave empty to model an empty subquery."},
+    ],
   },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
