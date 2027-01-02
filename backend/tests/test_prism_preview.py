@@ -190,6 +190,29 @@ def test_successive_percentage_break_matches_current_base_changes():
     assert [node["value"] for node in view["nodes"]] == ["300", "360", "288"]
     assert [(edge["base"], edge["delta"]) for edge in view["edges"]] == [("300", "60"), ("360", "-72")]
 
+def test_speed_distance_break_matches_equal_distance_and_equal_time_traces():
+    package = _load("aptitude.speed_distance.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "two 60 km legs" in prompt and "two 1 h legs" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert [state["value"] for state in view["states"]] == ["2", "1", "120", "40"]
+    assert [state["value"] for state in view["contrast"]] == ["1", "1", "90", "45"]
+
+def test_data_interpretation_break_matches_zero_row_denominators():
+    package = _load("aptitude.data_interpretation.01")
+    assert package is not None
+    activity = package.activities[4]
+    prompt = activity.parameters["prompt"].lower()
+    assert "zero passes and zero failures" in prompt
+    assert "pass rate" in prompt and "share of all passes" in prompt
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert view["states"][3]["value"] == "75"
+    assert view["states"][5]["value"] == "60"
+    assert view["contrast"][3]["value"] == "undefined"
+    assert view["contrast"][5]["value"] == "0"
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
