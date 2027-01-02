@@ -393,6 +393,17 @@ def test_age_break_compares_equal_time_advance_and_progressive_hints():
     assert "4:6" in package.activities[4].hints[1]
 
 
+def test_percentage_and_data_interpretation_hints_follow_denominator_rules():
+    percentage = _load("aptitude.successive_percentage.01")
+    data = _load("aptitude.data_interpretation.01")
+    assert percentage is not None and data is not None
+    assert len(percentage.activities[0].hints) == 2
+    assert len(percentage.activities[6].hints) == 2
+    assert all(len(a.hints) >= 2 and len(set(a.hints)) == len(a.hints) for a in data.activities)
+    assert "0/0" in data.activities[4].hints[0]
+    assert "30 ÷ (30+20) = 60%" in data.activities[3].hints[1]
+
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
