@@ -42,3 +42,12 @@ test("only complete 20-sample schedule yields nearest-rank percentiles and speed
   assert.equal(report.complete,false);assert.equal(report.p95Ms,null);assert.equal(report.speedPass,false);
  }
 });
+
+test("instrumented method-entry evidence cannot qualify as a cold latency sample",()=>{
+ for(const mutate of [
+  r=>{r.diagnosticOnly=true},r=>{r.qualification=false},r=>{r.expectMethodProfile=true},
+  r=>{r.evidence[0].executionProfile={diagnosticOnly:true}},r=>{r.evidence[0].compilerProfile={diagnosticOnly:true}},
+ ]){const r=fixture();mutate(r);assert.throws(()=>extractColdSample(r,options("java")));}
+ const r=fixture();r.evidence[0].executionProfile=null;r.evidence[0].compilerProfile=null;
+ assert.equal(extractColdSample(r,options("java")).browserRunMs,23);
+});

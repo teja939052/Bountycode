@@ -56,6 +56,8 @@ if(primeJava&&(!resourceLimits||freshJava))throw Error("Prime certification requ
 const sharedJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
 if(sharedJavaModules&&(!splitJava||freshJava||!languages.includes("java")))throw Error("Module handoff requires persistent split Java");
 const expectMethodProfile=process.env.BOUNTYFORGE_EXPECT_METHOD_PROFILE==="true";
+const expectExecutionProfile=process.env.BOUNTYFORGE_EXPECT_EXECUTION_DIAGNOSTIC==="true";
+if(expectExecutionProfile&&(!loopbackHarness||!primeJava||expectMethodProfile||primeSpeedSamples||primeImmediateSamples))throw Error("Guest method entry diagnostics require only the isolated nine-case prime correctness schedule; no speed qualification");
 if(expectMethodProfile && (!splitJava||!languages.includes("java"))) throw Error("Method profile verification requires split Java");
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync,readFileSync}=await import("node:fs");
@@ -78,7 +80,7 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,earlyJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,earlyJavaModules,resourceLimits,expectMethodProfile,...(expectExecutionProfile?{diagnosticOnly:true,qualification:false}:{}),complete,oracleSha256,inventorySha256,ignoredCertificateErrors,primeJava,primePauseMs:primeJava?primePauseMs:null,loopbackHarness,
     primeSpeed:primeSpeedSamples?summarizePrimeSpeed(evidence,primeSpeedSamples,primeSpeedTargetMs):null,strictPrimeSpeed,
     primeImmediate:primeImmediateSamples?{scheduled:primeImmediateSamples,attempted:evidence.filter(r=>r.label.startsWith("prime:immediate ")).length,
       samples:evidence.filter(r=>r.label.startsWith("prime:immediate ")).map(r=>({label:r.label,pass:r.pass,browserRunMs:r.browserRunMs,guestVmPrepared:r.profile?.guestVmPrepared,guestVmWaitMs:r.profile?.guestVmWaitMs,guestVmFallback:r.profile?.guestVmFallback}))}:null,
@@ -163,7 +165,7 @@ async function run(language,code,stdin,precompile=false) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile,expectExecutionProfile})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuseJava=language==="java"&&splitJava;
     const reuse= reuseJava || (ccWarm&&(language==="c"||language==="cpp"));
@@ -181,34 +183,39 @@ async function run(language,code,stdin,precompile=false) {
     let helloRetry;
     let profile=null;
     let compilerProfile=null;
+    let executionProfile=null;
     let progress=[];
     let phases=[];
     let stages=[];
     const started=performance.now();
     const cleanup=(discard=false)=>{clearTimeout(timer);clearTimeout(handshake);clearInterval(helloRetry);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
-    const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,compilerProfile,progress,phases,stages});};
+    const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,compilerProfile,executionProfile,progress,phases,stages});};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...(primeJava?{prepareNext:true}:{})},host);}
+      if(e.data.type==="ready"&&!sent){if((language==="c"||language==="cpp")&&Boolean(e.data.ccSplitWorkers)!==expectCcSplit){fail("Requested C/C++ split mode not deployed");return;}if(reuseJava&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava||Boolean(e.data.javaExecutionDiagnostic)!==expectExecutionProfile||(primeJava&&e.data.javaPrimeVm!==true)||(earlyJavaModules&&e.data.javaEarlyModules!==true))){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});runSentAt=performance.now();frame.contentWindow.postMessage({protocol,type:precompile?"precompile":"run",id,language,code,stdin:precompile?"":stdin,...(primeJava?{prepareNext:true}:{})},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
       if(e.data.type==="runtime-stage"&&typeof e.data.stage==="string"&&e.data.stage.length<=100&&stages.length<256){const item={stage:e.data.stage,ms:Math.round(performance.now()-started)};stages.push(item);console.log("BOUNTYFORGE_STAGE "+JSON.stringify(item));}
       if(e.data.type==="runtime-compiler-profile" && e.data.record?.diagnosticOnly===true && e.data.record?.qualification===false) compilerProfile=e.data.record;
+      if(e.data.type==="runtime-execution-profile"){
+        if(!expectExecutionProfile||executionProfile!==null){fail("Unexpected or duplicate guest method profile");return;}
+        executionProfile=e.data.record;
+      }
       if(e.data.type==="phase") {
         phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
         console.log("BOUNTYFORGE_PHASE "+JSON.stringify({phase:e.data.phase}));
       }
-      if(e.data.type==="precompiled"&&precompile){cleanup();resolve({precompiled:true,profile,compilerProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
-      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124&&!(expectCcSplit&&ccWarm&&e.data.result?.cc_guest_timeout===true));resolve({result:e.data.result,profile,compilerProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
+      if(e.data.type==="precompiled"&&precompile){cleanup();resolve({precompiled:true,profile,compilerProfile,executionProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
+      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124&&!(expectCcSplit&&ccWarm&&e.data.result?.cc_guest_timeout===true));resolve({result:e.data.result,profile,compilerProfile,executionProfile,progress,phases,stages,browserRunMs:runSentAt===undefined?null:performance.now()-runSentAt});}
       if(e.data.type==="unavailable"){fail("runtime unavailable",e.data.result);}
     };
     const timer=setTimeout(()=>fail("host deadline exceeded"),315000);
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,earlyJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit,primeJava,precompile,expectExecutionProfile})]);
   } catch(error) {
     return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {
@@ -411,6 +418,19 @@ try {
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result,runEvidence);
         if(primeJava&&label.endsWith(" ready"))assertPreparedRunEvidence(runEvidence);
+        if(expectExecutionProfile){
+          const p=runEvidence.executionProfile;
+          if(result.success){
+            assert.ok(p&&p.diagnosticOnly===true&&p.qualification===false&&p.scope==="guest-main"&&p.executionCompleted===true&&!p.profileError,"Missing actual guest method entry record");
+            assert.equal(p.recordCap,8192);assert.ok(Number.isSafeInteger(p.recordedMethods)&&p.recordedMethods>0&&p.recordedMethods<=8192);
+            assert.ok(Number.isSafeInteger(p.entrypointEntries)&&p.entrypointEntries>=1,"Actual Main.main entry was not observed");
+            assert.ok(Number.isSafeInteger(p.interpreterEntries)&&p.interpreterEntries>0);
+            assert.ok(Array.isArray(p.top)&&p.top.length>0&&p.top.length<=24);
+            console.log("JAVA_GUEST_METHOD_COUNTS",JSON.stringify({label,record:p}));
+          }else if(label==="prime:compile failure"||label==="prime:loop timeout"){
+            assert.equal(p,null,"No completed invocation profile is possible for a compile failure or terminated guest");
+          }
+        }
         if(primeJava&&label==="prime:scanner first"){
           // Cold source may now overlap compiler work with an empty VM.
           // Accept either real path but do not count it as a warm speed sample.
@@ -469,12 +489,12 @@ try {
         if(label==="infinite loop"||label.endsWith(":infinite loop")||label==="cc:warm-infinite loop"||label==="security:execution timeout") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,browserRunMs:runEvidence.browserRunMs,precompiled:runEvidence.precompiled===true,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,progress:runEvidence.progress,phases:runEvidence.phases,stages:runEvidence.stages});
+        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,browserRunMs:runEvidence.browserRunMs,precompiled:runEvidence.precompiled===true,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,executionProfile:runEvidence.executionProfile,progress:runEvidence.progress,phases:runEvidence.phases,stages:runEvidence.stages});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
       } catch(error){
         failures++;
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,browserRunMs:runEvidence?.browserRunMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages,lifecycle:runEvidence?.lifecycle??[...lifecycle]});
+        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,browserRunMs:runEvidence?.browserRunMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,executionProfile:runEvidence?.executionProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages,lifecycle:runEvidence?.lifecycle??[...lifecycle]});
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
       saveReport();

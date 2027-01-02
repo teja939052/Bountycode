@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {readFileSync,writeFileSync} from "node:fs";
 import {patchRunnerStdin,patchRunnerSplit,patchRunnerLimits,patchRunnerStages} from "./split-runner-patch.mjs";
 import {patchPrimeExecution} from "./prime-execution-patch.mjs";
+import {patchGuestExecutionProfile} from "./guest-execution-profile-patch.mjs";
 import {addNoJshellGuard} from "./runtime-stamp.mjs";
 
 const [input,out]=process.argv.slice(2);
@@ -32,5 +33,19 @@ for(const source of [prepared,guarded]){
 }
 assert.throws(()=>patchPrimeExecution(cold.replace("enum Action {","enum NotAction {")),/anchor changed/);
 assert.throws(()=>patchPrimeExecution(prepared),/anchor changed/);
+// Opt-in diagnostic may change only the split invocation interval, not the
+// pristine preparation, compilation, second legacy invocation or result path.
+const diagnostic=patchGuestExecutionProfile(guarded);
+const start=guarded.indexOf('        emit(&json!({"id": id, "type": "phase", "phase": "running"}))?;\n        if let Err(error) = vm.invoke_main');
+const end=guarded.indexOf('        emit(&json!({"id": id, "type": "worker-stage", "stage": "execution-complete"}))?;',start);
+assert.ok(start>=0&&end>start);
+assert.equal(diagnostic.slice(0,start),guarded.slice(0,start));
+assert.ok(diagnostic.endsWith(guarded.slice(end)));
+assert.equal(diagnostic.split("vm.invoke_main(&[] as &[&str]).await").length,guarded.split("vm.invoke_main(&[] as &[&str]).await").length);
+assert.equal(diagnostic.split('execution_profile_checkpoint("bountyforge-guest-main")').length,2);
+assert.ok(diagnostic.indexOf('execution_profile_since(checkpoint)')>diagnostic.indexOf('let execution_result = vm.invoke_main'));
+assert.ok(diagnostic.includes('if let Err(error) = execution_result {\n            return report_vm_error(id, &vm, error).await;'));
+assert.throws(()=>patchGuestExecutionProfile(diagnostic),/anchor changed/);
+assert.throws(()=>patchGuestExecutionProfile(guarded.slice(0,start)+guarded.slice(end)),/anchor changed/);
 if(out)writeFileSync(out,guarded);
-console.log(JSON.stringify({pin:"bbdaa31e1c0761cb10c019d67e80d3484429f4e0",coldSha256:sha(cold),primeSha256:sha(prepared),guardedPrimeSha256:sha(guarded),sourceChecks:"passed",wasmCompiled:false},null,2));
+console.log(JSON.stringify({pin:"bbdaa31e1c0761cb10c019d67e80d3484429f4e0",coldSha256:sha(cold),primeSha256:sha(prepared),guardedPrimeSha256:sha(guarded),guestDiagnosticSha256:sha(diagnostic),sourceChecks:"passed",wasmCompiled:false},null,2));

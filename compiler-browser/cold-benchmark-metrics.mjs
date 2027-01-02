@@ -6,14 +6,14 @@ const sha=/^[a-f0-9]{64}$/;
 export function extractColdSample(report,{language,inventorySha256,app,host,expectedStaticJava=false,expectCcSplit=true}){
   if(!allowed.has(language)||!sha.test(inventorySha256)||report?.inventorySha256!==inventorySha256||
     report.app!==app||report.host!==host||report.browser!=="chromium"||report.mode!=="correctness"||
-    report.complete!==true||report.repetitions!==1||report.languages?.length!==1||report.languages[0]!==language||
+    report.diagnosticOnly===true||report.qualification===false||report.expectMethodProfile===true||report.complete!==true||report.repetitions!==1||report.languages?.length!==1||report.languages[0]!==language||
     report.loopbackHarness!==true||report.evidence?.length!==1||
     Boolean(report.staticJava)!==expectedStaticJava||Boolean(report.expectCcSplit)!==expectCcSplit){
     throw Error("Incomplete or mismatched first-run report");
   }
   const row=report.evidence[0];
   if(row.language!==language||row.label!=="stdin and standard libraries"||row.repetition!==1||
-     row.pass!==true||row.precompiled===true||row.result?.success!==true||row.result.exit_code!==0||
+     row.compilerProfile!=null||row.executionProfile!=null||row.pass!==true||row.precompiled===true||row.result?.success!==true||row.result.exit_code!==0||
      row.result.stdout?.trim()!=="42"||!finite(row.browserRunMs)||!finite(row.durationMs)){
     throw Error("First-run fixture failed or missing actual browser timing");
   }

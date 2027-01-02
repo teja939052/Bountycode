@@ -11,6 +11,7 @@ import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
 import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-static-compiler.mjs";
 import {patchRunnerStdin,patchRunnerSplit,patchRunnerLimits,patchRunnerStages} from "./java/split-runner-patch.mjs";
 import {patchPrimeExecution} from "./java/prime-execution-patch.mjs";
+import {patchGuestExecutionProfile} from "./java/guest-execution-profile-patch.mjs";
 import {matchCachedRunner, addNoJshellGuard} from "./java/runtime-stamp.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
@@ -30,6 +31,8 @@ const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
 if(shareJavaModules && (!splitJava || freshJava || skipJava)) throw Error("Module handoff requires persistent split compiler workers");
 const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="true";
 const profileJava=process.env.BOUNTYFORGE_JAVA_PROFILE_METHODS==="true";
+const profileGuestJava=process.env.BOUNTYFORGE_JAVA_PROFILE_EXECUTION==="true";
+if(profileGuestJava&&(!primeJava||profileJava||reuseRistrettoRuntime))throw Error("Guest method profiling requires a new disposable prime Java build, without compiler profiling");
 if(profileJava && (!splitJava || freshJava || skipJava)) throw Error("Java method profiling requires persistent split compiler workers");
 if(reuseJavaFileManager && (!splitJava || freshJava || skipJava)) throw Error("Java file-manager reuse requires persistent split compiler workers");
 if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
@@ -59,6 +62,7 @@ const parentSuffixes=(process.env.BOUNTYFORGE_PARENT_SUFFIXES||"").split(",").fi
   return value.toLowerCase();
 });
 if(!parents.length) throw new Error("Set BOUNTYFORGE_PARENTS to allowed application origins.");
+if(profileGuestJava&&(parentSuffixes.length||parents.some(origin=>new URL(origin).hostname!=="127.0.0.1")))throw Error("Guest method profiling is restricted to exact HTTPS loopback parents");
 if (existsSync(out) && readdirSync(out).length) throw new Error("Build into a new or empty output directory.");
 mkdirSync(out,{recursive:true});
 cpSync(join(root,"host"),out,{recursive:true});
@@ -116,7 +120,7 @@ try {
     const profileSource="ristretto_vm/src/execution_profile.rs";
     const runnerCargo="web/runner/Cargo.toml";
     run("git",["restore","--source=HEAD","--",profileSource,runnerCargo],upstream);
-    if(profileJava){
+    if(profileJava||profileGuestJava){
       if(RISTRETTO_REF!=="bbdaa31e1c0761cb10c019d67e80d3484429f4e0") throw Error("Method profiling requires pinned bbdaa31");
       replaceOnce(join(upstream,runnerCargo),
         'ristretto_vm = { path = "../../ristretto_vm", default-features = false }',
@@ -280,13 +284,14 @@ try {
       cpSync(join(root,"java/module-handoff.mjs"),join(web,"shared/module-handoff.mjs"));
       cpSync(join(root,"java/module-handoff.d.mts"),join(web,"shared/module-handoff.d.mts"));
       writeFileSync(rust,patchPrimeExecution(readFileSync(rust,"utf8").replace(/\r\n/g,"\n")));
+      if(profileGuestJava)writeFileSync(rust,patchGuestExecutionProfile(readFileSync(rust,"utf8")));
       cpSync(join(root,"java/primed-execution-worker.ts"),join(web,"shared/runner.worker.ts"));
     }
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"host/bountyforge/runtime-trace.mjs"),join(entry,"runtime-trace.mjs"));
     cpSync(join(root,"java/runtime-trace.d.mts"),join(entry,"runtime-trace.d.mts"));
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-      writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)).replace("__BOUNTYFORGE_PRIME_VM__",JSON.stringify(primeJava)).replace("__BOUNTYFORGE_EARLY_MODULES__",JSON.stringify(earlyJavaModules)));
+      writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)).replace("__BOUNTYFORGE_PRIME_VM__",JSON.stringify(primeJava)).replace("__BOUNTYFORGE_EARLY_MODULES__",JSON.stringify(earlyJavaModules)).replace("__BOUNTYFORGE_EXECUTION_DIAGNOSTIC__",JSON.stringify(profileGuestJava)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,process.platform==="win32"?"node_modules/.bin/tsc.cmd":"node_modules/.bin/tsc"))) run(npmCommand,[...npmPrefix,"ci"],web);
@@ -337,8 +342,8 @@ try {
       const classes=join(bridge,"classes/org/ristretto/compiler");
       for(const name of readdirSync(classes).sort()) if(name.endsWith(".class")) runtimeHashParts.push(name,readFileSync(join(classes,name)));
     }
-    if(profileJava){
-      runtimeHashParts.push("java-method-profile-v1");
+    if(profileJava||profileGuestJava){
+      runtimeHashParts.push(profileGuestJava?"java-guest-method-profile-v1":"java-method-profile-v1");
       runtimeHashParts.push(readFileSync(join(upstream,profileSource)));
       runtimeHashParts.push(readFileSync(join(upstream,runnerCargo)));
     }
@@ -359,9 +364,9 @@ try {
       const cached=existsSync(runtimeStamp)?readFileSync(runtimeStamp,"utf8").trim():"missing";
       const runnerBytes=readFileSync(rust);
       const runnerLf=runnerBytes.toString("utf8").replace(/\r\n/g,"\n");
-      const simpleStamp=!reuseJavaFileManager&&!profileJava;
+      const simpleStamp=!reuseJavaFileManager&&!profileJava&&!profileGuestJava;
       console.error(JSON.stringify({reason:"Java runtime build mismatch",cached,expected:runtimeKey,
-        upstream:RISTRETTO_REF,root:RISTRETTO_ROOT,splitJava,limitJava,reuseJdkImage,reuseJavaFileManager,profileJava,
+        upstream:RISTRETTO_REF,root:RISTRETTO_ROOT,splitJava,limitJava,reuseJdkImage,reuseJavaFileManager,profileJava,profileGuestJava,
         runnerSha256:createHash("sha256").update(runnerBytes).digest("hex"),
         ...(simpleStamp?{lfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf).digest("hex"),
           crlfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf.replace(/\n/g,"\r\n")).digest("hex")}:{})

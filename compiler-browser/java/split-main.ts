@@ -14,6 +14,7 @@ const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
 const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
 const primeVm: boolean = __BOUNTYFORGE_PRIME_VM__;
 const earlyModules: boolean = __BOUNTYFORGE_EARLY_MODULES__;
+const executionDiagnostic: boolean = __BOUNTYFORGE_EXECUTION_DIAGNOSTIC__;
 const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21:"+ (staticCompilerPath??"legacy");
@@ -163,7 +164,37 @@ function disposeRuntime() {
 }
 addEventListener("pagehide",disposeRuntime);
 addEventListener("visibilitychange",()=>{if(document.hidden)dropSpareExecution();});
-const capabilities={type:"ready",javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaEarlyModules:earlyModules,javaStaticCompiler:staticCompilerPath!==null};
+// Bounded projection of trusted guest method counts. This is never a learner
+// execution trace, operation count, timing/qualification result or grading input.
+function guestMethodRecord(raw: any) {
+  if(raw.diagnosticOnly!==true||raw.qualification!==false||raw.scope!=="guest-main"||typeof raw.executionCompleted!=="boolean")return null;
+  const base={diagnosticOnly:true,qualification:false,scope:"guest-main",executionCompleted:raw.executionCompleted};
+  if(raw.profileError===true)return {...base,profileError:true};
+  const count=(v:unknown):v is number=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0;
+  if(raw.recordCap!==8192||!count(raw.recordedMethods)||raw.recordedMethods>8192||
+     raw.possiblyTruncated!==(raw.recordedMethods===8192)||
+     !count(raw.interpreterEntries)||!count(raw.intrinsicEntries)||!count(raw.compiledEntries)||!count(raw.entrypointEntries)||
+     !Array.isArray(raw.top)||raw.top.length>Math.min(24,raw.recordedMethods))return null;
+  const total=raw.interpreterEntries+raw.intrinsicEntries+raw.compiledEntries;
+  if(!count(total)||raw.entrypointEntries>total)return null;
+  const text=(v:unknown,max:number):v is string=>typeof v==="string"&&v.length>0&&v.length<=2*max;
+  let prior=Infinity, i=0, n=0, c=0;
+  const top=[];
+  for(const row of raw.top){
+    if(!row||!text(row.class,160)||!text(row.name,96)||!text(row.descriptor,160)||
+       !count(row.interpreterEntries)||!count(row.intrinsicEntries)||!count(row.compiledEntries))return null;
+    const entries=row.interpreterEntries+row.intrinsicEntries+row.compiledEntries;
+    if(!count(entries)||entries===0||entries>prior)return null;
+    prior=entries;i+=row.interpreterEntries;n+=row.intrinsicEntries;c+=row.compiledEntries;
+    top.push({class:row.class,name:row.name,descriptor:row.descriptor,interpreterEntries:row.interpreterEntries,intrinsicEntries:row.intrinsicEntries,compiledEntries:row.compiledEntries});
+  }
+  if(i>raw.interpreterEntries||n>raw.intrinsicEntries||c>raw.compiledEntries||
+     (total>0&&top.length===0))return null;
+  return {...base,recordCap:8192,recordedMethods:raw.recordedMethods,possiblyTruncated:raw.possiblyTruncated,
+    interpreterEntries:raw.interpreterEntries,intrinsicEntries:raw.intrinsicEntries,compiledEntries:raw.compiledEntries,
+    entrypointEntries:raw.entrypointEntries,top};
+}
+const capabilities={type:"ready",javaExecutionDiagnostic:executionDiagnostic,javaSplitWorkers:true,javaDraftPrecompile:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaPrimeVm:primeVm,javaEarlyModules:earlyModules,javaStaticCompiler:staticCompilerPath!==null};
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -196,6 +227,7 @@ addEventListener("message", async (event: MessageEvent) => {
   let phaseAt=started;
   const prepEnd=started+240000;
   const profile: Record<string,number>={};
+  let executionProfileSent=false;
   function phaseChange(next: string, publicPhase?: string) {
     const now=performance.now();
     profile[phase+"Ms"]=(profile[phase+"Ms"]||0)+Math.round(now-phaseAt);
@@ -306,6 +338,16 @@ addEventListener("message", async (event: MessageEvent) => {
       if(raw.type==="worker-stage"){
         const prefix=worker===compiler?"compiler":"execution";
         if(typeof raw.stage==="string"){profile[prefix+"Stage_"+raw.stage]=Math.round(performance.now()-started);send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});}
+        return;
+      }
+      if(raw.type==="execution-method-profile"){
+        if(executionDiagnostic&&worker===execution&&phase==="running"&&!executionProfileSent){
+          const record=guestMethodRecord(raw);
+          if(record&&JSON.stringify(record).length<=65536){
+            executionProfileSent=true;
+            send(origin,{type:"runtime-execution-profile",id:m.id,record});
+          }
+        }
         return;
       }
       if(raw.type==="compiler-method-profile"){

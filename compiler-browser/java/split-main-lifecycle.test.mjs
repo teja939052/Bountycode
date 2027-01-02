@@ -14,7 +14,7 @@ const origin="https://student.example";
 const source="public class Main { public static void main(String[] args) { System.out.println(42); } }";
 const changed=source.replace("42","43");
 const classBytes=[202,254,186,190,0,0,0,65,0,1];
-function setup({hidden=false,staticCompiler=null,primeVm=false,earlyModules=false,rejectModuleClone=false,compileCachedModule=(_name,bytes)=>WebAssembly.compile(bytes),deviceMemory=8,hardwareConcurrency=8,loadRuntime}={}) {
+function setup({hidden=false,staticCompiler=null,primeVm=false,earlyModules=false,executionDiagnostic=false,rejectModuleClone=false,compileCachedModule=(_name,bytes)=>WebAssembly.compile(bytes),deviceMemory=8,hardwareConcurrency=8,loadRuntime}={}) {
   const events=[],workers=[],messages=[],timers=new Map();
   let timerId=0,clock=0,loads=0;
   const parent={postMessage(message,target){messages.push({message,target});}};
@@ -30,7 +30,7 @@ function setup({hidden=false,staticCompiler=null,primeVm=false,earlyModules=fals
     __BOUNTYFORGE_PARENTS__:[origin],__BOUNTYFORGE_PARENT_SUFFIXES__:[],
     __BOUNTYFORGE_FRESH_REACTOR__:false,__BOUNTYFORGE_SHARE_MODULES__:false,
     __BOUNTYFORGE_PERSISTENT_ASSETS__:false,__BOUNTYFORGE_RESOURCE_LIMITS__:false,
-    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,__BOUNTYFORGE_EARLY_MODULES__:earlyModules,
+    __BOUNTYFORGE_STATIC_COMPILER__:staticCompiler,__BOUNTYFORGE_PRIME_VM__:primeVm,__BOUNTYFORGE_EARLY_MODULES__:earlyModules,__BOUNTYFORGE_EXECUTION_DIAGNOSTIC__:executionDiagnostic,
     navigator:{deviceMemory,hardwareConcurrency},
     Worker,parent,document,location:{href:"https://runtime.example/ristretto/bountyforge/"},
     URL,TextEncoder,Uint8Array,crypto:webcrypto,WebAssembly,
@@ -479,4 +479,52 @@ test("verified runtime failure after AOT compile reports unavailable without gue
   assert.equal(h.workers.length,1);
   assert.equal(h.received("static-runtime-error","unavailable").length,1);
   assert.equal(h.received("static-runtime-error","result").length,0);
+});
+
+// These deterministic workers test only bridge isolation and record validation;
+// real method counts must come from the packaged diagnostic browser workflow.
+test("guest profiling is default-off, bound to one actual guest ID and running phase, and rejects malformed records",async()=>{
+  const profile={
+    type:"execution-method-profile",diagnosticOnly:true,qualification:false,scope:"guest-main",executionCompleted:true,
+    recordCap:8192,recordedMethods:20,possiblyTruncated:false,interpreterEntries:12,intrinsicEntries:3,compiledEntries:0,entrypointEntries:1,
+    top:[{class:"Main",name:"f",descriptor:"(I)I",interpreterEntries:5,intrinsicEntries:0,compiledEntries:0},
+      {class:"Main",name:"main",descriptor:"([Ljava/lang/String;)V",interpreterEntries:1,intrinsicEntries:0,compiledEntries:0}],
+  };
+  for(const executionDiagnostic of [false,true]){
+    const h=setup({executionDiagnostic});
+    assert.equal(h.messages[0].message.javaExecutionDiagnostic,executionDiagnostic);
+    await h.request("run","profile");
+    const compiler=h.workers[0];
+    compiler.emit({...profile,id:compiler.last().id});
+    assert.equal(h.received("profile","runtime-execution-profile").length,0);
+    h.compile(compiler);
+    await new Promise(resolve=>setImmediate(resolve));
+    const guest=h.workers.find(w=>w.last()?.action==="run");
+    assert.ok(guest,"Expected actual split run request");
+    const id=guest.last().id;
+    guest.emit({...profile,id});
+    assert.equal(h.received("profile","runtime-execution-profile").length,0,"No before-running record");
+    guest.emit({type:"phase",id,phase:"running"});
+    for(const bad of [
+      {...profile,id:id+1},{...profile,id,scope:"compiler"},{...profile,id,qualification:true},
+      {...profile,id,recordedMethods:8193},{...profile,id,possiblyTruncated:true},{...profile,id,entrypointEntries:16},
+      {...profile,id,top:[{...profile.top[0],interpreterEntries:13}]},
+      {...profile,id,top:[...profile.top].reverse()},
+      {...profile,id,top:[{...profile.top[0],descriptor:"x".repeat(321)}]},
+    ])guest.emit(bad);
+    assert.equal(h.received("profile","runtime-execution-profile").length,0);
+    guest.emit({...profile,id,untrustedExtra:"not forwarded",top:profile.top.map(row=>({...row,rawAddress:42}))});
+    guest.emit({...profile,id});
+    const forwarded=h.received("profile","runtime-execution-profile");
+    assert.equal(forwarded.length,executionDiagnostic?1:0);
+    if(executionDiagnostic){
+      const {type,...expected}=profile;
+      assert.deepEqual(JSON.parse(JSON.stringify(forwarded[0].record)),expected);
+    }
+    guest.emit({type:"output",id,stream:"stdout",text:"42"});
+    guest.emit({type:"done",id,exitCode:0});
+    assert.equal(h.received("profile","result")[0].result.stdout,"42");
+    guest.emit({...profile,id});
+    assert.equal(h.received("profile","runtime-execution-profile").length,executionDiagnostic?1:0);
+  }
 });
