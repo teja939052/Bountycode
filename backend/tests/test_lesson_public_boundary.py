@@ -30,3 +30,21 @@ def test_list_assessment_redaction():
         {"question": "Q", "answer": "A", "feedback": "private", "hint": "private"}
     ]})
     assert result["assessment"] == [{"question": "Q"}]
+
+
+def test_hidden_test_payloads_never_cross_public_boundary():
+    source = {"steps": [
+        {"step_type": "code_lab", "hidden_tests": 3},
+        {"step_type": "code_lab", "hidden_tests": [{"input": "secret", "expected": "secret"}],
+         "nested": {"private_solution": "secret", "private_solutions": ["secret"]}},
+        {"hidden_tests": {"case": "secret"}},
+        {"hidden_tests": True},
+    ]}
+    original = deepcopy(source)
+    public = public_lesson_content(source)
+    assert source == original
+    assert public["steps"][0]["hidden_tests"] == 3
+    assert "hidden_tests" not in public["steps"][1]
+    assert public["steps"][1]["nested"] == {}
+    assert "hidden_tests" not in public["steps"][2]
+    assert "hidden_tests" not in public["steps"][3]

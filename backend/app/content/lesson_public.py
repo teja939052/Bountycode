@@ -13,7 +13,7 @@ _PRIVATE_KEYS = frozenset({
     "expected_assignment", "expected_output", "expected_result", "expected_query",
     "schema_ddl", "seed_inserts", "formative_sql_labs", "expected_answer",
     "hidden_testcases", "hidden_test_cases", "private_data",
-    "solution", "solutions", "answer_key", "grading_key",
+    "solution", "solutions", "private_solution", "private_solutions", "answer_key", "grading_key",
     "misconception_feedback", "fix_steps", "correctIndex", "tests",
     "correctAnswer", "correctOrder", "hiddenTests", "hiddenTestCases",
     "expected_failure", "reference_solution", "deterministic_answer_key", "correct_answers", "answer_keys", "private_tests", "grading", "is_correct", "isCorrect", "test_cases", "rubric", "correct_option", "expected_value",
@@ -26,6 +26,9 @@ def _redact(value: Any) -> Any:
             key: _redact(child)
             for key, child in value.items()
             if key not in _PRIVATE_KEYS
+            # Legacy lessons use this field for a count. Never expose actual
+            # test cases if a producer supplies a list or object instead.
+            and (key != "hidden_tests" or (type(child) is int and child >= 0))
         }
     if isinstance(value, list):
         return [_redact(child) for child in value]
