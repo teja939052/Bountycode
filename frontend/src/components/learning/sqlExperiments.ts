@@ -156,6 +156,18 @@ export const sqlExperiments:Readonly<Record<string,TeachingCapabilityProfile>>={
     ],
   },
 
+  "kinetic.sql.extension.088.v3":{
+    engine:"sqlRankPeers",
+    title:"Number tied orders deterministically",
+    predictionLabel:"Predict ROW_NUMBER for the selected order ID",
+    predictionProjection:"rank-peer-position",
+    resultLabel:"Selected row number",
+    fields:[
+      {key:"rows",label:"Order ID:amount rows",initial:"10:80,11:NULL,12:20,13:80",help:"NULL amounts are excluded. Rows order by amount ascending, then ID to break ties."},
+      {key:"inspectId",label:"Order ID to inspect",initial:"13",help:"The output list is shown by ID after row numbers are assigned."},
+      {key:"mode",label:"Ranking function",initial:"ROW_NUMBER",help:"ROW_NUMBER gives each row a distinct position; the order ID makes equal-amount ties deterministic."},
+    ],
+  },
   "kinetic.sql.extension.087.v3":{
     engine:"sqlRankPeers",
     title:"Rank distinct order amounts without gaps",

@@ -488,3 +488,10 @@ it("keeps RANK gaps distinct from DENSE_RANK and excludes NULL",()=>{
  expect(dense.rows.map(({id,rank})=>[id,rank])).toEqual([[10,1],[12,2],[13,1]]);
  expect(dense.frames[0].detail).toContain("without gaps");
 });
+
+it("assigns deterministic ROW_NUMBER values to tied amounts",()=>{
+ const model=runLab("sqlRankPeers",{rows:"10:80,11:NULL,12:20,13:80",inspectId:"13",mode:"ROW_NUMBER"});
+ expect(model.result).toBe(3);
+ expect(model.rows.map(({id,rank})=>[id,rank])).toEqual([[10,2],[12,1],[13,3]]);
+ expect(model.frames[0].detail).toContain("ID tie-breaker");
+});

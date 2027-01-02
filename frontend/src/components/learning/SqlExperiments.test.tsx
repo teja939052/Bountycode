@@ -446,3 +446,11 @@ it("renders DENSE_RANK without skipped positions",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected order rank: 2");
   expect(screen.getByRole("region",{name:"Rank distinct order amounts without gaps"})).toBeTruthy();
 });
+
+it("renders deterministic ROW_NUMBER values for tied amounts",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.088.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict ROW_NUMBER for the selected order ID"),{target:{value:"3"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected row number: 3");
+  expect(screen.getByRole("region",{name:"Number tied orders deterministically"})).toBeTruthy();
+});
