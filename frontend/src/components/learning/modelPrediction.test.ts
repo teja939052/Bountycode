@@ -67,3 +67,31 @@ it("compares relationship matching with the larger Cartesian product",()=>{
  expect(cross.result).toHaveLength(12);
  expect(projectPrediction(cross,"join-row-count")).toBe(12);
 });
+
+
+it("keeps every left customer and marks missing orders NULL",()=>{
+ const model=runLab("sqlJoin",{left:"1,2,3",right:"1,1,3",mode:"LEFT"});
+ expect(model.result).toEqual([[1,1],[1,1],[2,null],[3,3]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+ expect(model.frames.at(-1).rows).toContainEqual([2,null]);
+});
+
+
+it("keeps left rows when right-side status and amount ON conditions reject orders",()=>{
+ const model=runLab("sqlJoin",{
+  left:"1,2,3,4",
+  right:"1:80:paid,1:NULL:pending,2:20:paid,4:80:paid",
+  onStatus:"paid",
+  minimumRightAmount:"50",
+  mode:"LEFT",
+ });
+ expect(model.frames[0].title).toBe("ON");
+ expect(model.result).toEqual([[1,[1,80,"paid"]],[2,null],[3,null],[4,[4,80,"paid"]]]);
+ expect(projectPrediction(model,"join-row-count")).toBe(4);
+ expect(model.frames[0].rows).toEqual([
+  [1,80,"paid","keep match"],
+  [1,null,"pending","filter out"],
+  [2,20,"paid","filter out"],
+  [4,80,"paid","keep match"],
+ ]);
+});

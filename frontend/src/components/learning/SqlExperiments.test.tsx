@@ -104,3 +104,21 @@ it("contrasts a relationship join with the accidental Cartesian product",async()
   fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Joined row count: 12");
 });
+
+
+it("shows unmatched left rows with NULL on the right",async()=>{
+  render(<ConceptExperiment skill="sql.left_join" lessonId="kinetic.sql.extension.050.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of customer rows retained"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
+  expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
+});
+
+
+it("retains customers without qualifying ON matches and shows NULL",async()=>{
+  render(<ConceptExperiment skill="sql.left_join" lessonId="kinetic.sql.extension.051.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the number of customer rows retained"),{target:{value:"4"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customer rows retained: 4");
+  expect(screen.getAllByText("NULL").length).toBeGreaterThan(0);
+});
