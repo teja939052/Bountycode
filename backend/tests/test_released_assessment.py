@@ -203,6 +203,22 @@ async def test_catalog_passes_persisted_exposures_into_reserved_inventory(contex
     inventory.assert_awaited_once_with(session, None, seen_families={"persisted-choice-fingerprint"})
 
 @pytest.mark.asyncio
+async def test_catalog_keeps_own_active_reservation_visible_after_exposure_filter(context, monkeypatch):
+    uid, row, q, session, _ = context
+    row.simulation_states = assessment.record_exposure(row.simulation_states, q)
+    monkeypatch.setattr(assessment, "reserved_assessment_items", AsyncMock(return_value=[]))
+    monkeypatch.setattr(assessment, "_sessions", AsyncMock(return_value=[row]))
+    monkeypatch.setattr(assessment, "_languages", AsyncMock(return_value=["python"]))
+    monkeypatch.setattr(assessment, "_seen", AsyncMock(return_value=set()))
+    monkeypatch.setattr(assessment, "_seen_families", AsyncMock(return_value={"own-fingerprint"}))
+    monkeypatch.setattr(assessment, "family_conflict", AsyncMock(return_value=False))
+    monkeypatch.setattr(assessment, "get_grading_question", AsyncMock(return_value=q))
+    session.execute.return_value = SimpleNamespace(scalars=lambda: SimpleNamespace(all=lambda: ["python.variables"]))
+    result = await assessment.catalog(session, uid)
+    assert result[0]["active_session_id"] == str(row.id)
+    assert result[0]["available"] == 1
+
+@pytest.mark.asyncio
 async def test_exact_exposure_alias_with_different_family_blocks_grade(context):
     uid, row, q, session, writer = context
     q["cognitive_mapping"] = {"review_status": "HUMAN_REVIEWED", "version": "fixture-v1",
