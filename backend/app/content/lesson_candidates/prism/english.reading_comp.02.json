@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "english.reading_comp.02",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "verbal.reading_comprehension",
   "title": "Textual evidence and inference",
   "estimated_minutes": 20,
@@ -312,7 +312,29 @@
       "objective": "A memo says two teams tested a process, both completed tasks sooner, and error rate was not recorded. Classify a claim of fewer errors.",
       "parameters": {
         "prompt": "A memo says two teams tested a process, both completed tasks sooner, and error rate was not recorded. Classify a claim of fewer errors.",
-        "model_inputs": {},
+        "model_inputs": {
+          "passage": "Two classes tested a revised process. Both classes completed assigned tasks sooner. The memo did not record error rates.",
+          "claims": [
+            "The revised process caused the faster completion.",
+            "Errors fell after the change."
+          ],
+          "model_name": "Transfer: separate outcome evidence from missing measures",
+          "presentation_recipe": "language_evidence",
+          "evidence_annotations": [
+            {
+              "claim": "The revised process caused the faster completion.",
+              "status": "Not established",
+              "evidence": "Both classes completed assigned tasks sooner.",
+              "rationale": "The memo reports a change during the test but gives no comparison that isolates the process as the cause."
+            },
+            {
+              "claim": "Errors fell after the change.",
+              "status": "Not established",
+              "evidence": "The memo did not record error rates.",
+              "rationale": "A missing error measure cannot support a decrease or prove an increase."
+            }
+          ]
+        },
         "presentation_recipe": "language_evidence",
         "response_mode": "explain",
         "mode": "reading_comprehension",
