@@ -439,3 +439,22 @@ def test_past_and_future_perfect_contrasts_have_distinct_event_models():
 class TestTenseEvidence(unittest.TestCase):
     def test_future_contrast_uses_future_reference_and_future_perfect(self):
         test_past_and_future_perfect_contrasts_have_distinct_event_models()
+
+
+def test_email_reply_examples_preserve_request_without_inventing_completion():
+    package = _load("english.email_etiquette.01")
+    assert package is not None
+    predict = package.activities[2]
+    hidden = teaching_view(predict.parameters)["evidence_frames"]
+    assert not any("Draft reply" in str(frame) for frame in hidden)
+    revealed = teaching_view(predict.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    examples = [frame["cells"] for frame in revealed if len(frame["cells"]) == 2 and frame["cells"][0]["label"] == "Draft reply"]
+    assert len(examples) == 2
+    assert "Thursday noon" in examples[0][0]["value"]
+    assert "before Wednesday ends" in examples[0][0]["value"]
+    assert "not establish that the work is finished" in examples[1][1]["value"]
+
+
+class TestEmailEtiquetteEvidence(unittest.TestCase):
+    def test_reply_examples_are_post_prediction_and_condition_aware(self):
+        test_email_reply_examples_preserve_request_without_inventing_completion()
