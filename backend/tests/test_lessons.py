@@ -134,12 +134,32 @@ async def test_individual_step_route_never_returns_grading_keys(authored, monkey
         "repair_steps": ["Use option B."],
     })
     monkeypatch.setattr(lesson_route, "get_lesson_dict", lambda slug: raw if slug == "fixture" else None)
+    monkeypatch.setattr(lesson_route, "lesson_available", lambda *args, **kwargs: True)
 
     result = await lesson_route.get_step("fixture", "assessment-private", user={"id": "student"})
     assert result["step_key"] == "assessment-private"
     assert_no_private(result["step"])
     assert "explanation" not in result["step"]
     assert "repair_steps" not in result["step"]
+
+
+@pytest.mark.asyncio
+async def test_legacy_lesson_routes_refuse_unreleased_content(monkeypatch):
+    from fastapi import HTTPException
+    from app.routes import lesson as lesson_route
+
+    raw = {"slug": "unreleased-fixture", "title": "Unreleased", "trust_status": "UNVERIFIED",
+           "publication_status": "UNPUBLISHED", "version": "v1", "steps": []}
+    monkeypatch.setattr(lesson_route, "get_lesson_dict", lambda slug: raw if slug == "unreleased-fixture" else None)
+    monkeypatch.setattr(lesson_route, "preview_enabled", lambda: False)
+
+    with pytest.raises(HTTPException) as error:
+        await lesson_route.get_lesson("unreleased-fixture", user={"id": "student"})
+    assert error.value.status_code == 404
+
+    with pytest.raises(HTTPException) as error:
+        await lesson_route.get_step("unreleased-fixture", "private-step", user={"id": "student"})
+    assert error.value.status_code == 404
 
 
 @pytest.mark.asyncio
