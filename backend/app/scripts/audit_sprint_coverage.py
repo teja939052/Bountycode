@@ -288,12 +288,24 @@ def package_inventory(directory: Path, skill_ids: set[str],
         raise ValueError("canonical skill set unavailable")
     rows = []
     schema_diagnostics = {}
+    semantic_diagnostics = {}
     for path in sorted(directory.glob("*.json")):
         raw = path.read_bytes()
         content_hash = sha256_bytes(raw)
         if cache is not None:
             cached = cache.get(path.name, content_hash)
             if cached is not None and "schema_rejected" not in cached.get("structural_errors", []):
+                # Re-run semantic validation for cached rows with issues so the
+                # report can expose field locations without caching message text.
+                if cached.get("semantic_error_count", 0) or cached.get("semantic_warning_count", 0):
+                    package = LessonPackage.model_validate_json(raw)
+                    semantic = validate_semantic(package)
+                    if semantic:
+                        semantic_diagnostics[path.name] = sorted(
+                            [{"activity_id": issue.activity_id, "field_path": issue.field_path,
+                              "severity": issue.severity} for issue in semantic],
+                            key=lambda issue: (issue["severity"], issue["activity_id"], issue["field_path"]),
+                        )
                 rows.append(cached)
                 continue
         row = {"file": path.name, "sha256": content_hash, "structural_errors": [],
@@ -329,6 +341,12 @@ def package_inventory(directory: Path, skill_ids: set[str],
                 semantic = validate_semantic(package)
                 row["semantic_error_count"] = sum(e.severity == "error" for e in semantic)
                 row["semantic_warning_count"] = sum(e.severity == "warning" for e in semantic)
+                if semantic:
+                    semantic_diagnostics[path.name] = sorted(
+                        [{"activity_id": issue.activity_id, "field_path": issue.field_path,
+                          "severity": issue.severity} for issue in semantic],
+                        key=lambda issue: (issue["severity"], issue["activity_id"], issue["field_path"]),
+                    )
             except (ValueError, TypeError, KeyError, AttributeError, IndexError, ArithmeticError):
                 row["structural_errors"].append("semantic_validator_rejected")
         # Exceptions from the semantic validator require real re-execution.
@@ -362,6 +380,10 @@ def package_inventory(directory: Path, skill_ids: set[str],
             ],
             "with_semantic_errors": sum(r["semantic_error_count"] > 0 for r in rows),
             "with_semantic_warnings": sum(r["semantic_warning_count"] > 0 for r in rows),
+            "semantic_diagnostics": [
+                {"file": name, "issues": semantic_diagnostics[name]}
+                for name in sorted(semantic_diagnostics)
+            ],
             "schema_version_counts": dict(Counter(str(r["schema_version"]) for r in rows if "schema_version" in r)),
             "hint_diversity": {"occurrences": sum(len(r.get("hint_fingerprints", [])) for r in rows),
                                "distinct_normalized": len(hint_objectives),
