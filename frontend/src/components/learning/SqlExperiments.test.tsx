@@ -454,3 +454,11 @@ it("renders deterministic ROW_NUMBER values for tied amounts",async()=>{
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Selected row number: 3");
   expect(screen.getByRole("region",{name:"Number tied orders deterministically"})).toBeTruthy();
 });
+
+it("renders a running total in ID order after NULL exclusion",async()=>{
+  render(<ConceptExperiment skill="sql.queries" lessonId="kinetic.sql.extension.089.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict the running total at the selected row"),{target:{value:"180"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Running total: 180");
+  expect(screen.getByRole("region",{name:"Trace a running total by order ID"})).toBeTruthy();
+});

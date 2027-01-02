@@ -156,6 +156,17 @@ export const sqlExperiments:Readonly<Record<string,TeachingCapabilityProfile>>={
     ],
   },
 
+  "kinetic.sql.extension.089.v3":{
+    engine:"sqlWindowFrame",
+    title:"Trace a running total by order ID",
+    predictionLabel:"Predict the running total at the selected row",
+    resultLabel:"Running total",
+    fields:[
+      {key:"rows",label:"Group:order ID:amount rows",initial:"A:10:80,A:12:20,A:13:80",help:"The WHERE clause excludes order 11 because its amount is NULL. The remaining rows share one window and are ordered by ID."},
+      {key:"mode",label:"Window frame",initial:"ROWS",help:"ROWS from unbounded preceding through the current row includes every earlier row and the current row."},
+      {key:"inspect",label:"Inspect sorted result row",initial:"3",help:"Choose the position in ID order. The source fixture has running totals 80, 100 and 180."},
+    ],
+  },
   "kinetic.sql.extension.088.v3":{
     engine:"sqlRankPeers",
     title:"Number tied orders deterministically",
