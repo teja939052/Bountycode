@@ -510,7 +510,7 @@ it("re-evaluates an ordinary view against changed base rows",()=>{
 
 it("keeps object state isolated and protects balance invariants",()=>{
  const isolated=runLab("objectBalances",{a:"10",b:"20",amount:"5"});
- expect(isolated.result).toEqual([15,20]);
+ expect(isolated.result).toBe("15,20");
  const blocked=runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"guarded"});
  expect(blocked.result).toBe(50);
  expect(runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"direct"}).result).toBe(-20);
