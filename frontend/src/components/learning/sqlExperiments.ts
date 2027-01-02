@@ -83,5 +83,20 @@ export const sqlExperiments={
       {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps each customer. A missing order appears as NULL on the right."},
     ],
   },
+
+  "kinetic.sql.extension.051.v3":{
+    engine:"sqlJoin",
+    title:"Filter order matches while retaining customers",
+    predictionLabel:"Predict the number of customer rows retained",
+    predictionProjection:"join-row-count",
+    resultLabel:"Customer rows retained",
+    fields:[
+      {key:"left",label:"Customer IDs",initial:"1,2,3,4",help:"Every customer row remains in a LEFT JOIN."},
+      {key:"right",label:"Order customer, amount and status",initial:"1:80:paid,1:NULL:pending,2:20:paid,4:80:paid",help:"Enter customer:amount:status rows. Amount can be NULL."},
+      {key:"onStatus",label:"Required order status in ON",initial:"paid",help:"Only orders with this status can match; customers without one remain."},
+      {key:"minimumRightAmount",label:"Minimum order amount in ON",initial:"50",help:"Only orders with amount at least this value can match. NULL amount is not TRUE."},
+      {key:"mode",label:"Join type",initial:"LEFT",help:"LEFT keeps customers with no qualifying order and shows NULL for the right side."},
+    ],
+  },
 };
 export function sqlProfile(lessonId:string){return sqlExperiments[lessonId as keyof typeof sqlExperiments]}
