@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "reasoning.syllogisms.01",
-  "content_version": 3,
+  "content_version": 4,
   "skill_id": "reasoning.syllogisms",
   "title": "All/some/no syllogism",
   "estimated_minutes": 20,
@@ -13,30 +13,49 @@
       "widget_id": "decision_card",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "Does all A are B imply all B are A?",
+      "objective": "All A are B, and some B are C. Must some A be C?",
       "parameters": {
-        "prompt": "Does all A are B imply all B are A?",
+        "prompt": "All A are B, and some B are C. Must some A be C?",
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "select_and_explain",
-        "question": "Does all A are B imply all B are A?",
+        "question": "All A are B, and some B are C. Must some A be C?",
         "options": [
           {
             "id": "yes",
-            "text": "Yes"
+            "text": "Yes, it must follow"
           },
           {
             "id": "no",
-            "text": "No"
+            "text": "No, it need not follow"
           },
           {
             "id": "uncertain",
@@ -70,12 +89,31 @@
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -103,18 +141,37 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "From all A are B and no B are C, determine whether any A may be C.",
+      "objective": "All A are B, and some B are C. Must some A be C?",
       "parameters": {
-        "prompt": "From all A are B and no B are C, determine whether any A may be C.",
+        "prompt": "All A are B, and some B are C. Must some A be C?",
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -148,12 +205,31 @@
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -181,18 +257,37 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "All A are B and some B are C does not force some A are C: construct two worlds.",
+      "objective": "Compare two finite worlds that both satisfy the premises. One has no A–C overlap; the other does. What does that say about whether the query is forced?",
       "parameters": {
         "prompt": "All A are B and some B are C does not force some A are C: construct two worlds.",
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
@@ -220,15 +315,41 @@
       "widget_id": "language_lab",
       "simulation_engine_id": null,
       "scored": false,
-      "objective": "All reviewers are staff; no staff are external. Can a reviewer be external?",
+      "objective": "All reviewers are staff; some staff are external. Must some reviewers be external?",
       "parameters": {
-        "prompt": "All reviewers are staff; no staff are external. Can a reviewer be external?",
-        "model_inputs": {},
+        "prompt": "All reviewers are staff; some staff are external. Must some reviewers be external?",
+        "model_inputs": {
+          "premises": [
+            "All reviewers are staff",
+            "Some staff are external"
+          ],
+          "query": "Some reviewers are external",
+          "universe_note": "A finite example can show possibility; it cannot establish the claim for every case.",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "reviewer",
+                "right": "staff"
+              },
+              {
+                "kind": "some",
+                "left": "staff",
+                "right": "external"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "reviewer",
+              "right": "external"
+            }
+          }
+        },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",
         "mode": "sentence_construction",
         "title": "All/some/no syllogism",
-        "stimulus": "All reviewers are staff; no staff are external. Can a reviewer be external?"
+        "stimulus": "All reviewers are staff; some staff are external. Must some reviewers be external?"
       },
       "allowed_actions": [
         "submit",
@@ -257,12 +378,31 @@
         "model_inputs": {
           "premises": [
             "All A are B",
-            "No B are C"
+            "Some B are C"
           ],
-          "query": "No A are C",
-          "universe_note": "No existence assumption for universal premises",
+          "query": "Some A are C",
+          "universe_note": "A finite witness can show possibility or a counterexample; the rule must be stated before drawing a conclusion.",
           "model_name": "All/some/no syllogism",
-          "presentation_recipe": "reasoning_evidence"
+          "presentation_recipe": "reasoning_evidence",
+          "membership_model": {
+            "premise_rules": [
+              {
+                "kind": "all",
+                "left": "A",
+                "right": "B"
+              },
+              {
+                "kind": "some",
+                "left": "B",
+                "right": "C"
+              }
+            ],
+            "query_rule": {
+              "kind": "some",
+              "left": "A",
+              "right": "C"
+            }
+          }
         },
         "presentation_recipe": "reasoning_evidence",
         "response_mode": "explain",

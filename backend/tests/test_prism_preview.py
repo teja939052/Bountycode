@@ -111,3 +111,133 @@ def test_number_series_holds_continuation_until_prediction_commit():
     assert state["view"]["states"][-1] == {
         "label": "Next term under the stated constant-difference rule", "value": "24"
     }
+
+
+def test_syllogism_shows_countermodels_only_after_prediction():
+    package = _load("reasoning.syllogisms.01")
+    assert package is not None
+    for activity in package.activities[:2]:
+        step = {"id": f"prism-preview.syllogisms_01_{activity.id}",
+                "title": activity.personalization_metadata["golden_stage"],
+                "simulation_parameters": activity.parameters}
+        payload = {"prism_step_id": step["id"], "prism_response": "The premises do not settle the query"}
+        if activity.parameters.get("options"):
+            payload["selected_option_id"] = "uncertain"
+        state, error = check_action(step, None, "prism_commit", payload)
+        assert error is None
+        assert len(state["view"]["evidence_frames"]) == 2
+        assert all("visual" not in f for f in state["view"]["evidence_frames"])
+
+    activity = package.activities[2]
+    step = {"id": "prism-preview.syllogisms_01_predict", "title": "Predict",
+            "simulation_parameters": activity.parameters}
+    state, error = check_action(step, None, "prism_commit", {
+        "prism_step_id": step["id"], "prism_response": "Not forced: the overlap can be outside A",
+    })
+    assert error is None
+    worlds = state["view"]["evidence_frames"][2:]
+    assert [world["cells"][-1]["value"] for world in worlds] == ["no", "yes"]
+    assert all(world["visual"]["kind"] == "table" for world in worlds)
+    assert all(world["cells"][0]["value"] == "All A are B; Some B are C" for world in worlds)
+    for world in worlds:
+        headers = world["visual"]["headers"]
+        rows = [dict(zip(headers, row)) for row in world["visual"]["rows"]]
+        assert all(row["A"] == "no" or row["B"] == "yes" for row in rows)
+        assert any(row["B"] == "yes" and row["C"] == "yes" for row in rows)
+        query_holds = any(row["A"] == "yes" and row["C"] == "yes" for row in rows)
+        assert query_holds == (world["cells"][-1]["value"] == "yes")
+
+
+class TestPRISMReasoningReveal(unittest.TestCase):
+    def test_number_series_continuation_waits_for_prediction(self):
+        test_number_series_holds_continuation_until_prediction_commit()
+
+    def test_syllogism_countermodels_wait_for_prediction(self):
+        test_syllogism_shows_countermodels_only_after_prediction()
+
+
+def test_direction_sense_return_and_transfer_match_their_scenes():
+    package = _load("reasoning.direction_sense.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.direction_sense_01_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "I expect a difference",
+        "selected_option_id": "no",
+    })
+    assert error is None
+    assert len(state["view"]["evidence_frames"]) == 1
+    assert "visual" not in state["view"]["evidence_frames"][0]
+
+    broken = package.activities[4]
+    break_view = teaching_view(broken.parameters, reveal_reasoning_models=True)
+    assert break_view["evidence_frames"][-1]["cells"] == [
+        {"label": "Travel", "value": "14 units"},
+        {"label": "Displacement", "value": "0 units"},
+    ]
+
+    transfer = package.activities[5]
+    transfer_view = teaching_view(transfer.parameters, reveal_reasoning_models=True)
+    assert transfer_view["evidence_frames"][-1]["cells"] == [
+        {"label": "Travel", "value": "17 km"},
+        {"label": "Displacement", "value": "13 km"},
+    ]
+
+
+class TestDirectionSenseReveal(unittest.TestCase):
+    def test_direction_scene_and_unit_regression(self):
+        test_direction_sense_return_and_transfer_match_their_scenes()
+
+
+def test_data_sufficiency_separates_statements_and_combination():
+    package = _load("reasoning.data_sufficiency.01")
+    assert package is not None
+    feel = package.activities[0]
+    feel_step = {"id": "prism-preview.data_sufficiency_feel", "title": "Feel",
+                 "simulation_parameters": feel.parameters}
+    state, error = check_action(feel_step, None, "prism_commit", {
+        "prism_step_id": feel_step["id"], "prism_response": "I need to compare cases",
+        "selected_option_id": "uncertain",
+    })
+    assert error is None
+    assert "visual" not in state["view"]["evidence_frames"][0]
+
+    predict = package.activities[2]
+    predict_step = {"id": "prism-preview.data_sufficiency_predict", "title": "Predict",
+                    "simulation_parameters": predict.parameters}
+    predicted, error = check_action(predict_step, None, "prism_commit", {
+        "prism_step_id": predict_step["id"], "prism_response": "Statement one plus two fixes x",
+    })
+    assert error is None
+    frames = predicted["view"]["evidence_frames"]
+    assert len(frames) == 3
+    assert "Insufficient" in frames[0]["cells"][2]["value"]
+    assert "Insufficient" in frames[1]["cells"][2]["value"]
+    assert frames[2]["cells"][2]["value"].startswith("Sufficient")
+    assert frames[2]["visual"]["rows"] == [["6", "4"]]
+
+    transfer = package.activities[5]
+    transfer_frames = teaching_view(transfer.parameters, reveal_reasoning_models=True)["evidence_frames"]
+    assert "Insufficient" in transfer_frames[0]["cells"][2]["value"]
+    assert transfer_frames[1]["cells"][2]["value"].startswith("Sufficient")
+    assert transfer_frames[1]["visual"]["rows"] == [["7", "1"]]
+
+
+class TestDataSufficiencyReveal(unittest.TestCase):
+    def test_data_sufficiency_regression(self):
+        test_data_sufficiency_separates_statements_and_combination()
+
+
+def test_syllogism_transfer_prompt_matches_its_membership_model():
+    package = _load("reasoning.syllogisms.01")
+    assert package is not None
+    predict = next(a for a in package.activities if a.personalization_metadata.get("golden_stage") == "Predict")
+    assert predict.objective == "All A are B, and some B are C. Must some A be C?"
+    transfer = next(a for a in package.activities if a.personalization_metadata.get("golden_stage") == "Transfer")
+    expected = "All reviewers are staff; some staff are external. Must some reviewers be external?"
+    model = transfer.parameters["model_inputs"]
+    assert transfer.objective == expected
+    assert transfer.parameters["prompt"] == expected
+    assert model["premises"] == ["All reviewers are staff", "Some staff are external"]
+    assert model["query"] == "Some reviewers are external"

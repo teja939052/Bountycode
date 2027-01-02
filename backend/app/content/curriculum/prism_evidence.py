@@ -1,6 +1,7 @@
 """Public, formative scene projections for non-numeric PRISM teaching.
 No semantic grade, canonical question key, or diagnosis is asserted.
 """
+from itertools import product
 from math import isqrt
 from app.content.curriculum.prism_models import arithmetic_series_next
 
@@ -18,7 +19,112 @@ def evidence_source(parameters):
     stimulus = parameters.get("stimulus")
     return stimulus if isinstance(stimulus,str) and stimulus else None
 
-def evidence_frames(parameters):
+def _membership_worlds(model):
+    """Return bounded witnesses for a small, explicitly authored syllogism."""
+    if not isinstance(model, dict):
+        return []
+    premises = model.get("premise_rules")
+    query = model.get("query_rule")
+    if not isinstance(premises, list) or not 1 <= len(premises) <= 5 or not isinstance(query, dict):
+        return []
+    rules = premises + [query]
+    names = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or set(rule) != {"kind", "left", "right"}:
+            return []
+        if rule["kind"] not in {"all", "some", "no"}:
+            return []
+        if any(not isinstance(rule[key], str) or not rule[key].isidentifier() for key in ("left", "right")):
+            return []
+        names.update((rule["left"], rule["right"]))
+    if not 2 <= len(names) <= 4 or query["kind"] != "some":
+        return []
+
+    def holds(rule, world):
+        joint = [rule["left"] in membership and rule["right"] in membership for membership in world]
+        if rule["kind"] == "all":
+            return all(rule["left"] not in membership or rule["right"] in membership for membership in world)
+        return any(joint) if rule["kind"] == "some" else not any(joint)
+
+    name_order = sorted(names)
+    patterns = [frozenset(name for bit, name in enumerate(name_order) if mask & (1 << bit))
+                for mask in range(1, 1 << len(name_order))]
+    witnesses = {}
+    for size in range(1, 5):
+        for world in product(patterns, repeat=size):
+            if all(holds(rule, world) for rule in premises):
+                result = holds(query, world)
+                if result not in witnesses:
+                    witnesses[result] = world
+                if False in witnesses and True in witnesses:
+                    return [(name_order, witnesses[False], False), (name_order, witnesses[True], True)]
+    return [(name_order, world, result) for result, world in sorted(witnesses.items())]
+
+
+def _sufficiency_frames(model, statements):
+    """Project exact positive-integer witnesses for the small authored form."""
+    spec = model.get("sufficiency_model")
+    if not isinstance(spec, dict) or spec.get("domain") != "positive_integers":
+        return []
+    variables, query, rules = spec.get("variables"), spec.get("query"), spec.get("statements")
+    if (not isinstance(variables, list) or len(variables) != 2 or len(set(variables)) != 2
+            or any(not isinstance(name, str) or not name.isidentifier() for name in variables)
+            or query not in variables or not isinstance(rules, list) or len(rules) != len(statements)
+            or not 2 <= len(rules) <= 4):
+        return []
+    for rule in rules:
+        if not isinstance(rule, dict):
+            return []
+        if rule.get("kind") == "sum_equals":
+            if (rule.get("left") not in variables or rule.get("right") not in variables
+                    or type(rule.get("total")) is not int or not 2 <= rule["total"] <= 100):
+                return []
+        elif rule.get("kind") == "equals":
+            if (rule.get("variable") not in variables or type(rule.get("value")) is not int
+                    or not 1 <= rule["value"] <= 100):
+                return []
+        else:
+            return []
+    bound = max(12, *(rule.get("total", rule.get("value", 0)) for rule in rules)) + 1
+    frames = []
+    groups = [([i], f"Statement {i + 1} alone") for i in range(len(rules))]
+    groups.append((list(range(len(rules))), "Statements together"))
+    for selected, label in groups:
+        selected_rules = [rules[i] for i in selected]
+        witnesses = {}
+        for values in product(range(1, bound + 1), repeat=2):
+            assignment = dict(zip(variables, values))
+            def satisfies(rule):
+                if rule["kind"] == "sum_equals":
+                    return assignment[rule["left"]] + assignment[rule["right"]] == rule["total"]
+                return assignment[rule["variable"]] == rule["value"]
+            if all(satisfies(rule) for rule in selected_rules):
+                witnesses.setdefault(assignment[query], assignment)
+        query_bounded = any(rule["kind"] == "sum_equals" and query in (rule["left"], rule["right"])
+                            for rule in selected_rules) or any(
+                                rule["kind"] == "equals" and rule["variable"] == query
+                                for rule in selected_rules)
+        if not witnesses:
+            conclusion = "No positive-integer assignment satisfies this statement set."
+            shown = []
+        elif len(witnesses) > 1:
+            conclusion = "Insufficient: distinct queried values satisfy the statements."
+            shown = list(witnesses.values())[:8]
+        elif query_bounded:
+            conclusion = "Sufficient: these constraints fix the queried value."
+            shown = list(witnesses.values())
+        else:
+            conclusion = "Insufficient: these are examples; the queried value is not bounded by this statement set."
+            shown = list(witnesses.values())
+        rows = [[str(assignment[name]) for name in variables] for assignment in shown]
+        table = {"kind": "table", "label": f"{label} witnesses", "headers": variables, "rows": rows,
+                 "stage": "All rows satisfy the displayed statement(s)."}
+        frames.append(frame(label + ": compare all possible queried values.",
+            [("Statement set", "; ".join(statements[i] for i in selected)), ("Query", query),
+             ("Conclusion", conclusion), ("Witness count shown", len(shown))], "relation", table))
+    return frames
+
+def evidence_frames(parameters, *, reveal_reasoning_models=False):
     model=parameters.get("model_inputs") or {}
     recipe=parameters.get("presentation_recipe")
     source=evidence_source(parameters)
@@ -51,22 +157,55 @@ def evidence_frames(parameters):
             angles=model["orientations_degrees"]
             return [frame("Track clockwise orientation from up.",[(f"Angle {a}°",directions[(a//90)%4]) for a in angles[:i+1]],"timeline") for i in range(len(angles))]
         if "moves" in model:
+            if not reveal_reasoning_models:
+                return [frame("Commit a path prediction before the coordinate trace.",
+                              [("Starting point", model.get("start", [0, 0])),
+                               ("Initial facing", model.get("facing", "unspecified")),
+                               ("Moves", model["moves"])], "relation")]
             x,y=model.get("start",[0,0]); facing=["north","east","south","west"].index(model["facing"]);distance=0
-            points=[(x,y)];out=[]
+            points=[(x,y)];out=[];unit=model.get("unit", "units")
+            if not isinstance(unit,str) or not unit or len(unit)>12: unit="units"
             for turn,steps in model["moves"]:
                 facing=(facing+{"forward":0,"right":1,"left":-1,"back":2}[turn])%4
                 dx,dy=[(0,1),(1,0),(0,-1),(-1,0)][facing];x+=dx*steps;y+=dy*steps;distance+=steps;points.append((x,y))
             extent=max(1,*(abs(v) for p in points for v in p))
             for i,(x,y) in enumerate(points):
-                out.append(frame("Track position instead of assuming total distance equals displacement.",[("Position",f"({x}, {y})")],"flow",{"kind":"coordinates","x":x,"y":y,"extent":extent}))
+                out.append(frame("Track position instead of assuming total distance equals displacement.",[("Position",f"({x} {unit}, {y} {unit})")],"flow",{"kind":"coordinates","x":x,"y":y,"extent":extent}))
             dx,dy=x-points[0][0],y-points[0][1];squared=dx*dx+dy*dy;root=isqrt(squared)
-            return out+[frame("Compare accumulated travel and straight-line distance.",[("Travel",distance),("Displacement",root if root*root==squared else f"sqrt({squared})")],"flow")]
+            displacement=root if root*root==squared else f"sqrt({squared})"
+            return out+[frame("Compare accumulated travel and straight-line distance.",[("Travel",f"{distance} {unit}"),("Displacement",f"{displacement} {unit}")],"flow")]
         if "observations" in model:
             return [frame("Keep observed facts separate from proposed cause.",[(f"Observation {i+1}",x) for i,x in enumerate(model["observations"])],"relation"),frame("Evaluate the causal interpretation and competing explanations.",[("Claim",model["claim"])],"relation")]
         if "premises" in model:
-            return [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Test the query in every permissible model.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
+            frames = [frame("Treat each premise as a constraint, not a claim of existence.",[(f"Premise {i+1}",x) for i,x in enumerate(model["premises"])],"relation"),frame("Commit whether the premises force the query before exploring example worlds.",[("Query",model["query"]),("Assumption",model["universe_note"])],"relation")]
+            syllogism = model.get("membership_model")
+            if not reveal_reasoning_models or not isinstance(syllogism, dict):
+                return frames
+            for index, (world_names, world, query_holds) in enumerate(_membership_worlds(syllogism), 1):
+                rows = [[f"Object {i+1}", *["yes" if name in membership else "no" for name in world_names]]
+                        for i, membership in enumerate(world)]
+                table = {"kind": "table", "label": f"Finite membership model {index}",
+                         "headers": ["Object", *world_names], "rows": rows,
+                         "stage": "Example only; check each premise and query against this membership table."}
+                frames.append(frame(
+                    f"Example world {index}: the query is {'satisfied' if query_holds else 'not satisfied'}.",
+                    [("Premises", "; ".join(model["premises"])), ("Query", model["query"]),
+                     ("Query holds in this world", "yes" if query_holds else "no")],
+                    "relation", table,
+                ))
+            return frames
         if "statements" in model:
-            return [frame("Compare each statement independently before combining.",[("Domain",model["domain"]),("Requested variable",model["query"]),*(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
+            if "sufficiency_model" in model:
+                if reveal_reasoning_models:
+                    projected = _sufficiency_frames(model, model["statements"])
+                    if projected:
+                        return projected
+                return [frame("Commit which statements fix the queried value before comparing witnesses.",
+                              [("Domain",model["domain"]),("Requested variable",model["query"]),
+                               *(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
+            return [frame("Compare each statement independently before combining.",
+                          [("Domain",model["domain"]),("Requested variable",model["query"]),
+                           *(("Statement "+str(i+1),v) for i,v in enumerate(model["statements"]))],"relation")]
     if source:
         return [frame("Re-read the evidence and compare it with your own explanation.",[("Source",source)],"passage")]
     prompt=parameters.get("question") or parameters.get("prompt")
