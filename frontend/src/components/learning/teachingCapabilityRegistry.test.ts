@@ -24,9 +24,20 @@ import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
 import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments} from "./referenceSemanticsExperiments";
+import {agreementExperiments} from "./agreementExperiments";
+import {constraintExperiments} from "./constraintExperiments";
+import {dataSufficiencyExperiments} from "./dataSufficiencyExperiments";
+import {divisibilityExperiments} from "./divisibilityExperiments";
+import {factorRelationExperiments} from "./factorRelationExperiments";
+import {modularArithmeticExperiments} from "./modularArithmeticExperiments";
+import {rationalQuantityExperiments} from "./rationalQuantityExperiments";
+import {sequenceReasoningExperiments} from "./sequenceReasoningExperiments";
+import {syllogismExperiments} from "./syllogismExperiments";
+import {unitCostExperiments} from "./unitCostExperiment";
+import {verbalEvidenceExperiments} from "./verbalEvidenceExperiments";
 
 it("composes each exact domain profile through the existing registry with server-only assessment authority",()=>{
-  const sets=[backtrackingExperiments,dsaSearchExperiments,dsaPrefixExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,variableWindowExperiments,windowFrequencyExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments];
+  const sets=[backtrackingExperiments,dsaSearchExperiments,dsaPrefixExperiments,sqlExperiments,representationExperiments,oopExperiments,dbmsExperiments,weightedGrowthExperiments,translationUnitExperiments,successivePercentageExperiments,fixedWindowExperiments,variableWindowExperiments,windowFrequencyExperiments,cppObjectLifetimeExperiments,dnsResolutionExperiments,cppRAIIExperiments,dnsSiblingExperiments,kahnGraphExperiments,sqlGroupCountExperiments,pythonGeneratorExperiments,cIntegerPromotionsExperiments,breakEvenExperiments,pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments,agreementExperiments,constraintExperiments,dataSufficiencyExperiments,divisibilityExperiments,factorRelationExperiments,modularArithmeticExperiments,rationalQuantityExperiments,sequenceReasoningExperiments,syllogismExperiments,unitCostExperiments,verbalEvidenceExperiments];
   const expected=Object.keys(Object.assign({},...sets)).sort();
   expect(Object.keys(capabilityProfiles()).sort()).toEqual(expected);
   for(const [lessonId,profile] of Object.entries(capabilityProfiles())){

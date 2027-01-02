@@ -23,6 +23,17 @@ import {pythonGeneratorExperiments} from "./pythonGeneratorExperiment";
 import {cIntegerPromotionsExperiments} from "./cIntegerPromotionsExperiment";
 import {breakEvenExperiments} from "./breakEvenExperiment";
 import {pythonReferenceExperiments,javaReferenceExperiments,computationalThinkingExperiments,cStringExperiments,tcpAckExperiments,directionExperiments} from "./referenceSemanticsExperiments";
+import {agreementExperiments} from "./agreementExperiments";
+import {constraintExperiments} from "./constraintExperiments";
+import {dataSufficiencyExperiments} from "./dataSufficiencyExperiments";
+import {divisibilityExperiments} from "./divisibilityExperiments";
+import {factorRelationExperiments} from "./factorRelationExperiments";
+import {modularArithmeticExperiments} from "./modularArithmeticExperiments";
+import {rationalQuantityExperiments} from "./rationalQuantityExperiments";
+import {sequenceReasoningExperiments} from "./sequenceReasoningExperiments";
+import {syllogismExperiments} from "./syllogismExperiments";
+import {unitCostExperiments} from "./unitCostExperiment";
+import {verbalEvidenceExperiments} from "./verbalEvidenceExperiments";
 
 /** Public semantic recipes composed by the existing notebook player. A recipe
  * declares what the learner can do; assessment and release policy stay server owned. */
@@ -39,6 +50,7 @@ const recipes:Readonly<Record<string,TeachingCapabilityProfile>>=Object.freeze({
   ...oopExperiments,...dbmsExperiments,...weightedGrowthExperiments,
   ...translationUnitExperiments,...successivePercentageExperiments,...fixedWindowExperiments,...variableWindowExperiments,...windowFrequencyExperiments,
   ...cppObjectLifetimeExperiments,...dnsResolutionExperiments,...cppRAIIExperiments,...dnsSiblingExperiments,...kahnGraphExperiments,...sqlGroupCountExperiments,...pythonGeneratorExperiments,...cIntegerPromotionsExperiments,...breakEvenExperiments,...pythonReferenceExperiments,...javaReferenceExperiments,...computationalThinkingExperiments,...cStringExperiments,...tcpAckExperiments,...directionExperiments,
+...agreementExperiments,...constraintExperiments,...dataSufficiencyExperiments,...divisibilityExperiments,...factorRelationExperiments,...modularArithmeticExperiments,...rationalQuantityExperiments,...sequenceReasoningExperiments,...syllogismExperiments,...unitCostExperiments,...verbalEvidenceExperiments,
 });
 const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(backtrackingExperiments).map(id=>[id,"dsa"])),
@@ -69,6 +81,17 @@ const domains:Readonly<Record<string,string>>=Object.freeze({
   ...Object.fromEntries(Object.keys(cStringExperiments).map(id=>[id,"c"])),
   ...Object.fromEntries(Object.keys(tcpAckExperiments).map(id=>[id,"cn"])),
   ...Object.fromEntries(Object.keys(directionExperiments).map(id=>[id,"reasoning"])),
+  ...Object.fromEntries(Object.keys(agreementExperiments).map(id=>[id,"verbal"])),
+  ...Object.fromEntries(Object.keys(constraintExperiments).map(id=>[id,"reasoning"])),
+  ...Object.fromEntries(Object.keys(dataSufficiencyExperiments).map(id=>[id,"reasoning"])),
+  ...Object.fromEntries(Object.keys(divisibilityExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(factorRelationExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(modularArithmeticExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(rationalQuantityExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(sequenceReasoningExperiments).map(id=>[id,"reasoning"])),
+  ...Object.fromEntries(Object.keys(syllogismExperiments).map(id=>[id,"reasoning"])),
+  ...Object.fromEntries(Object.keys(unitCostExperiments).map(id=>[id,"quant"])),
+  ...Object.fromEntries(Object.keys(verbalEvidenceExperiments).map(id=>[id,"verbal"])),
 });
 export function capabilityProfile(lessonId:string){return recipes[lessonId];}
 export function capabilityBinding(lessonId:string):TeachingCapabilityBinding|undefined {

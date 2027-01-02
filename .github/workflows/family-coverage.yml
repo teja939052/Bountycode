@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - name: Verify release and independent assessment boundaries
-        run: python -m pytest -q tests/test_question_release_contract.py tests/test_released_assessment.py tests/test_released_practice.py tests/test_question_independent_verifier.py tests/test_content_allocation.py
+        run: python -m pytest -q tests/test_question_release_contract.py tests/test_released_assessment.py tests/test_released_practice.py tests/test_question_independent_verifier.py tests/test_content_allocation.py tests/test_aptitude_intake.py
 
   coverage:
     runs-on: ubuntu-latest
@@ -57,7 +57,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - name: Test WINDOW semantics, resume and registry
-        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/variableWindowCapability.test.ts src/components/learning/windowFrequencyCapability.test.ts src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/LessonLearningHandoff.test.tsx src/pages/WindowRuntimeResume.test.tsx src/components/learning/WindowResumeLink.test.tsx src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx
+        run: npm run test:unit -- --pool=forks --maxWorkers=1 src/components/learning/fixedWindowCapability.test.ts src/components/learning/teachingCapabilityRegistry.test.ts src/components/learning/FixedWindowExperiment.test.tsx src/components/learning/variableWindowCapability.test.ts src/components/learning/windowFrequencyCapability.test.ts src/components/learning/WindowFrequencyExperiment.test.tsx src/components/learning/VisualReplay.test.tsx src/components/learning/ComputedModelExperiment.test.ts src/components/learning/LessonLearningHandoff.test.tsx src/pages/WindowRuntimeResume.test.tsx src/components/learning/WindowResumeLink.test.tsx src/components/learning/DsaSearchExperiments.test.tsx src/components/learning/DsaPrefixExperiments.test.tsx src/components/learning/SqlExperiments.test.tsx src/components/learning/sqlGroupCountExperiment.test.ts src/components/learning/modelPrediction.test.ts
       - name: Existing teaching engine regression suite
         run: node --test src/components/bc2/content_enrichment_v2/*.test.mjs
       - name: Typecheck frontend
