@@ -181,12 +181,14 @@ function sqlExists(input){
   if(new Set(customerValues).size!==customerValues.length)throw Error("Customer IDs must be unique.");
   const raw=String(input.orders??"").trim(),entries=raw?raw.split(","):[];
   if(entries.length>32)throw Error("Use at most 32 orders.");
+  const mode=String(input.mode??"EXISTS");
+  if(!["EXISTS","NOT EXISTS"].includes(mode))throw Error("Choose EXISTS or NOT EXISTS.");
   const orders=entries.map(entry=>{
     const fields=entry.trim().split(":");
     if(fields.length!==4)throw Error("Use order-id:customer-id:amount-or-NULL:status rows.");
-    const id=whole(fields[0],1,100000),customer=whole(fields[1],-10000,10000),rawAmount=fields[2].trim(),amount=rawAmount.toUpperCase()==="NULL"?null:whole(rawAmount,-100000,100000),status=fields[3].trim().toLowerCase();
+    const id=whole(fields[0],1,100000),rawCustomer=fields[1].trim(),customer=rawCustomer.toUpperCase()==="NULL"?null:whole(rawCustomer,-10000,10000),rawAmount=fields[2].trim(),amount=rawAmount.toUpperCase()==="NULL"?null:whole(rawAmount,-100000,100000),status=fields[3].trim().toLowerCase();
     if(!["paid","pending","cancelled"].includes(status))throw Error("Use paid, pending, or cancelled order status.");
-    if(!customerValues.includes(customer))throw Error("Each order must reference an input customer.");
+    if(customer!==null&&!customerValues.includes(customer))throw Error("Each non-NULL order customer ID must reference an input customer.");
     return {id,customer,amount,status};
   });
   if(new Set(orders.map(order=>order.id)).size!==orders.length)throw Error("Order IDs must be unique.");
@@ -194,10 +196,11 @@ function sqlExists(input){
   if(!["1","NULL","amount"].includes(projection))throw Error("Choose 1, NULL, or amount for the subquery select list.");
   for(const customer of customerValues){
     const matching=orders.filter(order=>order.customer===customer&&order.status==="paid");
-    if(matching.length)selected.push(customer);
-    frames.push(frame("Evaluate EXISTS",`Customer ${customer}: ${matching.length} paid row(s). EXISTS depends only on whether at least one row exists; SELECT ${projection} does not change the Boolean.`,[{id:customer,customer,paidRows:matching.length,exists:matching.length?"TRUE":"FALSE",selected:matching.length?"keep":"filter out"}]));
+    const qualifies=mode==="NOT EXISTS"?matching.length===0:matching.length>0;
+    if(qualifies)selected.push(customer);
+    frames.push(frame(`Evaluate ${mode}`,`Customer ${customer}: ${matching.length} paid row(s). ${mode} depends on row presence; SELECT ${projection} does not change the Boolean. NULL order customer IDs do not equal this customer.`,[{id:customer,customer,paidRows:matching.length,exists:qualifies?"TRUE":"FALSE",selected:qualifies?"keep":"filter out"}]));
   }
-  frames.push(frame("Return each qualifying customer once","Multiple matching paid orders still produce one customer ID because EXISTS is a Boolean filter.",selected.map((customer,index)=>({id:index+1,customer}))));
+  frames.push(frame("Return qualifying customers once",`Each outer customer appears at most once under ${mode}; multiple matching orders do not duplicate it.`,selected.map((customer,index)=>({id:index+1,customer}))));
   return {frames,result:selected};
 }
 

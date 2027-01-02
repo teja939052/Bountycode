@@ -230,3 +230,12 @@ it("keeps each customer once when any paid order exists regardless of select lis
  expect(projectPrediction(selectOne,"exists-customer-ids")).toEqual([1,2,4]);
  expect(selectOne.frames.at(-1).detail).toContain("one customer ID");
 });
+
+
+it("finds customers with no correlated paid order and ignores NULL child keys",()=>{
+ const model=runLab("sqlExists",{customers:"1,2,3,4",orders:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",selectValue:"1",mode:"NOT EXISTS"});
+ expect(model.result).toEqual([3]);
+ expect(projectPrediction(model,"exists-customer-ids")).toEqual([3]);
+ const allNoMatch=runLab("sqlExists",{customers:"2,3",orders:"10:NULL:80:paid",selectValue:"NULL",mode:"NOT EXISTS"});
+ expect(allNoMatch.result).toEqual([2,3]);
+});

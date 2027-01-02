@@ -155,6 +155,20 @@ export const sqlExperiments={
     ],
   },
 
+  "kinetic.sql.extension.063.v3":{
+    engine:"sqlExists",
+    title:"Find customers with no paid order",
+    predictionLabel:"Predict customer IDs with no paid order",
+    predictionProjection:"exists-customer-ids",
+    resultLabel:"Customers with no paid order",
+    fields:[
+      {key:"customers",label:"Customer IDs",initial:"1,2,3,4",help:"The outer query returns each customer for whom the correlated subquery has no paid row."},
+      {key:"orders",label:"Order ID:customer ID:amount:status rows",initial:"10:1:80:paid,11:1:NULL:pending,12:2:20:paid,13:4:80:paid,14:NULL:10:paid",help:"Use order-id:customer-id-or-NULL:amount-or-NULL:status. A NULL customer ID cannot equal an outer customer ID."},
+      {key:"selectValue",label:"Subquery select-list expression",initial:"1",help:"NOT EXISTS checks only whether the correlated query returns rows."},
+      {key:"mode",label:"Existence test",initial:"NOT EXISTS",help:"NOT EXISTS is true only when this customer has no matching paid order."},
+    ],
+  },
+
   "kinetic.sql.extension.062.v3":{
     engine:"sqlExists",
     title:"Keep customers with a paid order",

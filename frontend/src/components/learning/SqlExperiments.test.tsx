@@ -220,3 +220,12 @@ it("renders EXISTS as one result per customer, independent of projection",async(
   expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with a paid order: [1,2,4]");
   expect(screen.getByRole("region",{name:"Keep customers with a paid order"})).toBeTruthy();
 });
+
+
+it("renders correlated NOT EXISTS with a NULL child key",async()=>{
+  render(<ConceptExperiment skill="sql.exists_clause" lessonId="kinetic.sql.extension.063.v3"/>);
+  fireEvent.change(await screen.findByLabelText("Predict customer IDs with no paid order"),{target:{value:"[3]"}});
+  fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+  expect(screen.getByRole("status")).toHaveTextContent("Prediction matched. Customers with no paid order: [3]");
+  expect(screen.getByRole("region",{name:"Find customers with no paid order"})).toBeTruthy();
+});
