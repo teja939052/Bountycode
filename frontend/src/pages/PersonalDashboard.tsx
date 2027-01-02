@@ -284,10 +284,15 @@ export default function PersonalDashboard() {
   const readinessRecs = gamReadiness?.recommendations || [];
 
 
-  const dailyGoalCount = dailyGoalProgress?.solved_today ?? gamProfile?.daily_goal_count ?? 0;
-  const dailyGoalTarget = dailyGoalProgress?.daily_goal ?? gamProfile?.daily_goal_target ?? 2;
-  const dailyGoalPct = dailyGoalProgress?.percentage ?? Math.min(100, (dailyGoalCount / Math.max(dailyGoalTarget, 1)) * 100);
-  const dailyGoalMet = dailyGoalProgress?.goal_met || gamProfile?.daily_goal_completed || dailyGoalCount >= dailyGoalTarget;
+  const dailyGoalCount = dailyGoalProgress?.solved_today ?? gamProfile?.daily_goal_count ?? null;
+  const dailyGoalTarget = dailyGoalProgress?.daily_goal ?? gamProfile?.daily_goal_target ?? null;
+  const dailyGoalKnown = typeof dailyGoalCount === "number" && typeof dailyGoalTarget === "number" && dailyGoalTarget > 0;
+  const dailyGoalPct = dailyGoalKnown
+    ? dailyGoalProgress?.percentage ?? Math.min(100, (dailyGoalCount / dailyGoalTarget) * 100)
+    : 0;
+  const dailyGoalMet = dailyGoalKnown && (
+    dailyGoalProgress?.goal_met === true || gamProfile?.daily_goal_completed === true || dailyGoalCount >= dailyGoalTarget
+  );
 
   const towerBossLevel = tower?.boss_level ?? gamProfile?.boss_level ?? null;
   const bossesDefeated = tower?.bosses_defeated || [];
@@ -607,11 +612,14 @@ export default function PersonalDashboard() {
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-xs text-gray-600 flex items-center gap-1"><Calendar size={12} /> Daily</span>
-                    <span className="text-[10px] text-gray-500 font-mono">{dailyGoalCount}/{dailyGoalTarget}</span>
+                    <span className="text-[10px] text-gray-500 font-mono">{dailyGoalKnown ? `${dailyGoalCount}/${dailyGoalTarget}` : "—"}</span>
                   </div>
                   <Bar value={dailyGoalPct} color={dailyGoalMet ? "bg-green-500" : "bg-blue-500"} />
                   {dailyGoalMet && (
                     <div className="flex items-center gap-1 mt-1.5 text-[10px] text-green-600"><CheckCircle size={11} /> Goal met!</div>
+                  )}
+                  {!dailyGoalKnown && (
+                    <div className="mt-1.5 text-[10px] text-gray-500">Daily goal tracking unavailable</div>
                   )}
                 </div>
                 <div>
