@@ -907,7 +907,7 @@ async def start_oa(
             or _EXAM_STRUCTURE_FOR.get(req.role.lower())
         ),
         "duration_minutes": req.duration_minutes,
-        "ends_at": session_doc["ends_at"].isoformat(),
+        "ends_at": session_doc["ends_at"],
         "integrity_enabled": req.integrity,
         "total_questions": len(safe_questions),
         "questions": safe_questions,
@@ -952,7 +952,6 @@ async def submit_oa_answer(
 
     # Late-submit guard: past ends_at the window is closed. Mark expired and
     # refuse (410); the client should call complete to score answered items.
-    ends_at = attempt.completed_at  # AssessmentAttempt doesn't have ends_at, use metadata
     metadata = attempt.attempt_metadata or {}
     if metadata.get("ends_at"):
         try:
