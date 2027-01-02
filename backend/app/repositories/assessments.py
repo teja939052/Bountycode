@@ -952,6 +952,27 @@ class SolvedProblemRepository(RepositoryBase):
         )
         return list(result.scalars().all())
 
+    async def list_for_daily_leaderboard(
+        self,
+        start_at: datetime,
+        end_at: datetime,
+        limit: int = 10,
+    ) -> List[SolvedProblem]:
+        """List completed daily solves in a UTC window, fastest first."""
+        result = await self.session.execute(
+            select(SolvedProblem)
+            .where(SolvedProblem.status == "solved")
+            .where(SolvedProblem.created_at >= start_at)
+            .where(SolvedProblem.created_at < end_at)
+            .order_by(
+                SolvedProblem.time_taken_seconds.asc().nulls_last(),
+                desc(SolvedProblem.score),
+                SolvedProblem.created_at.asc(),
+            )
+            .limit(limit)
+        )
+        return list(result.scalars().all())
+
     async def create(self, problem_data: dict) -> SolvedProblem:
         problem = SolvedProblem(**problem_data)
         self.session.add(problem)
