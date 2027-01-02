@@ -347,20 +347,33 @@ Product-round bias: reward depth, trade-off articulation, complexity analysis.""
 
     try:
         report = parse_json(raw)
-    except Exception:
-        report = {
-            "overall_score": 60,
-            "breakdown": {},
-            "strengths": [],
-            "improvements": ["Evaluation parse failed — treat this session as practice only"],
-            "verdict": "Logbook glitch. Run another drill to get clean numbers.",
-        }
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail="Interview evaluation is unavailable; no score was recorded") from exc
 
-    raw_score = report.get("overall_score", 60)
+    if not isinstance(report, dict):
+        raise HTTPException(status_code=502, detail="Interview evaluation returned an invalid report; no score was recorded")
+    raw_score = report.get("overall_score")
     if (isinstance(raw_score, bool) or not isinstance(raw_score, (int, float))
-            or not math.isfinite(raw_score)):
-        raw_score = 60
-    score = max(0, min(100, int(raw_score)))
+            or not math.isfinite(raw_score) or not 0 <= raw_score <= 100):
+        raise HTTPException(status_code=502, detail="Interview evaluation returned an invalid score; no score was recorded")
+    required_breakdown = ("communication", "technical_depth", "problem_solving", "pace_and_precision")
+    breakdown = report.get("breakdown")
+    if not isinstance(breakdown, dict) or any(
+        isinstance(breakdown.get(key), bool)
+        or not isinstance(breakdown.get(key), (int, float))
+        or not math.isfinite(breakdown[key])
+        or not 0 <= breakdown[key] <= 100
+        for key in required_breakdown
+    ):
+        raise HTTPException(status_code=502, detail="Interview evaluation returned an incomplete rubric; no score was recorded")
+    if (not isinstance(report.get("strengths"), list)
+            or not all(isinstance(item, str) for item in report["strengths"])
+            or not isinstance(report.get("improvements"), list)
+            or not all(isinstance(item, str) for item in report["improvements"])
+            or not isinstance(report.get("verdict"), str)
+            or not report["verdict"].strip()):
+        raise HTTPException(status_code=502, detail="Interview evaluation returned an invalid debrief; no score was recorded")
+    score = int(round(raw_score))
     now = datetime.now(timezone.utc)
 
     # Store completion in metadata
