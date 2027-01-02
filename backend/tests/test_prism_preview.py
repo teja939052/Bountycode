@@ -45,6 +45,18 @@ def test_zero_probability_condition_is_undefined():
     assert result[1]["value"] == "undefined"
     assert result[2]["value"] == "0"
 
+def test_probability_break_compares_the_two_authored_bag_compositions():
+    package = _load("aptitude.probability.without_replacement.01")
+    assert package is not None
+    activity = package.activities[4]
+    assert "with replacement" not in activity.parameters["prompt"].lower()
+    assert "3 red and 2 blue" in activity.parameters["prompt"]
+    assert "1 red and 4 blue" in activity.parameters["prompt"]
+    view = teaching_view(activity.parameters, reveal_reasoning_models=True)
+    assert view["kind"] == "quantitative"
+    assert [state["value"] for state in view["states"]] == ["3/5", "1/2", "3/10"]
+    assert [state["value"] for state in view["contrast"]] == ["1/5", "0", "0"]
+
 def test_percentage_existing_scene():
     view = teaching_view({"problem_type":"successive_percentage","base_value":100,"first_change":20,"second_change":-20})
     assert [n["value"] for n in view["nodes"]] == ["100","120","96"]
