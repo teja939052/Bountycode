@@ -545,3 +545,13 @@ it("updates both order fields only when cancellation is accepted",()=>{
  expect(runLab("orderCancel",{...inputs,status:"shipped"}).result).toBe("shipped,none");
  expect(runLab("orderCancel",{...inputs,status:"cancelled"}).result).toBe("cancelled,50");
 });
+
+it("checks Java constructor delegation and named creation policies",()=>{
+ expect(runLab("pointConstruction",{form:"default",x:"7",y:"4"}).result).toBe("0,0");
+ expect(runLab("pointConstruction",{form:"coordinates",x:"3",y:"-2"}).result).toBe("3,-2");
+ expect(runLab("namedMoneyFactory",{rupees:"100"}).result).toBe(10000);
+ expect(runLab("namedMoneyFactory",{rupees:"-1"}).result).toBe("rejected");
+ expect(runLab("requestBuilder",{url:"https://example.com",timeout:"1000",header:"Accept: application/json"}).result).toBe("built");
+ expect(runLab("requestBuilder",{url:"",timeout:"1000",header:""}).result).toBe("rejected");
+ expect(runLab("requestBuilder",{url:"https://example.com",timeout:"0",header:""}).result).toBe("rejected");
+});
