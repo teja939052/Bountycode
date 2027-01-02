@@ -507,3 +507,15 @@ it("re-evaluates an ordinary view against changed base rows",()=>{
  expect(changed.rows).toEqual([{id:2}]);
  expect(()=>runLab("sqlActiveUsersView",{rows:"1:1,1:0"})).toThrow();
 });
+
+it("keeps object state isolated and protects balance invariants",()=>{
+ const isolated=runLab("objectBalances",{a:"10",b:"20",amount:"5"});
+ expect(isolated.result).toEqual([15,20]);
+ const blocked=runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"guarded"});
+ expect(blocked.result).toBe(50);
+ expect(runLab("guardedWithdrawal",{balance:"50",amount:"70",mode:"direct"}).result).toBe(-20);
+});
+it("models public and private Java getter access from another class",()=>{
+ expect(runLab("javaAccessBoundary",{visibility:"public",balance:"50"}).result).toBe("allowed");
+ expect(runLab("javaAccessBoundary",{visibility:"private",balance:"50"}).result).toBe("blocked");
+});
