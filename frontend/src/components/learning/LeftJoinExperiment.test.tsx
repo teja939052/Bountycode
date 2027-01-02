@@ -1,11 +1,12 @@
 import { afterEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import LeftJoinExperiment from "./LeftJoinExperiment";
 import ConceptExperiment from "./ConceptExperiment";
 
 afterEach(cleanup);
 
-it("compares ON and WHERE for the canonical LEFT JOIN lesson skill", async () => {
-  render(<ConceptExperiment skill="sql.left_join" />);
+it("compares ON and WHERE for the LEFT JOIN teaching panel", async () => {
+  render(<LeftJoinExperiment />);
   const prediction = await screen.findByRole("spinbutton", { name: "Predicted result rows" });
   const submit = screen.getByRole("button", { name: "Compare prediction" });
   expect(submit).toBeDisabled();
@@ -34,14 +35,14 @@ it("compares ON and WHERE for the canonical LEFT JOIN lesson skill", async () =>
 });
 
 it("recomputes after input edits and preserves the invalid fixture for correction", async () => {
-  render(<ConceptExperiment skill="sql.left_join" />);
+  render(<LeftJoinExperiment />);
   const rightKeys = await screen.findByLabelText("Right keys");
   const prediction = screen.getByRole("spinbutton", { name: "Predicted result rows" });
   const submit = screen.getByRole("button", { name: "Compare prediction" });
   fireEvent.change(rightKeys, { target: { value: "oops" } });
   fireEvent.change(prediction, { target: { value: "3" } });
   fireEvent.click(submit);
-  expect(screen.getByRole("alert")).toHaveTextContent("Use whole numbers");
+  expect(screen.getByRole("alert")).toHaveTextContent("whole numbers");
   expect(rightKeys).toHaveValue("oops");
   fireEvent.change(rightKeys, { target: { value: "" } });
   fireEvent.click(submit);
