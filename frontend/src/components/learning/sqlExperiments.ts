@@ -357,8 +357,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Distinct left-only rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL,4"},
-      {key:"right",label:"Second query values",initial:"2,3,NULL"},
+      {key:"left",label:"First query values",initial:"1,2,2,NULL,4",help:"Enter comma-separated compatible result values. EXCEPT keeps distinct left values absent from the right input; NULL is treated as a result value in this model."},
+      {key:"right",label:"Second query values",initial:"2,3,NULL",help:"Enter comma-separated compatible result values. EXCEPT keeps distinct left values absent from the right input; NULL is treated as a result value in this model."},
       {key:"mode",label:"Set operation",initial:"EXCEPT",help:"EXCEPT removes every distinct left value present on the right and removes duplicates from the output."},
     ],
   },
@@ -370,8 +370,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Shared INTERSECT rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,NULL"},
-      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL"},
+      {key:"left",label:"First query values",initial:"1,2,2,NULL",help:"Enter comma-separated compatible result values. INTERSECT returns distinct values present in both inputs; NULL is treated as a result value in this model."},
+      {key:"right",label:"Second query values",initial:"2,3,2,NULL,NULL",help:"Enter comma-separated compatible result values. INTERSECT returns distinct values present in both inputs; NULL is treated as a result value in this model."},
       {key:"mode",label:"Set operation",initial:"INTERSECT",help:"INTERSECT returns distinct values present in both compatible results. Output order is not guaranteed without ORDER BY."},
     ],
   },
@@ -383,8 +383,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Rows preserved by UNION ALL",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2"},
-      {key:"right",label:"Second query values",initial:"2,3"},
+      {key:"left",label:"First query values",initial:"1,2,2",help:"Enter comma-separated compatible result values. UNION ALL keeps every input row, including duplicates; NULL is treated as a result value in this model."},
+      {key:"right",label:"Second query values",initial:"2,3",help:"Enter comma-separated compatible result values. UNION ALL keeps every input row, including duplicates; NULL is treated as a result value in this model."},
       {key:"mode",label:"Set operation",initial:"UNION ALL",help:"UNION ALL appends every row, including duplicates across either input."},
     ],
   },
@@ -396,8 +396,8 @@ export const sqlExperiments={
     predictionProjection:"union-row-count",
     resultLabel:"Distinct UNION rows",
     fields:[
-      {key:"left",label:"First query values",initial:"1,2,2,4"},
-      {key:"right",label:"Second query values",initial:"2,3,3,4"},
+      {key:"left",label:"First query values",initial:"1,2,2,4",help:"Enter comma-separated compatible result values. UNION deduplicates matching values across both inputs; NULL is treated as a result value in this model."},
+      {key:"right",label:"Second query values",initial:"2,3,3,4",help:"Enter comma-separated compatible result values. UNION deduplicates matching values across both inputs; NULL is treated as a result value in this model."},
       {key:"mode",label:"Set operation",initial:"UNION",help:"UNION removes duplicate result rows; it does not promise a display order without ORDER BY."},
     ],
   },
