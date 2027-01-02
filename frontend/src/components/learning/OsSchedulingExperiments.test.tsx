@@ -5,6 +5,16 @@ import ConceptExperiment from "./ConceptExperiment";
 afterEach(cleanup);
 beforeAll(async()=>{await import("./ComputedModelExperiment")});
 
+it("shows saved and restored registers across a process context switch",async()=>{
+ render(<ConceptExperiment skill="os.process_scheduling" lessonId="kinetic.os.003.v2"/>);
+ fireEvent.change(await screen.findByLabelText("Predict restored program counter"),{target:{value:"120"}});
+ fireEvent.click(screen.getByRole("button",{name:"Build and compare trace"}));
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ fireEvent.click(screen.getByRole("button",{name:"Next"}));
+ expect(screen.getByText("Restored registers")).toBeInTheDocument();
+ expect(screen.getByText("SP=900, R1=4")).toBeInTheDocument();
+});
+
 it("binds CPU-only waiting time and keeps it distinct from turnaround",async()=>{
  render(<ConceptExperiment skill="os.cpu_scheduling_algorithms" lessonId="kinetic.os.009.v2"/>);
  fireEvent.change(await screen.findByLabelText("Predict ready-queue waiting time"),{target:{value:"4"}});
