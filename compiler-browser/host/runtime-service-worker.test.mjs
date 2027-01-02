@@ -160,3 +160,19 @@ test("a stalled CacheStorage open or match cannot hold the network path",async()
     gate.resolve(undefined);
   }
 });
+
+test("verified reader also repairs a stale service-worker body on an application-cache miss",async()=>{
+  const {readVerifiedRuntimeAsset}=await import("../java/runtime-asset-read.mjs");
+  const {createHash}=await import("node:crypto");
+  const good=new TextEncoder().encode("payload"),bad=new TextEncoder().encode("corrupt");
+  const h=harness(candidate,{hit:new Response(bad),response:new Response(good,{headers:{"Content-Type":"application/wasm"}})});
+  const modes=[],pending=[];
+  const read=await readVerifiedRuntimeAsset({
+    entry:{size:good.length,sha256:createHash("sha256").update(good).digest("hex")},
+    url:defaultRequest.url,
+    fetchImpl:(url,init)=>{modes.push(init.cache);const r=h.request({...defaultRequest,url,cache:init.cache});pending.push(...r.lifetimes);return r.responses[0];}
+  });
+  assert.deepEqual(modes,["default","reload"]);
+  assert.deepEqual(read.bytes,good);assert.equal(h.stats.fetch,1);
+  await Promise.all(pending);
+});

@@ -1,5 +1,6 @@
 // Optional cache reads must not delay a verified network fallback indefinitely.
 // Network reads have a progress deadline and an independent total deadline.
+class CachedBodyIntegrityError extends Error {}
 export async function readVerifiedRuntimeAsset({entry, url, cachedResponse, fetchImpl = fetch, report = () => {}, cacheBudgetMs = 3000, idleMs = 30000, totalMs = 180000}) {
   async function read(response, signal, controller, budget, idle) {
     if (!response?.ok || !response.body) throw Error('Runtime asset response unavailable');
@@ -24,10 +25,10 @@ export async function readVerifiedRuntimeAsset({entry, url, cachedResponse, fetc
         if (used + value.byteLength > bytes.length) throw Error('Runtime asset exceeds declared size');
         bytes.set(value,used); used += value.byteLength; report(used); arm();
       }
-      if (used !== bytes.length) throw Error('Runtime asset length mismatch');
+      if (used !== bytes.length) throw new CachedBodyIntegrityError('Runtime asset length mismatch');
       const digest = await Promise.race([crypto.subtle.digest('SHA-256',bytes),deadline]);
       const hash = Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-      if (hash !== entry.sha256) throw Error('Runtime asset integrity mismatch');
+      if (hash !== entry.sha256) throw new CachedBodyIntegrityError('Runtime asset integrity mismatch');
       completed = true;
       return bytes;
     } finally {
@@ -39,12 +40,30 @@ export async function readVerifiedRuntimeAsset({entry, url, cachedResponse, fetc
     try { return {bytes:await read(cachedResponse,undefined,undefined,cacheBudgetMs,cacheBudgetMs),cached:true}; }
     catch { report(0); }
   }
-  const controller = new AbortController();
-  let timer;
-  const deadline = new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Runtime asset fetch deadline exceeded'));},totalMs);});
-  void deadline.catch(()=>{});
+  // A default fetch can itself have come from the service worker or HTTP
+  // cache, even if the application-level CacheStorage lookup missed. Allow
+  // exactly one explicit reload for a same-size/short invalid body. Both
+  // attempts share the original overall network deadline.
+  const networkEnd = performance.now()+totalMs;
+  async function fetchAttempt(cache) {
+    const remaining = Math.max(0,networkEnd-performance.now());
+    if (remaining===0) throw Error('Runtime asset fetch deadline exceeded');
+    const controller = new AbortController();
+    let timer;
+    const deadline = new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Runtime asset fetch deadline exceeded'));},remaining);});
+    void deadline.catch(()=>{});
+    try {
+      const response = await Promise.race([fetchImpl(url,{signal:controller.signal,cache}),deadline]);
+      return {bytes:await Promise.race([read(response,controller.signal,controller,remaining,idleMs),deadline]),cached:false};
+    } finally {clearTimeout(timer);controller.abort();}
+  }
   try {
-    const response = await Promise.race([fetchImpl(url,{signal:controller.signal,cache:cachedResponse?'reload':'default'}),deadline]);
-    return {bytes:await Promise.race([read(response,controller.signal,controller,totalMs,idleMs),deadline]),cached:false};
-  } finally {clearTimeout(timer);controller.abort();}
+    return await fetchAttempt(cachedResponse?'reload':'default');
+  } catch(error) {
+    // Do not retry failed HTTP, timeouts, oversized bodies or an already
+    // explicit reload. Invalid bytes are never returned to the compiler.
+    if(cachedResponse || !(error instanceof CachedBodyIntegrityError))throw error;
+    report(0);
+    return fetchAttempt('reload');
+  }
 }
