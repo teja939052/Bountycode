@@ -7,6 +7,11 @@ const subjects={a:'init',b:'validate',c:'tests'};
 const step=(title,detail,values)=>({title,detail,cells:Object.entries(values).map(([label,value])=>({label,value:String(value)}))});
 const trace=(title,before,detail,after,result)=>({frames:[step(title,'Inspect the bounded fixture before the operation.',before),step('Observe outcome',detail,after)],result});
 export const gitSeModels={
+ gitSe003(input){
+  const first=String(input.first??'').trim(),second=String(input.second??'').trim();
+  if(!first||!second||first===second||first.includes('\n')||second.includes('\n'))throw Error('Enter two distinct, nonempty single-line snapshots.');
+  return {frames:[step('Create the first local commit','The staged snapshot becomes a commit whose parent is the previous HEAD.',{Commit:'A',Snapshot:first,Parent:'previous HEAD',Remote:'unchanged'}),step('Create the second local commit','The next commit records its own snapshot and points to the first commit as its parent. A separate push is needed to publish it.',{Commit:'B',Snapshot:second,Parent:'A',Remote:'unchanged'})],result:'A'};
+ },
  gitSe001(input){
   const operation=choice(input.operation,['edit','stage','commit']),base=String(input.base??'').trim(),edited=String(input.edited??'').trim();
   if(!base||!edited||base===edited||base.includes('\n')||edited.includes('\n'))throw Error('Enter two distinct, nonempty single-line file snapshots.');
