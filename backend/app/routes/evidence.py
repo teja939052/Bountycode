@@ -82,24 +82,27 @@ async def report(role: str = Query("sde"), company: Optional[str] = None,
 @router.get("/my-performance")
 async def my_performance(role: str = Query("sde"), company: Optional[str] = None,
                          user=Depends(get_current_user)):
-    """Flagship composite: heatmap + biggest weakness + why + improvement +
-    target + next action — one call for the mobile screen."""
-    bundle = await agg.collect_student_evidence(user["id"])
-    heat = agg.pattern_heatmap(bundle)
-    fails = agg.failure_breakdown(bundle)
-    trend = agg.solve_time_trend(bundle)
-    recs = agg.personal_records(bundle)
-    gap = await agg.company_gap(user["id"], role, company) if company else None
-    weak = heat["weakest_pattern"]
-    weak_detail = next((p for p in heat["patterns"] if p["pattern_id"] == weak), None)
+    """Read canonical skill estimates; do not invent unavailable analytics."""
+    from app.services.skill_assessment import get_user_skills
+
+    user_id = user.get("id") or user.get("_id")
+    if not user_id:
+        raise HTTPException(status_code=401, detail="Unauthenticated")
+    skills = await get_user_skills(str(user_id))
+    # Skill estimates carry their own evidence status; no unverified readiness,
+    # company gap or weakest-skill inference is manufactured here.
     return {
-        "heatmap": heat["patterns"],
-        "biggest_weakness": weak_detail,
-        "why": fails["top_failure"],
-        "failure_mix": fails["percentages"],
-        "improvement": trend,
-        "target": gap,
-        "records": recs,
-        "next": heat["next_action"],
+        "skills": skills,
+        "status": "available" if skills else "insufficient_evidence",
+        "heatmap": None,
+        "biggest_weakness": None,
+        "why": None,
+        "failure_mix": None,
+        "improvement": None,
+        "target": None,
+        "records": None,
+        "next": None,
+        "unavailable": ["heatmap", "biggest_weakness", "why", "failure_mix",
+                        "improvement", "target", "records", "next"],
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
