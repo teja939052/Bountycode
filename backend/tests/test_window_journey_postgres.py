@@ -150,7 +150,7 @@ async def test_window_source_handoff_independent_evidence_and_repair(monkeypatch
 @pytest.mark.asyncio
 async def test_window_runtime_restores_the_same_adapted_step(monkeypatch, release_pg):
     """A test-only approved real source can resume without granting mastery."""
-    from app.services.lesson_runtime import LessonRuntime
+    from app.services.lesson_runtime import LessonRuntime, public_runtime_lesson
     factory, uid = release_pg
     slug = "kinetic.dsa.pattern.sliding-window.02.v3"
     raw = LESSON_REGISTRY[slug]
@@ -159,6 +159,13 @@ async def test_window_runtime_restores_the_same_adapted_step(monkeypatch, releas
                 "reviewer": "TEST ONLY", "review_evidence": "isolated fixture",
                 "reviewed_at": "2027-01-02"}
     monkeypatch.setattr(lesson_release, "load_approvals", lambda: {slug: approval})
+    public = public_runtime_lesson(slug)
+    assert public and public["id"] == slug
+    assert public["steps"][0]["step_id"] == slug + ":concept"
+    for step in public["steps"]:
+        assert "correct_index" not in step and "hints" not in step
+    for item in public["assessment"]["questions"]:
+        assert "correct_index" not in item and "explanation" not in item and "hints" not in item
     runtime = LessonRuntime()
     runtime._session_factory = factory
     first = await runtime.start_session(str(uid), slug)

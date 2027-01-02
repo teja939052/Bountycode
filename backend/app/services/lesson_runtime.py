@@ -256,6 +256,19 @@ def public_runtime_lesson(lesson_id: str):
     if lesson is None:
         return None
     data = lesson if isinstance(lesson, dict) else lesson.model_dump()
+    if lesson_id.startswith("kinetic.") and not data.get("steps"):
+        from app.content.lesson_player_adapter import adapt_for_lesson_player
+        try:
+            data = adapt_for_lesson_player(data, lesson_id)
+        except (ValueError, TypeError, KeyError):
+            return None
+        public = public_lesson_content({**data, "id": lesson_id, "content_version": _runtime_version(lesson)})
+        # Runtime hints are disclosed through the tracked hint endpoint.
+        for step in public.get("steps", []):
+            if isinstance(step, dict):
+                step.pop("hints", None)
+                step.pop("hint", None)
+        return public
     return public_lesson_content({**data, "id": lesson_id, "content_version": _runtime_version(lesson)})
 
 
