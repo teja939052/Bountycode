@@ -1,4 +1,11 @@
 # Chat 3 — SQL, DBMS, CS fundamentals and technical career content
+
+## Immediate execution order after consolidation
+1. Verify newest SQL/CS branch vs canonical integration; preserve merged 10 new source profiles and 4 domain models if still applicable. Audit existing 387 source/check/transfer candidates (historical checkpoint) and current registry counts, without claiming approval. Use actual current source IDs; select reference SQL join/NULL, DBMS transaction, OOP dispatch, OS scheduling, networking and technical interview family.
+2. Use the shared visual model API owned by Ch2. Prove actual SQL execution/dialect/intermediate rows and independent judging with exact constraints, NULL, duplicates, ties, types, injection and isolation. DBMS real disposable PostgreSQL where relevant. Teach accurate memory/process/thread/lock/page, packet/routing, Git state, OOP/dispatch, system design and interview tradeoffs through distinct semantic visual models. Don't build another SQL/visual runtime; don't simulate official DB results.
+3. Reconcile exact 288 outcomes, 3,480 candidate questions, existing content and missing skill links. Complete verified intuition/hints/steps/distractors, visual solutions, code/SQL comparison where relevant, diagnostics/probes/repair/fresh independent retest/retrieval and company topic priority; map shared OOP concepts once (Ch1 owns language execution). Send exact source hashes, reference checks and private grading/review inputs to Ch5.
+4. Connect real subject lesson -> query/interaction -> independent assessment -> targeted repair -> revision and company/interview, with Ch5 canonical contract and Ch6 shell. Test mobile/browser, actual SQL/CS correctness and parity, not just registry renderability. Fill only proven missing capabilities.
+
 **Branch:** sprint/sql-cs. **Integration:** codex/final-teja. Read [common contract](README.md), then [checkpoint](checkpoints/03.md) if present. Work through authorized GitHub tools, no founder Git commands.
 ## Scope
 100 SQL/DBMS + 188 CS/career named outcomes (288) and allocated slots. Recover actual SQL/CS source ledgers. SQL/DBMS target 640 formative + 640 independent; CS/career 1,100 formative + 1,100 independent (3,480 total).
