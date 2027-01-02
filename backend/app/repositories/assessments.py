@@ -118,10 +118,13 @@ class AssessmentVariantRepository(RepositoryBase):
 class AssessmentAttemptRepository(RepositoryBase):
     """Repository for assessment attempts — one per user per assessment session."""
 
-    async def get_by_id(self, attempt_id: UUID) -> Optional[AssessmentAttempt]:
-        result = await self.session.execute(
-            select(AssessmentAttempt).where(AssessmentAttempt.id == attempt_id)
-        )
+    async def get_by_id(
+        self, attempt_id: UUID, *, lock: bool = False
+    ) -> Optional[AssessmentAttempt]:
+        statement = select(AssessmentAttempt).where(AssessmentAttempt.id == attempt_id)
+        if lock:
+            statement = statement.with_for_update()
+        result = await self.session.execute(statement)
         return result.scalar_one_or_none()
 
     async def get_by_user(
