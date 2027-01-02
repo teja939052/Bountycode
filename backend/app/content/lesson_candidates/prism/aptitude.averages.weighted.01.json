@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "lesson_id": "aptitude.averages.weighted.01",
-  "content_version": 2,
+  "content_version": 3,
   "skill_id": "aptitude.quantitative",
   "title": "Combine groups",
   "estimated_minutes": 20,
@@ -53,7 +53,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "A group mean is not the combined mean unless group sizes are equal.",
+        "Treat each mean as repeated for every member of its group."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -99,7 +100,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "Multiply 60 by 3 people and 80 by 7 people to get group totals.",
+        "Add totals and divide by all 10 people."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -142,7 +144,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Identify the given facts and required result. Commit a prediction before revealing the model or using a rule hint."
+        "Find each group’s contribution to the total score first.",
+        "Divide the combined score by the combined number of observations."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -188,7 +191,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "Combined mean = (3×60 + 7×80) ÷ (3+7).",
+        "Check that the result lies between the two group means and is closer to the larger group’s mean."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -244,7 +248,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "Equal weighting of 60 and 80 gives 70, but group sizes are 3 and 7.",
+        "Weight by size: (180+560)÷10 = 74; the larger high-mean group pulls the result upward."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -285,7 +290,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "Compute each group’s total from its size and mean.",
+        "Combine those totals, then divide by the total count rather than averaging the means."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
@@ -328,7 +334,8 @@
       ],
       "assessment_ref": null,
       "hints": [
-        "Use sum of totals over sum of counts; positive total count."
+        "Use a simple mean only when each observation has equal weight.",
+        "For unequal groups, weight each mean by its count (or sum the raw observations)."
       ],
       "misconception_ids": [],
       "completion_condition": "student_action_required",
