@@ -93,6 +93,28 @@ def test_self_join_teaching_trace_matches_actual_sql_rows():
         (1,"Asha",None,None),(2,"Ben",1,"Asha"),(3,"Chen",1,"Asha"),(4,"Dev",None,None)
     ]
 
+def test_cross_join_teaching_trace_matches_actual_sql_pairs():
+    colors=[("red",),("blue",),("green",)]
+    sizes=[("S",),("M",),("L",),("XL",)]
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE colors(name TEXT NOT NULL)")
+        db.execute("CREATE TABLE sizes(label TEXT NOT NULL)")
+        db.executemany("INSERT INTO colors VALUES (?)",colors)
+        db.executemany("INSERT INTO sizes VALUES (?)",sizes)
+        actual=db.execute("SELECT c.name,s.label FROM colors c CROSS JOIN sizes s ORDER BY c.rowid,s.rowid").fetchall()
+    root=Path(__file__).resolve().parents[2]
+    engine=(root/"frontend/src/components/bc2/content_enrichment_v2/engines.mjs").as_uri()
+    proc=subprocess.run([
+        "node","--input-type=module","--eval",
+        "import fs from 'node:fs';const {runLab}=await import(process.argv[1]);"
+        "const values=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "console.log(JSON.stringify(runLab('sqlJoin',values).result));",engine,
+    ],input=json.dumps({"left":"red,blue,green","right":"S,M,L,XL","mode":"CROSS"}),
+       text=True,capture_output=True,check=True,timeout=15)
+    model=json.loads(proc.stdout)
+    assert [tuple(row) for row in model]==actual
+    assert len(actual)==12
+
 def test_reject_unknown_dialect_and_invalid_fixture():
     lab=deepcopy(next(iter(CANDIDATES["cs_sql_basics"]["formative_sql_labs"])))
     lab["sql_dialect"]="postgres"
